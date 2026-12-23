@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -779,14 +780,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tea I sold in, the absence of :-company.",
+    "text": "Tea I sold in the absence of company",
     "enumeration": "8"
    },
    "solution": "ISOLATED",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Tea I sold in the absence of company', is an anagram of TEA I SOLD with no word to signal the anagram; 'in' is part of the definition.",
-    "clue": "Tea I sold in, the absence of :-company.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the absence of company",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tea I sold",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely tea merchant had to trade with nobody else around.",
+     "walkthrough": "'Company' suggests a tea firm, but here it means other people.",
+     "definitionFit": "Being without company means being alone, cut off from others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {

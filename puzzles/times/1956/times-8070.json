@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -311,13 +312,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Change' as an afterthought.",
+    "text": "Change as an afterthought",
     "enumeration": "7"
    },
    "solution": "PSALTER",
-   "annotationWithheld": {
-    "why": "'Change as an afterthought' (as printed on the scan): PS + ALTER builds the letters, but no clue word defines a psalter, a book of psalms",
-    "clue": "Change' as an afterthought."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as an afterthought",
+       "at": 7,
+       "gives": "PS",
+       "note": "PS, short for postscript, marks something added after a letter is finished"
+      },
+      {
+       "words": "Change",
+       "at": 0,
+       "gives": "ALTER",
+       "note": "to change something is to alter it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes an adjustment only at the last minute.",
+     "walkthrough": "No word in the clue defines the answer, which is a book of psalms; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "afterthought"
+    }
    }
   },
   {
@@ -375,9 +400,36 @@
     "enumeration": "8"
    },
    "solution": "THEORIES",
-   "annotationWithheld": {
-    "why": "'With it heroes are transformed' (as printed on the scan): HEROES with IT rearranged gives the letters, but no clue word defines theories",
-    "clue": "With it heroes are transformed"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are transformed",
+       "at": 15,
+       "note": "being transformed means taking a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 5
+      },
+      {
+       "words": "heroes",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some mysterious thing turns brave people into something else.",
+     "walkthrough": "No word in the clue defines the answer, which means explanations put forward to be tested; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -1035,10 +1087,33 @@
     "enumeration": "7"
    },
    "solution": "MASSIVE",
-   "annotationWithheld": {
-    "why": "'Eva Sims is so lumpish': EVA SIMS rearranged gives the letters, but no clue word signals the anagram",
-    "clue": "Eva Sims is so lumpish",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so lumpish",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Eva Sims",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Eva Sims is rudely called heavy and clumsy.",
+     "walkthrough": "Eva Sims is an invented person whose name exists only for its letters.",
+     "definitionFit": "Something lumpish is bulky and heavy, and 'so' adds to the impression of great size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Eva"
+    }
    }
   },
   {

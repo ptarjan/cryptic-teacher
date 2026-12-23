@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -187,9 +188,49 @@
     "enumeration": "10"
    },
    "solution": "OBJECTIVES",
-   "annotationWithheld": {
-    "why": "'The thing's an uncanonized Cornish town (10)': OBJECT (the thing) + IVES (St Ives without its St) uses every word, leaving no definition of OBJECTIVES",
-    "clue": "The thing's an uncanonized Cornish town"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The thing's",
+       "at": 0,
+       "gives": "OBJECT",
+       "note": "a thing is an object"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "an uncanonized",
+         "at": 12,
+         "note": "canonizing makes someone a saint, so this undoes it and removes the saint's title"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cornish town",
+         "at": 27,
+         "gives": "STIVES",
+         "note": "St Ives is a seaside town in Cornwall, in south-west England"
+        },
+        {
+         "gives": "ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The object in question is a place in Cornwall that has lost its holy status.",
+     "walkthrough": "No word in the clue defines the answer, which means aims; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "uncanonized"
+    }
    }
   },
   {
@@ -346,13 +387,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Something seems to be five, with an alternative",
+    "text": "Some thing seems to be five, with an alternative",
     "enumeration": "7"
    },
    "solution": "VISITOR",
-   "annotationWithheld": {
-    "why": "'Something seems to be five, with an alternative (7)' (scan: 'Some thing'): VI'S IT (it seems to be five) + OR gives the letters, but no clue words honestly define VISITOR",
-    "clue": "Something seems to be five, with an alternative"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 29,
+       "note": "with means accompanied by, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "five",
+       "at": 23,
+       "gives": "V",
+       "note": "V is five in Roman numerals"
+      },
+      {
+       "words": "seems to be",
+       "at": 11,
+       "gives": "IS",
+       "note": "is, a plainer way to say what something seems to be"
+      },
+      {
+       "words": "Some thing",
+       "at": 0,
+       "gives": "IT",
+       "note": "it is the pronoun for a thing"
+      },
+      {
+       "words": "an alternative",
+       "at": 34,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object looks like the number five, but there is another choice.",
+     "walkthrough": "No word in the clue defines the answer, which means a guest or caller. The opening sentence is taken back to front, starting from the number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "five"
+    }
    }
   },
   {
@@ -621,10 +705,32 @@
     ]
    },
    "solution": "LEEMETFORD",
-   "annotationWithheld": {
-    "why": "'Delete from an old weapon (3,7)': LEE-METFORD is an anagram of DELETE FROM, but no word signals the anagram",
-    "clue": "Delete from an old weapon",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old weapon",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Delete from",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be erased from an antique gun.",
+     "walkthrough": "'Delete from' looks like an instruction to take letters away, but all its letters are used.",
+     "definitionFit": "This was a British army rifle of the 1890s, named after its two designers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Delete"
+    }
    }
   },
   {
@@ -919,10 +1025,33 @@
     "enumeration": "8"
    },
    "solution": "STEATITE",
-   "annotationWithheld": {
-    "why": "'Test a tie with soapstone (8)': STEATITE is an anagram of TEST A TIE, but no word signals the anagram",
-    "clue": "Test a tie with soapstone",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soapstone",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Test a tie",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries out neckwear by rubbing it with a soft mineral.",
+     "walkthrough": "The whole order to try out some neckwear is only letters; 'with' just joins them to the definition.",
+     "definitionFit": "This is the geologist's name for the soft rock, rich in talc, used for carving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tie"
+    }
    }
   },
   {
@@ -956,9 +1085,40 @@
     "enumeration": "7"
    },
    "solution": "DRIPPED",
-   "annotationWithheld": {
-    "why": "'Dehydrated, very softly internally (7)': PP (very softly) inside DRIED (dehydrated) uses every word, leaving no definition of DRIPPED",
-    "clue": "Dehydrated, very softly internally"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "internally",
+       "at": 24,
+       "note": "internally means on the inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dehydrated",
+       "at": 0,
+       "gives": "DRIED",
+       "note": "something dehydrated has been dried"
+      },
+      {
+       "words": "very softly",
+       "at": 12,
+       "gives": "PP",
+       "note": "pp, for pianissimo, tells a musician to play very softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is short of water and feels it gently inside.",
+     "walkthrough": "No word in the clue defines the answer, which means fell drop by drop, quite the opposite of 'dehydrated'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "softly"
+    }
    }
   },
   {

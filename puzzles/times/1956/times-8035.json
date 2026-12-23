@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -338,10 +339,32 @@
     "enumeration": "7"
    },
    "solution": "MATURES",
-   "annotationWithheld": {
-    "why": "Tam sure is growing up: TAM SURE rearranged gives MATURES (definition 'is growing up'), but no clue word signals the anagram; the 1956 clue leaves it unindicated",
-    "clue": "Tam sure is growing up",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is growing up",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tam sure",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish lad called Tam is certainly getting older.",
+     "walkthrough": "Tam is a Scottish form of Tom; 'sure' reads as 'certainly' but only lends its letters.",
+     "definitionFit": "Someone growing up is becoming an adult, developing in body and mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sure"
+    }
    }
   },
   {
@@ -675,9 +698,46 @@
     "enumeration": "9"
    },
    "solution": "NEOLITHIC",
-   "annotationWithheld": {
-    "why": "Mostly neon-lit here in Latin: NEON-LIT less an N plus HIC builds NEOLITHIC, but no word defines it",
-    "clue": "Mostly neon-lit here in Latin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Mostly",
+         "at": 0,
+         "note": "mostly means not entirely, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "neon-lit",
+         "at": 7
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "here in Latin",
+       "at": 16,
+       "gives": "HIC",
+       "note": "hic is the Latin word for here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where Latin is spoken glows with electric signs.",
+     "walkthrough": "No word in the clue defines the answer, which means of the later Stone Age. 'Mostly' drops a letter from the middle, not the end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mostly"
+    }
    }
   },
   {
@@ -1089,9 +1149,46 @@
     "enumeration": "5"
    },
    "solution": "MAHDI",
-   "annotationWithheld": {
-    "why": "I had bacon, but it's on the turn: ID + HAM reversed builds MAHDI, but no word defines it",
-    "clue": "I had bacon, but it's on the turn"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "but it's on the turn",
+       "at": 13,
+       "note": "on the turn means turning round, so everything is read the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I had",
+         "at": 0,
+         "gives": "ID",
+         "note": "I'd is the short form of I had, written without its apostrophe"
+        },
+        {
+         "words": "bacon",
+         "at": 6,
+         "gives": "HAM",
+         "note": "bacon and ham are both cured pork"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker's breakfast meat is going off.",
+     "walkthrough": "No word in the clue defines the answer, a Muslim messianic leader, such as the one whose army took Khartoum. 'On the turn' suggests meat going bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -1257,9 +1354,31 @@
     "enumeration": "9"
    },
    "solution": "CANONICAL",
-   "annotationWithheld": {
-    "why": "Coal in can (anag.): the clue gives only an anagram of COAL IN CAN and no word defines CANONICAL",
-    "clue": "Coal in can (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 12,
+       "note": "anag. is short for anagram, so the setter says outright that the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coal in can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fuel is being kept in a tin.",
+     "walkthrough": "No word in the clue defines the answer, which means accepted as part of an official body of work or church law."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

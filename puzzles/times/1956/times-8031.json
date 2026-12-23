@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "A baldric is a shoulder strap or sash, a kind of belt for holding a sword."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stack"
     }
@@ -83,9 +83,40 @@
     "enumeration": "6"
    },
    "solution": "BRAWLS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Bores under our railway system'. AWLS under BR gives BRAWLS but no clue word defines the answer.",
-    "clue": "Bores under our railway system"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 6,
+       "note": "in a down entry, under means one piece is written below the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our railway system",
+       "at": 12,
+       "gives": "BR",
+       "note": "BR is British Rail, the national network when the puzzle appeared"
+      },
+      {
+       "words": "Bores",
+       "at": 0,
+       "gives": "AWLS",
+       "note": "awls are pointed tools that bore small holes in leather or wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is drilling tunnels beneath the British train network.",
+     "walkthrough": "No word in the clue defines the answer, which means noisy fights. 'Bores' looks like a verb, but it names tools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bores"
+    }
    }
   },
   {
@@ -101,9 +132,33 @@
     "enumeration": "6"
    },
    "solution": "LAGOON",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The French comic show'. LA + GOON gives LAGOON but no clue word defines the answer.",
-    "clue": "The French comic show"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      },
+      {
+       "words": "comic show",
+       "at": 11,
+       "gives": "GOON",
+       "note": "The Goon Show was a BBC radio comedy of the 1950s, with Spike Milligan and Peter Sellers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France put on a funny entertainment.",
+     "walkthrough": "No word in the clue defines the answer, a stretch of shallow water cut off from the sea; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -119,10 +174,33 @@
     "enumeration": "7"
    },
    "solution": "RANNOCH",
-   "annotationWithheld": {
-    "why": "Clue as held: 'No ranch in the loch'. NO RANCH rearranged gives RANNOCH but no word signals the anagram.",
-    "clue": "No ranch in the loch",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the loch",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No ranch",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You will not find a cattle farm in a Scottish lake.",
+     "walkthrough": "The surface states the obvious: nobody farms cattle in a lake. Loch is the Scottish word for a lake.",
+     "definitionFit": "This is a lake in Perthshire, in the Scottish Highlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ranch"
+    }
    }
   },
   {
@@ -159,7 +237,6 @@
      "definitionFit": "The word means a balancing weight or equilibrium; split, it is the poise of someone behind the counter."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Assured"
@@ -208,7 +285,6 @@
      "definitionFit": "A hawser is a thick cable or rope used for mooring or towing a ship."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "twisted"
     }
@@ -275,7 +351,6 @@
      "definitionFit": "Abashed means ashamed or disconcerted, a synonym for embarrassed."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "fire"
     }
@@ -315,7 +390,6 @@
      "definitionFit": "Scott's line names fellow feeling, the tie between hearts, as the secret bond."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -354,7 +428,6 @@
      "definitionFit": "Speaking a passage from memory is what is going on while words are being said."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "saying"
@@ -396,7 +469,6 @@
      "definitionFit": "The crew of Jason's ship hunted the Golden Fleece, so each member was an adventurer after wool."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "wool-gathering"
@@ -445,7 +517,6 @@
      "definitionFit": "Tarmac is the asphalt surface laid on a road, and so stands for the road itself."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Blacken"
     }
@@ -491,7 +562,6 @@
      "definitionFit": "Gymnastic apparatus of two rails side by side; parallel lines never meet however far extended."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "publicans"
@@ -538,7 +608,6 @@
      "definitionFit": "The phrase is a cry of alarm, and also literally tells an inward-looking person to look the other way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "introverts"
@@ -587,7 +656,6 @@
      "definitionFit": "Athwart is an old word meaning from side to side, crosswise."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "across"
     }
@@ -637,7 +705,6 @@
      "definitionFit": "The phrase means at that very place and moment, so immediately."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "vague"
     }
@@ -683,7 +750,6 @@
      "definitionFit": "An old-style iron for pressing clothes, read as an iron belonging to the flat-dwellers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "block"
@@ -703,9 +769,32 @@
     "enumeration": "8"
    },
    "solution": "ABRIDGES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Bears dig out of it'. BEARS DIG rearranged gives ABRIDGES but no clue word defines the answer.",
-    "clue": "Bears dig out of it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of it",
+       "at": 10,
+       "note": "someone out of it is confused, so the letters are in a muddle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bears dig",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some large animals tunnel their way to freedom.",
+     "walkthrough": "No word in the clue defines the answer, which means shortens a book; the wordplay alone gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -752,7 +841,6 @@
      "definitionFit": "The phrase means a task undertaken for pleasure rather than pay; here literally the toil of the love god."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -806,7 +894,6 @@
      "definitionFit": "Utopian describes an ideal, perfect state that is unrealistically good."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "class"
     }
@@ -825,9 +912,52 @@
     "enumeration": "7"
    },
    "solution": "VIRAGOS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The classical dog is upset after six'. VI + ARGOS rearranged gives VIRAGOS but no clue word defines the answer.",
-    "clue": "The classical dog is upset after six"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six",
+       "at": 33,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 18,
+         "note": "something upset has been knocked about, so its letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The classical dog",
+         "at": 0,
+         "gives": "ARGOS",
+         "note": "Argos was the faithful hound of Odysseus, who knew him after twenty years"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient hound gets distressed once the clock passes six.",
+     "walkthrough": "No word in the clue defines the answer, which means fierce, scolding women. The dog's name is not in the clue: you must know Homer's Odyssey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "six"
+    }
    }
   },
   {
@@ -896,7 +1026,6 @@
      "definitionFit": "Almada is a city on the south bank of the Tagus, opposite Lisbon."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Ada"
     }
@@ -936,7 +1065,6 @@
      "definitionFit": "Donne contrasts a former age's twilight with our noon, the brightest hour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -975,7 +1103,6 @@
      "definitionFit": "In Greek myth these sea creatures, half man and half fish, were the attendants of the sea god."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "looked"
     }
@@ -1037,7 +1164,6 @@
      "definitionFit": "The Lorelei is a figure of German legend, a myth handed down and so a traditional untruth."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1092,7 +1218,6 @@
      "definitionFit": "Reggio is a place, a city in southern Italy, so it is a somewhere."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Brazil"
     }
@@ -1132,7 +1257,6 @@
      "definitionFit": "The front part of an advancing force, the leading position, read also as a guard on a mail van."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Leading"
@@ -1169,7 +1293,6 @@
      "definitionFit": "Edging forward warily is one sense; the projecting rounded lip of a step is the other."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Creeping"
     }
@@ -1188,9 +1311,31 @@
     "enumeration": "8"
    },
    "solution": "ISOSTASY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'So it says (anag.)'. The scan confirms it; the anagram has no definition, so no def can be given.",
-    "clue": "So it says (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 11,
+       "note": "anag. is short for anagram, so the setter says outright that the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So it says",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is doubtful about what they have just read.",
+     "walkthrough": "No word in the clue defines the answer, a geologist's term for the balance of the earth's crust floating on denser rock below."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
