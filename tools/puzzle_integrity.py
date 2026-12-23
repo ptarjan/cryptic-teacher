@@ -290,7 +290,8 @@ EARLIEST_YEAR = cryptic_epoch.EARLIEST_YEAR
 # Keyed by puzzle AND by the whole finding, because the point is to forgive these
 # two sentences and nothing else. Any other defect in the same clue — a changed
 # answer, a light regrouped, a second count gone wrong — reads as a different
-# finding and still reports.
+# finding and still reports. A new row's puzzle file goes in tests/light_puzzles.txt
+# too, or the fast tests, which have only those puzzles, call it unfiled.
 PUBLISHED_WRONG = {
     ("everyman-3072", "14-across: clue says (4,2,6) = 12, answer holds 13"):
         "ROAD TO NOWHERE fills the thirteen cells the grid gives it, and the "
