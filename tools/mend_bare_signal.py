@@ -9,7 +9,8 @@ Only the clue code can read one way is mended (refusal() says what is left to th
     other word in the clue but an article;
   * the freed words are a plain link (PLAIN_LINKS);
   * nothing else in the clue could be the signal the model missed (signal_word());
-  * no sentence of the hint explains the freed words, or any word, as the signal (prose_refusal()).
+  * no note explains the freed words as the signal (prose_refusal()). A walkthrough or surface sentence
+    that does is reworded where it says nothing else (reword()), else the clue is left.
 
 apply to a model-shape annotation (annotate_check) is mend_model(); to stored ones is main():
 
@@ -98,10 +99,6 @@ def signal_word(definition):
     return ""
 
 
-def _sentences(text):
-    return [s for s in re.split(r"(?<=[.!?;])\s+", str(text or "")) if s]
-
-
 def _names(text, freed):
     """Whether `text` quotes the freed words: alone, one of them alone, or opening or ending a longer quotation."""
     words = _words(freed)
@@ -126,12 +123,211 @@ def prose_refusal(ann, freed):
             return f"{key} quotes the freed word"
         if key in ("surface", "definitionFit") or key.startswith("definition "):
             continue
-        for s in _sentences(text):
+        for s, _ in _clauses(str(text).replace(STANDARD_SENTENCE, "").strip()):
+            if _others_link(s, freed) or _FALSE_SIGNAL.search(s) and not _names(s, freed):
+                continue
             if _SIGNAL_TALK.search(s):
                 return f"{key} speaks of a signal"
-            if _SENSE_TALK.search(s) and re.search(r"(?<!\w)" + re.escape(freed) + r"(?!\w)", s, re.I):
+            if _reads(s, freed):
                 return f"{key} reads the freed word"
     return ""
+
+
+#: The sentence a walkthrough gets in place of its talk of a signal, where nothing left says the letters move.
+STANDARD_SENTENCE = f"The letters are rearranged, though {NO_SIGNAL_NOTE}."
+
+_SHUFFLED = re.compile(r"rearrang|shuffl|scrambl|jumbl|recast|re-?order|reshuffl|rework|remade|swapp?|exchanged|"
+                       r"\b(?:new|another|different) (?:order|form|arrangement)|\bmixed\b|\banagram of\b|\bis an anagram\b",
+                       re.I)
+
+#: A clause beside one taken out that compares it with other setters' signals ("modern setters would give a
+#: plainer one") is about the same thing: it goes too where it says nothing else, else the clue is left.
+#: A comparison with the signal wherever it stands ("a modern setter would give a plainer one").
+_COMPARES = re.compile(r"\b(?:plainer|clearer|stronger|firmer|sharper|fuller) (?:\w+ )?(?:one|word|signal)\b|\bgive-?away\b|"
+                       r"\b(?:this|so) loose(?:ly)?\b|\blooseness\b", re.I)
+
+#: A verb that lets a clause stand alone once the one introducing it is gone ("The six letters rearranged." has none).
+_FINITE = re.compile(r"\b(?:is|are|was|were|am|be|gives?|makes?|rearranges?|go(?:es)?|turns?|becomes?|lie|lies|appears?|"
+                     r"spells?|finds?|has|have|had|can|must|will|would|needs?|supplies|forms?|yields?|hides?)\b", re.I)
+
+_ABOUT_SETTERS = re.compile(r"\b(?:setters?|solvers?|modern|nowadays|today)\b", re.I)
+
+#: Every word a sentence about how a clue signals its shuffle may use and still say nothing else. A word not here
+#: (a definition, a place, a person, "looks", "split") is another fact, and the clue is left to the model.
+_TALK_WORDS = frozenset("""a about age all allow allowed almost alone also an and anagram anagrams another answer
+    answer's any are arrangement as ask asks at avoid bare barely be become becomes becoming being beyond built but
+    by can candidate care carries change changed changing clear clearer clearly firmer sharper fuller clue clue's clues common contain contained
+    convention conventional could do does due early easily eight eleven else entry era exactly exchange exchanged
+    faint faintly fashioned fifteen first five fodder for form formed found four fourteen from gave general give given
+    gives giving habit hardly has have here hide hides hint hints hold holds in inclined indicate indicator
+    instead instruction into is it it's its itself join joining joins just kind lay leave leaves left let letter
+    letters light lighter lightly like link links little loose loosely looseness looser made make makes manner many mark
+    marked marking marks material mean meaning means meant measure mere merely modern modern's more much must need
+    needed new nine no not notice notices now of offers often old older on one only or order ordinary other out over
+    period plain plainer plainly plus point points puzzle puzzles quiet raw read reads rearrange rearranged rearrangement
+    rearrangements rearranges rearranging recast remade reordered result reworked rule same say saying says second
+    sense set setter setter's setters seven shape short shuffle shuffled sign signal signalled signalling signals
+    simply six slender slight slightly slim small so sole solver solver's some something sometimes speaking
+    standards stand statement still strong stronger style such supplies swap swapped swapping take taken takes tell
+    tells ten than that the them themselves then there these they thin thing this those three times to traded turn
+    turned turning turns twelve two typical unusual unusually up us use used uses usual usually very wanted was way
+    we weak were what when where which while whole whose with within word words work working works would yet
+    you""".split())
+
+_QUOTED = re.compile(r"(?<![A-Za-z])['‘\"“](.+?)['’\"”](?![A-Za-z])")
+_CAPS = re.compile(r"(?<![A-Za-z])[A-Z][A-Z.'’\-]*(?![a-z])(?:[ ,]+[A-Z][A-Z.\-]*(?![a-z]))*")
+
+#: A clause that says another word only looks like the signal stays true with no signal at all.
+_FALSE_SIGNAL = re.compile(r"\b(?:looks|sounds|seems|reads) (?:like|as)\b.*\b(?:signal|indicator|anagram word)\b.*\bbut\b",
+                           re.I)
+
+#: A clause opening like this leans on the one before it.
+_LEANS = frozenset("it its it's this that these those which so such both instead and but yet then hence thus also "
+                   "here they he she as meaning because either neither too".split())
+
+
+#: "'a' is a link word", of a word not freed: true as it stands, and says nothing of the shuffle.
+_OTHERS_LINK = re.compile(r"\s*(?:the )?['‘\"“]([\w ]+)['’\"”] (?:is|only|just)(?: (?:a|the|only|merely|just))? "
+                          r"(?:link(?:ing)?(?: word)?|links|joins|joiner)[.;:]*\s*", re.I)
+
+#: A kept clause that offers something else as the nudge to shuffle ("'Range' may also hint at arranging",
+#: "which helps the hint along"): perhaps the real signal, and either way not "no word signals it". Also a
+#: clause that leans on the signal taken out.
+_OTHER_HINT = re.compile(r"\b(?:the|that) (?:surface )?(?:hint|nudge)\b|\bhints? at (?:re)?arrang|"
+                         r"\bhints? at (?:an|the) anagram|"
+                         # "one" meaning the signal taken out: "'Dirty' looks like one", "often left one unmarked"
+                         r"\b(?:looks?|sounds?|seems?) like one\b|\bsuggests one\b|\b(?:left|leave) one\b", re.I)
+
+
+#: "made from AN APE": says what the answer is made of, in words that stand whatever the clue's own word does.
+_MADE_OF = re.compile(r"\b[Mm]ade (?:out )?(?:from|of) (?=[A-Z]+(?![a-z]))")
+
+
+def _reads(clause, freed):
+    """Whether `clause` reads the freed words as a way of saying the letters move ("'of', in the sense made from")."""
+    return bool(_SENSE_TALK.search(_MADE_OF.sub("", clause))
+                and re.search(r"(?<!\w)" + re.escape(freed) + r"(?!\w)", _MADE_OF.sub("", clause), re.I))
+
+
+def _others_link(clause, freed):
+    m = _OTHERS_LINK.fullmatch(clause)
+    return bool(m and not set(_words(m.group(1))) & set(_words(freed)))
+
+
+def _talk_about(clause, freed):
+    """Whether `clause` names the freed words as the signal, or speaks of how the shuffle is signalled."""
+    if _others_link(clause, freed):
+        return False
+    return bool(_names(clause, freed) or _SIGNAL_TALK.search(clause) or _reads(clause, freed))
+
+
+def _only_talk(clause, freed, fodder, answer):
+    """Whether `clause` says nothing but how the shuffle is signalled: its words are _TALK_WORDS, the freed
+    words, the fodder or the answer."""
+    words = [w for p in fodder for w in p["words"].split()]
+    own = {wordplay.letters(" ".join(words[i:j])) for i in range(len(words)) for j in range(i + 1, len(words) + 1)}
+    own |= {wordplay.letters(answer)}
+    allowed_quotes = (_words(freed), _words(" ".join(words)))
+    for quoted in _QUOTED.findall(clause):
+        got = _words(quoted)
+        if got not in allowed_quotes and not set(got) <= _TALK_WORDS:
+            return False
+    rest = _QUOTED.sub(" ", clause)
+    for run in _CAPS.findall(rest):
+        if wordplay.letters(run) in own:
+            rest = rest.replace(run, " ", 1)
+        elif len(wordplay.letters(run)) > 1:
+            return False
+    return all(w in _TALK_WORDS or re.fullmatch(r"19\d\ds?", w) or w == "s" for w in _words(rest))
+
+
+def _clauses(text):
+    """[(clause, the space after it)] of `text`: its sentences, cut again at ";" and ":". Nothing is cut inside
+    a quotation or after an initial."""
+    held = _QUOTED.sub(lambda m: "x" * len(m.group()), text)
+    cuts = [(m.start(), m.end()) for m in re.finditer(
+        r"(?:(?<=[;:])|(?<=[.!?])(?<![\s.][A-Z]\.)(?<!Mr\.)(?<!Dr\.)(?<!St\.)(?<!Mrs\.))\s+", held)]
+    out, start = [], 0
+    for a, b in cuts:
+        out.append((text[start:a], text[a:b]))
+        start = b
+    out.append((text[start:], ""))
+    return out
+
+
+def reword(walk, freed, fodder, answer):
+    """The walkthrough `walk` with each clause that only says how the freed words signal the shuffle taken out,
+    every other clause as it was; STANDARD_SENTENCE stands in the first one's place unless what is left says the
+    letters move. None where a clause says more than that, or what is left leans on one taken out."""
+    units = _clauses(walk)
+    gone = set()
+    for i, (clause, _) in enumerate(units):
+        if not _talk_about(clause, freed) or (_FALSE_SIGNAL.search(clause) and not _names(clause, freed)):
+            continue
+        if not _only_talk(clause, freed, fodder, answer):
+            return None
+        gone.add(i)
+    if not gone:
+        return walk     # only a remark on another word matched
+    fodder_run = re.compile(r"(?<![A-Za-z])(?:" + "|".join(re.escape(p["words"]) for p in fodder) + r")(?![A-Za-z])", re.I)
+
+    def leftover(i):
+        """Whether kept clause `i` was part of the talk taken out: it compares signals, or it is a fragment the
+        removed clause introduced, naming no fodder."""
+        clause = units[i][0]
+        return bool(_COMPARES.search(clause) or {i - 1, i + 1} & gone and _ABOUT_SETTERS.search(clause)
+                    or i - 1 in gone and units[i - 1][0].endswith(":") and not _FINITE.search(clause)
+                    and not fodder_run.search(clause))
+
+    while more := {i for i in range(len(units)) if i not in gone and leftover(i)}:
+        if not all(_only_talk(units[i][0], freed, fodder, answer) for i in more):
+            return None
+        gone |= more
+    for i, (clause, _) in enumerate(units):
+        if i in gone:
+            continue
+        # "the 'a' itself gives no letter": a remark on a word of the freed ones, whose talk is gone
+        if any(set(_words(q)) & set(_words(freed)) for q in _QUOTED.findall(clause) if len(_words(q)) == 1):
+            return None
+        if _OTHER_HINT.search(clause):
+            return None
+        first = (_words(clause) or [""])[0]
+        if i - 1 in gone and first in _LEANS or i + 1 in gone and clause.endswith(":"):
+            return None
+    kept = [c for i, (c, _) in enumerate(units) if i not in gone]
+    say = None if any(_SHUFFLED.search(c) for c in kept) else min(gone)
+    out = []
+    after = False   # the clause before this one was taken out or added
+    for i, (clause, space) in enumerate(units):
+        if i in gone:
+            if i == say:
+                out.append(STANDARD_SENTENCE)
+            after = True
+            continue
+        if clause.endswith((";", ":")) and (i + 1 in gone or i + 1 == len(units)):
+            clause = clause[:-1] + "."
+        if (after or not out or out[-1].endswith(".")) and clause[:1].islower():
+            clause = clause[0].upper() + clause[1:]
+        out.append(clause)
+        after = False
+    return " ".join(out)
+
+
+def _reworded(ann, freed, fodder, answer):
+    """(refusal, the explanation with its walkthrough and surface reworded) for a hint whose prose speaks of the
+    freed words as the signal."""
+    prose = dict(annotation.explanation(ann))
+    changed = False
+    for key in ("walkthrough", "surface"):
+        text = str(prose.get(key) or "")
+        if not text or not (_talk_about(text, freed) if key == "walkthrough" else _names(text, freed)):
+            continue
+        new = reword(text, freed, fodder, answer)
+        # a surface says what the clue seems to mean: the standard sentence is no such thing
+        if new is None or key == "surface" and STANDARD_SENTENCE in new:
+            return f"{key} says more than the signal", None
+        prose[key], changed = new, True
+    return "", prose if changed else None
 
 
 def _fodder(tree):
@@ -166,6 +362,8 @@ def mend(ann, clue, answer):
     note = str(fodder[at].get("note") or "").rstrip(" .;")
     fodder[at]["note"] = f"{note}; {NO_SIGNAL_NOTE}" if note else NO_SIGNAL_NOTE
     tree["parts"] = fodder
+    if prose := _reworded(ann, freed, fodder, answer)[1]:
+        new["explanation"] = prose
     feats = new.get("features")
     if isinstance(feats, dict) and set(_words(feats.get("misdirectedWord"))) & set(_words(freed)):
         del feats["misdirectedWord"]
@@ -215,7 +413,11 @@ def _judge(ann, clue, answer):
             return no("another word of the clue is uncovered")
     if found := signal_word(defs[0]["text"]):
         return no(f"the definition holds a possible signal ({found})")
-    if why := prose_refusal(ann, freed):
+    why, prose = _reworded(ann, freed, fodder, answer)
+    if why:
+        return no(why)
+    new = {**ann, "explanation": prose} if prose else ann
+    if why := prose_refusal(new, freed):
         return no(why)
     return "", fodder, freed
 
@@ -243,6 +445,9 @@ def mend_model(a, entry, entries, puzzle):
                  if tuple(_words(re.sub(r"#\d+$", "", k))) not in gone}
         notes.update({p["words"]: p["note"] for p in new["wordplay"]["parts"] if p.get("note")})
         out["notes"] = notes
+        for key, text in annotation.explanation(new).items():
+            if text != annotation.explanation(stored).get(key):
+                (out if key in out else out.setdefault("explanation", {}))[key] = text
         if "misdirectedWord" in out and "misdirectedWord" not in (new.get("features") or {}):
             out["misdirectedWord"] = "none"
         read = normalize(out, entry, entries)

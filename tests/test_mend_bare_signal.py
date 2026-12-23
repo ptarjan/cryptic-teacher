@@ -44,10 +44,22 @@ def left(name, clue, definition, ind, fodder, answer, **kw):
 
 check("fodder before the link is mended too",
       M.mend(stored("Burma for a dance", "dance", "for a", "Burma"), "Burma for a dance", "RUMBA"))
-left("a walkthrough quoting the freed word", "A dance from Burma", "dance", "from", "Burma", "RUMBA",
-     walk="'From' is the only anagram signal.")
-left("a walkthrough about the signal", "A dance from Burma", "dance", "from", "Burma", "RUMBA",
-     walk="The signal is very light.")
+
+
+def walked(walk):
+    got = M.mend(stored("A dance from Burma", "dance", "from", "Burma", walk=walk), "A dance from Burma", "RUMBA")
+    return got and got["explanation"]["walkthrough"]
+
+
+check("a sentence naming the freed word as the signal is replaced",
+      walked("Cuba gave the ballroom this one. 'From' is the only anagram signal.")
+      == f"Cuba gave the ballroom this one. {M.STANDARD_SENTENCE}")
+check("... and dropped where the text already says the letters move",
+      walked("BURMA is rearranged; 'from' is the only signal.") == "BURMA is rearranged.")
+left("a signal sentence carrying another fact", "A dance from Burma", "dance", "from", "Burma", "RUMBA",
+     walk="'From' is the only anagram signal, and Burma lies east of India.")
+left("another word offered as the hint", "A dance from Burma", "dance", "from", "Burma", "RUMBA",
+     walk="'From' is the only signal. 'Dance' may also hint at arranging.")
 check("a walkthrough about something else stays", M.mend(
     stored("A dance from Burma", "dance", "from", "Burma", walk="Cuba gave the ballroom this one."),
     "A dance from Burma", "RUMBA"))
@@ -69,6 +81,9 @@ a = copy.deepcopy(MODEL)
 check("a fresh annotation is mended in the model's shape", M.mend_model(a, ENTRY, [ENTRY], PUZZLE))
 check("... its wp the bare anagram, the note on its fodder, no misdirectedWord",
       a["wp"] == "ana([Burma])" and a["notes"] == {"Burma": S.NO_SIGNAL_NOTE} and a["misdirectedWord"] == "none")
+a = {**MODEL, "walkthrough": "'From' is the only anagram signal."}
+check("... a fresh walkthrough is reworded the same way",
+      M.mend_model(a, ENTRY, [ENTRY], PUZZLE) and a["walkthrough"] == M.STANDARD_SENTENCE)
 a = copy.deepcopy(MODEL)
 check("not where the profile wants a signal",
       not M.mend_model(a, ENTRY, [ENTRY], {**PUZZLE, "date": "1985-01-01"}) and a == MODEL)
