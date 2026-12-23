@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -388,10 +389,34 @@
     "enumeration": "8"
    },
    "solution": "SINISTER",
-   "annotationWithheld": {
-    "why": "'Rest is in what's left' (8): REST IS IN rearranges to the answer, defined by 'what's left', but no clue word signals the anagram",
-    "clue": "Rest is in what's left",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's left",
+      "at": 11,
+      "note": "left is the side opposite to right, not what remains"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rest is in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remainder is contained in the leftovers.",
+     "walkthrough": "'What's left' looks like leftovers, but it is the side of the body or of a shield. The clue gives no signal for the rearrangement, as often in Times puzzles of the 1950s.",
+     "definitionFit": "The Latin word for the side opposite to right survives in heraldry with that sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -825,9 +850,31 @@
     "enumeration": "12"
    },
    "solution": "TRUSTEESHIPS",
-   "annotationWithheld": {
-    "why": "'I set the spurs (anag.)' (12): the anagram of I SET THE SPURS gives the answer, but the clue has no definition",
-    "clue": "I set the spurs (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 17,
+       "note": "this is the usual short form of anagram, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I set the spurs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider gets the boots ready.",
+     "walkthrough": "The clue is only fodder and a label; nothing defines the answer, a set of offices held on behalf of others."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

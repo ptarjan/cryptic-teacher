@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -135,9 +136,30 @@
     "enumeration": "6"
    },
    "solution": "VAUNTS",
-   "annotationWithheld": {
-    "why": "'Five aunts' (6) is pure wordplay, V + AUNTS for VAUNTS, with no clue word defining the answer and no preamble to define it",
-    "clue": "Five aunts"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "aunts",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family has a large supply of female relations.",
+     "walkthrough": "Nothing in the clue defines the answer, which means boasts; the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,9 +356,45 @@
     "enumeration": "8"
    },
    "solution": "LINSTOCK",
-   "annotationWithheld": {
-    "why": "'Nothing, turns to part of the gun' (8) is pure wordplay, reversed NIL + STOCK for LINSTOCK, with no clue word defining the answer (a linstock is not part of a gun)",
-    "clue": "Nothing, turns to part of the gun"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns to",
+         "at": 9,
+         "note": "to turn is to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "part of the gun",
+       "at": 18,
+       "gives": "STOCK",
+       "note": "the stock is the wooden part of a rifle held against the shoulder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Emptiness is transformed into a component of a weapon.",
+     "walkthrough": "Nothing defines the answer, though the gun is a nod to it: it was a staff that held the match for firing a cannon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -477,9 +535,33 @@
     "enumeration": "7"
    },
    "solution": "CONNOTE",
-   "annotationWithheld": {
-    "why": "'Study paper money' (7) is pure wordplay, CON + NOTE for CONNOTE, with no clue word defining the answer",
-    "clue": "Study paper money"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or learn by heart"
+      },
+      {
+       "words": "paper money",
+       "at": 6,
+       "gives": "NOTE",
+       "note": "a note is a piece of paper currency, such as a pound or a fiver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to examine banknotes closely.",
+     "walkthrough": "Nothing in the clue defines the answer, which means to imply something beyond the literal sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
    }
   },
   {
@@ -625,9 +707,33 @@
     "enumeration": "12"
    },
    "solution": "ASTRONOMICAL",
-   "annotationWithheld": {
-    "why": "'It produces coal-tar Simon' (12) is a reverse anagram, ASTRONOMICAL rearranging to COAL-TAR SIMON, with no clue word defining the answer; the grammar's reverse() form refuses it and a cd would misstate it",
-    "clue": "It produces coal-tar Simon"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It produces",
+       "at": 0,
+       "note": "one thing produces another by being worked into it, so the letters can be remade as something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coal-tar Simon",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some process turns out a man called Simon who deals in coal-tar.",
+     "walkthrough": "Nothing defines the answer. 'It' is the answer itself, whose letters can be turned into the odd phrase that follows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "produces"
+    }
    }
   },
   {
@@ -756,8 +862,7 @@
     "definitions": [
      {
       "text": "very sticky",
-      "at": 53,
-      "note": "the clue gives an adjective phrase for a noun: the answer is a gummed strip, something very sticky"
+      "at": 53
      }
     ],
     "wordplay": {
@@ -766,7 +871,7 @@
       {
        "text": "followed",
        "at": 5,
-       "note": "to follow is to come after, so the first piece is placed behind the one it follows"
+       "note": "to follow is to come behind, so what the clue names first comes later"
       }
      ],
      "parts": [
@@ -777,15 +882,11 @@
       },
       {
        "words": "He's",
-       "at": 0,
-       "gives": "HES",
-       "note": "taken as written, without the apostrophe"
+       "at": 0
       },
       {
        "words": "I've",
-       "at": 36,
-       "gives": "IVE",
-       "note": "taken as written, without the apostrophe"
+       "at": 36
       },
       {
        "op": "anagram",
@@ -793,32 +894,28 @@
         {
          "text": "bad",
          "at": 43,
-         "note": "something bad has gone wrong, so these letters are spoilt and rearranged"
+         "note": "bad can mean spoilt or out of order, so the letters are disturbed"
         }
        ],
        "parts": [
         {
-         "words": "a",
-         "at": 41
-        },
-        {
          "words": "head",
          "at": 47,
-         "gives": "PTE",
-         "note": "pate is an old word for the head"
+         "gives": "PATE",
+         "note": "pate is an old or humorous word for the head"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A patient blames a headache on an advertisement they followed.",
-     "walkthrough": "'bad' rearranges A and PATE into TAPE. The definition describes the answer rather than naming it, as old Times clues often did.",
-     "definitionFit": "Adhesive tape is a gummed strip whose whole purpose is to cling to things."
+     "surface": "A man answers an advert while the speaker nurses a headache in a very awkward situation.",
+     "walkthrough": "'Bad' disturbs a synonym that you must find first, not letters printed in the clue. 'Very sticky' looks like an awkward spot, but it is literal.",
+     "definitionFit": "It is a strip coated with glue for sealing parcels, so it clings to whatever it touches."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "head"
+     "misdirectedWord": "sticky"
     }
    }
   },
@@ -1098,9 +1195,32 @@
     "enumeration": "4"
    },
    "solution": "UTAH",
-   "annotationWithheld": {
-    "why": "'To be found in anything but a hedge' (4) is pure wordplay, UTAH inside 'but a hedge', with no clue word defining the answer",
-    "clue": "To. be found in anything but a hedge"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To. be found in",
+       "at": 0,
+       "note": "something to be found in a phrase is sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anything but a hedge",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It hints at a thing you could come across anywhere except in a row of bushes.",
+     "walkthrough": "Nothing defines the answer, a western state of the USA. The full stop after 'To' is a printer's slip and can be ignored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hedge"
+    }
    }
   },
   {
@@ -1157,9 +1277,52 @@
     "enumeration": "8"
    },
    "solution": "STREAMER",
-   "annotationWithheld": {
-    "why": "'Rest about about the sheets' (8) is pure wordplay, anagram of REST around REAM for STREAMER, with no clue word defining the answer",
-    "clue": "Rest about about the sheets"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "pick": 2,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "pick": 1,
+         "note": "about can mean moving here and there, so the letters are stirred"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rest",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the sheets",
+       "at": 17,
+       "gives": "REAM",
+       "note": "a ream is a quantity of paper, traditionally 480 or 500 sheets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to lounge around in bed.",
+     "walkthrough": "The doubled 'about' does two different jobs, and the sheets are paper, not bed linen. Nothing defines the answer, a long narrow flag or ribbon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sheets"
+    }
    }
   },
   {
