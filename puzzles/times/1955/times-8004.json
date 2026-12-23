@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -358,9 +359,32 @@
     "enumeration": "5"
    },
    "solution": "SHRED",
-   "annotationWithheld": {
-    "why": "'Keep quiet, a leftist' (5): SH (keep quiet) + RED (leftist) gives SHRED, but no clue word is left to define a shred, so the wordplay has no definition",
-    "clue": "Keep quiet, a leftist ."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Keep quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to tell someone to be silent"
+      },
+      {
+       "words": "a leftist",
+       "at": 12,
+       "gives": "RED",
+       "note": "a red is a communist or socialist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-winger is told to hold their tongue.",
+     "walkthrough": "Old Times clues sometimes give wordplay alone: no word here defines the answer, a torn scrap."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -611,13 +635,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "Peace, viper ! 1 extract from it",
+    "text": "Peace, viper! I extract from it",
     "enumeration": "10"
    },
    "solution": "APPERCEIVE",
-   "annotationWithheld": {
-    "why": "'Peace, viper! I extract from it' (10): APPERCEIVE is an anagram of PEACE VIPER, but no clue word defines the answer; 'I extract from it' only tells the solver to rearrange",
-    "clue": "Peace, viper ! 1 extract from it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "I extract from it",
+       "at": 14,
+       "note": "extracting something from the words means getting a new word out of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peace, viper",
+       "at": 0,
+       "note": "these two words supply the ten letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calms a snake before drawing out its venom.",
+     "walkthrough": "The clue is wordplay alone, with no definition: the answer is a psychologist's verb, to take in a new idea by linking it to what one already knows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "extract"
+    }
    }
   },
   {
@@ -799,10 +848,32 @@
     "enumeration": "7"
    },
    "solution": "NOMINAL",
-   "annotationWithheld": {
-    "why": "'Lion-man, but in name only' (7): NOMINAL is an anagram of LION-MAN defined by 'in name only', but no clue word signals the anagram, so the wordplay has no indicator",
-    "clue": "Lion-man, but in name only",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in name only",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lion-man",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A so-called lion-man turns out to have nothing of the beast but the title.",
+     "walkthrough": "'Lion-man' suggests a circus act or a tamer; it is there only for its letters.",
+     "definitionFit": "A leader who holds the title but has no real power is one like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lion-man"
+    }
    }
   },
   {
