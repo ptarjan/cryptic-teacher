@@ -6,6 +6,7 @@
 # loop's either way.
 #
 #     python3 tests/test_parallel.py
+import gc
 import os
 
 import _path  # puts tools/ on sys.path
@@ -65,6 +66,10 @@ for name, fn, want in (("a refusal", refuse, "SystemExit no paper may be named")
     check(f"aside passes on {name}", want, got)
 os.environ["CT_JOBS"] = "1"
 check("one core: aside runs in this process", os.getpid(), par.aside(os.getpid)())
+gc.disable()  # as fetch_puzzle.reindex runs: a serial map must still free its garbage
+check("one core: the collector is on while items are made", [True] * 3, par.pmap(lambda x: gc.isenabled(), range(3)))
+check("and off again after, as the caller had it", False, gc.isenabled())
+gc.enable()
 del os.environ["CT_JOBS"]
 
 if fails:
