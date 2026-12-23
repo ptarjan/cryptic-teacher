@@ -19,6 +19,7 @@ from pathlib import Path
 os.environ["CT_JOBS"] = "1"
 os.chdir(Path(__file__).resolve().parent.parent)
 import _path  # puts tools/ on sys.path
+import blog_store
 import budget
 import code_reach
 import fetch_puzzle
@@ -54,6 +55,16 @@ for p in real:
     check(f"{p.stem}: the raw file states the facts its view does",
           showcase.printed_facts(fetch_puzzle.read_puzzle_file(p)),
           showcase.printed_facts(fetch_puzzle.read_puzzle_view(p)))
+# --- the cover reads the posts of the puzzles it is asked about, and of no other ---
+lexicon = json.loads(indicator_cover.INDICATORS.read_text(encoding="utf-8"))
+posts = {pid: blog_store.row_of_id(pid) for pid in IDS}
+opened, read_post = [], blog_store.read
+blog_store.read = lambda path: opened.append(path.stem) or read_post(path)
+check("a post's pairs are those its clues' indicators give", indicator_cover.blog_pairs(lexicon, [*IDS, "none-1"]),
+      {pid: got for pid, post in posts.items() if post and (got := set().union(
+          *(indicator_cover.entry_pairs(lexicon, f.get("indicators")) for f in post["entries"].values())))})
+check("and no other post is opened", sorted(opened), sorted(pid for pid, post in posts.items() if post))
+blog_store.read = read_post
 tmp = Path(tempfile.mkdtemp())
 atexit.register(shutil.rmtree, tmp, True)
 puzzle_paths.PUZZLE_DIR = tmp / "puzzles"

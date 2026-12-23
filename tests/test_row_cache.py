@@ -169,6 +169,7 @@ code_reach.key = lambda *a, **k: "paced code"
 row_cache.BATCH, row_cache.FIRST_BATCH = 1024, 1
 _os.environ["CT_DEADLINE"] = str(now[0] + 0.8)
 parsed.clear()
+nearly, row_cache.NEARLY_DONE_S = row_cache.NEARLY_DONE_S, 0
 
 
 def slow(p):
@@ -183,6 +184,13 @@ except budget.Stopped as e:
     stopped = e.code
 check("under a deadline the batches are cut to the time left at the pace measured",
       (stopped, len(parsed)), (0, 2))
+# With only seconds of work left the map ends it, though the deadline has passed.
+row_cache.NEARLY_DONE_S = nearly
+code_reach.key = lambda *a, **k: "nearly done code"
+_os.environ["CT_DEADLINE"] = str(now[0] - 5)
+parsed.clear()
+check("past the deadline a map seconds from its last row makes it",
+      (row_cache.cached_map("row_cache", slow, files, deps=deps), len(parsed)), ([parse(p) for p in files], 3))
 check("batch_size: the rows the time left holds, at least one, at most BATCH",
       [row_cache.batch_size(10, 0.5), row_cache.batch_size(-3, 0.5), row_cache.batch_size(1e9, 0.001),
        row_cache.batch_size(5, 0)], [20, 1, 1024, 1024])

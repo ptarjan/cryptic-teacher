@@ -4123,7 +4123,8 @@ def memo_gate(clue_cutoff, ids):
     burn reran the gate over ~31k puzzles (git ls-files, row-cache scan) for
     a handful of commits. State in ~/.cache, keyed on git HEAD and the gate's
     code/data stamp; a full pass every GATE_MEMO_SECS. Flagged ids are always
-    gated again (the gate's own side effects, once per reading, stay its)."""
+    gated again (the gate's own side effects, once per reading, stay its).
+    What passed stays on record whether or not `ids` names it."""
     state = Path.home() / ".cache" / "ct-gate-clean.json"
     tree = Path(INDEX).parent
     head = (_git(tree, "rev-parse", "HEAD") or b"").decode().strip()
@@ -4146,7 +4147,7 @@ def memo_gate(clue_cutoff, ids):
     try:
         state.parent.mkdir(parents=True, exist_ok=True)
         state.write_text(json.dumps({"head": head, "stamp": stamp, "at": began,
-                                     "clean": keep}), encoding="utf-8")
+                                     "clean": sorted((clean - set(flagged)).union(keep))}), encoding="utf-8")
     except OSError:
         pass
     return flagged
@@ -4230,7 +4231,7 @@ def print_backlog(annotate_blocked, solve_blocked):
     # A cold clue_cutoff row cache (new code, a grown queue) is ~31k puzzle
     # reads: best_effort stores the rows made and goes on with only the
     # reread_unfixable holds, the next re-plan finishing the rest.
-    ids = sorted(queued)
+    ids = sorted(queued - known)  # one the queue holds already passed as it joined
     cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids),
                       clue_cutoff.held_only(ids), 0.5)
     # "*": no re-read can mend the puzzle, whichever clue is in doubt

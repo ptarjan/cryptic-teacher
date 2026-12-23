@@ -63,6 +63,10 @@ FIRST_BATCH = 64
 #: check failed, a runner died) keeps what it made, so the next run starts where it stopped, not at nothing.
 COLD_MISSING = 8192
 COLD_BATCH = 8192
+#: A map this many seconds from its last row, at the pace measured, makes it though its deadline has passed:
+#: the caller of one that stops goes without its whole answer. A burn re-plan lost its showcase to 248 rows
+#: of 104,885, about 2 s of work (12-23).
+NEARLY_DONE_S = 10
 
 
 def batch_size(left, per_row):
@@ -686,13 +690,16 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
                 if len(miss) > FIRST_BATCH:  # a few rows made in one batch need no progress line
                     print(f"row cache for {ns}: made {done} of {len(miss)} missing rows, peak RSS "
                           f"{_peak_mb()}MB", file=sys.stderr, flush=True)
-                if done < len(miss) and budget.spent() and not (stale_ok and done >= fresh_from):
+                rest_s = (len(miss) - done) * spent_s / done
+                finish = bool(budget.deadline()) and rest_s <= NEARLY_DONE_S
+                if done < len(miss) and budget.spent() and not finish and not (stale_ok and done >= fresh_from):
                     conn.close()
                     budget.stop(f"row cache for {name}.{fn.__name__}: made {done} of {len(miss)} missing rows"
                                 f" ({len(paths) - len(miss)} were stored); the rest next run")
                 # A lazy map with no deadline still goes a batch at a time, each
                 # packed as it is made, never every made row held whole.
-                n = (BATCH if lazy else COLD_BATCH) if budget.deadline() is None else batch_size(budget.left(), spent_s / done)
+                n = ((BATCH if lazy else COLD_BATCH) if budget.deadline() is None
+                     else batch_size(max(budget.left(), NEARLY_DONE_S if finish else 0), spent_s / done))
     marks.append(("make", time.monotonic()))
     marker = None if stale_ok or not KEEP_NEWEST else f"C:{ns}:{','.join(sorted(roots))}"
     try:

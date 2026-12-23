@@ -16,15 +16,13 @@ order. Everything after the cover keeps the order it arrived in.
 Recomputed from the puzzle files on every call, so a pair stops counting the
 moment any annotation on disk links it.
 """
-import hashlib
 import heapq
 import json
-import os
-import tempfile
 from pathlib import Path
 
 import blog_store
 import indicator_keys
+import puzzle_paths
 import puzzle_schema
 from annotation import OP_TYPE, _walk, definition_indicator_type
 from fetch_puzzle import puzzle_files
@@ -75,35 +73,21 @@ def linked_pairs(lex, skip=frozenset()):
     return entry_pairs(lex, [{"for": t, "text": phrase} for t, phrase in found])
 
 
-#: blog_pairs' scan of every post, which takes seconds the burn pays each wave;
-#: reused while the blog facts, the lexicon and the matching code it was taken under stand.
-BLOG_CACHE = (Path(tempfile.gettempdir())
-              / f"ct-indicator-cover-blog-{hashlib.sha1(str(ROOT).encode()).hexdigest()[:8]}.json")
-
-
 def blog_pairs(lex, wanted):
-    """{puzzle id: (type, key) pairs its blog facts give} for the puzzles in `wanted`."""
-    stamp = [hashlib.sha1(json.dumps(lex, sort_keys=True).encode()
-                          + Path(indicator_keys.__file__).read_bytes()).hexdigest()] \
-        + [hashlib.sha1(repr(blog_store.stamps()).encode()).hexdigest()]
-    try:
-        cached = json.loads(BLOG_CACHE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        cached = {}
-    if cached.get("stamp") != stamp:
-        every = {}
-        for pid, post in blog_store.rows():
-            got = set()
-            for facts in (post.get("entries") or {}).values():
-                got |= entry_pairs(lex, facts.get("indicators"))
-            if got:
-                every[pid] = sorted(got)
-        cached = {"stamp": stamp, "pairs": every}
-        tmp = BLOG_CACHE.with_suffix(f".{os.getpid()}")
-        tmp.write_text(json.dumps(cached), encoding="utf-8")
-        os.replace(tmp, BLOG_CACHE)
-    pairs = cached["pairs"]
-    return {pid: {tuple(p) for p in pairs[pid]} for pid in wanted if pid in pairs}
+    """{puzzle id: (type, key) pairs its blog facts give} for the puzzles in `wanted`. Theirs are the
+    only posts read: reading every one, after any had moved, was two minutes of a re-plan's ten (12-23)."""
+    out = {}
+    for pid in wanted:
+        filed = puzzle_paths.find_listed(pid)
+        post = blog_store.sidecar_of(filed) if filed else None
+        if post is None or not post.exists():
+            continue
+        got = set()
+        for facts in (blog_store.read(post).get("entries") or {}).values():
+            got |= entry_pairs(lex, facts.get("indicators"))
+        if got:
+            out[pid] = got
+    return out
 
 
 def cover(queue, pairs_of, weight):
@@ -151,6 +135,7 @@ def plan(queue, pinned=()):
     lex = json.loads(INDICATORS.read_text(encoding="utf-8"))
     linked = linked_pairs(lex, skip=set(queue))
     weight = {(t, k): n for t, d in lex.items() for k, n in d.items() if (t, k) not in linked}
-    pairs_of = blog_pairs(lex, set(queue))
+    # with every indicator linked no puzzle has one to reach, and no post is read
+    pairs_of = blog_pairs(lex, set(queue)) if weight else {}
     ordered, picks = order(queue, pairs_of, weight, pinned)
     return ordered, picks, weight
