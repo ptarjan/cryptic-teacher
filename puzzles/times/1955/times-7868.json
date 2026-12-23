@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "Something broiling is scorching, as hot as a grill, so it is thoroughly heated."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Lubrication"
     }
@@ -102,7 +102,6 @@
      "definitionFit": "To bewilder someone is to put them into a dazed, trance-like state, as hypnosis does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Nine"
@@ -118,14 +117,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "A tenor-eid style",
+    "text": "A tenor — old style",
     "enumeration": "6"
    },
    "solution": "ORNATE",
-   "annotationWithheld": {
-    "why": "A tenor-old style (6): ORNATE is an anagram of A TENOR, but no clue word signals the rearrangement; 'old style' would have to be both the indicator and the definition",
-    "clue": "A tenor-eid style",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old style",
+      "at": 10,
+      "note": "describes the heavily decorated manner of earlier times"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A tenor",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male singer performs in the manner of days gone by.",
+     "walkthrough": "'Old style' seems to describe how the tenor sings, but it stands apart as the definition, a loose one for heavy decoration.",
+     "definitionFit": "Elaborate decoration, in buildings or prose, is thought of as belonging to an earlier age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tenor"
+    }
    }
   },
   {
@@ -164,7 +186,6 @@
      "definitionFit": "The missing word completes Gilbert's line and names a gentle song sung to send a child to sleep."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -205,7 +226,6 @@
      "definitionFit": "Read as three words the answer says 'at no time smaller', always true of anything major; as one word it means 'however'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Major"
@@ -225,9 +245,61 @@
     "enumeration": "6"
    },
    "solution": "ABATED",
-   "annotationWithheld": {
-    "why": "A bed with a sort of square centre (6): A + B(A T)ED gives the letters, 'a sort of square' being a T-square, but no clue word is left to define ABATED",
-    "clue": "A bed with a sort of square centre"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 6,
+         "note": "with shows that one piece has another as part of it"
+        },
+        {
+         "text": "centre",
+         "at": 28,
+         "note": "the centre is the middle, so this piece goes in the middle of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bed",
+         "at": 2
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 11
+          },
+          {
+           "words": "sort of square",
+           "at": 13,
+           "gives": "T",
+           "note": "a T-square is a drawing instrument shaped like the letter"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of furniture, or a flower plot, has a roughly square middle.",
+     "walkthrough": "The square is a draughtsman's tool, not a shape. No word of the clue defines the answer, which means lessened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -268,7 +340,6 @@
      "definitionFit": "A pile-up of orders or tasks still waiting to be done is the standard business sense; read as two words it is a journal of bygone days."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -310,7 +381,6 @@
      "definitionFit": "Unlawful entry needs someone's property to enter, and ground nobody owns has no owner to wrong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "No-man's-land"
@@ -367,7 +437,6 @@
      "definitionFit": "A danseuse is a female ballet dancer, what the girl Ena turns into."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "used"
     }
@@ -409,7 +478,6 @@
      "definitionFit": "The Chesterton novel's title describes a vigorously living person, which is what 'a vital' character is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -465,7 +533,6 @@
      "definitionFit": "A screen is the surface where pictures are displayed and watched."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "credit"
     }
@@ -507,7 +574,6 @@
      "definitionFit": "A regional word or expression is the kind of speech a rustic talker uses all the time."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -561,7 +627,6 @@
      "definitionFit": "A barometer marked 'set fair' forecasts settled, fine conditions."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "impressive"
     }
@@ -610,7 +675,6 @@
      "definitionFit": "Illapse is an archaic noun for a gradual gliding entry or influx."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Faulty"
     }
@@ -651,7 +715,6 @@
      "definitionFit": "Scholars of myths study tales of gods and heroes that are not historical fact."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -698,7 +761,6 @@
      "definitionFit": "The phrase means immaculate neatness, yet the same words for a bed mean a prank that leaves it unusable."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -717,9 +779,37 @@
     "enumeration": "8"
    },
    "solution": "TOGOLAND",
-   "annotationWithheld": {
-    "why": "To depart come to earth (8): TO + GO + LAND gives the letters, but no clue word is left to define TOGOLAND",
-    "clue": "To depart come to earth"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "depart",
+       "at": 3,
+       "gives": "GO",
+       "note": "to depart is to go"
+      },
+      {
+       "words": "come to earth",
+       "at": 10,
+       "gives": "LAND",
+       "note": "to come to earth from the air is to land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flight has to take off and then touch down again.",
+     "walkthrough": "No word of the clue defines the answer, a former West African territory, once a German colony and later split between Britain and France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -757,7 +847,6 @@
      "definitionFit": "A preventive treatment guards against illness before it starts, rather than curing it afterwards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -800,7 +889,6 @@
      "definitionFit": "A village or tribal chief is the man who gives orders, the boss."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "ring-side"
@@ -843,7 +931,6 @@
      "definitionFit": "To live in a place is to occupy it as a resident, the verb's plain sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Livers-in"
@@ -863,10 +950,33 @@
     "enumeration": "6"
    },
    "solution": "CARETS",
-   "annotationWithheld": {
-    "why": "A crest indicating omissions (6): CARETS is an anagram of A CREST, but no clue word signals the rearrangement; 'indicating' would have to be both indicator and part of the definition",
-    "clue": "A crest indicating omissions",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indicating omissions",
+      "at": 8,
+      "note": "describes what the marks do, and the marks themselves are wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A crest",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coat of arms shows that something has been left out.",
+     "walkthrough": "'Crest' suggests heraldry, but the omissions are words missing from a line of writing, marked by a proofreader.",
+     "definitionFit": "Proofreaders write these little arrowhead marks where something has been left out of a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crest"
+    }
    }
   },
   {
@@ -905,7 +1015,6 @@
      "definitionFit": "It is a common English girl's name, which also reads as 'Ali's son'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -957,7 +1066,6 @@
      "definitionFit": "Dried gourd sponges on long handles are used to scrub and scratch the back in the bath."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fool"
     }
@@ -998,7 +1106,6 @@
      "definitionFit": "Tradition names Abraham's son by Hagar as the ancestor of the Arab peoples."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1039,7 +1146,6 @@
      "definitionFit": "Blood's liquid component flows through the veins and round the circulatory system."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "vein"
@@ -1114,7 +1220,6 @@
      "definitionFit": "A timbrel is an ancient hand drum or tambourine, so these are old percussion instruments."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "umbrella"
     }
@@ -1156,7 +1261,6 @@
      "definitionFit": "Words that close on a particular letter have that as their finish, which the one-word answer also means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1194,7 +1298,6 @@
      "definitionFit": "The phrase 'smith's son' is a blacksmith's heir, and the surname belongs to the chemist James Smithson."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
