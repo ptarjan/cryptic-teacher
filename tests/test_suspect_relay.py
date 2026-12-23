@@ -17,6 +17,13 @@ def test_made_up_words_give_way():
     assert ok(new, "There's nothing intheroll to indicate a bird", ["intheroll"]) == new
 
 
+def test_sound_words_keep_their_stops():
+    # the held clue's own comma stands; only the made-up word was in doubt
+    assert ok("To have this bone treated you must, of course. lie to begin with",
+              "To have this bone treated vou must, of course, lie to", ["vou"]) == \
+        "To have this bone treated you must, of course, lie to begin with"
+
+
 def test_refused():
     # a held word a reader prints in the clue's lines ("is") is not simply lost
     assert not ok("Most of this country away from the sea", "Most of this country s awaj country is away from the sea",

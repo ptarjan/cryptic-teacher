@@ -24614,7 +24614,21 @@ def suspect_relay_ok(new, held, bad, printed, band=frozenset()):
     # a held word a letter off the laid one stands against it whether or not a reader prints it: nothing here says which is the print
     if _held_conflicts(new, kept):
         return None
-    return _held_spelling(new, kept)
+    new = _held_points(_held_spelling(new, kept), sound)
+    return None if suspect(new) or new == held else new
+
+
+def _held_points(new, sound):
+    """`new` with the held clue's stop on each word both set with a stop after it (`sound`: the held words that are not made up, in
+    order): only the made-up words were in doubt, and the readers' lines misread a comma as a full stop ("of course. lie"). A word
+    one of them sets with no stop, or with other letters or case, stays as laid."""
+    words, stop = new.split(), re.compile(r"(.*\w)([.,;:!?]+)[-\u2010-\u2015]?")
+    for tag, i1, i2, j1, _ in SequenceMatcher(None, [_squeeze(w) for w in sound], [_squeeze(w) for w in words], autojunk=False).get_opcodes():
+        for k in range(i2 - i1 if tag == "equal" else 0):
+            held, laid = stop.fullmatch(sound[i1 + k]), stop.fullmatch(words[j1 + k])
+            if held and laid and held[1] == laid[1]:
+                words[j1 + k] = held[1] + held[2]
+    return " ".join(words)
 
 
 def suspect_relaid(d, hit, puzzle):
