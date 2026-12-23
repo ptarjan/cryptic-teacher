@@ -70,8 +70,8 @@ def linked_pairs(lex, skip=frozenset()):
     `lex` a phrase stands for is looked up here, once a phrase."""
     import plan_rows
     found = set()
-    for row in plan_rows.rows([p for p in puzzle_files() if p.stem not in skip]):
-        found.update(map(tuple, row["indicators"]))
+    for said in plan_rows.indicators([p for p in puzzle_files() if p.stem not in skip]):
+        found.update(map(tuple, said))
     return entry_pairs(lex, [{"for": t, "text": phrase} for t, phrase in found])
 
 

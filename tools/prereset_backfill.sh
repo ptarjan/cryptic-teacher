@@ -1336,7 +1336,8 @@ pool_replan() {
       mapfile -t blocked < <(python3 tools/failed_inputs.py skipped annotate solve)
       plan_stage "failures on record"
       # Half of what is left at most: a slow backlog costs this re-plan its new ids, never the order.
-      timeout -k 5 $(( $(plan_left) / 2 + 1 )) python3 tools/prereset_plan.py --backlog \
+      printf '%s\n' "${!held[@]}" >"$f.held"
+      CT_PLAN_QUEUED="$f.held" timeout -k 5 $(( $(plan_left) / 2 + 1 )) python3 tools/prereset_plan.py --backlog \
         "${blocked[0]:-}" "${blocked[1]:-}" >"$f.back" 2>/dev/null
       why=$?
       [ "$why" = 0 ] || echo "re-plan: the backlog read exited $why, so no new id joins this time" >&2
@@ -1434,7 +1435,7 @@ pool_replan() {
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded, the queue keeps its order: $why ---"
     fi
   fi
-  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.early" "$f.early.tmp"
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.held" "$f.early" "$f.early.tmp"
   POOL_PLAN_BUSY=""
 }
 # The held ids leave the queue in one go when the hold or its release list changes (owner 12-10: the

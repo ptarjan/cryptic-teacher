@@ -3140,6 +3140,13 @@ def unsolved_copies_self_test():
         print(f"FAIL without_copies = {got} (want {want}): a copy of a held puzzle is paid "
               "for and refused, or two unsolved copies skip each other", file=sys.stderr)
         return 1
+    opened = []
+    got = sorted(p["id"] for p in without_copies(todo, rows, index, lambda pid: opened.append(pid) or read(pid),
+                                                 known={"book-11", "book-30"}))
+    if got != ["book-10", "book-11", "book-21", "book-30", "book-40"] or {"book-11", "book-30"} & set(opened):
+        print(f"FAIL without_copies with two ids queued already = {got}, opened {opened}: neither is opened "
+              "or judged again, and the rest are judged as before", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -3433,7 +3440,7 @@ BY_DEMAND = ["everyman", "indysunday", "quiptic", "cryptic", "independent"]
 LAST = ["canberra"]
 
 
-def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
+def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset()):
     """The burn's queue: every un-annotated row, round-robin across the series,
     newest first inside each one.
 
@@ -3462,7 +3469,8 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
     yet dated off its neighbours holds neither, so puzzle_day() makes the key a
     day; undated sorts last inside its lane and never raises. only, when given,
     narrows the queue to those series keys. With the clue `index`, a row to be
-    solved cold whose clues are a held puzzle's is left out (without_copies)."""
+    solved cold whose clues are a held puzzle's is left out (without_copies),
+    but one of `known` (queued_already()), judged when it was queued."""
     from fetch_puzzle import cold_solvable
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
     todo = [p for p in rows
@@ -3474,7 +3482,7 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None):
             and (not only or p["series"] in only)]
     import puzzle_paths
     with puzzle_paths.listed_once():   # it reads each cold solve's file: one listing a series, not one an id
-        todo = without_copies(todo, rows, index)
+        todo = without_copies(todo, rows, index, known=known)
     todo = without_reprint_twins(todo)
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
 
@@ -3496,7 +3504,7 @@ def queued_now(rows, held_out=None, held=None):
                    os.environ.get("CT_SERIES", "").split())
 
 
-def without_copies(todo, rows, index=None, read=None):
+def without_copies(todo, rows, index=None, read=None, known=frozenset()):
     """`todo` less the puzzles of puzzles/ whose cold solve would be paid for and
     then refused: they have no answers and their clues are a held puzzle's
     (clues_only.copy_of, as clues_only_rows leaves out a clues-only record).
@@ -3507,7 +3515,7 @@ def without_copies(todo, rows, index=None, read=None):
     fetch_puzzle.unsolved_book_yields lets give way; then the smaller id): of two
     unsolved copies one is solved, the other then refused as the copy. A match
     that is unsolved and not queued (blocked, unreadable) holds no original.
-    No `index`, no check. `read(id)` is the puzzle of an id, None where it has
+    No `index`, no check, nor of an id in `known`. `read(id)` is the puzzle of an id, None where it has
     no file (a clues-only row, already judged by clues_only_rows)."""
     if index is None:
         return todo
@@ -3518,7 +3526,7 @@ def without_copies(todo, rows, index=None, read=None):
     kept = []
     for p in todo:
         pid = p["id"]
-        puzzle = read(pid) if pid in cold else None
+        puzzle = read(pid) if pid in cold and pid not in known else None
         if puzzle is None:
             kept.append(p)
             continue
@@ -3637,7 +3645,16 @@ def clue_doubts_self_test():
     return bad
 
 
-def redo_apart(requests, rows, lights=misread_lights):
+def queued_already():
+    """The ids of $CT_PLAN_QUEUED (a file, one a line): what the burn's queue holds or runs already. A
+    re-plan's --backlog only adds to that queue, so what it would say of these is thrown away, and the
+    stages that open each puzzle's file leave them out: ~9,700 of them, minutes of a loaded machine
+    (12-23). Empty at a burn's start, when all are judged."""
+    path = os.environ.get("CT_PLAN_QUEUED")
+    return frozenset(Path(path).read_text(encoding="utf-8").split()) if path else frozenset()
+
+
+def redo_apart(requests, rows, lights=misread_lights, known=frozenset()):
     """The redo and partly hinted puzzles that need not wait for a re-read of their scan: a redo writes only the clues
     it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
     clue of the puzzle is. A re-read asked for any other reason (`requests`) may be about any clue,
@@ -3646,7 +3663,7 @@ def redo_apart(requests, rows, lights=misread_lights):
     Of the requested puzzles only those `rows` (fresh_rows) has a clue to hint in are read: backlog() takes a fully
     hinted puzzle off the redo list alone (reannotate_tier), whose puzzles are all read here, so no answer about
     another one changes the queue. Reading every one asked for was ~25,000 files that cannot be queued, minutes
-    of a re-plan on a busy disk (12-23: each re-plan ran out its limit)."""
+    of a re-plan on a busy disk (12-23: each re-plan ran out its limit). Nor is one of `known` (queued_already())."""
     import annotate_check
     import puzzle_paths
     import shape_queue
@@ -3657,7 +3674,7 @@ def redo_apart(requests, rows, lights=misread_lights):
     # is looked at as well. One with no hint at all is "None: the run takes the whole puzzle" below.
     owing = {r["id"] for r in rows if not r["annotated"]}
     with puzzle_paths.listed_once():   # each series listed once, not its year folders stat'd again an id
-        for pid in (shape_queue.puzzle_ids() | ({r["id"] for r in requests} & owing)) - held:
+        for pid in (shape_queue.puzzle_ids() | ({r["id"] for r in requests} & owing)) - held - known:
             try:
                 puzzle = json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
                 due = annotate_check.to_write(puzzle, None)
@@ -4164,7 +4181,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     rows = fresh_rows(index["puzzles"])
     del index  # ~130 MB of objects, not needed again
     _progress(f"{len(rows)} rows, those written since the index re-read", began)
-    apart = redo_apart(requests, rows)
+    known = queued_already()
+    apart = redo_apart(requests, rows, known=known)
     doubts = clue_doubts(requests, rows)
     rereads = {r["id"] for r in requests} - apart - doubts
     if requests:
@@ -4198,7 +4216,7 @@ def print_backlog(annotate_blocked, solve_blocked):
         print(f"  {len(by_hand)} puzzles wait for a hand correction of their clues, left out", file=sys.stderr)
     rereads = (rereads - free) | cold | by_hand
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
-                   os.environ.get("CT_SERIES", "").split(), index=held_index)
+                   os.environ.get("CT_SERIES", "").split(), index=held_index, known=known)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
     for p in todo[:5]:
         when = (f"{p['year']:<10}" if "year" in p
@@ -4735,16 +4753,22 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     return queue, pinned, stages
 
 
+#: The seconds best_effort always gives. The puzzles filed or repaired in the last hour are a few hundred
+#: rows, seconds to make; with the soft deadline just past, 223 of 104,885 missing cost a re-plan its whole
+#: showcase (12-23). The kill is minutes after the deadline, and an order is in hand by then (_early).
+LEAST_EFFORT = 40
+
+
 def best_effort(what, fn, empty, share):
     """fn(), or `empty` when its row cache is too cold to fill within `share`
-    of the time left to CT_DEADLINE (tools/budget.py): the re-plan then goes
-    without it, and the rows made are stored, so a later re-plan has them.
+    of the time left to CT_DEADLINE (tools/budget.py), or LEAST_EFFORT seconds
+    where that is more: the re-plan then goes without it, and the rows made are stored, so a later re-plan has them.
     The head of the queue (lockout pins, the partly hinted, the small series)
     is read off the index alone, so a cold cache never holds it back."""
     import budget
     whole, left = os.environ.get("CT_DEADLINE"), budget.left()
     if left is not None:
-        os.environ["CT_DEADLINE"] = str(time.time() + max(left, 0) * share)
+        os.environ["CT_DEADLINE"] = str(time.time() + max(left * share, LEAST_EFFORT))
     try:
         return fn()
     except budget.Stopped:
@@ -4766,8 +4790,9 @@ def cover_first(pinned):
     indicator cover behind its pins: exactly the ids given, which is what
     pool_replan checks before taking the order. /showcase/'s wanted and the
     cover are best_effort(): each gets a share of the time to CT_DEADLINE.
-    The order as it stands before the cover is written to $CT_PLAN_EARLY
-    (_early): a planner stopped at the limit then leaves an order to take.
+    Both read rows of the whole corpus, so the order is written to
+    $CT_PLAN_EARLY (_early) before the first and again before the second: a
+    planner stopped at the limit then leaves an order to take.
     The summary goes to stderr, which is the burn's log."""
     import indicator_cover
     from solutions_wanted import mostly_ids
@@ -4777,15 +4802,19 @@ def cover_first(pinned):
     rows = fresh_rows(index_rows())
     from fetch_puzzle import clue_index
     rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
-    wanted = best_effort("showcase", showcase_wanted, set(), 0.4)
     given = list(dict.fromkeys(sys.stdin.read().split()))
     if not given:
         print("cover-first: no ids on stdin: no plan", file=sys.stderr)
         return 3
-    queue, pinned, n = head_of_queue(given, pinned, rows,
-                                     wanted, tagged_puzzles(), small, requested(rows), finish,
-                                     tried_before(), best_effort("reread pending", reread_pending, set(), 0.4),
-                                     mostly_ids())
+    tagged, asked, tried, mostly = tagged_puzzles(), requested(rows), tried_before(), mostly_ids()
+    pending = best_effort("reread pending", reread_pending, set(), 0.4)
+
+    def lead(wanted):
+        return head_of_queue(given, pinned, rows, wanted, tagged, small, asked, finish, tried, pending, mostly)
+    first = lead(())
+    _early(all_given(given, indicator_cover.order(first[0], {}, {}, first[1])[0]))
+    wanted = best_effort("showcase", showcase_wanted, set(), 0.4)
+    queue, pinned, n = lead(wanted) if wanted else first
     print(f"requested: {n[5]} queued puzzles on tools/data/burn_requests.json go first"
           + (f" ({', '.join(pinned[cut:cut + n[5]])})" if n[5] else ""), file=sys.stderr)
     print(f"redo: {n[8]} queued hinted puzzles with a live shape-list row go next "
@@ -5019,8 +5048,8 @@ def main():
         if "--waiting" not in sys.argv:
             prune_redo_list()
         # ... and holds the redo list as it then is: it is asked after each queued puzzle, and each
-        # ask stats every shard (249: over two minutes of a re-plan's ten, 12-23).
-        with shape_queue.steady():
+        # ask stats every shard (249: over two minutes of a re-plan's ten, 12-23). So with the folders.
+        with shape_queue.steady(), puzzle_paths.listed_once():
             return plan_command()
     if "--cold-held-many" in sys.argv:  # ids on stdin -> those the burn starts no cold solve of now
         for pid in cold_held_many(sys.stdin.read().split()):

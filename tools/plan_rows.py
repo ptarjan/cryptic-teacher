@@ -1,6 +1,7 @@
 """What the burn's re-plan reads off each puzzle file, one stored row a file.
 
-    rows = plan_rows.rows(paths)   # [{"facts": ..., "indicators": ...}], in the order of `paths`
+    rows = plan_rows.rows(paths)         # [{"facts": ..., "indicators": ...}], in the order of `paths`
+    said = plan_rows.indicators(paths)   # their "indicators" alone
 
 The re-plan asks two questions of the whole corpus: which puzzles /showcase/ would pick
 (showcase.corpus_facts) and which indicators an annotation already links
@@ -17,6 +18,7 @@ A re-plan that runs out of time keeps the rows it made (tools/row_cache.py), and
 from them.
 """
 import indicator_cover
+import puzzle_paths
 import puzzle_tags
 import showcase
 from fetch_puzzle import read_puzzle_file
@@ -34,4 +36,22 @@ def plan_row_deps(path, row):
 
 def rows(paths):
     import row_cache
-    return row_cache.cached_map("plan_rows", plan_row, paths, deps=plan_row_deps)
+    got = row_cache.cached_map("plan_rows", plan_row, paths, deps=plan_row_deps)
+    _indicators().update((p, r["indicators"]) for p, r in zip(paths, got))
+    return got
+
+
+def _indicators():
+    """{path: its row's indicators} of the rows this plan has read, while it holds the corpus as it
+    listed it (puzzle_paths.hold_snapshot); a dict nobody keeps otherwise. The indicators alone: the
+    facts of 105k puzzles are hundreds of megabytes."""
+    return puzzle_paths.snapshot("plan_rows indicators", dict)
+
+
+def indicators(paths):
+    """Each path's "indicators", in the order of `paths`. A row a plan has read already is not read
+    again: 86 MB off a busy disk was a minute of a re-plan's ten (12-23)."""
+    said = _indicators()
+    rest = [p for p in paths if p not in said]
+    more = dict(zip(rest, (r["indicators"] for r in rows(rest)))) if rest else {}
+    return [said[p] if p in said else more[p] for p in paths]

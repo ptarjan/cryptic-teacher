@@ -189,6 +189,16 @@ check("a fully hinted puzzle off the redo list is not judged", set(), apart("4-a
 check("nor its file opened", [], opened)
 apart("4-across")
 check("a partly hinted one's is", [pid], opened)
+# What the burn's queue holds already is not judged again: a re-plan only adds to it (12-23).
+opened.clear()
+queued = tmp / "queued"
+queued.write_text(f"other-1\n{pid}\n")
+os.environ["CT_PLAN_QUEUED"] = str(queued)
+check("the ids queued already are read off their file", {"other-1", pid}, P.queued_already())
+del os.environ["CT_PLAN_QUEUED"]
+check("none at a burn's start", set(), P.queued_already())
+P.redo_apart([{"id": pid, "why": ["printedClue"]}], [{"id": pid, "annotated": False}], known={pid})
+check("and a queued puzzle's file is not opened again", [], opened)
 AC.to_write = lambda p, before: None
 check("a puzzle with no hint yet takes the whole run and waits", set(),
       P.redo_apart([{"id": pid, "why": ["printedClue"]}], [{"id": pid, "annotated": False}], lambda p: {"1-across"}))

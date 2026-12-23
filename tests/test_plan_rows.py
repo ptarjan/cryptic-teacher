@@ -8,6 +8,7 @@
 # read were voided daily: by any hint rule, by the solvers' picks and by the clue counts in indicators.json.
 # A scratch corpus of real puzzles is mapped here, counting the files read. The store is scratch.
 import atexit
+import io
 import json
 import os
 import shutil
@@ -23,6 +24,7 @@ import code_reach
 import fetch_puzzle
 import indicator_cover
 import plan_rows
+import prereset_plan
 import puzzle_paths
 import puzzle_schema
 import puzzle_tags
@@ -134,6 +136,17 @@ try:
     check("(which does not link the word gone)", (gone_type, gone_key) in again, False)
     check("a queued puzzle's indicators are left out", indicator_cover.linked_pairs(lex, set(IDS[1:])),
           linked_directly(lex, files[:1]))
+
+    # --- within one plan a row read for the showcase is not read from the store again for the cover ---
+    asked, cached_map = [], row_cache.cached_map
+    row_cache.cached_map = lambda name, fn, paths, **kw: asked.append(len(paths)) or cached_map(name, fn, paths, **kw)
+    with puzzle_paths.holding():
+        plan_rows.rows(files[:3])
+        check("the cover's pairs are the same off the rows a plan has read", indicator_cover.linked_pairs(lex), linked)
+    check("which reads the one row it had not", asked, [3, 1])
+    indicator_cover.linked_pairs(lex)
+    check("and nothing is held once the plan is over", asked, [3, 1, len(files)])
+    row_cache.cached_map = cached_map
 finally:
     puzzle_paths.puzzle_files = indicator_cover.puzzle_files = all_files
 
@@ -157,6 +170,43 @@ key = code_reach.key
 code_reach.key = lambda *a, **k: "other code"
 check("a change to the row's own code has every row made again", run()[1], sorted(IDS))
 code_reach.key = key
+
+# --- a planner killed while it reads the corpus has left an order ---
+index_rows = [{"id": f"cryptic-{n}", "series": "cryptic", "date": f"2020-01-{n:02}", "hasSolutions": True}
+              for n in range(1, 6)]
+early, given = tmp / "early", [r["id"] for r in index_rows]
+stubs = {"index_rows": lambda *a: index_rows, "fresh_rows": lambda rows: rows, "clues_only_rows": lambda *a, **k: [],
+         "small_series": list, "finish_off_series": list, "tagged_puzzles": dict, "tried_before": set,
+         "requested": lambda rows: ["cryptic-2"], "reread_pending": set}
+
+
+class Killed(Exception):
+    pass
+
+
+def killed():
+    raise Killed(early.read_text(encoding="utf-8").split())
+
+
+held = {name: getattr(prereset_plan, name) for name in (*stubs, "showcase_wanted")}
+stdin, clue_index = sys.stdin, fetch_puzzle.clue_index
+os.environ["CT_PLAN_EARLY"] = str(early)
+fetch_puzzle.clue_index = dict
+try:
+    for name, stub in {**stubs, "showcase_wanted": killed}.items():
+        setattr(prereset_plan, name, stub)
+    sys.stdin = io.StringIO("\n".join(given))
+    prereset_plan.cover_first(["cryptic-1"])
+    left = None
+except Killed as err:
+    left = err.args[0]
+finally:
+    sys.stdin, fetch_puzzle.clue_index = stdin, clue_index
+    del os.environ["CT_PLAN_EARLY"]
+    for name, was in held.items():
+        setattr(prereset_plan, name, was)
+check("the order left before the rows are read holds every id once", sorted(left or []), sorted(given))
+check("with the cut-offs first, then the hand requests", (left or [])[:2], ["cryptic-1", "cryptic-2"])
 
 if fails:
     sys.exit("test_plan_rows FAILED:\n  " + "\n  ".join(fails))
