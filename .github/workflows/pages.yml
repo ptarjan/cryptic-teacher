@@ -632,7 +632,7 @@ jobs:
   # fetcher, a test or a doc stays incremental; an edit to a rule, a table or
   # this workflow's check jobs does not. That, no base to diff against, a manual
   # run or the nightly schedule: the full check, spread across the runner's
-  # cores and, in the annotate job, across 12 runners.
+  # cores and, in the annotate job, across 40 short shards.
   #
   # The checkout fetches no file contents up front (blob:none); the folders of
   # the puzzles a run checks are added after the diff.
@@ -709,7 +709,7 @@ jobs:
             echo "no puzzle changed since the last deploy"
           fi
 
-  # A full check's twelfths, one runner each. Every puzzle is checked by exactly
+  # A full check's fortieths, six at a time. Every puzzle is checked by exactly
   # one shard (`--shard i/n`: the puzzles whose id hashes to i of n) and the
   # backlog ratchet is per puzzle, so each shard enforces its own slice. Skipped
   # unless validate chose the full check. The jobs API names the copies
@@ -728,12 +728,12 @@ jobs:
     strategy:
       fail-fast: false
       # Many short shards, few at a time: GitHub gives the account 20 runners at once, and the next push's
-      # tests wait for one of these to end. Twelve shards, six at a time, kept them waiting up to 124 s;
-      # these take 87-140 s, so one ends about every 20 s. Five at a time took 589 s and held a ready
-      # site back for 275 of them (run 51043834224). tools/wait_for_build.py counts them (SHARDS).
+      # tests wait for one of these to end. Twelve shards, six at a time, kept them waiting up to 124 s,
+      # twenty (87-140 s each) 65 s; of these one ends about every 12 s. Five at a time took 589 s and held a
+      # ready site back for 275 of them (run 51043834224). tools/wait_for_build.py counts them (SHARDS).
       max-parallel: 6
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
     env:
       # check_all defaults to 2 workers, to spare the household host; a runner is
       # 4 vCPU and shared with nothing.
@@ -743,12 +743,43 @@ jobs:
       # full tree took ~125s of a shard through actions/checkout, ~109 of it the
       # fetch, and ~20s from the store. A missing store fetches from scratch.
       - *restore-git
-      - *checkout
+      # The build's, but for the files under puzzles/: this shard's only (tools/shard_files.py).
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: |
+          set -euo pipefail
+          # Every run adds the blobs it fetched and none are dropped, so a
+          # store grown past twice the tree starts over.
+          if [ -d .git/objects ] && [ "$(du -sm .git/objects | cut -f1)" -gt 1500 ]; then
+            echo "git store over 1500MB: fetching from scratch"; rm -rf .git
+          fi
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "${TOKEN:-}" | base64 -w0)
+          # A connection that never opens hangs 300s and then failed the job
+          # (50394558865): each try is cut sooner, the later ones leaving time
+          # for a fetch of the whole tree (~110s).
+          limit=45
+          until timeout "$limit" git -c protocol.version=2 -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            fetch --no-tags --no-recurse-submodules --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master"; do
+            if [ "$limit" -ge 360 ]; then echo "::error::GitHub could not be fetched from in four tries"; exit 1; fi
+            limit=$((limit * 2)); echo "fetch failed; trying again for up to ${limit}s"
+            rm -f .git/shallow.lock; sleep 3
+          done
+          # Writing ~54k files is inflating and writing, which parallel checkout
+          # spreads over the cores (checkout.workers=0 is one per core).
+          git sparse-checkout set --no-cone '/*' '!/puzzles/'
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          python3 tools/shard_files.py "$SHARD" | git -c checkout.workers=0 checkout-index -z --stdin --ignore-skip-worktree-bits
+          git update-ref refs/ct/base HEAD
+          echo "git store: $(du -sm .git/objects | cut -f1)MB"
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      # One shard checks the authored puzzle; the other nineteen skip the two steps
+      # One shard checks the authored puzzle; the others skip the two steps
       # that make it ready (about 9 s each).
       - name: See whether the authored puzzle is this shard's
         id: authored
@@ -787,7 +818,7 @@ jobs:
       # Beside the check, tools/drop_superseded.py cancels the run when its build
       # was replaced in the "pages" group and so can never deploy: the shards and
       # requeue stop holding runners.
-      - name: Check a twentieth of the annotations
+      - name: Check a fortieth of the annotations
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -797,7 +828,7 @@ jobs:
           python3 tools/drop_superseded.py "$REPO" "$RUN_ID" "$ATTEMPT" --watch &
           watcher=$!
           trap 'kill "$watcher" 2>/dev/null || true' EXIT
-          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/20 --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
+          python3 tools/validate_annotations.py --shard ${{ matrix.shard }}/${{ strategy.job-total }} --drift-out "$RUNNER_TEMP/drift.${{ matrix.shard }}.json"
       - name: Keep what the shard flagged
         uses: actions/upload-artifact@v6
         with:

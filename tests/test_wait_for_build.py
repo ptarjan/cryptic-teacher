@@ -22,7 +22,9 @@ def shard(i, conclusion="success"):
 
 def test_the_count_is_the_matrix_and_the_split():
     assert wait_for_build.SHARDS == len(MATRIX)
-    assert f"--shard ${{{{ matrix.shard }}}}/{len(MATRIX)} " in PAGES
+    # What a shard has on disk and what it checks are the same share, of as many as the matrix has.
+    assert PAGES.count("${{ matrix.shard }}/${{ strategy.job-total }}") == 2
+    assert "validate_annotations.py --shard ${{ matrix.shard }}/${{ strategy.job-total }} " in PAGES
 
 
 def validate(conclusion="success"):

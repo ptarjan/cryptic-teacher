@@ -20,7 +20,7 @@ import time
 READY_STEP = "Wait for the site checks"
 POLL_SECONDS = 2
 #: The annotate matrix's size in pages.yml (tests/test_wait_for_build.py holds the two together).
-SHARDS = 20
+SHARDS = 40
 
 
 def run_jobs(repo, run_id, attempt):

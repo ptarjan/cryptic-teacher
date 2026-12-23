@@ -42,6 +42,15 @@ for where, jobs in ((wf, ("annotate",)), (tests, ("generated", "smoke", "pages",
             open(f"{sys.argv[2]}/split.sh", "w").write(fetch["run"] + rest["run"])
             open(f"{sys.argv[2]}/early", "w").write("\n".join(early.split(" -- ")[1].split()) + "\n")
             got["Check out"] = {**fetch, "name": "Check out", "run": whole + rest["run"][len(SAFE):]}
+        if where is wf:  # a shard of the check has its own puzzles alone: two lines more, and an env for them
+            own = got["Check out"]
+            if own["env"].pop("SHARD", None) != "${{ matrix.shard }}/${{ strategy.job-total }}":
+                sys.exit("test_ci_checkout: annotate does not check out the shard it checks")
+            for line in ("git sparse-checkout set --no-cone '/*' '!/puzzles/'\n",
+                         'python3 tools/shard_files.py "$SHARD" | git -c checkout.workers=0 checkout-index -z --stdin --ignore-skip-worktree-bits\n'):
+                if own["run"].count(line) != 1:
+                    sys.exit(f"test_ci_checkout: annotate's checkout lacks: {line}")
+                own["run"] = own["run"].replace(line, "")
         for name in ("Restore the git store", "Check out"):
             if norm(got.get(name)) != norm(steps[name]):
                 sys.exit(f"test_ci_checkout: {job} does not run the build's {name} step")
