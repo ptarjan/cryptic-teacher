@@ -48283,8 +48283,9 @@ def grid_mended(puzzle, path, tool=TOOL):
     number: each distinct held clue must land on exactly one light of `puzzle` in its own direction (where the reading has
     the same words; else the light that keeps its number and some of its cells), so a clue filed on two lights is filed
     once. A light with the same number, cells and clue keeps all it has. One whose number moved, whose clue was filed twice
-    or whose held count does not fit its new length takes the reading's clue; an answer and annotation stay only where both
-    the cells and the clue are the ones they were filed with. A changed light whose clue's count does not fit its length
+    or whose held count does not fit its new length takes the reading's clue, unless its number only moved and the reading
+    read that clue short (cut_short); an answer and annotation stay only where both the cells and the clue are the ones they
+    were filed with. A changed light whose clue's count does not fit its length
     says the new grid is not the print's: None."""
     import fetch_puzzle
     old = json.loads(path.read_text())
@@ -48305,6 +48306,21 @@ def grid_mended(puzzle, path, tool=TOOL):
     def fits(e, clue):
         counts = enumeration.counts((clue or {}).get("enumeration") or "")
         return not counts or sum(counts) == e["length"]
+
+    def cut_short(was, e):
+        """Whether the reading's clue on `e` is the held `was` with words lost, none added or replaced and none moved to
+        another of its clues: the print's "Nerve is what you want here." read without "here" (times-83 34 across)."""
+        if not one_clue(was, text(e)):
+            return False
+        toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(CLUE_NOTE.sub(" ", t))]
+        long, short = toks(was), toks(text(e))
+        rest = iter(long)
+        others = {entry_id(o): text(o) for o in puzzle["entries"] if entry_id(o) != entry_id(e)}
+        gone = " ".join(collections.Counter(long) - collections.Counter(short))
+        # A neighbour's words run on into the held clue are no loss, also beside a word that is one (drops_orphans is
+        # met by any one lost word).
+        return all(w in rest for w in short) and drops_orphans(was, text(e), others) \
+            and not content_words(gone) & set().union(*map(content_words, others.values()))
 
     held_at = {lit_cells(e): e for e in old["entries"]}
     carried = {}  # words: the held lights filed with that clue
@@ -48341,8 +48357,9 @@ def grid_mended(puzzle, path, tool=TOOL):
             continue
         out = {**copy.deepcopy(e), "solution": None}
         out.pop("annotation", None)
-        if h is not None and (not text(e) or entry_id(h) == lid and not twice
-                              and (fits(e, h.get("clue")) or not fits(e, e.get("clue")))):
+        if h is not None and (not text(e) or not twice and (
+                entry_id(h) == lid and (fits(e, h.get("clue")) or not fits(e, e.get("clue")))
+                or fits(e, h.get("clue")) and cut_short(text(h), e))):
             out["clue"] = copy.deepcopy(h["clue"])
         if same is not None and words_of(text(same)) == words_of(text(out)):
             out["solution"] = same.get("solution")

@@ -61,4 +61,29 @@ assert mend(HELD, lost) is None
 short = json.loads(json.dumps(reading))
 short[0]["clue"]["enumeration"] = "4"
 assert mend(HELD, short) is None
+
+def moved(was, held_count="5", twice=False, neighbour=None):
+    """(the clue, answer) on 2 down, filed as 1 down with `was`, after a mend whose reading has "Part of a flower"."""
+    held, read = json.loads(json.dumps(HELD)), json.loads(json.dumps(reading))
+    held[4]["clue"] = {"text": was, "enumeration": held_count}
+    if twice:
+        held[1]["clue"] = dict(held[4]["clue"])
+        held[1]["direction"] = "down"
+        held[1]["position"], held[1]["number"], held[1]["length"] = {"x": 2, "y": 1}, 6, 4
+    if neighbour:
+        read[5]["clue"]["text"] = neighbour
+    e = {fa.entry_id(e): e for e in mend(held, read)[0]["entries"]}["2-down"]
+    return e["clue"]["text"], e["solution"]
+
+
+# A light whose number moved keeps its held clue when the reading only lost words of it (times-83 34 across).
+assert moved("Part of a flower here.") == ("Part of a flower here.", "PETAL")
+# The extra words are a neighbour's, alone or beside a lost one: the reading's clue.
+assert moved("Part of a flower roof")[0] == "Part of a flower"
+assert moved("Part of a flower here roof")[0] == "Part of a flower"
+assert moved("Part of a flower here", neighbour="Metal for a roof here")[0] == "Part of a flower"
+# A replaced word is no loss; nor is a clue filed twice, or one whose count does not fit the light, kept.
+assert moved("Part of a blossom here")[0] == "Part of a flower"
+assert moved("Part of a flower here.", twice=True)[0] == "Part of a flower"
+assert moved("Part of a flower here.", held_count="4")[0] == "Part of a flower"
 print("ok")
