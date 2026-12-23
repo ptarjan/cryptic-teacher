@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -553,9 +554,32 @@
     "enumeration": "4"
    },
    "solution": "ORAL",
-   "annotationWithheld": {
-    "why": "Found among the corporal's stripes: ORAL is hidden in 'corporal's', but no word of the clue defines it ('stripes' cannot mean spoken)",
-    "clue": "Found among the corporal's stripes"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found among",
+       "at": 0,
+       "note": "something found among others lies within them, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the corporal's stripes",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up on the sleeve badge of a junior army officer.",
+     "walkthrough": "The stripes are a corporal's badge of rank, but they only pad out the clue. No word defines the answer, which means spoken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stripes"
+    }
    }
   },
   {
@@ -577,9 +601,31 @@
     ]
    },
    "solution": "WINDOWSILL",
-   "annotationWithheld": {
-    "why": "Is Will down ? (anag.): the anagram of 'Is Will down' gives WINDOW SILL, but the clue has no definition",
-    "clue": "Is Will down ? (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "this is the standard short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is Will down",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether William is feeling low.",
+     "walkthrough": "The clue is a bare label with no definition: the answer is a ledge where a plant pot might stand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1078,10 +1124,32 @@
     "enumeration": "10"
    },
    "solution": "MEADOWWORT",
-   "annotationWithheld": {
-    "why": "Do we two mar the wildflower ?: 'Do we two mar' rearranges to MEADOWWORT, but no word signals the anagram; 'mar' is needed as fodder",
-    "clue": "Do we two mar the wildflower ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wildflower",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Do we two mar",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple wonder whether they are spoiling a wild plant.",
+     "walkthrough": "'Mar' would make a good signal that letters are disturbed, but it is needed as letters itself.",
+     "definitionFit": "It is a plant of damp grassland, an old name for meadowsweet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mar"
+    }
    }
   },
   {
