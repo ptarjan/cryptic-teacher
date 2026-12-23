@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -615,10 +616,32 @@
     "enumeration": "5"
    },
    "solution": "EVIAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Eva in French baths': EVA IN rearranged gives the letters and 'French baths' defines, but no word signals the anagram, so the operation has no indicator to show.",
-    "clue": "Eva in French baths",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French baths",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Eva in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Eva is having a soak in France.",
+     "walkthrough": "The baths are a spa town, on the southern shore of Lake Geneva and now best known for its bottled water.",
+     "definitionFit": "Evian-les-Bains is a spa in France, and 'bains' means baths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "baths"
+    }
    }
   },
   {
@@ -980,9 +1003,32 @@
     "enumeration": "5"
    },
    "solution": "DREAR",
-   "annotationWithheld": {
-    "why": "Clue held as 'Doctor Aural': DR plus EAR builds the letters, but no word defines the answer (dreary), so there is no definition to show.",
-    "clue": "Doctor Aural"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR"
+      },
+      {
+       "words": "Aural",
+       "at": 7,
+       "gives": "EAR",
+       "note": "aural means of the ear, so the organ of hearing is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It could be the name of an ear specialist.",
+     "walkthrough": "No word of the clue defines the answer: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aural"
+    }
    }
   },
   {
@@ -1186,10 +1232,33 @@
     "enumeration": "13"
    },
    "solution": "ADVENTURESSES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Sad Steven rues them': every word before 'them' is anagram fodder, so no word signals the anagram and the operation has no indicator to show.",
-    "clue": "Sad Steven rues them",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them",
+      "at": 16,
+      "note": "the pronoun stands for the women who have made the man in the clue sorry"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sad Steven rues",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhappy man called Steven regrets the company he has kept.",
+     "walkthrough": "'Sad' could signal an anagram, but its letters are needed. 'Them' defines only with the rest of the clue behind it: these are the sort of women a man might regret.",
+     "definitionFit": "Scheming women who live off rich men are just the people poor Steven would regret meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sad"
+    }
    }
   }
  ]
