@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,7 +77,6 @@
      "definitionFit": "Insular literally means of an island, and this is a large one in the Gulf of St Lawrence, Canada."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "insular"
     }
@@ -127,7 +127,6 @@
      "definitionFit": "Autolycus is a thieving pedlar in The Winter's Tale, a stock example of a likeable rogue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -146,9 +145,62 @@
     "enumeration": "5"
    },
    "solution": "TIMON",
-   "annotationWithheld": {
-    "why": "Clue 'Dial the first three letters and the number turns up, time rather': TIM (the speaking-clock dial code) + NO reversed gives the letters, but no clue words define the Shakespeare character Timon.",
-    "clue": "Dial the first three letters and the number turns up, time rather"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 29,
+       "note": "and joins one piece to the next in a charade"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Dial the first three letters",
+         "at": 0,
+         "note": "only the opening three letters are wanted, as when dialling an old lettered exchange"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time rather",
+         "at": 54
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 44,
+         "note": "in a down entry, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the number",
+         "at": 33,
+         "gives": "NO",
+         "note": "no. is the abbreviation for number"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller is told how to ring up and find out the hour.",
+     "walkthrough": "No word defines the answer. British telephones had letters on the dial, and callers in London dialled TIM to hear the speaking clock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dial"
+    }
    }
   },
   {
@@ -193,7 +245,6 @@
      "definitionFit": "Chromium is the metal used in electroplating to give a shiny finish to steel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Plate"
     }
@@ -234,7 +285,6 @@
      "definitionFit": "Korea was formerly called Chosen, and chosen means picked out, a synonym of the answer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -281,7 +331,6 @@
      "definitionFit": "A live ball is in this state during a match, and something said in jest is likewise not meant seriously."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -323,7 +372,6 @@
      "definitionFit": "The Pied Piper of Hamelin drew the town's rats after him with his music."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rats"
@@ -366,7 +414,6 @@
      "definitionFit": "The missing word means dangers, matching 'crosses' as troubles in the line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -384,9 +431,52 @@
     "enumeration": "9"
    },
    "solution": "POIGNANCY",
-   "annotationWithheld": {
-    "why": "Clue 'Nothing in the pig Ann.': O in PIG + NANCY (a pet form of Ann) gives the letters, but no clue words define poignancy.",
-    "clue": "Nothing in the pig Ann."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 8,
+         "note": "in means one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the pig",
+         "at": 11,
+         "gives": "PIG",
+         "note": "the animal's own letters are used"
+        },
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, which looks like the letter O"
+        }
+       ]
+      },
+      {
+       "words": "Ann.",
+       "at": 19,
+       "gives": "NANCY",
+       "note": "Nancy is a traditional pet form of Ann"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ann is told that the animal has an empty stomach.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -455,7 +545,6 @@
      "definitionFit": "Rogue Riderhood is a character invented by Dickens for Our Mutual Friend, so he exists only in fiction."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -502,7 +591,6 @@
      "definitionFit": "A tumbrel was the cart that took the condemned to the guillotine during the French Revolution."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Revolutionary"
     }
@@ -539,7 +627,6 @@
      "definitionFit": "A farewell is Juliet's 'sweet sorrow', and a hairline division is something a bald head cannot have."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -558,9 +645,32 @@
     "enumeration": "5"
    },
    "solution": "LINUM",
-   "annotationWithheld": {
-    "why": "Clue 'Well, in umbrellas, one can see it there': the letters are hidden in 'Well, in umbrellas', but no clue words define linum (flax).",
-    "clue": "Well, in umbrellas, one can see it there"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "one can see it there",
+       "at": 20,
+       "note": "the solver is told to look among the letters printed, where a word is on view"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Well, in umbrellas",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out that a thing is visible among the umbrellas.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -599,7 +709,6 @@
      "definitionFit": "The missing word means to dare someone into a contest, which fits the race in the line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -636,7 +745,6 @@
      "definitionFit": "Con means examine, so checking the fuses fits a blackout; separately the word means bewilders."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -684,7 +792,6 @@
      "definitionFit": "A nobody of no importance is someone who barely counts, as if not even a single person."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ninety"
     }
@@ -731,7 +838,6 @@
      "definitionFit": "Gnar is an old verb for snarl, a synonym of growl."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "rang"
     }
@@ -786,7 +892,6 @@
      "definitionFit": "The name splits into a fortified wine and a word for country, though the real places are far from vineyards."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -834,7 +939,6 @@
      "definitionFit": "Black tie is the dress code of a dinner jacket and bow tie, proper wear for a formal dinner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Correct"
@@ -877,7 +981,6 @@
      "definitionFit": "The missing word means wrongdoings, things people enjoy doing but not hearing about."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -895,9 +998,34 @@
     "enumeration": "8"
    },
    "solution": "VOLLEYED",
-   "annotationWithheld": {
-    "why": "Clue 'It's enough to make a dove yell': DOVE YELL rearranged gives the letters, but no clue words define volleyed.",
-    "clue": "It's enough to make a dove yell"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's enough to make a",
+       "at": 0,
+       "note": "to make something out of given material is to rework it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dove yell",
+       "at": 22,
+       "note": "the clue words' own letters are the material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are so bad that even a gentle bird would scream.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -936,7 +1064,6 @@
      "definitionFit": "The missing word is a holy place or casket dedicated to a saint, suiting a little saint."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -977,7 +1104,6 @@
      "definitionFit": "The idiom of having a digit in every pie describes busybodies who meddle in everything."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "pie"
@@ -1000,33 +1126,27 @@
    "annotation": {
     "definitions": [
      {
-      "text": "a worshipper",
-      "at": 19
+      "text": "he was a worshipper",
+      "at": 12,
+      "note": "'he was' only completes the sentence; the noun wanted is a kind of worshipper"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "was",
-       "at": 15,
-       "note": "was marks a former state now changed, so these letters are rearranged into a new form"
-      }
-     ],
      "parts": [
       {
        "words": "In the past",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone who used to be devout but no longer is.",
-     "walkthrough": "'was' signals that IN THE PAST has been changed into something else; 'he' only links.",
-     "definitionFit": "A pantheist worships nature or the universe as identical with God."
+     "surface": "A man who once went to church has since given it up.",
+     "walkthrough": "'In the past' looks like a remark about time; it is there for its letters.",
+     "definitionFit": "Such a believer reveres God as present in everything in nature."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "past"
     }
@@ -1073,7 +1193,6 @@
      "definitionFit": "A pin-up is a picture of an attractive woman fixed to a wall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "wall"
@@ -1116,7 +1235,6 @@
      "definitionFit": "A coper was a floating tavern ship that sold liquor illegally to North Sea fishermen."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1152,7 +1270,6 @@
      "definitionFit": "These are garden flowers like small carnations, and the verb also means pricks with a sword."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1194,7 +1311,6 @@
      "definitionFit": "Spreading a report abroad is the old sense, and the singer's reply runs into it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1236,7 +1352,6 @@
      "definitionFit": "Antonio is Shakespeare's merchant of Venice, who pledged a pound of flesh while awaiting his ships."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "cut"
@@ -1279,7 +1394,6 @@
      "definitionFit": "John Howard Payne wrote the lyric of Home, Sweet Home, so he plainly cherished home life."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -1320,7 +1434,6 @@
      "definitionFit": "A quick-change actor is clothed again in a new costume for each part."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

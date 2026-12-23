@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -65,7 +66,6 @@
      "definitionFit": "An allopath is a doctor practising conventional treatment, and 'a medicine' was once a word for a physician."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -83,9 +83,50 @@
     "enumeration": "6"
    },
    "solution": "AROUSE",
-   "annotationWithheld": {
-    "why": "Held as 'Sour mixture in Russell' (6): AE (George Russell's pen name) round an anagram of SOUR gives the letters, but no word defines the answer; the definition appears to be lost.",
-    "clue": "Sour mixture in Russell"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russell",
+       "at": 16,
+       "gives": "AE",
+       "note": "AE was the pen name of the Irish writer George William Russell"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 5,
+         "note": "a mixture has its ingredients stirred together, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sour",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Russell has swallowed something with an acid taste.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave the wordplay alone. AE, the pen name of the Irish poet George Russell, was a crossword favourite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Russell"
+    }
    }
   },
   {
@@ -137,7 +178,6 @@
      "definitionFit": "A lacuna is a gap or blank space, as in a manuscript."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -183,7 +223,6 @@
      "definitionFit": "Proteus, the sea god, could change shape at will, so a protean person is adaptable."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -222,7 +261,6 @@
      "definitionFit": "Kipling wrote a story with this pronoun as its title, and the pronoun refers to people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -262,7 +300,6 @@
      "definitionFit": "Spent or exhausted is one sense; the other is literal, umbrellas being opened up for use when it rains."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -298,7 +335,6 @@
      "definitionFit": "To run off hurriedly is one sense; the other reads the word as one who does work skimpily."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Double"
@@ -348,7 +384,6 @@
      "definitionFit": "A dumpling is a ball of dough, a food item."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -402,7 +437,6 @@
      "definitionFit": "Pork pies are pastries with a meat filling, the thing the question asks about."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "kippers"
@@ -445,7 +479,6 @@
      "definitionFit": "Something done a single time gets no repeat; a quick inspection or glance is the familiar sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "quiz"
@@ -487,7 +520,6 @@
      "definitionFit": "A hammer is a striking tool, while the yellow variety is a bunting, a small bird."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "yellow"
@@ -528,7 +560,6 @@
      "definitionFit": "The evangelical reformers based in a south London district were dubbed a sect by Sydney Smith."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -568,7 +599,6 @@
      "definitionFit": "Morris describes himself as an idle poet or vocalist of an empty day, a performer of songs and verse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -608,7 +638,6 @@
      "definitionFit": "A flip-flap was a fairground ride with cars swinging over on long arms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fair"
     }
@@ -648,7 +677,6 @@
      "definitionFit": "Placed in the middle; the word is 'red cent' with its halves swapped."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Converse"
     }
@@ -676,28 +704,21 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for it",
-       "at": 15,
-       "note": "these words say the letters before them stand, rearranged, for the thing named"
-      }
-     ],
      "parts": [
       {
        "words": "Nine carpet me",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "Someone complains that nine people are about to reprimand them for some offence.",
-     "walkthrough": "To carpet someone is British slang for calling them in to be reprimanded. The twelve letters of NINE CARPET ME rearrange to give the answer, which is also what the speaker is carpeted for.",
-     "definitionFit": "Excessive drinking is the classic fault a person is hauled up before others for."
+     "surface": "Nine people give the speaker a severe telling-off for some offence.",
+     "walkthrough": "To 'carpet' someone is British slang for giving them a reprimand; the whole clue then describes the kind of fault that earns one.",
+     "definitionFit": "Excessive drinking or lack of restraint is the sort of fault for which people are reprimanded."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "carpet"
     }
@@ -719,34 +740,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "the old lady",
-      "at": 15
+      "text": "did the old lady",
+      "at": 11,
+      "note": "'did' only rounds off the chatty sentence; the old lady is slang for a mother, here one by marriage"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "did",
-       "at": 11,
-       "note": "did is used in the sense of 'did over', made the letters into another form"
-      }
-     ],
      "parts": [
       {
        "words": "Made pets",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Did the old woman keep pets?",
-     "walkthrough": "The letters of MADE PETS rearrange to give an old word for a stepmother.",
-     "definitionFit": "A stepdame is an archaic word for a stepmother, an older woman of the household."
+     "surface": "An elderly woman was fond of turning animals into companions.",
+     "walkthrough": "'Old lady' suggests someone aged and fond of animals; it is the slang for a mother, here a father's later wife.",
+     "definitionFit": "An old word for a father's new wife, so she is the old lady of the house, in the slang sense of mother."
     },
     "features": {
-     "answerInScene": false,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "lady"
     }
    }
   },
@@ -784,7 +800,6 @@
      "definitionFit": "A hard round mint candy, the centre of a dartboard, and a lantern lens all share the name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "illumination"
     }
@@ -831,7 +846,6 @@
      "definitionFit": "Hardy's novel The Trumpet-Major is named after its hero, a regimental bandsman in Wessex, Hardy's name for south-west England."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -898,7 +912,6 @@
      "definitionFit": "Operose means done with great effort, laborious."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "flower"
     }
@@ -939,7 +952,6 @@
      "definitionFit": "Berkeley's line speaks of dominion over nations heading west to the New World."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -973,7 +985,6 @@
      "definitionFit": "Steps or phases are one sense; the platforms actors perform on are the other."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Degrees"
     }
@@ -1021,7 +1032,6 @@
      "definitionFit": "To pillage is to plunder, so a pillaged town has been looted."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1061,7 +1071,6 @@
      "definitionFit": "Lancelot rides past wearing armour on his head topped with a plume, the headgear the lady sees."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1100,7 +1109,6 @@
      "definitionFit": "This iridescent gem was traditionally thought unlucky."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "No"
     }
@@ -1119,9 +1127,40 @@
     "enumeration": "6"
    },
    "solution": "AMENDS",
-   "annotationWithheld": {
-    "why": "Held as 'Morning's termination in the middle' (6): AM'S round END, or AM ENDS, gives the letters, but no word is left to define the answer; the definition appears to be lost.",
-    "clue": "Morning's termination in the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 22,
+       "note": "something in the middle has the other piece on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Morning's",
+       "at": 0,
+       "gives": "AMS",
+       "note": "AM is the abbreviation for morning, and the 's adds an S"
+      },
+      {
+       "words": "termination",
+       "at": 10,
+       "gives": "END",
+       "note": "a termination is a finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The morning stops halfway through.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "middle"
+    }
    }
   },
   {
@@ -1154,7 +1193,6 @@
      "definitionFit": "Courting with kisses and cuddles is one sense; the other is the cricket term for a soft lofted shot that is caught."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1194,7 +1232,6 @@
      "definitionFit": "Occurrences or happenings are things that took place."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1235,7 +1272,6 @@
      "definitionFit": "Railway rails are laid on cross-beams called sleepers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "hard"
