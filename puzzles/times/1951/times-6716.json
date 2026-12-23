@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -358,9 +359,31 @@
     "enumeration": "9"
    },
    "solution": "DISCERNED",
-   "annotationWithheld": {
-    "why": "Ind's creed (anag.): an anagram of the printed words with no definition anywhere in the clue, so there is nothing to give as def",
-    "clue": "Ind's creed (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is the old printed label for an anagram, an order to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ind's creed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, which means perceived or made out. 'Ind' is an old poetic name for India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "creed"
+    }
    }
   },
   {
@@ -381,32 +404,37 @@
      }
     ]
    },
-   "solution": "ABAS",
+   "solution": "SPAS",
    "annotation": {
-    "definitions": [
-     {
-      "text": "Unliterary spasms",
-      "at": 0
-     }
-    ],
+    "wordplayOnly": true,
     "wordplay": {
-     "op": "cryptic",
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unliterary",
+       "at": 0,
+       "note": "something unliterary lacks written work, so the abbreviation for an author's pages is taken away"
+      }
+     ],
      "parts": [
       {
-       "words": "Unliterary spasms",
-       "at": 0,
-       "note": "outbursts of a borrowed French cry meaning 'down with', shouted by a crowd rather than written in a book"
+       "words": "spasms",
+       "at": 11,
+       "gives": "SPASMS"
+      },
+      {
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
       }
      ]
     },
     "explanation": {
-     "surface": "Fits of temper that never reach print.",
-     "walkthrough": "The answer is the French shout 'down with!', heard from street crowds in protest.",
-     "definitionFit": "The French protest cry against a ruler is a sudden outburst rather than a literary phrase."
+     "surface": "Fits of twitching have nothing to do with books.",
+     "walkthrough": "Nothing in the clue defines the answer, a word for health resorts with mineral springs."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "spasms"
+     "misdirectedWord": "Unliterary"
     }
    }
   },
@@ -422,10 +450,48 @@
     "text": "The thing urged against Edward is not unfolded",
     "enumeration": "7"
    },
-   "solution": "BLEATED",
-   "annotationWithheld": {
-    "why": "The thing urged against Edward is not unfolded: BLEAT + ED is visible, but no stretch of the clue defines the answer and 'is not unfolded' cannot be read as a definition",
-    "clue": "The thing urged against Edward is not unfolded"
+   "solution": "PLEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not unfolded",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 16,
+       "note": "against means touching, so one piece is set right beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The thing urged",
+       "at": 0,
+       "gives": "PLEA",
+       "note": "a plea is something urged, as in a court of law"
+      },
+      {
+       "words": "Edward",
+       "at": 24,
+       "gives": "TED",
+       "note": "Ted is a familiar short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The accusation made about a man called Edward has not been revealed.",
+     "walkthrough": "'Unfolded' suggests a story being told, but here it is about cloth. The double negative means that the folds are still there.",
+     "definitionFit": "Cloth that is gathered in creases, like a kilt, has folds in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unfolded"
+    }
    }
   },
   {
@@ -1005,10 +1071,32 @@
     "enumeration": "7"
    },
    "solution": "DEFINED",
-   "annotationWithheld": {
-    "why": "Made it clear Enid fed: DEFINED is an anagram of 'Enid fed', but no word in the clue signals an anagram, as 'Made it clear' is the whole definition",
-    "clue": "Made it clear Enid fed",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made it clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Enid fed",
+       "at": 14,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explained that a woman called Enid had provided food.",
+     "walkthrough": "It reads as one statement about Enid's cooking, but her name and its verb are only letters. No word signals the rearrangement, which was usual in this period.",
+     "definitionFit": "To state exactly what a word means is to remove any doubt about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fed"
+    }
    }
   },
   {

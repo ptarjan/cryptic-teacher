@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,10 +71,32 @@
     "enumeration": "6"
    },
    "solution": "SUPPLY",
-   "annotationWithheld": {
-    "why": "A sly pup for the Ministry: SUPPLY is an anagram of SLY PUP, but no clue word signals the anagram ('for' only links it to the Ministry of Supply)",
-    "clue": "A sly pup for the Ministry",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Ministry",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "sly pup",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cunning young dog is destined for a government department.",
+     "walkthrough": "Britain had a Ministry of Supply from 1939 to 1959, which provided equipment for the armed forces, so solvers of the day knew it well.",
+     "definitionFit": "A British government department of the time, equipping the forces, had this word as its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pup"
+    }
    }
   },
   {
@@ -354,10 +377,33 @@
     "enumeration": "7"
    },
    "solution": "SPORRAN",
-   "annotationWithheld": {
-    "why": "The son, Parr, has a tartan background: SPORRAN is an anagram of SON PARR, but no clue word signals the anagram",
-    "clue": "The son, Parr, has a tartan background",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has a tartan background",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "son, Parr",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man named Parr comes from a Scottish family.",
+     "walkthrough": "'Background' suggests the young man's family history, but it is literally what lies behind the object. No word signals the rearrangement, which was usual in this period.",
+     "definitionFit": "This Highland pouch hangs in front of the kilt, so the cloth pattern is seen behind it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "background"
+    }
    }
   },
   {
@@ -774,9 +820,43 @@
     "enumeration": "8"
    },
    "solution": "ESOTERIC",
-   "annotationWithheld": {
-    "why": "Toes entwined little by little: ESOTERIC is TOES rearranged plus ERIC (Eric, or Little by Little), but no clue word is left to define the answer",
-    "clue": "Toes entwined little by little"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "entwined",
+         "at": 5,
+         "note": "entwined things are twisted together, so the letters are twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Toes",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "little by little",
+       "at": 14,
+       "gives": "ERIC",
+       "note": "'Eric, or, Little by Little' is a moral school story by F. W. Farrar, published in 1858"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feet gradually become tangled together.",
+     "walkthrough": "Nothing in the clue defines the answer. 'Little by little' looks like 'gradually', but it is the subtitle of a Victorian school novel once known to every British reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -792,9 +872,32 @@
     "enumeration": "4"
    },
    "solution": "OLGA",
-   "annotationWithheld": {
-    "why": "Gaol-breaker: OLGA is an anagram of GAOL, but no clue word defines a girl's name",
-    "clue": "Gaol-breaker"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaker",
+       "at": 5,
+       "note": "a breaker smashes things up, so the letters are broken and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gaol",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict has escaped from prison.",
+     "walkthrough": "Nothing in the clue defines the answer, which is a woman's name of Russian origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaker"
+    }
    }
   },
   {
@@ -1157,9 +1260,39 @@
     "enumeration": "4"
    },
    "solution": "ACTS",
-   "annotationWithheld": {
-    "why": "Accosts, having lost a lettuce: ACTS is ACCOSTS less COS, but no clue word is left to define the answer",
-    "clue": "Accosts, having lost a lettuce"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having lost",
+       "at": 9,
+       "note": "to have lost something is to be without it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Accosts",
+       "at": 0
+      },
+      {
+       "words": "a lettuce",
+       "at": 21,
+       "gives": "COS",
+       "note": "cos is a long-leaved lettuce, called romaine in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stops strangers in the street after mislaying a salad vegetable.",
+     "walkthrough": "Nothing in the clue defines the answer. Cos is the British name for romaine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Accosts"
+    }
    }
   },
   {
@@ -1175,9 +1308,31 @@
     "enumeration": "7"
    },
    "solution": "RELIEVO",
-   "annotationWithheld": {
-    "why": "Live ore (anag.): RELIEVO is the anagram, but the clue as printed holds no definition",
-    "clue": "Live ore (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "anag. is the old printed label for an anagram, an order to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Live ore",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, a term for raised carving, where figures stand out from a flat surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Live"
+    }
    }
   },
   {
@@ -1249,10 +1404,32 @@
     "enumeration": "5"
    },
    "solution": "NYASA",
-   "annotationWithheld": {
-    "why": "This land's as good as any: NYASA (as in Nyasaland) is an anagram of AS ANY, but no clue word clearly signals the anagram and 'land' does double duty",
-    "clue": "This land's as good as any",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "as any",
+       "at": 20,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriot thinks this country the equal of every other.",
+     "walkthrough": "The phrase 'as good as' states an equality between the place and the letters. Nyasaland was a British protectorate in Africa, now Malawi.",
+     "definitionFit": "Followed by the clue's own word for a country, it names the former British protectorate that is now Malawi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {

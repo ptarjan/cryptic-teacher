@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,10 +158,32 @@
     "enumeration": "5"
    },
    "solution": "RISEN",
-   "annotationWithheld": {
-    "why": "'The siren got up': RISEN is an anagram of 'siren' and is defined by 'got up', but no other word signals the anagram, so 'got up' would be both the definition and the indicator.",
-    "clue": "The siren got up",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "got up",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "siren",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A temptress rose from her bed.",
+     "walkthrough": "'Got up' seems to say what the temptress did, but it is the definition alone. No word signals the rearrangement, which was usual in this period.",
+     "definitionFit": "A person who has left their bed in the morning has got up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "siren"
+    }
    }
   },
   {
