@@ -29530,6 +29530,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     laid = tail_cut(laid, lengths)
     # INTERLEAVED_CLUES: a clue that holds another light's clue (or a clue number inside its text) is two columns' lines laid
     # as one: it is left blank, never filed, and the read is glue_suspect (another window of the page is tried).
+    # RUN_ON_CUT first: a clue that only runs on into the next light's own clue keeps its words rather than going blank.
+    ran_on = run_on_heads({lid: t for lid, (t, _, _) in laid.items() if t})
+    if ran_on:
+        verdict["runOnCut"] = sorted(ran_on)
+        laid = {lid: ((ran_on[lid], v[1], v[2]) if lid in ran_on else v) for lid, v in laid.items()}
     glued = interleaved_clues({lid: t for lid, (t, _, _) in laid.items() if t})
     if glued:
         verdict["glued"] = sorted(glued)
@@ -47402,6 +47407,54 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
     return list(known.values())
 
 
+#: RUN_ON_CUT (decide, any paper): a clue that runs on into the whole of the next clue of its list, that clue also read on its
+#: own light: the next number was misread or lost ("8." set as "S."), so the reading that missed it laid both on the first
+#: ("... often seen in the courts of law. S. This doesn't sound suitable ...", sundaytimes-458 7 down; "Kind of window.
+#: This fellow has ...", sundaytimes-496 21 across). The first keeps its own words, up to where the next one's begin.
+RUN_ON_CUT = True
+#: What may stand between the two: the misread number (digits or their look-alikes) and a stop.
+RUN_ON_NUMBER = re.compile(r"(?<![\w'])[\dSIlOB]{1,3}\s*(?:[.,\u00b7]\s*)+$")
+
+
+def run_on_heads(texts):
+    """{"N-direction": the words it keeps} of the clues in `texts` ({light: clue}) that end on the whole of the next clue of
+    their list (RUN_ON_CUT): that next clue on its own light, the words clue_repair.edge_run_in's whole clue, and what is
+    left ended by its own stop."""
+    if not RUN_ON_CUT:
+        return {}
+    import clue_repair
+    cut = {}
+    for way in ("across", "down"):
+        lights = sorted((lid for lid in texts if lid.endswith(way)), key=lambda lid: int(lid.split("-")[0]))
+        for a, b in zip(lights, lights[1:]):
+            found = list(CLUE_TOKEN.finditer(texts[a]))
+            mine = [m.group().lower() for m in found]
+            tail = [m.group().lower() for m in CLUE_TOKEN.finditer(texts[b])]
+            if not tail or mine[-len(tail):] != tail or clue_repair.edge_run_in(mine, tail) != "end":
+                continue
+            # (the next clue's opening quote or bracket is its own)
+            head = texts[a][:found[-len(tail)].start()].rstrip(" \"'([\u201c\u2018")
+            head = RUN_ON_NUMBER.sub("", head).rstrip()
+            if re.search(r"[.?!)][\"'\u201d\u2019]?$", head) and CLUE_TOKEN.search(head):
+                cut[a] = head
+    return cut
+
+
+def run_on_cut(puzzle):
+    """(puzzle, ["N-direction" cut]) with run_on_heads' cuts made in an OCR reading's clues. The puzzle given is not changed."""
+    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+        return puzzle, []
+    # (lights in the list's order: an entry with no clue keeps its place, so a cut never reaches past it)
+    cut = run_on_heads({entry_id(e): (e.get("clue") or {}).get("text") or "" for e in puzzle["entries"]})
+    if not cut:
+        return puzzle, []
+    puzzle = copy.deepcopy(puzzle)
+    for e in puzzle["entries"]:
+        if entry_id(e) in cut:
+            e["clue"]["text"] = cut[entry_id(e)]
+    return puzzle, sorted(cut)
+
+
 def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, before=None):
     """Decide what one title's reading files, noting it on `verdict`, and
     make each write through `commit(where, puzzle, verdict)` (True when
@@ -47419,6 +47472,10 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
             if commit is not None:
                 commit(("held", hit_number), cleared, verdict)
         return
+    puzzle, ran_on = run_on_cut(puzzle)
+    if ran_on:
+        verdict["runOnCut"] = sorted({*verdict.get("runOnCut", ()), *ran_on})
+        verdict["blank"] = {k: why for k, why in (verdict.get("blank") or {}).items() if k not in ran_on}
     JOINED_HELD.set(bool(verdict.get("joinedRows")))
     UNDER_WIDE.set(bool(verdict.get("underWide")))
     CROSS_LEVEL.set(verdict.get("crossLevel"))
