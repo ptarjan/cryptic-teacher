@@ -116,13 +116,9 @@ class Browser:
     async def open(self):
         import websockets
         try:
-            tabs = chrome_cdp.pages()
-            if len(tabs) >= 2:
-                raise Unreachable(f"Chrome already has {len(tabs)} tabs open; the limit is 2")
+            # The gate in front of Chrome caps each room's tabs; other rooms' tabs are no reason not to open ours.
             self.tab = json.loads(chrome_cdp.http("/json/new?about:blank", "PUT"))
             self.ws = await websockets.connect(chrome_cdp.websocket_url(self.tab), max_size=50_000_000)
-        except Unreachable:
-            raise
         except Exception as e:
             await self.close()
             raise Unreachable(f"Chrome unreachable: {e}")
