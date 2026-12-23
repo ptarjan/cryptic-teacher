@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -544,9 +545,55 @@
     "enumeration": "8"
    },
    "solution": "AUDITORY",
-   "annotationWithheld": {
-    "why": "The financial test is endless to a Conservative (8): the wordplay AUDI(t) + TORY gives AUDITORY, but no word of the clue defines it; the definition seems to be left to 25 down",
-    "clue": "The 'financial test is endless to a Conservative"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 31,
+       "note": "to here means up against, so one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is endless",
+         "at": 20,
+         "note": "endless means without an end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The 'financial test",
+         "at": 0,
+         "gives": "AUDIT",
+         "note": "an audit is an official check of a firm's accounts"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "a Conservative",
+       "at": 34,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician of the right finds that money troubles never stop.",
+     "walkthrough": "'Endless' seems to mean going on for ever, but it is an instruction about the word's end. No word defines the answer, which means to do with hearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -792,26 +839,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "when",
-       "at": 10,
-       "note": "when here marks the moment the letters change, the setter's only sign of rearrangement"
-      }
-     ],
      "parts": [
       {
        "words": "Peers sad",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Lords grow sorrowful when criticised.",
-     "definitionFit": "To asperse is to slander or cast damaging charges on someone, so aspersed means censured."
+     "surface": "Lords are unhappy at being held responsible.",
+     "walkthrough": "The unhappy lords are there only for their letters.",
+     "definitionFit": "Someone whose good name is attacked is slandered or censured; the verb survives mostly in 'cast aspersions'."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Peers"
     }
    }
   },
@@ -1009,9 +1052,32 @@
     "enumeration": "6"
    },
    "solution": "OUTSET",
-   "annotationWithheld": {
-    "why": "It changes to suet (6): TO SUET rearranges to OUTSET, but 'It' is the only word left for a definition and does not define a beginning",
-    "clue": "It changes to suet"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It changes",
+       "at": 0,
+       "note": "something that changes takes on a new form, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to suet",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some substance turns into the hard fat used in puddings.",
+     "walkthrough": "'To' looks like a joining word but is part of the fodder. Suet is hard beef or mutton fat used in British puddings. No word defines the answer, a beginning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -1166,9 +1232,46 @@
     "enumeration": "10"
    },
    "solution": "SEMINARIES",
-   "annotationWithheld": {
-    "why": "Of these two-fifths is half and half is a ram (10): SEMI + 'N (and) + ARIES gives SEMINARIES, but 'Of these' only points at the answer and no word of the clue defines colleges for priests",
-    "clue": "Of these two-fifths is half and half is a ram"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Of these",
+       "at": 0,
+       "note": "of these means made up from the parts that the clue goes on to list"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two-fifths is half",
+       "at": 9,
+       "gives": "SEMI",
+       "note": "semi- is a prefix meaning half, and its four letters are two-fifths of the ten"
+      },
+      {
+       "words": "and",
+       "at": 28,
+       "gives": "N",
+       "note": "N is a short form of and, as in rock 'n' roll"
+      },
+      {
+       "words": "half is a ram",
+       "at": 32,
+       "gives": "ARIES",
+       "note": "Aries is the ram of the zodiac, and its five letters are half of the ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzling sum about fractions of a flock that contains one male sheep.",
+     "walkthrough": "The fractions measure the pieces against the ten letters of the answer, and the first 'half' is also a meaning. No word defines the answer, colleges for priests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {

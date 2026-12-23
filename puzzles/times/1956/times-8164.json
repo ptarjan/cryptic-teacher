@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -389,31 +390,24 @@
    "annotation": {
     "definitions": [
      {
-      "text": "see",
-      "at": 15
+      "text": "you see",
+      "at": 11
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "as you",
-       "at": 8,
-       "note": "short for 'as you like', so the letters may be rearranged in any order one chooses"
-      }
-     ],
      "parts": [
       {
        "words": "Verbose",
        "at": 0,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A remark that something is wordy, as the reader can plainly see.",
-     "walkthrough": "'Verbose' is not a description: 'as you' signals a free rearrangement of its letters.",
-     "definitionFit": "To see something is to notice or perceive it, a synonym."
+     "surface": "You can tell that somebody uses too many words.",
+     "walkthrough": "'As you see' reads as an aside, but it holds the definition.",
+     "definitionFit": "To notice something with the eyes is to see it."
     },
     "features": {
      "aptDefinition": false,
@@ -603,9 +597,45 @@
     "enumeration": "3"
    },
    "solution": "MAR",
-   "annotationWithheld": {
-    "why": "No drink in the margin (3): MARGIN less GIN gives the letters, but no clue word defines MAR, so the clue is wordplay only",
-    "clue": "No drink in the margin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means that something is absent, so it is taken away"
+      },
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in shows where the unwanted piece is found, inside the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the margin",
+       "at": 12,
+       "gives": "MARGIN",
+       "note": "the word margin itself supplies these letters"
+      },
+      {
+       "words": "drink",
+       "at": 3,
+       "gives": "GIN",
+       "note": "gin is an alcoholic spirit flavoured with juniper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do not put your glass down on the edge of the page.",
+     "walkthrough": "No word defines the answer, a verb meaning to spoil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -1176,9 +1206,38 @@
     "enumeration": "4"
    },
    "solution": "ANNE",
-   "annotationWithheld": {
-    "why": "Manners, not Mrs. (4): MANNERS less M, R, S gives the letters, but no clue word defines the name ANNE",
-    "clue": "Manners, not Mrs."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 9,
+       "note": "not says that something is absent, so its letters are removed, wherever they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manners",
+       "at": 0
+      },
+      {
+       "words": "Mrs.",
+       "at": 13,
+       "gives": "MRS",
+       "note": "the three letters of the title are taken out one by one, in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Politeness is wanted, or a Miss Manners rather than a married one.",
+     "walkthrough": "The letters of the title are scattered through 'Manners', not side by side. No word defines the answer, a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Manners"
+    }
    }
   },
   {
