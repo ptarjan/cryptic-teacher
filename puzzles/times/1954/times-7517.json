@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -283,10 +284,33 @@
     "enumeration": "9"
    },
    "solution": "SOLECISMS",
-   "annotationWithheld": {
-    "why": "Miss Cole's gaffs: an anagram of MISS COLES with no word signalling the anagram, so 'gaffs' would have to be both definition and indicator",
-    "clue": "Miss Cole's gaffs",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaffs",
+      "at": 12,
+      "note": "gaffs is used here for social blunders, now usually spelt gaffes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Miss Cole's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman keeps making embarrassing mistakes.",
+     "walkthrough": "The blunders seem to be the lady's own, but Miss Cole is only there for the letters.",
+     "definitionFit": "They are blunders in grammar or in manners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cole's"
+    }
    }
   },
   {
@@ -757,9 +781,53 @@
     "enumeration": "7"
    },
    "solution": "STREAMS",
-   "annotationWithheld": {
-    "why": "Broken rest with a manuscript: anagram of REST + A + MS gives the letters, but no word in the clue defines the answer",
-    "clue": "Broken rest with a manuscript"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with means that more letters are added alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "manuscript",
+       "at": 19,
+       "gives": "MS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author loses sleep over an unfinished book.",
+     "walkthrough": "No part of the clue defines the answer, as was allowed at the time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -1003,10 +1071,33 @@
     "enumeration": "5"
    },
    "solution": "NAHUM",
-   "annotationWithheld": {
-    "why": "Prophetic human: an anagram of HUMAN gives the prophet's name, but no word signals the anagram, so 'Prophetic' would be both definition and indicator",
-    "clue": "Prophetic human",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophetic",
+      "at": 0,
+      "note": "the adjective points to a person of that kind, one of the prophets of the Old Testament"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "human",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This person can see into the future.",
+     "walkthrough": "The adjective stands loosely for a man who made prophecies; he has a short book of the Old Testament.",
+     "definitionFit": "He was a Hebrew seer who foretold the fall of Nineveh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "human"
+    }
    }
   },
   {
@@ -1210,9 +1301,31 @@
     "enumeration": "8"
    },
    "solution": "MUSKRATS",
-   "annotationWithheld": {
-    "why": "Rum tasks (anag.): the anagram is signalled but nothing in the clue defines the answer",
-    "clue": "Rum tasks (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is the abbreviation for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rum tasks",
+       "at": 0,
+       "note": "these are the letters to rearrange, exactly as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition was an accepted kind of clue at the time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
