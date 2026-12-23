@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -262,9 +263,52 @@
     "enumeration": "6"
    },
    "solution": "ISLETS",
-   "annotationWithheld": {
-    "why": "'26 when Ena's left, maybe' gives only wordplay (ESSENTIAL less E, N, A, rearranged) and no definition of ISLETS.",
-    "clue": "26 when Ena's left, maybe"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 20,
+       "note": "maybe suggests things could be otherwise, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 14,
+         "note": "left means gone away, so some letters depart from the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "26 when",
+         "at": 0,
+         "gives": "ESSENTIAL",
+         "note": "the number sends you to the answer at 26 in this puzzle, and 'when' introduces what happens to it"
+        },
+        {
+         "words": "Ena's",
+         "at": 8,
+         "gives": "ENA",
+         "note": "Ena is a woman's name, used here as plain letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may be twenty-six by the time Ena has gone.",
+     "walkthrough": "The number is not an age but another clue's answer. The departing letters are in order there, though not side by side, and no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "26"
+    }
    }
   },
   {
@@ -555,9 +599,36 @@
     "enumeration": "9"
    },
    "solution": "KERCHIEFS",
-   "annotationWithheld": {
-    "why": "'Devices with which to get fish in a creek' gives only wordplay (FISH in CREEK rearranged) and no definition of KERCHIEFS.",
-    "clue": "Devices with which to get fish in a creek"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Devices with which to get",
+       "at": 0,
+       "note": "devices are contrivances, so the letters have to be contrived into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "creek",
+       "at": 36
+      },
+      {
+       "words": "fish",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler considers tackle for catching something in a small inlet.",
+     "walkthrough": "The fishing tackle is a blind: the devices are a signal for mixing the letters. No word defines the answer, which means cloths worn on the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Devices"
+    }
    }
   },
   {
@@ -885,17 +956,17 @@
    "annotation": {
     "definitions": [
      {
-      "text": "drink",
-      "at": 19
+      "text": "I can hit, when in drink",
+      "at": 0
      }
     ],
     "wordplay": {
      "op": "anagram",
      "indicators": [
       {
-       "text": "when in",
+       "text": "when in drink",
        "at": 11,
-       "note": "being 'in' drink means tipsy, so the letters reel into a new order"
+       "note": "someone in drink is drunk and unsteady, so the letters reel about"
       }
      ],
      "parts": [
@@ -905,12 +976,16 @@
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A tipsy boast of throwing a punch.",
-     "definitionFit": "Chianti is a red wine from Tuscany."
+     "surface": "A person admits to becoming violent after too much alcohol.",
+     "walkthrough": "The whole clue does both jobs: 'in drink' means drunk, which mixes the letters, and the speaker is an Italian red wine.",
+     "definitionFit": "This Tuscan red wine can go to the head of anyone who has had too much."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hit"
     }
    }
   },
@@ -1015,9 +1090,45 @@
     "enumeration": "6"
    },
    "solution": "SNORES",
-   "annotationWithheld": {
-    "why": "'A sandbank splits a ship in two' gives only wordplay (NORE inside SS) and no definition of SNORES.",
-    "clue": "A sandbank splits a ship in two"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "splits",
+       "at": 11,
+       "note": "to split a thing is to force it apart, so one piece goes between the parts of another"
+      },
+      {
+       "text": "in two",
+       "at": 25,
+       "note": "in two says the outer piece is broken into a pair of parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 18,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "A sandbank",
+       "at": 0,
+       "gives": "NORE",
+       "note": "the Nore is a sandbank at the mouth of the Thames, east of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel runs aground and breaks in half.",
+     "walkthrough": "The shipwreck is an exact picture of the wordplay. No word defines the answer, which means breathes noisily in sleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "splits"
+    }
    }
   },
   {
@@ -1074,9 +1185,40 @@
     "enumeration": "9"
    },
    "solution": "ORDINATES",
-   "annotationWithheld": {
-    "why": "'Speaks, though interrupted by a row' gives only wordplay (DIN inside ORATES) and no definition of ORDINATES.",
-    "clue": "Speaks, though interrupted by a row"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "though interrupted by",
+       "at": 8,
+       "note": "to be interrupted is to have something break in, so one piece is cut open by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Speaks",
+       "at": 0,
+       "gives": "ORATES",
+       "note": "someone who orates speaks formally in public"
+      },
+      {
+       "words": "a row",
+       "at": 30,
+       "gives": "DIN",
+       "note": "a row, rhyming with cow, is a din or loud noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker carries on in spite of a noisy disturbance.",
+     "walkthrough": "The 'row' is a noise, not a line. No word defines the answer, a mathematical term for the vertical coordinates on a graph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {

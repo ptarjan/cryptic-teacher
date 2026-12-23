@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -409,28 +410,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "of the",
-       "at": 9,
-       "note": "of the can mean made from, so a new word is formed out of these letters"
-      }
-     ],
      "parts": [
       {
        "words": "Manor",
        "at": 16,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "The mistress of a country estate.",
-     "walkthrough": "'of the' is a thin anagram signal: the lady is made out of the letters of MANOR.",
-     "definitionFit": "A woman's name, and the priestess heroine of Bellini's opera."
+     "surface": "The clue pictures the titled woman who owns a country estate.",
+     "walkthrough": "The title 'Lady of the Manor' seems a single phrase; split it, and the lady is just a woman's first name.",
+     "definitionFit": "It is a woman's first name, so it can stand for a lady."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Manor"
     }
    }
   },
@@ -1443,9 +1438,33 @@
     "enumeration": "5"
    },
    "solution": "USING",
-   "annotationWithheld": {
-    "why": "Clue as printed, 'Obviously nothing non-U in this gaudy': the U and the letters SING (perhaps a college gaudy as a sing-song) have no word-by-word source and nothing defines USING.",
-    "clue": "Obviously nothing non-U in this gaudy"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Obviously nothing non-U in this",
+       "at": 0,
+       "gives": "U",
+       "note": "U is the British label for upper-class manners, so a thing with nothing non-U in it is wholly U"
+      },
+      {
+       "words": "gaudy",
+       "at": 32,
+       "gives": "SING",
+       "note": "a gaudy is a college feast or merrymaking, taken here as a sing, a gathering for songs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snob approves of a garish object as being entirely upper-class.",
+     "walkthrough": "'Gaudy' looks like an adjective for something garish; it is a noun, an Oxford college's reunion feast. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gaudy"
+    }
    }
   },
   {

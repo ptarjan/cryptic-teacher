@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -120,9 +121,40 @@
     "enumeration": "8"
    },
    "solution": "RESTRAIN",
-   "annotationWithheld": {
-    "why": "'The remainder above the downpour' gives REST over RAIN but no clue word defines RESTRAIN (curb); the scan prints the same words",
-    "clue": "The remainder above the downpour"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "above",
+       "at": 14,
+       "note": "in a down answer, what is above comes earlier in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The remainder",
+       "at": 0,
+       "gives": "REST",
+       "note": "the rest is what is left over"
+      },
+      {
+       "words": "the downpour",
+       "at": 20,
+       "gives": "RAIN",
+       "note": "a downpour is a heavy fall of rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What is left of something stays clear of the heavy weather.",
+     "walkthrough": "'Above' works because the answer is written downwards. No word defines the answer, which means to hold back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -138,9 +170,55 @@
     "enumeration": "7"
    },
    "solution": "EXIGENT",
-   "annotationWithheld": {
-    "why": "'The general stops short in the way-out' gives GEN inside EXIT but no clue word defines EXIGENT (pressing, urgent); the scan prints the same words",
-    "clue": "The general stops short in the way-out"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the way-out",
+       "at": 27,
+       "gives": "EXIT",
+       "note": "an exit is a way out"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "stops short",
+         "at": 12,
+         "note": "to stop short is to finish early, so the later letters are never reached"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The general",
+         "at": 0,
+         "gives": "GENERAL",
+         "note": "the clue's own word, before it is cut"
+        },
+        {
+         "gives": "ERAL"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander halts suddenly in the doorway.",
+     "walkthrough": "What is left of the officer is also the usual abbreviation of the rank. No word defines the answer, which means urgent or demanding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stops"
+    }
    }
   },
   {
@@ -498,9 +576,43 @@
     "enumeration": "4"
    },
    "solution": "ETNA",
-   "annotationWithheld": {
-    "why": "'This shows where Viet-Nam lacks energy' holds ETNA in 'Viet-Nam' but no clue word defines the volcano; the scan prints the same words",
-    "clue": "This shows where Viet-Nam lacks energy"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This shows where",
+       "at": 0,
+       "note": "these words point to what can be seen once the removal has been made"
+      },
+      {
+       "text": "lacks",
+       "at": 26,
+       "note": "to lack something is to be without it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Viet-Nam",
+       "at": 17
+      },
+      {
+       "words": "energy",
+       "at": 32,
+       "gives": "VIM",
+       "note": "vim is an informal word for energy or vigour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chart reveals the regions where a country is short of power.",
+     "walkthrough": "The missing letters are not side by side: two come from the front of the country and one from its end. No word defines the answer, a Sicilian volcano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "energy"
+    }
    }
   },
   {
@@ -993,24 +1105,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "as",
-       "at": 9,
-       "note": "as here means 'in the form of', so the letters are recast into the shape of something new"
-      }
-     ],
      "parts": [
       {
        "words": "As much",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Something the size of a bush.",
-     "walkthrough": "'as' signals the anagram: AS MUCH is recast in the form of the shrub.",
-     "definitionFit": "This shrub or small tree with red autumn leaves and berries is grown in gardens and used for tanning."
+     "surface": "One quantity is compared with the size of a bush.",
+     "walkthrough": "'As much as' looks like a comparison; the first two words are only letters to rearrange.",
+     "definitionFit": "It is a bush or small tree whose leaves are used in tanning and as a spice."
     },
     "features": {
      "aptDefinition": false,
@@ -1257,9 +1363,32 @@
     "enumeration": "5"
    },
    "solution": "FICHU",
-   "annotationWithheld": {
-    "why": "'In a terrific hurry' holds FICHU in 'terrific hurry' but no clue word defines the scarf; the scan prints the same words",
-    "clue": "In a terrific hurry"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that what you want lies within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a terrific hurry",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is rushing about at a frantic pace.",
+     "walkthrough": "The phrase is a natural idiom for haste, which disguises the run across its last two words. No word defines the answer, a woman's lace or muslin scarf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {

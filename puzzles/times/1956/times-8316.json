@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -266,28 +267,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "to",
-       "at": 5,
-       "note": "read as 'turned to', so the word it joins is changed into a new arrangement of its letters"
-      }
-     ],
      "parts": [
       {
        "words": "reside",
        "at": 8,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone longs to settle down and live somewhere.",
-     "walkthrough": "Old Times clues often gave an anagram almost unsignalled; here only 'to' (as in 'turned to') signals that RESIDE is rearranged.",
-     "definitionFit": "A wish and a longing are the same thing, both nouns or both verbs."
+     "surface": "Somebody longs to live in a certain place.",
+     "walkthrough": "'Wish to reside' reads as one longing; cut it after the first word, which is the whole definition.",
+     "definitionFit": "Both can be a noun or a verb for wanting or longing for something."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "reside"
     }
    }
   },
@@ -1237,9 +1232,43 @@
     "enumeration": "6"
    },
    "solution": "SYNODS",
-   "annotationWithheld": {
-    "why": "Daisy ends sleepily (6): the clue gives SY (the end of Daisy) plus NODS (one who ends sleepily nods off) but has no word defining SYNODS, and no supported operation takes two letters from Daisy with the words held.",
-    "clue": "Daisy ends sleepily"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ends",
+         "at": 6,
+         "note": "the ends of a word can be its closing letters, so only the tail is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Daisy",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "sleepily",
+       "at": 11,
+       "gives": "NODS",
+       "note": "someone who behaves sleepily nods, the head dropping forward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Daisy is drowsy by the time she finishes.",
+     "walkthrough": "'Ends' reads as a verb but points to the tail of the name, here two letters. No word defines the answer, which means church councils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
    }
   },
   {

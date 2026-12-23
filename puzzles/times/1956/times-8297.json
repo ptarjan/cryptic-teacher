@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -189,9 +190,31 @@
     "enumeration": "9"
    },
    "solution": "SWINEHERD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Weird hens (anag.)': an anagram with no defining word for SWINEHERD",
-    "clue": "Weird hens (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weird hens",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Weird' could itself signal a shuffle, but it is part of the letters here. No word defines the answer, a person who looks after pigs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Weird"
+    }
    }
   },
   {
@@ -831,28 +854,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "In",
-       "at": 0,
-       "note": "read with the word after it as in vain, signalling the letters go astray and are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "vain. Carl",
-       "at": 3
+       "at": 3,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Carl tries without success to stop the revellers' banquet.",
-     "walkthrough": "VAINCARL is rearranged into the answer.",
-     "definitionFit": "A carnival is a season of revelry and merrymaking, of which feasting is the core."
+     "surface": "Efforts to stop Carl have failed, and he is tucking into a banquet.",
+     "walkthrough": "The full stop after 'vain' is there to part two words whose letters belong together.",
+     "definitionFit": "It is a season of revelry and eating, traditionally held just before Lent."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "vain."
+     "misdirectedWord": "vain"
     }
    }
   },
@@ -1250,9 +1267,38 @@
     "enumeration": "8"
    },
    "solution": "SKILLETS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Ball impossible to return in sets': KILL in SETS gives the letters, but no word defines SKILLETS",
-    "clue": "Ball impossible to return in sets"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sets",
+       "at": 29
+      },
+      {
+       "words": "Ball impossible to return",
+       "at": 0,
+       "gives": "KILL",
+       "note": "in tennis and similar games, a kill is a shot struck too hard to be returned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player faces an unplayable shot during a match.",
+     "walkthrough": "The tennis runs right through the clue, but 'sets' is used only for its letters. No word defines the answer, which means frying pans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sets"
+    }
    }
   }
  ]
