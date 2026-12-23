@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,9 +35,40 @@
     "enumeration": "6"
    },
    "solution": "DOCILE",
-   "annotationWithheld": {
-    "why": "'Allowance divided by a hundred and one' builds DOLE around C and I, but no word of the clue defines DOCILE: the whole clue is wordplay.",
-    "clue": "Allowance divided by a hundred and one"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divided by",
+       "at": 10,
+       "note": "something divided is split apart, here by what is put into the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Allowance",
+       "at": 0,
+       "gives": "DOLE",
+       "note": "a dole is a share handed out, and in Britain the dole is unemployment pay"
+      },
+      {
+       "words": "a hundred and one",
+       "at": 21,
+       "gives": "CI",
+       "note": "CI is 101 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum of money has to be shared out among 101 people.",
+     "walkthrough": "It reads as arithmetic, but 'divided by' means split open by something, not shared among. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -341,25 +373,19 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "did",
-       "at": 15,
-       "note": "something done over is treated roughly, so these letters are turned into a new order"
-      }
-     ],
      "parts": [
       {
        "words": "angel",
-       "at": 9
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "An angel helps gather the harvest.",
-     "walkthrough": "'did' rearranges ANGEL; the whole clue also describes gathering stray grain after reapers.",
-     "definitionFit": "Gathering leftover ears of grain after reaping is the field work meant."
+     "surface": "A heavenly being comes down to lend a hand with the crops.",
+     "walkthrough": "The whole clue describes the action, and one of its words also holds all the letters.",
+     "definitionFit": "Gathering up the leftover corn after the reapers is a traditional job at harvest time."
     },
     "features": {
      "aptDefinition": false,
@@ -641,9 +667,40 @@
     "enumeration": "7"
    },
    "solution": "ALLOWED",
-   "annotationWithheld": {
-    "why": "'Everyone married to a cipher' builds ALL + O + WED, but no word of the clue defines ALLOWED: the whole clue is wordplay.",
-    "clue": "Everyone married to a cipher"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all can mean every person"
+      },
+      {
+       "words": "a cipher",
+       "at": 20,
+       "gives": "O",
+       "note": "a cipher is an old word for zero, written as the letter O"
+      },
+      {
+       "words": "married",
+       "at": 9,
+       "gives": "WED",
+       "note": "wed means married, as in wed to a stranger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole company has a spouse who is a complete nonentity.",
+     "walkthrough": "'A cipher' suggests a person of no importance or a secret code; here it is the figure nought. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cipher"
+    }
    }
   },
   {
@@ -665,9 +722,52 @@
     ]
    },
    "solution": "DOGCOLLAR",
-   "annotationWithheld": {
-    "why": "'The G.O.C. is confused in foreign currency' builds DOLLAR around an anagram of GOC, but no word defines DOG COLLAR: the whole clue is wordplay.",
-    "clue": "The G.O.C. is confused in foreign currency"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foreign currency",
+       "at": 26,
+       "gives": "DOLLAR",
+       "note": "to a British solver the dollar is money from abroad"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 11,
+         "note": "something confused is mixed up, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The G.O.C.",
+         "at": 0,
+         "gives": "GOC",
+         "note": "GOC is the General Officer Commanding, a senior army post"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A general abroad cannot make sense of the local money.",
+     "walkthrough": "'Confused in foreign currency' reads as one idea, a baffled general; split it after 'confused'. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -725,9 +825,71 @@
     "enumeration": "9"
    },
    "solution": "SWEETENED",
-   "annotationWithheld": {
-    "why": "'Go south - west and tee up, need mixture after' builds S + W + EET + ENED, but no word defines SWEETENED: the whole clue is wordplay.",
-    "clue": "Go south — west and tee up, need mixture after"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 16,
+       "note": "and adds the next piece on to what has gone before"
+      },
+      {
+       "text": "after",
+       "at": 41,
+       "note": "after tells you that one piece follows the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go south — west",
+       "at": 0,
+       "gives": "SW",
+       "note": "south-west is a compass direction, shortened to SW"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 24,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tee",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 33,
+         "note": "a mixture is things stirred together, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "need",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer is told which way to head, to set the ball up, and to have a drink afterwards.",
+     "walkthrough": "'Tee up' is one golfing phrase on the surface, but 'up' is a separate instruction. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1232,9 +1394,71 @@
     "enumeration": "7"
    },
    "solution": "MILLION",
-   "annotationWithheld": {
-    "why": "'Monday half over and either way one gets ill in the middle' builds MON around ILL + I, but no word of the clue defines MILLION: the whole clue is wordplay.",
-    "clue": "Monday half over and either way one gets ill in the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 45,
+       "note": "in the middle means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half over",
+         "at": 7,
+         "note": "when something is half over, only half of it has been used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Monday",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and either way",
+         "at": 17,
+         "note": "either way hints that this stretch reads the same from both directions"
+        },
+        {
+         "text": "gets",
+         "at": 36,
+         "note": "one thing getting another takes it alongside, so two pieces are joined"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ill",
+         "at": 41
+        },
+        {
+         "words": "one",
+         "at": 32,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By midday at the start of the working week, one falls sick whatever one does.",
+     "walkthrough": "'In the middle' looks as if it means halfway through the day; it says where the sick part goes. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "middle"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -127,9 +128,40 @@
     "enumeration": "5"
    },
    "solution": "LAPEL",
-   "annotationWithheld": {
-    "why": "Clue 'Imitative creature gets in fifty-fifty' gives LAPEL as APE inside LL, but no word defines the answer.",
-    "clue": "Imitative creature gets in fifty-fifty"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 19,
+       "note": "getting in means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fifty-fifty",
+       "at": 27,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, and here it is wanted twice"
+      },
+      {
+       "words": "Imitative creature",
+       "at": 0,
+       "gives": "APE",
+       "note": "an ape is an animal known for copying, and to ape is to mimic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A copycat animal is let in on equal shares.",
+     "walkthrough": "'Fifty-fifty' suggests an even split, but it is simply the number written twice. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifty-fifty"
+    }
    }
   },
   {
@@ -252,9 +284,35 @@
     "enumeration": "3"
    },
    "solution": "TAB",
-   "annotationWithheld": {
-    "why": "Clue 'Night-flyer dormant' gives TAB as BAT turned upside down, as a sleeping bat hangs, but no word defines the answer.",
-    "clue": "Night-flyer dormant"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "dormant",
+       "at": 12,
+       "note": "this creature sleeps hanging head down, so in a down clue the letters are turned upside down"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Night-flyer",
+       "at": 0,
+       "gives": "BAT",
+       "note": "a bat is a flying animal that comes out after dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature of the night is fast asleep.",
+     "walkthrough": "'Dormant' looks like plain description, but the way this animal sleeps is the instruction. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dormant"
+    }
    }
   },
   {
@@ -650,9 +708,32 @@
     "enumeration": "10"
    },
    "solution": "SPOILSPORT",
-   "annotationWithheld": {
-    "why": "Clue 'Impairs the wine' gives SPOILSPORT as SPOILS plus PORT, but no word defines the answer.",
-    "clue": "Impairs the wine"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Impairs",
+       "at": 0,
+       "gives": "SPOILS",
+       "note": "to impair something is to spoil it"
+      },
+      {
+       "words": "the wine",
+       "at": 8,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something does harm to a good bottle.",
+     "walkthrough": "It reads as one short sentence about a ruined drink, but the words are taken one after the other. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -668,44 +749,10 @@
     "enumeration": "8"
    },
    "solution": "AMRITSAR",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "It's",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 5,
-       "note": "the letters of the next words are taken as the raw material, to be laid out in a fresh order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "Arras",
-       "at": 8,
-       "note": "taken as written"
-      },
-      {
-       "words": "Tim",
-       "at": 14,
-       "note": "taken as written"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Someone called Tim turns up in the French town of Arras.",
-     "walkthrough": "The bare 'It's' is the definition: the answer is a place, the Punjab city, and 'in' tells you its letters are all in ARRAS TIM, rearranged.",
-     "definitionFit": "The Indian city of the Golden Temple is simply the 'it' the clue points to, a place name spelt from the letters given."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "Tim"
-    }
+   "annotationWithheld": {
+    "why": "Clue as held 'It's in Arras Tim': the letters of 'Arras Tim' make the answer, but no word signals a rearrangement ('in' cannot) and no word defines the Indian city ('It' is only a pronoun)",
+    "clue": "It's in Arras Tim",
+    "answer": "AMRITSAR"
    }
   },
   {
@@ -775,9 +822,51 @@
     "enumeration": "5"
    },
    "solution": "PRIAM",
-   "annotationWithheld": {
-    "why": "Clue 'A change of air in the afternoon' gives PRIAM as AIR rearranged inside PM, but no word defines the Trojan king, so it cannot be annotated with a definition.",
-    "clue": "A change of air in the afternoon"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the afternoon",
+       "at": 19,
+       "gives": "PM",
+       "note": "pm stands for the Latin post meridiem, after midday"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A change of",
+         "at": 0,
+         "note": "a change means something is altered, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a trip out for a breather after lunch.",
+     "walkthrough": "'A change of air' is an old phrase for a trip taken for one's health; here the air itself is changed. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {

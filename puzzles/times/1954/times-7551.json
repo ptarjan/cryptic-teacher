@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -638,24 +639,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "be",
-       "at": 20,
-       "note": "the words must become something else, so their letters are rearranged into a new word"
-      }
-     ],
      "parts": [
       {
        "words": "cove I must",
-       "at": 8
+       "at": 8,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A man declaring that he simply has to come from Russia.",
-     "walkthrough": "'Cove' is old British slang for a man, which makes the surface a person's confession; it is anagram fodder with 'I must'.",
-     "definitionFit": "A Muscovite is a native of Moscow, and so a Russian."
+     "surface": "A speaker concludes that he has to be a bay on the coast of Russia.",
+     "walkthrough": "'Cove' is also old British slang for a fellow, so the clue can be heard as 'Russian chap I must be'.",
+     "definitionFit": "Strictly it is a native of Moscow, but the word is long established for anyone from that country."
     },
     "features": {
      "aptDefinition": false,
@@ -893,9 +888,59 @@
     "enumeration": "7"
    },
    "solution": "BRAVADO",
-   "annotationWithheld": {
-    "why": "clue 'Rob disturbed about a V.A.D.' gives BR(AVAD)O as wordplay, but no clue word defines the answer",
-    "clue": "Rob disturbed about a V.A.D."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 4,
+         "note": "something disturbed is no longer in its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rob",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20
+        },
+        {
+         "words": "V.A.D.",
+         "at": 22,
+         "gives": "VAD",
+         "note": "VAD is the Voluntary Aid Detachment, whose volunteers nursed the wounded in the World Wars"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Rob is troubled over a volunteer wartime nurse.",
+     "walkthrough": "'Disturbed about' reads as one phrase, 'worried over'; split it, and each word gives its own instruction. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -985,14 +1030,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "See reversed about the circuits of a:'race-track",
+    "text": "See reversed about the circuits of a race-track",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "ELAPSES",
-   "annotationWithheld": {
-    "why": "clue 'See reversed about the circuits of a race-track' gives E(LAPS)ES as wordplay, but no clue word defines the answer",
-    "clue": "See reversed about the circuits of a:'race-track"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed",
+         "at": 4,
+         "note": "reversed means turned to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "See",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the circuits of a race-track",
+       "at": 19,
+       "gives": "LAPS",
+       "note": "each complete circuit of a race-track is a lap, and there are several"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a car going backwards round a motor-racing course.",
+     "walkthrough": "'About the circuits' reads as 'around the track', but 'about' is there to wrap one piece round another. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
