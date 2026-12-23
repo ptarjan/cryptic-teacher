@@ -13,7 +13,10 @@ check() {  # check <what> <expected type> <clue> <answer> [--definition D] [--bl
   if [ "$want" = "$got" ]; then echo "ok   $what"; else
     echo "FAIL $what: expected [$want], got [$got]"; fails=$((fails + 1)); fi
 }
+. "$REPO/tests/_slices.sh"
+parts 3  # every case below sets what it reads
 
+if part 0; then
 check "a run of words with the answer's letters is an anagram" anagram \
   'Men on phone exchange will be a rarity' PHENOMENON --definition 'a rarity'
 check "the answer inside one word is hidden" "hidden_word" 'Bird spotted in Leatherhead (4)' RHEA
@@ -228,6 +231,9 @@ want="['situated'] None None ['criminal']"
 if [ "$hiding" = "$want" ]; then echo "ok   a one-part clue's indicator is its free words, one run, less the end words blogs leave out"; else
   echo "FAIL hiding run: expected [$want], got [$hiding]"; fails=$((fails + 1)); fi
 
+fi  # part
+
+if part 1; then
 # A homophone's or a spoonerism's block is the blog's, heard: the words it
 # gives for the clue words, kept as soundsLike (blog_facts.heard_blocks), where
 # they sound like the whole answer, or swapped, like a spoonerism's parts, and
@@ -440,6 +446,9 @@ print(len(workers) == 2, alive == [], kid.stderr.read() == "")')
 if [ "$orphan" = "True True True" ]; then echo "ok   a killed run leaves no pool worker reading on, and no traceback"; else
   echo "FAIL orphaned workers: expected [True True True], got [$orphan]"; fails=$((fails + 1)); fi
 
+fi  # part
+
+if part 2; then
 # The lexicons are built on the desktop, its beats skipped; with no desktop,
 # here, a process each, as one process builds them, our annotations counted
 # in the indicator lexicon.
@@ -623,5 +632,6 @@ True True True True
 True True True True True True"
 if [ "$store" = "$want" ]; then echo "ok   the stored lexicon chunks and clue results match a full build, and a deadline stops cleanly"; else
   echo "FAIL store: expected [$want], got [$store]"; fails=$((fails + 1)); fi
+fi  # part
 
 [ "$fails" -eq 0 ] && echo "all letter_facts checks passed" || { echo "$fails failed"; exit 1; }
