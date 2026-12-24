@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -828,10 +829,32 @@
     "enumeration": "5"
    },
    "solution": "OATHS",
-   "annotationWithheld": {
-    "why": "'A host of swear-words': the answer is an anagram of A HOST, defined by 'swear-words', but the clue has no word that signals an anagram.",
-    "clue": "A host of swear-words",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swear-words",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A host",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody lets out a great stream of bad language.",
+     "walkthrough": "'A host of' reads as 'a great many', but the first two words are there for their letters. Times puzzles of this period often left an anagram unannounced.",
+     "definitionFit": "Profanities and curses go by this name, as when someone mutters them under the breath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "host"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -375,13 +376,38 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 57,
+       "note": "a piece in the middle stands between the parts on either side of it"
+      }
+     ],
      "parts": [
       {
-       "words": "greets",
-       "at": 3,
-       "gives": "HAIL",
-       "note": "greets means hails"
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "first and last",
+         "at": 17,
+         "note": "one piece comes at the start and the other at the finish"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greets",
+         "at": 3,
+         "gives": "HAIL",
+         "note": "to greet someone is to hail them"
+        },
+        {
+         "words": "a girl",
+         "at": 10,
+         "gives": "LASSIE",
+         "note": "a lassie is a Scottish word for a girl"
+        }
+       ]
       },
       {
        "op": "anagram",
@@ -389,12 +415,12 @@
         {
          "text": "doesn't",
          "at": 37,
-         "note": "with 'clearly', says the word is not seen clearly, so its letters come out muddled"
+         "note": "with 'clearly', it means a blurred view, so the letters lose their proper order"
         },
         {
          "text": "clearly",
          "at": 49,
-         "note": "with 'doesn't', says the word is not clear, so its letters are scrambled"
+         "note": "with 'doesn't', it means things look muddled, so the letters are out of order"
         }
        ],
        "parts": [
@@ -403,23 +429,17 @@
          "at": 45
         }
        ]
-      },
-      {
-       "words": "a girl",
-       "at": 10,
-       "gives": "LASSIE",
-       "note": "lassie is a Scottish word for a girl"
       }
      ]
     },
     "explanation": {
-     "surface": "A man who welcomes a young woman at both ends but has blurry vision in between.",
-     "walkthrough": "'first and last' and 'in the middle' fix the order: greeting at the front, girl at the back, muddled 'see' between. 'He' is the Emperor of Ethiopia.",
-     "definitionFit": "The Ethiopian emperor was a man, so a male pronoun stands for him."
+     "surface": "A short-sighted man says hello to a young woman.",
+     "walkthrough": "'He' is all the definition there is: a man, to be named from the wordplay. He was the emperor of Ethiopia, much in the news in the 1930s.",
+     "definitionFit": "The pronoun points to a man, here the emperor who ruled Ethiopia from 1930."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "see"
+     "misdirectedWord": "He"
     }
    }
   },
@@ -1012,10 +1032,32 @@
     "enumeration": "7"
    },
    "solution": "LATERAN",
-   "annotationWithheld": {
-    "why": "Learn at church in Rome: LATERAN is an anagram of LEARN AT, but no clue word signals the rearrangement; 'church in Rome' is the definition and every other word is fodder",
-    "clue": "Learn at church in Rome",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church in Rome",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Learn at",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are invited to take lessons in an Italian place of worship.",
+     "walkthrough": "'Learn' suggests a Sunday school, but it only supplies letters. Times puzzles of this period often left an anagram unannounced.",
+     "definitionFit": "St John's basilica of this name is the cathedral of the Pope as bishop of the city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Learn"
+    }
    }
   },
   {
@@ -1086,10 +1128,33 @@
     "enumeration": "5"
    },
    "solution": "NAIVE",
-   "annotationWithheld": {
-    "why": "A vein of simplicity: NAIVE is an anagram of A VEIN, but no clue word signals the rearrangement; 'of simplicity' is the only possible definition",
-    "clue": "A vein of simplicity",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of simplicity",
+      "at": 7,
+      "note": "the phrase works as an adjective: marked by a simple, trusting nature"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A vein",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a streak of innocence in their character.",
+     "walkthrough": "'Vein' reads as a streak running through a character, but it only supplies letters. Times puzzles of this period often left an anagram unannounced.",
+     "definitionFit": "Someone artless and unsophisticated shows this innocent, trusting quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vein"
+    }
    }
   },
   {
