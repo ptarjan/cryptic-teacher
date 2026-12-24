@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "31 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed; printed-crossing fills: 2-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "31 entries, 66 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "5-across": "CRITICS",
    "5-down": "CRATERS",
@@ -34,8 +34,63 @@
    "23-across": "CYNIC",
    "26-across": "DETESTS",
    "27-across": "SCENERY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FEATHER",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "FRANTIC",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "ACKNOWLEDGEMENT",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CLERGYMAN",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "RIO",
+    "sure": 88,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "BUDGE",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EMERGES",
+    "sure": 77,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "RATIONS",
+    "sure": 94,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "INELEGANT",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "AVENGER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -49,6 +104,34 @@
     "text": "Reputedly able to knock people down, but never known to do so.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "FEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reputedly able to knock people down, but never known to do so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reputedly able to knock people down, but never known to do so",
+       "at": 0,
+       "note": "the saying is that a very surprised person could be knocked down by something almost weightless"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a boxer whose reputation outruns the record. The source is the idiom of astonishment, 'you could have knocked me down with a ...', which nobody has ever tested.",
+     "definitionFit": "In the familiar idiom, a single plume is said to be enough to topple an astonished person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knock"
+    }
    }
   },
   {
@@ -63,6 +146,33 @@
     "text": "There's something grotesque in being wildly excited.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "FRANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's something grotesque in being wildly excited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's something grotesque in being wildly excited",
+       "at": 0,
+       "note": "the clue describes a state of wild agitation, and adds that a word for something grotesque can be seen inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wildly excited' is the meaning. The first half is an extra hint: ANTIC, an old word for something grotesque, sits inside the answer, though the letters around it are not clued.",
+     "definitionFit": "Someone beside themselves with agitation is wildly excited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -78,7 +188,33 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "ACKNOWLEDGEMENT"
+   "solution": "ACKNOWLEDGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Admission",
+       "at": 0,
+       "note": "admission here is owning up to something, not getting in through a door"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word clue with no wordplay: think of confessing a fact rather than of a ticket at the gate.",
+     "definitionFit": "To admit a fact is to concede that it is true, and this is the noun for doing so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Admission"
+    }
+   }
   },
   {
    "number": 3,
@@ -92,6 +228,40 @@
     "text": "Warm a chicken for an unbeliever.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "HEATHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbeliever",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Warm",
+       "at": 0,
+       "gives": "HEAT",
+       "note": "warm is a verb here, to raise the temperature of something"
+      },
+      {
+       "words": "a chicken",
+       "at": 5,
+       "gives": "HEN",
+       "note": "a hen is a female chicken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reheats a bird to feed a guest who has no religion.",
+     "definitionFit": "A person who does not hold the prevailing religion was called this by those who did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Warm"
+    }
    }
   },
   {
@@ -106,6 +276,43 @@
     "text": "Essential part of a plant that sounds democratic.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "RADICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential part of a plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RADICLE",
+     "indicators": [
+      {
+       "text": "that sounds",
+       "at": 26,
+       "note": "sounds means a word is taken by ear, so its spelling may differ"
+      }
+     ],
+     "parts": [
+      {
+       "words": "democratic",
+       "at": 38,
+       "gives": "RADICAL",
+       "note": "a radical in British politics was a reformer who wanted power extended to the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some vital piece of a plant appears to believe in votes for all.",
+     "walkthrough": "The Radicals were the reforming wing of nineteenth-century British politics, hence 'democratic'.",
+     "definitionFit": "It is the embryo root of a seedling, without which nothing could grow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "democratic"
+    }
    }
   },
   {
@@ -121,7 +328,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CRITICS"
+   "solution": "CRITICS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Ready-made according to B'. It breaks off after the B, probably the start of a name such as Byron, whose line has critics 'ready made'; no page image exists to confirm the missing words.",
+    "clue": "Ready-made according to B",
+    "answer": "CRITICS"
+   }
   },
   {
    "number": 5,
@@ -132,11 +344,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A case in holes, quite common during thenar.",
+    "text": "A case in holes, quite common during the war.",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CRATERS"
+   "solution": "CRATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case in holes, quite common during the war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case in holes, quite common during the war",
+       "at": 0,
+       "note": "the holes are those that bursting shells left in the ground, and a word for a packing case can be seen in them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The war is the First World War, twelve years before this puzzle. 'A case in' is an extra hint: CRATE can be seen in the answer, though its last two letters are not clued.",
+     "definitionFit": "Shellfire left the battlefields of the First World War pitted with these hollows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +389,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INTEGER"
+   "solution": "INTEGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should be a schoolboy's joy, for fractions are forbidden here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should be a schoolboy's joy, for fractions are forbidden here",
+       "at": 0,
+       "note": "the clue describes a kind of number that has no fractional part, a relief to a pupil who hates arithmetic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Here' suggests a place, perhaps a school without arithmetic; it is a number that admits no fractions.",
+     "definitionFit": "A whole number has no fractional part, so a pupil who dreads fractions would welcome it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +431,33 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "INCOMPREHENSIVE"
+   "solution": "INCOMPREHENSIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 23,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "His cop? Never! Mine!",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition at all: the setter gives only the letters and says that they are an anagram."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cop"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +470,34 @@
    "clue": {
     "text": "This bone belies its name, it's in front."
    },
-   "solution": "STERNAL"
+   "solution": "STERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bone belies its name, it's in front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bone belies its name, it's in front",
+       "at": 0,
+       "note": "the name of this bone begins like a word for the back of a ship, yet the bone is at the front of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stern is the rear of a ship, so the name suggests the back; the breastbone is at the front of the chest.",
+     "definitionFit": "It describes the breastbone, which lies at the front of the chest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +510,33 @@
    "clue": {
     "text": "It's bound to be clumsy when you pull the wrong way at the finish."
    },
-   "solution": "AWKWARD"
+   "solution": "AWKWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bound to be clumsy when you pull the wrong way at the finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's bound to be clumsy when you pull the wrong way at the finish",
+       "at": 0,
+       "note": "the clue means clumsy, and it adds that a word for pull can be read backwards in the closing letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Clumsy' is the meaning. 'Pull the wrong way at the finish' is an extra hint: DRAW reads backwards in the last four letters, while the first three are not clued.",
+     "definitionFit": "Anything clumsy is ungainly or lacking in skill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pull"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +549,44 @@
    "clue": {
     "text": "I can make this thing with claret."
    },
-   "solution": "ARTICLE"
+   "solution": "ARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this thing",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can make",
+       "at": 2,
+       "note": "one set of letters can make another when they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "claret",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker boasts of a creation that needs nothing but red wine.",
+     "walkthrough": "'I' looks like the speaker, but it is one of the letters to be used along with the wine.",
+     "definitionFit": "An object or item of any kind is a thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +601,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TROTH"
+   "solution": "TROTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lovers' plight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lovers' plight",
+       "at": 0,
+       "note": "plight is an old verb meaning to pledge, and this is what lovers pledge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as the sad state lovers are in. In the old marriage service, though, the couple 'plight' their faith to each other, and that promise is wanted.",
+     "definitionFit": "Couples pledge, or plight, their faithfulness to each other in the marriage service."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plight"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,6 +642,34 @@
     "text": "Not mathematician though makes one out of two.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "CLERGYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not mathematician though makes one out of two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not mathematician though makes one out of two",
+       "at": 0,
+       "note": "the sum is a wedding, where two people are declared to be one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like bad arithmetic. The Christian marriage service says that the two 'shall be one flesh', so think of the person who conducts it.",
+     "definitionFit": "A priest or vicar marries couples, joining two people into one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mathematician"
+    }
    }
   },
   {
@@ -245,9 +681,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "Looks like'a cooperative landing party, due no doubt to holes in the vessels.",
+    "text": "Looks like a cooperative landing party, due no doubt to holes in the vessels.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "COLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "due no doubt to holes in the vessels",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CO LANDERS",
+     "parts": [
+      {
+       "words": "Looks like a cooperative landing party",
+       "at": 0,
+       "note": "co- means jointly, and people who come ashore are landers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors come ashore together because their ships have sprung leaks.",
+     "walkthrough": "The 'vessels' are not ships but kitchen bowls, and the holes are there on purpose.",
+     "definitionFit": "These are kitchen strainers, bowls pierced with holes to let the water out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vessels"
+    }
    }
   },
   {
@@ -262,6 +728,29 @@
     "text": "Japanese weight found in South America.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "RIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japanese weight",
+      "at": 0,
+      "meaning": "a unit of weight in old Japan, used for gold, and later the name of a gold coin"
+     },
+     {
+      "text": "found in South America",
+      "at": 16,
+      "meaning": "the short name of a famous Brazilian city"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Japanese unit appears in Victorian English books in this three-letter form. It went out of use when the yen arrived in 1871, so few solvers will know it today.",
+     "definitionFit": "This was an old Japanese measure of gold, and the Brazilian city of Carnival is in South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -276,7 +765,33 @@
     "text": "What Cobbett's \"Rides\" were.",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Cobbett's \"Rides\" were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Cobbett's \"Rides\" were",
+       "at": 0,
+       "note": "William Cobbett wrote a famous book about his journeys on horseback, and its title describes them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "William Cobbett was an English journalist and reformer. He toured the farming counties in the 1820s, and the book's title is this adjective plus 'Rides'.",
+     "definitionFit": "Cobbett's journeys took him through the English countryside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rides"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,6 +805,33 @@
     "text": "The first shoot begins to stir.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "BUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first shoot begins to stir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first shoot begins to stir",
+       "at": 0,
+       "note": "the clue means to start moving, and it adds that a word for a young shoot can be seen at the front"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stir' gives the meaning. 'The first shoot' is an extra hint: BUD, a young shoot, opens the answer, though the last two letters are not clued.",
+     "definitionFit": "To stir is to move slightly from a position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shoot"
+    }
    }
   },
   {
@@ -304,6 +846,41 @@
     "text": "A ship and nothing more-a sort of pirate perhaps.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "BRIGAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of pirate perhaps",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A ship",
+       "at": 0,
+       "gives": "BRIG",
+       "note": "a brig is a two-masted sailing ship"
+      },
+      {
+       "words": "and nothing more",
+       "at": 7,
+       "gives": "AND",
+       "note": "the word 'and' is used as it stands, with nothing more added to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plain vessel turns out to be crewed by a robber of the seas.",
+     "walkthrough": "'Nothing more' tempts you to look for an O; it only says that the clue stops at 'and'.",
+     "definitionFit": "A pirate is a robber at sea, and this is a robber who works on land in a gang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -318,6 +895,33 @@
     "text": "Results.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "EMERGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Results",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Results",
+       "at": 0,
+       "note": "results is a verb here, meaning comes out as a consequence"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a plural noun, as in exam results; read it as a verb.",
+     "definitionFit": "What results from something comes out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Results"
+    }
    }
   },
   {
@@ -333,7 +937,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "FORGATHER"
+   "solution": "FORGATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meet your friends",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Go farther",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to travel a longer distance in order to see the people you like.",
+     "walkthrough": "The clue gives no signal that letters are to be rearranged, which was common in puzzles of 1930.",
+     "definitionFit": "It is an old word meaning to assemble or come together socially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "farther"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +979,40 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FIACRES"
+   "solution": "FIACRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicles you might expect them to be faster",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provide",
+       "at": 9,
+       "note": "to provide something is to supply the material for it, so these letters are used to make something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If races",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cars that come out of the racing world ought to be quicker than others.",
+     "walkthrough": "These are small French horse-drawn cabs, so the setter remarks that vehicles made from 'races' ought to go faster.",
+     "definitionFit": "They are French hackney carriages, plodding horse-drawn cabs in spite of the racing talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "races"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,6 +1026,33 @@
     "text": "A sailor is backward in beginning his food.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "RATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sailor is backward in beginning his food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sailor is backward in beginning his food",
+       "at": 0,
+       "note": "the clue means a sailor's allowance of food, and a short word for a sailor can be read backwards at its beginning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'His food' is the meaning. The rest is an extra hint: TAR, a sailor, reads backwards at the beginning of the answer, though the last four letters are not clued.",
+     "definitionFit": "A sailor's food was issued as a fixed daily allowance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -377,7 +1068,28 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ASCRIBE"
+   "solution": "ASCRIBE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A SCRIBE",
+     "parts": [
+      {
+       "words": "Just a writer",
+       "at": 0,
+       "note": "a scribe is a person who writes, and 'just' says that nothing else is needed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: nothing in it means to attribute, which is what the answer means as one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 21,
@@ -391,6 +1103,44 @@
     "text": "When the earthenware is chipped it helps to make the garden pretty.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ROCKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it helps to make the garden pretty",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is chipped",
+       "at": 21,
+       "note": "a chipped thing has lost a small piece from its edge"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the earthenware",
+       "at": 5,
+       "gives": "CROCKERY",
+       "note": "crockery is plates, cups and other earthenware dishes"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Broken pots are put to decorative use among the flower beds.",
+     "definitionFit": "A bank of stones planted with alpines is an ornamental garden feature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chipped"
+    }
    }
   },
   {
@@ -405,6 +1155,34 @@
     "text": "Unsightly, the limb in the centre is evidently too conspicuous.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "INELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsightly, the limb in the centre is evidently too conspicuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unsightly, the limb in the centre is evidently too conspicuous",
+       "at": 0,
+       "note": "the clue means unsightly, and it adds that a word for a limb can be seen in the middle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unsightly' is the meaning. The rest is an extra hint: LEG stands exactly in the centre of the answer, though the letters on each side are not clued.",
+     "definitionFit": "Something unsightly lacks grace and good taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "limb"
+    }
    }
   },
   {
@@ -420,7 +1198,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CYNIC"
+   "solution": "CYNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diogenes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diogenes",
+       "at": 0,
+       "note": "Diogenes was the Greek philosopher said to have lived in a tub, and the clue asks for the school he belonged to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Diogenes of Sinope is said to have gone about with a lamp in daylight, looking for an honest man.",
+     "definitionFit": "Diogenes was the most famous member of the Greek school of philosophers who scorned comfort and convention."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -434,6 +1237,33 @@
     "text": "A redresser of wrongs sets out with a salutation.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "AVENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A redresser of wrongs sets out with a salutation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A redresser of wrongs sets out with a salutation",
+       "at": 0,
+       "note": "the clue means a person who punishes wrongs, and a Latin greeting can be seen at the start of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A redresser of wrongs' is the meaning. The rest is an extra hint: AVE, the Latin for 'hail', begins the answer, though the last four letters are not clued.",
+     "definitionFit": "Someone who redresses wrongs exacts retribution for the injured party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "salutation"
+    }
    }
   },
   {
@@ -448,6 +1278,44 @@
     "text": "To rust sounds like the death of a favourite farm animal.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "OXIDISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To rust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OXIDISE",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 8,
+       "note": "sounds like means the words are taken by ear, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the death of a favourite farm animal",
+       "at": 20,
+       "gives": "OXYDIES",
+       "note": "a much-loved ox might be called Oxy, and at its death Oxy dies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rusting makes a noise as sad as the loss of a cherished beast.",
+     "walkthrough": "'Favourite' matters: it makes the ox a pet, with a pet's name.",
+     "definitionFit": "Iron rusts when it combines with oxygen from the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
    }
   },
   {
@@ -463,7 +1331,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DETESTS"
+   "solution": "DETESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abhors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abhors",
+       "at": 0,
+       "note": "abhors means regards with disgust, and the clue asks only for another verb with that sense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word clue with no wordplay: only a synonym is wanted.",
+     "definitionFit": "Both verbs mean hates intensely."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1371,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SCENERY"
+   "solution": "SCENERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's always make-up on the stage, but you expect natural features in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's always make-up on the stage, but you expect natural features in this",
+       "at": 0,
+       "note": "the features are hills, trees and rivers, not a face, and the same word covers the painted cloths of a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "After 'make-up', 'features' suggests an actor's face. The features are those of a landscape, and the stage has its own painted version.",
+     "definitionFit": "Landscape consists of natural features, and a theatre's painted backdrop imitates it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "features"
+    }
+   }
   }
  ]
 }
