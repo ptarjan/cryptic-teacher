@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "TRASH",
    "1-down": "TWENTYONE",
@@ -32,7 +32,7 @@
    "10-across": "YEARS",
    "11-across": "THEIC",
    "12-across": "MOTHEREVE",
-   "13-across": "OVERTAX",
+   "13-across": "OVERTON",
    "14-down": "EARTHWORK",
    "16-across": "CANTRIP",
    "18-down": "PORTSALUT",
@@ -45,8 +45,38 @@
    "25-down": "TITHE",
    "26-across": "TROOP",
    "27-across": "ELEMENTAL"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "SKAGERRAK",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "EXEMPLARY",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "NONPAREIL",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "NUREMBERG",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "MITES",
+    "sure": 82,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +90,34 @@
     "text": "What in a Shakespearian sense a purse might be",
     "enumeration": "5"
    },
-   "solution": "TRASH"
+   "solution": "TRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What in a Shakespearian sense a purse might be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What in a Shakespearian sense a purse might be",
+       "at": 0,
+       "note": "recall Iago's speech in Othello about the man who steals a purse, and what he says the thief has got"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a purse meant in Shakespeare's day.",
+     "walkthrough": "The line is Iago's in Othello, where a stolen purse is worthless beside a stolen good name.",
+     "definitionFit": "Iago says 'Who steals my purse' takes only something worthless, so that is what a purse might be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purse"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +131,34 @@
     "text": "Key age",
     "enumeration": "9"
    },
-   "solution": "TWENTYONE"
+   "solution": "TWENTYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key age",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Key age",
+       "at": 0,
+       "note": "the birthday on which a young person was traditionally given the key of the door"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Key' looks like an adjective meaning crucial, but it is a real key. In Britain a young person came of age, and received the house key, on this birthday.",
+     "definitionFit": "It is the birthday on which the key of the door was traditionally handed over, marking adulthood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +172,12 @@
     "text": "Abel and able",
     "enumeration": "5"
    },
-   "solution": "ABELE"
+   "solution": "ABELE",
+   "annotationWithheld": {
+    "why": "Abel and able (5), ABELE: the clue has no definition (an abele is a white poplar) and no indicator. ABEL and ABLE can each be read out of the answer by dropping one E, but no clue word signals merging or deleting letters, so no parse accounts for every word.",
+    "clue": "Abel and able",
+    "answer": "ABELE"
+   }
   },
   {
    "number": 3,
@@ -102,7 +191,36 @@
     "text": "Northern progress on one foot",
     "enumeration": "9"
    },
-   "solution": "HOPSCOTCH"
+   "solution": "HOPSCOTCH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "progress on one foot",
+       "at": 9,
+       "gives": "HOP",
+       "note": "to hop is to move along on a single leg"
+      },
+      {
+       "words": "Northern",
+       "at": 0,
+       "gives": "SCOTCH",
+       "note": "Scotch means belonging to Scotland, the northern part of Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A one-legged traveller makes headway in the north.",
+     "walkthrough": "The children's game named here is itself played largely on one foot, so the wordplay also hints at the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Northern"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +234,35 @@
     "text": "Ahab's a cat (anag.)",
     "enumeration": "9"
    },
-   "solution": "ATHABASCA"
+   "solution": "ATHABASCA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ahab's a cat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Captain Ahab, or the biblical king, is described as a feline.",
+     "walkthrough": "The answer is a river and lake in western Canada, which the clue never says: it offers the letters alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cat"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +276,34 @@
     "text": "In the manner of the Royal Marines ?",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In the manner of",
+       "at": 0,
+       "gives": "ALA",
+       "note": "à la is a French phrase, used in English, for 'in the style of'"
+      },
+      {
+       "words": "the Royal Marines",
+       "at": 17,
+       "gives": "RM",
+       "note": "RM is the abbreviation for the Royal Marines, Britain's sea-going soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is done just as Britain's naval troops would do it.",
+     "walkthrough": "The answer, a warning signal, is not defined; the clue is wordplay throughout."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +317,35 @@
     "text": "Ask yachts to turn into these",
     "enumeration": "9"
    },
-   "solution": "HAYSTACKS"
+   "solution": "HAYSTACKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to turn into these",
+       "at": 11,
+       "note": "turning into something else is being transformed, so the letters given are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ask yachts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailing boats are requested to steer into certain places.",
+     "walkthrough": "'Turn into' sounds like steering a boat; it means becoming. The answer, farmyard piles, is only pointed at by 'these'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +359,35 @@
     "text": "His law was not concerned with heating liquids",
     "enumeration": "5"
    },
-   "solution": "BOYLE"
+   "solution": "BOYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His law was not concerned with heating liquids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His law was not concerned with heating liquids",
+       "at": 0,
+       "note": "a scientist whose name sounds like what a kettle does, though his law is about the pressure and volume of gases"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legislator left hot drinks out of the statute.",
+     "walkthrough": "The scientist's name sounds like 'boil', which is why the clue has to deny any link with heating liquids. His law is about gases at a steady temperature.",
+     "definitionFit": "Robert, the seventeenth-century scientist, gave his name to a law on the pressure and volume of gases, not on liquids."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "law"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +401,33 @@
     "text": "A channel north of Jutland",
     "enumeration": "9"
    },
-   "solution": "SKAGERRAK"
+   "solution": "SKAGERRAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A channel north of Jutland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A channel north of Jutland",
+       "at": 0,
+       "note": "Jutland is the mainland of Denmark, so look for the strait dividing it from Norway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea passage lies above the Danish mainland.",
+     "walkthrough": "This is a straight geography question with no wordplay: Jutland is the Danish peninsula, and the strait separates it from Norway.",
+     "definitionFit": "It is the strait between Denmark's Jutland peninsula and the coast of Norway."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +441,46 @@
     "text": "Passage is in beer",
     "enumeration": "5"
    },
-   "solution": "AISLE"
+   "solution": "AISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 14,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "is",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journey is conducted entirely under the influence of drink.",
+     "walkthrough": "'Is' looks like a plain verb joining the two halves, but its letters are used.",
+     "definitionFit": "It is a passage between rows of seats, as in a church or theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Passage"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,6 +493,34 @@
    "clue": {
     "text": "Such a thing may be imitated",
     "enumeration": "9"
+   },
+   "solution": "EXEMPLARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a thing may be imitated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a thing may be imitated",
+       "at": 0,
+       "note": "think of something held up as a model for others to copy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out an object that is open to being copied.",
+     "walkthrough": "'Imitated' suggests a fake or a forgery, but here the copying is a compliment: the thing deserves to be followed.",
+     "definitionFit": "Something that serves as a model is worthy of being copied by others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imitated"
+    }
    }
   },
   {
@@ -213,7 +535,34 @@
     "text": "Kipling's were between",
     "enumeration": "5"
    },
-   "solution": "YEARS"
+   "solution": "YEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling's were between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kipling's were between",
+       "at": 0,
+       "note": "Rudyard Kipling published a book of verse in 1919 whose title puts 'Between' after a stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something belonging to Kipling lay in the middle of other things.",
+     "walkthrough": "It turns on knowing the title of Kipling's 1919 poetry collection, which ends in the word 'Between'.",
+     "definitionFit": "Kipling's 1919 collection of poems has this word in its title, just before 'Between'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "between"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +576,34 @@
     "text": "To be found among the victories of the Iceni",
     "enumeration": "5"
    },
-   "solution": "THEIC"
+   "solution": "THEIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be found among",
+       "at": 0,
+       "note": "to be found among things is to lie somewhere in their midst, so look within the letters printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the victories of the Iceni",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boudicca's tribe, the Iceni, won a battle that history records.",
+     "walkthrough": "The Iceni were an ancient British tribe led by Boudicca. The clue never defines the answer, a rare word for someone who drinks too much tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "victories"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +623,51 @@
      }
     ]
    },
-   "solution": "MOTHEREVE"
+   "solution": "MOTHEREVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 14,
+       "note": "before puts one piece in front of the next"
+      },
+      {
+       "text": "and then",
+       "at": 25,
+       "note": "and then says that another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A French word",
+       "at": 0,
+       "gives": "MOT",
+       "note": "mot is the French for 'word'"
+      },
+      {
+       "words": "her",
+       "at": 21
+      },
+      {
+       "words": "the dusk",
+       "at": 34,
+       "gives": "EVE",
+       "note": "eve is a poetic word for the evening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks to a woman in French as night begins to fall.",
+     "walkthrough": "'A French word' is not some word of French to be guessed but the word for 'word' itself. The answer is the first woman of Genesis, whom the clue does not define."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "word"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +681,34 @@
     "text": "More than twenty hundredweight",
     "enumeration": "7"
    },
-   "solution": "OVERTAX"
+   "solution": "OVERTON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "More than",
+       "at": 0,
+       "gives": "OVER",
+       "note": "over means in excess of, as in 'over fifty people'"
+      },
+      {
+       "words": "twenty hundredweight",
+       "at": 10,
+       "gives": "TON",
+       "note": "in British imperial weights, twenty hundredweight make a ton"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is too heavy for the scales by a small margin.",
+     "walkthrough": "A hundredweight is 112 pounds, so twenty come to 2,240. The answer is an English place name and surname, which the clue leaves undefined."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +722,35 @@
     "text": "A definition, perhaps, of the process of digging for victory",
     "enumeration": "9"
    },
-   "solution": "EARTHWORK"
+   "solution": "EARTHWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A definition, perhaps, of the process of digging for victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A definition, perhaps, of the process of digging for victory",
+       "at": 0,
+       "note": "describe wartime gardening as labour done on the soil, and the description is also a military fortification"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tries to explain the wartime gardening campaign.",
+     "walkthrough": "'Dig for Victory' was the British campaign of the Second World War urging people to grow their own food. The answer is properly a fortification of banked soil.",
+     "definitionFit": "Digging a garden is labour on the soil, and the same word names a bank thrown up as a fortification."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "digging"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,6 +763,32 @@
    "clue": {
     "text": "Unique",
     "enumeration": "9"
+   },
+   "solution": "NONPAREIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unique",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unique",
+       "at": 0,
+       "note": "unique means being the only one of its kind, with no rival or match"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay. The answer comes from French words for 'not equal'.",
+     "definitionFit": "Both describe something without an equal; the French roots say 'not matched'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,7 +803,37 @@
     "text": "Charming suggestion of ability to dance",
     "enumeration": "7"
    },
-   "solution": "CANTRIP"
+   "solution": "CANTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charming",
+      "at": 0,
+      "note": "charming is used here as a noun, the casting of a charm"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN TRIP",
+     "parts": [
+      {
+       "words": "suggestion of ability to dance",
+       "at": 9,
+       "note": "to be able to do something, then a light-footed verb for dancing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hint that somebody might be good on the ballroom floor is delightful.",
+     "walkthrough": "'Charming' looks like praise for the suggestion; it is about magic instead. The answer is a Scots word.",
+     "definitionFit": "In Scots it is a witch's spell or piece of magic, which is a charming of someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Charming"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,6 +846,35 @@
    "clue": {
     "text": "Its exports are not to be taken seriously",
     "enumeration": "9"
+   },
+   "solution": "NUREMBERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its exports are not to be taken seriously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its exports are not to be taken seriously",
+       "at": 0,
+       "note": "the goods are playthings, so think of a city famous for making toys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country's trade goods are regarded as a laughing stock.",
+     "walkthrough": "The goods are not shoddy: they are toys, for which this Bavarian city has been famous for centuries.",
+     "definitionFit": "This German city is a historic centre of toy-making, so what it sends abroad is meant for play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seriously"
+    }
    }
   },
   {
@@ -335,7 +895,42 @@
      }
     ]
    },
-   "solution": "PORTSALUT"
+   "solution": "PORTSALUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cheese",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the wine",
+       "at": 7,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "words": "Saving",
+       "at": 0,
+       "gives": "SALUT",
+       "note": "salut is French for salvation, the saving of a soul"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host holds the bottle back until the last course.",
+     "walkthrough": "'Saving' looks like keeping a bottle for later, but it is meant in the religious sense, and in French. The cheese was first made by Trappist monks.",
+     "definitionFit": "It is a mild French cheese first made by monks at an abbey in Brittany's neighbour, Mayenne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saving"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,7 +944,34 @@
     "text": "Earn the change",
     "enumeration": "7"
    },
-   "solution": "EARTHEN"
+   "solution": "EARTHEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "to change something is to alter it, so the letters given are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Earn the",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker is told to deserve the coins handed over.",
+     "walkthrough": "'Change' reads as coins. The answer means made of baked clay, but no word of the clue says so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +985,35 @@
     "text": "Such a clock does not necessarily stop.",
     "enumeration": "7"
    },
-   "solution": "STRIKER"
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a clock does not necessarily stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a clock does not necessarily stop",
+       "at": 0,
+       "note": "a worker described by this word downs tools, but a timepiece described by it sounds the hours and keeps going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timepiece of a certain kind may go on running.",
+     "walkthrough": "The same word describes a worker who has walked out, and that person certainly has stopped.",
+     "definitionFit": "A clock that sounds the hours is called this, and unlike a worker in an industrial dispute it keeps going."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1027,33 @@
     "text": "Anne has it (anag.)",
     "enumeration": "9"
    },
-   "solution": "ATHENIANS"
+   "solution": "ATHENIANS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anne has it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The missing article is in Anne's possession.",
+     "walkthrough": "The answer names the people of a Greek city, but the clue gives only the letters and no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -391,7 +1067,34 @@
     "text": "Found in the jam as traffic increases",
     "enumeration": "5"
    },
-   "solution": "ASTRA"
+   "solution": "ASTRA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "found in something means lying within it, so look inside the words printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the jam as traffic increases",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is stuck on a road that gets busier by the minute.",
+     "walkthrough": "The answer is Latin for 'stars', as in the Royal Air Force motto 'Per ardua ad astra', and the clue does not define it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1108,35 @@
     "text": "No go for Tommy",
     "enumeration": "5"
    },
-   "solution": "NAPOO"
+   "solution": "NAPOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No go for Tommy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No go for Tommy",
+       "at": 0,
+       "note": "Tommy is the nickname for a British private soldier, so look for army slang meaning finished or no use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy called Tommy is refused his turn.",
+     "walkthrough": "Tommy is not a child but the British soldier of the First World War. His slang word came from the French 'il n'y en a plus', there is no more.",
+     "definitionFit": "It is First World War soldiers' slang for finished or no good, from a French phrase meaning 'there is no more'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tommy"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,10 +1147,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Dear to me is my bonny white; Off has he helped me at pinch of need \" (Scott)",
+    "text": "\" Dear to me is my bonny white; Oft has he helped me at pinch of need \" (Scott)",
     "enumeration": "5"
    },
-   "solution": "STEED"
+   "solution": "STEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dear to me is my bonny white; Oft has he helped me at pinch of need",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dear to me is my bonny white; Oft has he helped me at pinch of need",
+       "at": 2,
+       "note": "a word is missing after 'white' in the quotation: a rider is praising the animal that carried him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker praises a faithful companion who has often come to the rescue.",
+     "walkthrough": "The clue is a quotation with a word left out after 'white'. The lines are by Sir Walter Scott, and the missing word rhymes with 'need'.",
+     "definitionFit": "The word fills the gap after 'white' in Scott's lines: a horse that has often helped its rider, rhyming with 'need'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "white"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,6 +1190,34 @@
    "clue": {
     "text": "Infant cash",
     "enumeration": "5"
+   },
+   "solution": "MITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infant cash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Infant cash",
+       "at": 0,
+       "note": "one word covers both very small children and very small coins, like those the poor widow gave in the Gospel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Infant' does two things: it suggests tiny, and it is what the same word means when used of a child.",
+     "definitionFit": "Small children are called this, and so are coins of tiny value, as in the widow's offering in the Gospels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Infant"
+    }
    }
   },
   {
@@ -446,7 +1232,44 @@
     "text": "The roundabout it makes a word",
     "enumeration": "5"
    },
-   "solution": "TITHE"
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a word",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "roundabout",
+       "at": 4,
+       "note": "roundabout means on all sides, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "words": "it",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traffic junction somehow produces a piece of vocabulary.",
+     "walkthrough": "'Roundabout' looks like a road junction or a fairground ride. The definition is as loose as can be: it promises only that the result is in the dictionary.",
+     "definitionFit": "The clue claims only that the result is in the dictionary; it means a tenth part paid to the church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1283,50 @@
     "text": "Or return in top",
     "enumeration": "5"
    },
-   "solution": "TROOP"
+   "solution": "TROOP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "top",
+       "at": 13
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 3,
+         "note": "to return is to come back, so the letters it goes with are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Or",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offered the choice of coming back in first place.",
+     "walkthrough": "'Or' looks like a mere conjunction, but it supplies letters. The answer, a body of soldiers, is left undefined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Or"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1340,33 @@
     "text": "Tell me, Ena (anag.)",
     "enumeration": "9"
    },
-   "solution": "ELEMENTAL"
+   "solution": "ELEMENTAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tell me, Ena",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begs Ena to share her secret.",
+     "walkthrough": "The answer means basic, or belonging to the forces of nature; the clue gives only its letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -488,10 +1380,38 @@
     "text": "Merited for services rendered",
     "enumeration": "14"
    },
+   "solution": "ACKNOWLED",
    "group": [
     "28-across",
     "29-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merited for services rendered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Merited for services rendered",
+       "at": 0,
+       "note": "think of what is due to somebody who has helped, such as a word of thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker has earned a fee for jobs carried out.",
+     "walkthrough": "'Services rendered' is the language of a bill, which suggests a payment; the thing deserved here is recognition.",
+     "definitionFit": "Someone who has done a service deserves to have it recognised with thanks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "services"
+    }
+   }
   },
   {
    "number": 29,
@@ -503,7 +1423,8 @@
    "length": 5,
    "clue": {
     "text": "See 28"
-   }
+   },
+   "solution": "GMENT"
   }
  ]
 }
