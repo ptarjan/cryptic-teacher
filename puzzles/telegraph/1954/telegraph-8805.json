@@ -15,8 +15,69 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "40 entries, 72 crossings, 0 conflicts, agrees with the 36 answers the paper printed",
+  "printed": {
+   "1-across": "SOLUTION",
+   "1-down": "SAMPLE",
+   "3-down": "THALER",
+   "4-down": "ODIN",
+   "7-down": "COURTIER",
+   "9-across": "MANDARIN",
+   "10-down": "NIGHT",
+   "11-across": "SPRUCE",
+   "11-down": "SHOPPING",
+   "12-across": "NIGH",
+   "13-across": "LOT",
+   "14-across": "ORATOR",
+   "15-across": "HARDSHIP",
+   "16-down": "AREA",
+   "17-down": "DRAWBACK",
+   "18-across": "NEWS",
+   "18-down": "NEXT",
+   "19-down": "CAUCASUS",
+   "20-across": "DELAY",
+   "20-down": "DISPERSE",
+   "21-across": "CIDER",
+   "22-across": "APIA",
+   "23-down": "GRASP",
+   "24-across": "BYRIGHTS",
+   "25-down": "HANGED",
+   "26-down": "SAVOUR",
+   "27-down": "FLAGON",
+   "28-across": "CUPOLA",
+   "29-across": "AWL",
+   "30-across": "CAST",
+   "31-down": "TIER",
+   "32-across": "STRUCK",
+   "33-down": "CUR",
+   "34-across": "PINGPONG",
+   "35-across": "SHEARS",
+   "36-across": "GRIDIRON"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "EGGCUP",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "GAP",
+    "sure": 88,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "PIECRUST",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +91,31 @@
     "text": "What you want is what the cyclist with a puncture may want",
     "enumeration": "8"
    },
-   "solution": "SOLUTION"
+   "solution": "SOLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you want",
+      "at": 0,
+      "meaning": "a solver's goal is the way out of a puzzle"
+     },
+     {
+      "text": "what the cyclist with a puncture may want",
+      "at": 17,
+      "meaning": "rubber dissolved in a liquid is the glue that sticks a patch on an inner tube"
+     }
+    ],
+    "explanation": {
+     "surface": "A stranded cyclist with a flat tyre is being asked what they need.",
+     "walkthrough": "'You' is the reader, busy with a crossword. The cyclist's need is the tube of rubber glue in a puncture repair kit.",
+     "definitionFit": "One sense is the outcome a puzzler is after; the other is dissolved rubber, used as an adhesive for tyre patches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +129,48 @@
     "text": "Only part of the whole but more than enough",
     "enumeration": "6"
    },
-   "solution": "SAMPLE"
+   "solution": "SAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only part of the whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 27,
+       "note": "more than says the answer is longer than the word that follows, by one extra letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enough",
+       "at": 37,
+       "gives": "S",
+       "note": "this extra letter has no word of its own in the clue; it is what makes the total more than the word for enough"
+      },
+      {
+       "words": "enough",
+       "at": 37,
+       "gives": "AMPLE",
+       "note": "ample means enough, or plenty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mere portion turns out to be plenty.",
+     "walkthrough": "The clue does not name the extra letter: 'more than' only says that the answer has something beyond the word for 'enough'.",
+     "definitionFit": "It is a small portion taken to show what the rest is like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +183,12 @@
    "clue": {
     "text": "His listless",
     "enumeration": "6"
+   },
+   "solution": "LENGTH",
+   "annotationWithheld": {
+    "why": "His listless: the clue as held looks garbled or cut short; neither 'His' nor 'listless' defines or builds LENGTH, the only word found for the crossings, and there is no scan to read",
+    "clue": "His listless",
+    "answer": "LENGTH"
    }
   },
   {
@@ -71,7 +203,12 @@
     "text": "Price of a lather once in Germany",
     "enumeration": "6"
    },
-   "solution": "THALER"
+   "solution": "THALER",
+   "annotationWithheld": {
+    "why": "Price of a lather once in Germany: THALER is an old German coin and an anagram of 'lather', but no word signals the anagram, and 'once' is needed for the definition of an obsolete coin",
+    "clue": "Price of a lather once in Germany",
+    "answer": "THALER"
+   }
   },
   {
    "number": 4,
@@ -85,7 +222,32 @@
     "text": "War Lord of the Valkyries",
     "enumeration": "4"
    },
-   "solution": "ODIN"
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "War Lord of the Valkyries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "War Lord of the Valkyries",
+       "at": 0,
+       "note": "the Valkyries are the warrior maidens of Norse myth, who served the chief of the gods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Valkyries chose which warriors would die in battle and brought them to their master's hall, Valhalla.",
+     "definitionFit": "He is the Norse god of war, whom the Valkyries served."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -104,6 +266,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EGGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell-holder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shell-holder",
+       "at": 0,
+       "note": "the shell is not from a beach or a gun but the brittle case round a boiled breakfast food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Seaside creatures and artillery come to mind first; the shell here is on the breakfast table.",
+     "definitionFit": "It is the small stand that keeps a boiled breakfast item upright in its shell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shell-holder"
+    }
    }
   },
   {
@@ -117,6 +307,32 @@
    "clue": {
     "text": "Opening",
     "enumeration": "3"
+   },
+   "solution": "GAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening",
+       "at": 0,
+       "note": "a space or break in something, such as a hole in a hedge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, so the crossing letters have to settle it.",
+     "definitionFit": "Both words name a space or break through which something can pass."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -131,7 +347,34 @@
     "text": "He is no Republican",
     "enumeration": "8"
    },
-   "solution": "COURTIER"
+   "solution": "COURTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is no Republican",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is no Republican",
+       "at": 0,
+       "note": "a republican wants no monarch, so this man is the opposite, someone in attendance at a palace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is said not to belong to an American political party.",
+     "walkthrough": "The capital letter suggests American party politics; the sense wanted is someone who opposes having a monarch.",
+     "definitionFit": "He attends a king or queen, so he is hardly someone who wants to abolish the monarchy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Republican"
+    }
+   }
   },
   {
    "number": 8,
@@ -150,6 +393,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PIECRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is made only to be broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is made only to be broken",
+       "at": 0,
+       "note": "an old proverb says that promises are like this baked topping, made to be broken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is so badly built that it cannot last.",
+     "walkthrough": "The clue leans on the proverb 'Promises are like' this pastry, 'made to be broken'.",
+     "definitionFit": "It is the pastry lid that must be broken to reach the filling, as the proverb about promises says."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -164,7 +436,31 @@
     "text": "Fruit that once ranked high in China",
     "enumeration": "8"
    },
-   "solution": "MANDARIN"
+   "solution": "MANDARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0,
+      "meaning": "a small, loose-skinned citrus"
+     },
+     {
+      "text": "that once ranked high in China",
+      "at": 6,
+      "meaning": "a senior official of the old Chinese empire"
+     }
+    ],
+    "explanation": {
+     "surface": "A certain fruit was formerly held in great esteem by the Chinese.",
+     "walkthrough": "It reads as one statement about a prized fruit; the second half is about a person, a bureaucrat of imperial days.",
+     "definitionFit": "The word names both a small orange and a senior official in imperial China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ranked"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,7 +474,41 @@
     "text": "When a thing is out of order",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When",
+      "at": 0,
+      "note": "this asks for a time, and the answer is one part of every day"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is out of order",
+       "at": 13,
+       "note": "out of order means not in the proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thing",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has broken down and needs repair.",
+     "walkthrough": "'Out of order' suggests a broken machine, but it is the letters that are out of sequence. 'When' is a very loose definition: it only says that the answer is a time.",
+     "definitionFit": "It is a time, the dark hours between sunset and sunrise, so it can answer a question about when."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 11,
@@ -192,7 +522,30 @@
     "text": "Tree of neat appearance",
     "enumeration": "6"
    },
-   "solution": "SPRUCE"
+   "solution": "SPRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0,
+      "meaning": "an evergreen conifer often used at Christmas"
+     },
+     {
+      "text": "of neat appearance",
+      "at": 5,
+      "meaning": "smart and trim in dress"
+     }
+    ],
+    "explanation": {
+     "surface": "A tidy-looking tree is being described.",
+     "walkthrough": "The phrase seems to describe one shapely tree; it is a kind of tree, then an adjective for a well-groomed person.",
+     "definitionFit": "It is a conifer, and as an adjective it means smart and trim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +559,35 @@
     "text": "Most of this job of the housewife is done on one foot",
     "enumeration": "8"
    },
-   "solution": "SHOPPING"
+   "solution": "SHOPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most of this job of the housewife is done on one foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most of this job of the housewife is done on one foot",
+       "at": 0,
+       "note": "take the first letter off the word for this errand and what is left means jumping along on one leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A housewife balances on one leg for the greater part of a chore.",
+     "walkthrough": "'Most of this' is meant literally: all but the first letter of the word is a way of moving on one leg. The housewife is a 1950s assumption.",
+     "definitionFit": "It is the errand of buying the household's goods, and all but its first letter means moving on one leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Most"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +601,12 @@
     "text": "Nearly all of 10 down",
     "enumeration": "4"
    },
-   "solution": "NIGH"
+   "solution": "NIGH",
+   "annotationWithheld": {
+    "why": "Nearly all of 10 down: 'Nearly' is the only word that defines NIGH and also the only signal for cutting the last letter of NIGHT, so one word does two jobs",
+    "clue": "Nearly all of 10 down",
+    "answer": "NIGH"
+   }
   },
   {
    "number": 13,
@@ -234,7 +620,30 @@
     "text": "Destiny that is often said to be 30 across",
     "enumeration": "3"
    },
-   "solution": "LOY"
+   "solution": "LOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destiny",
+      "at": 0,
+      "meaning": "a person's fortune or portion in life"
+     },
+     {
+      "text": "that is often said to be 30 across",
+      "at": 8,
+      "meaning": "30 across supplies the verb for throwing a token or die to make a choice by chance"
+     }
+    ],
+    "explanation": {
+     "surface": "Fate is said to be bound up with another answer in the grid.",
+     "walkthrough": "The solver needs 30 across first: the stock phrase is about choosing by chance, as with straws or dice.",
+     "definitionFit": "It means one's fate or portion in life, and also the token thrown when a choice is left to chance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +657,32 @@
     "text": "I am no as Brutus is\" (Julius Caesar)",
     "enumeration": "6"
    },
-   "solution": "ORATOR"
+   "solution": "ORATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I am no as Brutus is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I am no as Brutus is",
+       "at": 0,
+       "note": "a word is missing after 'no'; in Shakespeare's play Mark Antony says this while claiming to be a plain, blunt man"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gap falls after 'no'. Mark Antony says the line in his funeral speech for Caesar, modestly denying the very skill he is using on the crowd.",
+     "definitionFit": "Antony contrasts himself with Brutus as a public speaker, and this is the word Shakespeare gives him."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +696,35 @@
     "text": "Suffering not only for a sailor",
     "enumeration": "8"
    },
-   "solution": "HARDSHIP"
+   "solution": "HARDSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffering not only for a sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suffering not only for a sailor",
+       "at": 0,
+       "note": "cut in two, the word for adversity looks like a tough vessel to serve in, yet anyone can endure it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seafarers are not the only people who have a rough time.",
+     "walkthrough": "The sailor is there because the word ends in a vessel; 'not only' admits that landsmen meet such trouble too.",
+     "definitionFit": "It means severe want or adversity, and its second half is a seagoing vessel, hence the sailor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sailor"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +738,42 @@
     "text": "The extent of a part of the Near East",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The extent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 16,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Near East",
+       "at": 28,
+       "gives": "AREA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking how large a Middle Eastern region is.",
+     "walkthrough": "The Near East is an older name for the Middle East; here only its letters matter, not its geography.",
+     "definitionFit": "It is the size of a surface, how far a piece of land extends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +787,30 @@
     "text": "To retreat is a disadvantage",
     "enumeration": "8"
    },
-   "solution": "DRAWBACK"
+   "solution": "DRAWBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To retreat",
+      "at": 0,
+      "meaning": "to pull away or move to the rear, when the word is split into two"
+     },
+     {
+      "text": "a disadvantage",
+      "at": 14,
+      "meaning": "a snag, or a point against something"
+     }
+    ],
+    "explanation": {
+     "surface": "Falling back will put the army in a worse position.",
+     "walkthrough": "It reads as advice to a general. The first sense needs the word split into a verb and an adverb.",
+     "definitionFit": "As two words it means to pull away; as one word it is a snag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +824,35 @@
     "text": "What we expect to get from all quarters",
     "enumeration": "4"
    },
-   "solution": "NEWS"
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What we expect to get from all quarters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What we expect to get from all quarters",
+       "at": 0,
+       "note": "the quarters are the four points of the compass, whose initials spell what reporters send in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People everywhere are expected to send something in.",
+     "walkthrough": "'Quarters' means the compass points: their four initials, in the order north, east, west, south, make the word.",
+     "definitionFit": "Reports of events come in from every part of the world, and the compass initials spell the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +866,32 @@
     "text": "Following",
     "enumeration": "4"
    },
-   "solution": "NEXT"
+   "solution": "NEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Following",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Following",
+       "at": 0,
+       "note": "coming immediately after, as in the following day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, so the crossing letters have to settle it.",
+     "definitionFit": "Both describe what comes immediately after, as with the day after this one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +905,35 @@
     "text": "Land of the Georgian races",
     "enumeration": "8"
    },
-   "solution": "CAUCASUS"
+   "solution": "CAUCASUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land of the Georgian races",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land of the Georgian races",
+       "at": 0,
+       "note": "this Georgia is the country between the Black Sea and the Caspian, and the races are its peoples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The country is one where people went to the turf in the days of the four Georges.",
+     "walkthrough": "'Georgian' suggests Britain under Kings George I to IV, and 'races' suggests horses; both words are about a mountain region and its peoples.",
+     "definitionFit": "It is the mountain region between the Black Sea and the Caspian where the Georgian peoples live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Georgian"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +947,32 @@
     "text": "One fault of the law according to Hamlet",
     "enumeration": "5"
    },
-   "solution": "DELAY"
+   "solution": "DELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One fault of the law according to Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One fault of the law according to Hamlet",
+       "at": 0,
+       "note": "in 'To be, or not to be' the prince lists the slowness of justice among life's burdens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'To be, or not to be' speech lists the miseries of life, among them the pangs of despised love, the insolence of office and this failing of the courts.",
+     "definitionFit": "Hamlet's soliloquy complains that justice is slow in coming, and this is the noun he uses."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +986,12 @@
     "text": "\"Presides \" (anag.)",
     "enumeration": "8"
    },
-   "solution": "DISPERSE"
+   "solution": "DISPERSE",
+   "annotationWithheld": {
+    "why": "\"Presides \" (anag.): the clue is only an anagram of 'Presides' and its label, and no word defines DISPERSE",
+    "clue": "\"Presides \" (anag.)",
+    "answer": "DISPERSE"
+   }
   },
   {
    "number": 21,
@@ -374,7 +1005,41 @@
     "text": "Cried to make a drink",
     "enumeration": "5"
    },
-   "solution": "CIDER"
+   "solution": "CIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 6,
+       "note": "to make something is to fashion it out of raw material, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cried",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wept in order to produce a beverage.",
+     "walkthrough": "'Cried' looks like weeping, but only its letters matter.",
+     "definitionFit": "It is an alcoholic drink pressed from apples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Cried"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1053,40 @@
     "text": "Half of a piastre but in the Gilbert Islands",
     "enumeration": "4"
    },
-   "solution": "APIA"
+   "solution": "APIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Gilbert Islands",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Half of",
+       "at": 0,
+       "note": "half of a phrase means only one side of it is kept, here the opening four letters of eight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a piastre",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small Middle Eastern coin has turned up on a Pacific island.",
+     "walkthrough": "The piastre is a small coin of Egypt and other Middle Eastern countries. The setter's geography is off: this port is the capital of Samoa, not in the Gilbert Islands.",
+     "definitionFit": "The setter wants a Pacific island place; the port is really Samoa's capital, well away from the Gilberts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1100,49 @@
     "text": "Clutch at more than a rough affair",
     "enumeration": "5"
    },
-   "solution": "GRASP"
+   "solution": "GRASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clutch at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 10,
+       "note": "more than says the answer is longer than the word that follows, by one extra letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rough affair",
+       "at": 20,
+       "gives": "G",
+       "note": "this extra letter has no word of its own in the clue; it is what makes the total more than the word for a rough affair"
+      },
+      {
+       "words": "a rough affair",
+       "at": 20,
+       "gives": "RASP",
+       "note": "a rasp is a coarse file, a tool with a rough surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reaches out for something better than a stormy romance.",
+     "walkthrough": "'A rough affair' is a tool with a rough surface, not a romance. The clue does not name the extra letter: 'more than' only says there is one.",
+     "definitionFit": "Both mean to seize or try to seize with the hand, as with straws."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1162,31 @@
      }
     ]
    },
-   "solution": "BYRIGHTS"
+   "solution": "BYRIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If justice were done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If justice were done",
+       "at": 0,
+       "note": "a two-word phrase for how things would stand if everyone had what they were properly owed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The phrase means properly or in all fairness, as things would be if everyone received their due."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1200,32 @@
     "text": "\" If I were —— on the highest hill \" (Kipling)",
     "enumeration": "6"
    },
-   "solution": "HANGED"
+   "solution": "HANGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If I were —— on the highest hill",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If I were —— on the highest hill",
+       "at": 2,
+       "note": "the dash stands for a missing word, the fate of a criminal on the gallows, in Kipling's poem 'Mother o' Mine'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line opens Kipling's poem 'Mother o' Mine', in which a mother's love would follow her son even to the gallows.",
+     "definitionFit": "It is the word that fills the gap in Kipling's line, about being executed on a gallows."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1239,32 @@
     "text": "Taste",
     "enumeration": "6"
    },
-   "solution": "SAVOUR"
+   "solution": "SAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taste",
+       "at": 0,
+       "note": "to enjoy a flavour, or the flavour itself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, so the crossing letters have to settle it.",
+     "definitionFit": "Both can be a noun for flavour or a verb for sampling food with the tongue."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1278,12 @@
     "text": "War Lord of the Valky",
     "enumeration": "6"
    },
-   "solution": "FLAGON"
+   "solution": "FLAGON",
+   "annotationWithheld": {
+    "why": "War Lord of the Valky: this is the clue to 4 down, cut short and printed again at 27 down; the real clue for FLAGON is missing and there is no scan to read",
+    "clue": "War Lord of the Valky",
+    "answer": "FLAGON"
+   }
   },
   {
    "number": 28,
@@ -478,7 +1297,35 @@
     "text": "A topping bit of the builders' work",
     "enumeration": "6"
    },
-   "solution": "CUPOLA"
+   "solution": "CUPOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A topping bit of the builders' work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A topping bit of the builders' work",
+       "at": 0,
+       "note": "topping is old British slang for excellent, but here it means sitting on top of a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The builders have done an excellent piece of work.",
+     "walkthrough": "'Topping' is dated British slang for 'splendid'; the setter means it literally, as something placed on the roof.",
+     "definitionFit": "It is a small dome crowning a roof, so it literally tops the building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "topping"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1339,12 @@
     "text": "A breach of the law?",
     "enumeration": "3"
    },
-   "solution": "AWL"
+   "solution": "AWL",
+   "annotationWithheld": {
+    "why": "A breach of the law? : AWL is an anagram of 'law' signalled by 'breach of', but no word is left that defines the pointed tool, unless 'breach' does two jobs",
+    "clue": "A breach of the law?",
+    "answer": "AWL"
+   }
   },
   {
    "number": 30,
@@ -506,7 +1358,30 @@
     "text": "Anglers do it and actors comprise",
     "enumeration": "4"
    },
-   "solution": "CAST"
+   "solution": "CAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anglers do it",
+      "at": 0,
+      "meaning": "to throw a fishing line out over the water"
+     },
+     {
+      "text": "actors comprise",
+      "at": 18,
+      "meaning": "the performers in a play, taken together"
+     }
+    ],
+    "explanation": {
+     "surface": "Fishermen and stage players seem to share a pastime.",
+     "walkthrough": "The first half wants a verb and the second a noun. 'Comprise' is used loosely here for 'make up'.",
+     "definitionFit": "Fishermen throw a line, and the players in a drama together make up this group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comprise"
+    }
+   }
   },
   {
    "number": 31,
@@ -520,7 +1395,42 @@
     "text": "Row in 7 down",
     "enumeration": "4"
    },
-   "solution": "TIER"
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that the answer sits among the letters of another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7 down",
+       "at": 7,
+       "gives": "COURTIER",
+       "note": "the answer at 7 down is the word to search, and its last four letters are wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an argument going on at another light in the grid.",
+     "walkthrough": "'Row' sounds like a quarrel, but it is a line of seats, as in a theatre. Solve 7 down first.",
+     "definitionFit": "It is one of several rows of seats rising one above another, as in a theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
+   }
   },
   {
    "number": 32,
@@ -534,7 +1444,35 @@
     "text": "Were the riveters idle when they did it?",
     "enumeration": "6"
    },
-   "solution": "STRUCK"
+   "solution": "STRUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were the riveters idle when they did it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Were the riveters idle when they did it?",
+       "at": 0,
+       "note": "one past-tense verb means both hit with a hammer and stopped work in a dispute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspects the riveters of slacking on the job.",
+     "walkthrough": "Riveters hammer hot metal pins into plates, so the verb describes them hard at work, yet also downing tools in protest.",
+     "definitionFit": "It means hit, as riveters do with hammers, and also walked out in an industrial dispute."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "idle"
+    }
+   }
   },
   {
    "number": 33,
@@ -548,7 +1486,53 @@
     "text": "Animal reversed in 32",
     "enumeration": "3"
    },
-   "solution": "CUR"
+   "solution": "CUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 7,
+       "note": "reversed says that the letters found are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in says that the letters sit inside another word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "32",
+         "at": 19,
+         "gives": "STRUCK",
+         "note": "the answer at 32 across is the word to search"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast has been turned round inside something.",
+     "walkthrough": "The number is a pointer to 32 across, so that clue has to be solved first.",
+     "definitionFit": "It is a mongrel or bad-tempered dog, so a kind of animal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 34,
@@ -568,7 +1552,32 @@
      }
     ]
    },
-   "solution": "PINGPONG"
+   "solution": "PINGPONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game that was named from the sound of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Game that was named from the sound of it",
+       "at": 0,
+       "note": "the name imitates the noise of a light ball meeting bat and table"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is close to a plain description: the name is an imitation of the ball's bounce.",
+     "definitionFit": "Table tennis has this other name, an imitation of the ball hitting the bat and the table."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 35,
@@ -582,7 +1591,42 @@
     "text": "To use some sense on board cutters",
     "enumeration": "6"
    },
-   "solution": "SHEARS"
+   "solution": "SHEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutters",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 18,
+       "gives": "SS",
+       "note": "on board means in a ship, and SS (steamship) is the usual ship, so the other letters go inside it; so it means in SS"
+      },
+      {
+       "words": "To use some sense",
+       "at": 0,
+       "gives": "HEAR",
+       "note": "to use one of the five senses, the one that belongs to the ears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors on small, fast boats are urged to behave sensibly.",
+     "walkthrough": "'Cutters' look like boats after 'on board', but they are tools. 'Sense' is one of the five senses, not wisdom.",
+     "definitionFit": "They are large scissors, used for cutting cloth, hedges or wool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cutters"
+    }
+   }
   },
   {
    "number": 36,
@@ -596,7 +1640,35 @@
     "text": "But it is not from this that pylons are made",
     "enumeration": "8"
    },
-   "solution": "GRIDIRON"
+   "solution": "GRIDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it is not from this that pylons are made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it is not from this that pylons are made",
+       "at": 0,
+       "note": "pylons carry the national electricity network, so the word looks like the metal used to build that network"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is correcting a mistake about what electricity towers are built of.",
+     "walkthrough": "Britain's electricity network is called the grid, so the word looks like the metal of its pylons. It is really a frame of bars for cooking over a fire.",
+     "definitionFit": "Split up, it suggests metal for the electricity network, but it is a barred frame for grilling food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pylons"
+    }
+   }
   }
  ]
 }
