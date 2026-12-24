@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "NIGHTCAP",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TIGRESS",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "IRONED",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "GLOVE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SEAL",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "ASIA",
+    "sure": 94,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PITCHER",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "HAMLET",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ALPHA",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -48,10 +101,39 @@
      }
     ]
    },
+   "solution": "NOROOMATTHE",
    "group": [
     "1-across",
     "7-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stable situation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stable situation?",
+       "at": 0,
+       "note": "read stable as the building for animals, and the situation as the overcrowding that sent the Nativity family there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything seems steady, with no sudden change expected.",
+     "walkthrough": "'Stable' looks like an adjective meaning steady; it is the building in the Christmas story where Mary and Joseph had to stay.",
+     "definitionFit": "In the Nativity story, full lodgings in Bethlehem are what put Mary and Joseph among the animals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
+   }
   },
   {
    "number": 1,
@@ -64,6 +146,30 @@
    "clue": {
     "text": "Late drink for head",
     "enumeration": "8"
+   },
+   "solution": "NIGHTCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late drink",
+      "at": 0,
+      "meaning": "a drink, often alcoholic, taken just before going to bed"
+     },
+     {
+      "text": "for head",
+      "at": 11,
+      "meaning": "a soft covering once worn in bed to keep the head warm"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has a drink late in the evening to cure a sore head.",
+     "walkthrough": "It sounds like a remedy for a headache, but the second half is an old item of bedtime clothing.",
+     "definitionFit": "One is a drink before bed, the other a hat once worn in bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -77,6 +183,58 @@
    "clue": {
     "text": "Rode badly in the rain to set down once more",
     "enumeration": "8"
+   },
+   "solution": "REORDAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to set down once more",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rain",
+       "at": 14,
+       "gives": "RAIN",
+       "note": "the clue's own word rain supplies these letters"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 5,
+         "note": "badly suggests something done wrongly, so the letters it governs come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rode",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor rider in wet weather has to put a passenger down again.",
+     "walkthrough": "'Set down' suggests dropping a passenger, but here it means to lay down a rule.",
+     "definitionFit": "To set down a rule is to decree it, and doing so once more is to decree it afresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -90,6 +248,41 @@
    "clue": {
     "text": "Nothing green in the open",
     "enumeration": "5"
+   },
+   "solution": "OVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the open",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      },
+      {
+       "words": "green",
+       "at": 8,
+       "gives": "VERT",
+       "note": "vert is green in heraldry, and also in French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no grass or foliage to be seen outdoors.",
+     "walkthrough": "'Nothing green' reads as one phrase, but the two words do separate jobs. 'In the open' is about secrecy, not landscape.",
+     "definitionFit": "Something done in the open is unconcealed, the opposite of covert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -103,6 +296,60 @@
    "clue": {
     "text": "Steal the article during the performance — his?",
     "enumeration": "7"
+   },
+   "solution": "ACROBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his?",
+      "at": 43,
+      "note": "it points back to the performance, asking whose it might be; the answer is that performer"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 18,
+       "note": "during means in the course of, so what happens goes inside the thing it interrupts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the performance",
+       "at": 25,
+       "gives": "ACT",
+       "note": "an act is a performer's routine, as in a circus"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Steal",
+         "at": 0,
+         "gives": "ROB",
+         "note": "to rob is to steal"
+        },
+        {
+         "words": "the article",
+         "at": 6,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief is told to take something while the show is on, perhaps from the performer.",
+     "walkthrough": "'The article' is a grammatical one, not an object. The final 'his?' asks who the performer might be.",
+     "definitionFit": "A tumbler or trapeze artist is one person who might be giving the performance, so it could be his."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -116,6 +363,35 @@
    "clue": {
     "text": "Mate with \"fearful symmetry\"?",
     "enumeration": "7"
+   },
+   "solution": "TIGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mate with \"fearful symmetry\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mate with \"fearful symmetry\"?",
+       "at": 0,
+       "note": "the quoted words are from William Blake's poem about a big cat burning bright in the forests of the night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend has an alarmingly well-balanced face.",
+     "walkthrough": "Blake asks what immortal hand or eye could frame the beast's 'fearful symmetry'. 'Mate' is its female partner, not a friend.",
+     "definitionFit": "Blake gave 'fearful symmetry' to a striped big cat, and this is the female that would be its mate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mate"
+    }
    }
   },
   {
@@ -129,6 +405,59 @@
    "clue": {
     "text": "Pack up with no speed to work out",
     "enumeration": "9"
+   },
+   "solution": "ELABORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to work out",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "up in a down clue means the letters climb the grid, so they run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pack",
+         "at": 0,
+         "gives": "BALE",
+         "note": "to bale hay or cotton is to pack it into bundles"
+        }
+       ]
+      },
+      {
+       "words": "no",
+       "at": 13,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for no in the sense of none"
+      },
+      {
+       "words": "speed",
+       "at": 16,
+       "gives": "RATE",
+       "note": "a rate is a speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slowly packs their bags before going off to exercise.",
+     "walkthrough": "'Pack up' reads as one phrase, but 'up' is a separate instruction. 'Work out' has nothing to do with the gym.",
+     "definitionFit": "To work out a plan or theory in detail is to develop it fully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -141,7 +470,8 @@
    "length": 3,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "INN"
   },
   {
    "number": 7,
@@ -154,6 +484,31 @@
    "clue": {
     "text": "Fettered in the laundry?",
     "enumeration": "6"
+   },
+   "solution": "IRONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fettered",
+      "at": 0,
+      "meaning": "put in irons, that is shackled like a prisoner"
+     },
+     {
+      "text": "in the laundry?",
+      "at": 9,
+      "meaning": "pressed smooth with a hot appliance, as clothes are after washing"
+     }
+    ],
+    "explanation": {
+     "surface": "A prisoner is chained up among the washing.",
+     "walkthrough": "Irons are both shackles and the things that take creases out of shirts.",
+     "definitionFit": "A shackled prisoner is put in irons, and laundered clothes are pressed with an iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fettered"
+    }
    }
   },
   {
@@ -167,6 +522,50 @@
    "clue": {
     "text": "Does he want to be born before the German ?",
     "enumeration": "6"
+   },
+   "solution": "NEEDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he want",
+      "at": 0,
+      "note": "the question describes a person, and the word wanted is the noun for such a person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 24,
+       "note": "before says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be born",
+       "at": 13,
+       "gives": "NEE",
+       "note": "née is French for born, used in English before a maiden name"
+      },
+      {
+       "words": "the German",
+       "at": 31,
+       "gives": "DER",
+       "note": "der is a German word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is asked whether he would like to be older than a certain German.",
+     "walkthrough": "'Want' suggests a wish, but here it is the older sense of lacking something. 'The German' is a word, not a person.",
+     "definitionFit": "To want is to lack or require something, so one who wants is a person in need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -180,6 +579,34 @@
    "clue": {
     "text": "It would have helped Mimi",
     "enumeration": "5"
+   },
+   "solution": "GLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would have helped Mimi",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It would have helped Mimi",
+       "at": 0,
+       "note": "Mimi is the seamstress in Puccini's opera La Bohème, whose tiny hand is famously frozen when Rodolfo takes it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Mimi went without a thing she badly needed.",
+     "walkthrough": "The clue rests on Rodolfo's aria in La Bohème, 'Che gelida manina', known in English as 'Your tiny hand is frozen'.",
+     "definitionFit": "Mimi's hand is frozen in La Bohème, so something warm to wear on it would have been welcome."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -193,6 +620,48 @@
    "clue": {
     "text": "Set up-the scholar with his part, however wordy",
     "enumeration": "9"
+   },
+   "solution": "RIGMAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "however wordy",
+      "at": 34,
+      "note": "used as a description, it means long-winded and rambling"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Set up",
+       "at": 0,
+       "gives": "RIG",
+       "note": "to rig something is to set it up, as with equipment or a ship"
+      },
+      {
+       "words": "the scholar",
+       "at": 7,
+       "gives": "MA",
+       "note": "MA is Master of Arts, a degree that stands for its holder"
+      },
+      {
+       "words": "his part",
+       "at": 24,
+       "gives": "ROLE",
+       "note": "an actor's part is a role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar is put in place and handed a long speech to deliver.",
+     "walkthrough": "The scholar's 'part' sounds like a share of the work; think of the theatre.",
+     "definitionFit": "A long-winded, rambling statement or procedure is wordy, and the term can describe such talk too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -212,6 +681,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TIDETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "useful in deep water",
+      "at": 20,
+      "note": "the phrase describes the thing wanted, a noun: something useful to those at sea"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 11,
+       "note": "could be says the letters have the potential to form something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Late debit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A payment taken from the account behind time might rescue someone in financial trouble.",
+     "walkthrough": "'Deep water' suggests money trouble beside a late debit, but here it is the real sea.",
+     "definitionFit": "Sailors consult this list of high and low water times when planning a passage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "debit"
+    }
    }
   },
   {
@@ -225,6 +730,42 @@
    "clue": {
     "text": "Bee so changed as to have put on weight",
     "enumeration": "5"
+   },
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to have put on weight",
+      "at": 18,
+      "note": "the phrase is a verb, while the word wanted describes the state that results"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 7,
+       "note": "changed means altered, so the letters it governs take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bee so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bee is so altered that it has grown fat.",
+     "walkthrough": "'So' looks like part of 'so changed', but it is needed for its letters.",
+     "definitionFit": "Someone who has put on a great deal of weight becomes very fat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "so"
+    }
    }
   },
   {
@@ -238,6 +779,48 @@
    "clue": {
     "text": "Food for the worker who has swallowed the fruit",
     "enumeration": "7"
+   },
+   "solution": "ALIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who has swallowed",
+       "at": 20,
+       "note": "whoever has swallowed something has it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the worker",
+       "at": 9,
+       "gives": "ANT",
+       "note": "an ant is a stock example of a worker, from the worker caste in a colony"
+      },
+      {
+       "words": "the fruit",
+       "at": 38,
+       "gives": "LIME",
+       "note": "a lime is a green citrus fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer who has already eaten some fruit is given a meal.",
+     "walkthrough": "The worker is an insect, not a person on a lunch break.",
+     "definitionFit": "It is a formal word for nourishment, related to 'alimentary canal'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -257,6 +840,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EASTINDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old company",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "It's an idea",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-established firm came up with this notion.",
+     "walkthrough": "The letters are rearranged, though no word signals the shuffle; setters of the day left that out.",
+     "definitionFit": "This was the trading company, chartered in 1600, that came to rule much of the subcontinent for Britain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -270,6 +880,30 @@
    "clue": {
     "text": "Creature of wax?",
     "enumeration": "4"
+   },
+   "solution": "SEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0,
+      "meaning": "a sea mammal with flippers, seen barking on rocks or in a circus"
+     },
+     {
+      "text": "of wax?",
+      "at": 9,
+      "meaning": "a stamped blob that closes a letter or authenticates a document, traditionally made of wax"
+     }
+    ],
+    "explanation": {
+     "surface": "It might be an animal modelled in wax, like an exhibit at a museum.",
+     "walkthrough": "It reads as one waxwork animal; split it, and the wax is the kind melted on to letters.",
+     "definitionFit": "One sense is a flippered sea mammal, the other the wax stamp that closes an envelope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Creature"
+    }
    }
   },
   {
@@ -289,6 +923,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRUELSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lace sure",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delicate fabric is certain to look new and different.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book: Nicholas Monsarrat's 1951 story of the Battle of the Atlantic, usually titled with 'The'.",
+     "definitionFit": "Nicholas Monsarrat's 1951 bestseller about wartime convoy escorts is a novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -302,6 +964,46 @@
    "clue": {
     "text": "Untidy woman finds the bird under the thin strip of wood",
     "enumeration": "8"
+   },
+   "solution": "SLATTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untidy woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 28,
+       "note": "under in a down clue puts one piece below another, so it comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the thin strip of wood",
+       "at": 34,
+       "gives": "SLAT",
+       "note": "a slat is a thin strip of wood, as in a blind or bed base"
+      },
+      {
+       "words": "the bird",
+       "at": 19,
+       "gives": "TERN",
+       "note": "a tern is a seabird related to the gulls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy woman discovers a bird sheltering beneath a piece of wood.",
+     "definitionFit": "It is an old-fashioned, insulting word for a woman of dirty or untidy habits."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -315,6 +1017,34 @@
    "clue": {
     "text": "Turkey is but a small part",
     "enumeration": "4"
+   },
+   "solution": "ASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turkey is but a small part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turkey is but a small part",
+       "at": 0,
+       "note": "read Turkey as the country, and ask what much larger region most of it belongs to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bird makes up only a little of the meal.",
+     "walkthrough": "'Turkey' suggests Christmas dinner; it is the country, most of which lies east of the Bosporus.",
+     "definitionFit": "Most of Turkey lies in this continent, but it covers only a small fraction of the whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turkey"
+    }
    }
   },
   {
@@ -328,6 +1058,43 @@
    "clue": {
     "text": "A wager, Edward, was help to incitement",
     "enumeration": "7"
+   },
+   "solution": "ABETTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was help to incitement",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "wager",
+       "at": 2,
+       "gives": "BET",
+       "note": "a bet is a wager"
+      },
+      {
+       "words": "Edward",
+       "at": 9,
+       "gives": "TED",
+       "note": "Ted is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward is told that a bet spurred somebody on.",
+     "definitionFit": "To have encouraged or assisted a wrongdoer is to have been a help to incitement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -341,6 +1108,43 @@
    "clue": {
     "text": "Sounds to be more than one of the side",
     "enumeration": "7"
+   },
+   "solution": "PLEURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the side",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PLEURAL",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds tells you to go by what is heard, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be more than one",
+       "at": 7,
+       "gives": "PLURAL",
+       "note": "plural is the grammatical word for more than one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From the noise, several members of the team seem to be there.",
+     "walkthrough": "'One of the side' reads as a team member, but the phrase has to be cut after 'one'. The side is part of the body.",
+     "definitionFit": "The adjective comes from pleura, the membrane round the lungs, whose Greek root means side or rib."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -354,6 +1158,35 @@
    "clue": {
     "text": "In which the baseball player keeps refreshment?",
     "enumeration": "7"
+   },
+   "solution": "PITCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which the baseball player keeps refreshment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which the baseball player keeps refreshment?",
+       "at": 0,
+       "note": "the vessel that holds a drink shares its name with the player who throws the ball to the batter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete stores drinks somewhere handy for the game.",
+     "walkthrough": "The person who throws the ball in baseball has the same name as a large jug.",
+     "definitionFit": "A jug holds refreshment, and the same word names the baseball player who throws to the batter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "player"
+    }
    }
   },
   {
@@ -367,6 +1200,35 @@
    "clue": {
     "text": "Danish village?",
     "enumeration": "6"
+   },
+   "solution": "HAMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Danish village?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Danish village?",
+       "at": 0,
+       "note": "Shakespeare's Prince of Denmark shares his name with a small settlement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a small settlement somewhere in Denmark.",
+     "walkthrough": "It asks for a place name in Denmark, but the Dane is a prince in a play, and his name is also an ordinary word.",
+     "definitionFit": "Shakespeare's Danish prince has a name that also means a very small village."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Danish"
+    }
    }
   },
   {
@@ -386,6 +1248,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PIGSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "especially if served here",
+      "at": 31,
+      "note": "here points to a place, and the word wanted names that place"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 6,
+         "note": "upset means disturbed or tipped over, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gipsy",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the meal",
+       "at": 21,
+       "gives": "T",
+       "note": "T stands for tea, the afternoon or early evening meal in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is unhappy with the food, and more so with the filthy place it is served in.",
+     "walkthrough": "The ending carries on the complaint, as anyone would object to being fed there. T for 'tea' as a meal is a loose, old-fashioned abbreviation.",
+     "definitionFit": "Swill is served to swine here, and a filthy room is called the same thing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -397,8 +1313,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "A politician, am elsewhere",
+    "text": "A politician, I am elsewhere",
     "enumeration": "5"
+   },
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elsewhere",
+      "at": 19,
+      "note": "this is the word's literal meaning in Latin"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "politician",
+       "at": 2,
+       "gives": "LIB",
+       "note": "Lib is short for Liberal, a member of the British political party"
+      },
+      {
+       "words": "I",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician announces that they are not here.",
+     "walkthrough": "In Latin the answer is simply the adverb for 'in another place'; the courtroom sense grew from that.",
+     "definitionFit": "The Latin adverb means in another place, which is what a suspect claims to have been."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -418,6 +1371,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EXTRASEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Additional accommodation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the film crowd",
+       "at": 29,
+       "gives": "EXTRAS",
+       "note": "extras are the people hired to fill crowd scenes in a film"
+      },
+      {
+       "words": "to have a meal",
+       "at": 44,
+       "gives": "EAT",
+       "note": "to have a meal is to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cast of a crowd scene needs more space for lunch.",
+     "walkthrough": "The words of the answer divide in a different place from the two pieces that build it.",
+     "definitionFit": "One more place to sit is additional accommodation in a theatre, car or train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodation"
+    }
    }
   },
   {
@@ -431,6 +1419,35 @@
    "clue": {
     "text": "The beginning of the Greeks",
     "enumeration": "5"
+   },
+   "solution": "ALPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beginning of the Greeks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The beginning of the Greeks",
+       "at": 0,
+       "note": "think of what comes first when a Greek writes out the letters in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is about the origins of an ancient people.",
+     "walkthrough": "It sounds like ancient history, but it is only the start of the alphabet.",
+     "definitionFit": "This is the first letter of the Greek alphabet, so it is where Greek begins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -450,6 +1467,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTDITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the bitter end",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tool",
+       "at": 0,
+       "gives": "LAST",
+       "note": "a last is the foot-shaped block on which a shoemaker works"
+      },
+      {
+       "words": "to throw away",
+       "at": 5,
+       "gives": "DITCH",
+       "note": "to ditch something is to discard it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An implement is to be discarded once the job is finally over.",
+     "walkthrough": "The tool is a cobbler's foot-shaped block, which hides well inside a common word.",
+     "definitionFit": "A final desperate effort, made when all else has failed, comes at the bitter end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tool"
+    }
    }
   },
   {
@@ -463,6 +1515,48 @@
    "clue": {
     "text": "A pound off the chalk as an adhesive",
     "enumeration": "5"
+   },
+   "solution": "PASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an adhesive",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 8,
+       "note": "off means taken away, so something is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the chalk",
+       "at": 12,
+       "gives": "PASTEL",
+       "note": "a pastel is a chalk-like crayon used by artists"
+      },
+      {
+       "words": "A pound",
+       "at": 0,
+       "gives": "L",
+       "note": "L stands for a pound in money, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests using chalk as glue, with a pound taken off the price.",
+     "walkthrough": "The chalk is an artist's crayon, not the stick used on a blackboard.",
+     "definitionFit": "It is a soft glue, the sort used for sticking up wallpaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -483,10 +1577,39 @@
      }
     ]
    },
+   "solution": "TRY",
    "group": [
     "28-across",
     "29-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six points for redoubled effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Six points for redoubled effort",
+       "at": 0,
+       "note": "in rugby union a touchdown was worth three points until 1971, so think of scoring that way twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player or team is rewarded in the score for working twice as hard.",
+     "walkthrough": "In rugby the ball grounded over the line then earned three points, so two of them made six. The scoring term is also the everyday word for an effort.",
+     "definitionFit": "The saying urges renewed effort after failure, and it names a three-point rugby score twice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,7 +1631,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "ANDTRYAGAIN"
   }
  ]
 }
