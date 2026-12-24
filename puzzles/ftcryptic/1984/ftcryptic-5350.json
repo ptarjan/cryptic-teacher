@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-down": "FUNFAIR",
    "4-across": "CLEARING",
@@ -40,8 +40,18 @@
    "28-across": "LACUNA",
    "29-across": "MOTORING",
    "30-across": "OSTEND"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "FLYINGLEAP",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +64,62 @@
    "clue": {
     "text": "What could be head of femur-soil's turned over to show it?",
     "enumeration": "6"
+   },
+   "solution": "FOSSIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What could be head of femur-soil's turned over to show it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 14,
+         "note": "the head of a word is the letter that leads it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "femur",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turned over",
+         "at": 35,
+         "note": "ground that is turned over is dug and churned, so these letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soil's",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone digs over the ground and finds what may be the top of a thigh bone.",
+     "walkthrough": "The whole clue serves twice: it spells out the letters and also pictures the find. The femur is the thigh bone, and its rounded top really is called the head.",
+     "definitionFit": "An ancient bone that comes to light when earth is dug is a preserved relic of this kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -68,7 +134,41 @@
     "text": "Loud, not sporting place of entertainment",
     "enumeration": "7"
    },
-   "solution": "FUNFAIR"
+   "solution": "FUNFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of entertainment",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Loud",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, loud"
+      },
+      {
+       "words": "not sporting",
+       "at": 6,
+       "gives": "UNFAIR",
+       "note": "behaviour that is not sporting is unfair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy venue puts on shows but no games.",
+     "walkthrough": "'Sporting' looks like a kind of entertainment; it is the sense of playing by the rules that counts.",
+     "definitionFit": "It is an outdoor show of rides, stalls and amusements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sporting"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +182,40 @@
     "text": "Gravity of troubled times only",
     "enumeration": "9"
    },
-   "solution": "SOLEMNITY"
+   "solution": "SOLEMNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gravity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "troubled",
+       "at": 11,
+       "note": "troubled means disturbed, so the letters are unsettled and take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "times only",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are serious only when life is hard.",
+     "walkthrough": "'Gravity' here has nothing to do with physics: it is the quality of being grave.",
+     "definitionFit": "Gravity is seriousness of manner or occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gravity"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,6 +228,58 @@
    "clue": {
     "text": "Weatherman's line-cry of grief in fresh air",
     "enumeration": "6"
+   },
+   "solution": "ISOBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weatherman's line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fresh",
+         "at": 34,
+         "note": "fresh means new, so the letters appear in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "cry of grief",
+       "at": 18,
+       "gives": "SOB",
+       "note": "a sob is a cry of grief"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forecaster delivers his script and then weeps out of doors.",
+     "walkthrough": "The 'line' is not something the weatherman says but something he draws on his chart.",
+     "definitionFit": "On a weather map it joins places of equal atmospheric pressure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -109,7 +294,30 @@
     "text": "Treeless area and work of banks",
     "enumeration": "8"
    },
-   "solution": "CLEARING"
+   "solution": "CLEARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treeless area",
+      "at": 0,
+      "meaning": "an open space in a wood"
+     },
+     {
+      "text": "work of banks",
+      "at": 18,
+      "meaning": "the settling of cheques between one bank and another"
+     }
+    ],
+    "explanation": {
+     "surface": "A bare patch of ground has some connection with earthworks beside a river.",
+     "walkthrough": "After a treeless area, 'banks' suggests slopes or riversides; these are the high-street kind, which exchange cheques through a central system.",
+     "definitionFit": "Woodland has open glades, and banks settle cheques with each other by this process."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "banks"
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +331,42 @@
     "text": "Cat's paw put up for rhino?",
     "enumeration": "4"
    },
-   "solution": "LOOT"
+   "solution": "LOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rhino?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put up",
+       "at": 10,
+       "note": "in a down clue, put up means the word is written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cat's paw",
+       "at": 0,
+       "gives": "TOOL",
+       "note": "a cat's paw is a person used by another, a tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat raises its foot against a very much larger beast.",
+     "walkthrough": "Neither animal is real: a cat's paw is someone used by another person, and 'rhino' is old slang for money.",
+     "definitionFit": "Rhino is old slang for money, and so is this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rhino"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +380,56 @@
     "text": "Flying kites in a Roman road — not I, anyhow .",
     "enumeration": "8"
    },
-   "solution": "AVIATION"
+   "solution": "AVIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying kites",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "Roman road",
+       "at": 18,
+       "gives": "VIA",
+       "note": "via is the Latin word for road, as in Via Appia"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 38,
+         "note": "anyhow means in a careless, haphazard way, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not I",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody denies playing with toys on strings in an Italian street.",
+     "walkthrough": "'Kite' is old RAF slang for an aeroplane, so this is no children's pastime.",
+     "definitionFit": "A kite is RAF slang for an aircraft, so this is the activity of piloting planes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kites"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,6 +442,47 @@
    "clue": {
     "text": "… that is as far as a Tiger Moth can go — one mile past",
     "enumeration": "5"
+   },
+   "solution": "IMAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is as far as a Tiger Moth can go",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 42,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "mile",
+       "at": 46,
+       "gives": "M"
+      },
+      {
+       "words": "past",
+       "at": 51,
+       "gives": "AGO",
+       "note": "past, of time, means ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old biplane runs out of range a mile beyond its target.",
+     "walkthrough": "The Tiger Moth was a British training biplane of the 1930s, but the insect is meant: how far it can go is how far it can develop.",
+     "definitionFit": "The adult winged insect is the final stage of a moth's development."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Moth"
+    }
    }
   },
   {
@@ -164,7 +497,34 @@
     "text": "Irritation to wartime scramblers?",
     "enumeration": "7"
    },
-   "solution": "GREMLIN"
+   "solution": "GREMLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritation to wartime scramblers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Irritation to wartime scramblers?",
+       "at": 0,
+       "note": "scramblers here are fighter pilots, who scramble when they take off in a hurry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People coding telephone calls during the war are annoyed by something.",
+     "walkthrough": "'Scramblers' could be code devices or climbers; in the RAF to scramble is to take off at once to meet the enemy.",
+     "definitionFit": "RAF airmen blamed this imaginary imp for unexplained faults in their aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scramblers"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +538,30 @@
     "text": "Famous sailor in hold",
     "enumeration": "6"
    },
-   "solution": "NELSON"
+   "solution": "NELSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous sailor",
+      "at": 0,
+      "meaning": "the British admiral who died at Trafalgar in 1805"
+     },
+     {
+      "text": "hold",
+      "at": 17,
+      "meaning": "a grip in wrestling, with an arm passed under the opponent's and a hand on the neck"
+     }
+    ],
+    "explanation": {
+     "surface": "A celebrated seaman is down in the cargo space of his ship.",
+     "walkthrough": "After a sailor, 'hold' looks like the bottom of a ship; it belongs in the wrestling ring instead.",
+     "definitionFit": "Horatio the admiral shares his name with a wrestler's grip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +575,68 @@
     "text": "Prevail over silly mid-on before tea-break",
     "enumeration": "8"
    },
-   "solution": "DOMINATE"
+   "solution": "DOMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prevail over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "before says that what has been made so far comes ahead of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "silly",
+         "at": 13,
+         "note": "silly suggests foolish or disordered, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mid-on",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 37,
+         "note": "to break something is to smash it up, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket side gets the better of a close fielder just ahead of the afternoon interval.",
+     "walkthrough": "Silly mid-on is a real cricket position, a fielder standing dangerously near the batsman, so 'silly' hides well; and the tea-break has to be split at its hyphen.",
+     "definitionFit": "To prevail over others is to have mastery or control of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "silly"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,6 +649,41 @@
    "clue": {
     "text": "Eccentric, strange dance",
     "enumeration": "7"
+   },
+   "solution": "ODDBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eccentric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "strange",
+       "at": 11,
+       "gives": "ODD",
+       "note": "strange means odd"
+      },
+      {
+       "words": "dance",
+       "at": 19,
+       "gives": "BALL",
+       "note": "a formal dance is a ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual performance is taking place on the dance floor.",
+     "walkthrough": "'Eccentric' seems to be one more adjective for the dance; it is a noun, meaning a person.",
+     "definitionFit": "An eccentric is a person who behaves in a peculiar way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eccentric"
+    }
    }
   },
   {
@@ -224,6 +703,45 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ARMBANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indications of mourning?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 25
+      },
+      {
+       "words": "jolly",
+       "at": 27,
+       "gives": "RM",
+       "note": "jolly is old slang for a Royal Marine, abbreviated to RM"
+      },
+      {
+       "words": "group's needed",
+       "at": 33,
+       "gives": "BANDS",
+       "note": "a group is a band, and the 's is kept to give the final letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders about signs of grief and calls for cheerful company.",
+     "walkthrough": "'Jolly' looks like the opposite of mourning, but it is a noun here: naval slang for a Royal Marine.",
+     "definitionFit": "Black strips of cloth worn round the sleeve are a traditional sign of bereavement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
    }
   },
   {
@@ -238,7 +756,40 @@
     "text": "Constitutional street-register",
     "enumeration": "6"
    },
-   "solution": "STROLL"
+   "solution": "STROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constitutional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "street",
+       "at": 15,
+       "gives": "ST"
+      },
+      {
+       "words": "register",
+       "at": 22,
+       "gives": "ROLL",
+       "note": "a register of names, as at school, is a roll"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legally proper list is kept of the residents of a road.",
+     "walkthrough": "'Constitutional' looks like an adjective from law or politics; it is also a noun, a walk taken regularly for one's health.",
+     "definitionFit": "A constitutional is a gentle walk taken for the good of one's health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constitutional"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,6 +802,51 @@
    "clue": {
     "text": "French dogs in prickly shrub-extremely dangerous",
     "enumeration": "7"
+   },
+   "solution": "BRIARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prickly shrub",
+       "at": 15,
+       "gives": "BRIAR",
+       "note": "a briar is a thorny bush such as the wild rose"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 29,
+         "note": "extremely points to the extremes of a word, its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dangerous",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some poodles are caught in a thorn bush and are at great risk.",
+     "walkthrough": "'Extremely dangerous' looks like a warning about the dogs; split it, and only the extremes of the second word matter.",
+     "definitionFit": "They are large, shaggy sheepdogs of a breed from the Brie region of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
    }
   },
   {
@@ -265,7 +861,31 @@
     "text": "It stops play---Somerset's play?",
     "enumeration": "4"
    },
-   "solution": "RAIN"
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It stops play",
+      "at": 0,
+      "meaning": "bad weather sends cricketers off the field"
+     },
+     {
+      "text": "Somerset's play?",
+      "at": 16,
+      "meaning": "a stage drama from a short story by Somerset Maugham, about a missionary and Sadie Thompson"
+     }
+    ],
+    "explanation": {
+     "surface": "Something interrupts a county cricket match in the west of England.",
+     "walkthrough": "Somerset is an English county with a cricket team, so both halves seem to be about one match; the second Somerset is the writer W. Somerset Maugham.",
+     "definitionFit": "Wet weather halts cricket, and Maugham's South Seas tale was staged under this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Somerset's"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,6 +898,40 @@
    "clue": {
     "text": "Urban Scot Anna Brodie converted",
     "enumeration": "10"
+   },
+   "solution": "ABERDONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urban Scot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 23,
+       "note": "converted means changed into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anna Brodie",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city-dwelling Scotswoman called Anna Brodie has changed her faith.",
+     "walkthrough": "The name is there only for its letters; 'Urban' says that this Scot belongs to one particular city.",
+     "definitionFit": "It is the word for a native of the granite city in north-east Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converted"
+    }
    }
   },
   {
@@ -292,7 +946,30 @@
     "text": "Found a school?",
     "enumeration": "9"
    },
-   "solution": "INSTITUTE"
+   "solution": "INSTITUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found",
+      "at": 0,
+      "meaning": "to set up or establish"
+     },
+     {
+      "text": "a school?",
+      "at": 6,
+      "meaning": "a place of learning, often a technical college"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has come across a place of learning.",
+     "walkthrough": "'Found' looks like the past tense of 'find'; it is the present tense of a verb meaning to establish.",
+     "definitionFit": "To found something is to set it up, and a college may have this word in its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 18,
@@ -306,7 +983,35 @@
     "text": "Jersey, Guernsey etc",
     "enumeration": "8"
    },
-   "solution": "KNITWEAR"
+   "solution": "KNITWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jersey, Guernsey etc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jersey, Guernsey etc",
+       "at": 0,
+       "note": "each of the two names is also that of a woollen sweater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is the beginning of a list of the Channel Islands.",
+     "walkthrough": "Jersey and Guernsey are islands between England and France, and breeds of cattle too; both have also given their names to a sweater.",
+     "definitionFit": "Jerseys and guernseys are both woollen pullovers, first made by islanders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jersey"
+    }
+   }
   },
   {
    "number": 19,
@@ -325,6 +1030,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FLYINGLEAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Personal take-off from runway?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Personal take-off from runway?",
+       "at": 0,
+       "note": "the person, not an aircraft, goes up into the air after a run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A private aircraft leaves the ground at an airfield.",
+     "walkthrough": "'Personal' and 'runway' suggest a private plane; the runway is only the ground covered by someone running up to a jump.",
+     "definitionFit": "Someone who jumps from a running start leaves the ground under their own power."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runway"
+    }
    }
   },
   {
@@ -339,7 +1073,35 @@
     "text": "Turning-point for mechanics",
     "enumeration": "7"
    },
-   "solution": "FULCRUM"
+   "solution": "FULCRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning-point for mechanics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turning-point for mechanics",
+       "at": 0,
+       "note": "mechanics is the branch of physics, and the point is where a lever turns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garage workers reach a decisive moment in their careers.",
+     "walkthrough": "The mechanics are not people in overalls: the word is the name of a science, and the turning-point is a physical one.",
+     "definitionFit": "In the science of forces it is the pivot on which a lever turns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mechanics"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,6 +1114,40 @@
    "clue": {
     "text": "Capital of Czechoslovakia",
     "enumeration": "4"
+   },
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 8,
+       "note": "of can mean belonging to or taken from, so the answer is part of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Czechoslovakia",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The question seems to ask for the chief city of a former central European state.",
+     "walkthrough": "Prague was the capital of Czechoslovakia, but it does not fit four squares; the capital wanted is another country's, found in the name itself.",
+     "definitionFit": "It is the seat of government of Norway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -366,7 +1162,42 @@
     "text": "Leaving port in error, there is room for improvement",
     "enumeration": "7"
    },
-   "solution": "OUTWARD"
+   "solution": "OUTWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaving port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in error",
+       "at": 13,
+       "gives": "OUT",
+       "note": "a person whose sums are in error is out"
+      },
+      {
+       "words": "there is room for improvement",
+       "at": 23,
+       "gives": "WARD",
+       "note": "a hospital ward is a room where patients get better"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship sails from harbour by mistake, and the crew could do better.",
+     "walkthrough": "'Room for improvement' is normally a mild criticism; here it is an actual room, in a hospital, where the sick improve.",
+     "definitionFit": "A ship leaving port is bound away from home, as in the phrase about 'bound' vessels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1211,56 @@
     "text": "Behaves like loose flotsam, endlessly",
     "enumeration": "6"
    },
-   "solution": "FLOATS"
+   "solution": "FLOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behaves like loose flotsam, endlessly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "loose",
+       "at": 13,
+       "note": "loose means not fixed in place, so the letters are free to move about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 28,
+         "note": "endlessly means without the end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flotsam",
+         "at": 19
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Wreckage from a ship drifts on the sea for ever.",
+     "walkthrough": "The whole clue serves twice: part of it gives the letters, and read straight through it describes what wreckage does.",
+     "definitionFit": "Wreckage adrift at sea stays on the surface and drifts without stopping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,6 +1273,41 @@
    "clue": {
     "text": "Go late, becoming tied In bars",
     "enumeration": "6"
+   },
+   "solution": "LEGATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tied In bars",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becoming",
+       "at": 9,
+       "note": "becoming means turning into something else, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go late",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stays out until all hours and gets stuck in pubs.",
+     "walkthrough": "The bars are bars of music, not pubs, and the notes in them are tied together.",
+     "definitionFit": "In music it is the direction to play notes smoothly, joined with no gap between them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -407,7 +1322,53 @@
     "text": "Smallest of litter at pig's tail what will it do?",
     "enumeration": "5"
    },
-   "solution": "GRUNT"
+   "solution": "GRUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what will it do?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail",
+         "at": 28,
+         "note": "the tail of a word is the letter at its rear"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pig's",
+         "at": 22,
+         "gives": "PIG",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      },
+      {
+       "words": "Smallest of litter",
+       "at": 0,
+       "gives": "RUNT",
+       "note": "the smallest animal in a litter is the runt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The tiniest piglet stands behind its mother, and we wonder what comes next.",
+     "walkthrough": "'It' is the pig: the question asks what noise that animal can be expected to make.",
+     "definitionFit": "A pig makes this low, short noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,6 +1381,40 @@
    "clue": {
     "text": "Still DIY repair for Tennyson, for example",
     "enumeration": "8"
+   },
+   "solution": "IDYLLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson, for example",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repair",
+       "at": 10,
+       "note": "to repair is to put in order again, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Still DIY",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Victorian poet's house still needs some home improvement.",
+     "walkthrough": "'DIY' (do it yourself) is home repair work, so it seems to belong with 'repair'; it is there for its letters. Tennyson wrote 'Idylls of the King'.",
+     "definitionFit": "Tennyson wrote poems about Arthurian and rustic scenes, and is one example of such a poet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -434,7 +1429,43 @@
     "text": "Day's we hear, when loco is overturned",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day's we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is overturned",
+       "at": 25,
+       "note": "in a down clue, a word that is overturned is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loco",
+       "at": 20,
+       "gives": "NUTS",
+       "note": "loco is slang for crazy, or nuts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News comes in of the day on which a railway engine toppled over.",
+     "walkthrough": "'Loco' looks like a locomotive but is slang for mad. The definition is disguised by sound: 'Day's', when we hear it, is 'daze'.",
+     "definitionFit": "Spoken, 'Day's' is the same as 'daze', which means to knock senseless."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loco"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1479,35 @@
     "text": "It takes a turn for the better",
     "enumeration": "8"
    },
-   "solution": "ROULETTE"
+   "solution": "ROULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a turn for the better",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes a turn for the better",
+       "at": 0,
+       "note": "the better is a person who places bets, and the turn is that of a wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that was going badly starts to improve.",
+     "walkthrough": "The stock phrase means improvement; here 'better' is a noun, a gambler, and something is spun for that person.",
+     "definitionFit": "It is the casino game in which a wheel spins for those who have staked money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1521,41 @@
     "text": "Space in French lake and Italian one",
     "enumeration": "6"
    },
-   "solution": "LACUNA"
+   "solution": "LACUNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French lake",
+       "at": 9,
+       "gives": "LAC",
+       "note": "lac is the French word for lake"
+      },
+      {
+       "words": "Italian one",
+       "at": 25,
+       "gives": "UNA",
+       "note": "una is the feminine form of 'one' in Italian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is room to be found in two lakes, one in France and one in Italy.",
+     "walkthrough": "'Italian one' seems to mean a second lake; it is simply the word for 'one' in Italian.",
+     "definitionFit": "It is a gap or missing part, as in a damaged manuscript."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 29,
@@ -476,7 +1569,45 @@
     "text": "Going to Monte Carlo?- Get doctor to call",
     "enumeration": "8"
    },
-   "solution": "MOTORING"
+   "solution": "MOTORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going to Monte Carlo?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 27,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer, an army doctor"
+      },
+      {
+       "words": "to",
+       "at": 34
+      },
+      {
+       "words": "call",
+       "at": 37,
+       "gives": "RING",
+       "note": "to call someone by telephone is to ring them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone off to the Riviera is told to have a physician visit first.",
+     "walkthrough": "Monte Carlo is the finish of a famous car rally, which is why the question mark is there: it hints at how one gets there.",
+     "definitionFit": "Drivers in the Monte Carlo Rally travel there by car."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 30,
@@ -490,7 +1621,41 @@
     "text": "Port for very large nurse",
     "enumeration": "6"
    },
-   "solution": "OSTEND"
+   "solution": "OSTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very large",
+       "at": 9,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize, a clothing label"
+      },
+      {
+       "words": "nurse",
+       "at": 20,
+       "gives": "TEND",
+       "note": "to nurse a patient is to tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big hospital worker is given a glass of fortified wine.",
+     "walkthrough": "'Port' looks like a drink for the nurse, who is really a verb; it is a harbour on the Belgian coast.",
+     "definitionFit": "It is a Belgian harbour town, long used by ferries from England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
+   }
   }
  ]
 }
