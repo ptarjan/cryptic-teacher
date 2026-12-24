@@ -11,7 +11,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page left with a clue blank whose wide-spaced line the text detector dropped, its clue windows read again keeping every line"
-REREAD = "2026-12-24T13:20:00+00:00"
+REREAD = "2026-12-24T13:02:00+00:00"
 MOST = 1  # replay: 5 pages missing one clue were made whole, none of 3 missing two
 
 
