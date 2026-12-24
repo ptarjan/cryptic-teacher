@@ -15,8 +15,47 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "1-across": "BOWLING",
+   "3-down": "LATIN",
+   "4-down": "NASCENT",
+   "5-across": "STICKLE",
+   "7-down": "CONTINENT",
+   "8-down": "LARGESS",
+   "10-across": "SHOT",
+   "16-across": "WELSH",
+   "18-down": "RETORTS",
+   "20-down": "EPISTLE",
+   "21-down": "OSMANLI",
+   "22-down": "SAVANT",
+   "23-across": "STACCATO",
+   "24-across": "INCOME",
+   "25-down": "CABOT",
+   "26-across": "PRESSAGENT",
+   "27-across": "BUNK",
+   "28-across": "ASSENTS",
+   "29-across": "CERTAIN"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "GLANCE",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "FROST",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,30 @@
     "text": "Might be over Tom?",
     "enumeration": "7"
    },
-   "solution": "BOWLING"
+   "solution": "BOWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be over",
+      "at": 0,
+      "meaning": "an over in cricket is a set of six deliveries, so an over is a piece of this activity"
+     },
+     {
+      "text": "Tom?",
+      "at": 14,
+      "meaning": "Tom is the sailor hero of a sea song by Charles Dibdin, and this is his surname"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether a man called Tom is finished.",
+     "walkthrough": "'Over' looks like 'finished', but it is the cricket term for six balls sent down to a batsman. Tom is the sailor mourned in Dibdin's eighteenth-century song 'Here, a sheer hulk'.",
+     "definitionFit": "In cricket an over consists of six deliveries of the ball, and Tom is the dead sailor of Dibdin's song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +105,51 @@
    "clue": {
     "text": "Hotel cook is to see play",
     "enumeration": "7"
+   },
+   "solution": "OTHELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cook",
+         "at": 6,
+         "note": "to cook something is to work on it until it changes, which signals rearranged letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hotel",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "see",
+       "at": 17,
+       "gives": "LO",
+       "note": "lo is an old word meaning see or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen worker has a night out at the theatre.",
+     "walkthrough": "'Hotel cook' reads as one person's job, but 'cook' is an instruction. 'See' is the 'lo' of 'lo and behold'.",
+     "definitionFit": "It is Shakespeare's tragedy about the jealous Moor of Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cook"
+    }
    }
   },
   {
@@ -57,7 +164,35 @@
     "text": "It provided Caesar's lines of communication",
     "enumeration": "5"
    },
-   "solution": "LATIN"
+   "solution": "LATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provided Caesar's lines of communication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provided Caesar's lines of communication",
+       "at": 0,
+       "note": "lines can be lines of speech or writing, so ask what tongue Caesar used, not what roads he marched on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something kept a Roman general's army in touch with its supply bases.",
+     "walkthrough": "'Lines of communication' is the military term for supply routes; here the lines are the ones Caesar spoke and wrote.",
+     "definitionFit": "It was the language in which the Romans spoke and wrote."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +206,47 @@
     "text": "Coming into being by the quarter, like money",
     "enumeration": "7"
    },
-   "solution": "NASCENT"
+   "solution": "NASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming into being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the quarter",
+       "at": 21,
+       "gives": "N",
+       "note": "N is north, one of the quarters of the compass"
+      },
+      {
+       "words": "like",
+       "at": 34,
+       "gives": "AS",
+       "note": "like can mean as, in comparisons"
+      },
+      {
+       "words": "money",
+       "at": 39,
+       "gives": "CENT",
+       "note": "a cent is a small coin, used in Australia and America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coins are being minted twenty-five cents at a time.",
+     "walkthrough": "Beside 'money', 'quarter' suggests a coin or three months; it is a compass direction.",
+     "definitionFit": "It describes something just being born or beginning to develop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 5,
@@ -82,10 +257,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "A rapid culter — includes a tin-opener",
+    "text": "A rapid cutter — includes a tin-opener",
     "enumeration": "7"
    },
-   "solution": "STICKLE"
+   "solution": "STICKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rapid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 17,
+       "note": "to include something is to hold it within, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cutter",
+       "at": 8,
+       "gives": "SICKLE",
+       "note": "a sickle is a curved blade for cutting corn or grass"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 32,
+         "note": "the opener of a word is the letter that begins it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fast kitchen gadget comes with a device for opening cans.",
+     "walkthrough": "'Rapid' looks like an adjective for the cutter, but it is a noun: a fast stretch of river. The answer is a rare dialect word for one.",
+     "definitionFit": "In dialect the word is used of a steep, fast-running stretch of a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rapid"
+    }
+   }
   },
   {
    "number": 6,
@@ -98,6 +324,55 @@
    "clue": {
     "text": "French historian reveals Hitler's heartless scheme",
     "enumeration": "6"
+   },
+   "solution": "THIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French historian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scheme",
+       "at": 44,
+       "note": "to scheme is to plot and arrange things, which signals letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 34,
+         "note": "something heartless has lost its heart, so the letter at the centre goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hitler's",
+         "at": 25
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar from France exposes a cruel Nazi plan.",
+     "walkthrough": "'Heartless' looks like a moral judgement on the dictator, but it removes his central letter. Adolphe Thiers wrote a history of the French Revolution and became President of France.",
+     "definitionFit": "Adolphe, author of a history of the French Revolution, was also a statesman and president."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -112,7 +387,46 @@
     "text": "Satisfied to be going round in this part of the world",
     "enumeration": "9"
    },
-   "solution": "CONTINENT"
+   "solution": "CONTINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this part of the world",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be going round",
+       "at": 10,
+       "note": "going round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Satisfied",
+       "at": 0,
+       "gives": "CONTENT",
+       "note": "content means satisfied or happy with things"
+      },
+      {
+       "words": "in",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A happy traveller is touring the local region.",
+     "walkthrough": "'Going round in' sounds like a tour; 'in' is itself the word being enclosed. An Australian paper's readers live on one of these.",
+     "definitionFit": "Australia, where the clue was printed, is one of the great land masses into which the world is divided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 8,
@@ -126,7 +440,36 @@
     "text": "Gifts distributed by Queen Mary, perhaps?",
     "enumeration": "7"
    },
-   "solution": "LARGESS"
+   "solution": "LARGESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gifts distributed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LARGE SS",
+     "parts": [
+      {
+       "words": "Queen Mary, perhaps",
+       "at": 21,
+       "note": "the Queen Mary was a huge ocean liner, so describe her as a big steamship, using the usual two-letter abbreviation for the ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady may be handing out presents.",
+     "walkthrough": "The Queen Mary here is not George V's wife but the Cunard liner named after her, and SS stands for steamship.",
+     "definitionFit": "It means money or presents generously handed out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Queen"
+    }
+   }
   },
   {
    "number": 9,
@@ -145,6 +488,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PASSIONFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "type used in",
+       "at": 17,
+       "note": "movable type is set out in fresh arrangements by a printer, which signals letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saw no pliers of",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a factory could not find any gripping tools of the usual kind.",
+     "walkthrough": "'Plant' looks like a factory full of tools, but it grows in a garden. 'Type' is the printer's metal letters.",
+     "definitionFit": "It is a climbing shrub whose blooms were thought to show symbols of the Crucifixion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -159,7 +536,30 @@
     "text": "Attempt to make report",
     "enumeration": "4"
    },
-   "solution": "SHOT"
+   "solution": "SHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempt",
+      "at": 0,
+      "meaning": "to have a try at something, as in having a stab at it"
+     },
+     {
+      "text": "report",
+      "at": 16,
+      "meaning": "the loud bang made by a gun"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is trying to write an account of events.",
+     "walkthrough": "'Report' suggests a written account, but it is also the noise of a gun going off.",
+     "definitionFit": "A try at something is one sense, and the bang of a gun being fired is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 11,
@@ -172,6 +572,43 @@
    "clue": {
     "text": "Still talking of the paper, perhaps",
     "enumeration": "10"
+   },
+   "solution": "STATIONERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the paper, perhaps",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STATIONERY",
+     "indicators": [
+      {
+       "text": "talking",
+       "at": 6,
+       "note": "talking means speaking out, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Still",
+       "at": 0,
+       "gives": "STATIONARY",
+       "note": "still can mean stationary, not moving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People go on discussing the newspaper.",
+     "walkthrough": "'Still talking' reads as 'continuing to talk', but 'still' means motionless. The two spellings, with A and with E, are a well-known trap.",
+     "definitionFit": "Writing materials such as envelopes and notepads are goods of the paper kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -185,6 +622,30 @@
    "clue": {
     "text": "Look for runs?",
     "enumeration": "6"
+   },
+   "solution": "GLANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look",
+      "at": 0,
+      "meaning": "a quick peep at something"
+     },
+     {
+      "text": "for runs?",
+      "at": 5,
+      "meaning": "a cricket stroke that deflects the ball off the bat towards the leg side, played to score runs"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is searching for ladders in a pair of tights, perhaps.",
+     "walkthrough": "'Look for' seems to be one phrase meaning 'seek', but the clue divides after 'Look'. The second half is a batsman's deflecting stroke in cricket.",
+     "definitionFit": "One sense is a brief peep; the other is a deflecting cricket stroke that brings the batsman runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -198,6 +659,40 @@
    "clue": {
     "text": "Made great efforts to collect Ida's rent",
     "enumeration": "8"
+   },
+   "solution": "STRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made great efforts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to collect",
+       "at": 19,
+       "note": "to collect things is to gather them up together, here into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ida's rent",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landlord struggled to get the money that a tenant called Ida owed.",
+     "walkthrough": "The signal is a gentle one: 'collect' belongs with the rent on the surface, but it asks for the letters to be gathered afresh.",
+     "definitionFit": "Someone who pushed or pulled with all their might was exerting themselves to the limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collect"
+    }
    }
   },
   {
@@ -211,6 +706,12 @@
    "clue": {
     "text": "Cool Latin food",
     "enumeration": "9"
+   },
+   "solution": "COLLATION",
+   "annotationWithheld": {
+    "why": "'Cool Latin food': the answer is an anagram of 'Cool Latin' defined by 'food', but no word signals the anagram; 'Cool' would have to be both fodder and indicator",
+    "clue": "Cool Latin food",
+    "answer": "COLLATION"
    }
   },
   {
@@ -230,6 +731,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSTCASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "descended in social rank",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 38,
+       "note": "possibly suggests that the letters might be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Late Scot's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead man from Scotland may have come from a line of the nobility.",
+     "walkthrough": "'Descended' suggests ancestry, but here it means 'went down'.",
+     "definitionFit": "Caste is a person's hereditary class, so losing it means dropping to a lower position in society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "descended"
+    }
    }
   },
   {
@@ -244,7 +779,30 @@
     "text": "Run away from people?",
     "enumeration": "5"
    },
-   "solution": "WELSH"
+   "solution": "WELSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run away from",
+      "at": 0,
+      "meaning": "to dodge a debt or an obligation, as a bettor might who leaves without paying"
+     },
+     {
+      "text": "people?",
+      "at": 14,
+      "meaning": "the inhabitants of one of the countries of Great Britain, the one west of England"
+     }
+    ],
+    "explanation": {
+     "surface": "A shy person might want to flee from company.",
+     "walkthrough": "The clue reads as one act of escape, but 'people' is separate: a nation, those living in the country whose capital is Cardiff.",
+     "definitionFit": "As a verb it means to avoid paying a debt; as a noun it is the nation living in Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "people"
+    }
+   }
   },
   {
    "number": 17,
@@ -257,6 +815,31 @@
    "clue": {
     "text": "A poet of low degree",
     "enumeration": "5"
+   },
+   "solution": "FROST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poet",
+      "at": 0,
+      "meaning": "Robert, the American who wrote 'The Road Not Taken'"
+     },
+     {
+      "text": "of low degree",
+      "at": 7,
+      "meaning": "the weather when the thermometer drops to zero or below"
+     }
+    ],
+    "explanation": {
+     "surface": "A humble writer of verse comes from the lower classes.",
+     "walkthrough": "'Low degree' suggests humble birth, but the degrees are those on a thermometer.",
+     "definitionFit": "Robert was an American writer of verse, and freezing weather comes with a low reading on the thermometer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -271,7 +854,30 @@
     "text": "Sharp answers distillers?",
     "enumeration": "7"
    },
-   "solution": "RETORTS"
+   "solution": "RETORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp answers",
+      "at": 0,
+      "meaning": "quick, cutting replies"
+     },
+     {
+      "text": "distillers?",
+      "at": 14,
+      "meaning": "glass vessels with long bent necks, in which chemists heat liquids to distil them"
+     }
+    ],
+    "explanation": {
+     "surface": "Some whisky makers receive a few tart replies.",
+     "walkthrough": "'Distillers' suggests people who make spirits, but here they are pieces of laboratory glassware.",
+     "definitionFit": "They are cutting replies, and also the long-necked vessels chemists use for distilling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distillers"
+    }
+   }
   },
   {
    "number": 19,
@@ -284,6 +890,40 @@
    "clue": {
     "text": "Love to be in cafe? Not if untidy",
     "enumeration": "9"
+   },
+   "solution": "AFFECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "untidy",
+       "at": 27,
+       "note": "untidy things are out of their proper order, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cafe? Not if",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys sitting in a coffee shop, unless the place is a mess.",
+     "walkthrough": "'Love to be in' reads as 'I enjoy being in', but 'Love' is a noun standing on its own.",
+     "definitionFit": "It is a warm feeling of fondness for someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -295,10 +935,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Letter from Feel — it's misspelled",
+    "text": "Letter from Peel — it's misspelled",
     "enumeration": "7"
    },
-   "solution": "EPISTLE"
+   "solution": "EPISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misspelled",
+       "at": 24,
+       "note": "a misspelled word has its letters in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peel — it's",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note from someone named Peel contains spelling mistakes.",
+     "walkthrough": "'It's misspelled' reads as a complaint about the letter, but 'it's' supplies letters too.",
+     "definitionFit": "It is a formal word for a written message, as in those of St Paul in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it's"
+    }
+   }
   },
   {
    "number": 21,
@@ -309,10 +982,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Turk is'a a giant, perhaps over fifty-one",
+    "text": "Turk is a giant, perhaps over fifty-one",
     "enumeration": "7"
    },
-   "solution": "OSMANLI"
+   "solution": "OSMANLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 25,
+       "note": "in a down answer, over means standing above what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "giant, perhaps",
+       "at": 10,
+       "gives": "OSMAN",
+       "note": "OS is the clothing label for outsize, so a giant could be an OS man"
+      },
+      {
+       "words": "fifty-one",
+       "at": 30,
+       "gives": "LI",
+       "note": "LI is 51 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge man from Istanbul may be past his fiftieth birthday.",
+     "walkthrough": "'Over fifty-one' looks like the man's age, but 'over' describes position in a down answer.",
+     "definitionFit": "It is a name for an Ottoman, a subject of the empire founded by Osman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 22,
@@ -326,7 +1040,57 @@
     "text": "Perhaps the professor finds a vehicle in the way .",
     "enumeration": "6"
    },
-   "solution": "SAVANT"
+   "solution": "SAVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps the professor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the way",
+       "at": 41,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 28
+        },
+        {
+         "words": "vehicle",
+         "at": 30,
+         "gives": "VAN",
+         "note": "a van is a vehicle for carrying goods"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absent-minded academic's path is blocked by a parked car.",
+     "walkthrough": "'In the way' looks like one phrase meaning 'causing an obstruction', but 'way' is a road.",
+     "definitionFit": "It means a person of great learning, and an academic would be an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 23,
@@ -340,7 +1104,58 @@
     "text": "How one might play crude acts before censor",
     "enumeration": "8"
    },
-   "solution": "STACCATO"
+   "solution": "STACCATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How one might play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 30,
+       "note": "before means that one piece stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crude",
+         "at": 19,
+         "note": "crude means rough or unrefined, so the letters are not in their finished order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "acts",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "censor",
+       "at": 37,
+       "gives": "CATO",
+       "note": "Cato the Elder was a Roman statesman famous for his strictness as censor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor could perform obscene scenes in front of an official who may ban them.",
+     "walkthrough": "The 'play' is musical, not theatrical. In ancient Rome a censor was a magistrate who supervised public morals.",
+     "definitionFit": "It is a musical direction telling a player to make the notes short and detached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 24,
@@ -354,7 +1169,35 @@
     "text": "Means to return annually",
     "enumeration": "6"
    },
-   "solution": "INCOME"
+   "solution": "INCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means to return annually",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Means to return annually",
+       "at": 0,
+       "note": "means can be money to live on, and a return can be the form sent to the tax office every year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to come back every year.",
+     "walkthrough": "'Means to return' looks like 'intends to come back', but 'Means' is a noun, as in 'living beyond your means', and the return is a tax return.",
+     "definitionFit": "It is money that comes in, which must be declared to the taxman each year."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Means"
+    }
+   }
   },
   {
    "number": 25,
@@ -368,7 +1211,63 @@
     "text": "Explorer gives up tobacco — no business to do it",
     "enumeration": "5"
    },
-   "solution": "CABOT"
+   "solution": "CABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explorer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gives up",
+       "at": 9,
+       "note": "in a down answer, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 28,
+         "note": "no means that something is absent, so some letters are taken away"
+        },
+        {
+         "text": "to do it",
+         "at": 40,
+         "note": "this completes the phrase begun by 'no', saying that something is lacking for the job"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tobacco",
+         "at": 18
+        },
+        {
+         "words": "business",
+         "at": 31,
+         "gives": "CO",
+         "note": "CO is the abbreviation for company, a business"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adventurer quits smoking, though it was not his affair to do so.",
+     "walkthrough": "'Gives up tobacco' looks like quitting smoking, but 'up' is a direction in a down answer. John Cabot sailed from Bristol to North America in 1497.",
+     "definitionFit": "John was a navigator who sailed from Bristol and reached North America in 1497."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 26,
@@ -388,7 +1287,48 @@
      }
     ]
    },
-   "solution": "PRESSAGENT"
+   "solution": "PRESSAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publicity man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "now",
+       "at": 17,
+       "gives": "PRESENT",
+       "note": "the present is now, the current time"
+      },
+      {
+       "words": "to give way",
+       "at": 27,
+       "gives": "SAG",
+       "note": "to sag is to sink or give way under weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in advertising is on the point of yielding.",
+     "walkthrough": "'About to' looks like 'on the point of', but the phrase splits after 'about'.",
+     "definitionFit": "Such a person is employed to get a client favourable coverage in the newspapers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 27,
@@ -402,7 +1342,30 @@
     "text": "Run away? Nonsense",
     "enumeration": "4"
    },
-   "solution": "BUNK"
+   "solution": "BUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run away?",
+      "at": 0,
+      "meaning": "to make off in a hurry; in British slang you can also do one, meaning escape"
+     },
+     {
+      "text": "Nonsense",
+      "at": 10,
+      "meaning": "rubbish or empty talk, as in Henry Ford's remark about history"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone scornfully rejects the idea of fleeing.",
+     "walkthrough": "The second word looks like a reply to the first, but each half is a separate meaning. Henry Ford is often quoted as saying that history is this.",
+     "definitionFit": "It is slang for making off, often with 'off', and also a word for rubbish or empty talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nonsense"
+    }
+   }
   },
   {
    "number": 28,
@@ -416,7 +1379,48 @@
     "text": "Agrees to find property round the north",
     "enumeration": "7"
    },
-   "solution": "ASSENTS"
+   "solution": "ASSENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "property",
+       "at": 15,
+       "gives": "ASSETS",
+       "note": "a person's assets are the property they own"
+      },
+      {
+       "words": "the north",
+       "at": 30,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consents to look for a house in the northern counties.",
+     "walkthrough": "'Property' suggests a house for sale, but it means everything a person owns.",
+     "definitionFit": "To give your consent to a proposal is to say yes to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "property"
+    }
+   }
   },
   {
    "number": 29,
@@ -427,10 +1431,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Su're to make one recant",
+    "text": "Sure to make one recant",
     "enumeration": "7"
    },
-   "solution": "CERTAIN"
+   "solution": "CERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 5,
+       "note": "to make something is to build it from the materials supplied, so these letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "recant",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is bound to force somebody to withdraw a statement.",
+     "walkthrough": "'Sure to' reads as 'bound to', but 'Sure' stands alone and 'to make' is an instruction.",
+     "definitionFit": "Both words describe someone who has no doubt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   }
  ]
 }

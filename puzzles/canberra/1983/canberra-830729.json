@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-across": "EPICURE",
+   "3-down": "CHARD",
+   "4-down": "RESERVE",
+   "5-across": "FICTION",
+   "6-down": "INTOTO",
+   "7-down": "THECRIMEA",
+   "8-down": "OFFERER",
+   "10-across": "NORA",
+   "12-across": "LENDER",
+   "13-across": "LITERARY",
+   "16-across": "SMART",
+   "20-down": "GENERAL",
+   "22-down": "AWHILE",
+   "24-across": "NERNST",
+   "25-down": "RABID",
+   "27-across": "BOOK",
+   "28-across": "NEITHER",
+   "29-across": "GLADEYE"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "PUBLICLIBRARY",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "REFERENCE",
+    "sure": 88,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "BORROWER",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "WINGMIRROR",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +75,57 @@
    },
    "length": 7,
    "clue": {
-    "text": "Point put oy sanctimonious priest to gastronome",
+    "text": "Point put by sanctimonious priest to gastronome",
     "enumeration": "7"
    },
-   "solution": "EPICURE"
+   "solution": "EPICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gastronome",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put by",
+       "at": 6,
+       "note": "to put one thing by another is to set them next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      },
+      {
+       "words": "sanctimonious",
+       "at": 13,
+       "gives": "PI",
+       "note": "pi is a British informal short form of pious, meaning smugly holy"
+      },
+      {
+       "words": "priest",
+       "at": 27,
+       "gives": "CURE",
+       "note": "a cure is a French parish priest (curé)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smug clergyman sets out an argument to a lover of fine food.",
+     "walkthrough": "'Point put by' reads as an argument being made, but the point is on a compass and 'put by' means placed next to.",
+     "definitionFit": "Both words describe a person with a refined taste for good food and drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +138,40 @@
    "clue": {
     "text": "Peter, go to this ward",
     "enumeration": "7"
+   },
+   "solution": "PROTEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ward",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to this",
+       "at": 10,
+       "note": "to this says that the words before it turn into something else, so their letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peter, go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Peter is directed to part of a hospital.",
+     "walkthrough": "'Ward' suggests a hospital, but here it is a person under someone's care.",
+     "definitionFit": "Each is a person under the protection of someone older or more powerful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ward"
+    }
    }
   },
   {
@@ -57,7 +186,29 @@
     "text": "Edible piece of artichoke in Somerset",
     "enumeration": "5"
    },
-   "solution": "CHARD"
+   "solution": "CHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edible piece of artichoke",
+      "at": 0,
+      "meaning": "the blanched young leaf or stalk of a globe artichoke, eaten as a vegetable"
+     },
+     {
+      "text": "in Somerset",
+      "at": 26,
+      "meaning": "a town in the south of Somerset, a county in south-west England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in the English countryside is eating a vegetable.",
+     "walkthrough": "Somerset is a county in south-west England, and the second half asks for one of its towns.",
+     "definitionFit": "The name covers the blanched inner leaves of an artichoke and also a town in south-west England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +222,33 @@
     "text": "27 not in 9",
     "enumeration": "7"
    },
-   "solution": "RESERVE"
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "27 not in 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "27 not in 9",
+       "at": 0,
+       "note": "put in the answers at 27 across and 9 down: a title that is out on loan is one a reader asks to have kept on its return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum seems to say that nine does not go into twenty-seven.",
+     "walkthrough": "The answer at 27 can also be a verb meaning to arrange in advance, and it is what you do when the title you want is out.",
+     "definitionFit": "It means to have something kept for you, as a reader does with a title already out on loan."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -85,7 +262,30 @@
     "text": "Novel division of 9",
     "enumeration": "7"
    },
-   "solution": "FICTION"
+   "solution": "FICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0,
+      "meaning": "a long invented story in prose, here a noun and not the adjective for new"
+     },
+     {
+      "text": "division of 9",
+      "at": 6,
+      "meaning": "9 down is a place with shelves in sections, and this one holds the made-up stories"
+     }
+    ],
+    "explanation": {
+     "surface": "An original way has been found of splitting up nine.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, and 9 like a number to divide; 9 is the clue at 9 down.",
+     "definitionFit": "A novel is an invented story, and invented stories have their own shelves where people go to borrow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +305,40 @@
      }
     ]
    },
-   "solution": "INTOTO"
+   "solution": "INTOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Altogether",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "from says that what you want is taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Turin to Toledo",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group travels as one between an Italian city and a Spanish one.",
+     "walkthrough": "'From Turin to Toledo' looks like a journey; the 'to' in the middle is part of the letters.",
+     "definitionFit": "The Latin phrase means as a whole or completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +358,48 @@
      }
     ]
    },
-   "solution": "THECRIMEA"
+   "solution": "THECRIMEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Russia",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Articles",
+       "at": 0,
+       "gives": "THEA",
+       "note": "the and a are the definite and indefinite articles in grammar"
+      },
+      {
+       "words": "illegality",
+       "at": 15,
+       "gives": "CRIME",
+       "note": "crime is breaking the law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper pieces report on lawbreaking in Moscow.",
+     "walkthrough": "'Articles' are the grammatical kind, split round the middle. In 1983 this Black Sea peninsula was in the Soviet Union, loosely called Russia.",
+     "definitionFit": "The Black Sea peninsula was part of the Soviet Union, commonly called Russia, when the puzzle appeared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Articles"
+    }
+   }
   },
   {
    "number": 8,
@@ -139,7 +413,40 @@
     "text": "He proposes a free-for-all",
     "enumeration": "7"
    },
-   "solution": "OFFERER"
+   "solution": "OFFERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He proposes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all",
+       "at": 23,
+       "note": "a free-for-all is a disorderly scramble, and its last word is left to tell you that the letters scramble"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free-for",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man suggests that everyone should join in a brawl.",
+     "walkthrough": "'Free-for-all' splits: its first two words are the letters and the whole phrase suggests the disorder. The signal is a loose one.",
+     "definitionFit": "To propose something, such as a price or marriage, is to put it forward for acceptance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proposes"
+    }
+   }
   },
   {
    "number": 9,
@@ -158,6 +465,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUBLICLIBRARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Institution speaking volumes for subscribers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Institution speaking volumes for subscribers",
+       "at": 0,
+       "note": "volumes are bound works on shelves, and the subscribers are the readers who have joined to borrow them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An organisation says a great deal on behalf of its paying members.",
+     "walkthrough": "'Speaking volumes' is an idiom for being very revealing, but the volumes here are real ones on shelves.",
+     "definitionFit": "It is a place where members of the community may join and take out volumes to read."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "volumes"
+    }
    }
   },
   {
@@ -172,7 +508,41 @@
     "text": "Girl without artistic distinction (see also 23)",
     "enumeration": "4"
    },
-   "solution": "NORA"
+   "solution": "NORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "without",
+       "at": 5,
+       "gives": "NO",
+       "note": "having no share of something, so no"
+      },
+      {
+       "words": "artistic distinction",
+       "at": 13,
+       "gives": "RA",
+       "note": "RA, Royal Academician, is an honour for artists in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has never won a prize for her painting.",
+     "walkthrough": "RA stands for a member of the Royal Academy, a London art institution. The pointer to 23 is a cross-reference: this answer is also part of a quotation there.",
+     "definitionFit": "It is a female first name, borne by the heroine of Ibsen's A Doll's House."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distinction"
+    }
+   }
   },
   {
    "number": 11,
@@ -183,7 +553,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Trap-door with lid re moved? Dash",
+    "text": "Trap-door with lid removed? Dash",
     "enumeration": "7,3",
     "separators": [
      {
@@ -191,6 +561,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCUTTLEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trap-door",
+       "at": 0,
+       "gives": "SCUTTLE",
+       "note": "a scuttle is a small hatch with a lid, in a ship's deck or a roof"
+      },
+      {
+       "words": "with lid removed",
+       "at": 10,
+       "gives": "OFF",
+       "note": "when a lid has been removed, it is off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has taken the cover from a hatch, and there is an exclamation of annoyance.",
+     "walkthrough": "'Dash' looks like a mild oath or a punctuation mark, but it is a verb of hurrying.",
+     "definitionFit": "Both mean to run away in a hurry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dash"
+    }
    }
   },
   {
@@ -205,7 +610,31 @@
     "text": "He provides temporary accommodation (see also 23)",
     "enumeration": "6"
    },
-   "solution": "LENDER"
+   "solution": "LENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He provides temporary accommodation",
+      "at": 0,
+      "meaning": "accommodation can mean a loan of money as well as a place to stay"
+     },
+     {
+      "text": "see also 23",
+      "at": 37,
+      "meaning": "the clue at 23 across is a quotation that includes this word"
+     }
+    ],
+    "explanation": {
+     "surface": "A landlord lets rooms to people for short stays.",
+     "walkthrough": "'Accommodation' suggests a room, but in finance it is a loan. The second part sends you to the quotation at 23.",
+     "definitionFit": "A loan is money supplied for a time, and the person supplying it also figures in the Shakespearean advice at 23."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accommodation"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +648,46 @@
     "text": "Referring to 27s, I try \"Lear\" in translation",
     "enumeration": "8"
    },
-   "solution": "LITERARY"
+   "solution": "LITERARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Referring to 27s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in translation",
+       "at": 31,
+       "note": "translation turns something into another form, so these letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I try",
+       "at": 18
+      },
+      {
+       "words": "\"Lear\"",
+       "at": 24,
+       "gives": "LEAR",
+       "note": "the play's title is used simply for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attempts Shakespeare's tragedy in a foreign language.",
+     "walkthrough": "27s means the plural of the answer at 27 across, so solve that first.",
+     "definitionFit": "The adjective describes things to do with written works, which is what 27 across points to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translation"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,6 +700,30 @@
    "clue": {
     "text": "9 section of character",
     "enumeration": "9"
+   },
+   "solution": "REFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "9 section",
+      "at": 0,
+      "meaning": "9 down is a place with shelves in sections, and this one has the dictionaries and encyclopedias"
+     },
+     {
+      "text": "character",
+      "at": 13,
+      "meaning": "in older British use, a character is a written testimonial given by a former employer"
+     }
+    ],
+    "explanation": {
+     "surface": "Nine parts make up someone's personality.",
+     "walkthrough": "'Character' suggests personality, but a servant's 'character' was the testimonial an employer wrote.",
+     "definitionFit": "Dictionaries that may not be borrowed sit in this section, and an employer's testimonial goes by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -243,7 +735,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Yes, the rigout as ordered",
+    "text": "Yes, the rig out as ordered",
     "enumeration": "4,5",
     "separators": [
      {
@@ -251,6 +743,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EYESRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as ordered",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 13,
+       "note": "out can mean wrong or not in place, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes, the rig",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that the equipment is on display as requested.",
+     "walkthrough": "'As ordered' suggests goods requested from a shop, but the order is one shouted on a parade ground.",
+     "definitionFit": "It is a drill command, given to marching troops when they salute someone on that side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -265,7 +792,28 @@
     "text": "Feel pain? Clever",
     "enumeration": "5"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feel pain?",
+      "at": 0,
+      "meaning": "to sting, as a cut or a slapped hand does"
+     },
+     {
+      "text": "Clever",
+      "at": 11,
+      "meaning": "bright or quick-witted"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked if it hurts and is praised for the answer.",
+     "definitionFit": "A wound that stings does this, and a bright person is described by the same word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -278,6 +826,40 @@
    "clue": {
     "text": "In the trade we yearn for a 9 organiser",
     "enumeration": "5"
+   },
+   "solution": "DEWEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "9 organiser",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that what you want lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trade we yearn",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in our line of business long for someone to arrange nine things.",
+     "walkthrough": "Melvil Dewey was the American who devised the decimal system for arranging the shelves at 9 down.",
+     "definitionFit": "Melvil Dewey's decimal classification sets the order of the shelves in places like 9 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organiser"
+    }
    }
   },
   {
@@ -291,6 +873,45 @@
    "clue": {
     "text": "So be it! One is made of plastic",
     "enumeration": "7"
+   },
+   "solution": "EBONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plastic",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "So",
+       "at": 0,
+       "note": "so means in this way, pointing to an arrangement of the letters"
+      },
+      {
+       "text": "made of",
+       "at": 17,
+       "note": "made of says these letters are the material from which something new is built"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be it! One",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone accepts with a sigh that an object is not the real thing.",
+     "walkthrough": "'So be it' is a phrase of resignation, but only its last two words give letters.",
+     "definitionFit": "Vulcanised hard rubber, once used for fountain pens and bowling balls, was an early material of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
    }
   },
   {
@@ -304,6 +925,40 @@
    "clue": {
     "text": "I go by harp transcription for another section of 9",
     "enumeration": "9"
+   },
+   "solution": "BIOGRAPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another section of 9",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transcription",
+       "at": 13,
+       "note": "transcription writes something out in a new version, so the letters are written in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I go by harp",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician relies on a score arranged for the harp to play one more part of nine.",
+     "walkthrough": "'Transcription' looks like a musical arrangement. 9 is the clue at 9 down, not a number.",
+     "definitionFit": "Life stories have their own shelves in the institution at 9 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transcription"
+    }
    }
   },
   {
@@ -318,7 +973,30 @@
     "text": "Rank division in 9",
     "enumeration": "7"
    },
-   "solution": "GENERAL"
+   "solution": "GENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rank",
+      "at": 0,
+      "meaning": "a very senior position in the army"
+     },
+     {
+      "text": "division in 9",
+      "at": 5,
+      "meaning": "9 down is a place with shelves in sections, and this one is for works on no special subject"
+     }
+    ],
+    "explanation": {
+     "surface": "An army unit is placed in order among nine others.",
+     "walkthrough": "'Rank' and 'division' both sound military, but the division is a section of shelves at 9 down.",
+     "definitionFit": "It is a high army position, and also a label for shelves of works that fit no special subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
+   }
   },
   {
    "number": 21,
@@ -329,8 +1007,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Shirty about nothing making up another division of l>",
+    "text": "Shirty about nothing making up another division of 9",
     "enumeration": "7"
+   },
+   "solution": "HISTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another division of 9",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making up",
+         "at": 21,
+         "note": "making up means putting together, so the letters are put together in a new way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shirty",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 13,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bad-tempered for no reason while inventing yet another way to split nine.",
+     "walkthrough": "'Shirty' is British slang for bad-tempered, but only its letters matter. 9 is the clue at 9 down.",
+     "definitionFit": "Works about the past have their own section of shelves in the institution at 9 down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shirty"
+    }
    }
   },
   {
@@ -345,7 +1075,43 @@
     "text": "Law he and I drafted for the time being",
     "enumeration": "6"
    },
-   "solution": "AWHILE"
+   "solution": "AWHILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the time being",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "drafted",
+       "at": 13,
+       "note": "drafted means drawn up or composed, so the letters are composed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Law he",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people wrote a piece of temporary legislation.",
+     "definitionFit": "Both mean for a limited period and not for ever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drafted"
+    }
+   }
   },
   {
    "number": 23,
@@ -358,6 +1124,33 @@
    "clue": {
     "text": "\"28 a — 10 12'be\"",
     "enumeration": "8"
+   },
+   "solution": "BORROWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "28 a — 10 12'be\"",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "28 a — 10 12'be\"",
+       "at": 1,
+       "note": "put the answers at 28, 10 and 12 across in place of the numbers, and the dash is the missing word in Polonius's advice to his son in Hamlet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A string of numbers looks like a coded message with a gap in it.",
+     "walkthrough": "Polonius warns Laertes against both sides of a loan; the dash marks the side that takes the money.",
+     "definitionFit": "Polonius's line in Hamlet names two kinds of people, and the gap is for the one who takes a loan."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,7 +1165,52 @@
     "text": "Take nitrogen sent wrongly to a German scientist",
     "enumeration": "6"
    },
-   "solution": "NERNST"
+   "solution": "NERNST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German scientist",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 19,
+       "note": "wrongly says the letters are not in their right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, meaning take, as written on prescriptions"
+      },
+      {
+       "words": "nitrogen",
+       "at": 5,
+       "gives": "N",
+       "note": "N is the chemical symbol for nitrogen"
+      },
+      {
+       "words": "sent",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to deliver a misdirected gas to a researcher in Germany.",
+     "walkthrough": "Walther Nernst won the Nobel Prize in Chemistry for 1920 and gave his name to a heat theorem.",
+     "definitionFit": "Walther Nernst was a physicist and chemist from Prussia, known for the third law of thermodynamics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
+   }
   },
   {
    "number": 25,
@@ -386,7 +1224,48 @@
     "text": "Fanatical sailor gets in free",
     "enumeration": "5"
    },
-   "solution": "RABID"
+   "solution": "RABID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fanatical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 17,
+       "note": "gets in says that one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free",
+       "at": 25,
+       "gives": "RID",
+       "note": "to rid is to free, as in ridding a house of mice"
+      },
+      {
+       "words": "sailor",
+       "at": 10,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football-mad seaman does not have to pay for his ticket.",
+     "walkthrough": "'Free' looks like 'without paying', but it is the verb meaning to clear of something.",
+     "definitionFit": "Someone with extreme views or enthusiasm is described by either word, as in a wild-eyed supporter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 26,
@@ -405,6 +1284,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WINGMIRROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look into this to see what is coming to pass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Look into this to see what is coming to pass",
+       "at": 0,
+       "note": "coming to pass can mean overtaking on the road, and a driver looks into glass on the side of the car to see that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortune-teller invites you to gaze into a crystal ball at future events.",
+     "walkthrough": "'Coming to pass' suggests a crystal ball and events about to happen, but here it is a car about to overtake.",
+     "definitionFit": "Drivers check this glass on the side of a car for vehicles about to overtake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -419,7 +1327,30 @@
     "text": "Bets record, one of many in 9",
     "enumeration": "4"
    },
-   "solution": "BOCK"
+   "solution": "BOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bets record",
+      "at": 0,
+      "meaning": "a bookmaker's list of the wagers taken"
+     },
+     {
+      "text": "one of many in 9",
+      "at": 13,
+      "meaning": "9 down is a place whose shelves are full of these"
+     }
+    ],
+    "explanation": {
+     "surface": "A gambler's best result is just one of many out of nine.",
+     "walkthrough": "'Bets record' is a noun phrase, a record of bets. The paper's grid prints a C for the third letter, which fits neither half of the clue.",
+     "definitionFit": "A bookmaker keeps a written list of wagers in one, and a reader takes one from the shelves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 28,
@@ -433,7 +1364,41 @@
     "text": "Ten hire convertible (see also 23)",
     "enumeration": "7"
    },
-   "solution": "NEITHER"
+   "solution": "NEITHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "see also 23",
+      "at": 22,
+      "note": "the clue at 23 across is a quotation, and this is its first word"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "convertible",
+       "at": 9,
+       "note": "convertible means able to be changed into something else, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten hire",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of ten people rent an open-topped car.",
+     "walkthrough": "'Convertible' looks like a car. The only definition is the pointer to 23, where this answer opens a line from Hamlet.",
+     "definitionFit": "The pointer leads to Polonius's advice about loans in Hamlet, which opens with this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "convertible"
+    }
+   }
   },
   {
    "number": 29,
@@ -453,7 +1418,40 @@
      }
     ]
    },
-   "solution": "GLADEYE"
+   "solution": "GLADEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an amorous look",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Happy",
+       "at": 0,
+       "gives": "GLAD",
+       "note": "glad means happy"
+      },
+      {
+       "words": "to behold",
+       "at": 6,
+       "gives": "EYE",
+       "note": "to eye something is to look at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to see a loving glance.",
+     "definitionFit": "To give someone this is to look at them flirtatiously."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behold"
+    }
+   }
   }
  ]
 }
