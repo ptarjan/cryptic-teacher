@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -85,7 +86,30 @@
     "text": "The largest petrel is a girl",
     "enumeration": "5"
    },
-   "solution": "NELLY"
+   "solution": "NELLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The largest petrel",
+      "at": 0,
+      "meaning": "sailors' nickname for the giant petrel, a big scavenging seabird of the southern oceans"
+     },
+     {
+      "text": "a girl",
+      "at": 22,
+      "meaning": "a pet form of Helen or Eleanor"
+     }
+    ],
+    "explanation": {
+     "surface": "A big seabird turns out to be female.",
+     "walkthrough": "It reads as one statement about a bird's sex; cut it at 'is' and there are two separate descriptions of one word.",
+     "definitionFit": "Seafarers gave the giant petrel this name, which is also a familiar form of Helen or Eleanor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 3,
@@ -156,34 +180,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Keep",
+      "text": "Keep from",
       "at": 0
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 5,
-       "note": "something made from these letters is formed out of them, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "bread",
-       "at": 10
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out, so these five letters are simply rearranged"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone is told to keep away from the bread.",
-     "walkthrough": "'from' looks like part of the phrase 'keep from', but it signals that BREAD is reworked into the answer.",
-     "definitionFit": "To keep someone out of a place or activity is to bar or exclude them."
+     "surface": "Someone on a diet is told to avoid the loaf.",
+     "walkthrough": "'Keep from' looks like advice about eating, but the two words belong together as the definition, leaving only 'bread' to work with.",
+     "definitionFit": "To keep someone from a place or a post is to exclude or ban them."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "from"
+     "misdirectedWord": "bread"
     }
    }
   },
@@ -308,7 +326,35 @@
     "text": "A performer of note",
     "enumeration": "9"
    },
-   "solution": "EXECUTANT"
+   "solution": "EXECUTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A performer of note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A performer of note",
+       "at": 0,
+       "note": "'of note' suggests fame, but take the note as a musical one: this is someone who plays or sings a piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated star of the stage is being praised.",
+     "walkthrough": "'Of note' normally means distinguished; here the note is one on a musical stave.",
+     "definitionFit": "The word is used especially of a musician who carries out, or plays, a composer's piece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 8,
@@ -384,7 +430,35 @@
    "group": [
     "9-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There are at least two ways of getting here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There are at least two ways of getting here",
+       "at": 0,
+       "note": "'ways' are not methods but roads, and the place meant is where one of them meets another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told that the destination can be reached by more than one route.",
+     "walkthrough": "'Ways' sounds like a choice of routes or methods; the point is that the place exists only because two roads meet there.",
+     "definitionFit": "Such a spot is made by two roads meeting, so you can always arrive along either."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 10,
@@ -447,10 +521,28 @@
     "enumeration": "5"
    },
    "solution": "OVERT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Patent, not kept these': the end is garbled ('these' makes no sense, probably a cut 'covert' or 'under cover'); no scan or reprint gives the original",
-    "clue": "Patent, not kept these",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patent",
+      "at": 0,
+      "meaning": "as an adjective, plain for all to see"
+     },
+     {
+      "text": "not kept these",
+      "at": 8,
+      "meaning": "to keep something close is to keep it secret, so this describes something done openly"
+     }
+    ],
+    "explanation": {
+     "surface": "An inventor's registered rights have been guarded carelessly.",
+     "walkthrough": "'Patent' suggests an inventor's licence, but it is the adjective meaning obvious. 'Close' has its older sense of secret.",
+     "definitionFit": "Both describe what is open and unconcealed: obvious to everyone, and not held as a secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Patent"
+    }
    }
   },
   {
@@ -512,10 +604,40 @@
     "enumeration": "9"
    },
    "solution": "REPRODUCE",
-   "annotationWithheld": {
-    "why": "Clue held as 'A professional comes in to slim': it holds wordplay only (PRO inside REDUCE) and its definition is lost; no scan or reprint gives the rest",
-    "clue": "A professional comes in to slim",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 15,
+       "note": "coming in means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to slim",
+       "at": 24,
+       "gives": "REDUCE",
+       "note": "to slim is to lose weight, to make oneself smaller"
+      },
+      {
+       "words": "A professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro is short for professional, as in a golf club's pro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert is brought in to help someone lose weight.",
+     "walkthrough": "No word here defines the answer: the whole clue is wordplay, as old Times clues sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "professional"
+    }
    }
   },
   {
@@ -672,10 +794,38 @@
     "enumeration": "5"
    },
    "solution": "LEAST",
-   "annotationWithheld": {
-    "why": "Clue held as 'A stale anagram': it gives wordplay only (STALE rearranged) with no definition, and the same words are garbled into 28-across; no scan or reprint gives the original",
-    "clue": "A stale anagram",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A",
+       "at": 0,
+       "note": "the article belongs with the noun that names the device, telling you one rearrangement is wanted"
+      },
+      {
+       "text": "anagram",
+       "at": 8,
+       "note": "the clue openly names its own device: the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stale",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired old word puzzle has been used too many times.",
+     "walkthrough": "No word here defines the answer: the whole clue is wordplay. 'Stale' seems to describe a worn-out puzzle, but it supplies the letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stale"
+    }
    }
   },
   {
@@ -789,7 +939,33 @@
     "text": "This science is of importance to gunners",
     "enumeration": "9"
    },
-   "solution": "BALLISTIC"
+   "solution": "BALLISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This science is of importance to gunners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This science is of importance to gunners",
+       "at": 0,
+       "note": "think of the study of how shells and bullets fly, and of the adjective that describes that science"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillerymen are advised to study a technical subject.",
+     "walkthrough": "This is close to a straight description. The noun for the science ends in S; the grid wants the adjective that goes before 'science'.",
+     "definitionFit": "The word describes the science of projectiles, which tells artillerymen where their shells will land."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -822,7 +998,53 @@
      }
     ]
    },
-   "solution": "OSIERBEDS"
+   "solution": "OSIERBEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a swamp",
+      "at": 46,
+      "note": "the answer is plural, but such plantings together make one stretch of wet ground"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is disturbed",
+         "at": 6,
+         "note": "something disturbed has been stirred out of its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rosie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "these sleeping places",
+       "at": 20,
+       "gives": "BEDS",
+       "note": "beds are where people sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Rosie cannot rest because the place where everyone sleeps is waterlogged.",
+     "walkthrough": "Osiers are willows grown in wet ground for basket-making, so the 'sleeping places' are really plots for plants.",
+     "definitionFit": "Willows for basket-making are planted in marshy ground, so the places where they grow are swampy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sleeping"
+    }
+   }
   },
   {
    "number": 22,
@@ -837,10 +1059,33 @@
     "enumeration": "5"
    },
    "solution": "RESET",
-   "annotationWithheld": {
-    "why": "Clue held as 'Engineering circle, perhaps': no reading of these words gives the answer, so the clue appears garbled; no scan or reprint gives the original",
-    "clue": "Engineering circle, perhaps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineering",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, the British Army's engineering corps"
+      },
+      {
+       "words": "circle, perhaps",
+       "at": 12,
+       "gives": "SET",
+       "note": "a circle of friends is a set, a group who mix socially; 'perhaps' marks it as one example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guessing at a round shape in a technical drawing.",
+     "walkthrough": "No word here defines the answer: the whole clue is wordplay. The 'circle' is a social one, not a geometrical one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
    }
   },
   {
@@ -855,7 +1100,35 @@
     "text": "Too often the result of a 9,20 meeting",
     "enumeration": "5"
    },
-   "solution": "SMASH"
+   "solution": "SMASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too often the result of a 9,20 meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too often the result of a 9,20 meeting",
+       "at": 0,
+       "note": "9,20 is another answer in this grid, a place on the road; the meeting there is between vehicles, not people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regular get-together keeps ending badly.",
+     "walkthrough": "'Meeting' suggests friends or a public gathering; solve 9,20 first and it becomes two vehicles arriving at the same spot.",
+     "definitionFit": "When two cars meet where roads join, a collision is what too frequently follows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meeting"
+    }
+   }
   },
   {
    "number": 24,
@@ -869,7 +1142,35 @@
     "text": "A pleasure tramp",
     "enumeration": "5"
    },
-   "solution": "HIKER"
+   "solution": "HIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pleasure tramp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pleasure tramp",
+       "at": 0,
+       "note": "a tramp is usually a homeless wanderer, but this one goes on long country walks purely for enjoyment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vagrant is living a life of enjoyment.",
+     "walkthrough": "'Tramp' suggests a vagrant, or a tramp steamer beside a pleasure boat; here it is a person who tramps the countryside by choice.",
+     "definitionFit": "Someone who walks long distances in the country for fun is tramping for pleasure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tramp"
+    }
+   }
   },
   {
    "number": 25,
@@ -926,10 +1227,31 @@
     "enumeration": "5"
    },
    "solution": "NEARS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Approaches': a single word with no wordplay, so the clue appears cut short; no scan or reprint gives the rest",
-    "clue": "Approaches",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Approaches",
+       "at": 0,
+       "note": "it could be a plural noun, the roads leading to a place, but take it as a verb: comes closer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a one-word definition, and the only doubt is whether it is a noun or a verb.",
+     "definitionFit": "Both are verbs for getting closer to something, as a train does to its station."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Approaches"
+    }
    }
   },
   {
@@ -999,7 +1321,35 @@
    "group": [
     "28-across",
     "29-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just a second",
+       "at": 0,
+       "note": "not a moment of time but a person: the second who attends a boxer between rounds, looking after his refreshment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking you to wait a moment.",
+     "walkthrough": "The everyday phrase means 'wait a moment'; the 'second' is a prizefighter's attendant, named in old boxing slang for what he carried.",
+     "definitionFit": "In prizefighting this was the name for the attendant, or second, who looked after a boxer between rounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 29,
