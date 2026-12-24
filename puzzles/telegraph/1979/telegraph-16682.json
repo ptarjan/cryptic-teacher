@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 61 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "MONEYTALKS",
+    "sure": 98,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "MUST",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "NUNS",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "AFFLUENTSOCIETY",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "KERNEL",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SINGLEFARE",
+    "sure": 97,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "SCHOOLFEES",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "VESPERS",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SIERRAS",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TOOKPHOTOGRAPHS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "DUET",
+    "sure": 80,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "LAWN",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "STREETCARS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +108,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MONEYTALKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financial discussions",
+      "at": 0,
+      "meaning": "conversations about cash, taken word for word"
+     },
+     {
+      "text": "the truth they underline",
+      "at": 28,
+      "meaning": "the proverb that wealth gives its owner influence, which such discussions prove"
+     }
+    ],
+    "explanation": {
+     "surface": "Talks about finance bring home a hard fact.",
+     "walkthrough": "The second half points to a saying, not to a synonym: the same two words are read first as noun and noun, then as a sentence with a verb.",
+     "definitionFit": "Read literally, the phrase means conversations about cash; as a proverb, it is the truth that wealth has influence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "truth"
+    }
    }
   },
   {
@@ -48,6 +146,30 @@
    "clue": {
     "text": "Evidently hasn't any choice new wine",
     "enumeration": "4"
+   },
+   "solution": "MUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently hasn't any choice",
+      "at": 0,
+      "meaning": "someone with no choice is obliged to act"
+     },
+     {
+      "text": "new wine",
+      "at": 28,
+      "meaning": "grape juice before or during fermentation"
+     }
+    ],
+    "explanation": {
+     "surface": "A drinker has to put up with the latest vintage.",
+     "walkthrough": "The clue reads as one sentence, but it divides after 'choice'. The second meaning is a winemaker's term.",
+     "definitionFit": "Someone without a choice is compelled to do a thing; the same word names unfermented grape juice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "choice"
+    }
    }
   },
   {
@@ -61,6 +183,35 @@
    "clue": {
     "text": "Obedient female cellists",
     "enumeration": "4"
+   },
+   "solution": "NUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obedient female cellists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obedient female cellists",
+       "at": 0,
+       "note": "the cellists are people who live in cells, and they have taken a vow of obedience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women in an orchestra's string section do as the conductor tells them.",
+     "walkthrough": "'Cellists' has nothing to do with the cello: these women live in convent cells, and obedience is one of their vows.",
+     "definitionFit": "They are women in a religious order, living in cells and vowed to obedience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cellists"
+    }
    }
   },
   {
@@ -74,6 +225,53 @@
    "clue": {
     "text": "Jaundiced outcry the War Office breaks up",
     "enumeration": "6"
+   },
+   "solution": "YELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jaundiced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outcry",
+       "at": 10,
+       "gives": "YELL",
+       "note": "a yell is a loud cry"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaks up",
+         "at": 32,
+         "note": "breaks up means comes apart, so the letters do not stay in their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the War Office",
+         "at": 17,
+         "gives": "WO",
+         "note": "WO is the abbreviation for the War Office, the former British government department that ran the army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bitter protest is dispersed by the military authorities.",
+     "walkthrough": "'Jaundiced' suggests a bitter, cynical attitude; here it is the colour that jaundice turns the skin.",
+     "definitionFit": "Jaundice is an illness that gives the skin and eyes this colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jaundiced"
+    }
    }
   },
   {
@@ -93,6 +291,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AFFLUENTSOCIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post-war development that has brought us troubles in plenty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Post-war development that has brought us troubles in plenty",
+       "at": 0,
+       "note": "'in plenty' means amid abundance, so these are the troubles of a wealthy community"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something built since the war has caused us no end of bother.",
+     "walkthrough": "'In plenty' looks like 'in large numbers', but it means 'in a time of plenty'. The answer is the title of J. K. Galbraith's 1958 book on post-war American wealth.",
+     "definitionFit": "The phrase, from Galbraith's book, describes the prosperous post-war world and the problems its wealth creates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plenty"
+    }
    }
   },
   {
@@ -106,6 +333,35 @@
    "clue": {
     "text": "Brazil's centre?",
     "enumeration": "6"
+   },
+   "solution": "KERNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazil's centre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brazil's centre",
+       "at": 0,
+       "note": "the brazil is a nut, and its centre is the part you eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geographer asks what lies in the middle of a South American country.",
+     "walkthrough": "The country's capital, Brasilia, is a tempting thought, but this brazil is the nut.",
+     "definitionFit": "It is the edible part inside the shell of a nut, such as a brazil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brazil's"
+    }
    }
   },
   {
@@ -119,6 +375,40 @@
    "clue": {
     "text": "Unusual postmark",
     "enumeration": "4"
+   },
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mark",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusual",
+       "at": 0,
+       "note": "unusual means out of the ordinary, so the letters appear in a different order from normal"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An envelope carries a strange stamp from the sorting office.",
+     "walkthrough": "'Postmark' is printed as one word, but it has to be cut in two: the first half supplies the letters and the second half is the definition.",
+     "definitionFit": "A small stain or blemish, on a tie for instance, can be called either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "postmark"
+    }
    }
   },
   {
@@ -132,6 +422,41 @@
    "clue": {
     "text": "The rapt goddess Nero's piper disturbed",
     "enumeration": "10"
+   },
+   "solution": "PROSERPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rapt goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed",
+       "at": 30,
+       "note": "disturbed means moved out of place, so the letters are no longer in their original order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nero's piper",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entranced deity interrupted the emperor's musician.",
+     "walkthrough": "'Rapt' looks like 'entranced', but it is used in its old sense of 'carried off': Pluto seized this Roman goddess and took her to the underworld.",
+     "definitionFit": "She is the Roman counterpart of Persephone, abducted by the god of the underworld."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rapt"
+    }
    }
   },
   {
@@ -151,6 +476,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNSASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a devious move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goes over",
+       "at": 25,
+       "gives": "TURNS",
+       "note": "something that goes over, like a page or a capsizing boat, turns"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 35,
+         "note": "new means changed from before, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ideas",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schemer reviews some fresh plans.",
+     "walkthrough": "'Devious' suggests cunning; its older sense is 'departing from the direct way', and that is the one wanted.",
+     "definitionFit": "Devious literally means straying from the direct route, so the move is a deviation from one's path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devious"
+    }
    }
   },
   {
@@ -163,6 +533,35 @@
    "length": 10,
    "clue": {
     "text": "The going price for a bachelor?"
+   },
+   "solution": "SINGLEFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The going price for a bachelor?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The going price for a bachelor",
+       "at": 0,
+       "note": "'going' means travelling, and a bachelor is an unmarried person, so this is what such a person pays to make a journey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what an eligible man would currently fetch.",
+     "walkthrough": "'The going price' normally means the current market rate; here it is the price of going somewhere. In Britain a one-way ticket is called a 'single'.",
+     "definitionFit": "It is the cost of a one-way ticket, and also what an unmarried traveller would pay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -176,6 +575,49 @@
    "clue": {
     "text": "Caper Miss Peep viewed with some hesitation, apparently",
     "enumeration": "4"
+   },
+   "solution": "BOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "viewed with",
+       "at": 16,
+       "note": "viewed with means seen in company with, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss Peep",
+       "at": 6,
+       "gives": "BO",
+       "note": "Bo is the first name of Little Bo Peep, the shepherdess in the nursery rhyme"
+      },
+      {
+       "words": "some hesitation, apparently",
+       "at": 28,
+       "gives": "ER",
+       "note": "er is a sound made by a speaker who hesitates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nursery-rhyme girl's frolic is watched a little doubtfully.",
+     "walkthrough": "'Caper' wants to be a leap or a prank; here it is a person from the Cape, in South Africa, formed as 'Londoner' is from London.",
+     "definitionFit": "A 'Caper' is whimsically someone from the Cape, where Dutch-descended farmers settled in South Africa."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Caper"
+    }
    }
   },
   {
@@ -195,6 +637,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WESTWARDHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a resort in North Devon",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "excitedly rings",
+       "at": 22,
+       "note": "to ring something is to encircle it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who",
+       "at": 18
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Perplexed",
+         "at": 0,
+         "note": "perplexed means confused, so the letters are in a muddle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steward",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baffled waiter eagerly telephones a seaside hotel.",
+     "walkthrough": "'Rings' looks like 'telephones'. The resort, on the coast of south-west England, takes its name from Charles Kingsley's novel and is officially spelt with an exclamation mark.",
+     "definitionFit": "It is a seaside village near Bideford, named after Charles Kingsley's novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
    }
   },
   {
@@ -214,6 +706,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCHOOLFEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charges for instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charges for instruction",
+       "at": 0,
+       "note": "the charges are sums of money, and the instruction is what pupils receive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops attack in order to practise their drill.",
+     "walkthrough": "'Charges' could be pupils in a teacher's care, or attacks made in training; here they are the bills that parents pay.",
+     "definitionFit": "They are the sums paid for a child's private education."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charges"
+    }
    }
   },
   {
@@ -227,6 +747,64 @@
    "clue": {
     "text": "Five clumsy mules laden with cipher books",
     "enumeration": "7"
+   },
+   "solution": "VOLUMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "books",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "laden with",
+       "at": 18,
+       "note": "laden with means carrying a load, so one piece sits on top of, or in front of, another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "cipher",
+       "at": 29,
+       "gives": "O",
+       "note": "a cipher is an old word for zero, written O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "clumsy",
+         "at": 5,
+         "note": "clumsy means awkward and badly coordinated, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mules",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small train of awkward pack animals carries secret codebooks.",
+     "walkthrough": "'Cipher books' looks like one phrase, meaning codebooks; split it, and the cipher is the figure nought.",
+     "definitionFit": "Books, especially those forming a set or series, are often counted by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cipher"
+    }
    }
   },
   {
@@ -240,6 +818,35 @@
    "clue": {
     "text": "Petitions that come late in the day",
     "enumeration": "7"
+   },
+   "solution": "VESPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petitions that come late in the day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Petitions that come late in the day",
+       "at": 0,
+       "note": "the petitions are prayers, and 'late in the day' means literally in the evening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Protesters hand in their signatures when it is almost too late.",
+     "walkthrough": "'Late in the day' usually means 'when it is nearly too late'; here it is the actual time, evening.",
+     "definitionFit": "It is the evening service of the Church, when prayers are offered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Petitions"
+    }
    }
   },
   {
@@ -253,6 +860,35 @@
    "clue": {
     "text": "Highly impressive features of Spain",
     "enumeration": "7"
+   },
+   "solution": "SIERRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly impressive features of Spain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Highly impressive features of Spain",
+       "at": 0,
+       "note": "'highly' is taken literally, so the features impress by their height"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist greatly admires the sights of a Mediterranean country.",
+     "walkthrough": "'Highly' looks like 'very'; it means 'by being high'.",
+     "definitionFit": "They are mountain ranges, called by their Spanish name, as in Nevada or Morena."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Highly"
+    }
    }
   },
   {
@@ -266,6 +902,57 @@
    "clue": {
     "text": "Small eastern school we turn to avoid",
     "enumeration": "6"
+   },
+   "solution": "ESCHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "avoid",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small eastern",
+       "at": 0,
+       "gives": "E",
+       "note": "small asks for the short form of eastern, which is E"
+      },
+      {
+       "words": "school",
+       "at": 14,
+       "gives": "SCH",
+       "note": "Sch is a written abbreviation for school"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 24,
+         "note": "turn means go the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We resort to a little school in the east so as to stay out of trouble.",
+     "walkthrough": "'Turn to' reads as 'resort to', but 'turn' belongs to the wordplay and 'to' merely leads to the definition.",
+     "definitionFit": "To deliberately keep away from something, such as alcohol or publicity, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -279,6 +966,40 @@
    "clue": {
     "text": "R. Nile's rickety passenger boats",
     "enumeration": "6"
+   },
+   "solution": "LINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passenger boats",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rickety",
+       "at": 10,
+       "note": "rickety means shaky and likely to fall apart, so the letters do not hold their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "R. Nile's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists travel on some unsafe old craft on an Egyptian river.",
+     "walkthrough": "'R.' stands for 'River' in the surface, but here it simply gives its own letter to the mix.",
+     "definitionFit": "Large ships carrying travellers on regular ocean routes, such as the Queen Mary, are examples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rickety"
+    }
    }
   },
   {
@@ -298,6 +1019,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOOKPHOTOGRAPHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did some shooting?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did some shooting",
+       "at": 0,
+       "note": "the shooting is done with a camera, not with a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spent time firing a gun.",
+     "walkthrough": "The question mark hints that no gun is involved: you can also shoot with a camera.",
+     "definitionFit": "To shoot can mean to capture pictures with a camera, and 'did' puts it in the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
    }
   },
   {
@@ -311,6 +1061,41 @@
    "clue": {
     "text": "Bait the whole of a Yorkshire river",
     "enumeration": "6"
+   },
+   "solution": "ALLURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bait",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the whole of",
+       "at": 5,
+       "gives": "ALL",
+       "note": "the whole of something is all of it"
+      },
+      {
+       "words": "a Yorkshire river",
+       "at": 18,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England, flowing through Wensleydale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler is told to put lures along an entire northern waterway.",
+     "walkthrough": "'Bait' looks like an instruction to an angler; it is the definition, standing alone.",
+     "definitionFit": "Bait is something used to tempt or attract, and as a verb both can mean to entice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bait"
+    }
    }
   },
   {
@@ -324,6 +1109,56 @@
    "clue": {
     "text": "Terse review about a Christian festival",
     "enumeration": "6"
+   },
+   "solution": "EASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christian festival",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "review",
+         "at": 6,
+         "note": "to review is to look at again and revise, so the letters are given a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Terse",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic writes a few curt words on a church celebration.",
+     "walkthrough": "'About' looks like 'concerning', and 'review' like a critic's article; both are instructions here.",
+     "definitionFit": "It is the Church's celebration of the Resurrection, held in spring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -337,6 +1172,12 @@
    "clue": {
     "text": "Didn't lose, egad! And \"not out\"!",
     "enumeration": "6"
+   },
+   "solution": "GAINED",
+   "annotationWithheld": {
+    "why": "Didn't lose, egad! And \"not out\"! (6): GAINED ('Didn't lose') is IN ('not out') inside GAED, a rearrangement of 'egad', but no clue word signals the anagram, so the wordplay cannot be annotated honestly as printed",
+    "clue": "Didn't lose, egad! And \"not out\"!",
+    "answer": "GAINED"
    }
   },
   {
@@ -350,6 +1191,55 @@
    "clue": {
     "text": "Picturesque cave Rex got round to",
     "enumeration": "6"
+   },
+   "solution": "GROTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picturesque cave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 25,
+         "note": "round means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "got",
+         "at": 21
+        },
+        {
+         "words": "Rex",
+         "at": 17,
+         "gives": "R",
+         "note": "R is the abbreviation for Rex, Latin for king"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Rex finally visited a pretty cavern.",
+     "walkthrough": "'Got round to' reads as 'finally found time for', but its three words do three separate jobs.",
+     "definitionFit": "It is a small cave, often a decorative one made for a garden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -363,6 +1253,47 @@
    "clue": {
     "text": "24 car rebuilt for cup supporters",
     "enumeration": "7"
+   },
+   "solution": "SAUCERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cup supporters",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rebuilt",
+       "at": 7,
+       "note": "rebuilt means put together again, so the letters are assembled in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24",
+       "at": 0,
+       "gives": "USES",
+       "note": "24 stands for the answer to the clue with that number, 24 Down"
+      },
+      {
+       "words": "car",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Football fans have a vehicle reconstructed to take them to the final.",
+     "walkthrough": "'Cup supporters' suggests football fans at a knockout final; these ones support a cup in the physical sense, on a tea table.",
+     "definitionFit": "They are the small dishes that sit beneath teacups and hold them up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporters"
+    }
    }
   },
   {
@@ -376,6 +1307,35 @@
    "clue": {
     "text": "An act of duplicity?",
     "enumeration": "4"
+   },
+   "solution": "DUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An act of duplicity?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An act of duplicity",
+       "at": 0,
+       "note": "duplicity is read as doubleness, and the act as a performance on stage, so it takes two people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has carried out a piece of deceit.",
+     "walkthrough": "'Duplicity' normally means deceit, but it comes from the Latin for 'double'; the 'act' is a turn on stage.",
+     "definitionFit": "It is a musical performance by two people, so an act that is double."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duplicity"
+    }
    }
   },
   {
@@ -389,6 +1349,30 @@
    "clue": {
     "text": "Garden amenity to which a bishop is entitled",
     "enumeration": "4"
+   },
+   "solution": "LAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garden amenity",
+      "at": 0,
+      "meaning": "a stretch of mown grass beside a house"
+     },
+     {
+      "text": "to which a bishop is entitled",
+      "at": 15,
+      "meaning": "a fine linen, used for the sleeves of an Anglican bishop's robes"
+     }
+    ],
+    "explanation": {
+     "surface": "A senior churchman has the right to use some pleasant grounds.",
+     "walkthrough": "The bishop's right is not to a plot of ground but to a fabric: bishops traditionally wear sleeves of this fine linen.",
+     "definitionFit": "A garden often has this area of mown grass; the same word names the fine linen of bishops' sleeves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bishop"
+    }
    }
   },
   {
@@ -402,6 +1386,40 @@
    "clue": {
     "text": "Sue's peculiar habits",
     "enumeration": "4"
+   },
+   "solution": "USES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "habits",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "peculiar",
+       "at": 6,
+       "note": "peculiar means odd, so the letters are in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sue's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has some odd ways of behaving.",
+     "walkthrough": "'Peculiar habits' looks like one phrase; 'peculiar' looks back to the name, and 'habits' stands alone.",
+     "definitionFit": "Habits are customary practices, an older sense of this noun, as in 'the customs and practices of a people'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peculiar"
+    }
    }
   },
   {
@@ -421,6 +1439,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STREETCARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tracked vehicles of American design currently operated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tracked vehicles of American design currently operated",
+       "at": 0,
+       "note": "the tracks are rails laid in a road, and 'currently' means by electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The US army is using a certain model of tank these days.",
+     "walkthrough": "'Tracked vehicles' suggests tanks, and 'currently' suggests nowadays; the tracks are rails, and the power is electric current. The British call these vehicles trams.",
+     "definitionFit": "This is the American name for trams, which run on rails and are powered by electricity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "currently"
+    }
    }
   },
   {
@@ -434,6 +1481,54 @@
    "clue": {
     "text": "Empty-headed fool backing classic mount",
     "enumeration": "4"
+   },
+   "solution": "OSSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "classic mount",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Empty-headed",
+       "at": 0,
+       "gives": "O",
+       "note": "the head, or start, is empty, which is shown by a nought, O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 18,
+         "note": "backing means going backwards, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fool",
+         "at": 13,
+         "gives": "ASS",
+         "note": "an ass is a foolish person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brainless punter bets on a famous racehorse.",
+     "walkthrough": "'Backing' and 'classic mount' suggest betting on a horse in a race such as the Derby. This mount is a mountain in Greece, which giants in myth piled on Olympus to reach heaven.",
+     "definitionFit": "It is a mountain in Thessaly, Greece, famous in classical mythology."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mount"
+    }
    }
   },
   {
@@ -447,6 +1542,41 @@
    "clue": {
     "text": "Creatures of course that can give us hydrogen",
     "enumeration": "10"
+   },
+   "solution": "GREYHOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creatures of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that can give",
+       "at": 20,
+       "note": "that can give means able to produce, so the letters can be made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us hydrogen",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain animals are, naturally, a possible source of a gas for us.",
+     "walkthrough": "'Of course' looks like 'naturally'; the course is a racetrack.",
+     "definitionFit": "They are dogs that race round a track, so they are creatures of the course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   }
  ]
