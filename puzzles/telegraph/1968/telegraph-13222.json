@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -811,10 +812,39 @@
     "enumeration": "5"
    },
    "solution": "SNAGS",
-   "annotationWithheld": {
-    "why": "The drawbacks of a poor horse shipped: SNAGS is NAG (poor horse) inside SS, but 'shipped' does two jobs, giving the letters SS and the container indicator",
-    "clue": "The drawbacks of a poor horse shipped",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The drawbacks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "shipped",
+       "at": 30,
+       "gives": "SS",
+       "note": "shipped means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "a poor horse",
+       "at": 17,
+       "gives": "NAG",
+       "note": "a nag is a worn-out or inferior horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Transporting an inferior animal by sea has its disadvantages.",
+     "walkthrough": "'Shipped' looks like mere transport, but to a crossword setter it means placed on board a steamship.",
+     "definitionFit": "Drawbacks are hidden problems or hitches that spoil a plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shipped"
+    }
    }
   },
   {
