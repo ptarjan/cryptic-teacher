@@ -27,7 +27,14 @@ from pathlib import Path
 
 
 def lines_for(pids):
-    """(id, kind, why) for each id, in the order pool_launch asks."""
+    """(id, kind, why) for each id, in the order pool_launch asks. Each series' folders are listed once for
+    the whole window (puzzle_paths.listed_once): the misfiled check looks up 24 neighbours of every id."""
+    import puzzle_paths
+    with puzzle_paths.listed_once():
+        yield from _lines_for(pids)
+
+
+def _lines_for(pids):
     import clue_answer_fit
     import clues_only
     import grid_halfturn

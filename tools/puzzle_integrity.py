@@ -2716,7 +2716,7 @@ def listing():
 
 
 def _read_listing():
-    """listing(), read now (four git ls-files and the hash of each edited file)."""
+    """listing(), read now (three git ls-files and the hash of each edited file)."""
     root = puzzle_paths.PUZZLE_DIR.parent
     try:
         # Read as git prints it, a record at a time (_git_records), into the one dict this returns: the
@@ -2727,9 +2727,9 @@ def _read_listing():
             meta, name = rec.split("\t", 1)
             if name.endswith(".json"):
                 names[name] = meta.split()[1]
-        for name in _git_records("ls-files", "-d", "-z", "--", "puzzles"):
-            names.pop(name, None)
         specs = puzzle_paths.corpus_pathspecs()
+        # -m names a tracked file that is gone from the disk too: it does not hash below, and is dropped there. (Asked
+        # for with -d as well, git stat'd the ~110k files a second time in every command that lists the corpus.)
         dirty = {n for n in _git_records("ls-files", "-m", "-z", "--", "puzzles") if n.endswith(".json")}
         if specs:
             dirty.update(n for n in _git_records("ls-files", "-o", "--exclude-standard", "-z", "--", *specs)
@@ -2758,7 +2758,9 @@ def published(files):
             rel = name[len(prefix):].split("/")
             if len(rel) == 3 and PUBLISHED_NAME.fullmatch(rel[2]):
                 out.append(name)
-    return sorted(out, key=lambda n: n.split("/"))
+    # As by the parts of each: "/" before every other character.
+    out.sort(key=lambda n: n.replace("/", "\0"))
+    return out
 
 
 def _fingerprint():

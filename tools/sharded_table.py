@@ -160,12 +160,38 @@ def update(name, changed, data=None):
     if not changed:
         return []
     with locked(data):
+        if sharded(name) and (written := _update_shards(name, changed, data)) is not None:
+            return written
         held = {p: _read(p) for p in files(name, data)}   # what load() reads, each file's own
         rows = {}
         for part in held.values():
             rows.update(part)
         rows.update(changed)
         return _save(name, {k: v for k, v in rows.items() if v is not None}, data, held)
+
+
+def _update_shards(name, changed, data):
+    """update() on the shards the changed keys pick, the others unread (a puzzle's few rows are in one shard of
+    ~560), the lock held. None, with nothing written, when a key to drop is not in its shard: it may stand in a file
+    an older rule cut, which only a read of the whole table finds."""
+    from json_merge import dump_lines, write_atomic
+    d = folder(name, data)
+    new = {}
+    for shard, part in split(changed).items():
+        p = d / f"{shard}.json"
+        was = _read(p) if p.exists() else {}
+        if any(row is None and key not in was for key, row in part.items()):
+            return None
+        rows = {k: v for k, v in {**was, **part}.items() if v is not None}
+        if rows != was:
+            new[p] = rows
+    d.mkdir(parents=True, exist_ok=True)
+    for p, rows in new.items():
+        if rows:
+            write_atomic(p, dump_lines(rows))
+        else:
+            p.unlink()
+    return list(new)
 
 
 def changes(before, after):

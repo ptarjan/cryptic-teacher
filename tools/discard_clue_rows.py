@@ -50,7 +50,7 @@ def shown_texts(pid, staged=None):
 def drop_unshown(pid, data_dir=DATA):
     """Remove pid's rows whose printed clue its file does not hold. Returns the
     entry ids removed."""
-    rows = sharded_table.load(TABLE, data_dir)
+    rows = sharded_table.of_puzzle(TABLE, pid, data_dir)
     shown = shown_texts(pid)
     gone = []
     for key, (served, printed, why) in rows.items():

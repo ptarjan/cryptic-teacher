@@ -1107,10 +1107,8 @@ _SHARED_KEPT = []
 _REQUESTS_MEMO = [None]
 
 
-def _joined():
-    """(requests(), {puzzle id: its rows of them}), shared: do not mutate. Joined again only when one of the two
-    lists moved (_parsed hands back the same tuple while its file stands): the clue gate asks after ~1,600 puzzles
-    a plan, and joining ~27,000 rows for each was two of the burn's re-plan's ten minutes (12-23)."""
+def _lists():
+    """(this machine's rows, the shared copy's), as tuples."""
     own = _parsed(REQUESTS)
     try:
         shared = _parsed(SHARED_REQUESTS) if SHARED_REQUESTS else ()
@@ -1119,6 +1117,14 @@ def _joined():
     if _SHARED_KEPT and len(shared) < len(_SHARED_KEPT[0]):
         shared = _SHARED_KEPT[0]
     _SHARED_KEPT[:] = [shared]
+    return own, shared
+
+
+def _joined():
+    """(requests(), {puzzle id: its rows of them}), shared: do not mutate. Joined again only when one of the two
+    lists moved (_parsed hands back the same tuple while its file stands): the clue gate asks after ~1,600 puzzles
+    a plan, and joining ~27,000 rows for each was two of the burn's re-plan's ten minutes (12-23)."""
+    own, shared = _lists()
     hit = _REQUESTS_MEMO[0]
     if hit is None or hit[0] is not own or hit[1] is not shared:
         seen = {(r["id"], r.get("clues"), r["requestedAt"]) for r in own}
@@ -1459,7 +1465,9 @@ def request_reread(puzzle, clues, why, one=False):
     # A request naming a doubted answer is not swallowed by an earlier one of the same clues that did not (times-4297:
     # asked 12-06 for a shared head, so its 12-07 doubt filed nothing and the queue never knew it).
     if any(r["clues"] == key and (DOUBTED_ANSWER not in why or DOUBTED_ANSWER in (r.get("why") or ()))
-           for r in _joined()[1].get(puzzle["id"], ()) if _rereadable(r)):
+           for rows in _lists() for r in rows if r["id"] == puzzle["id"] and _rereadable(r)):
+        # Off the two lists, not their join: a cloud poll asks for one puzzle after another, each request it files
+        # moves the list, and the join of ~35,000 rows was made again for every one.
         return None
     req = {"id": puzzle["id"], "filer": found[0], "source": found[1], "clues": key,
            "why": sorted(set(why)), "requestedAt": now()}

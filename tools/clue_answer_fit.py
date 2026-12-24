@@ -301,7 +301,7 @@ def neighbour_loader(puzzle_id):
         if not m:
             return None
         n = int(m.group(2)) + off
-        path = n > 0 and puzzle_paths.find(f"{m.group(1)}{n}")
+        path = n > 0 and puzzle_paths.find_listed(f"{m.group(1)}{n}")
         try:
             return json.loads(Path(path).read_text(encoding="utf-8")) if path else None
         except (OSError, ValueError):

@@ -17,10 +17,11 @@ rewrites a puzzle's block whole.
 
 A cold solve's output is kept in the main checkout's .solve_logs/, untracked,
 because the key that grades it arrives up to a fortnight after the nightly
-worktree that ran it has been reset. Logs older than LOG_DAYS are pruned on
-every keep-log.
+worktree that ran it has been reset. Logs older than LOG_DAYS are pruned as
+one is kept, looked for once a day.
 """
 import argparse
+import contextlib
 import datetime
 import json
 import os
@@ -109,10 +110,22 @@ def keep_log(pid, src):
         shutil.copyfile(src, kept)
     else:    # the run ended at its clean check and said nothing (annotate_check.RUN_COMPLETE)
         kept.unlink(missing_ok=True)
-    cutoff = time.time() - LOG_DAYS * 86400
-    for old in LOGS.glob("*.log"):
-        if old.stat().st_mtime < cutoff:
-            old.unlink()
+    prune_logs()
+
+
+def prune_logs():
+    """Drop the logs over LOG_DAYS old, looked for once a day: LOGS holds ~27,000 files, and a stat of each after
+    every landed puzzle was most of a cloud poll."""
+    looked, now = LOGS / ".pruned", time.time()
+    with contextlib.suppress(FileNotFoundError):
+        if 0 <= now - looked.stat().st_mtime < 86400:
+            return
+    looked.touch()
+    with os.scandir(LOGS) as it:
+        for old in it:
+            with contextlib.suppress(FileNotFoundError):   # another landing prunes beside this one
+                if old.name.endswith(".log") and old.stat().st_mtime < now - LOG_DAYS * 86400:
+                    os.unlink(old.path)
 
 
 def main():

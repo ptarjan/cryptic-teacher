@@ -232,7 +232,10 @@ def main(argv):
         print(why_no_fill(text))
         return 0
     if len(argv) == 5 and argv[1] == "mend":
-        print(mend(argv[2], argv[3], argv[4]))
+        # The search on the lengths alone often spends its whole budget, ~30 s of processor time: on the
+        # desktop when one answers, here when not, as the applier's own (clues_only.derive_grid).
+        import ocr_remote
+        print(mend(argv[2], argv[3], argv[4], search=ocr_remote.reconstruct))
         return 0
     print(__doc__)
     return 2

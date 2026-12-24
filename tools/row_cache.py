@@ -401,16 +401,25 @@ def reach_past_derived(name, roots):
 
 
 def keyed_inputs(name, roots):
-    """(data_files(name, roots), the DERIVED definitions they reach)."""
+    """(data_files(name, roots), the DERIVED definitions they reach).
+
+    Which reached names hold a path under tools/data is kept on disk per state of tools/ (code_reach._kept):
+    following the code to them parses and imports every module it reaches, 1 to 4 s of processor time that each
+    process asking for a row or two paid again. What those names hold is read off the modules each time."""
     import importlib
     data = (Path(__file__).resolve().parent / "data").resolve()
-    found = set()
-    reached, derived = reach_past_derived(name, roots)
-    for mod, attr in reached:
+
+    def held(mod, attr):
         obj = getattr(importlib.import_module(mod), attr, None)
-        if isinstance(obj, Path) and obj.is_relative_to(data) and not obj.is_dir():
-            found.add(obj)
-    return sorted(found), derived
+        return obj if isinstance(obj, Path) and obj.is_relative_to(data) else None
+
+    def ask():
+        reached, derived = reach_past_derived(name, roots)
+        return [sorted([mod, attr] for mod, attr in reached if held(mod, attr) is not None), derived]
+    names, derived = code_reach._kept(["data names", str(code_reach.TOOLS), name, sorted(roots),
+                                       sorted(opaque_for(name, roots)), sorted(DERIVED)], ask)
+    found = {held(mod, attr) for mod, attr in names} - {None}
+    return sorted(p for p in found if not p.is_dir()), derived
 
 
 #: keyed_inputs() per (module, roots, code key): following the code to its
