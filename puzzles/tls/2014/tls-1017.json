@@ -18,13 +18,83 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 62 crossings, 0 conflicts, 15-down left blank (its definition is mid-clue)",
-  "partial": [
-   "15-down"
-  ]
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SECOND",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "SAINTGEORGE",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "GUN",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "IMAGISM",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GOGETTER",
+    "sure": 95,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "LADYCAPULET",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "BENTLEYDRUMMLE",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SCHOLARS",
+    "sure": 92,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "SHELLEY",
+    "sure": 99,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "OVERSLEEP",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "VOICE",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ALLEY",
+    "sure": 85,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "FILMSTARS",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "TODDLER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -789,10 +859,59 @@
     "text": "International organization made over. Book not (hardly use-driven)",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "The only reading found puts the definition ('Book not') in mid-clue, between UN + REVISED and an anagram of 'use-driven'; the solve check refuses a mid-clue definition, so no answer is filed.",
-    "clue": "International organization made over. Book not (hardly use-driven)",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "UNREVISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book not",
+      "at": 38,
+      "note": "an elliptical phrase: the reader supplies 'made over' again from the words before it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "International organization",
+       "at": 0,
+       "gives": "UN",
+       "note": "UN is the abbreviation for the United Nations"
+      },
+      {
+       "words": "made over",
+       "at": 27,
+       "gives": "REVISED",
+       "note": "to make something over is to rework or alter it"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "anagram",
+      "indicators": [
+       {
+        "text": "hardly",
+        "at": 48,
+        "note": "hardly can mean with force or harsh treatment, so what it handles is knocked into a new order"
+       }
+      ],
+      "parts": [
+       {
+        "words": "use-driven",
+        "at": 55
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A global body has been restructured, though its little-used rule book has been left alone.",
+     "walkthrough": "The definition sits mid-clue, between two separate routes to the answer. It leans on the words before it: the organization is made over, the book is not.",
+     "definitionFit": "A book that has not been made over still has its original text, with no changes or corrections."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hardly"
+    }
    }
   },
   {
