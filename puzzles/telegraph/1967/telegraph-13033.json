@@ -15,8 +15,65 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
+  "printed": {
+   "1-down": "FITS",
+   "5-down": "EXTOLS",
+   "6-across": "ZEBU",
+   "7-down": "ELEVATIONS",
+   "10-across": "BEEF",
+   "14-down": "ENDEARS",
+   "16-across": "SNEAKS",
+   "17-across": "THEENDOFTHELINE",
+   "20-across": "FRINGE",
+   "20-down": "FEARED",
+   "24-down": "ASHY",
+   "26-across": "CUSP"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FARFETCHED",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CHANGEOFCLOTHES",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "THIRDPARTY",
+    "sure": 98,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "PHOTOGENIC",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "MOTHERLESS",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "PRESIDENCY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +92,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FARFETCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerated",
+      "at": 0,
+      "meaning": "strained beyond belief, as a tall story is"
+     },
+     {
+      "text": "description of Middle East oil, but not of North Sea gas",
+      "at": 12,
+      "meaning": "to a British buyer, Gulf oil has been carried a long way, while North Sea gas comes from just offshore"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has been overstating the merits of Gulf oil but not those of North Sea gas.",
+     "walkthrough": "The first word is a definition by itself. The rest is geography seen from Britain: Gulf oil came by a long tanker voyage, North Sea gas from the waters next door.",
+     "definitionFit": "Something hard to believe is so described, and taken literally the phrase suits goods brought from a distant place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Exaggerated"
+    }
    }
   },
   {
@@ -46,10 +128,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "In Field Service it isn't un suitable",
+    "text": "In Field Service it isn't unsuitable",
     "enumeration": "4"
    },
-   "solution": "ACID"
+   "solution": "FITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "isn't unsuitable",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means enclosed by, so one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Field Service",
+       "at": 3,
+       "gives": "FS",
+       "note": "FS is the abbreviation for Field Service, as in military regulations"
+      },
+      {
+       "words": "it",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is quite acceptable when soldiers are on campaign.",
+     "walkthrough": "The double negative in 'isn't unsuitable' cancels out, leaving a plain positive verb.",
+     "definitionFit": "A thing that isn't unsuitable is right for the purpose or matches what is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Service"
+    }
+   }
   },
   {
    "number": 2,
@@ -62,6 +183,29 @@
    "clue": {
     "text": "A bird one might lean on",
     "enumeration": "4"
+   },
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "a shy, long-toed water bird of reed beds"
+     },
+     {
+      "text": "one might lean on",
+      "at": 7,
+      "meaning": "a bar at the side of a staircase, balcony or ship's deck"
+     }
+    ],
+    "explanation": {
+     "surface": "There is a feathered creature sturdy enough to prop somebody up.",
+     "definitionFit": "It names a marsh bird such as the corncrake's relatives, and also a bar that gives support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lean"
+    }
    }
   },
   {
@@ -75,6 +219,48 @@
    "clue": {
     "text": "Last object on a Yorkshire river",
     "enumeration": "6"
+   },
+   "solution": "ENDURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down clue, one piece on another sits above it in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "object",
+       "at": 5,
+       "gives": "END",
+       "note": "an object is an aim or purpose"
+      },
+      {
+       "words": "a Yorkshire river",
+       "at": 15,
+       "gives": "URE",
+       "note": "the Ure is a river of North Yorkshire, flowing through Wensleydale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One final item is left floating on a river in the north of England.",
+     "walkthrough": "'Last' looks like an adjective describing the object, but it is a verb. The Ure flows through Wensleydale in northern England.",
+     "definitionFit": "To last is to go on existing or to hold out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Last"
+    }
    }
   },
   {
@@ -98,6 +284,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHANGEOFCLOTHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its owner can always slip into second gear, if need be!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its owner can always slip into second gear, if need be!",
+       "at": 0,
+       "note": "gear is what a person wears, and the second lot is a spare set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver has a car whose gearbox never sticks.",
+     "walkthrough": "Everything points to a car's gearbox, but 'gear' is clothing and to 'slip into' it is to put it on.",
+     "definitionFit": "Someone who has a spare outfit can put it on when the first is wet or dirty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
    }
   },
   {
@@ -112,7 +327,35 @@
     "text": "Cracks up so to speak, but doesn't collapse",
     "enumeration": "6"
    },
-   "solution": "EXTOLS"
+   "solution": "EXTOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cracks up so to speak, but doesn't collapse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cracks up so to speak, but doesn't collapse",
+       "at": 0,
+       "note": "to crack something up is also to praise it, as in 'not all it's cracked up to be'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes to pieces in a manner of speaking, yet stays on their feet.",
+     "walkthrough": "'Cracks up' suggests a breakdown, which 'doesn't collapse' rules out. 'So to speak' hints that this cracking up is done in words.",
+     "definitionFit": "To crack something up, in the older sense, is to praise it highly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cracks"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,7 +369,35 @@
     "text": "An ox with a hunch",
     "enumeration": "4"
    },
-   "solution": "ZEBU"
+   "solution": "ZEBU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ox with a hunch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An ox with a hunch",
+       "at": 0,
+       "note": "a hunch here is a hump on the back, not a gut feeling, so think of a breed of humped cattle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal has a gut feeling about something.",
+     "walkthrough": "A 'hunch' sounds like an intuition, but it is the lump over the shoulders of certain Asian and African cattle.",
+     "definitionFit": "It is a species of domestic cattle with a prominent hump on its shoulders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hunch"
+    }
+   }
   },
   {
    "number": 7,
@@ -140,7 +411,35 @@
     "text": "Architectural side-shows?",
     "enumeration": "10"
    },
-   "solution": "ELEVATIONS"
+   "solution": "ELEVATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architectural side-shows?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Architectural side-shows?",
+       "at": 0,
+       "note": "split the hyphenated word: these are drawings that show a side of a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairground has minor attractions on the theme of buildings.",
+     "walkthrough": "'Side-shows' suggests fairground stalls, but these show the sides of a building, as an architect draws them.",
+     "definitionFit": "In an architect's plans these are the drawings of a building's front, back and sides."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "side-shows"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,6 +452,40 @@
    "clue": {
     "text": "Not bound to redistribute senate fund",
     "enumeration": "10"
+   },
+   "solution": "UNFASTENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "redistribute",
+       "at": 13,
+       "note": "to redistribute is to share out afresh, so the letters are dealt into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senate fund",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials are under no obligation to share out the upper house's money again.",
+     "walkthrough": "'Not bound to' reads as 'not obliged to', but here 'bound' means tied up.",
+     "definitionFit": "Something not bound has had its ties undone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -172,6 +505,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THIRDPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bystander",
+      "at": 0,
+      "meaning": "someone other than the two principals in a matter, as in insurance"
+     },
+     {
+      "text": "unlikely to triumph in a British general election",
+      "at": 12,
+      "meaning": "British politics has long been dominated by Labour and the Conservatives, so the next group down rarely wins"
+     }
+    ],
+    "explanation": {
+     "surface": "An onlooker has little hope of winning power at Westminster.",
+     "walkthrough": "In 1967 the Liberals were the group left behind by Labour and the Conservatives. The second half describes such a group without supplying a noun for it.",
+     "definitionFit": "It is a person outside the two mainly involved, or the political group trailing the two that normally win."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bystander"
+    }
    }
   },
   {
@@ -186,7 +544,35 @@
     "text": "American vegetarians would, no doubt, if they were served with it!",
     "enumeration": "4"
    },
-   "solution": "BEEF"
+   "solution": "BEEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American vegetarians would, no doubt, if they were served with it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "American vegetarians would, no doubt, if they were served with it!",
+       "at": 0,
+       "note": "one word is both a meat they would refuse and a slang verb, of American flavour, for complaining"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vegetarians in America would surely do something if a certain dish were put before them.",
+     "walkthrough": "The missing verb after 'would' and the thing called 'it' are the same word: to grumble, and a meat.",
+     "definitionFit": "It is meat from cattle, and as a slang verb it means to complain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "served"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,6 +585,35 @@
    "clue": {
     "text": "Likely to appeal when shot?",
     "enumeration": "10"
+   },
+   "solution": "PHOTOGENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Likely to appeal when shot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Likely to appeal when shot?",
+       "at": 0,
+       "note": "the shooting is done with a camera, and to appeal is to look attractive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounded person will probably cry out for help.",
+     "walkthrough": "The 'shot' comes from a camera, not a gun, and 'appeal' means to be attractive, not to beg.",
+     "definitionFit": "Such a person looks attractive when captured on film."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -212,6 +627,40 @@
    "clue": {
     "text": "They damage the reputations of people from sea prisons",
     "enumeration": "10"
+   },
+   "solution": "ASPERSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They damage the reputations of people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 38,
+       "note": "from says what the answer is made out of, so the letters are raw material to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea prisons",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Convicts who have been held in floating jails find that their good names suffer.",
+     "walkthrough": "The only signal for the anagram is 'from', a light one: the answer is made from those letters.",
+     "definitionFit": "They are slurs on someone's character, and are usually cast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -225,6 +674,48 @@
    "clue": {
     "text": "Weak dossier about chaff",
     "enumeration": "7"
+   },
+   "solution": "FRAGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dossier",
+       "at": 5,
+       "gives": "FILE",
+       "note": "a dossier is a folder of papers on one subject"
+      },
+      {
+       "words": "chaff",
+       "at": 19,
+       "gives": "RAG",
+       "note": "to chaff someone is to tease them, which is also to rag them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has compiled an unconvincing set of papers on the subject of grain husks.",
+     "walkthrough": "'Chaff' looks like husks of grain, but it is the old verb for good-natured teasing.",
+     "definitionFit": "Something weak in this sense is delicate and easily broken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chaff"
+    }
    }
   },
   {
@@ -238,6 +729,52 @@
    "clue": {
     "text": "A sweet half nelson applied to the wrestler at intervals!",
     "enumeration": "7"
+   },
+   "solution": "FLANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applied to the wrestler at intervals",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A sweet",
+       "at": 0,
+       "gives": "FLAN",
+       "note": "sweet is a British word for a dessert, and this one is an open tart"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 8,
+         "note": "half says that only part of the word is used, here its opening three letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nelson",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wrestler is repeatedly caught in a rather neat hold.",
+     "walkthrough": "A 'half nelson' is a wrestling hold, but here it is half the word. The 'intervals' are the breaks between rounds, when a contestant's face is wiped. The British use the answer for a washcloth.",
+     "definitionFit": "It is a British washcloth, used to wipe down a wrestler between rounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
    }
   },
   {
@@ -252,7 +789,33 @@
     "text": "And blessings on the falling out That all the more (Tennyson: The Princess)",
     "enumeration": "7"
    },
-   "solution": "ENDEARS"
+   "solution": "ENDEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And blessings on the falling out That all the more (Tennyson: The Princess)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And blessings on the falling out That all the more (Tennyson: The Princess)",
+       "at": 0,
+       "note": "a line of verse is quoted with its final word missing, and that word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet gives thanks for a quarrel.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The song is about a couple who quarrel and then 'kiss again with tears', so the missing verb says what a quarrel made up does.",
+     "definitionFit": "It completes Tennyson's line, in which a quarrel makes the couple dearer to each other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -265,6 +828,55 @@
    "clue": {
     "text": "He embraces wild lust and frenzied activity!",
     "enumeration": "6"
+   },
+   "solution": "HUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frenzied activity",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 3,
+       "note": "to embrace is to hold in one's arms, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 12,
+         "note": "wild means out of control, so the letters it goes with run into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lust",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gives himself up to unbridled passion and a frantic life.",
+     "definitionFit": "It is busy, hurried movement, as in the pairing with bustle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraces"
+    }
    }
   },
   {
@@ -279,7 +891,35 @@
     "text": "They are not admired for giving things away",
     "enumeration": "6"
    },
-   "solution": "SNEAKS"
+   "solution": "SNEAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not admired for giving things away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not admired for giving things away",
+       "at": 0,
+       "note": "the things given away are secrets and other people's misdeeds, not presents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some generous people get no credit for their gifts.",
+     "walkthrough": "'Giving things away' sounds like charity, but it means revealing them. British schoolchildren use the answer for classmates who tell tales to the teacher.",
+     "definitionFit": "In British school slang these are tell-tales, who inform on others and are disliked for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "giving"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +951,31 @@
      }
     ]
    },
-   "solution": "THEENDOFTHELINE"
+   "solution": "THEENDOFTHELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inevitable result of a 2 down closure",
+      "at": 0,
+      "meaning": "2 down is taken as a railway, and shutting one finishes that route for good"
+     },
+     {
+      "text": "there's no getting beyond it",
+      "at": 39,
+      "meaning": "the final stop on a route, past which no train goes"
+     }
+    ],
+    "explanation": {
+     "surface": "Shutting something down has a consequence that nobody can get past.",
+     "walkthrough": "'2 down' has to be read as a railway. Many British branch railways were being shut in the 1960s under the Beeching cuts.",
+     "definitionFit": "It is what closing a railway brings about, and also the terminus, past which nobody can travel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "closure"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,6 +988,40 @@
    "clue": {
     "text": "Well concealed by the smiling usherette",
     "enumeration": "6"
+   },
+   "solution": "GUSHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 5,
+       "note": "concealed by means kept out of sight in something, so look for a run of letters inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the smiling usherette",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful cinema attendant is hiding something very effectively.",
+     "walkthrough": "'Well concealed' reads as one phrase, but 'Well' stands alone as a noun: the kind drilled for oil.",
+     "definitionFit": "It is an oil well from which the oil spurts up without pumping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -337,6 +1035,40 @@
    "clue": {
     "text": "Severity of the outfit we have",
     "enumeration": "6"
+   },
+   "solution": "RIGOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the outfit",
+       "at": 12,
+       "gives": "RIG",
+       "note": "a rig is a set of clothes or equipment"
+      },
+      {
+       "words": "we have",
+       "at": 23,
+       "gives": "OUR",
+       "note": "what we have belongs to us, so this gives the possessive word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our clothes are strikingly plain and stern.",
+     "definitionFit": "It means harshness or strictness, as in the full force of the law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outfit"
+    }
    }
   },
   {
@@ -351,7 +1083,35 @@
     "text": "A bang on the head, perhaps!",
     "enumeration": "6"
    },
-   "solution": "FRINGE"
+   "solution": "FRINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bang on the head, perhaps!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bang on the head, perhaps!",
+       "at": 0,
+       "note": "a bang is also hair cut straight across the forehead, a word used mostly in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has taken a knock to the skull.",
+     "walkthrough": "The 'bang' is a hairstyle, not a blow. Americans call hair cut across the forehead bangs, and the British have another word for it.",
+     "definitionFit": "It is the British word for hair cut to hang over the forehead, which Americans call bangs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bang"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1125,45 @@
     "text": "Are nourished externally but regarded with apprehension",
     "enumeration": "6"
    },
-   "solution": "FEARED"
+   "solution": "FEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regarded with apprehension",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "externally",
+       "at": 14,
+       "note": "externally means on the outside, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nourished",
+       "at": 4,
+       "gives": "FED",
+       "note": "nourished means given food"
+      },
+      {
+       "words": "Are",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things take in food through the skin but make people nervous.",
+     "definitionFit": "Something regarded with apprehension makes people afraid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nourished"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,6 +1176,47 @@
    "clue": {
     "text": "Fabrications about a small child making an understatement",
     "enumeration": "7"
+   },
+   "solution": "LITOTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an understatement",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fabrications",
+       "at": 0,
+       "gives": "LIES",
+       "note": "fabrications are untruths"
+      },
+      {
+       "words": "a small child",
+       "at": 19,
+       "gives": "TOT",
+       "note": "a tot is a toddler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Untrue stories told about an infant do not go far enough.",
+     "definitionFit": "It is the figure of speech that affirms by denying the opposite, such as 'not bad' for 'good'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fabrications"
+    }
    }
   },
   {
@@ -391,6 +1230,48 @@
    "clue": {
     "text": "Negative vote initially approved of for a quiet retreat",
     "enumeration": "4"
+   },
+   "solution": "NOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a quiet retreat",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 14,
+       "note": "initially means at the start, so what it goes with comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Negative vote",
+       "at": 0,
+       "gives": "NO",
+       "note": "a vote against a proposal"
+      },
+      {
+       "words": "approved",
+       "at": 24,
+       "gives": "OK",
+       "note": "if something is approved of, it is all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vote against was at first welcomed in the hope of a peaceful withdrawal.",
+     "walkthrough": "'Initially' usually asks for first letters, and that is a false path: here it only says which piece comes first.",
+     "definitionFit": "It is a secluded corner where one can sit undisturbed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
    }
   },
   {
@@ -404,6 +1285,46 @@
    "clue": {
     "text": "Fellows holding a base",
     "enumeration": "4"
+   },
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "base",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 8,
+       "note": "to hold something is to have it in one's grasp, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fellows",
+       "at": 0,
+       "gives": "MEN",
+       "note": "fellows are chaps"
+      },
+      {
+       "words": "a",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are defending a military camp.",
+     "walkthrough": "'A base' looks like a military camp, but 'base' is an adjective and the 'a' belongs to the wordplay.",
+     "definitionFit": "Both words describe low, ignoble behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -418,7 +1339,41 @@
     "text": "An attempt to describe an untidy grate?",
     "enumeration": "4"
    },
-   "solution": "DOOR"
+   "solution": "ASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to describe an untidy grate",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the article 'an' is given in its other form"
+      },
+      {
+       "words": "attempt",
+       "at": 3,
+       "gives": "SHY",
+       "note": "a shy is a throw or a try, as in 'have a shy at it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to put a neglected fireplace into words.",
+     "walkthrough": "To have a 'shy' at something is to have a go at it, as at a coconut shy, the British fairground stall where balls are thrown.",
+     "definitionFit": "The adjective suits a fireplace that still holds the powdery remains of a fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attempt"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,6 +1386,35 @@
    "clue": {
     "text": "No dam?",
     "enumeration": "10"
+   },
+   "solution": "MOTHERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No dam?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No dam?",
+       "at": 0,
+       "note": "a dam is also the female parent of an animal, especially a horse, so the clue describes a creature lacking one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody has built a barrier across the river.",
+     "walkthrough": "A 'dam' suggests a wall holding back water, but in animal breeding it is the female parent, paired with the sire.",
+     "definitionFit": "A foal without a dam has lost its female parent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dam"
+    }
    }
   },
   {
@@ -445,7 +1429,48 @@
     "text": "A point made by the Communist Party about Western power",
     "enumeration": "4"
    },
-   "solution": "CUSP"
+   "solution": "CUSP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Communist Party",
+       "at": 16,
+       "gives": "CP",
+       "note": "CP is the abbreviation for Communist Party"
+      },
+      {
+       "words": "Western power",
+       "at": 42,
+       "gives": "US",
+       "note": "the United States is a leading power of the West"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Communists offer an argument concerning the strength of the West.",
+     "walkthrough": "'A point made' sounds like a remark in a debate, but the point is a pointed end.",
+     "definitionFit": "It is a pointed end where two curves meet, as on a crescent moon or a tooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,6 +1483,34 @@
    "clue": {
     "text": "France's highest office",
     "enumeration": "10"
+   },
+   "solution": "PRESIDENCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "France's highest office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "France's highest office",
+       "at": 0,
+       "note": "highest means most senior, and office means a post held, not a room up a tall building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works in a room at the very top of a French building.",
+     "walkthrough": "The words may suggest a room near the top of the Eiffel Tower, but 'highest' is a matter of rank.",
+     "definitionFit": "It is the post of head of state, held from the Elysee Palace in Paris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
    }
   }
  ]

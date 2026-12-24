@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "SILENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "MEASLES",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "CANTRIP",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "COLLECTOR",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ENDED",
+    "sure": 92,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "STARVED",
+    "sure": 80,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SEALEDORDERS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,61 @@
    "clue": {
     "text": "Fail to find army tent with me in it. That's a lie!",
     "enumeration": "12"
+   },
+   "solution": "MISSTATEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lie",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fail to find",
+       "at": 0,
+       "gives": "MISS",
+       "note": "to miss something is to fail to find it"
+      },
+      {
+       "words": "army",
+       "at": 13,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former volunteer reserve force"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in it",
+         "at": 31,
+         "note": "in it says that one piece sits within the other's letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tent",
+         "at": 18
+        },
+        {
+         "words": "me",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is accused of lying about being unable to find the tent he is camping in.",
+     "walkthrough": "'army tent' reads as one object, but the two words do separate jobs. The TA was Britain's part-time volunteer army.",
+     "definitionFit": "A lie is a claim that is contrary to fact, which is a false declaration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "army"
+    }
    }
   },
   {
@@ -42,6 +140,47 @@
    "clue": {
     "text": "A large number, in less generous circumstances, roam without aim",
     "enumeration": "7"
+   },
+   "solution": "MEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roam without aim",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "less generous circumstances",
+       "at": 19,
+       "gives": "MEANER",
+       "note": "meaner means less generous, and also poorer, as of someone's circumstances"
+      },
+      {
+       "words": "A large number",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people who have fallen on harder times drift about aimlessly.",
+     "definitionFit": "Both mean to wander about with no fixed direction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -55,6 +194,34 @@
    "clue": {
     "text": "One cannot even whisper without breaking it",
     "enumeration": "7"
+   },
+   "solution": "SILENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One cannot even whisper without breaking it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One cannot even whisper without breaking it",
+       "at": 0,
+       "note": "breaking here is not physical damage: the slightest sound puts an end to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is so fragile that a breath would shatter it.",
+     "walkthrough": "'breaking' suggests a delicate object; think of what else can be broken.",
+     "definitionFit": "It is the absence of all sound, so even the softest speech ends it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "breaking"
+    }
    }
   },
   {
@@ -68,6 +235,36 @@
    "clue": {
     "text": "Rather vulgar advice to give to an overweight gourmet",
     "enumeration": "9"
+   },
+   "solution": "TASTELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather vulgar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TASTE LESS",
+     "parts": [
+      {
+       "words": "advice to give to an overweight gourmet",
+       "at": 14,
+       "note": "a fat food-lover might be told to sample smaller amounts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a bit rude to tell a fat food-lover what to do.",
+     "walkthrough": "'Rather vulgar' seems to describe the advice, but it is the definition. Split the answer after its fifth letter for the advice.",
+     "definitionFit": "Vulgar things show a lack of refinement or good judgement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "advice"
+    }
    }
   },
   {
@@ -81,6 +278,58 @@
    "clue": {
     "text": "Tom is upset over it without anything having been said",
     "enumeration": "5"
+   },
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without anything having been said",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "over means above, so in a down entry one piece stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 4,
+         "note": "is upset means is overturned, so what it points at runs upwards in this down entry"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 0,
+         "gives": "CAT",
+         "note": "a tom is a male cat"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is distressed about something although nobody has spoken.",
+     "walkthrough": "'upset over it' reads as one phrase about feelings, but 'upset' and 'over' give two separate instructions.",
+     "definitionFit": "It describes something understood or implied and never put into words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
    }
   },
   {
@@ -94,6 +343,68 @@
    "clue": {
     "text": "Raw material which gives real trouble after half a minute",
     "enumeration": "7"
+   },
+   "solution": "MINERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raw material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 38,
+       "note": "after says that the next piece comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 44,
+         "note": "half a means that only one half of the word is used, here the front half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "minute",
+         "at": 51
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 30,
+         "note": "trouble means to disturb, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some substance causes serious problems within thirty seconds.",
+     "walkthrough": "'half a minute' suggests thirty seconds, but it is the word that is halved.",
+     "definitionFit": "Ore or salt dug from the ground is a natural substance that industry processes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minute"
+    }
    }
   },
   {
@@ -107,6 +418,51 @@
    "clue": {
     "text": "Rear railway workers have true disposition",
     "enumeration": "7"
+   },
+   "solution": "NURTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "railway workers",
+       "at": 5,
+       "gives": "NUR",
+       "note": "the NUR was the National Union of Railwaymen, a British trade union"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposition",
+         "at": 31,
+         "note": "disposition can mean arrangement, so the letters are set out in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The staff at the back of the train are loyal by nature.",
+     "walkthrough": "'Rear' looks like an adjective placing the workers at the back; it is a verb.",
+     "definitionFit": "Both mean to bring up and care for a child as it grows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rear"
+    }
    }
   },
   {
@@ -120,6 +476,58 @@
    "clue": {
     "text": "A doctor on a ship with a gown for a female representative",
     "enumeration": "12"
+   },
+   "solution": "AMBASSADRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a female representative",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "on means on top of, so in a down entry one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "doctor",
+       "at": 2,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      },
+      {
+       "words": "a ship",
+       "at": 12,
+       "gives": "ASS",
+       "note": "SS stands for steamship, with the article in front"
+      },
+      {
+       "words": "a gown",
+       "at": 24,
+       "gives": "ADRESS",
+       "note": "a gown is a dress, with the article in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's medical man is carrying a frock meant for a lady delegate.",
+     "definitionFit": "She is a woman sent to represent her country abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "representative"
+    }
    }
   },
   {
@@ -133,6 +541,35 @@
    "clue": {
     "text": "Complaint by which people are quickly spotted",
     "enumeration": "7"
+   },
+   "solution": "MEASLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint by which people are quickly spotted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complaint by which people are quickly spotted",
+       "at": 0,
+       "note": "a complaint can be an illness, and spotted can mean covered in spots as well as noticed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grumbling makes certain people easy to pick out in a crowd.",
+     "walkthrough": "'spotted' looks like 'noticed', and 'complaint' like a grumble; read them as a rash and an illness.",
+     "definitionFit": "This infectious illness soon brings its sufferers out in a red rash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
    }
   },
   {
@@ -146,6 +583,31 @@
    "clue": {
     "text": "Unbreakable spell?",
     "enumeration": "7"
+   },
+   "solution": "CANTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unbreakable",
+      "at": 0,
+      "meaning": "said of something that will never tear, however hard it is pulled; the answer is split in two to say so"
+     },
+     {
+      "text": "spell",
+      "at": 12,
+      "meaning": "a piece of magic, in a word used chiefly in Scotland"
+     }
+    ],
+    "explanation": {
+     "surface": "A magic charm is so strong that nobody can undo it.",
+     "walkthrough": "The first sense needs the answer split after its fourth letter, with an apostrophe supplied. The second is a Scots word for a witch's trick.",
+     "definitionFit": "Something that will not tear is unbreakable, and the Scots word means a charm or piece of witchcraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unbreakable"
+    }
    }
   },
   {
@@ -165,6 +627,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PRETTYPRETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trinket",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "doubly",
+       "at": 2,
+       "note": "doubly means two times, so the piece is written out twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attractive",
+       "at": 9,
+       "gives": "PRETTY",
+       "note": "pretty means attractive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little ornament has twice the usual charm.",
+     "walkthrough": "Usually an adjective for something too sweetly charming, the answer is also a noun for an ornament.",
+     "definitionFit": "Dictionaries give the noun as a knick-knack, a showy little ornament of small value."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doubly"
+    }
    }
   },
   {
@@ -178,6 +676,39 @@
    "clue": {
     "text": "An Italian poet somewhat slow with notes",
     "enumeration": "7"
+   },
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhat slow with notes",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "words": "Italian poet",
+       "at": 3,
+       "gives": "DANTE",
+       "note": "Dante wrote the Divine Comedy in the early fourteenth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer from Italy takes his time over jotting things down.",
+     "walkthrough": "The notes are musical ones, not a writer's jottings.",
+     "definitionFit": "In music this marks a moderately slow tempo, so the notes are played at walking pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -191,6 +722,50 @@
    "clue": {
     "text": "Was it intended to change one's story to truer form?",
     "enumeration": "7"
+   },
+   "solution": "TORTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was it intended to change one's story to truer form?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 16
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "form",
+         "at": 47,
+         "note": "form as an instruction means to shape something, so the letters it governs are moulded into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "truer",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody wonders whether a tale was meant to be altered so as to be more accurate.",
+     "walkthrough": "The whole clue is the definition, and its last three words are also the wordplay.",
+     "definitionFit": "Interrogators inflicted pain to make a prisoner alter his account and confess what they called the truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -204,6 +779,62 @@
    "clue": {
     "text": "Porto Rico initially included in the diocese for fun and games",
     "enumeration": "5"
+   },
+   "solution": "SPREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fun and games",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 21,
+       "note": "included in means contained by, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the diocese",
+       "at": 33,
+       "gives": "SEE",
+       "note": "a see is the area under a bishop's authority"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 11,
+         "note": "initially points to the opening letter of each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Porto",
+         "at": 0
+        },
+        {
+         "words": "Rico",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Caribbean island was once part of a bishop's territory, for a bit of amusement.",
+     "walkthrough": "'Porto Rico' is an older spelling of Puerto Rico.",
+     "definitionFit": "Both describe a bout of lively, carefree enjoyment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -217,6 +848,52 @@
    "clue": {
     "text": "Superb description of former prisoner with ten letters sorted",
     "enumeration": "9"
+   },
+   "solution": "EXCELLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "description of former prisoner",
+       "at": 7,
+       "gives": "EXCELL",
+       "note": "someone released from jail is out of his cell, so 'ex-cell' would describe him"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters sorted",
+         "at": 47,
+         "note": "letters sorted means that the characters are arranged in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine account is given of an old convict who has ten pieces of mail in order.",
+     "walkthrough": "'Superb description' reads as one phrase, but the first word stands alone. The letters are of the alphabet, not the post.",
+     "definitionFit": "Both are high praise for something of the very best quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -230,6 +907,35 @@
    "clue": {
     "text": "No doubt he likes to make a set at those who try to get through without a ticket!",
     "enumeration": "9"
+   },
+   "solution": "COLLECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he likes to make a set at those who try to get through without a ticket!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he likes to make a set at those who try to get through without a ticket!",
+       "at": 0,
+       "note": "to make a set at someone is to attack them, while a set is also a complete group that a hobbyist tries to assemble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway official enjoys pouncing on people who dodge their fares.",
+     "walkthrough": "'make a set at' is an old idiom for attacking someone, but a 'set' is also what a stamp or coin enthusiast hopes to complete.",
+     "definitionFit": "It is the railwayman who takes tickets, and also a hobbyist who builds up sets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -243,6 +949,57 @@
    "clue": {
     "text": "Sid, upset by a prayer book, gets the sack",
     "enumeration": "9"
+   },
+   "solution": "DISMISSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sack",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 11,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "upset means overturned, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sid",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a prayer book",
+       "at": 14,
+       "gives": "MISSAL",
+       "note": "a missal is the book of prayers for the Roman Catholic Mass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man distressed by a religious book loses his job.",
+     "definitionFit": "The sack is an informal British term for being removed from a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -256,6 +1013,42 @@
    "clue": {
     "text": "Sea-board expert should have no trouble coming to it",
     "enumeration": "7"
+   },
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should have no trouble coming to it",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sea-board",
+       "at": 0,
+       "gives": "SURF",
+       "note": "the board used on the sea is the one for riding surf"
+      },
+      {
+       "words": "expert",
+       "at": 10,
+       "gives": "ACE",
+       "note": "an ace is someone outstandingly skilled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specialist in coastlines ought to find the subject easy.",
+     "walkthrough": "'Sea-board' suggests the coast; the hyphen lets it be the board that wave-riders use. A fallen rider must come up again, which is what 'coming to it' means.",
+     "definitionFit": "It is the top of the water, which a tumbled wave-rider must come up to."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sea-board"
+    }
    }
   },
   {
@@ -269,6 +1062,56 @@
    "clue": {
     "text": "Civilian without a disposition to be rude",
     "enumeration": "7"
+   },
+   "solution": "INCIVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rude",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposition",
+       "at": 19,
+       "note": "disposition can mean arrangement, so the letters are set out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 9,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Civilian",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the public has no inclination to be impolite.",
+     "walkthrough": "'without a disposition' reads as one phrase, but 'without' and 'disposition' are two separate instructions.",
+     "definitionFit": "It is a rare word for impolite, the opposite of courteous; 'uncivil' is now usual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposition"
+    }
    }
   },
   {
@@ -282,6 +1125,42 @@
    "clue": {
     "text": "A binder for the portions returned",
     "enumeration": "5"
+   },
+   "solution": "STRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A binder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 26,
+       "note": "returned means sent back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the portions",
+       "at": 13,
+       "gives": "PARTS",
+       "note": "portions are parts of a whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A folder is meant to hold the pieces that have been handed back.",
+     "walkthrough": "A binder suggests stationery or a farm machine; here it is simply something that binds.",
+     "definitionFit": "It is a strip of leather or cloth used to fasten things together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "binder"
+    }
    }
   },
   {
@@ -295,6 +1174,42 @@
    "clue": {
     "text": "The form of food to suit a revolutionary era",
     "enumeration": "7"
+   },
+   "solution": "SPINAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The form of food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "revolutionary",
+       "at": 27,
+       "gives": "SPIN",
+       "note": "a revolution is a turn, so a revolutionary time is one of spin"
+      },
+      {
+       "words": "era",
+       "at": 41,
+       "gives": "AGE",
+       "note": "an age is a long period of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kind of diet is right for a time of political upheaval.",
+     "walkthrough": "'revolutionary' suggests politics, but here it concerns turning round. The answer is an old spelling of the vegetable that Popeye eats.",
+     "definitionFit": "It is an old spelling of the name of a leafy green vegetable, so a kind of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -308,6 +1223,58 @@
    "clue": {
     "text": "One excluded from a curious order which is harsh",
     "enumeration": "7"
+   },
+   "solution": "RAUCOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harsh",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 28,
+       "note": "order means to arrange, so the letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "excluded from",
+         "at": 4,
+         "note": "excluded from means shut out, so something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a curious",
+         "at": 18
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been kept out of a strange and strict society.",
+     "walkthrough": "'curious' looks like the signal for a jumble, but its letters are needed; 'order' gives the instruction.",
+     "definitionFit": "Both describe a rough, grating sound, such as a hoarse voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -327,6 +1294,53 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EARACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near to a pain in the neck",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 17,
+       "note": "follows says that the next piece comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Each",
+       "at": 0,
+       "gives": "EA",
+       "note": "ea is the written abbreviation for each, as on price labels"
+      },
+      {
+       "words": "motoring",
+       "at": 5,
+       "gives": "RAC",
+       "note": "the RAC is the Royal Automobile Club, a British motoring organisation"
+      },
+      {
+       "words": "he",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trailing after others on every car trip, he is almost unbearably annoying.",
+     "walkthrough": "'a pain in the neck' suggests a nuisance; take it as anatomy, and think what lies close by.",
+     "definitionFit": "This affliction of the head is felt just above the neck, so it is close to a pain there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pain"
+    }
    }
   },
   {
@@ -340,6 +1354,34 @@
    "clue": {
     "text": "You will have done when you have solved this",
     "enumeration": "5"
+   },
+   "solution": "ENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You will have done when you have solved this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You will have done when you have solved this",
+       "at": 0,
+       "note": "to have done can mean to be finished, and this is meant as the last clue you tackle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The setter promises the solver that the puzzle's last answer brings the job to a close.",
+     "walkthrough": "'have done' is an old way of saying 'have finished'. This is the last down clue, so solving it completes the crossword.",
+     "definitionFit": "When you have done with a task you have finished it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "done"
+    }
    }
   },
   {
@@ -353,6 +1395,51 @@
    "clue": {
     "text": "Would he be satisfied with pie-hash and salt .",
     "enumeration": "7"
+   },
+   "solution": "EPICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would he be satisfied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hash",
+         "at": 31,
+         "note": "a hash is a jumble or a mess, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pie",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "salt",
+       "at": 40,
+       "gives": "CURE",
+       "note": "to salt meat or fish is to preserve it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is offered a dismal plate of leftovers with only salt for flavour.",
+     "walkthrough": "'pie-hash' looks like a dish, but its two halves do different jobs. The next clue carries this question on.",
+     "definitionFit": "'He' is a lover of fine food, whom so poor a meal would hardly please."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hash"
+    }
    }
   },
   {
@@ -366,6 +1453,32 @@
    "clue": {
     "text": "… if he were this?",
     "enumeration": "7"
+   },
+   "solution": "STARVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if he were this",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "if he were this",
+       "at": 2,
+       "note": "the question runs on from the previous clue: in what state would even a fussy eater be glad of pie-hash and salt?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots join this to 23 across, where a gourmet is offered pie-hash and salt; 'he' is that gourmet.",
+     "definitionFit": "A man desperate with hunger would be satisfied with even the poorest meal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -385,6 +1498,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEAROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abstract a page",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boston's most famous",
+       "at": 21,
+       "gives": "TEA",
+       "note": "the Boston Tea Party of 1773, when colonists threw a taxed cargo into the harbour, is that city's best-known party"
+      },
+      {
+       "words": "party",
+       "at": 42,
+       "gives": "ROUT",
+       "note": "a rout is an old word for a large evening party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody summarises a page about a celebrated event in American history.",
+     "walkthrough": "'Abstract' looks like a noun or a summary; it is a verb meaning to remove. 'party' serves twice in sense: it completes the Boston reference and gives the old word for a gathering.",
+     "definitionFit": "To abstract is to remove, and this is how one removes a page from a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Abstract"
+    }
    }
   },
   {
@@ -404,6 +1552,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEALEDORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However secret, sooner or later they must be open for inspection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "However secret, sooner or later they must be open for inspection",
+       "at": 0,
+       "note": "they are closed up when issued and may be read only at a set time or place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the most private places must eventually let the inspectors in.",
+     "walkthrough": "'open for inspection' suggests premises on view to visitors; here something is physically unfastened so that it can be read.",
+     "definitionFit": "A naval captain was given such instructions in a closed envelope, to be read only once at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   }
  ]

@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "3-down": "NOVA",
    "4-down": "TATTING",
@@ -37,8 +37,48 @@
    "29-across": "INGE",
    "30-across": "PROPOSITION",
    "14-across": "NURSING"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "GOINGTOTOWN",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "WINSTHETOSS",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "GROOM",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "FEED",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "SASH",
+    "sure": 85,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "TRAP",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "STARCHAMBER",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +101,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOINGTOTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behaving extravagantly",
+      "at": 0,
+      "meaning": "an idiom for doing something lavishly, with no expense spared"
+     },
+     {
+      "text": "on the way to market?",
+      "at": 23,
+      "meaning": "taken literally: a farmer or shopper heading for the place where the market is held"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shows off wildly while travelling to the market.",
+     "walkthrough": "The question mark flags that the second half takes a familiar idiom at its literal word: markets were traditionally held in the nearest urban centre.",
+     "definitionFit": "The idiom covers doing something with lavish enthusiasm, and the literal journey is the one a market shopper makes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -74,6 +139,40 @@
    "clue": {
     "text": "Incurious rumours claimed by us",
     "enumeration": "4"
+   },
+   "solution": "OURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "claimed by us",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Incurious",
+       "at": 0,
+       "note": "split it as 'in curious': the opening 'in' says to look inside what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rumours",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are putting about some dull gossip.",
+     "walkthrough": "The first word has to be cut into 'in curious' before it gives any instruction.",
+     "definitionFit": "Something we claim as our own property belongs to us."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Incurious"
+    }
    }
   },
   {
@@ -88,7 +187,43 @@
     "text": "New star coming up at Stratford",
     "enumeration": "4"
    },
-   "solution": "NOVA"
+   "solution": "NOVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 9,
+       "note": "in a down entry, coming up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at Stratford",
+       "at": 19,
+       "gives": "AVON",
+       "note": "the river at Stratford, Shakespeare's birthplace in England, is the Avon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promising young actor is making a name in Shakespeare's home town.",
+     "walkthrough": "Stratford's theatre makes the star look like an actor; this one is in the night sky.",
+     "definitionFit": "It is a star that suddenly flares up, so that it looks newly born."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +237,57 @@
     "text": "Unusual tint in a label for fancy lacework",
     "enumeration": "7"
    },
-   "solution": "TATTING"
+   "solution": "TATTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fancy lacework",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in signals that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a label",
+       "at": 16,
+       "gives": "TAG",
+       "note": "a label is a tag"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the normal order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tint",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange colour appears on the ticket attached to some delicate lace.",
+     "definitionFit": "It is a kind of knotted lace made by hand with a small shuttle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unusual"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,6 +300,42 @@
    "clue": {
     "text": "Two prepositions associated with Punch",
     "enumeration": "4"
+   },
+   "solution": "TOBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "associated with Punch",
+      "at": 17,
+      "note": "describes the dog in the traditional Punch and Judy puppet show"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two prepositions",
+       "at": 0,
+       "gives": "TO",
+       "note": "to is a preposition, the first of the pair"
+      },
+      {
+       "words": "Two prepositions",
+       "at": 0,
+       "gives": "BY",
+       "note": "by is a preposition, the second of the pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of small words is linked with a humorous magazine.",
+     "walkthrough": "Punch is the hook-nosed puppet of British seaside shows; his dog, often a live one in a ruff, shares the booth with him.",
+     "definitionFit": "This is the name of the dog that appears with Mr Punch and Judy in the puppet show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Punch"
+    }
    }
   },
   {
@@ -128,6 +349,53 @@
    "clue": {
     "text": "I'm holding a bequest over for him!",
     "enumeration": "7"
+   },
+   "solution": "WILLIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 4,
+       "note": "holding goes with over: a person holding something over himself has it on top"
+      },
+      {
+       "text": "over",
+       "at": 22,
+       "note": "in a down entry, over means one piece stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bequest",
+       "at": 12,
+       "gives": "WILL",
+       "note": "a bequest is made in a will"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IAM",
+       "note": "I'm is short for 'I am'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keeping back an inheritance until its owner can collect it.",
+     "walkthrough": "'Holding over' suggests postponing; in a down entry it can be taken as a picture, with the legacy held above the speaker.",
+     "definitionFit": "It is a man's name, and 'him' stands for any male person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -151,6 +419,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WINSTHETOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has -the luck of choice",
+      "at": 0,
+      "meaning": "guesses the coin correctly and so may choose, for example, whether to bat first"
+     },
+     {
+      "text": "triumphs in the caber event",
+      "at": 24,
+      "meaning": "comes first at throwing the caber, a heavy tree trunk, at a Scottish Highland Games"
+     }
+    ],
+    "explanation": {
+     "surface": "A lucky competitor comes first with the tree trunk at the Highland Games.",
+     "walkthrough": "The caber is a long, heavy pole thrown end over end at Scottish Highland Games; the same verb is used for flipping a coin before a match.",
+     "definitionFit": "A captain who calls the coin correctly gets first choice, and the best caber thrower comes first in that contest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "luck"
+    }
    }
   },
   {
@@ -165,7 +458,39 @@
     "text": "Sly scent in a reform without interruptions",
     "enumeration": "11"
    },
-   "solution": "INCESSANTLY"
+   "solution": "INCESSANTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without interruptions",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 15,
+       "note": "reform means to form again, so the letters are put into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sly scent in a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a cunning whiff about some political change that never pauses.",
+     "definitionFit": "Something that goes on with no break or pause is happening continually."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,6 +503,47 @@
    "clue": {
     "text": "Right point about a Scottish reel",
     "enumeration": "4"
+   },
+   "solution": "PIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Scottish reel",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "point",
+       "at": 6,
+       "gives": "PIN",
+       "note": "a pin is a sharp point"
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a fair observation about a lively Highland dance.",
+     "walkthrough": "'Scottish reel' suggests dancing, but this reel is a weaver's or angler's bobbin, and the word for it is chiefly Scots.",
+     "definitionFit": "It is a Scots word for a bobbin, the spool that holds thread in a shuttle or line on a fishing rod."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reel"
+    }
    }
   },
   {
@@ -198,7 +564,42 @@
      }
     ]
    },
-   "solution": "PRIVATEBILL"
+   "solution": "PRIVATEBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "individually presented to Parliament",
+      "at": 15,
+      "note": "describes a measure promoted by one person or body, not by the government"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Secret",
+       "at": 0,
+       "gives": "PRIVATE",
+       "note": "something secret is kept private"
+      },
+      {
+       "words": "account",
+       "at": 7,
+       "gives": "BILL",
+       "note": "an account to be settled is a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hidden finances are laid before Parliament one by one.",
+     "walkthrough": "'Secret account' suggests hidden money in a bank; the account is only a request for payment. At Westminster such a measure affects a particular person or body, not the general public.",
+     "definitionFit": "It is proposed legislation brought in on behalf of a particular person or organisation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +613,47 @@
     "text": "Man, for instance, offering one shilling article in France",
     "enumeration": "4"
    },
-   "solution": "ISLE"
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "shilling",
+       "at": 32,
+       "gives": "S",
+       "note": "S is the abbreviation for shilling, an old British coin worth twelve pence"
+      },
+      {
+       "words": "article in France",
+       "at": 41,
+       "gives": "LE",
+       "note": "le is a French word for 'the', the definite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chap is selling a cheap item across the Channel for a shilling.",
+     "walkthrough": "'Man' looks like a person, but it is the land in the Irish Sea between England and Ireland.",
+     "definitionFit": "Man is a piece of land surrounded by the Irish Sea, given as an example of the kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +681,31 @@
      }
     ]
    },
-   "solution": "INAFLATSPIN"
+   "solution": "INAFLATSPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excitedly confused",
+      "at": 0,
+      "meaning": "an idiom for being in a state of agitation or panic"
+     },
+     {
+      "text": "while cycling across Holland?",
+      "at": 19,
+      "meaning": "a short ride for pleasure, taken through a country with no hills"
+     }
+    ],
+    "explanation": {
+     "surface": "A flustered tourist pedals through the Netherlands.",
+     "walkthrough": "The second half takes the idiom literally: Holland is famously level, and a short pleasure trip on a bicycle has an informal name shared with whirling round.",
+     "definitionFit": "The idiom means in a state of panic, and a bicycle outing in Holland is a ride over level ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cycling"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,6 +724,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEPASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right to go without paying",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 41,
+       "note": "on signals that one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not bound",
+       "at": 0,
+       "gives": "FREE",
+       "note": "someone not bound is free"
+      },
+      {
+       "words": "to get through the examination",
+       "at": 10,
+       "gives": "PASS",
+       "note": "to get through an examination is to pass it"
+      },
+      {
+       "words": "time",
+       "at": 44,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate need not finish the exam promptly but may leave without paying.",
+     "walkthrough": "'Right to go' suggests permission to walk out; it is the right to travel, especially by ship, at no cost.",
+     "definitionFit": "It is the right to make a journey, as on a ship, with no fare to pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -273,7 +786,42 @@
     "text": "What the railwaymen's choir do by way of comforting the sick",
     "enumeration": "7"
    },
-   "solution": "NURSING"
+   "solution": "NURSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comforting the sick",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "railwaymen's",
+       "at": 9,
+       "gives": "NUR",
+       "note": "the NUR was the National Union of Railwaymen, a British trade union"
+      },
+      {
+       "words": "choir do",
+       "at": 22,
+       "gives": "SING",
+       "note": "what a choir does is sing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir of railway workers performs for hospital patients.",
+     "walkthrough": "The railwaymen are present only as their trade union, which was a household set of initials in 1960s Britain.",
+     "definitionFit": "Caring for patients in hospital or at home is what this work consists of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "railwaymen's"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,10 +832,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Look of amusement about very little thing",
+    "text": "Look of amusement about a very little thing",
     "enumeration": "5"
    },
-   "solution": "GRAIN"
+   "solution": "GRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very little thing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look of amusement",
+       "at": 0,
+       "gives": "GRIN",
+       "note": "a look of amusement on the face is a grin"
+      },
+      {
+       "words": "a",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smiles over a trifle.",
+     "walkthrough": "The held clue has lost its 'a' before 'very'; with it restored, 'about' has something to surround.",
+     "definitionFit": "It is a tiny particle, as of sand or salt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +888,30 @@
     "text": "Limits advances?",
     "enumeration": "7"
    },
-   "solution": "MARCHES"
+   "solution": "MARCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Limits",
+      "at": 0,
+      "meaning": "borderlands, as in the frontier country between England and Wales"
+     },
+     {
+      "text": "advances?",
+      "at": 7,
+      "meaning": "moves forward on foot, as an army does"
+     }
+    ],
+    "explanation": {
+     "surface": "Something puts a cap on progress or on loans.",
+     "walkthrough": "'Limits' looks like a verb with 'advances' as its object; it is a plural noun, the frontier districts of a country.",
+     "definitionFit": "Border districts are the limits of a country, and troops moving forward in step are advancing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Limits"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +931,40 @@
      }
     ]
    },
-   "solution": "MOPUP"
+   "solution": "MOPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to clear away",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer, an army doctor"
+      },
+      {
+       "words": "young dog",
+       "at": 11,
+       "gives": "PUP",
+       "note": "a young dog is a pup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vet and a puppy have a mess to deal with.",
+     "definitionFit": "It means to remove a spill, or to finish off the last of a task."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,6 +977,35 @@
    "clue": {
     "text": "Curry for him! (if she can cook?)",
     "enumeration": "5"
+   },
+   "solution": "GROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curry for him! (if she can cook?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Curry for him! (if she can cook?)",
+       "at": 0,
+       "note": "to curry a horse is to rub it down with a comb, one man's job in a stable; the bracket turns to a newly married man, whose wife may serve him a spicy dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man will get a spicy dinner if his wife is any good in the kitchen.",
+     "walkthrough": "Curry is both a dish and a verb for combing a horse's coat. The bracket points to the other man, at a wedding, who depends on his bride's cooking.",
+     "definitionFit": "He is the stable hand who curries horses, and also the man newly married to a possible cook."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Curry"
+    }
    }
   },
   {
@@ -347,6 +1019,30 @@
    "clue": {
     "text": "Paid to provide a meal",
     "enumeration": "4"
+   },
+   "solution": "FEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paid",
+      "at": 0,
+      "meaning": "gave a professional his charge; the verb is more often written with an apostrophe before its last letter"
+     },
+     {
+      "text": "to provide a meal",
+      "at": 5,
+      "meaning": "to give someone food"
+     }
+    ],
+    "explanation": {
+     "surface": "A caterer has received money for laying on lunch.",
+     "walkthrough": "The first half is the past tense of the uncommon verb 'to fee', meaning to pay someone for a service, so it is spoken differently from the second.",
+     "definitionFit": "To fee someone is to pay them, giving a past tense for the first half, and giving food fits the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paid"
+    }
    }
   },
   {
@@ -360,6 +1056,43 @@
    "clue": {
     "text": "Oriental fashion reputedly difficult to get into!",
     "enumeration": "4"
+   },
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reputedly difficult to get into",
+      "at": 17,
+      "note": "describes a famous school with fierce competition for places"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for eastern"
+      },
+      {
+       "words": "fashion",
+       "at": 9,
+       "gives": "TON",
+       "note": "ton is a word from French for fashionable style"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eastern garment is said to be a struggle to put on.",
+     "walkthrough": "'Get into' suggests wriggling into a tight kimono; it means winning a place at the exclusive English boys' boarding school near Windsor.",
+     "definitionFit": "It is a leading English public school, where places are famously hard to win."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -374,7 +1107,35 @@
     "text": "A sign of deprivation",
     "enumeration": "5"
    },
-   "solution": "MINUS"
+   "solution": "MINUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign of deprivation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sign of deprivation",
+       "at": 0,
+       "note": "take 'sign' as a mathematical symbol, the one that shows something is being taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows that people are living in poverty.",
+     "walkthrough": "'Deprivation' suggests poverty and 'sign' a symptom of it; in arithmetic the sign is a short dash that deprives one number of another.",
+     "definitionFit": "It is the symbol for subtraction, which takes something away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1149,58 @@
     "text": "Kind of lizard to drive round in reverse",
     "enumeration": "7"
    },
-   "solution": "MONITOR"
+   "solution": "MONITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round signals that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to drive",
+       "at": 15,
+       "gives": "MOTOR",
+       "note": "to motor is to travel by car"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 33,
+         "note": "reverse means to turn back to front, so the letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some reptile is fit to be driven about backwards.",
+     "walkthrough": "'In reverse' looks like one phrase about a car's gear, but 'in' supplies letters and only 'reverse' is an instruction.",
+     "definitionFit": "It is a large lizard of Africa, Asia and Australia; the Komodo dragon is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1214,46 @@
     "text": "Is very angry about the views?",
     "enumeration": "7"
    },
-   "solution": "SEETHES"
+   "solution": "SEETHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is very angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "views",
+       "at": 24,
+       "gives": "SEES",
+       "note": "views is a verb here: to view something is to see it"
+      },
+      {
+       "words": "the",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is furious at the opinions being expressed.",
+     "walkthrough": "'Views' looks like a noun meaning opinions, the cause of the anger; it is a verb.",
+     "definitionFit": "To be boiling with rage is to be very angry, usually without showing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "views"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1267,41 @@
     "text": "An embargo put on leave?",
     "enumeration": "7"
    },
-   "solution": "ABANDON"
+   "solution": "ABANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leave",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An embargo",
+       "at": 0,
+       "gives": "ABAN",
+       "note": "an embargo is a ban, and the article comes with it"
+      },
+      {
+       "words": "put on",
+       "at": 11,
+       "gives": "DON",
+       "note": "to put on clothes is to don them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss has stopped everyone taking holidays.",
+     "walkthrough": "'Leave' looks like time off work, and 'put on' like 'imposed upon'; the first is a verb and the second is about getting dressed.",
+     "definitionFit": "To leave someone or something behind for good is to desert or forsake it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1315,60 @@
     "text": "A chum no doubt backward in reading!",
     "enumeration": "7"
    },
-   "solution": "PERUSAL"
+   "solution": "PERUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reading",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in signals that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A chum",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a chum is a pal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 16,
+         "note": "backward means going the opposite way, so what it points at is written from its last letter to its first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no doubt",
+         "at": 7,
+         "gives": "SURE",
+         "note": "if there is no doubt, one is sure"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is probably a slow learner when it comes to books.",
+     "walkthrough": "'Backward in reading' sounds like a single phrase about a poor pupil, but each of its three words has a separate job.",
+     "definitionFit": "It is the act of going through a text, usually with care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,6 +1381,35 @@
    "clue": {
     "text": "A band that goes round for show",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A band that goes round for show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A band that goes round for show",
+       "at": 0,
+       "note": "take 'band' as a strip of cloth, and 'goes round' as encircling the waist or body for ornament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of musicians tours to give performances.",
+     "walkthrough": "'Band', 'goes round' and 'show' all suggest touring musicians; the band is a length of material worn as decoration.",
+     "definitionFit": "It is a strip of cloth worn round the waist or over the shoulder as an ornament."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "band"
+    }
    }
   },
   {
@@ -456,6 +1423,30 @@
    "clue": {
     "text": "Not an up-to date vehicle to catch",
     "enumeration": "4"
+   },
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an up-to date vehicle",
+      "at": 0,
+      "meaning": "a light two-wheeled carriage drawn by a pony, long out of fashion"
+     },
+     {
+      "text": "to catch",
+      "at": 26,
+      "meaning": "to snare an animal or a person"
+     }
+    ],
+    "explanation": {
+     "surface": "It would be unwise to take this ancient bus.",
+     "walkthrough": "'Vehicle to catch' suggests a bus or a train; the clue divides between those words, and the vehicle is pulled by a pony.",
+     "definitionFit": "One sense is a light horse-drawn carriage of former days, and the other is to snare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -470,7 +1461,40 @@
     "text": "Issue I met in a new way",
     "enumeration": "4"
    },
-   "solution": "EMIT"
+   "solution": "EMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a new way",
+       "at": 12,
+       "note": "in a new way means differently arranged, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I met",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came across a familiar problem from a fresh angle.",
+     "walkthrough": "'Issue' looks like a noun, a problem to discuss; it is a verb.",
+     "definitionFit": "To issue something, such as light or sound, is to send it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    }
+   }
   },
   {
    "number": 27,
@@ -483,6 +1507,42 @@
    "clue": {
     "text": "It stops to examine nothing",
     "enumeration": "4"
+   },
+   "solution": "VETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It stops",
+      "at": 0,
+      "note": "describes a power to block a proposal"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to examine",
+       "at": 9,
+       "gives": "VET",
+       "note": "to vet is to examine carefully"
+      },
+      {
+       "words": "nothing",
+       "at": 20,
+       "gives": "O",
+       "note": "O looks like a zero, the figure for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something halts but does not look at anything.",
+     "walkthrough": "'Stops to examine' reads as one action, pausing for a look; the clue divides after 'stops', which means prevents.",
+     "definitionFit": "It is the power to reject a proposal, so it stops a measure from going ahead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stops"
+    }
    }
   },
   {
@@ -505,6 +1565,33 @@
     "asPrinted": [
      "(The"
     ]
+   },
+   "solution": "STARCHAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I will make a — matter of it\" (The Merry Wives of Windsor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I will make a — matter of it\" (The Merry Wives of Windsor",
+       "at": 0,
+       "note": "a quotation with a gap: Justice Shallow, in the play's opening speech, threatens to take his quarrel with Falstaff to a royal court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in Shakespeare's comedy vows to take some matter further.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The missing words name an English court of the Tudor and Stuart period, notorious for its arbitrary judgments.",
+     "definitionFit": "Shallow threatens to take Falstaff before this powerful court, which sat at Westminster until 1641."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -519,7 +1606,40 @@
     "text": "A divine singer at heart",
     "enumeration": "4"
    },
-   "solution": "INGE"
+   "solution": "INGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A divine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 16,
+       "note": "at heart points to the central part of a word, without its outer letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wonderful vocalist is a singer deep down.",
+     "walkthrough": "'Divine' looks like an adjective praising the singer, but here it is a noun for a clergyman: William Inge, Dean of St Paul's Cathedral in London from 1911 to 1934.",
+     "definitionFit": "William Inge was a well-known Anglican clergyman and writer, nicknamed 'the Gloomy Dean'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 30,
@@ -533,7 +1653,41 @@
     "text": "A scheme that offers little professional status",
     "enumeration": "11"
    },
-   "solution": "PROPOSITION"
+   "solution": "PROPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scheme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little professional",
+       "at": 21,
+       "gives": "PRO",
+       "note": "little signals a shortened word, and pro is short for professional"
+      },
+      {
+       "words": "status",
+       "at": 41,
+       "gives": "POSITION",
+       "note": "one's status is one's position in society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan would do nothing for anyone's standing at work.",
+     "walkthrough": "'Little professional status' reads as one phrase about low standing; 'little' belongs only with 'professional'.",
+     "definitionFit": "It is a plan or project put forward for others to consider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   }
  ]
 }
