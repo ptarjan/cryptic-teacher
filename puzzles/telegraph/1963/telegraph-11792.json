@@ -15,8 +15,69 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 65 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "4-down": "WATERLOO",
+   "12-across": "HITPARADE",
+   "13-down": "DISPUTE",
+   "16-down": "ELABORATE",
+   "17-across": "LOOPING",
+   "18-down": "NARRATOR",
+   "19-down": "KNAVERY",
+   "20-across": "AERATE",
+   "21-down": "RUNAMOK",
+   "22-down": "TAMASHA",
+   "23-across": "LONGBOAT",
+   "24-down": "AMANDA",
+   "25-across": "METRONOME",
+   "27-across": "ATOMIST",
+   "28-across": "CAROTID",
+   "29-across": "ASTRAKHAN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CATCHWORD",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CROPPER",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DISCHARGE",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CONSOLE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ROADHOUSE",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "COHORTS",
+    "sure": 99,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "INTAGLIO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +90,30 @@
    "clue": {
     "text": "A cue for the actor at the head of the column, maybe",
     "enumeration": "9"
+   },
+   "solution": "CATCHWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cue for the actor",
+      "at": 0,
+      "meaning": "in the theatre, the last word of one speech, which tells the next performer to begin"
+     },
+     {
+      "text": "at the head of the column, maybe",
+      "at": 20,
+      "meaning": "in printing, a word set above a column, as in a dictionary, to show what is found there"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor waits for a signal beside the front of a marching column.",
+     "walkthrough": "'Column' suggests soldiers or a stone pillar, but it is a column of print on a dictionary page.",
+     "definitionFit": "Actors listen for the final word of the previous speech; printers set a guide word above a dictionary column."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "column"
+    }
    }
   },
   {
@@ -42,6 +127,63 @@
    "clue": {
     "text": "He loves to find an alternative in a thin fog",
     "enumeration": "7"
+   },
+   "solution": "AMORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He loves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 35,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to find",
+         "at": 9,
+         "note": "to find something is to come upon it, here lying within something else"
+        },
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thin fog",
+         "at": 37,
+         "gives": "MIST",
+         "note": "mist is a lighter form of fog"
+        },
+        {
+         "words": "an alternative",
+         "at": 17,
+         "gives": "OR",
+         "note": "'or' is the word that introduces another choice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man enjoys looking for another way through the haze.",
+     "walkthrough": "'He loves to find' reads as a hobby; stop after 'loves' and you have a description of a man given to romance.",
+     "definitionFit": "Someone who loves, or who writes about romance, goes by this literary name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loves"
+    }
    }
   },
   {
@@ -53,8 +195,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fal for a pigeon?",
+    "text": "Fall for a pigeon?",
     "enumeration": "7"
+   },
+   "solution": "CROPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall",
+      "at": 0,
+      "meaning": "a heavy tumble, as in the phrase 'come a ...'"
+     },
+     {
+      "text": "pigeon",
+      "at": 11,
+      "meaning": "a breed of domestic bird that can puff out its throat, also called a pouter"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is taken in by, or besotted with, a bird.",
+     "walkthrough": "'Fall for' looks like being smitten or duped, but 'for' only joins two separate meanings.",
+     "definitionFit": "To come one is to take a heavy tumble, and it is also a breed of bird akin to the pouter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fall"
+    }
    }
   },
   {
@@ -69,7 +235,40 @@
     "text": "Change to a lower station",
     "enumeration": "8"
    },
-   "solution": "WATERLOO"
+   "solution": "WATERLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "station",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to a lower",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger is told to switch trains at a stop further down the line.",
+     "walkthrough": "'Lower station' reads as one phrase, a humbler place or a stop down the line; only 'station' defines. It is a railway terminus in London.",
+     "definitionFit": "This is one of London's main railway terminuses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 5,
@@ -82,6 +281,54 @@
    "clue": {
     "text": "She puts a metal container in the study",
     "enumeration": "6"
+   },
+   "solution": "DOREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 4,
+       "note": "to put something somewhere is to place it, here within another piece"
+      },
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the study",
+       "at": 30,
+       "gives": "DEN",
+       "note": "a den is a private room for reading or work"
+      },
+      {
+       "words": "a metal container",
+       "at": 9,
+       "gives": "ORE",
+       "note": "ore is rock that contains metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman places a tin or can in the room where someone works.",
+     "walkthrough": "'Metal container' suggests a can or a tin, a box made of metal; here it is something that contains metal, as it comes from a mine.",
+     "definitionFit": "'She' stands for any woman's name, and this is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "container"
+    }
    }
   },
   {
@@ -95,6 +342,30 @@
    "clue": {
     "text": "Fire, free from all liability, perhaps",
     "enumeration": "9"
+   },
+   "solution": "DISCHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire",
+      "at": 0,
+      "meaning": "to let off a gun, or to dismiss someone from a job"
+     },
+     {
+      "text": "free from all liability, perhaps",
+      "at": 6,
+      "meaning": "to release someone from a debt or duty, as a court does for a bankrupt"
+     }
+    ],
+    "explanation": {
+     "surface": "A blaze breaks out for which nobody can be held responsible.",
+     "walkthrough": "'Fire' looks like a blaze and 'free' like an adjective; both are verbs here.",
+     "definitionFit": "Firing a gun or an employee is one sense; releasing a bankrupt from debts is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fire"
+    }
    }
   },
   {
@@ -108,6 +379,30 @@
    "clue": {
     "text": "Type of TV receiver to give comfort in distress",
     "enumeration": "7"
+   },
+   "solution": "CONSOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of TV receiver",
+      "at": 0,
+      "meaning": "a set built into a cabinet that stands on the floor"
+     },
+     {
+      "text": "give comfort in distress",
+      "at": 23,
+      "meaning": "to cheer someone who is grieving, stressed on the second syllable"
+     }
+    ],
+    "explanation": {
+     "surface": "A television set is a solace to somebody who is upset.",
+     "walkthrough": "The two senses are pronounced differently: the noun is stressed on its first syllable, the verb on its second.",
+     "definitionFit": "One is a television in a floor-standing cabinet; the other is a verb, to soothe somebody in grief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receiver"
+    }
    }
   },
   {
@@ -121,6 +416,34 @@
    "clue": {
     "text": "Stop by the wayside for refreshments",
     "enumeration": "9"
+   },
+   "solution": "ROADHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop by the wayside for refreshments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stop by the wayside for refreshments",
+       "at": 0,
+       "note": "'Stop' can be a noun, a stopping place, so this is an inn where travellers eat and drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told to break the journey for something to eat and drink.",
+     "walkthrough": "'Stop' reads as an order to the driver; take it as a noun, the place itself.",
+     "definitionFit": "An inn beside a highway is a stopping place where travellers can eat and drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -134,6 +457,59 @@
    "clue": {
     "text": "Other ranks in love followed by the commanding officer, stream across South America",
     "enumeration": "7"
+   },
+   "solution": "ORINOCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stream across South America",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 20,
+       "note": "followed by says that the next piece comes after what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Other ranks",
+       "at": 0,
+       "gives": "OR",
+       "note": "OR is the army abbreviation for other ranks, soldiers who are not officers"
+      },
+      {
+       "words": "in",
+       "at": 12,
+       "gives": "IN"
+      },
+      {
+       "words": "love",
+       "at": 15,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "words": "the commanding officer",
+       "at": 32,
+       "gives": "CO",
+       "note": "CO is the military abbreviation for commanding officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lovesick soldiers and their commander pour across a continent.",
+     "walkthrough": "'Stream' looks like a verb, what the soldiers do; it is a noun, and a great understatement for one of the continent's longest rivers.",
+     "definitionFit": "This great river flows through Venezuela to the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stream"
+    }
    }
   },
   {
@@ -147,6 +523,33 @@
    "clue": {
     "text": "And his were gleaming in purple and gold\" (Byron)",
     "enumeration": "7"
+   },
+   "solution": "COHORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And his were gleaming in purple and gold\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And his were gleaming in purple and gold\" (Byron)",
+       "at": 0,
+       "note": "a line of verse with one word left out after 'his'; the missing word means troops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Byron describes someone's possessions shining in royal colours.",
+     "walkthrough": "The line is from 'The Destruction of Sennacherib', which opens 'The Assyrian came down like the wolf on the fold'. The missing word follows 'his'.",
+     "definitionFit": "Byron's missing word names the Assyrian king's soldiers, from the term for a division of a Roman legion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -160,6 +563,48 @@
    "clue": {
     "text": "In conclusion the law-suit is completely covered",
     "enumeration": "7"
+   },
+   "solution": "ENCASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "completely covered",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "In shows that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclusion",
+       "at": 3,
+       "gives": "END",
+       "note": "the end is the conclusion of something"
+      },
+      {
+       "words": "the law-suit",
+       "at": 14,
+       "gives": "CASE",
+       "note": "a case is an action brought in a court of law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A summing-up deals with every aspect of a legal action.",
+     "walkthrough": "'In conclusion' reads as a speaker's 'finally'; taken literally, it says where the legal action is to be put.",
+     "definitionFit": "Something wrapped or boxed in on every side is completely covered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -180,7 +625,41 @@
      }
     ]
    },
-   "solution": "HITPARADE"
+   "solution": "HITPARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the top numbers",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A version of",
+       "at": 0,
+       "note": "a version of something is another form of it, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apartheid",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Racial segregation is adapted to suit the most important people or figures.",
+     "walkthrough": "'Numbers' are songs, not figures: the clue means the list of best-selling records. Apartheid was South Africa's system of racial segregation.",
+     "definitionFit": "The best-selling songs of the week, 'numbers' in the musical sense, were broadcast under this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 13,
@@ -194,7 +673,40 @@
     "text": "Its dupe is involved in controversy",
     "enumeration": "7"
    },
-   "solution": "DISPUTE"
+   "solution": "DISPUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "controversy",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is involved",
+       "at": 9,
+       "note": "involved can mean tangled or complicated, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Its dupe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The victim of some trick is caught up in a public row.",
+     "walkthrough": "'Involved in' reads as 'taking part in'; here 'involved' means tangled.",
+     "definitionFit": "A controversy is a prolonged argument between opposing sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 14,
@@ -207,6 +719,35 @@
    "clue": {
     "text": "A stone that is designedly hollowed out",
     "enumeration": "8"
+   },
+   "solution": "INTAGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stone that is designedly hollowed out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stone that is designedly hollowed out",
+       "at": 0,
+       "note": "'designedly' suggests 'on purpose', but here it also means 'with a design': a gem with a picture cut into its surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has deliberately scooped out the middle of a rock.",
+     "walkthrough": "'Designedly' seems to mean only 'on purpose'; it also says that the hollow forms a design. The opposite is a cameo, where the picture stands up.",
+     "definitionFit": "It is a gem with a figure engraved below the surface, as on a seal ring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "designedly"
+    }
    }
   },
   {
@@ -220,6 +761,40 @@
    "clue": {
     "text": "Short plate used by printers in an austere organisation",
     "enumeration": "6"
+   },
+   "solution": "STEREO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short plate used by printers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that the word can be found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an austere organisation",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frugal printing firm makes do with undersized plates.",
+     "walkthrough": "'Short' does not describe the plate's size: it says the word itself is short for a longer one, stereotype, a printing plate cast from a mould.",
+     "definitionFit": "It is a shortened form of 'stereotype', a solid metal plate cast from a mould of set type."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -233,6 +808,36 @@
    "clue": {
     "text": "The old sailor explains what tit-for-tat artillerymen do",
     "enumeration": "9"
+   },
+   "solution": "SHELLBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHELL BACK",
+     "parts": [
+      {
+       "words": "explains what tit-for-tat artillerymen do",
+       "at": 15,
+       "note": "gunners who are bombarded and answer in kind return the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran seaman describes how gunners retaliate.",
+     "walkthrough": "The gunners' retaliation, put in two words, is run together to name the seaman.",
+     "definitionFit": "This is nautical slang for a seasoned seaman, especially one who has crossed the equator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "explains"
+    }
    }
   },
   {
@@ -247,7 +852,40 @@
     "text": "Piecing together correctly are able to provide further details",
     "enumeration": "9"
    },
-   "solution": "ELABORATE"
+   "solution": "ELABORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provide further details",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Piecing together correctly",
+       "at": 0,
+       "note": "piecing things together means fitting separate bits into their proper order, so the letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "are able to",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People assembling the fragments of a story can tell us more.",
+     "walkthrough": "'Able to provide' reads as one phrase, but the split falls after 'to'.",
+     "definitionFit": "To expand on a statement is to add more information to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Piecing"
+    }
+   }
   },
   {
    "number": 17,
@@ -261,7 +899,59 @@
     "text": "Nothing to fix in the ship's record making the circuit?",
     "enumeration": "7"
    },
-   "solution": "LOOPING"
+   "solution": "LOOPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making the circuit",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in shows that some pieces go inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ship's record",
+       "at": 18,
+       "gives": "LOG",
+       "note": "a log is the official diary of a voyage"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, written as O"
+        },
+        {
+         "words": "to fix",
+         "at": 8,
+         "gives": "PIN",
+         "note": "to pin something is to fasten it in place"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel on a round voyage has a faultless log that needs no correcting.",
+     "walkthrough": "'Nothing to fix' sounds like no repairs or corrections needed; it is two pieces, 'nothing' and 'to fix'.",
+     "definitionFit": "To make a circuit is to go round in a ring, as an aeroplane does in a stunt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fix"
+    }
+   }
   },
   {
    "number": 18,
@@ -275,7 +965,64 @@
     "text": "The story-teller ran up to the painter on the hill",
     "enumeration": "8"
    },
-   "solution": "NARRATOR"
+   "solution": "NARRATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The story-teller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 39,
+       "note": "in a down clue, a piece that is on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "in a down clue, up means the letters are written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ran",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "the painter",
+       "at": 27,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "the hill",
+       "at": 42,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teller of tales hurries uphill to join an artist at work.",
+     "walkthrough": "'Ran up to' looks like one action; only 'up' does any work on 'ran', and 'to' just joins.",
+     "definitionFit": "Someone who recounts a tale is the person telling the story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 19,
@@ -289,7 +1036,35 @@
     "text": "Jack's minor villainies?",
     "enumeration": "7"
    },
-   "solution": "KNAVERY"
+   "solution": "KNAVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack's minor villainies?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack's minor villainies?",
+       "at": 0,
+       "note": "Jack is not a boy but the playing card, whose other name also means a rogue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy called Jack gets up to some small-scale mischief.",
+     "walkthrough": "Jack looks like a boy's name, but it is the court card, also called the knave, and a knave is a rogue.",
+     "definitionFit": "Petty dishonesty or roguish tricks are what you would expect from a knave, the other name for the jack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jack's"
+    }
+   }
   },
   {
    "number": 20,
@@ -303,7 +1078,53 @@
     "text": "About time the goddess of mischief goes to make a charge with gas!",
     "enumeration": "6"
    },
-   "solution": "AERATE"
+   "solution": "AERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a charge with gas",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean surrounding, so one piece goes round another"
+      },
+      {
+       "text": "goes",
+       "at": 35,
+       "note": "goes completes the instruction: one piece travels to its place round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the goddess of mischief",
+       "at": 11,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief and reckless folly"
+      },
+      {
+       "words": "time",
+       "at": 6,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is high time a troublesome goddess left to launch a gas attack.",
+     "walkthrough": "'About time' reads as 'not before time', and 'charge' as a military assault; the charging is what is done to fizzy drinks.",
+     "definitionFit": "To charge a liquid with gas is to put bubbles into it, as with soda water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 21,
@@ -323,7 +1144,34 @@
      }
     ]
    },
-   "solution": "RUNAMOK"
+   "solution": "RUNAMOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who do so will have no mercy on people who stand in their way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who do so will have no mercy on people who stand in their way",
+       "at": 0,
+       "note": "'do so' stands for the action wanted: to rush about in a violent frenzy, attacking anyone met"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ruthless people crush whoever tries to block their ambitions.",
+     "walkthrough": "It sounds like ruthless ambition, but 'stand in their way' is literal: the victims are simply in the path. The second word comes from Malay.",
+     "definitionFit": "People in a murderous frenzy charge about and attack anybody they meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 22,
@@ -337,7 +1185,69 @@
     "text": "What a fuss in India when Sam turns up in a hat the wrong way round!",
     "enumeration": "7"
    },
-   "solution": "TAMASHA"
+   "solution": "TAMASHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a fuss in India",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in shows that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way round",
+         "at": 48,
+         "note": "the wrong way round means back to front, so the letters run in the opposite order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a hat",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 30,
+         "note": "in a down clue, turning something up makes its letters run from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sam",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sam causes an uproar in India by arriving with his hat on back to front.",
+     "walkthrough": "'Turns up' looks like 'arrives', but in a down clue it makes a word run upwards.",
+     "definitionFit": "It is a Hindi and Urdu word, borrowed into English, for a commotion or a public show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 23,
@@ -351,7 +1261,34 @@
     "text": "The biggest small vessel on a big vessel",
     "enumeration": "8"
    },
-   "solution": "LONGBOAT"
+   "solution": "LONGBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The biggest small vessel on a big vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The biggest small vessel on a big vessel",
+       "at": 0,
+       "note": "the small vessels are the craft carried aboard a sailing ship, and this is the largest of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little pot is balanced on top of a large one.",
+     "walkthrough": "'Biggest small' sounds like a contradiction until 'small vessel' is read as one of the craft that a ship carries.",
+     "definitionFit": "It was the largest of the craft carried aboard a sailing ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 24,
@@ -365,7 +1302,41 @@
     "text": "She's always in transit between Durham and Alnwick",
     "enumeration": "6"
    },
-   "solution": "AMANDA"
+   "solution": "AMANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "always in transit between",
+       "at": 6,
+       "note": "something in transit between two places is found on the way from one to the other, so look across the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Durham and Alnwick",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman forever travels back and forth between two places in north-east England.",
+     "walkthrough": "Durham and Alnwick are real places in north-east England, but the journey is only along the letters of the clue.",
+     "definitionFit": "'She' stands for any woman's name, and this is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "transit"
+    }
+   }
   },
   {
    "number": 25,
@@ -379,7 +1350,35 @@
     "text": "It marks time? Exactly!",
     "enumeration": "9"
    },
-   "solution": "METRONOME"
+   "solution": "METRONOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It marks time? Exactly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It marks time? Exactly!",
+       "at": 0,
+       "note": "marking time is what soldiers do when marching on the spot; here it is beating time precisely for a musician"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that a thing is marching on the spot or making no progress.",
+     "walkthrough": "'Marks time' usually means marching on the spot or getting nowhere; here the time is musical and the marking is a steady tick.",
+     "definitionFit": "This device ticks at a steady, precise rate so that a musician can keep the beat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marks"
+    }
+   }
   },
   {
    "number": 26,
@@ -392,6 +1391,47 @@
    "clue": {
     "text": "Graduate opposed to operatic melody in Western Germany",
     "enumeration": "7"
+   },
+   "solution": "BAVARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Western Germany",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Graduate",
+       "at": 0,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, someone with a degree"
+      },
+      {
+       "words": "opposed to",
+       "at": 9,
+       "gives": "V",
+       "note": "V is the abbreviation for versus, meaning against"
+      },
+      {
+       "words": "operatic melody",
+       "at": 20,
+       "gives": "ARIA",
+       "note": "an aria is a solo song in an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a degree objects to opera tunes in West Germany.",
+     "walkthrough": "In 1963, when this clue appeared, Germany was divided, and this southern state belonged to the western part.",
+     "definitionFit": "This state, with Munich as its capital, was part of West Germany; the clue gives the country for one region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Graduate"
+    }
    }
   },
   {
@@ -406,7 +1446,35 @@
     "text": "He believes everything consists of simple little things",
     "enumeration": "7"
    },
-   "solution": "ATOMIST"
+   "solution": "ATOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He believes everything consists of simple little things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He believes everything consists of simple little things",
+       "at": 0,
+       "note": "the little things are the tiny indivisible particles of which some ancient Greeks thought all matter was made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contented man thinks life is made up of small pleasures.",
+     "walkthrough": "It sounds like a homely outlook on life's small pleasures, but 'everything' is all matter. Democritus was one such thinker.",
+     "definitionFit": "Philosophers such as Democritus held that all matter is made of tiny indivisible particles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "things"
+    }
+   }
   },
   {
    "number": 28,
@@ -420,7 +1488,74 @@
     "text": "Artery I turn to first in a droll fellow?",
     "enumeration": "7"
    },
-   "solution": "CAROTID"
+   "solution": "CAROTID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in shows that some pieces go inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a droll fellow",
+       "at": 26,
+       "gives": "CARD",
+       "note": "a card is an old-fashioned word for an amusing person"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 17,
+         "note": "first says that the piece just dealt with goes ahead of its neighbour"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turn",
+           "at": 9,
+           "note": "to turn something is to make it face the other way, so its letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to",
+           "at": 14
+          }
+         ]
+        },
+        {
+         "words": "I",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks to a funny man before anyone else.",
+     "walkthrough": "'I turn to first' reads as 'the one I go to first', but 'turn' acts on the word 'to', and 'first' then puts it ahead of 'I'.",
+     "definitionFit": "It is either of the two main blood vessels that carry blood up the neck to the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 29,
@@ -434,7 +1569,30 @@
     "text": "Woolly stuff on the shores of the Caspian Sea",
     "enumeration": "9"
    },
-   "solution": "ASTRAKHAN"
+   "solution": "ASTRAKHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woolly stuff",
+      "at": 0,
+      "meaning": "the tightly curled fleece of very young lambs, or a cloth made to imitate it"
+     },
+     {
+      "text": "on the shores of the Caspian Sea",
+      "at": 13,
+      "meaning": "a Russian city on the Volga delta, near where the river meets that sea"
+     }
+    ],
+    "explanation": {
+     "surface": "Fluffy material has been washed up on a distant beach.",
+     "walkthrough": "It reads as one description, of fleece lying on a beach; cut it after 'stuff' and the rest is the city that gave the fleece its name.",
+     "definitionFit": "The curly lamb fleece used for hats and collars takes its name from a Russian city near the Caspian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   }
  ]
 }
