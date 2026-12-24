@@ -27227,9 +27227,44 @@ def listed_words(d, leaf, box, which, img=None):
     return [(*w[:4], mend_misreads(w[4])) for w in words]
 
 
-def listed_text(words):
+def listed_text(words, headed=True):
     """listed_solution.list_text of a reader's `words`."""
-    return listed_solution.list_text([" ".join(w[4] for w in ln) for ln in printed_lines(words)])
+    return listed_solution.list_text([" ".join(w[4] for w in ln) for ln in listed_solution.lines(words)], headed)
+
+
+def listed_cache():
+    """Where the reads of the strips a list is looked for in are kept (listed_words)."""
+    return CROPS / "lists"
+
+
+def listed_reads(d, leaf, which):
+    """The words of every read reader `which` has made of leaf `leaf` for a list: each strip it was looked for in, and the
+    page's whole read where one is cached. None made here."""
+    key, reader = f"{d.parent.name}_{d.name}_{leaf}", reader_key(which)
+    out = []
+    for path in sorted(listed_cache().glob(f"{key}_*.{reader}.json")) \
+            + [CROPS / "titles" / f"{key}_page.{reader}{tail}.json" for tail in ("", ".gf")]:
+        try:
+            words = json.loads(path.read_text())["words"]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        out.append([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])
+    return out
+
+
+def listed_reading(d, leaf, box, which, lengths, img=None):
+    """Reader `which`'s one reading of the list in the strip `box`, set out again (listed_solution.written): its read of the
+    strip, with the lines its other reads of the page give the same column above the Quick crossword's heading, fitted to
+    `lengths`. A line one read lost another has, and together they are still that one reader."""
+    own = listed_words(d, leaf, box, which, img)
+    others = listed_reads(d, leaf, which)
+    foot = listed_solution.quick_top([own, *others], box)
+    reads = []
+    for words, headed in [(own, True)] + [(other, False) for other in others]:
+        text = listed_text(listed_solution.within(words, box, foot), headed)
+        if text:
+            reads.append(listed_solution.fitting(list_runs(text), lengths))
+    return listed_solution.written(listed_solution.gathered(reads))
 
 
 def listed_model_text(img, box):
@@ -27250,6 +27285,7 @@ def listed_box(d, leaf, title, entries):
     gray = np.asarray(img.convert("L"), dtype=np.uint8)
     grids = grids_on(img, shaped=lambda b: shaped_on(img, b))
     tried = []
+    lengths = {(e["number"], e["direction"]): e["length"] for e in entries}
     for region in listed_solution.search_regions(grids, title, img.size):
         for which in PAGE_READERS:
             for caption in listed_solution.captions(printed_lines(listed_words(d, leaf, region, which, img))):
@@ -27258,8 +27294,7 @@ def listed_box(d, leaf, title, entries):
                     continue
                 tried.append(box)
                 for reader in PAGE_READERS:
-                    text = listed_text(listed_words(d, leaf, box, reader, img))
-                    if text and list_answers(entries, [text])[0]:
+                    if list_answers(entries, [listed_reading(d, leaf, box, reader, lengths, img)])[0]:
                         return box
     for box in sorted(tried, key=lambda b: b[1]):
         text = listed_model_text(img, box)
@@ -27355,12 +27390,13 @@ def listed_solutions(d, found):
 
 def listed_answers(sol, entries):
     """({"12-across": word}, info) of a puzzle's `entries` off the text list `sol` links (listed_solutions), read twice: by
-    the local image reader (listed_model_text; ch where it is off) and by whichever of en5 and ch reads more of it. One
+    the local image reader (listed_model_text; ch where it is off) and by whichever of en5 and ch reads more of it, each
+    of those two with the lines of all its reads of the page (listed_reading). One
     reading's list must fit the lights' lengths and crossings (list_answers); then word by word (listed_solution.agreed,
     checked). ({}, {}) where neither is this puzzle's list."""
     d, leaf, box = sol["dir"], sol["leaf"], tuple(sol["box"])
     lengths = {(e["number"], e["direction"]): e["length"] for e in entries}
-    ocr = {which: listed_text(listed_words(d, leaf, box, which)) or "" for which in PAGE_READERS}
+    ocr = {which: listed_reading(d, leaf, box, which, lengths) for which in PAGE_READERS}
     first = listed_model_text(page(d, leaf), box)
     if first is None:
         first, ocr = ocr["ch"], {"en5": ocr["en5"]}

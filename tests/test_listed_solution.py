@@ -31,3 +31,13 @@ def test_a_torn_caption_is_evidence_and_a_grid_heading_is_not():
     row = [(0, 0, 9, 9, "Y'DAY'S"), (10, 0, 19, 9, "ACROSS:")]
     assert listed_solution.shows_list([row])
     assert not listed_solution.shows_list([[(0, 0, 9, 9, "YESTERDAY'S"), (10, 0, 19, 9, "SOLUTION No. 8556")]])
+
+
+def test_an_askew_pages_lines_keep_their_order_and_reads_of_one_reader_add_up():
+    askew = [(480, 727, 1572, 773, "9, Theirs; 10, Yu-"), (481, 708, 1568, 754, "Y'DAY'S SOLUTION.-ACROSS: 8, Vigo;")]
+    assert [row[0][4][:4] for row in listed_solution.lines(askew)] == ["Y'DA", "9, T"]
+    assert listed_solution.gathered([{"1-across": "FARES"}, {"5-across": "ASTI"}]) == {"1-across": "FARES", "5-across": "ASTI"}
+
+
+def test_a_number_that_falls_is_another_list():
+    assert listed_solution.rising({1: "FARES", 9: "SAGA", 2: "EXIT"}) == {1: "FARES", 9: "SAGA"}
