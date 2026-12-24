@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -783,10 +784,33 @@
     "enumeration": "9"
    },
    "solution": "GRENADIER",
-   "annotationWithheld": {
-    "why": "Dear Reg, in the Guards (9): DEAR REG IN is an anagram of the answer, but no clue word signals the anagram, and 'in' is fodder, not an indicator",
-    "clue": "Dear Reg, in the Guards",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Guards",
+      "at": 13,
+      "note": "the clue names the body of troops where the answer is a member of one of its regiments"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dear Reg, in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A letter opens to Reg, who is serving in a smart regiment.",
+     "walkthrough": "'In the Guards' wants to be the definition, but 'in' is needed for its letters. The Guards are the British Army's royal household infantry.",
+     "definitionFit": "Members of the senior infantry regiment of the British royal household troops bear this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dear"
+    }
    }
   },
   {

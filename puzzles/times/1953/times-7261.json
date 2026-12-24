@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -718,9 +719,44 @@
     "enumeration": "9"
    },
    "solution": "ERSTWHILE",
-   "annotationWithheld": {
-    "why": "Duration of broken rest (9): ERST (rest broken) + WHILE (duration) gives the letters, but no clue word defines ERSTWHILE, so every word is wordplay",
-    "clue": "Duration of broken rest"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 12,
+         "note": "something broken is no longer in its proper order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 19,
+         "note": "these four letters are the material"
+        }
+       ]
+      },
+      {
+       "words": "Duration of",
+       "at": 0,
+       "gives": "WHILE",
+       "note": "a while is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how long a disturbed night lasted.",
+     "walkthrough": "The clue has no definition: the wordplay alone gives the old word meaning 'former'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -777,10 +813,32 @@
     "enumeration": "9"
    },
    "solution": "VERMUYDEN",
-   "annotationWithheld": {
-    "why": "'Er-envy mud ? He drained it' (the scan confirms the wording): 'Er-envy mud' is the anagram fodder and 'He drained it' the definition, so the clue prints no anagram indicator.",
-    "clue": "Er-envy mud ? He drained it",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He drained it",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Er-envy mud",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hesitant speaker wonders about coveting mud that a man has cleared of water.",
+     "walkthrough": "Sir Cornelius, a 17th-century Dutch engineer, drained the Fens, the marshes of eastern England; 'it' is the 'mud' of the clue.",
+     "definitionFit": "The Dutch engineer Sir Cornelius turned England's marshy Fens into farmland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "envy"
+    }
    }
   },
   {
@@ -792,13 +850,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "0! 0! leave the oven doors",
+    "text": "O! O! leave the oven doors",
     "enumeration": "7"
    },
    "solution": "VENDORS",
-   "annotationWithheld": {
-    "why": "O! O! leave the oven doors (7): removing two Os from OVEN DOORS gives the letters, but no clue word defines VENDORS, so every word is wordplay",
-    "clue": "0! 0! leave the oven doors"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 6,
+       "note": "to leave is to go away, so these letters depart from the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the oven doors",
+       "at": 12,
+       "gives": "OVENDOORS",
+       "note": "the words are used just as the clue prints them"
+      },
+      {
+       "words": "O! O!",
+       "at": 0,
+       "gives": "OO",
+       "note": "the two cries are simply the letter O, twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook cries out in alarm that nobody should touch the cooker.",
+     "walkthrough": "The clue has no definition: no word points to people who sell things, and the wordplay alone gives them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -814,9 +903,31 @@
     "enumeration": "7"
    },
    "solution": "UPBRAID",
-   "annotationWithheld": {
-    "why": "Arid pub (anag.) (7): the anagram of ARID PUB gives the letters, but the clue has no definition of UPBRAID at all",
-    "clue": "Arid pub (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 9,
+       "note": "short for anagram, the setter's plain label that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arid pub",
+       "at": 0,
+       "note": "these seven letters are the whole of the material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label; it prints no definition, as Times setters of the day sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1042,10 +1153,34 @@
     "enumeration": "4"
    },
    "solution": "EATS",
-   "annotationWithheld": {
-    "why": "Seat to satisfy the inner man (4): EATS is SEAT rearranged, but no clue word signals the anagram ('to' is a link), so the parse rests on an unmarked operation",
-    "clue": "Seat to satisfy the inner man",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to satisfy the inner man",
+      "at": 5,
+      "note": "a phrase of purpose standing for a plural noun: the things that serve this end"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Seat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chair is offered to please someone's soul.",
+     "walkthrough": "'The inner man' sounds spiritual, but it is an old humorous phrase for the stomach.",
+     "definitionFit": "As an informal noun it means food, which satisfies the stomach, the 'inner man'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inner"
+    }
    }
   },
   {
@@ -1217,10 +1352,32 @@
     "enumeration": "8"
    },
    "solution": "AMBROSIA",
-   "annotationWithheld": {
-    "why": "In heaven we live on air, Sambo (8): AMBROSIA is AIR SAMBO rearranged, but no clue word signals the anagram, so the parse rests on an unmarked operation",
-    "clue": "In heaven we live on air, Sambo",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In heaven we live on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "air, Sambo",
+       "at": 21,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told that the blessed need only air for nourishment.",
+     "walkthrough": "The sentence seems to end at 'air', but the comma misleads: 'we live on' is left waiting for its object, the answer. The name is now an offensive one.",
+     "definitionFit": "In Greek myth it was the food of the gods, what those in heaven lived on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   }
  ]

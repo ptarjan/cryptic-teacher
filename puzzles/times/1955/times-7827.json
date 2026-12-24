@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "The Irish town is the far-off goal named in the famous wartime marching song."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "destination"
     }
@@ -105,7 +105,6 @@
      "definitionFit": "A noisy soapbox orator is a tub-thumper; here the tub is a real bathtub being drummed on."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "beats"
@@ -125,9 +124,40 @@
     "enumeration": "5"
    },
    "solution": "PICTS",
-   "annotationWithheld": {
-    "why": "'A hundred in the mines' (5): C inside PITS gives PICTS, but no word defines the ancient people, so the clue as held has wordplay only.",
-    "clue": "A hundred in the mines"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in puts one piece within the other, so the second is cut open to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mines",
+       "at": 13,
+       "gives": "PITS",
+       "note": "coal mines are pits"
+      },
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of a hundred people is at work underground.",
+     "walkthrough": "The clue has no definition: the wordplay alone gives the ancient people of what is now Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
    }
   },
   {
@@ -139,13 +169,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Send 'rue (anag.)",
+    "text": "Send rue (anag.)",
     "enumeration": "7"
    },
    "solution": "ENSURED",
-   "annotationWithheld": {
-    "why": "'Send rue (anag.)' (7): SEND RUE rearranged gives ENSURED, but the clue as held has no definition.",
-    "clue": "Send 'rue (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 9,
+       "note": "short for anagram, the setter's plain label that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send rue",
+       "at": 0,
+       "note": "these seven letters are the whole of the material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters and a label; it prints no definition, as Times setters of the day sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -208,7 +260,6 @@
      "definitionFit": "A gymnast who tumbles is constantly twisting and turning."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -226,10 +277,31 @@
     "enumeration": "5"
    },
    "solution": "YODEL",
-   "annotationWithheld": {
-    "why": "'Call Doyle' (5): DOYLE rearranged gives YODEL, but no word signals the anagram, so the clue as held lacks an indicator.",
-    "clue": "Call Doyle",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Doyle",
+       "at": 5,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Doyle' suggests the creator of Sherlock Holmes, but the name matters only for its letters.",
+     "definitionFit": "The Alpine singing style began as a way for herdsmen to shout to one another across mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doyle"
+    }
    }
   },
   {
@@ -268,7 +340,6 @@
      "definitionFit": "A wide curving bay is the sea's 'bite' into the coast, and the word sounds like that bite."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Mouthful"
@@ -311,7 +382,6 @@
      "definitionFit": "Treating the Scottish author's surname as an adjective, its comparative is a fence or obstacle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "like"
@@ -354,7 +424,6 @@
      "definitionFit": "The Welsh rebel Owain Glyndwr appears in Shakespeare under the anglicised name and speaks that line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -395,7 +464,6 @@
      "definitionFit": "A bull throws people with its horns; the dilemma's horns could do likewise."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dilemma"
@@ -438,7 +506,6 @@
      "definitionFit": "Small brooks are watery, and a beck is also a summoning gesture, a sign."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "signs"
     }
@@ -480,7 +547,6 @@
      "definitionFit": "The overburdened mare would have longed to be without anyone on her back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd",
      "misdirectedWord": "verdict"
@@ -536,7 +602,6 @@
      "definitionFit": "Hasdrubal led Carthage's armies in the Punic Wars, so he was a military commander."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -577,7 +642,6 @@
      "definitionFit": "The combining form refers to India, as in the Indo-European family of tongues."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "lent"
@@ -620,7 +684,6 @@
      "definitionFit": "Regulars at the London Proms concerts are known by the name for a person taking a stroll."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -661,7 +724,6 @@
      "definitionFit": "Leaf mould is loamy soil, and a mould is a cast that shapes things."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Formative"
     }
@@ -703,7 +765,6 @@
      "definitionFit": "Unschooled means lacking instruction, and track with no trains is literally train-less."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "strike"
@@ -752,7 +813,6 @@
      "definitionFit": "The idiom means upper-class or excellent; here the leading draughtsman in the room."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Best"
@@ -801,7 +861,6 @@
      "definitionFit": "Mail riders changed to fresh mounts kept at coaching inns along the post roads."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "trouble"
@@ -844,7 +903,6 @@
      "definitionFit": "To enchant someone is to entrance them, and doorways are entrances, admitting people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "admissions"
@@ -860,14 +918,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "A Moor so' in' love -",
+    "text": "A Moor so in love",
     "enumeration": "7"
    },
    "solution": "AMOROSO",
-   "annotationWithheld": {
-    "why": "'A Moor so in love' (7): A MOOR SO rearranged gives AMOROSO, defined by 'in love', but no word signals the anagram.",
-    "clue": "A Moor so' in' love -",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in love",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A Moor so",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone like Othello has lost his heart.",
+     "walkthrough": "'A Moor so in love' brings Othello to mind, but the Moor is there only for letters. The answer is an Italian word, also met as a marking on musical scores.",
+     "definitionFit": "The Italian adjective describes someone amorous or tender, as a person smitten with another is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Moor"
+    }
    }
   },
   {
@@ -906,7 +986,6 @@
      "definitionFit": "The women's quarters of an Eastern household, home to a man's several wives."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "husbandry"
@@ -950,7 +1029,6 @@
      "definitionFit": "To live somewhere is to reside, and wet washing is pegged on a line outdoors."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Dwell"
     }
@@ -992,7 +1070,6 @@
      "definitionFit": "The 1820 plotters were arrested in a Marylebone street bearing the Roman statesman's name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1046,7 +1123,6 @@
      "definitionFit": "Wagner's opera hero arrives in a boat drawn by a swan and is known as the Swan Knight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1082,7 +1158,6 @@
      "definitionFit": "Lying flat is being recumbent, and lying is also telling untruths."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Prone"
     }
@@ -1141,7 +1216,6 @@
      "definitionFit": "The composer of The Firebird had this Russian given name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1182,7 +1256,6 @@
      "definitionFit": "The Venetian boatman is a foreigner to English eyes, and he propels a craft."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "craft"
@@ -1231,7 +1304,6 @@
      "definitionFit": "To pick one course is to choose it, the past form matching 'chose'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1272,7 +1344,6 @@
      "definitionFit": "Wireless broadcasting rides on electromagnetic waves, a kind of ray."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "active"
@@ -1317,7 +1388,6 @@
      "definitionFit": "Ursa Major is the constellation's Latin name, and a large bear speculator drags share prices down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "buoyancy"
