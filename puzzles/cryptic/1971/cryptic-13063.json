@@ -18,13 +18,38 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "29 entries, 56 crossings, 0 conflicts, 12-across left blank (its definition is mid-clue)",
-  "partial": [
-   "12-across"
-  ]
+  "check": "29 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "MISERE",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "LAWN",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "STAFF",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "DUDS",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "DRAFT",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -670,10 +695,56 @@
     "text": "Has fruit and port — goes without nothing.",
     "enumeration": "7"
    },
-   "annotationWithheld": {
-    "why": "Clue as held and as the scan prints it: 'Has fruit and port—goes without nothing'. The opening word 'Has' has no job in any parse found, which leaves the definition 'fruit' in mid-clue.",
-    "clue": "Has fruit and port — goes without nothing.",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "ORANGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "port",
+       "at": 14,
+       "gives": "ORAN",
+       "note": "Oran is a port on the coast of Algeria"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 26,
+         "note": "without means lacking, so something is taken away from the letters beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "goes",
+         "at": 21
+        },
+        {
+         "words": "nothing",
+         "at": 34,
+         "gives": "O",
+         "note": "nothing is zero, written as the figure that looks like a letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with fruit and a glass of port to enjoy manages to go short of nothing.",
+     "walkthrough": "'Port' looks like the drink served with fruit, but it is a harbour in Algeria. The definition sits in mid-clue: 'Has' only introduces it, saying what the answer contains.",
+     "definitionFit": "'Fruit' can be a collective word for several items, and these are round citrus ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
