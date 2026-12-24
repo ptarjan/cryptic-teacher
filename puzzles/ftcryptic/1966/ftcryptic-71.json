@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "STOMACHER",
    "2-down": "SOBS",
@@ -45,8 +45,43 @@
    "27-across": "MASSAGE",
    "28-across": "INAFLAP",
    "29-across": "ORANGEMAN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "STAYS",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SEAT",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LARKS",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ROGER",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "LEAR",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BARB",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +94,31 @@
    "clue": {
     "text": "Remains to support our grandmothers",
     "enumeration": "5"
+   },
+   "solution": "STAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remains",
+      "at": 0,
+      "meaning": "continues in the same place, as a verb"
+     },
+     {
+      "text": "support our grandmothers",
+      "at": 11,
+      "meaning": "a boned corset, the stiff undergarment that women of earlier generations wore"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is left behind to look after our elderly relatives.",
+     "walkthrough": "'Remains' looks like a noun for leftovers, and 'support' like care or money; the support is worn under a dress.",
+     "definitionFit": "One sense is lingering in a place; the other is an old-fashioned laced corset."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -73,7 +133,58 @@
     "text": "It keeps one's chest covered when most upset over a nagging tooth",
     "enumeration": "9"
    },
-   "solution": "STOMACHER"
+   "solution": "STOMACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It keeps one's chest covered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 45,
+       "note": "in a down answer, over means one piece stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 39,
+         "note": "upset means disturbed or knocked over, so the letters it points at are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "most",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "a nagging tooth",
+       "at": 50,
+       "gives": "ACHER",
+       "note": "a tooth that nags with pain can be called an acher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment keeps a toothache sufferer warm while they are in distress.",
+     "walkthrough": "'Most upset over' reads as one phrase about misery. 'Acher' is a coinage: the tooth is the thing that aches.",
+     "definitionFit": "A stiff, decorated panel once worn over the front of the body under a bodice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +198,33 @@
     "text": "Emitted by the Walrus as he sorted out those of the largest size",
     "enumeration": "4"
    },
-   "solution": "SOBS"
+   "solution": "SOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emitted by the Walrus as he sorted out those of the largest size",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Emitted by the Walrus as he sorted out those of the largest size",
+       "at": 0,
+       "note": "in Lewis Carroll's poem The Walrus and the Carpenter, the Walrus weeps as he picks the biggest oysters to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large sea animal makes noises while grading its catch.",
+     "walkthrough": "The clue quotes Lewis Carroll: 'With sobs and tears he sorted out / Those of the largest size.' They are oysters, about to be eaten.",
+     "definitionFit": "Carroll's Walrus weeps noisily over the oysters while choosing the biggest ones."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +238,42 @@
     "text": "Get a seat in front before someone else takes it",
     "enumeration": "9"
    },
-   "solution": "FORESTALL"
+   "solution": "FORESTALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get a seat in front before someone else takes it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in front",
+       "at": 11,
+       "gives": "FORE",
+       "note": "fore means at or towards the front, as in the fore part of a ship"
+      },
+      {
+       "words": "seat",
+       "at": 6,
+       "gives": "STALL",
+       "note": "a stall is a seat near the stage in a British theatre"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone hurries into a theatre to grab a good place near the stage.",
+     "walkthrough": "The whole clue is both the wordplay and an instance of the meaning: taking the place first thwarts the rival.",
+     "definitionFit": "To act first and so thwart a rival, as the quick theatregoer does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +287,33 @@
     "text": "Orlando was in the poem",
     "enumeration": "7"
    },
-   "solution": "FURIOSO"
+   "solution": "FURIOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orlando was in the poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orlando was in the poem",
+       "at": 0,
+       "note": "Ariosto's Italian epic about this knight has a title made of his name and an adjective meaning mad with rage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character called Orlando appears in some verses.",
+     "walkthrough": "The poem is Ariosto's 'Orlando Furioso', an Italian epic of 1516-32. The clue asks for the word that describes him in its title.",
+     "definitionFit": "Ariosto's epic calls its hero by this Italian adjective, meaning raging or frenzied."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +327,42 @@
     "text": "In the matter of illwill, a short rest is beneficial",
     "enumeration": "7"
    },
-   "solution": "RESPITE"
+   "solution": "RESPITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a short rest is beneficial",
+      "at": 26,
+      "note": "the clue makes a statement; what is wanted is the noun for that kind of break"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In the matter of",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means concerning, as in the heading of a letter"
+      },
+      {
+       "words": "illwill",
+       "at": 17,
+       "gives": "SPITE",
+       "note": "spite is malice or ill will"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When feelings turn sour, a brief break does everyone good.",
+     "walkthrough": "The advice reads as one smooth sentence, but its opening phrase is only business shorthand for 'about'.",
+     "definitionFit": "A brief break from something unpleasant, which brings welcome relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,6 +375,34 @@
    "clue": {
     "text": "Something to offer a lady",
     "enumeration": "4"
+   },
+   "solution": "SEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to offer a lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something to offer a lady",
+       "at": 0,
+       "note": "the old courtesy of a man standing up on a crowded bus or train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor wonders what present would please a woman.",
+     "walkthrough": "The offer sounds like a gift or a proposal; it is the old-fashioned courtesy shown on a crowded bus.",
+     "definitionFit": "By old-fashioned manners, a man on a crowded bus would stand and give his place up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offer"
+    }
    }
   },
   {
@@ -155,6 +416,30 @@
    "clue": {
     "text": "Frolics for early-risers",
     "enumeration": "5"
+   },
+   "solution": "LARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frolics",
+      "at": 0,
+      "meaning": "bits of fun or mischief, as in doing something for a prank"
+     },
+     {
+      "text": "early-risers",
+      "at": 12,
+      "meaning": "birds proverbially up at dawn"
+     }
+    ],
+    "explanation": {
+     "surface": "People who get up at dawn have some fun.",
+     "walkthrough": "The second half leans on the saying 'up with the lark', used of people who rise at dawn.",
+     "definitionFit": "Pieces of playful mischief, and birds known for singing at daybreak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "early-risers"
+    }
    }
   },
   {
@@ -169,7 +454,33 @@
     "text": "It was night in the lonesome -of my most immemorial year\" (Poe)",
     "enumeration": "7"
    },
-   "solution": "OCTOBER"
+   "solution": "OCTOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was night in the lonesome -of my most immemorial year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was night in the lonesome -of my most immemorial year",
+       "at": 0,
+       "note": "a quotation with one word left out at the dash: Edgar Allan Poe's poem Ulalume names a time of year there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet recalls a lonely night in a year beyond memory.",
+     "walkthrough": "This is a test of quotation, not wordplay: the line is from Poe's 'Ulalume', and the gap wants an autumn month.",
+     "definitionFit": "Poe's line in 'Ulalume' names this autumn month where the clue leaves its gap."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +494,34 @@
     "text": "Sion the goal for these divines",
     "enumeration": "11"
    },
-   "solution": "THEOLOGIANS"
+   "solution": "THEOLOGIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these divines",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sion the goal",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these letters are simply rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holy men are striving to reach the promised land.",
+     "walkthrough": "No word tells you to rearrange 'Sion the goal'; the letter count and the aptness of the phrase give it away. 'Divines' is a noun here.",
+     "definitionFit": "Divines, as a noun, are clergymen or scholars of religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divines"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +535,30 @@
     "text": "Clumsy scullery-maid is still a charmer",
     "enumeration": "7"
    },
-   "solution": "SMASHER"
+   "solution": "SMASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clumsy scullery-maid",
+      "at": 0,
+      "meaning": "a kitchen servant who keeps breaking the crockery"
+     },
+     {
+      "text": "still a charmer",
+      "at": 24,
+      "meaning": "British slang for a very attractive person"
+     }
+    ],
+    "explanation": {
+     "surface": "A kitchen servant is all thumbs, yet remains delightful.",
+     "walkthrough": "The first half takes the word literally, as one who breaks plates; the second is dated British slang for a very attractive person.",
+     "definitionFit": "One who breaks the dishes, and in British slang a very attractive person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +578,34 @@
      }
     ]
    },
-   "solution": "HORSEPISTOL"
+   "solution": "HORSEPISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One was doubtless carried by Black Bess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One was doubtless carried by Black Bess",
+       "at": 0,
+       "note": "Black Bess was the mare of the highwayman Dick Turpin, so think what weapon a mounted robber kept at the saddle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Bess must have had something with her.",
+     "walkthrough": "Black Bess was the legendary mare of Dick Turpin, the English highwayman. The rider is the first thought, but it is his weapon.",
+     "definitionFit": "A large firearm kept in a holster at the saddle, as a mounted highwayman would."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 11,
@@ -231,7 +619,41 @@
     "text": "His lace is torn but he seems smart enough",
     "enumeration": "4"
    },
-   "solution": "ALEC"
+   "solution": "ALEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he seems smart enough",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is torn",
+       "at": 9,
+       "note": "something torn is ripped apart, so the letters it points at are pulled out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lace",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's fine trimmings are ripped, yet he still looks well dressed.",
+     "walkthrough": "'Smart' suggests neat clothes; here it points to the phrase 'smart alec', a know-all.",
+     "definitionFit": "The phrase 'smart alec', a know-all, attaches this man's name to cleverness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,7 +667,35 @@
     "text": "Financially sound, though one's assets may be the opposite",
     "enumeration": "5"
    },
-   "solution": "SOLID"
+   "solution": "SOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financially sound, though one's assets may be the opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Financially sound, though one's assets may be the opposite",
+       "at": 0,
+       "note": "assets easily turned into cash are called liquid, and the opposite of that also describes a dependable business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is in good financial health while their holdings look shaky.",
+     "walkthrough": "'The opposite' seems to mean unsound; it is the opposite in physics, since readily cashed assets are 'liquid'.",
+     "definitionFit": "A dependable, creditworthy firm has this quality, even when its assets are liquid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,6 +708,46 @@
    "clue": {
     "text": "Land-measures, blinding to the Ram?",
     "enumeration": "4"
+   },
+   "solution": "ARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land-measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "blinding to",
+       "at": 15,
+       "note": "blinding robs a creature of its eye, and 'eye' sounds like the letter I, so an I is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Ram",
+       "at": 27,
+       "gives": "ARIES",
+       "note": "Aries is the sign of the zodiac shown as a ram"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surveying the fields is dazzling to a male sheep.",
+     "walkthrough": "'Blinding' is a pun on losing an eye, the letter I. The capital in 'Ram' points to the zodiac.",
+     "definitionFit": "Metric units of land, each a hundred square metres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blinding"
+    }
    }
   },
   {
@@ -272,7 +762,35 @@
     "text": "There is great interest in this",
     "enumeration": "5"
    },
-   "solution": "USURY"
+   "solution": "USURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is great interest in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is great interest in this",
+       "at": 0,
+       "note": "interest is also what a lender charges, and here the rate is excessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A subject is attracting a lot of attention.",
+     "walkthrough": "The interest is a charge on a loan, not curiosity.",
+     "definitionFit": "Lending money at an exorbitant rate, so the interest is great indeed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +804,42 @@
     "text": "Irishman aboard, in gaiters!",
     "enumeration": "5"
    },
-   "solution": "SPATS"
+   "solution": "SPATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaiters",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 9,
+       "gives": "SS",
+       "note": "aboard means in a steamship, SS, so the other piece goes inside those letters; so it means in SS"
+      },
+      {
+       "words": "Irishman",
+       "at": 0,
+       "gives": "PAT",
+       "note": "Pat is a stock name for an Irishman, short for Patrick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irishman gets on a ship in odd legwear.",
+     "walkthrough": "SS stands for steamship, as before a ship's name.",
+     "definitionFit": "Short cloth gaiters covering the ankle and the top of the shoe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "aboard"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +853,42 @@
     "text": "The cleaner's weight is divine",
     "enumeration": "9"
    },
-   "solution": "HOLYSTONE"
+   "solution": "HOLYSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cleaner's",
+      "at": 0,
+      "note": "the clue gives a possessive; what is wanted is the thing a cleaner uses"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "divine",
+       "at": 24,
+       "gives": "HOLY",
+       "note": "holy means sacred or divine"
+      },
+      {
+       "words": "weight",
+       "at": 14,
+       "gives": "STONE",
+       "note": "a stone is a British unit of body weight, fourteen pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admires the perfect figure of the person who does the cleaning.",
+     "walkthrough": "The cleaner here is a sailor scrubbing a wooden deck. The setter's possessive has to be read as 'the cleaner's tool'.",
+     "definitionFit": "A soft sandstone block that sailors used for scouring wooden decks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +902,43 @@
     "text": "Demands added, do we hear, to the bus-conductor's?",
     "enumeration": "5"
    },
-   "solution": "PLEAS"
+   "solution": "PLEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PLEAS",
+     "indicators": [
+      {
+       "text": "added, do we hear,",
+       "at": 8,
+       "note": "do we hear asks us to go by the ear, so what is added is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to the bus-conductor's",
+       "at": 27,
+       "gives": "PLEASE",
+       "note": "the conductor on a British bus called 'Fares, please!', so please is the word joined to that demand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extra claims are apparently being put to the man collecting bus fares.",
+     "walkthrough": "The bus-conductor's demand was 'Fares, please!', the call for money on British buses; the clue wants the polite word tacked on.",
+     "definitionFit": "Both are earnest requests or appeals, made in the plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +958,35 @@
      }
     ]
    },
-   "solution": "SAFETYPIN"
+   "solution": "SAFETYPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will not be surprising if you cannot see the point of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It will not be surprising if you cannot see the point of this",
+       "at": 0,
+       "note": "the point is a sharp one, tucked under a guard when the fastener is closed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody would blame you for finding this thing meaningless.",
+     "walkthrough": "'See the point' reads as understanding a purpose; it is meant literally, of a sharp tip that is covered.",
+     "definitionFit": "A fastener whose sharp tip is hidden beneath a guard when it is closed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1000,34 @@
     "text": "Knight of the dance",
     "enumeration": "5"
    },
-   "solution": "ROGER"
+   "solution": "ROGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight of the dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knight of the dance",
+       "at": 0,
+       "note": "a knight is addressed as Sir, and an English country dance is named after a Sir with the surname de Coverley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman is famed for his skill on the ballroom floor.",
+     "walkthrough": "The dance is the 'Sir Roger de Coverley', an old English country dance; the clue wants the knight's first name.",
+     "definitionFit": "Sir Roger de Coverley is a traditional English country dance named as if after a knight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knight"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1047,35 @@
      }
     ]
    },
-   "solution": "STOPTHIEF"
+   "solution": "STOPTHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A command that the offender is unlikely to obey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A command that the offender is unlikely to obey",
+       "at": 0,
+       "note": "the cry raised by a victim or passer-by as a robber runs off, which only makes the robber run faster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn criminal refuses to do as he is told.",
+     "walkthrough": "'Command' suggests a police or court order, but it is a shout in the street after someone who is running away.",
+     "definitionFit": "The traditional shout after a fleeing robber, who naturally keeps running."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "command"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1089,35 @@
     "text": "Radiation that confers visibility on particles",
     "enumeration": "7"
    },
-   "solution": "SUNBEAM"
+   "solution": "SUNBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Radiation that confers visibility on particles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Radiation that confers visibility on particles",
+       "at": 0,
+       "note": "the particles are specks of dust, seen dancing in the light that comes through a window"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Physicists use a special ray to detect subatomic matter.",
+     "walkthrough": "It sounds like laboratory physics, but the radiation is daylight and the particles are dust motes.",
+     "definitionFit": "Daylight streaming through a window shows up the dust floating in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "particles"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1131,36 @@
     "text": "Owing, perhaps, is a statement of one's views",
     "enumeration": "7"
    },
-   "solution": "OPINION"
+   "solution": "OPINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a statement of one's views",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O PINION",
+     "parts": [
+      {
+       "words": "Owing, perhaps",
+       "at": 0,
+       "note": "split the first word after its opening letter and it says 'O wing'; perhaps marks this as a playful reading, and a wing has another name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being in debt may say something about what a person believes.",
+     "walkthrough": "'Owing' has nothing to do with debt: cut it as 'O' and 'wing', then swap the wing for another word for one.",
+     "definitionFit": "A belief or judgement that somebody puts into words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Owing"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,6 +1173,35 @@
    "clue": {
     "text": "Early Limerick artist",
     "enumeration": "4"
+   },
+   "solution": "LEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early Limerick artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early Limerick artist",
+       "at": 0,
+       "note": "Limerick is the five-line comic verse as well as the Irish city, and this Victorian wrote and illustrated many"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter worked long ago in a city in the west of Ireland.",
+     "walkthrough": "'Limerick' wants to be the Irish city; it is the verse form, and the capital letter is a disguise.",
+     "definitionFit": "Edward Lear popularised the comic verse form in the nineteenth century and was also a painter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Limerick"
+    }
    }
   },
   {
@@ -423,7 +1216,49 @@
     "text": "Hell! there's nothing under my leg!",
     "enumeration": "5"
    },
-   "solution": "LIMBO"
+   "solution": "LIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 22,
+       "note": "in a down answer, under means one piece stands below the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my leg",
+       "at": 28,
+       "gives": "LIMB",
+       "note": "a leg is a limb"
+      },
+      {
+       "words": "nothing",
+       "at": 14,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cries out as the ground gives way beneath their foot.",
+     "walkthrough": "'Hell!' reads as a cry of alarm, but it is a place. Strictly, the region wanted lies on the border of Hell.",
+     "definitionFit": "In Christian tradition, a region on the edge of the underworld for unbaptised souls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Hell"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1272,40 @@
     "text": "Grotesque to have a worker in charge",
     "enumeration": "5"
    },
-   "solution": "ANTIC"
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grotesque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a worker",
+       "at": 18,
+       "gives": "ANT",
+       "note": "an ant is a worker, most of a colony being workers"
+      },
+      {
+       "words": "in charge",
+       "at": 27,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is absurd to put an ordinary employee at the head of things.",
+     "walkthrough": "The adjective is old-fashioned: it once described fantastically odd figures or behaviour.",
+     "definitionFit": "An old adjective for something bizarre or fantastically odd, as in Hamlet's 'antic disposition'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1319,32 @@
     "text": "Deletion countermanded",
     "enumeration": "4"
    },
-   "solution": "STET"
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deletion countermanded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deletion countermanded",
+       "at": 0,
+       "note": "a proofreader who has crossed something out by mistake writes a Latin word beside it to cancel the cut"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is a proofreader's mark, Latin for 'let it stand'.",
+     "definitionFit": "A proofreader's instruction, Latin for 'let it stand', that cancels a crossing-out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -464,6 +1357,41 @@
    "clue": {
     "text": "Explosive denigration of the graduate",
     "enumeration": "4"
+   },
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "graduate",
+       "at": 29,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, so a graduate"
+      },
+      {
+       "words": "denigration",
+       "at": 10,
+       "gives": "NG",
+       "note": "NG is the abbreviation for no good, a dismissive verdict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone launches a furious verbal attack on a person with a degree.",
+     "walkthrough": "The verdict on the graduate is 'no good', shortened to its initials.",
+     "definitionFit": "The noise that an explosive makes when it goes off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Explosive"
+    }
    }
   },
   {
@@ -477,6 +1405,31 @@
    "clue": {
     "text": "There is one point about this horse; it is difficult to get it to come out",
     "enumeration": "4"
+   },
+   "solution": "BARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is one point about this horse",
+      "at": 0,
+      "meaning": "a breed of horse from North Africa, whose name is also a sharp point"
+     },
+     {
+      "text": "it is difficult to get it to come out",
+      "at": 37,
+      "meaning": "the backward-facing spike of a fish-hook or arrow, made so that it will not pull free"
+     }
+    ],
+    "explanation": {
+     "surface": "A stubborn animal with one good quality refuses to leave its stable.",
+     "walkthrough": "'Point' suggests a merit and 'come out' suggests leaving a stable; the second half is about a hook stuck in flesh.",
+     "definitionFit": "A North African breed of horse, and the backward spike that keeps a hook lodged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -491,7 +1444,48 @@
     "text": "Learned man takes in a fool and finds it chafing",
     "enumeration": "7"
    },
-   "solution": "MASSAGE"
+   "solution": "MASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chafing",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 12,
+       "note": "to take something in is to admit it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learned man",
+       "at": 0,
+       "gives": "MAGE",
+       "note": "a mage is a wise man or magician"
+      },
+      {
+       "words": "a fool",
+       "at": 21,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar gives a simpleton a home and is soon irritated by the arrangement.",
+     "walkthrough": "'Takes in' suggests giving lodging or deceiving, and 'chafing' suggests irritation; it is rubbing in the physical sense.",
+     "definitionFit": "Both name the rubbing of the body, chafing being rubbing to warm the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chafing"
+    }
+   }
   },
   {
    "number": 28,
@@ -515,7 +1509,35 @@
      }
     ]
    },
-   "solution": "INAFLAP"
+   "solution": "INAFLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flier is evidently agitated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A flier is evidently agitated",
+       "at": 0,
+       "note": "a bird or aircraft depends on its wings or wing parts, and an idiom for being flustered draws on the same movement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot or airline passenger is showing signs of nerves.",
+     "walkthrough": "The colloquial phrase for being flustered is taken literally of a creature beating its wings.",
+     "definitionFit": "A colloquial phrase for being flustered, apt for a bird beating its wings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 29,
@@ -535,7 +1557,35 @@
      }
     ]
    },
-   "solution": "ORANGEMAN"
+   "solution": "ORANGEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protestant counterpart of Nell Gwynn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protestant counterpart of Nell Gwynn",
+       "at": 0,
+       "note": "Nell Gwynn, mistress of Charles II, first sold fruit in a London theatre; turn her job title from female to male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious reformer is likened to a king's famous mistress.",
+     "walkthrough": "Nell Gwynn sold oranges at a London theatre before she became Charles II's mistress. The male version of 'orange-girl' names a member of a Northern Irish Protestant order.",
+     "definitionFit": "A member of the Protestant Orange Order in Ireland, and by the pun a male orange-seller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "counterpart"
+    }
+   }
   },
   {
    "number": 30,
@@ -548,6 +1598,39 @@
    "clue": {
     "text": "Jonson in the bight",
     "enumeration": "5"
+   },
+   "solution": "BENIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bight",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jonson",
+       "at": 0,
+       "gives": "BEN",
+       "note": "Ben Jonson was an English playwright, a contemporary of Shakespeare"
+      },
+      {
+       "words": "in",
+       "at": 7,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright has gone for a swim in the bay.",
+     "walkthrough": "A bight is a wide bay; this one lies off West Africa.",
+     "definitionFit": "The Bight of Benin is a wide bay on the West African coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
