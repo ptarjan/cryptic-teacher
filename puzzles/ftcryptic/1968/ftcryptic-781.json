@@ -15,8 +15,77 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "RUMPUS",
+   "1-down": "RECHARGE",
+   "2-down": "MISCHANCE",
+   "4-across": "OBSTACLE",
+   "5-down": "BACHELOR",
+   "6-down": "TURTLESOUP",
+   "8-down": "EVENTS",
+   "9-down": "ADAMS",
+   "10-across": "CASTLED",
+   "12-across": "ACHE",
+   "14-down": "BELLADONNA",
+   "15-across": "GINGER",
+   "16-across": "CORSAIR",
+   "17-down": "INNKEEPER",
+   "18-down": "TREATISE",
+   "20-across": "DECLARE",
+   "21-across": "RUNNER",
+   "22-down": "AFFECT",
+   "25-down": "INFER",
+   "26-across": "PERM",
+   "27-down": "TALC",
+   "28-across": "EFFENDI",
+   "29-across": "SCALPEL",
+   "30-across": "TURBANED"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "UGLY",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CLING",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "AMBERLIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TREMBLER",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "POSSE",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "FRIEDBACON",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "SCORER",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +99,68 @@
     "text": "Put spirit before a Manx cat, what a disturbance!",
     "enumeration": "6"
    },
-   "solution": "RUMPUS"
+   "solution": "RUMPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a disturbance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells you to set one piece down next to another"
+      },
+      {
+       "text": "before",
+       "at": 11,
+       "note": "before says which of two pieces stands first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spirit",
+       "at": 4,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Manx",
+         "at": 20,
+         "note": "Manx cats from the Isle of Man are born without tails, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 25,
+         "gives": "PUSS",
+         "note": "puss is a pet name for a cat"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone upsets a tailless cat by setting a drink in front of it.",
+     "walkthrough": "The Manx breed comes from the Isle of Man and is known for having no tail, so crosswords use it to mean a word that has lost its end.",
+     "definitionFit": "Both mean a noisy commotion or uproar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +174,30 @@
     "text": "Restore the juice and write a fresh bill",
     "enumeration": "8"
    },
-   "solution": "RECHARGE"
+   "solution": "RECHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restore the juice",
+      "at": 0,
+      "meaning": "juice is slang for electricity, so this is to put power back into a battery"
+     },
+     {
+      "text": "write a fresh bill",
+      "at": 22,
+      "meaning": "to bill someone a second time is to ask for payment anew"
+     }
+    ],
+    "explanation": {
+     "surface": "A waiter brings back a customer's drink and makes out a new bill.",
+     "walkthrough": "'Juice' suggests a drink on a restaurant bill, but it is slang for electric current.",
+     "definitionFit": "One is to fill a battery with electricity; the other is to demand payment once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "juice"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +208,59 @@
    },
    "length": 9,
    "clue": {
-    "text": "Lady Luck? Not quite, just th opposite!",
+    "text": "Lady Luck? Not quite, just the opposite!",
     "enumeration": "9"
    },
-   "solution": "MISCHANCE"
+   "solution": "MISCHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the opposite",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 11,
+         "note": "not quite says a word is left incomplete, stopping one letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lady",
+         "at": 0,
+         "gives": "MISS",
+         "note": "Miss is a title for a lady"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "Luck",
+       "at": 5,
+       "gives": "CHANCE",
+       "note": "luck and chance both mean fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether fortune is smiling and is told it is quite the reverse.",
+     "walkthrough": "The definition leans on the start of the clue: it is the opposite of Lady Luck, the figure who stands for good fortune.",
+     "definitionFit": "It means bad fortune, the reverse of what Lady Luck should bring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lady"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,6 +273,34 @@
    "clue": {
     "text": "This customer is dangerous",
     "enumeration": "4"
+   },
+   "solution": "UGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This customer is dangerous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This customer is dangerous",
+       "at": 0,
+       "note": "customer is used here as in 'an awkward customer', a person to deal with; find the word for a threatening one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper is warned about someone who has come in.",
+     "walkthrough": "Nobody is shopping: 'customer' is an informal word for a person, and the answer is the adjective that goes before it in a set phrase.",
+     "definitionFit": "Put before 'customer', this adjective makes the idiom for a person likely to turn violent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "customer"
+    }
    }
   },
   {
@@ -85,7 +315,40 @@
     "text": "The obstruction may be costable",
     "enumeration": "8"
    },
-   "solution": "OBSTACLE"
+   "solution": "OBSTACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The obstruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 16,
+       "note": "may be says these letters could turn out as something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "costable",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is in the way, and somebody might work out what it costs.",
+     "walkthrough": "'Costable' looks like a remark about price, but it is there only for its letters.",
+     "definitionFit": "Each is a thing that blocks the way, such as a barrier or hurdle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "costable"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +362,31 @@
     "text": "He is in some degree single",
     "enumeration": "8"
    },
-   "solution": "BACHELOR"
+   "solution": "BACHELOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is in some degree",
+      "at": 0,
+      "meaning": "the holder of a first university degree, the B in BA"
+     },
+     {
+      "text": "single",
+      "at": 21,
+      "meaning": "a man who has not married"
+     }
+    ],
+    "explanation": {
+     "surface": "A man is, to a certain extent, unattached.",
+     "walkthrough": "'In some degree' reads as 'partly', but the degree is a university one, such as a BA.",
+     "definitionFit": "One is a graduate in arts or science; the other is an unmarried man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 6,
@@ -119,7 +406,34 @@
      }
     ]
    },
-   "solution": "TURTLESOUP"
+   "solution": "TURTLESOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" And I waved the — enthusiastically round me \" (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" And I waved the — enthusiastically round me \" (Gilbert)",
+       "at": 0,
+       "note": "a quotation with its words left out: the dash stands for a rich dish, in a comic poem by W. S. Gilbert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in high spirits waves something about his head.",
+     "walkthrough": "The line is from 'Ferdinando and Elvira', one of the Bab Ballads by W. S. Gilbert, who wrote the words for the Savoy operas with Sullivan.",
+     "definitionFit": "This rich dish, once a banquet delicacy, fills the gap in Gilbert's comic verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 7,
@@ -132,6 +446,31 @@
    "clue": {
     "text": "The sort of peach to stick to",
     "enumeration": "5"
+   },
+   "solution": "CLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of peach",
+      "at": 0,
+      "meaning": "a type of peach whose flesh holds fast to the stone"
+     },
+     {
+      "text": "stick to",
+      "at": 21,
+      "meaning": "to hold fast to something"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody recommends one variety of peach and no other.",
+     "walkthrough": "'Stick to' reads as advice to keep buying the same fruit; here it is meant physically. The opposite kind of peach is a freestone.",
+     "definitionFit": "One is a fruit whose flesh does not come away from its stone; the other means to hold on tightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -146,7 +485,34 @@
     "text": "They happen in a sports-meeting",
     "enumeration": "6"
    },
-   "solution": "EVENTS"
+   "solution": "EVENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They happen in a sports-meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They happen in a sports-meeting",
+       "at": 0,
+       "note": "the races, jumps and throws on the programme are called this, and the word also covers anything that takes place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things keep taking place while athletes are gathered together.",
+     "walkthrough": "The word has a general sense, things that happen, and an athletic one, the separate contests; the clue runs the two together.",
+     "definitionFit": "Contests such as the high jump are called this, as are occurrences in general."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "happen"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +526,35 @@
     "text": "This ale is water",
     "enumeration": "5"
    },
-   "solution": "ADAMS"
+   "solution": "ADAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ale is water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This ale is water",
+       "at": 0,
+       "note": "an old joking name for water calls it the ale of the first man, who had nothing else to drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker complains that the beer is far too weak.",
+     "walkthrough": "It looks like a complaint about weak beer. The answer is a possessive that goes before 'ale' in an old phrase for water.",
+     "definitionFit": "The first man in the Bible had only water to drink, so his 'ale' is a nickname for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ale"
+    }
+   }
   },
   {
    "number": 10,
@@ -174,7 +568,41 @@
     "text": "Moved to protect the King, the players went ahead",
     "enumeration": "7"
    },
-   "solution": "CASTLED"
+   "solution": "CASTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moved to protect the King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the players",
+       "at": 27,
+       "gives": "CAST",
+       "note": "the players in a theatre company are its cast"
+      },
+      {
+       "words": "went ahead",
+       "at": 39,
+       "gives": "LED",
+       "note": "to have gone ahead is to have led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loyal troops step forward to shield their monarch.",
+     "walkthrough": "The King is a chess piece and the players are actors, though chess has players too. In this move the king goes two squares towards a rook, which crosses to its other side.",
+     "definitionFit": "In chess, this special move with a rook tucks the monarch away in safety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,6 +615,49 @@
    "clue": {
     "text": "Red claims the ownership of the vehicle",
     "enumeration": "7"
+   },
+   "solution": "CARMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 25,
+       "note": "of ties the claim to the thing claimed, so the two pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vehicle",
+       "at": 28,
+       "gives": "CAR",
+       "note": "a car is an everyday vehicle"
+      },
+      {
+       "words": "claims the ownership",
+       "at": 4,
+       "gives": "MINE",
+       "note": "someone who claims to own a thing says 'mine'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Communist insists that the motor belongs to him.",
+     "walkthrough": "'Red' looks like a Communist, who ought not to believe in private property; it is only a colour.",
+     "definitionFit": "It is a deep crimson shade, so the colour word covers it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Red"
+    }
    }
   },
   {
@@ -201,7 +672,39 @@
     "text": "A pain in the heart of Rachel",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in the heart of",
+       "at": 7,
+       "note": "in the heart of means the letters lie in the middle of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rachel",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Rachel is suffering from heartbreak.",
+     "definitionFit": "It is a dull, lasting hurt, as in a tooth or a head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 13,
@@ -220,6 +723,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AMBERLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives the signal to get ready to move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives the signal to get ready to move",
+       "at": 0,
+       "note": "think of a driver waiting at a road junction, and what shows just before the green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in charge tells everybody to prepare to set off.",
+     "walkthrough": "In Britain traffic signals show red and yellow together just before green, so waiting drivers know they are about to go.",
+     "definitionFit": "On British roads this traffic lamp warns waiting drivers that green is coming next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "signal"
+    }
    }
   },
   {
@@ -234,7 +765,31 @@
     "text": "The fair Italian is deadly on dark night",
     "enumeration": "10"
    },
-   "solution": "BELLADONNA"
+   "solution": "BELLADONNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fair Italian",
+      "at": 0,
+      "meaning": "the Italian words for a beautiful lady"
+     },
+     {
+      "text": "deadly on dark night",
+      "at": 20,
+      "meaning": "points to the poisonous plant called deadly nightshade, night and shade both suggesting darkness"
+     }
+    ],
+    "explanation": {
+     "surface": "A beautiful Italian woman is a killer after nightfall.",
+     "walkthrough": "The poisonous plant is deadly nightshade, and 'dark' hints at the shade. Its other name is Italian for 'beautiful lady', as women used drops of it to widen their pupils.",
+     "definitionFit": "One is Italian for a beautiful lady; the other hints at deadly nightshade, the poisonous plant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +806,33 @@
      "(Tw."
     ]
    },
-   "solution": "GINGER"
+   "solution": "GINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Yes, by Saint Anne, and — shall be hot i' the mouth too\" (Tw. N.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Yes, by Saint Anne, and — shall be hot i' the mouth too\" (Tw. N.)",
+       "at": 0,
+       "note": "a quotation with one word left out: the dash stands for a hot spice, and Tw. N. is Shakespeare's play Twelfth Night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in Shakespeare swears by a saint that something will burn the tongue.",
+     "walkthrough": "Feste the clown says it to Malvolio, just after Sir Toby's line about cakes and ale. The spice was used to flavour ale.",
+     "definitionFit": "This hot spice is the word missing from Feste's line in Twelfth Night."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +846,43 @@
     "text": "The pirate sounds to have a crude appearance",
     "enumeration": "7"
    },
-   "solution": "CORSAIR"
+   "solution": "CORSAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pirate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CORSAIR",
+     "indicators": [
+      {
+       "text": "sounds to have",
+       "at": 11,
+       "note": "sounds tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a crude appearance",
+       "at": 26,
+       "gives": "COARSEAIR",
+       "note": "crude is coarse, and a person's appearance or manner is their air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buccaneer seems, from what we are told, to look rather rough.",
+     "walkthrough": "'Sounds' reads like 'seems', but it is meant literally.",
+     "definitionFit": "The word was used for the raiders who sailed from the Barbary Coast of North Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +896,35 @@
     "text": "Mine host would appear to be a stay-at-home",
     "enumeration": "9"
    },
-   "solution": "INNKEEPER"
+   "solution": "INNKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mine host would appear to be a stay-at-home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mine host would appear to be a stay-at-home",
+       "at": 0,
+       "note": "mine host is an old phrase for a publican; his job title, heard with one N fewer, suggests a man who keeps indoors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man giving the party does not seem to go out much.",
+     "walkthrough": "'Mine host' is an old-fashioned name for the landlord of a pub. His title sounds as if he keeps in, as a stay-at-home does.",
+     "definitionFit": "He is a pub landlord, and his title sounds like somebody who never goes out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "host"
+    }
+   }
   },
   {
    "number": 18,
@@ -293,7 +938,61 @@
     "text": "In a street in ruins I compose scholarly work",
     "enumeration": "8"
    },
-   "solution": "TREATISE"
+   "solution": "TREATISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scholarly work",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in ruins",
+         "at": 12,
+         "note": "ruins are something broken up, so the letters are thrown out of their order"
+        },
+        {
+         "text": "compose",
+         "at": 23,
+         "note": "to compose is to make something by putting its parts together, so the scattered letters are assembled anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a street",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author writes a learned book amid the rubble of a bombed road.",
+     "walkthrough": "'Compose' seems to have 'scholarly work' as its object, but the last two words stand alone as the definition.",
+     "definitionFit": "It is a long, formal piece of writing on one academic subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compose"
+    }
+   }
   },
   {
    "number": 19,
@@ -306,6 +1005,34 @@
    "clue": {
     "text": "It makes and breaks by oscillation",
     "enumeration": "8"
+   },
+   "solution": "TREMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes and breaks by oscillation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It makes and breaks by oscillation",
+       "at": 0,
+       "note": "make and break are electricians' words for closing and opening a circuit, done here by a part that vibrates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some machine shakes so much that it wrecks whatever it produces.",
+     "walkthrough": "Nothing is built or smashed: what is made and broken is an electrical circuit. The vibrating part in an electric bell works like this.",
+     "definitionFit": "It is a vibrating spring device that opens and closes an electric circuit, as in a bell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaks"
+    }
    }
   },
   {
@@ -320,7 +1047,30 @@
     "text": "Proclaim the innings closed? Well, I am surprised",
     "enumeration": "7"
    },
-   "solution": "DECLARE"
+   "solution": "DECLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proclaim the innings closed",
+      "at": 0,
+      "meaning": "in cricket, a batting captain may choose to end his side's innings early by announcing it"
+     },
+     {
+      "text": "Well, I am surprised",
+      "at": 29,
+      "meaning": "an old-fashioned exclamation: 'Well, I do ...!'"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket captain ends his side's batting, and a spectator is astonished.",
+     "walkthrough": "In cricket a side normally bats until ten players are out, but its captain may stop sooner to leave time to bowl the other team out.",
+     "definitionFit": "One is what a cricket captain does to stop batting; the other is the verb in an old exclamation of astonishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 21,
@@ -334,7 +1084,35 @@
     "text": "Bow Street police officer, having no Z car in those days",
     "enumeration": "6"
    },
-   "solution": "RUNNER"
+   "solution": "RUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bow Street police officer, having no Z car in those days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bow Street police officer, having no Z car in those days",
+       "at": 0,
+       "note": "London's early law officers took their name from Bow Street and from going on foot, with no patrol car to ride in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London policeman of the past has to do his job without a patrol car.",
+     "walkthrough": "Z Cars was a BBC television police drama of the 1960s, named after its patrol cars. The Bow Street force was founded in London in 1749, long before motoring.",
+     "definitionFit": "The nickname belonged to London's eighteenth-century thief-takers, who had to chase on foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "car"
+    }
+   }
   },
   {
    "number": 22,
@@ -348,7 +1126,30 @@
     "text": "Show a pretence of emotion",
     "enumeration": "6"
    },
-   "solution": "AFFECT"
+   "solution": "AFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show a pretence of",
+      "at": 0,
+      "meaning": "to put on a feeling or manner that is not genuine"
+     },
+     {
+      "text": "emotion",
+      "at": 19,
+      "meaning": "a noun used in psychology for feeling or mood"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody pretends to have feelings.",
+     "walkthrough": "The clue reads as one phrase; cut it before 'emotion'. As a psychologists' noun the word is stressed on its first syllable.",
+     "definitionFit": "One is a verb meaning to feign; the other is a psychologist's noun for feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "emotion"
+    }
+   }
   },
   {
    "number": 23,
@@ -361,6 +1162,30 @@
    "clue": {
     "text": "Police force in potential",
     "enumeration": "5"
+   },
+   "solution": "POSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Police force",
+      "at": 0,
+      "meaning": "a band of men called out by a sheriff to help keep the law"
+     },
+     {
+      "text": "in potential",
+      "at": 13,
+      "meaning": "points to a legal Latin phrase, 'in' and this word, for what could exist but does not yet"
+     }
+    ],
+    "explanation": {
+     "surface": "A new constabulary is planned but has not yet been set up.",
+     "walkthrough": "In law, something may exist 'in esse', in actual fact, or only as a possibility; the Latin word for the second also names a sheriff's band.",
+     "definitionFit": "One is a sheriff's band of helpers; the other is the Latin used after 'in' for a thing merely possible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "potential"
+    }
    }
   },
   {
@@ -380,6 +1205,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRIEDBACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something like Lamb's roast pig, but a little rasher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something like Lamb's roast pig, but a little rasher",
+       "at": 0,
+       "note": "Lamb is the essayist who wrote about roast pig; a rasher is a thin slice of cured pork, not only a word for more reckless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish resembles the famous roast pig but is slightly more reckless.",
+     "walkthrough": "Charles Lamb wrote the essay 'A Dissertation upon Roast Pig'. 'Rasher' looks like a comparison, more rash, but it is a noun: a slice cooked for breakfast.",
+     "definitionFit": "It too is cooked pork, but served as a thin breakfast slice from the pan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rasher"
+    }
    }
   },
   {
@@ -394,7 +1248,45 @@
     "text": "Deduce no hell",
     "enumeration": "5"
    },
-   "solution": "INFER"
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deduce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 7,
+       "note": "no names the two letters that have to go, and says they are not there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hell",
+       "at": 10,
+       "gives": "INFERNO",
+       "note": "inferno is Italian for hell, as in the title of Dante's poem"
+      },
+      {
+       "gives": "NO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works out by logic that there is no such place as hell.",
+     "walkthrough": "'No hell' reads as a conclusion in theology. Take the 'no' literally: it is what hell must lose.",
+     "definitionFit": "Each is to reach a conclusion from evidence by reasoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "no"
+    }
+   }
   },
   {
    "number": 26,
@@ -408,7 +1300,30 @@
     "text": "It is worked on the hair or in the coupon",
     "enumeration": "4"
    },
-   "solution": "PERM"
+   "solution": "PERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is worked on the hair",
+      "at": 0,
+      "meaning": "a hairdresser's treatment that sets lasting waves or curls"
+     },
+     {
+      "text": "in the coupon",
+      "at": 28,
+      "meaning": "on a football pools coupon, a short word for a permutation, a set of match selections combined in many ways"
+     }
+    ],
+    "explanation": {
+     "surface": "Some treatment is applied to someone's hair, or else to a coupon.",
+     "walkthrough": "The coupon is for the football pools, a British weekly bet on match results. Punters picked more matches than they needed and staked on the combinations.",
+     "definitionFit": "One is short for 'permanent wave' at the hairdresser's, the other for 'permutation' in football betting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coupon"
+    }
+   }
   },
   {
    "number": 27,
@@ -422,7 +1337,34 @@
     "text": "My lady's toilet powder",
     "enumeration": "4"
    },
-   "solution": "TALC"
+   "solution": "TALC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My lady's toilet powder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My lady's toilet powder",
+       "at": 0,
+       "note": "toilet is used in its old sense of washing and dressing, so this is a powder for the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maid looks after the powder her mistress uses in the bathroom.",
+     "walkthrough": "'Toilet' has its older meaning, the business of washing, dressing and making up, not the lavatory.",
+     "definitionFit": "It is a soft mineral ground fine and dusted on the skin after a bath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toilet"
+    }
+   }
   },
   {
    "number": 28,
@@ -436,7 +1378,34 @@
     "text": "Respectful address from a Turk",
     "enumeration": "7"
    },
-   "solution": "EFFENDI"
+   "solution": "EFFENDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respectful address from a Turk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Respectful address from a Turk",
+       "at": 0,
+       "note": "address here is a form of words used in speaking to someone, not a place or a speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Turkish speaker delivers a polite speech.",
+     "walkthrough": "'Address' could be a speech or a street and number; here it is a title, the Turkish equivalent of 'sir' or 'master'.",
+     "definitionFit": "It is a Turkish title of courtesy, much like 'sir'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 29,
@@ -450,7 +1419,35 @@
     "text": "Not the brave's favourite knife",
     "enumeration": "7"
    },
-   "solution": "SCALPEL"
+   "solution": "SCALPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the brave's favourite knife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the brave's favourite knife",
+       "at": 0,
+       "note": "the brave is a Native American warrior of old Westerns, said to take his enemies' hair; this blade is named as if for that job but belongs to a surgeon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior has a knife that he does not much like.",
+     "walkthrough": "The first five letters name what a warrior in old Westerns cuts from his enemy, so it ought to be his knife. In fact surgeons use it.",
+     "definitionFit": "It is a surgeon's blade, however well its opening letters would suit a warrior in a Western."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brave's"
+    }
+   }
   },
   {
    "number": 30,
@@ -464,7 +1461,48 @@
     "text": "Edward is around in the town, wearing an Eastern headgear",
     "enumeration": "8"
    },
-   "solution": "TURBANED"
+   "solution": "TURBANED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wearing an Eastern headgear",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 10,
+       "note": "around means one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      },
+      {
+       "words": "in the town",
+       "at": 17,
+       "gives": "URBAN",
+       "note": "urban describes what is found in a town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Edward strolls through the streets in exotic headgear.",
+     "walkthrough": "'Around in the town' reads as one phrase about strolling; split it after 'around'.",
+     "definitionFit": "It describes someone with a long cloth wound about the head, as Sikh men have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 31,
@@ -477,6 +1515,35 @@
    "clue": {
     "text": "But he seldom finds the total is twenty",
     "enumeration": "6"
+   },
+   "solution": "SCORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But he seldom finds the total is twenty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But he seldom finds the total is twenty",
+       "at": 0,
+       "note": "he keeps the tally at a match; the first five letters of his title are an old word for twenty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man keeps adding things up and rarely reaches twenty.",
+     "walkthrough": "His job title contains an old word for twenty, as in 'three ... and ten' for seventy, yet the total he writes down is seldom that number.",
+     "definitionFit": "He keeps the tally of runs or points at a match, though his title hints at the number twenty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "total"
+    }
    }
   }
  ]
