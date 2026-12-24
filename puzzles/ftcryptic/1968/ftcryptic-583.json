@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 10 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
   "printed": {
    "2-down": "MARCOPOLO",
    "5-down": "OARSMAN",
@@ -30,8 +30,33 @@
    "22-down": "IGNORE",
    "24-down": "AWARD",
    "27-across": "OVATE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "MADEOVER",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "NAIL",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OBOE",
+    "sure": 80,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "NOSTRINGS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -44,6 +69,49 @@
    "clue": {
     "text": "The chaps in the government department do not last long",
     "enumeration": "6"
+   },
+   "solution": "MOMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do not last long",
+      "at": 39,
+      "note": "a verb phrase standing for a noun: it describes something that is over almost at once"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the government department",
+       "at": 13,
+       "gives": "MOT",
+       "note": "MOT is the old Ministry of Transport in Britain"
+      },
+      {
+       "words": "The chaps",
+       "at": 0,
+       "gives": "MEN",
+       "note": "chaps are males, fellows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men who work for a ministry soon leave their jobs.",
+     "walkthrough": "The Ministry of Transport was a British government department when this puzzle appeared. The definition is loose: it says what such a thing does, not what it is.",
+     "definitionFit": "It is a very brief stretch of time, gone almost as soon as it arrives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -63,6 +131,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MADEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transferred six deliveries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transferred six deliveries",
+       "at": 0,
+       "note": "in law, property passed to someone else; on a cricket field, what a bowler has done after sending down six balls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a dozen parcels have been moved from one place to another.",
+     "walkthrough": "In cricket a bowler sends down six balls, or deliveries, at a time, and that set has its own name. 'Transferred' on its own is the legal sense.",
+     "definitionFit": "Property signed across to a new owner has been transferred, and six balls in cricket complete one set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "deliveries"
+    }
    }
   },
   {
@@ -83,7 +180,55 @@
      }
     ]
    },
-   "solution": "MARCOPOLO"
+   "solution": "MARCOPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the explorer",
+      "at": 0,
+      "note": "the question is only a way of introducing the man; 'explorer' is what defines him"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by adding",
+       "at": 35,
+       "note": "adding means one more piece is joined on to what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spoil",
+       "at": 17,
+       "gives": "MAR",
+       "note": "to spoil something is to damage it"
+      },
+      {
+       "words": "the company",
+       "at": 23,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      },
+      {
+       "words": "the game",
+       "at": 45,
+       "gives": "POLO",
+       "note": "a team sport played on horseback with mallets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an adventurer ruined everyone's fun by suggesting a game.",
+     "walkthrough": "'Company' looks like the people present, but it is the business abbreviation.",
+     "definitionFit": "He was the Venetian traveller who journeyed to China in the thirteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,6 +241,34 @@
    "clue": {
     "text": "Its neglect cost the war",
     "enumeration": "4"
+   },
+   "solution": "NAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its neglect cost the war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its neglect cost the war",
+       "at": 0,
+       "note": "this recalls the proverb in which a tiny missing item loses a horseshoe, then a horse, a rider, a battle and a kingdom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some military failing led to a nation's defeat.",
+     "walkthrough": "Think of the nursery proverb that begins 'For want of a...', where one missing bit of ironmongery leads step by step to a lost battle.",
+     "definitionFit": "In the proverb, for want of this small metal fastener the shoe was lost, and finally the battle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "neglect"
+    }
    }
   },
   {
@@ -115,6 +288,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SOUNDBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vibrates",
+      "at": 16,
+      "note": "a verb standing for a noun: it says what the object does when an instrument is played"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Solid",
+       "at": 0,
+       "gives": "SOUND",
+       "note": "solid and this word both mean firm, reliable, in good condition"
+      },
+      {
+       "words": "container",
+       "at": 6,
+       "gives": "BOX",
+       "note": "a carton or case, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdy receptacle is shaking.",
+     "walkthrough": "The definition is loose: it says what the thing does, not what it is.",
+     "definitionFit": "It is the hollow body of a violin or guitar, which resonates when the strings are played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Solid"
+    }
    }
   },
   {
@@ -129,7 +338,35 @@
     "text": "Blade-and the keener the better",
     "enumeration": "7"
    },
-   "solution": "OARSMAN"
+   "solution": "OARSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blade-and the keener the better",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blade-and the keener the better",
+       "at": 0,
+       "note": "blade can mean a member of a crew, and keener can mean more enthusiastic as well as sharper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knife is best when it has been well sharpened.",
+     "walkthrough": "The picture is of a sharp knife. In rowing, 'blade' is used for the person as well as the equipment, and a crew wants its members eager.",
+     "definitionFit": "A rower may be called a blade, and an enthusiastic one is an asset to the boat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keener"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +386,35 @@
      }
     ]
    },
-   "solution": "NATURALGAS"
+   "solution": "NATURALGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speech for commercial use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Speech for commercial use",
+       "at": 0,
+       "note": "one slang word for idle talk is also the name of a fuel that is sold to homes and industry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talk has been written for an advertisement or a sales meeting.",
+     "walkthrough": "Look for a slang word for chatter that is also something you burn. When this puzzle appeared, Britain was starting to pipe such fuel ashore from the North Sea.",
+     "definitionFit": "It is a fuel sold commercially, and its second word is slang for chatter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Speech"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,6 +427,47 @@
    "clue": {
     "text": "Singer brings nothing to the gamble",
     "enumeration": "5"
+   },
+   "solution": "BINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the gamble",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brings",
+       "at": 7,
+       "note": "brings says that one piece has another along with it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Singer",
+       "at": 0,
+       "gives": "BING",
+       "note": "Bing Crosby was the American crooner who recorded White Christmas"
+      },
+      {
+       "words": "nothing",
+       "at": 14,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist has no stake to put into a wager.",
+     "definitionFit": "It is a game of chance in which players mark off called numbers in the hope of a prize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singer"
+    }
    }
   },
   {
@@ -175,6 +481,54 @@
    "clue": {
     "text": "Sex ? Rex is male on return as king",
     "enumeration": "6"
+   },
+   "solution": "XERXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "king",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on return",
+       "at": 18,
+       "note": "on return means coming back, so what it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sex",
+         "at": 0,
+         "gives": "SEX",
+         "note": "the word is used exactly as it is printed"
+        },
+        {
+         "words": "Rex is male",
+         "at": 6,
+         "gives": "REX",
+         "note": "Rex is a man's name, and the words 'is male' only confirm that"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A form asks for Rex's sex, and he comes home a man and a monarch.",
+     "walkthrough": "'Rex' is Latin for a monarch, so it seems to belong with the last word of the clue; here it is only letters.",
+     "definitionFit": "He was the Persian ruler who invaded Greece in 480 BC."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -188,6 +542,39 @@
    "clue": {
     "text": "Hags at the turmoil were stupefied with horror",
     "enumeration": "6"
+   },
+   "solution": "AGHAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupefied with horror",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turmoil",
+       "at": 12,
+       "note": "turmoil is a state of confusion, so the letters it applies to are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hags at",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old witches were appalled by a scene of chaos.",
+     "definitionFit": "Someone struck dumb by shock and dismay is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turmoil"
+    }
    }
   },
   {
@@ -201,6 +588,42 @@
    "clue": {
     "text": "Weapon for the German campanologist",
     "enumeration": "9"
+   },
+   "solution": "DERRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the German",
+       "at": 11,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      },
+      {
+       "words": "campanologist",
+       "at": 22,
+       "gives": "RINGER",
+       "note": "someone who sounds church bells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bell enthusiast from Germany is being armed.",
+     "walkthrough": "'German' looks as if it describes the campanologist, but it belongs with 'the': the German for 'the'.",
+     "definitionFit": "It is a small, short-barrelled pistol, named after its American maker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -215,7 +638,39 @@
     "text": "Cross or, general, run",
     "enumeration": "5"
    },
-   "solution": "TENOR"
+   "solution": "TENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general, run",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cross",
+       "at": 0,
+       "gives": "TEN",
+       "note": "a cross is X, the Roman numeral"
+      },
+      {
+       "words": "or",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry army commander is told to flee.",
+     "walkthrough": "The commas make 'general' look like a soldier. Read without them, 'general run' is one phrase, the overall drift of something.",
+     "definitionFit": "The general run or drift of a speech or of events is its prevailing course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +683,34 @@
    "clue": {
     "text": "Example of 17 down",
     "enumeration": "4"
+   },
+   "solution": "OBOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Example of 17 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Example of 17 down",
+       "at": 0,
+       "note": "take the phrase at 17 down literally, as a remark about what a musical instrument lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reader is simply pointed to another entry in the grid.",
+     "walkthrough": "The answer at 17 down is normally about freedom from commitments. Read it as a description of an orchestral instrument that is blown, not bowed.",
+     "definitionFit": "It is a woodwind instrument, sounded through a double reed, so it needs nothing to bow or pluck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -247,6 +730,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HAMMERHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "batter",
+       "at": 13,
+       "gives": "HAMMER",
+       "note": "to batter something is to pound it repeatedly"
+      },
+      {
+       "words": "the house",
+       "at": 20,
+       "gives": "HOME",
+       "note": "a house is where someone lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reckless motorist arrives and smashes into the building.",
+     "walkthrough": "'Drive in' suggests a car, but it is what you do to a nail.",
+     "definitionFit": "To force a nail fully into place is to drive it in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
    }
   },
   {
@@ -266,6 +784,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SECONDGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "almost at the bottom",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Approve of",
+       "at": 0,
+       "gives": "SECOND",
+       "note": "to approve of a motion in a debate is to give it formal support"
+      },
+      {
+       "words": "the clothes",
+       "at": 11,
+       "gives": "GEAR",
+       "note": "an informal word for what someone is wearing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone likes an outfit until the eye gets down to the hem.",
+     "walkthrough": "The bottom here is the lowest ratio in a car, the one used for moving off.",
+     "definitionFit": "In a car's transmission it is the next one up from the lowest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bottom"
+    }
    }
   },
   {
@@ -279,6 +833,42 @@
    "clue": {
     "text": "Oriental beast is wearing",
     "enumeration": "7"
+   },
+   "solution": "ERODENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wearing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "beast",
+       "at": 9,
+       "gives": "RODENT",
+       "note": "a rat or a squirrel, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal from the Far East has clothes on.",
+     "walkthrough": "'Wearing' suggests a dressed-up animal, but it means causing wear.",
+     "definitionFit": "Something that gradually eats away a surface is wearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wearing"
+    }
    }
   },
   {
@@ -293,7 +883,35 @@
     "text": "Usually walk in pairs",
     "enumeration": "6"
    },
-   "solution": "NYLONS"
+   "solution": "NYLONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Usually walk in pairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Usually walk in pairs",
+       "at": 0,
+       "note": "it sounds like people out strolling two by two, but it describes things worn on the legs, sold two at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Couples are seen strolling side by side.",
+     "walkthrough": "The walkers are not people. They are what a woman of the 1960s wore on her legs, one on each.",
+     "definitionFit": "Stockings come in twos and go wherever their wearer walks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "walk"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,6 +930,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOSTRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brass band",
+      "at": 0,
+      "meaning": "a group playing trumpets, trombones and tubas has none of the violins and cellos of an orchestra"
+     },
+     {
+      "text": "without obligation",
+      "at": 11,
+      "meaning": "with nothing further demanded in return, as in an offer free of hidden conditions"
+     }
+    ],
+    "explanation": {
+     "surface": "Musicians will play for you and you need not book them.",
+     "walkthrough": "It reads as a free offer of music. Cut it after 'band' and each half points to the same phrase, once about instruments and once about conditions.",
+     "definitionFit": "A brass band has no violin section, and an offer without obligation has no conditions attached."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "band"
+    }
    }
   },
   {
@@ -325,6 +968,40 @@
    "clue": {
     "text": "Rose cost as much as toys",
     "enumeration": "8"
+   },
+   "solution": "SCOOTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "toys",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as much as",
+       "at": 10,
+       "note": "as much as claims an equal amount, so the same quantity of letters is used again in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rose cost",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower was as expensive as children's playthings.",
+     "walkthrough": "'As much as' is an unusual anagram signal: it promises only that the quantity is the same.",
+     "definitionFit": "Children push themselves along on these two-wheeled playthings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rose"
+    }
    }
   },
   {
@@ -339,7 +1016,49 @@
     "text": "Sullen but, behold, the insertion makes it worse",
     "enumeration": "6"
    },
-   "solution": "DOLOUR"
+   "solution": "DOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sullen but, behold, the insertion makes it worse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the insertion makes it worse",
+       "at": 20,
+       "note": "insertion says that something is put into the middle of something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sullen",
+       "at": 0,
+       "gives": "DOUR",
+       "note": "sullen means gloomy and stern"
+      },
+      {
+       "words": "behold",
+       "at": 12,
+       "gives": "LO",
+       "note": "lo is an old word for 'look!'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is sulky, and putting something in only deepens the mood.",
+     "walkthrough": "There is no separate definition. The whole clue describes the answer: a gloomy mood becomes something worse, real sorrow.",
+     "definitionFit": "It is grief or misery, a worse state than being merely sullen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "insertion"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,6 +1071,59 @@
    "clue": {
     "text": "Point to the metal in the French street which leads to the train",
     "enumeration": "7"
+   },
+   "solution": "RETINUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the train",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that what comes before it is placed inside what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French street",
+       "at": 22,
+       "gives": "RUE",
+       "note": "rue is the French word for a street"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Point",
+         "at": 0,
+         "gives": "E",
+         "note": "E is east, a point of the compass"
+        },
+        {
+         "words": "the metal",
+         "at": 9,
+         "gives": "TIN",
+         "note": "a metal used for plating cans"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist in Paris follows the rails to the station.",
+     "walkthrough": "The 'train' has nothing to do with railways: it is the older sense, a body of followers.",
+     "definitionFit": "A train can be the group of attendants following an important person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
    }
   },
   {
@@ -365,6 +1137,40 @@
    "clue": {
     "text": "Excellent form in charge",
     "enumeration": "7"
+   },
+   "solution": "CLASSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "form",
+       "at": 10,
+       "gives": "CLASS",
+       "note": "a form is a group of pupils in a British school"
+      },
+      {
+       "words": "in charge",
+       "at": 15,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete is at their best while leading.",
+     "walkthrough": "'Form' looks like an athlete's current performance, but it belongs in a school.",
+     "definitionFit": "Something outstanding of its kind, setting the standard for others, is excellent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -379,7 +1185,36 @@
     "text": "Is a lawyer able to be trans, atlantic ?\"",
     "enumeration": "6"
    },
-   "solution": "CANADA"
+   "solution": "CANADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trans, atlantic",
+      "at": 23,
+      "note": "an adjective standing for a place: it lies across the ocean from Britain"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN A DA",
+     "parts": [
+      {
+       "words": "Is a lawyer able to be",
+       "at": 0,
+       "note": "'is ... able' asks whether someone has the power to do a thing, and a district attorney is an American lawyer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether an attorney may practise on both sides of the ocean.",
+     "walkthrough": "The lawyer is an American public prosecutor, known by initials. Ignore the comma in 'trans, atlantic'.",
+     "definitionFit": "Seen from Britain, this country is on the other side of the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1228,46 @@
     "text": "Disturbing reign and nothing set aside",
     "enumeration": "6"
    },
-   "solution": "IGNORE"
+   "solution": "IGNORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set aside",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disturbing",
+       "at": 0,
+       "note": "disturbing means upsetting the arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reign",
+       "at": 11
+      },
+      {
+       "words": "nothing",
+       "at": 21,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troubled period of rule leaves nothing in reserve.",
+     "walkthrough": "The letter for 'nothing' joins the shuffle: it ends up among the letters of 'reign', not at the end.",
+     "definitionFit": "To take no notice of a rule or an objection is to set it aside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Disturbing"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,6 +1280,42 @@
    "clue": {
     "text": "Wonderful partnership for the spectators",
     "enumeration": "10"
+   },
+   "solution": "GRANDSTAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the spectators",
+      "at": 22,
+      "note": "a phrase standing for a noun: it says whom the structure is meant for"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wonderful",
+       "at": 0,
+       "gives": "GRAND",
+       "note": "wonderful and this word both mean splendid"
+      },
+      {
+       "words": "partnership",
+       "at": 10,
+       "gives": "STAND",
+       "note": "in cricket, the time two batsmen stay in together, scoring runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two players put on a marvellous show for the crowd.",
+     "walkthrough": "In cricket, batsmen bat in pairs, and a long partnership has another name. The surface stays at the ground, where the answer is also found.",
+     "definitionFit": "It is the main seating at a racecourse or sports ground, built for those watching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partnership"
+    }
    }
   },
   {
@@ -420,7 +1330,48 @@
     "text": "Determine hostilities over money",
     "enumeration": "5"
    },
-   "solution": "AWARD"
+   "solution": "AWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 22,
+       "note": "in a down answer, over says one piece is written above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hostilities",
+       "at": 10,
+       "gives": "AWAR",
+       "note": "armed conflict between nations, taken here with its article 'a'"
+      },
+      {
+       "words": "money",
+       "at": 27,
+       "gives": "D",
+       "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must settle a feud about cash.",
+     "walkthrough": "'Over' suggests what the quarrel is about, but it gives the position in a down answer. In Britain's money before 1971, D stood for a penny.",
+     "definitionFit": "A judge who determines damages or costs decides officially what is to be given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,6 +1384,42 @@
    "clue": {
     "text": "Disturbing riot in the concert hall",
     "enumeration": "4"
+   },
+   "solution": "TRIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the concert hall",
+      "at": 16,
+      "note": "a phrase standing for a noun: it says where the players may be found"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disturbing",
+       "at": 0,
+       "note": "disturbing means upsetting the arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "riot",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violence breaks out among music lovers during a performance.",
+     "walkthrough": "The definition is loose: it tells you where to look, not what the answer is.",
+     "definitionFit": "Three musicians playing chamber music together would be heard there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Disturbing"
+    }
    }
   },
   {
@@ -446,6 +1433,40 @@
    "clue": {
     "text": "Changing fate for the seven",
     "enumeration": "4"
+   },
+   "solution": "EFTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the seven",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Changing",
+       "at": 0,
+       "note": "changing means altering, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fate",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Destiny is shifting for a band of seven people.",
+     "walkthrough": "In the 1960s, European countries outside the Common Market's 'Six' formed a trade group of their own, known as the Seven. Britain was a member.",
+     "definitionFit": "The European Free Trade Association had seven founder members, nicknamed the Seven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seven"
+    }
    }
   },
   {
@@ -460,7 +1481,35 @@
     "text": "Description of the Oval",
     "enumeration": "5"
    },
-   "solution": "OVATE"
+   "solution": "OVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of the Oval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description of the Oval",
+       "at": 0,
+       "note": "the capital letter suggests a famous sports ground, but the words ask for an adjective of shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives an account of a famous London cricket ground.",
+     "walkthrough": "The Oval is a cricket ground in south London. The capital letter is a distraction: an egg-shaped outline is all that is meant.",
+     "definitionFit": "It is an adjective, much used of leaves, meaning egg-shaped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Oval"
+    }
+   }
   },
   {
    "number": 28,
@@ -479,6 +1528,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NODEFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "does not afford protection",
+      "at": 44,
+      "note": "a verb phrase standing for a noun: it describes a total lack of cover"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the front of",
+       "at": 9,
+       "note": "at the front of says that one piece comes before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The knot",
+       "at": 0,
+       "gives": "NODE",
+       "note": "a knot or swelling on a stem or root"
+      },
+      {
+       "words": "the wooden barrier",
+       "at": 25,
+       "gives": "FENCE",
+       "note": "a row of posts and boards round a garden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weak spot in the planks lets intruders through.",
+     "walkthrough": "The pieces divide in a different place from the two words of the answer.",
+     "definitionFit": "Something that gives no protection leaves you open to attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knot"
+    }
    }
   },
   {
@@ -493,7 +1585,34 @@
     "text": "Rod needs to be sanctioned",
     "enumeration": "8"
    },
-   "solution": "ENDORSED"
+   "solution": "ENDORSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sanctioned",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rod needs",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rod must be punished, or must have permission.",
+     "walkthrough": "The clue prints no anagram signal, which setters of the 1960s allowed themselves. 'Sanctioned' can mean punished, but here it means approved.",
+     "definitionFit": "A plan that has been officially approved or backed has been sanctioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sanctioned"
+    }
+   }
   },
   {
    "number": 30,
@@ -506,6 +1625,49 @@
    "clue": {
     "text": "These girls are sweet with the doctor",
     "enumeration": "6"
+   },
+   "solution": "LASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These girls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 22,
+       "note": "with says that the answer needs something beside it to make the longer word, so that part is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweet",
+       "at": 16,
+       "gives": "MOLASSES",
+       "note": "a thick dark syrup left over from sugar refining"
+      },
+      {
+       "words": "the doctor",
+       "at": 27,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some young women are charming to their physician.",
+     "walkthrough": "The clue works in reverse: put the doctor beside the answer and you get something sweet.",
+     "definitionFit": "It is an informal word, common in Scotland and northern England, for young women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
    }
   }
  ]
