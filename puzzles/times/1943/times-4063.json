@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -489,35 +490,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "sorry",
-      "at": 16,
-      "note": "an adjective in the clue, but the 'Is' before it carries over, making a verb: is sorry"
+      "text": "Is not sure but sorry",
+      "at": 0
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "Is not",
-       "at": 0,
-       "note": "what is not the word as it stands is that word in some other order"
-      }
-     ],
      "parts": [
       {
        "words": "sure",
-       "at": 7
+       "at": 7,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "Someone has doubts, yet still apologises.",
-     "walkthrough": "'Is not' says the letters of SURE are in another order. The 'Is' is also felt before 'sorry', which makes the definition a verb.",
-     "definitionFit": "Someone who regrets a thing is sorry about it; the verb supplies the 'is'."
+     "surface": "Someone has doubts and is full of apology.",
+     "walkthrough": "The whole clue describes the person, and one of its words also supplies the letters.",
+     "definitionFit": "A person who regrets a thing is no longer confident about it, only sorry."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "not"
+     "misdirectedWord": "sure"
     }
    }
   },
@@ -575,9 +570,37 @@
     "enumeration": "5"
    },
    "solution": "ISTLE",
-   "annotationWithheld": {
-    "why": "'A thistle prevented from seeding' for ISTLE: THISTLE loses TH, but nothing in the clue says which letters go, and no words define istle (a plant fibre).",
-    "clue": "A thistle prevented from seeding"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "prevented from seeding",
+       "at": 10,
+       "note": "cutting the head off a plant stops it setting seed, so the opening letters are to be cut away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A thistle",
+       "at": 0,
+       "gives": "THISTLE",
+       "note": "a thistle is the prickly plant, the emblem of Scotland"
+      },
+      {
+       "gives": "TH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has stopped a prickly weed from spreading.",
+     "walkthrough": "No word defines the answer, which is a Mexican plant fibre used for cord and carpets; the clue is wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seeding"
+    }
    }
   },
   {
@@ -996,10 +1019,32 @@
     "enumeration": "5"
    },
    "solution": "DOONE",
-   "annotationWithheld": {
-    "why": "'No ode, but something of a novel' for DOONE: the letters of NO ODE are rearranged, but no word in the clue signals an anagram.",
-    "clue": "No ode, but something of a novel",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something of a novel",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No ode",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of writing turns out to be prose fiction, not verse.",
+     "walkthrough": "'Something of a novel' sounds like a judgment on the writing; it points to part of a novel's title.",
+     "definitionFit": "The surname is one part of the title of Blackmore's novel Lorna Doone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "something"
+    }
    }
   },
   {

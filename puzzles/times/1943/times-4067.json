@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -453,10 +454,32 @@
     "enumeration": "6"
    },
    "solution": "OBTAIN",
-   "annotationWithheld": {
-    "why": "'Get boat in': OBTAIN is an anagram of BOAT IN defined by 'Get', but no word of the clue signals the anagram.",
-    "clue": "Get boat in",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "boat in",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to haul a small vessel ashore.",
+     "walkthrough": "'Get in' reads as one instruction to the crew, but 'Get' stands alone at the front as the definition.",
+     "definitionFit": "To get something is to acquire or come by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
    }
   },
   {
@@ -472,10 +495,33 @@
     "enumeration": "5"
    },
    "solution": "DOLLY",
-   "annotationWithheld": {
-    "why": "'Miss Lloyd, a model infant': DOLLY is an anagram of LLOYD, defined by 'a model infant', but no word of the clue signals the anagram.",
-    "clue": "Miss Lloyd, a model infant",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a model infant",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lloyd",
+       "at": 5,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl of the Lloyd family behaves perfectly.",
+     "walkthrough": "'Model' suggests perfect behaviour, but here it means a made likeness.",
+     "definitionFit": "A child's name for a toy baby, which is a model of an infant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
    }
   },
   {

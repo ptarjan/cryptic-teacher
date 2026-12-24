@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1442,10 +1443,32 @@
     "enumeration": "7"
    },
    "solution": "DEFRAYS",
-   "annotationWithheld": {
-    "why": "Say Fred, who settles the bill ? — the wordplay is an anagram of 'Say Fred' but no clue word signals the anagram; the only remaining words form the definition",
-    "clue": "Say Fred, who settles the bill ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settles the bill",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Say Fred",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fred is asked which of the party will be paying.",
+     "walkthrough": "'Say' sounds like the start of a question to Fred, but it is there for its letters.",
+     "definitionFit": "Someone who meets the cost of a thing pays for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -996,10 +997,33 @@
     "enumeration": "7"
    },
    "solution": "BLINDED",
-   "annotationWithheld": {
-    "why": "Clue as held: \"A famous singer abed\". Jenny LIND goes in BED, but 'abed' would have to be both the container indicator (in) and the letters BED, and no other word signals the insertion.",
-    "clue": "A famous singer abed",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "abed",
+       "at": 16,
+       "gives": "BED",
+       "note": "abed means in bed"
+      },
+      {
+       "words": "A famous singer",
+       "at": 0,
+       "gives": "LIND",
+       "note": "Jenny Lind was a celebrated soprano of the nineteenth century, known as the Swedish Nightingale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated vocalist is having a lie-in.",
+     "walkthrough": "No word of the clue defines the answer: the whole clue is wordplay, a habit of Times setters of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abed"
+    }
    }
   },
   {
