@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
+  "printed": {
+   "1-across": "BANANAS",
+   "4-down": "SENSATION",
+   "5-down": "TITHE",
+   "7-down": "ORATE",
+   "9-across": "ALTAR",
+   "11-across": "HITPARADE",
+   "16-down": "THESAURUS",
+   "18-across": "FREELANCE"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "NOTATHOME",
+    "sure": 97,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "TAKEOFF",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "LOCAL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "LAYETTE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SEASHANTY",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "HYENA",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BARRISTER",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "EVICT",
+    "sure": 90,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SIAMESE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +93,31 @@
     "text": "Fruit and nuts",
     "enumeration": "7"
    },
-   "solution": "BANANAS"
+   "solution": "BANANAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0,
+      "meaning": "the long yellow kind that comes in bunches"
+     },
+     {
+      "text": "nuts",
+      "at": 10,
+      "meaning": "slang for crazy"
+     }
+    ],
+    "explanation": {
+     "surface": "A bowl of healthy snacks is on offer.",
+     "walkthrough": "'Fruit and nuts' reads as one snack, but 'nuts' has nothing to do with food here: it is slang for mad.",
+     "definitionFit": "One half names a tropical food; the other is slang for being mad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nuts"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +130,47 @@
    "clue": {
     "text": "Washed up when everyone was in bed",
     "enumeration": "7"
+   },
+   "solution": "BEACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Washed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "was in",
+       "at": 24,
+       "note": "was in means being inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 31
+      },
+      {
+       "words": "everyone",
+       "at": 15,
+       "gives": "EACH",
+       "note": "each can mean every one, as in 'they had one each'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dishes got done while the whole household was asleep.",
+     "walkthrough": "'Washed up' suggests doing the dishes, but the thing washed up here has come from the sea.",
+     "definitionFit": "A whale or boat that the sea has left on the shore is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Washed"
+    }
    }
   },
   {
@@ -66,6 +194,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTATHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out",
+      "at": 0,
+      "meaning": "away from one's house"
+     },
+     {
+      "text": "uneasy",
+      "at": 16,
+      "meaning": "ill at ease, as in unfamiliar company"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is determined to unsettle people.",
+     "walkthrough": "'Out to' looks like 'determined to'; 'out' on its own means away from the house.",
+     "definitionFit": "A person who has left the house is out, and one who does not feel comfortable is uneasy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Out"
+    }
    }
   },
   {
@@ -79,6 +231,40 @@
    "clue": {
     "text": "A girl or man disguised",
     "enumeration": "5"
+   },
+   "solution": "NORMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguised",
+       "at": 14,
+       "note": "something disguised has had its appearance altered, so the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or man",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can tell the sex of a person in costume.",
+     "walkthrough": "The phrase 'a girl or man' has to be broken after 'girl', since 'or' belongs with 'man'.",
+     "definitionFit": "It is a female first name, also the title of a Bellini opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disguised"
+    }
    }
   },
   {
@@ -93,7 +279,40 @@
     "text": "Feeling a nose isn't well-shaped",
     "enumeration": "9"
    },
-   "solution": "SENSATION"
+   "solution": "SENSATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "well-shaped",
+       "at": 21,
+       "note": "well-shaped suggests being formed properly, so the letters are to be moulded into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nose isn't",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone runs a finger over a face and finds it ugly.",
+     "walkthrough": "'Isn't' seems to say the nose is badly shaped, but it is part of the raw material.",
+     "definitionFit": "Touch, warmth or a tingle is something felt by the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Feeling"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,6 +331,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a landing",
+      "at": 0,
+      "meaning": "the other end of a flight, when a plane leaves the ground"
+     },
+     {
+      "text": "strip",
+      "at": 14,
+      "meaning": "to remove one's clothes"
+     }
+    ],
+    "explanation": {
+     "surface": "Some piece of ground is declared unfit for aircraft.",
+     "walkthrough": "'Landing strip' is a set phrase that has to be split: the aeroplane half ends at 'landing' and 'strip' is about undressing.",
+     "definitionFit": "A departing aircraft does the opposite of touching down, and to remove clothing is to strip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strip"
+    }
    }
   },
   {
@@ -126,7 +370,50 @@
     "text": "It's up to the church to get its share",
     "enumeration": "5"
    },
-   "solution": "TITHE"
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church to get its share",
+      "at": 15,
+      "note": "this describes the payment by which a church received its portion"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "'s up",
+         "at": 2,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clergy must decide for themselves how to obtain their portion.",
+     "walkthrough": "'It's up to' looks like a phrase about responsibility, but 'up' is a direction, because this answer is written downwards.",
+     "definitionFit": "A tenth of a person's produce or income was once paid to support the clergy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,6 +432,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEEPSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retain his position",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "KEEPS TILL",
+     "parts": [
+      {
+       "words": "What a cashier does",
+       "at": 0,
+       "note": "a cashier looks after the drawer where a shop's money goes, and moving the gap one letter along says so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop worker does his duties well enough not to be sacked.",
+     "walkthrough": "'Position' suggests a job, but it is the position of the body.",
+     "definitionFit": "Someone who does not move stays exactly where he is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
    }
   },
   {
@@ -159,7 +476,35 @@
     "text": "Give people your address?",
     "enumeration": "5"
    },
-   "solution": "CRATE"
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give people your address?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give people your address?",
+       "at": 0,
+       "note": "an address can be a formal speech, and an audience is given one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to tell others where he lives.",
+     "walkthrough": "The address is not a street and number; it is a speech.",
+     "definitionFit": "To speak formally before an audience is to deliver an address."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,6 +517,41 @@
    "clue": {
     "text": "He's at liberty to be a privileged citizen",
     "enumeration": "7"
+   },
+   "solution": "FREEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a privileged citizen",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at liberty",
+       "at": 5,
+       "gives": "FREE",
+       "note": "someone at liberty is free, not locked up"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "MAN",
+       "note": "he stands for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person of high standing may do as he likes.",
+     "walkthrough": "In Britain a town can honour someone with its 'freedom', a title that once brought real trading and voting rights.",
+     "definitionFit": "Someone given the freedom of a city holds an honour with special rights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liberty"
+    }
    }
   },
   {
@@ -186,7 +566,42 @@
     "text": "Bert and Jack in church",
     "enumeration": "5"
    },
-   "solution": "ALTAR"
+   "solution": "ALTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in church",
+      "at": 14,
+      "note": "this points to something found in a church, not to being inside one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bert",
+       "at": 0,
+       "gives": "AL",
+       "note": "Bert and Al are both short forms of Albert"
+      },
+      {
+       "words": "Jack",
+       "at": 9,
+       "gives": "TAR",
+       "note": "a Jack Tar is an old name for a sailor, so either word can stand for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men are attending a service together.",
+     "walkthrough": "Jack looks like a second churchgoer, but he is a sailor.",
+     "definitionFit": "It is the table at the front of a Christian place of worship, where communion is celebrated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,6 +620,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTREDAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parisian building",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out-of-the-way",
+       "at": 11,
+       "note": "out of the way suggests things displaced from their usual positions, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Remote and",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely structure stands far from the centre of the French capital.",
+     "walkthrough": "'Remote' and 'out-of-the-way' look like a pair of synonyms, but only the second is an instruction.",
+     "definitionFit": "It is the famous medieval cathedral on an island in the Seine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out-of-the-way"
+    }
    }
   },
   {
@@ -225,7 +674,40 @@
      }
     ]
    },
-   "solution": "HITPARADE"
+   "solution": "HITPARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most popular songs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean in all directions, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apartheid",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Protest music against South Africa's old racial segregation has topped the charts.",
+     "walkthrough": "'Songs about' wants to be read as the subject of the music; the phrase stops at 'songs'.",
+     "definitionFit": "It is an old name for the pop charts, a list of the best-selling records."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,8 +718,61 @@
    },
    "length": 5,
    "clue": {
-    "text": "Engine-driver set out be-fur morning",
+    "text": "Engine-driver set out before morning",
     "enumeration": "5"
+   },
+   "solution": "STEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engine-driver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before says that what has been made so far stands ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 18,
+         "note": "out can mean dislocated or wrong, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "morning",
+       "at": 29,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railwayman left for work while it was still dark.",
+     "walkthrough": "The engine-driver is not a person but the thing that powers an old locomotive.",
+     "definitionFit": "Hot vapour under pressure is what drives an old railway locomotive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Engine-driver"
+    }
    }
   },
   {
@@ -251,6 +786,41 @@
    "clue": {
     "text": "New or old slaver",
     "enumeration": "5"
+   },
+   "solution": "DROOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slaver",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new suggests a fresh version, so the letters are given another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or old",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader in human beings may be recent or from long ago.",
+     "walkthrough": "The slaver looks like someone who trades in slaves; the word also has a quite different meaning, to dribble.",
+     "definitionFit": "To slaver is to let saliva run from the mouth, as a hungry dog does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "slaver"
+    }
    }
   },
   {
@@ -264,6 +834,12 @@
    "clue": {
     "text": "Noted superstitious",
     "enumeration": "9"
+   },
+   "solution": "LULLABIES",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Noted superstitious (9)'. The feed's 'superstitious' is garbled: an adjective about superstition cannot define the plural noun LULLABIES that the crossings give. The paper probably printed something like 'soporifics', but no scan exists to confirm the word.",
+    "clue": "Noted superstitious",
+    "answer": "LULLABIES"
    }
   },
   {
@@ -277,6 +853,34 @@
    "clue": {
     "text": "Sixth sense tells where knowledge is to be sought",
     "enumeration": "9"
+   },
+   "solution": "INTUITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sixth sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TUITION",
+     "parts": [
+      {
+       "words": "tells where knowledge is to be sought",
+       "at": 12,
+       "note": "a person wanting to learn looks for it in teaching, and a gap after the second letter says so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A psychic gift guides someone to the place where the facts can be found.",
+     "definitionFit": "Both name the power of knowing something without reasoning or using the five senses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tells"
+    }
    }
   },
   {
@@ -291,7 +895,46 @@
     "text": "Reference book shows the Zodiac -sign he's in",
     "enumeration": "9"
    },
-   "solution": "THESAURUS"
+   "solution": "THESAURUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reference book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Zodiac -sign",
+       "at": 21,
+       "gives": "TAURUS",
+       "note": "Taurus is the sign of the Bull"
+      },
+      {
+       "words": "he's",
+       "at": 38,
+       "gives": "HES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astrology guide tells a man what his star sign is.",
+     "definitionFit": "This volume, such as Roget's, lists words by meaning, grouping synonyms together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,6 +947,43 @@
    "clue": {
     "text": "In money I've a reason for working",
     "enumeration": "9"
+   },
+   "solution": "INCENTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reason for working",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "words": "money",
+       "at": 3,
+       "gives": "CENT",
+       "note": "a cent is a small coin, a hundredth of a dollar"
+      },
+      {
+       "words": "I've",
+       "at": 9,
+       "gives": "IVE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody admits that he only does his job for the pay.",
+     "definitionFit": "A bonus or other reward motivates people to do their jobs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -324,7 +1004,46 @@
      }
     ]
    },
-   "solution": "FREELANCE"
+   "solution": "FREELANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-employed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "France",
+       "at": 25
+      },
+      {
+       "words": "swimmer",
+       "at": 14,
+       "gives": "EEL",
+       "note": "an eel is a long thin fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes an independent living from swimming across the Channel.",
+     "walkthrough": "The swimmer is a fish, not a person: crosswords often use the word that way.",
+     "definitionFit": "Someone who works for various clients, with no single boss, works this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swimmer"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,6 +1056,12 @@
    "clue": {
     "text": "Figure 8 may show an armour",
     "enumeration": "7"
+   },
+   "solution": "FIREBUG",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Figure 8 may show an armour (7)'. The '8' is a misread B, since FIGURE B is an anagram of FIREBUG, but the definition 'an armour' is garbled: it does not mean FIREBUG. The paper probably printed 'an arsonist', and no scan exists to confirm it.",
+    "clue": "Figure 8 may show an armour",
+    "answer": "FIREBUG"
    }
   },
   {
@@ -350,6 +1075,31 @@
    "clue": {
     "text": "Near-beer place?",
     "enumeration": "5"
+   },
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Near",
+      "at": 0,
+      "meaning": "close to where one lives, as with shops in the neighbourhood"
+     },
+     {
+      "text": "beer place",
+      "at": 5,
+      "meaning": "a British word for the pub nearest one's home"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wants to know where weak, almost alcohol-free beer is sold.",
+     "walkthrough": "Near-beer is a drink with very little alcohol, so the hyphen joins two words that must be separated.",
+     "definitionFit": "A nearby shop can be described so, and in Britain the neighbourhood pub goes by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Near"
+    }
    }
   },
   {
@@ -363,6 +1113,35 @@
    "clue": {
     "text": "Infantile habits",
     "enumeration": "7"
+   },
+   "solution": "LAYETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infantile habits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Infantile habits",
+       "at": 0,
+       "note": "a habit can be a garment, as a nun's is, and infantile can mean belonging to a baby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grown-up behaves childishly.",
+     "walkthrough": "The habits are not bad behaviour; they are clothes.",
+     "definitionFit": "It is the set of clothes and bedding got ready for a newborn child."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habits"
+    }
    }
   },
   {
@@ -375,6 +1154,62 @@
    "length": 5,
    "clue": {
     "text": "Dance, drink and get a bad head"
+   },
+   "solution": "RUMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and get",
+       "at": 13,
+       "note": "and get says that what came earlier acquires something more on its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 7,
+       "gives": "RUM",
+       "note": "rum is a spirit made from sugar cane"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 27,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A night of partying ends in a hangover.",
+     "walkthrough": "'Head' has nothing to do with a hangover: it asks for the front of a word. The small 'a' goes last although the clue prints it earlier.",
+     "definitionFit": "It is a rhythmic ballroom style that came from Cuba."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -388,6 +1223,58 @@
    "clue": {
     "text": "French river ran out in the Middle East",
     "enumeration": "5"
+   },
+   "solution": "MARNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Middle East",
+       "at": 24,
+       "gives": "ME",
+       "note": "ME is the abbreviation for Middle East"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 17,
+         "note": "out can mean dislocated or wrong, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ran",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A European waterway somehow dried up in the desert.",
+     "definitionFit": "It flows into the Seine near Paris and gave its name to two battles of the First World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ran"
+    }
    }
   },
   {
@@ -407,6 +1294,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SEASHANTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0,
+      "meaning": "a sailors' work tune"
+     },
+     {
+      "text": "water-shed",
+      "at": 13,
+      "meaning": "read fancifully as a hut belonging to the ocean, a shed being a rough cabin"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sings of a dividing line between two rivers.",
+     "walkthrough": "A watershed is a ridge dividing two river systems; the hyphen invites you to take 'water' and 'shed' separately.",
+     "definitionFit": "Sailors sang it in time with their work; a rough hut by the ocean could bear the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "water-shed"
+    }
    }
   },
   {
@@ -420,6 +1332,42 @@
    "clue": {
     "text": "Locations for tourist attractions we hear",
     "enumeration": "5"
+   },
+   "solution": "SITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Locations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SITES",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 34,
+       "note": "we hear means a word is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tourist attractions",
+       "at": 14,
+       "gives": "SIGHTS",
+       "note": "sights are the famous things that visitors go to see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has reached us of new places for holidaymakers to visit.",
+     "definitionFit": "Both are places where something stands or is to be built."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -433,6 +1381,35 @@
    "clue": {
     "text": "He may be spotted, laughing",
     "enumeration": "5"
+   },
+   "solution": "HYENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be spotted, laughing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may be spotted, laughing",
+       "at": 0,
+       "note": "spotted can mean marked with spots, and one wild animal is known for a cry like laughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been noticed enjoying a joke.",
+     "walkthrough": "'Spotted' suggests 'noticed', but it describes a coat: the spotted kind of this African animal is also the one said to laugh.",
+     "definitionFit": "This African scavenger has a spotted species, famous for its cackling call."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
    }
   },
   {
@@ -446,6 +1423,35 @@
    "clue": {
     "text": "He may be seen at the courts, practising",
     "enumeration": "9"
+   },
+   "solution": "BARRISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be seen at the courts, practising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may be seen at the courts, practising",
+       "at": 0,
+       "note": "the courts are where law is argued, and practising means working in that profession"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen tennis player is out there improving his strokes.",
+     "walkthrough": "It suggests a tennis player in training, but these courts have judges, and one can practise law.",
+     "definitionFit": "This is a lawyer in England and Wales who argues cases before a judge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "practising"
+    }
    }
   },
   {
@@ -459,6 +1465,34 @@
    "clue": {
     "text": "Turn out not to one's choice",
     "enumeration": "5"
+   },
+   "solution": "EVICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn out not to one's choice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turn out not to one's choice",
+       "at": 0,
+       "note": "turn out here means put somebody out of a home, which is hardly what the occupant would choose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Events have ended in a way that somebody did not want.",
+     "walkthrough": "'Turn out' looks like 'prove to be in the end'; here it is something done to an unwilling tenant.",
+     "definitionFit": "A landlord does this when forcing an unwilling tenant to leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -472,6 +1506,51 @@
    "clue": {
     "text": "Change gears, points and lubricants",
     "enumeration": "7"
+   },
+   "solution": "GREASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lubricants",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Change",
+         "at": 0,
+         "note": "change tells you to alter the arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gears",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "points",
+       "at": 14,
+       "gives": "ES",
+       "note": "E and S are compass points, east and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic lists the jobs to be done on an old car.",
+     "walkthrough": "The garage theme makes 'points' look like the contacts in a car's ignition; they are on a compass.",
+     "definitionFit": "These thick oily substances keep the moving parts of machines running smoothly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -485,6 +1564,35 @@
    "clue": {
     "text": "Such twins were once inseparable",
     "enumeration": "7"
+   },
+   "solution": "SIAMESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such twins were once inseparable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such twins were once inseparable",
+       "at": 0,
+       "note": "inseparable is meant physically: twins born joined, whom surgeons once could not part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brother and sister used to go everywhere together.",
+     "walkthrough": "'Inseparable' suggests close affection; here it is bodily fact. The old name for conjoined twins comes from Chang and Eng, born in what is now Thailand.",
+     "definitionFit": "It is the old term for conjoined twins, whom early surgeons could not divide."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inseparable"
+    }
    }
   }
  ]
