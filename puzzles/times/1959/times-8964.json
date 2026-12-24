@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -452,10 +453,32 @@
     "enumeration": "6"
    },
    "solution": "PERSIA",
-   "annotationWithheld": {
-    "why": "\"Praise the country\": the answer is PRAISE rearranged, but no clue word signals the anagram.",
-    "clue": "Praise the country",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Praise",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriot is urged to speak well of the homeland.",
+     "walkthrough": "'Praise' looks like an instruction to the solver, but it is there only for its letters.",
+     "definitionFit": "It is the old name of Iran, a country in Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Praise"
+    }
    }
   },
   {
@@ -676,9 +699,36 @@
     "enumeration": "8"
    },
    "solution": "SWARMING",
-   "annotationWithheld": {
-    "why": "\"It's warming ? Not it\": the wordplay removes IT from IT'S WARMING, but no clue word defines the answer.",
-    "clue": "It's warming ? Not it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 15,
+       "note": "not says that something is to be left out of what was printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's warming",
+       "at": 0
+      },
+      {
+       "words": "it",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people disagree over whether the weather is getting hotter.",
+     "walkthrough": "No word defines the answer: Times clues of this period sometimes gave only the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -766,9 +816,38 @@
     "enumeration": "7"
    },
    "solution": "IDOLIZE",
-   "annotationWithheld": {
-    "why": "\"I doze, being about fifty-one\": the wordplay puts LI inside I DOZE, but no clue word defines the answer.",
-    "clue": "I doze, being about fifty-one"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being about",
+       "at": 8,
+       "note": "being about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I doze",
+       "at": 0
+      },
+      {
+       "words": "fifty-one",
+       "at": 20,
+       "gives": "LI",
+       "note": "LI is 51 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in early middle age admits to nodding off.",
+     "walkthrough": "'About' reads as 'roughly', giving an age. No word defines the answer: Times clues of this period sometimes gave only the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1148,9 +1227,50 @@
     "enumeration": "6"
    },
    "solution": "GOPHER",
-   "annotationWithheld": {
-    "why": "\"The General Post Office reconstruction is by her\": the wordplay is GPO rearranged + HER, but no clue word defines the answer.",
-    "clue": "The General Post Office reconstruction is by her"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is by",
+       "at": 39,
+       "note": "is by puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reconstruction",
+         "at": 24,
+         "note": "reconstruction means building again, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The General Post Office",
+         "at": 0,
+         "gives": "GPO",
+         "note": "GPO was the usual abbreviation for Britain's old state postal service"
+        }
+       ]
+      },
+      {
+       "words": "her",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman architect has redesigned the headquarters of the mail service.",
+     "walkthrough": "No word defines the answer: Times clues of this period sometimes gave only the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -1166,9 +1286,39 @@
     "enumeration": "8"
    },
    "solution": "TOGOLAND",
-   "annotationWithheld": {
-    "why": "\"Let a Japanese admiral disembark\": the wordplay is TOGO + LAND, but no clue word defines the answer.",
-    "clue": "Let a Japanese admiral disembark"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Let",
+       "at": 0,
+       "note": "let hands the first piece on to the second, which follows it directly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Japanese admiral",
+       "at": 4,
+       "gives": "TOGO",
+       "note": "Togo commanded the Japanese fleet that beat the Russians at Tsushima in 1905"
+      },
+      {
+       "words": "disembark",
+       "at": 23,
+       "gives": "LAND",
+       "note": "to land is to go ashore from a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval commander from the East should be allowed ashore.",
+     "walkthrough": "No word defines the answer, a former German colony in West Africa: Times clues of this period sometimes gave only the wordplay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
