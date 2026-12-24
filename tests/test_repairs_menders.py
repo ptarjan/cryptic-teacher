@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory() as d:
     report = R.sweep(by_name["cryptic_definition"], [str(path)])
     entry = report[str(path)]["done"]["1-across"]["new"]
     check("cryptic_definition sweep strips the bare answer",
-          entry["annotation"]["wordplay"]["parts"][0]["note"] == "a household animal;")
+          entry["annotation"]["wordplay"]["parts"][0]["note"] == "a household animal")
     check("a dry run writes nothing", json.loads(path.read_text(encoding="utf-8")) == stored)
     fit = R.sweep(by_name["fit_labels"], [str(path)])[str(path)]["done"]["1-across"]["new"]
     check("fit_labels sweep drops the label", not fit["annotation"]["explanation"]["definitionFit"].startswith("A plain"))
