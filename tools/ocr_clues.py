@@ -3910,6 +3910,9 @@ def split_joined(clue, others):
             two.append(fits[:1] if exact else here)
         if not close or not exact and any(min(len(x), len(y)) > 1 and is_word(x + y) for here in two for x, y in here):
             continue  # two pieces that spell a word are that word broken over a line end ("con sideration")
+        if not exact and any(len(t) > max(map(len, close[0])) and known(t) and beside(put, j, 1) and similar(w, t) >= PRINTS_SIMILAR
+                             for put in puts for j, t in enumerate(put)):
+            continue  # a reading prints the one word there ("broomstick" beside two "broom slick" for "broomsuick")
         x, y = max(close, key=lambda t: (similar(w, t[0] + t[1]), close.count(t)))
         # A print breaks no word after one letter, so a one-letter word is a
         # word apart ("a part"): spelt so by the word's own letters, or two
