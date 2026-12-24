@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "MONOTYPE",
    "1-down": "MALADY",
@@ -42,8 +42,18 @@
    "21-down": "STREAK",
    "23-across": "ACQUAINT",
    "27-across": "FRETWORK"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "UNDERCOVER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +67,46 @@
     "text": "Doctor has no kind word for printing",
     "enumeration": "8"
    },
-   "solution": "MONOTYPE"
+   "solution": "MONOTYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "word for printing",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is short for medical officer, an army doctor"
+      },
+      {
+       "words": "no",
+       "at": 11,
+       "gives": "NO"
+      },
+      {
+       "words": "kind",
+       "at": 14,
+       "gives": "TYPE",
+       "note": "a kind is a type or sort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tight-lipped physician has nothing nice to say to the press.",
+     "walkthrough": "'No kind word for printing' sounds like a refusal to comment. Break the phrase up: 'kind' is a noun meaning a sort, not an adjective meaning gentle.",
+     "definitionFit": "It is the name of a typesetting system that casts each letter as a separate piece of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 1,
@@ -71,7 +120,48 @@
     "text": "Complaint made by master to mistress",
     "enumeration": "6"
    },
-   "solution": "MALADY"
+   "solution": "MALADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 25,
+       "note": "to can mean up against, so one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "master",
+       "at": 18,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts"
+      },
+      {
+       "words": "mistress",
+       "at": 28,
+       "gives": "LADY",
+       "note": "the mistress of a house is its lady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the household grumbles to his wife.",
+     "walkthrough": "The 'complaint' is a medical one, not a grumble.",
+     "definitionFit": "A complaint can be an illness or ailment, as in a stomach complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +175,50 @@
     "text": "Going north to reform in some small measure",
     "enumeration": "6"
    },
-   "solution": "NOGGIN"
+   "solution": "NOGGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some small measure",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to reform",
+         "at": 12,
+         "note": "to reform is to form again, so the letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Going",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "north",
+       "at": 6,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone heads up the country to bring in modest improvements.",
+     "walkthrough": "In a down clue 'going north' often means reading upwards, but that leads nowhere here: 'going' supplies letters. The 'measure' is a drink, not a law.",
+     "definitionFit": "It is a small quantity of spirits, traditionally a quarter of a pint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +232,35 @@
     "text": "In a bitter-sweet fashion",
     "enumeration": "6"
    },
-   "solution": "TARTLY"
+   "solution": "TARTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a bitter-sweet fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a bitter-sweet fashion",
+       "at": 0,
+       "note": "think of a sharp or cutting manner, and of a sweet pastry whose name also means sharp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaves with mingled pleasure and regret.",
+     "walkthrough": "'Bitter-sweet' normally means happy and sad together. Here it splits into a sharp taste and a sweet, the filled pastry served as a pudding.",
+     "definitionFit": "To speak this way is to be sharp or sour, and the word contains the name of a sweet pastry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bitter-sweet"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +284,31 @@
      }
     ]
    },
-   "solution": "PLAINTOSEE"
+   "solution": "PLAINTOSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obvious",
+      "at": 0,
+      "meaning": "clear to anyone who looks"
+     },
+     {
+      "text": "prospect at Salisbury",
+      "at": 8,
+      "meaning": "a view at Salisbury, the English city beside a famous stretch of open grassland where Stonehenge stands"
+     }
+    ],
+    "explanation": {
+     "surface": "A cathedral city has a clear view.",
+     "walkthrough": "Salisbury Plain is the wide grassland near the English city of Salisbury, so a visitor there has that to look at.",
+     "definitionFit": "Anything obvious is easily noticed; at Salisbury, the famous grassland is what there is to look at."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prospect"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +322,51 @@
     "text": "A lot of detectives put in charge are bitter",
     "enumeration": "6"
    },
-   "solution": "ACIDIC"
+   "solution": "ACIDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bitter",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 20,
+       "note": "put means placed, so the next piece is simply set down beside what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "lot of detectives",
+       "at": 2,
+       "gives": "CID",
+       "note": "the CID, or Criminal Investigation Department, is the detective branch of a British police force"
+      },
+      {
+       "words": "in charge",
+       "at": 24,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several police officers resent being given responsibility.",
+     "walkthrough": "'Bitter' looks like the mood of the detectives, but it is a taste.",
+     "definitionFit": "Both describe a sharp, sour taste, or a sour tone of voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bitter"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +386,30 @@
      }
     ]
    },
-   "solution": "COMINGON"
+   "solution": "COMINGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage entrance",
+      "at": 0,
+      "meaning": "an actor's act of walking out from the wings"
+     },
+     {
+      "text": "improving",
+      "at": 18,
+      "meaning": "making progress, as a pupil or a plant might"
+     }
+    ],
+    "explanation": {
+     "surface": "The door used by the actors at a theatre is being done up.",
+     "walkthrough": "The 'stage entrance' is not a door but what an actor does when the cue is given.",
+     "definitionFit": "An actor who enters from the wings is doing this, and so is a learner who makes progress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +429,31 @@
      }
     ]
    },
-   "solution": "DEADDUCK"
+   "solution": "DEADDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandoned cause",
+      "at": 0,
+      "meaning": "something hopeless that nobody will support any longer"
+     },
+     {
+      "text": "could be tabled at Christmas",
+      "at": 16,
+      "meaning": "a roast bird that might be served for dinner on 25 December"
+     }
+    ],
+    "explanation": {
+     "surface": "A lost campaign might be put up for debate in late December.",
+     "walkthrough": "'Tabled' suggests a motion put before a meeting. Here it means set on the dining table, as a roast bird might be.",
+     "definitionFit": "The idiom means a hopeless project; taken literally, it is a lifeless bird ready for the festive dinner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tabled"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +467,30 @@
     "text": "Easy to be negligent",
     "enumeration": "8"
    },
-   "solution": "CARELESS"
+   "solution": "CARELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easy",
+      "at": 0,
+      "meaning": "free from worries, relaxed"
+     },
+     {
+      "text": "to be negligent",
+      "at": 5,
+      "meaning": "to be bothered to a smaller degree than one should, a phrase of two words"
+     }
+    ],
+    "explanation": {
+     "surface": "It takes no effort to neglect one's duties.",
+     "walkthrough": "The clue reads as a single remark, but 'easy' stands alone, in the sense of untroubled. For the other half, put a space in the middle of the answer.",
+     "definitionFit": "Someone easy in mind has no worries, and to be negligent is to be less concerned than you should."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Easy"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +510,31 @@
      }
     ]
    },
-   "solution": "LEGBREAK"
+   "solution": "LEGBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A twist at Lords",
+      "at": 0,
+      "meaning": "Lord's is a famous London cricket ground, and the twist is the spin a bowler gives the ball there"
+     },
+     {
+      "text": "a more serious injury",
+      "at": 20,
+      "meaning": "worse than a twisted ankle: a fracture of the limb"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hurt at a cricket ground may have sprained something, or worse.",
+     "walkthrough": "'Twist' suggests a sprain, which makes the 'more serious injury' sound like the next stage. At Lord's, the twist is put on the ball by a spin bowler.",
+     "definitionFit": "In cricket it is a ball that spins sideways on bouncing; read literally, it is a fractured limb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twist"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +548,48 @@
     "text": "… could damage single member on display",
     "enumeration": "6"
    },
-   "solution": "IMPAIR"
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could damage",
+      "at": 2,
+      "note": "the clue says 'could damage' where the answer is the plain verb, to damage"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "single",
+       "at": 15,
+       "gives": "I",
+       "note": "single means one, written as the Roman numeral I"
+      },
+      {
+       "words": "member",
+       "at": 22,
+       "gives": "MP",
+       "note": "a member of parliament is an MP"
+      },
+      {
+       "words": "display",
+       "at": 32,
+       "gives": "AIR",
+       "note": "to put something on display is to air it, as with opinions or grievances"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The injury carried over from the clue before might ruin an exhibit.",
+     "walkthrough": "The dots only join this clue to the one before. The 'member' sits in the House of Commons and is not a limb.",
+     "definitionFit": "To harm something, such as eyesight or judgement, is to weaken or spoil it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +603,31 @@
     "text": "Boring exercise for recruits",
     "enumeration": "8"
    },
-   "solution": "DRILLING"
+   "solution": "DRILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boring",
+      "at": 0,
+      "meaning": "making a hole with a rotating tool"
+     },
+     {
+      "text": "exercise for recruits",
+      "at": 7,
+      "meaning": "the marching and weapons practice given to new soldiers"
+     }
+    ],
+    "explanation": {
+     "surface": "New soldiers are made to do tedious training.",
+     "walkthrough": "'Boring' looks like a complaint about the exercise; it is making holes.",
+     "definitionFit": "One sense is making holes with a tool; the other is teaching soldiers to march on a parade ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Boring"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +641,57 @@
     "text": "A number back boy belonging to Pole",
     "enumeration": "6"
    },
-   "solution": "ANODAL"
+   "solution": "ANODAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "belonging to Pole",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "number",
+       "at": 2,
+       "gives": "NO"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back means towards the rear, so what it points at is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boy",
+         "at": 14,
+         "gives": "LAD",
+         "note": "a boy is a lad"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people support a lad of Polish parentage.",
+     "walkthrough": "The capital P suggests someone from Warsaw. The pole meant is an electrical terminal.",
+     "definitionFit": "The adjective refers to an anode, the positive terminal of an electrical device."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +711,30 @@
      }
     ]
    },
-   "solution": "UNDERCOVER"
+   "solution": "UNDERCOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheltered",
+      "at": 0,
+      "meaning": "protected from the weather by a roof or trees"
+     },
+     {
+      "text": "in secret",
+      "at": 10,
+      "meaning": "hidden behind a false identity, as a spy works"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody was given refuge without anyone knowing.",
+     "walkthrough": "It reads as one act, hiding a fugitive; cut after the first word and each part means the same phrase.",
+     "definitionFit": "Anyone beneath a roof is protected from the rain, and a spy with a false identity works secretly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sheltered"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +754,31 @@
      }
     ]
    },
-   "solution": "JOINFORCES"
+   "solution": "JOINFORCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combine",
+      "at": 0,
+      "meaning": "to unite or work together"
+     },
+     {
+      "text": "to put on uniform",
+      "at": 12,
+      "meaning": "to enlist in the army, navy or air force, the services"
+     }
+    ],
+    "explanation": {
+     "surface": "A harvesting machine has to be dressed for work.",
+     "walkthrough": "'Combine' can look like a noun, a business group or a farm machine, but it is a verb here. Someone who puts on uniform is entering the armed services.",
+     "definitionFit": "People who unite their efforts do this, and so, taken literally, does anyone who enlists in the services."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Combine"
+    }
+   }
   },
   {
    "number": 15,
@@ -313,7 +798,49 @@
      }
     ]
    },
-   "solution": "TOPBRASS"
+   "solution": "TOPBRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high command",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first sees",
+       "at": 14,
+       "note": "first says which piece leads, and sees means it meets the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spinner",
+       "at": 6,
+       "gives": "TOP",
+       "note": "a top is a toy that spins"
+      },
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "BRASS",
+       "note": "brass is British slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A profitable product comes to the attention of the generals.",
+     "walkthrough": "A 'money-spinner' is something that earns a lot of cash. Ignore the hyphen, and the spinner is a child's toy.",
+     "definitionFit": "It is an informal name for the most senior officers, from the metal decoration on their caps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spinner"
+    }
+   }
   },
   {
    "number": 16,
@@ -326,6 +853,41 @@
    "clue": {
     "text": "Horse might refuse to go little bit…",
     "enumeration": "8"
+   },
+   "solution": "STALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "might refuse to go",
+       "at": 6,
+       "gives": "STALL",
+       "note": "to stall is to stop and refuse to move, as an engine may"
+      },
+      {
+       "words": "little bit",
+       "at": 25,
+       "gives": "ION",
+       "note": "an ion is a tiny electrically charged particle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn mount may not move even a short distance.",
+     "walkthrough": "The 'little bit' is a tiny particle, not a short distance or part of a bridle.",
+     "definitionFit": "It is a male one, kept for breeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -340,7 +902,41 @@
     "text": "… to hamper perhaps in a manner of speaking",
     "enumeration": "8"
    },
-   "solution": "METAPHOR"
+   "solution": "METAPHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a manner of speaking",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps means maybe, suggesting that the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to hamper",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may get in the way of how a person talks.",
+     "walkthrough": "The dots only link this clue to the one before. 'In a manner of speaking' is an everyday phrase meaning 'so to speak', but here it points to a figure of speech.",
+     "definitionFit": "It is a figure of speech, describing one thing as if it were another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hamper"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +960,30 @@
      }
     ]
    },
-   "solution": "ONTHELEVEL"
+   "solution": "ONTHELEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0,
+      "meaning": "fair and honest"
+     },
+     {
+      "text": "like part of 4",
+      "at": 5,
+      "meaning": "4 is the answer to 4 down; its opening word is also a name for flat country, so this means situated on flat ground"
+     }
+    ],
+    "explanation": {
+     "surface": "Something closely resembles one portion of a set of four.",
+     "walkthrough": "'Just like' wants to be read together; cut between the words. 'Just' is an adjective meaning fair, and '4' sends you to another answer in the grid.",
+     "definitionFit": "Someone fair and honest is described this way, and so is anything standing on flat ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 19,
@@ -375,10 +994,53 @@
    },
    "length": 6,
    "clue": {
-    "text": "Joke with a catch could ge some raspberries",
+    "text": "Joke with a catch could get some raspberries",
     "enumeration": "6"
    },
-   "solution": "PUNNET"
+   "solution": "PUNNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could get some raspberries",
+      "at": 18,
+      "note": "the clue says what the thing may do, hold fruit, where the answer is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 5,
+       "note": "with means accompanied by, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Joke",
+       "at": 0,
+       "gives": "PUN",
+       "note": "a pun is a joke that plays on words"
+      },
+      {
+       "words": "a catch",
+       "at": 10,
+       "gives": "NET",
+       "note": "a net is a thing for catching fish or butterflies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gag with a hidden snag might be greeted with rude noises.",
+     "walkthrough": "Blowing a raspberry is making a rude noise to show scorn, which a bad joke may well earn. These raspberries are fruit.",
+     "definitionFit": "It is the small light basket in which soft fruit is sold, so it might well have raspberries put in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raspberries"
+    }
+   }
   },
   {
    "number": 20,
@@ -392,7 +1054,46 @@
     "text": "Is six right past being shrew?",
     "enumeration": "6"
    },
-   "solution": "VIRAGO"
+   "solution": "VIRAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrew",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "six",
+       "at": 3,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "words": "right",
+       "at": 7,
+       "gives": "R"
+      },
+      {
+       "words": "past",
+       "at": 13,
+       "gives": "AGO",
+       "note": "ago means in the past, as in long ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a child of six has outgrown bad temper.",
+     "walkthrough": "'Right past' reads as 'well beyond', but the two words do separate jobs. The 'shrew' is a scolding woman, as in Shakespeare's play, not the small animal.",
+     "definitionFit": "Both are old, unflattering words for a bad-tempered, scolding woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1107,31 @@
     "text": "Dash that band!",
     "enumeration": "6"
    },
-   "solution": "STREAK"
+   "solution": "STREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash",
+      "at": 0,
+      "meaning": "to run or move very fast"
+     },
+     {
+      "text": "that band",
+      "at": 5,
+      "meaning": "a long thin stripe of colour"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone curses a noisy group of musicians.",
+     "walkthrough": "'Dash that band!' sounds like a mild old-fashioned oath aimed at some musicians. The band is a stripe.",
+     "definitionFit": "To move at great speed is one sense; a stripe of colour, as in hair or bacon, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "band"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1145,41 @@
     "text": "Song and dance notice",
     "enumeration": "6"
    },
-   "solution": "BALLAD"
+   "solution": "BALLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dance",
+       "at": 9,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      },
+      {
+       "words": "notice",
+       "at": 15,
+       "gives": "AD",
+       "note": "an ad, or advertisement, is a public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poster advertises a musical show.",
+     "walkthrough": "'Song and dance' reads as one phrase; the definition is only its first word.",
+     "definitionFit": "It is a slow romantic number, or a sung verse that tells a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dance"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1193,48 @@
     "text": "Bill gets peculiar to inform",
     "enumeration": "8"
    },
-   "solution": "ACQUAINT"
+   "solution": "ACQUAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to inform",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 5,
+       "note": "gets means obtains, so the first piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, a bill"
+      },
+      {
+       "words": "peculiar",
+       "at": 10,
+       "gives": "QUAINT",
+       "note": "quaint means odd or peculiar in an old-fashioned way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill becomes strange about telling tales.",
+     "walkthrough": "'Bill' at the start of a clue looks like a man's name, but it is a request for payment.",
+     "definitionFit": "To make someone aware of facts is to tell them, as in familiarising a person with the details."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 24,
@@ -447,6 +1247,41 @@
    "clue": {
     "text": "An old flame is just about to land",
     "enumeration": "6"
+   },
+   "solution": "ALIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to land",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is the indefinite article, which becomes a before a consonant"
+      },
+      {
+       "words": "old flame is just about",
+       "at": 3,
+       "gives": "LIGHT",
+       "note": "a flame, such as an old lamp or candle, is more or less a light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former lover is on the point of touching down.",
+     "walkthrough": "An 'old flame' is usually an ex, but here the flame is a real one that shines. 'Just about' admits that the match is a loose one.",
+     "definitionFit": "A bird or a passenger that comes down and settles somewhere does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flame"
+    }
    }
   },
   {
@@ -466,6 +1301,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EVENDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the same time",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just",
+       "at": 7,
+       "gives": "EVEN",
+       "note": "even can mean fair or just, as in even-handed"
+      },
+      {
+       "words": "one appointment",
+       "at": 12,
+       "gives": "DATE",
+       "note": "a date is an appointment to meet someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a single booking for that hour.",
+     "walkthrough": "'Just one' reads as 'only one', but 'just' stands alone and means fair. The answer is an old legal and business phrase, as in 'a letter of even date'.",
+     "definitionFit": "In formal letters and legal documents, the phrase refers to something written on the same day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -479,6 +1349,49 @@
    "clue": {
     "text": "Watchmaker is told to go by rail",
     "enumeration": "6"
+   },
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watchmaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 25,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "told to go",
+       "at": 14,
+       "gives": "SENT",
+       "note": "someone told to go somewhere is sent there"
+      },
+      {
+       "words": "rail",
+       "at": 28,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman who repairs clocks is advised to take the train.",
+     "walkthrough": "The watch is a spell of guard duty, not a timepiece.",
+     "definitionFit": "A soldier on guard duty keeps watch, so is playfully called the maker of one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Watchmaker"
+    }
    }
   },
   {
@@ -493,7 +1406,41 @@
     "text": "Ornamental craft could worry Labour",
     "enumeration": "8"
    },
-   "solution": "FRETWORK"
+   "solution": "FRETWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornamental craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "worry",
+       "at": 23,
+       "gives": "FRET",
+       "note": "to fret is to worry"
+      },
+      {
+       "words": "Labour",
+       "at": 29,
+       "gives": "WORK",
+       "note": "labour is work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decorative boats might trouble a British political party.",
+     "walkthrough": "The capital letter suggests the British political party, but only the ordinary noun 'labour' is needed. The 'craft' is a skill, not a boat.",
+     "definitionFit": "It is decorative woodwork with patterns cut out by a fine saw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Labour"
+    }
+   }
   }
  ]
 }
