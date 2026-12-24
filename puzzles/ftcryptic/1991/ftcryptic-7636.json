@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-19",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "ASSOCIATION",
    "1-down": "ABDICATE",
@@ -44,8 +44,28 @@
    "26-across": "WHIPPERIN",
    "27-across": "EXTRA",
    "29-across": "NUMBERPLATE"
+  },
+  "looked": {
+   "7-across": {
+    "answer": "SET",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "CHEKHOV",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "LAG",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +79,34 @@
     "text": "Football club?",
     "enumeration": "11"
    },
-   "solution": "ASSOCIATION"
+   "solution": "ASSOCIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Football club?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Football club",
+       "at": 0,
+       "note": "read 'club' as any body of people joined together, and recall the full name of the code of football that is shortened to soccer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a request for a team such as Arsenal. The first word is instead the formal name of the sport, as in the FA, and the second is a plain synonym.",
+     "definitionFit": "Soccer's official name uses this word, and it also means a society of members."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +120,34 @@
     "text": "Abandon royal dignity",
     "enumeration": "8"
    },
-   "solution": "ABDICATE"
+   "solution": "ABDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandon royal dignity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abandon royal dignity",
+       "at": 0,
+       "note": "'dignity' here is high rank or office, and to abandon it is to give it up formally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king or queen forgets how to behave and lets go in public.",
+     "walkthrough": "It suggests a monarch behaving badly, but 'dignity' has its older sense of high office: Edward VIII gave his up in 1936.",
+     "definitionFit": "To give up the throne is to renounce the rank of king or queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dignity"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +161,51 @@
     "text": "Sally is involved with transport curriculum",
     "enumeration": "8"
    },
-   "solution": "SYLLABUS"
+   "solution": "SYLLABUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curriculum",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is involved",
+         "at": 6,
+         "note": "involved can mean tangled or complicated, so the letters are tangled up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sally",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "transport",
+       "at": 23,
+       "gives": "BUS",
+       "note": "a bus is a form of public transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Sally helps to plan a course of study about vehicles.",
+     "walkthrough": "'Transport curriculum' looks like one phrase, a course about vehicles; split it and the course is the definition by itself.",
+     "definitionFit": "It is the list of topics to be taught in a course of study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,6 +218,39 @@
    "clue": {
     "text": "This dance can go wild",
     "enumeration": "5"
+   },
+   "solution": "CONGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 18,
+       "note": "wild means out of control, so the letters do not keep their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can go",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain dance is liable to get out of hand.",
+     "definitionFit": "It is a Latin American dance performed by people in a long line, each holding the person in front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -114,7 +265,48 @@
     "text": "Mean to declare before very long",
     "enumeration": "7"
    },
-   "solution": "AVERAGE"
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "before says that one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to declare",
+       "at": 5,
+       "gives": "AVER",
+       "note": "to aver is to state firmly"
+      },
+      {
+       "words": "very long",
+       "at": 23,
+       "gives": "AGE",
+       "note": "an age is a very long time, as in 'it took an age'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to make an announcement soon.",
+     "walkthrough": "'Mean to' looks like 'intend to' and 'before very long' like 'soon'. The first word is really a term from arithmetic.",
+     "definitionFit": "In arithmetic, both words name the total of a set of values divided by how many there are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +320,30 @@
     "text": "Alphabetical lists used in mathematics",
     "enumeration": "7"
    },
-   "solution": "INDICES"
+   "solution": "INDICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alphabetical lists",
+      "at": 0,
+      "meaning": "the pages at the back of books that say where each subject is mentioned"
+     },
+     {
+      "text": "used in mathematics",
+      "at": 19,
+      "meaning": "the small raised numbers that show powers, such as the 2 in x squared"
+     }
+    ],
+    "explanation": {
+     "surface": "Mathematicians work with lists arranged from A to Z.",
+     "walkthrough": "It reads as one statement about lists that mathematicians use, but the lists are in books and the mathematical things are powers.",
+     "definitionFit": "They are the reference lists at the back of books, and the exponents written above numbers in algebra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lists"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +357,42 @@
     "text": "Modern home for an Englishman in the north-east",
     "enumeration": "9"
    },
-   "solution": "NEWCASTLE"
+   "solution": "NEWCASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the north-east",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Modern",
+       "at": 0,
+       "gives": "NEW",
+       "note": "new means modern or recent"
+      },
+      {
+       "words": "home for an Englishman",
+       "at": 7,
+       "gives": "CASTLE",
+       "note": "a castle, from the proverb that an Englishman's home is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English person lives in an up-to-date house in one corner of the country.",
+     "walkthrough": "The proverb 'an Englishman's home is his castle' supplies the second part. The definition gives only a location: a city on the River Tyne in the north-east of England.",
+     "definitionFit": "The city on the Tyne lies in that corner of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,6 +405,30 @@
    "clue": {
     "text": "Ready to go down",
     "enumeration": "3"
+   },
+   "solution": "SET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready",
+      "at": 0,
+      "meaning": "fully prepared, as at the start of a race"
+     },
+     {
+      "text": "to go down",
+      "at": 6,
+      "meaning": "to sink below the horizon, as the sun does each evening"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is prepared to descend, or to lose.",
+     "walkthrough": "It reads as one phrase, about being prepared to descend; cut it after the first word and each part defines the same short word.",
+     "definitionFit": "Runners on their marks are prepared to start, and the sun sinks in the evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -169,7 +443,48 @@
     "text": "Make a mistake and throw out the drink",
     "enumeration": "6"
    },
-   "solution": "SHERRY"
+   "solution": "SHERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the drink",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 25,
+       "note": "out can mean on the outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throw",
+       "at": 19,
+       "gives": "SHY",
+       "note": "to shy is to throw, as at a British fairground coconut shy"
+      },
+      {
+       "words": "Make a mistake",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to make a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pours the wrong thing and has to tip it away.",
+     "walkthrough": "'Throw out' looks like one action, getting rid of the drink; split it, and the second word only gives a position.",
+     "definitionFit": "It is a fortified wine from the Jerez region of Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +498,40 @@
     "text": "Sums lost at rummy",
     "enumeration": "6"
    },
-   "solution": "TOTALS"
+   "solution": "TOTALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sums",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rummy",
+       "at": 13,
+       "note": "rummy can mean odd or peculiar as well as a card game, so the letters fall in an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lost at",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gambled away money in a card game.",
+     "walkthrough": "'Rummy' looks like the card game, but it is also an old British slang word for odd or strange.",
+     "definitionFit": "Each is the result of adding numbers up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rummy"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,6 +544,40 @@
    "clue": {
     "text": "Bob from Sandy Lane",
     "enumeration": "5"
+   },
+   "solution": "DYLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 4,
+       "note": "from says the answer is to be taken out of the words that come next, where it sits complete"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sandy Lane",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Bob comes from a street called Sandy Lane.",
+     "walkthrough": "Bob seems to be any local resident, but he is the American singer-songwriter who won the Nobel Prize in Literature.",
+     "definitionFit": "The singer of 'Blowin' in the Wind' has this surname, so his first name points to him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -210,7 +592,40 @@
     "text": "Contract women tend to break",
     "enumeration": "9"
    },
-   "solution": "ENDOWMENT"
+   "solution": "ENDOWMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to break",
+       "at": 20,
+       "note": "to break something is to smash it up, so its parts end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "women tend",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women are inclined to go back on a signed agreement.",
+     "walkthrough": "The insurance sense is needed: a type of policy, often tied to a British mortgage, that pays a lump sum on a fixed date.",
+     "definitionFit": "It is a life insurance policy paying out a lump sum, and a policy is an agreement between two parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tend"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +639,57 @@
     "text": "Tea a sailor can brew for the coach",
     "enumeration": "9"
    },
-   "solution": "CHARABANC"
+   "solution": "CHARABANC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the coach",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tea",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "char is British slang for tea, as in 'a cup of char'"
+      },
+      {
+       "words": "a sailor",
+       "at": 4,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brew",
+         "at": 17,
+         "note": "brewing stirs and mixes ingredients together, so letters are mixed too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is able to make a hot drink for the team's trainer.",
+     "walkthrough": "The coach is a vehicle, not a trainer: an early open-topped bus used in Britain for day trips and works outings.",
+     "definitionFit": "It is an old word for a motor bus used on sightseeing outings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coach"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +703,57 @@
     "text": "A danger out east at this time of the year",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this time of the year",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 9,
+         "note": "out says that something leaves, so it is removed from what stands before it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 2,
+         "gives": "PERIL",
+         "note": "peril means serious danger"
+        },
+        {
+         "words": "east",
+         "at": 13,
+         "gives": "E",
+         "note": "E is the abbreviation for east, a compass point"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Far East is a risky place to be in the present season.",
+     "walkthrough": "'Out east' sounds like a posting to Asia, but the two words do separate jobs. 'This time' is counted from when the puzzle was printed, so the clue assumes a spring solver.",
+     "definitionFit": "It is a month, so it names a part of the calendar, the current one when the clue was set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +767,42 @@
     "text": "Kind of shirt with a frill-very tasteful",
     "enumeration": "7"
    },
-   "solution": "TRUFFLE"
+   "solution": "TRUFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very tasteful",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kind of shirt",
+       "at": 0,
+       "gives": "T",
+       "note": "T is the kind of shirt with short sleeves and no collar"
+      },
+      {
+       "words": "a frill",
+       "at": 19,
+       "gives": "RUFFLE",
+       "note": "a ruffle is a gathered strip of cloth used as trimming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shirt trimmed with a frill is a most elegant garment.",
+     "walkthrough": "'Tasteful' suggests elegance in dress, but here it means full of taste: something eaten, not worn.",
+     "definitionFit": "The prized underground fungus, or the rich chocolate, is full of flavour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tasteful"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +822,35 @@
      }
     ]
    },
-   "solution": "FRYINGPAN"
+   "solution": "FRYINGPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's worse to come out of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's worse to come out of this",
+       "at": 0,
+       "note": "think of the proverb about leaving one hot place and landing in the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone predicts that a bad situation will have even nastier results.",
+     "walkthrough": "It sounds like a gloomy forecast, but read 'come out of' as physically leaving. The proverb says that what follows is the fire.",
+     "definitionFit": "In the proverb, those who jump out of this kitchen vessel land in the fire, which is worse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,6 +863,43 @@
    "clue": {
     "text": "Son of Adam said to sound archaic",
     "enumeration": "4"
+   },
+   "solution": "SETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Son of Adam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SETH",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 12,
+       "note": "said means spoken, so a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to sound archaic",
+       "at": 17,
+       "gives": "SAITH",
+       "note": "to sound is to utter, and saith is the old biblical form of says"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is accused of talking in an old-fashioned way.",
+     "walkthrough": "'Son of Adam' can mean any man, but here it is one named person. The old verb is found in 'Thus saith the Lord' and is commonly pronounced as one short syllable.",
+     "definitionFit": "In Genesis he is the third named child of Adam and Eve, born after Cain and Abel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -305,7 +920,41 @@
      }
     ]
    },
-   "solution": "CHINATEA"
+   "solution": "CHINATEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for brewers?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 11,
+       "note": "arranged means put into order, so the letters are set out in a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A teach-in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beer makers are to attend an organised series of lectures.",
+     "walkthrough": "'Brewers' suggests people who make beer, but anyone with a kettle and a pot also brews.",
+     "definitionFit": "People who brew a pot may use this leaf, such as Keemun or Lapsang Souchong."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brewers"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +968,35 @@
     "text": "Exaggerate the speed of cricket",
     "enumeration": "8"
    },
-   "solution": "OVERRATE"
+   "solution": "OVERRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER RATE",
+     "parts": [
+      {
+       "words": "the speed of cricket",
+       "at": 11,
+       "note": "in cricket the bowling is done in sets of six balls, and its speed is measured by how many sets are bowled in an hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims that cricket is a faster game than it really is.",
+     "walkthrough": "'Exaggerate' looks like an instruction about the speed, but it is the definition on its own. The rest is a cricket statistic, for which slow teams can be fined.",
+     "definitionFit": "To value something too highly is to make too much of its merits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speed"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +1010,34 @@
     "text": "A good song?",
     "enumeration": "4"
    },
-   "solution": "HYMN"
+   "solution": "HYMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good song?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good song",
+       "at": 0,
+       "note": "take 'good' in the sense of godly or holy, and think of what a congregation sings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Good' seems to judge the quality of the music, but it describes what the song is about: praise of God.",
+     "definitionFit": "It is a religious song of praise, so it is good in the sense of pious."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +1051,40 @@
     "text": "Rum's not what the cure's made of",
     "enumeration": "7"
    },
-   "solution": "NOSTRUM"
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cure",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 26,
+       "note": "made of says that the answer is constructed from the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rum's not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The medicine turns out to contain no rum.",
+     "walkthrough": "'Rum' tempts you to read it as 'odd', a shuffling signal, but here it is part of the letters. The cure is usually a quack's.",
+     "definitionFit": "It is a medicine or pet remedy, often one of doubtful worth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rum's"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +1098,35 @@
     "text": "He had an uncle and sisters on the stage",
     "enumeration": "7"
    },
-   "solution": "CHEKHOV"
+   "solution": "CHEKHOV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had an uncle and sisters on the stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had an uncle and sisters on the stage",
+       "at": 0,
+       "note": "the relatives are the title characters of plays, and 'he' is the man who wrote them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man comes from a family of actors.",
+     "walkthrough": "The relatives are not performers in his family: 'Uncle Vanya' and 'Three Sisters' are his plays.",
+     "definitionFit": "The Russian dramatist wrote 'Uncle Vanya' and 'Three Sisters'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "had"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +1140,40 @@
     "text": "Case Len resolved to clear up",
     "enumeration": "7"
    },
-   "solution": "CLEANSE"
+   "solution": "CLEANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear up",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resolved",
+       "at": 9,
+       "note": "resolved can mean broken up into parts, so the letters are separated and put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Case Len",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective called Len solves a case and settles the matter.",
+     "walkthrough": "It sounds like a detective closing a file, but 'clear up' has to do with dirt, not mystery.",
+     "definitionFit": "To remove dirt from something is to tidy it and make it pure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1187,35 @@
     "text": "A scoop for the gardening correspondent?",
     "enumeration": "6"
    },
-   "solution": "TROWEL"
+   "solution": "TROWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scoop for the gardening correspondent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A scoop for the gardening correspondent",
+       "at": 0,
+       "note": "a 'scoop' can be an exclusive story or a tool for digging, and a gardener wants the tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist on the gardening pages lands an exclusive story.",
+     "walkthrough": "With a 'correspondent' about, 'scoop' looks like an exclusive news story. In the garden it is a small hand tool.",
+     "definitionFit": "It is the small hand tool a gardener uses to scoop up earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scoop"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,6 +1228,41 @@
    "clue": {
     "text": "First-rate swimmer in far from peak condition?",
     "enumeration": "6"
+   },
+   "solution": "AILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in far from peak condition?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First-rate",
+       "at": 0,
+       "gives": "AI",
+       "note": "A1 means first-rate, and the figure 1 looks like the letter I"
+      },
+      {
+       "words": "swimmer",
+       "at": 11,
+       "gives": "LING",
+       "note": "a ling is a sea fish related to the cod, so it swims"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion athlete turns up at the pool badly out of shape.",
+     "walkthrough": "The swimmer is a fish, not an athlete.",
+     "definitionFit": "Someone in poor health is unwell, a long way from being at their fittest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swimmer"
+    }
    }
   },
   {
@@ -416,7 +1277,48 @@
     "text": "Check the key in, as a rule",
     "enumeration": "5"
    },
-   "solution": "REIGN"
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rule",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Check",
+       "at": 0,
+       "gives": "REIN",
+       "note": "to rein is to check or restrain, as with a horse"
+      },
+      {
+       "words": "the key",
+       "at": 6,
+       "gives": "G",
+       "note": "G is one of the musical keys, named by a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone routinely makes sure that the key is in the lock.",
+     "walkthrough": "'As a rule' looks like 'usually', but only its last word defines the answer, in the sense of governing. The key is musical.",
+     "definitionFit": "To govern as king or queen is to hold sway over a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1332,59 @@
     "text": "Somehow resent accepting little bribe",
     "enumeration": "9"
    },
-   "solution": "SWEETENER"
+   "solution": "SWEETENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bribe",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 15,
+       "note": "accepting means taking in, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Somehow",
+         "at": 0,
+         "note": "somehow means in some way or other, so the letters may come in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "resent",
+         "at": 8,
+         "note": "these are the letters to be rearranged, taken as printed"
+        }
+       ]
+      },
+      {
+       "words": "little",
+       "at": 25,
+       "gives": "WEE",
+       "note": "wee is a chiefly Scottish word for little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People feel bitter about being given such a small backhander.",
+     "walkthrough": "'Little bribe' seems to belong together, but the adjective is part of the wordplay and only the noun defines the answer.",
+     "definitionFit": "It is an informal word for an inducement offered to make someone agree to a deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1404,30 @@
      }
     ]
    },
-   "solution": "TIEUP"
+   "solution": "TIEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secure",
+      "at": 0,
+      "meaning": "a verb: to fasten with rope, as with a boat at a quay"
+     },
+     {
+      "text": "link",
+      "at": 7,
+      "meaning": "a noun: a connection or partnership, as between two companies"
+     }
+    ],
+    "explanation": {
+     "surface": "This is a connection that is safe from eavesdroppers.",
+     "walkthrough": "It reads as an adjective and noun, a safe connection; the first word is really a verb, and each word defines the answer alone.",
+     "definitionFit": "To moor a boat is to fasten it, and a business partnership is a connection between firms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Secure"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1447,35 @@
      }
     ]
    },
-   "solution": "WHIPPERIN"
+   "solution": "WHIPPERIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Huntsman's assistant who cracks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Huntsman's assistant who cracks",
+       "at": 0,
+       "note": "'cracks' is what this helper does with the lash carried to control the hounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunt servant gives way under the strain.",
+     "walkthrough": "'Cracks' suggests a breakdown, but it is the noise of a lash. In British fox-hunting this helper keeps the hounds from straying from the pack.",
+     "definitionFit": "This hunt official helps the huntsman manage the hounds, using a lash to do it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cracks"
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1489,31 @@
     "text": "He's an actor -no less!",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's an actor",
+      "at": 0,
+      "meaning": "a performer hired for a crowd scene, usually with no lines"
+     },
+     {
+      "text": "no less",
+      "at": 15,
+      "meaning": "if something is not less, it can be more or additional"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is impressed to learn that a man is on the stage.",
+     "walkthrough": "'No less' sounds like an admiring remark about the actor's status, yet this performer is among the humblest on a film set. Taken literally, it points to more.",
+     "definitionFit": "A film's crowd scenes use such background performers, and the word also means more, the opposite of less."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,6 +1526,31 @@
    "clue": {
     "text": "He's had plenty of time to insulate the boiler",
     "enumeration": "3"
+   },
+   "solution": "LAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's had plenty of time",
+      "at": 0,
+      "meaning": "'time' is a prison sentence, and this is British slang for a convict who has often been inside"
+     },
+     {
+      "text": "to insulate the boiler",
+      "at": 24,
+      "meaning": "to wrap a hot-water tank or pipes in material that keeps the heat in"
+     }
+    ],
+    "explanation": {
+     "surface": "A man has been slow to get round to a household job.",
+     "walkthrough": "He sounds like someone putting off a household task, but 'time' is time in jail: an 'old' one of these is a habitual convict in British slang.",
+     "definitionFit": "A habitual convict has served many sentences, and the verb means to cover boilers and pipes to stop heat escaping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -517,7 +1571,42 @@
      }
     ]
    },
-   "solution": "NUMBERPLATE"
+   "solution": "NUMBERPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The modern highwayman needs this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "count",
+       "at": 36,
+       "gives": "NUMBER",
+       "note": "to number things is to count them"
+      },
+      {
+       "words": "the silver",
+       "at": 42,
+       "gives": "PLATE",
+       "note": "plate is a collective word for silver dishes and cutlery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A present-day robber needs help to reckon up the stolen silver.",
+     "walkthrough": "The highwayman is no mounted robber but a motorist, a man on the highway, whose car must by law show its registration. Americans call the item a license plate.",
+     "definitionFit": "Every driver on the road must have a registration displayed on the car."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highwayman"
+    }
+   }
   }
  ]
 }

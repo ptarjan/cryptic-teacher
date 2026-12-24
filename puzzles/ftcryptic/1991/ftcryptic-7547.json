@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-across": "TARGET",
+   "1-down": "THATCHER",
+   "3-down": "EMPIRE",
+   "4-across": "STRAIGHT",
+   "5-down": "TOTS",
+   "6-down": "ARRANGER",
+   "7-down": "GUINEA",
+   "8-down": "TIGHTS",
+   "10-across": "STARLING",
+   "11-down": "SCRUPLE",
+   "12-across": "CONTRACT",
+   "13-across": "INDENT",
+   "16-across": "QUARTER",
+   "20-across": "PRELATE",
+   "21-across": "PLEA",
+   "22-down": "PLATER",
+   "26-across": "DESPATCH",
+   "31-across": "ATTEND"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "RARENESS",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "FRITTER",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FLATRACE",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LABOUR",
+    "sure": 95,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "UNFAIR",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +83,40 @@
     "text": "Desired objective for sailor to attain",
     "enumeration": "6"
    },
-   "solution": "TARGET"
+   "solution": "TARGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desired objective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 22,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a seaman"
+      },
+      {
+       "words": "to attain",
+       "at": 29,
+       "gives": "GET",
+       "note": "to attain something is to get it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is given a goal worth reaching.",
+     "definitionFit": "An aim you are trying to reach, such as a sales figure, is what you want to hit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sailor"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +130,31 @@
     "text": "Politician concerned with overall protection perhaps",
     "enumeration": "8"
    },
-   "solution": "THATCHER"
+   "solution": "THATCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politician",
+      "at": 0,
+      "meaning": "a British Conservative who was Prime Minister from 1979 to 1990"
+     },
+     {
+      "text": "concerned with overall protection perhaps",
+      "at": 11,
+      "meaning": "a craftsman who covers a whole cottage with straw or reeds"
+     }
+    ],
+    "explanation": {
+     "surface": "A minister worries about keeping the whole country safe.",
+     "walkthrough": "'Overall protection' sounds like defence policy, but it is protection over all of a house: the roof.",
+     "definitionFit": "Margaret was a British Prime Minister, and the craftsman of that name covers cottages with straw roofs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overall"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +167,31 @@
    "clue": {
     "text": "Scarcity prized by some meat-eaters?",
     "enumeration": "8"
+   },
+   "solution": "RARENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scarcity",
+      "at": 0,
+      "meaning": "the state of being seldom found"
+     },
+     {
+      "text": "prized by some meat-eaters?",
+      "at": 9,
+      "meaning": "the quality of a steak that is only lightly cooked"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain carnivores treasure food that is hard to come by.",
+     "walkthrough": "Nobody prizes a shortage of meat; the diners like their steak red in the middle.",
+     "definitionFit": "Things seldom found have this quality, and so does an underdone steak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prized"
+    }
    }
   },
   {
@@ -71,7 +206,47 @@
     "text": "The realm of the politician in Ireland",
     "enumeration": "6"
    },
-   "solution": "EMPIRE"
+   "solution": "EMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The realm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ireland",
+       "at": 31,
+       "gives": "EIRE",
+       "note": "Eire is the Irish name for the country"
+      },
+      {
+       "words": "the politician",
+       "at": 13,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish statesman surveys the territory he controls.",
+     "definitionFit": "A realm is the territory under one ruler, here an emperor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "politician"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +260,30 @@
     "text": "Respectably conducted flat",
     "enumeration": "8"
    },
-   "solution": "STRAIGHT"
+   "solution": "STRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respectably conducted",
+      "at": 0,
+      "meaning": "honest and law-abiding, as in keeping to the narrow path"
+     },
+     {
+      "text": "flat",
+      "at": 22,
+      "meaning": "level or even, with no bend or bump"
+     }
+    ],
+    "explanation": {
+     "surface": "An apartment is run in a thoroughly decent manner.",
+     "walkthrough": "'Flat' looks like an apartment, with the first two words describing how it is run; it is an adjective meaning level.",
+     "definitionFit": "Someone honest behaves this way, and a surface with no curve or bump is level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +297,42 @@
     "text": "Animal brought up with children",
     "enumeration": "4"
    },
-   "solution": "TOTS"
+   "solution": "TOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "children",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 7,
+       "note": "in a down answer, bringing something up means it is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "STOT",
+       "note": "a stot is a Scots and northern English word for a young bullock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet is raised alongside the youngsters of the family.",
+     "walkthrough": "'Brought up' suggests rearing a pet; here it is a movement up the column.",
+     "definitionFit": "Very young boys and girls are informally called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brought"
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +346,53 @@
     "text": "He'll fix it for artist to go round with guide",
     "enumeration": "8"
    },
-   "solution": "ARRANGER"
+   "solution": "ARRANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll fix it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to go round",
+         "at": 24,
+         "note": "to go round is to turn about, so the piece it governs faces the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 17,
+         "gives": "RA",
+         "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "guide",
+       "at": 41,
+       "gives": "RANGER",
+       "note": "a Ranger is a senior member of the Girl Guides in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful man books a painter on a guided tour.",
+     "walkthrough": "'Go round' looks like touring a gallery or being a container; it turns the artist about.",
+     "definitionFit": "A person who fixes things up, such as a meeting or a musical score, organises them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +406,35 @@
     "text": "Where money may be found",
     "enumeration": "6"
    },
-   "solution": "GUINEA"
+   "solution": "GUINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where money may be found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where money may be found",
+       "at": 0,
+       "note": "'where' asks for a place on the map, and its name is also that of an old British coin worth 21 shillings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wondering where to look for cash.",
+     "walkthrough": "The place is a West African country whose name is itself a piece of money: an old British gold coin, later a sum of 21 shillings.",
+     "definitionFit": "It is a West African country, and an old British coin has the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 8,
@@ -141,7 +448,41 @@
     "text": "Hosiery ending in narrow point",
     "enumeration": "6"
    },
-   "solution": "TIGHTS"
+   "solution": "TIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hosiery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ending in narrow",
+       "at": 8,
+       "gives": "TIGHT",
+       "note": "a narrow squeeze is a tight one"
+      },
+      {
+       "words": "point",
+       "at": 25,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stockings taper to a slim tip at the toe.",
+     "walkthrough": "'Narrow point' looks like one phrase for a tapering toe; split it, and the point is on a compass.",
+     "definitionFit": "They are a garment covering the legs and feet, sold with stockings and socks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,6 +495,63 @@
    "clue": {
     "text": "Unexpected output on a railway system",
     "enumeration": "6"
+   },
+   "solution": "ABRUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexpected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "in an across answer, a piece that is on another is attached after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "words": "railway system",
+       "at": 23,
+       "gives": "BR",
+       "note": "BR is British Rail, the national network when this puzzle appeared"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out can mean wrong or disordered, so the letters it governs are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rail network surprises everyone by producing more than planned.",
+     "walkthrough": "'Output' has to be cut into 'out' and 'put', a trick older setters allowed themselves: the first half is an instruction to the second.",
+     "definitionFit": "A sudden stop or ending is one that nobody saw coming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "output"
+    }
    }
   },
   {
@@ -168,7 +566,41 @@
     "text": "Outstanding fish or bird",
     "enumeration": "8"
    },
-   "solution": "STARLING"
+   "solution": "STARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Outstanding",
+       "at": 0,
+       "gives": "STAR",
+       "note": "a star pupil or star player is an outstanding one"
+      },
+      {
+       "words": "fish",
+       "at": 12,
+       "gives": "LING",
+       "note": "a ling is a long, slender sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prize creature might be something with fins or something with wings.",
+     "walkthrough": "'Outstanding' seems to describe both creatures, but it is a separate piece of the wordplay.",
+     "definitionFit": "It is a common songbird with dark, glossy, speckled plumage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +614,30 @@
     "text": "Moral objection of little weight",
     "enumeration": "7"
    },
-   "solution": "SCRUPLE"
+   "solution": "SCRUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moral objection",
+      "at": 0,
+      "meaning": "a qualm of conscience about doing something"
+     },
+     {
+      "text": "little weight",
+      "at": 19,
+      "meaning": "an apothecaries' unit of 20 grains, about 1.3 grams"
+     }
+    ],
+    "explanation": {
+     "surface": "An ethical protest carries hardly any force.",
+     "walkthrough": "'Of little weight' reads as unimportant, but the weight is a real unit once used by apothecaries.",
+     "definitionFit": "A qualm of conscience goes by this name, and so does the apothecaries' unit of 20 grains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +651,30 @@
     "text": "Shrink from undertaking",
     "enumeration": "8"
    },
-   "solution": "CONTRACT"
+   "solution": "CONTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrink",
+      "at": 0,
+      "meaning": "to become smaller, as metal does when it cools"
+     },
+     {
+      "text": "undertaking",
+      "at": 12,
+      "meaning": "a formal agreement to do something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is too timid to take on a task.",
+     "walkthrough": "'Shrink from' reads as recoiling; 'shrink' alone means get smaller, and 'from' only joins the halves.",
+     "definitionFit": "Stressed on the second syllable it means get smaller; stressed on the first, it is a binding agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shrink"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +688,30 @@
     "text": "Cut in requisition",
     "enumeration": "6"
    },
-   "solution": "INDENT"
+   "solution": "INDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut in",
+      "at": 0,
+      "meaning": "to make a notch in an edge"
+     },
+     {
+      "text": "requisition",
+      "at": 7,
+      "meaning": "an official order for goods or stores, chiefly in British use"
+     }
+    ],
+    "explanation": {
+     "surface": "An order for supplies has been reduced.",
+     "walkthrough": "'Cut in requisition' looks like a reduced order; 'cut in' is a verb of its own, meaning to notch.",
+     "definitionFit": "To notch an edge is to do this, and in British offices an official order for stores has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 14,
@@ -223,6 +724,30 @@
    "clue": {
     "text": "Waste food",
     "enumeration": "7"
+   },
+   "solution": "FRITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waste",
+      "at": 0,
+      "meaning": "to squander money or time bit by bit, usually with 'away'"
+     },
+     {
+      "text": "food",
+      "at": 6,
+      "meaning": "a piece of fruit, meat or vegetable fried in batter"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone throws away perfectly good things to eat.",
+     "walkthrough": "It reads as throwing food out; each word is a separate definition.",
+     "definitionFit": "To squander time or money is to do this with it, and a slice of apple fried in batter is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Waste"
+    }
    }
   },
   {
@@ -236,6 +761,40 @@
    "clue": {
     "text": "Take a second portion in comfort",
     "enumeration": "4"
+   },
+   "solution": "EASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comfort",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "portion",
+       "at": 14,
+       "note": "a portion is a part of something, so only part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take a second",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner relaxes and has another helping.",
+     "walkthrough": "'Take a second portion' looks like asking for another helping, but the portion is a part of the words before it.",
+     "definitionFit": "Someone living in comfort has a life free of trouble or effort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
    }
   },
   {
@@ -250,7 +809,30 @@
     "text": "Region where mercy may be found",
     "enumeration": "7"
    },
-   "solution": "QUARTER"
+   "solution": "QUARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Region",
+      "at": 0,
+      "meaning": "a district, as in the Latin part of Paris"
+     },
+     {
+      "text": "where mercy may be found",
+      "at": 7,
+      "meaning": "clemency shown to a beaten enemy, which the victor gives or refuses"
+     }
+    ],
+    "explanation": {
+     "surface": "Somewhere there is a land where people are treated kindly.",
+     "walkthrough": "The clue reads as one kindly place; the second half turns on the military phrase for refusing to spare the defeated.",
+     "definitionFit": "A district of a city is one, and to give it to a beaten enemy is to spare his life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Region"
+    }
+   }
   },
   {
    "number": 17,
@@ -263,6 +845,48 @@
    "clue": {
     "text": "Model having foreign currency difficulties",
     "enumeration": "8"
+   },
+   "solution": "TROUBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficulties",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 6,
+       "note": "having means possessing, so one piece comes with the next attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Model",
+       "at": 0,
+       "gives": "T",
+       "note": "T is the Ford Model T, the early mass-produced car"
+      },
+      {
+       "words": "foreign currency",
+       "at": 13,
+       "gives": "ROUBLES",
+       "note": "roubles are the money of Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model abroad has a problem changing her money.",
+     "walkthrough": "'Foreign currency difficulties' looks like one problem; only the last word is the definition.",
+     "definitionFit": "Problems and worries are what a person in difficulties has."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Model"
+    }
    }
   },
   {
@@ -282,6 +906,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Event calling for removal of jumpers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Event calling for removal of jumpers?",
+       "at": 0,
+       "note": "the jumpers are horses that leap fences, which have no part in this kind of sporting contest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone at a warm occasion has to take off a sweater.",
+     "walkthrough": "In Britain a jumper is a sweater, so the clue suggests undressing. British horse racing is either over jumps or on the level, and these jumpers are steeplechasers.",
+     "definitionFit": "Horses run it on level ground with no fences, so steeplechasers are not wanted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumpers"
+    }
    }
   },
   {
@@ -295,6 +948,48 @@
    "clue": {
     "text": "Woman kept in without being understood",
     "enumeration": "8"
+   },
+   "solution": "GATHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kept in",
+       "at": 6,
+       "gives": "GATED",
+       "note": "a gated student is confined to school or college as a punishment, a British usage"
+      },
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "HER",
+       "note": "her is a pronoun for a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady is confined to the house, and nobody grasps why.",
+     "walkthrough": "'Without' reads as lacking; it has its old sense of outside, as in the hymn's green hill 'without a city wall'.",
+     "definitionFit": "To have inferred something, as in 'I ... you are leaving', is to have taken it as the meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -309,7 +1004,48 @@
     "text": "Talk foolishly about the Spanish clergyman",
     "enumeration": "7"
    },
-   "solution": "PRELATE"
+   "solution": "PRELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clergyman",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk foolishly",
+       "at": 0,
+       "gives": "PRATE",
+       "note": "to prate is to chatter at length to little purpose"
+      },
+      {
+       "words": "the Spanish",
+       "at": 21,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gossips about a priest from Madrid.",
+     "walkthrough": "'The Spanish clergyman' looks like one man; cut it after 'Spanish', which is asking for a word of the language.",
+     "definitionFit": "He is a churchman of high rank, such as a bishop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   },
   {
    "number": 21,
@@ -323,7 +1059,30 @@
     "text": "Pretext for lawsuit",
     "enumeration": "4"
    },
-   "solution": "ELIA"
+   "solution": "PLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretext",
+      "at": 0,
+      "meaning": "an excuse offered, as when someone leaves early claiming a headache"
+     },
+     {
+      "text": "lawsuit",
+      "at": 12,
+      "meaning": "an action at law, a sense that survives mainly in legal history and Scots law"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wants an excuse to take a neighbour to court.",
+     "walkthrough": "The legal sense is the old one: a Court of Common ... heard such actions between ordinary people.",
+     "definitionFit": "An excuse put forward is one, and in older legal use so was an action brought in court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretext"
+    }
+   }
   },
   {
    "number": 22,
@@ -337,7 +1096,30 @@
     "text": "Horse writer",
     "enumeration": "6"
    },
-   "solution": "PLATER"
+   "solution": "PLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0,
+      "meaning": "a modest racehorse that runs in selling races, where the winner is put up for sale"
+     },
+     {
+      "text": "writer",
+      "at": 6,
+      "meaning": "Alan, the British dramatist (1935-2010) who wrote The Beiderbecke Affair for television"
+     }
+    ],
+    "explanation": {
+     "surface": "An author specialises in books about ponies.",
+     "walkthrough": "The two words are separate: a cheap British racehorse, and a playwright from Jarrow.",
+     "definitionFit": "A racehorse entered in cheap selling races is so called, and Alan of that surname was a British television dramatist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Horse"
+    }
+   }
   },
   {
    "number": 23,
@@ -350,6 +1132,48 @@
    "clue": {
     "text": "Sailor taking girl for holy woman",
     "enumeration": "6"
+   },
+   "solution": "ABBESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holy woman",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 7,
+       "note": "taking means acquiring, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "an AB is an able-bodied seaman"
+      },
+      {
+       "words": "girl",
+       "at": 14,
+       "gives": "BESS",
+       "note": "Bess is a short form of Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman confuses his companion with a nun.",
+     "walkthrough": "'Taking ... for' suggests mistaking one person for another; 'for' only joins the wordplay to the definition.",
+     "definitionFit": "She is the nun in charge of a convent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
    }
   },
   {
@@ -363,6 +1187,48 @@
    "clue": {
     "text": "Instrument fixed with internal fastener",
     "enumeration": "6"
+   },
+   "solution": "SPINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with internal",
+       "at": 17,
+       "note": "to have something internal is to hold it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fixed",
+       "at": 11,
+       "gives": "SET",
+       "note": "a set time or price is a fixed one"
+      },
+      {
+       "words": "fastener",
+       "at": 31,
+       "gives": "PIN",
+       "note": "a pin fastens cloth or paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical device has been mended using a hidden clip.",
+     "walkthrough": "'Fixed' suggests a repair, but it is an adjective meaning settled.",
+     "definitionFit": "It is a small keyboard relative of the harpsichord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
    }
   },
   {
@@ -376,6 +1242,31 @@
    "clue": {
     "text": "Left with the hard work",
     "enumeration": "6"
+   },
+   "solution": "LABOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0,
+      "meaning": "the main British party on that side of politics"
+     },
+     {
+      "text": "hard work",
+      "at": 14,
+      "meaning": "toil, especially of the physical kind"
+     }
+    ],
+    "explanation": {
+     "surface": "Everyone else has gone, and one person must do all the chores.",
+     "walkthrough": "'Left with' reads as abandoned to do the chores; 'Left' is political, and its capital is hidden by starting the clue.",
+     "definitionFit": "It is Britain's main left-wing party, and also a word for toil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -390,7 +1281,30 @@
     "text": "Send message",
     "enumeration": "8"
    },
-   "solution": "DESPATCH"
+   "solution": "DESPATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send",
+      "at": 0,
+      "meaning": "to post something off or dispatch it to its destination"
+     },
+     {
+      "text": "message",
+      "at": 5,
+      "meaning": "an official report, such as one from a general or a foreign correspondent"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody transmits a note.",
+     "walkthrough": "The two words look like a single instruction; each is a definition, one a verb and one a noun.",
+     "definitionFit": "To post something off is to do this, and a report from the front is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "message"
+    }
+   }
   },
   {
    "number": 27,
@@ -403,6 +1317,43 @@
    "clue": {
     "text": "Sea-girt territory where I will shortly be heard",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea-girt territory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ISLE",
+     "indicators": [
+      {
+       "text": "be heard",
+       "at": 40,
+       "note": "being heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I will shortly",
+       "at": 25,
+       "gives": "ILL",
+       "note": "'I will' cut short in ordinary speech is I'll; shortly signals the contraction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a remote shore, a speaker is about to get an audience.",
+     "walkthrough": "'Shortly' reads as soon, but it means in a shortened form.",
+     "definitionFit": "Sea-girt means surrounded by water, as Man and Wight are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
    }
   },
   {
@@ -416,6 +1367,48 @@
    "clue": {
     "text": "Bare girl in dance",
     "enumeration": "8"
+   },
+   "solution": "TREELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 5,
+       "gives": "TESS",
+       "note": "Tess is a girl's name, as in Thomas Hardy's novel"
+      },
+      {
+       "words": "dance",
+       "at": 13,
+       "gives": "REEL",
+       "note": "a reel is a lively Scottish or Irish dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked young lady takes part in a ballet.",
+     "walkthrough": "The grammar suggests the girl is inside the dance, but the setter means her to have the dance in her.",
+     "definitionFit": "A bare hillside or landscape is one with no woods on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bare"
+    }
    }
   },
   {
@@ -429,6 +1422,31 @@
    "clue": {
     "text": "Dark and inequitable?",
     "enumeration": "6"
+   },
+   "solution": "UNFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dark",
+      "at": 0,
+      "meaning": "not blond, as of hair or complexion"
+     },
+     {
+      "text": "inequitable?",
+      "at": 9,
+      "meaning": "unjust, treating people unequally"
+     }
+    ],
+    "explanation": {
+     "surface": "Something gloomy and unjust is going on.",
+     "walkthrough": "'Dark' seems to mean sinister; take it as a hair colour, the opposite of blond.",
+     "definitionFit": "Unjust treatment is this, and a brunette, not being blonde, could playfully be called it too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dark"
+    }
    }
   },
   {
@@ -442,6 +1460,48 @@
    "clue": {
     "text": "He is opposed to bringing nurse to soldier",
     "enumeration": "8"
+   },
+   "solution": "RESISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is opposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bringing",
+       "at": 17,
+       "note": "bringing one thing to another joins them, the second arriving where the first already stands"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldier",
+       "at": 35,
+       "gives": "RE",
+       "note": "RE stands for Royal Engineers, the British army corps also known as sappers"
+      },
+      {
+       "words": "nurse",
+       "at": 26,
+       "gives": "SISTER",
+       "note": "a sister is a senior nurse in a British hospital"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man objects to a wounded fighter getting medical care.",
+     "walkthrough": "The man's objection to a nursing visit is all surface: the definition stops at 'opposed'.",
+     "definitionFit": "A person who opposes something fights back against it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
    }
   },
   {
@@ -456,7 +1516,30 @@
     "text": "Go regularly to listen",
     "enumeration": "6"
    },
-   "solution": "ATTEND"
+   "solution": "ATTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go regularly",
+      "at": 0,
+      "meaning": "to be present time after time, as at school or church"
+     },
+     {
+      "text": "listen",
+      "at": 16,
+      "meaning": "to pay heed to what is being said"
+     }
+    ],
+    "explanation": {
+     "surface": "A music lover is often at concerts.",
+     "walkthrough": "It reads as one habit, going often to hear something; cut it before 'to' and each part is a definition.",
+     "definitionFit": "Pupils do this at a school, and to do it to a speaker is to pay heed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   }
  ]
 }
