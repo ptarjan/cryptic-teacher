@@ -15,8 +15,65 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-across": "DRAGON",
+   "2-down": "AVUNCULAR",
+   "4-across": "SCULLION",
+   "5-down": "COLDSNAP",
+   "6-down": "LASTPERSON",
+   "7-down": "IMBUE",
+   "8-down": "NEEDLE",
+   "9-down": "ARRAY",
+   "10-across": "LAUNDER",
+   "11-across": "LOSABLE",
+   "13-across": "MASSAPPEAL",
+   "14-down": "UNCLEREMUS",
+   "17-down": "EMBARKING",
+   "18-down": "DETACHED",
+   "22-down": "STITCH",
+   "28-across": "TRIUMPH",
+   "31-across": "JINGLE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "DELIVERY",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "VICE",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "HARRIER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "ROBBER",
+    "sure": 88,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CLOAK",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ARABIAN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +87,36 @@
     "text": "Dressed up as a woman — the beast!",
     "enumeration": "6"
    },
-   "solution": "DRAGON"
+   "solution": "DRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beast",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DRAG ON",
+     "parts": [
+      {
+       "words": "Dressed up as a woman",
+       "at": 0,
+       "note": "a man wearing women's clothes on stage, as a pantomime dame does, has got his costume of that kind on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is outraged by a cad who has disguised himself in a frock.",
+     "walkthrough": "'The beast!' sounds like an insult to the man in the frock; it is a literal creature, out of legend.",
+     "definitionFit": "The fire-breathing monster of legend, the one St George slew, is certainly a beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beast"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +129,31 @@
    "clue": {
     "text": "Parcel for the batsman",
     "enumeration": "8"
+   },
+   "solution": "DELIVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parcel",
+      "at": 0,
+      "meaning": "something the postman brings to the door"
+     },
+     {
+      "text": "for the batsman",
+      "at": 7,
+      "meaning": "in cricket, a ball bowled to the player at the wicket"
+     }
+    ],
+    "explanation": {
+     "surface": "A package has arrived for a cricketer.",
+     "walkthrough": "In cricket each ball the bowler sends down has this name, so the batsman receives one just as a householder does.",
+     "definitionFit": "The post brings one to the house, and a bowler in cricket sends one to the batsman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Parcel"
+    }
    }
   },
   {
@@ -57,7 +168,33 @@
     "text": "Like Vanya",
     "enumeration": "9"
    },
-   "solution": "AVUNCULAR"
+   "solution": "AVUNCULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Vanya",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Vanya",
+       "at": 0,
+       "note": "Chekhov's play about Vanya gives him a family title, and the adjective made from that title is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Chekhov's play is 'Uncle Vanya'; the adjective is the one for that relation.",
+     "definitionFit": "The word means 'of an uncle', which is what Vanya is in the title of Chekhov's play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,8 +205,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "Chances of doctor in outsize dross",
+    "text": "Chances of doctor in outsize dress",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in tells us that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outsize dress",
+       "at": 21,
+       "gives": "OS",
+       "note": "OS is the label for outsize on clothes"
+      },
+      {
+       "words": "doctor",
+       "at": 11,
+       "gives": "DD",
+       "note": "DD is a Doctor of Divinity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician wearing a very large frock wonders about his prospects.",
+     "walkthrough": "The doctor is one of theology, not medicine.",
+     "definitionFit": "The betting figures on a horse express how likely it is to win."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -84,7 +264,48 @@
     "text": "Do I continually row in the kitchen?",
     "enumeration": "8"
    },
-   "solution": "SCULLION"
+   "solution": "SCULLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the kitchen",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "row",
+       "at": 17,
+       "gives": "SCULL",
+       "note": "to scull is to propel a boat with oars"
+      },
+      {
+       "words": "Do I",
+       "at": 0,
+       "gives": "I",
+       "note": "the speaker supplies the letter I; 'Do' only turns the clue into a question"
+      },
+      {
+       "words": "continually",
+       "at": 5,
+       "gives": "ON",
+       "note": "on can mean without stopping, as in 'he talked on and on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether they are always quarrelling over the cooking.",
+     "walkthrough": "'Row' looks like a quarrel; it is the kind done with oars. The definition says only where this person is found.",
+     "definitionFit": "A scullion was the lowly servant who washed the pots and did the rough work there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +325,31 @@
      }
     ]
    },
-   "solution": "COLDSNAP"
+   "solution": "COLDSNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I appear to have the same affliction as you",
+      "at": 0,
+      "meaning": "what one sneezing person might say to another: the name of the ailment, then the cry used in the card game when two cards match"
+     },
+     {
+      "text": "the wintry spell",
+      "at": 47,
+      "meaning": "a short sudden period of freezing weather"
+     }
+    ],
+    "explanation": {
+     "surface": "Two people both seem to be ill during a stretch of bad weather.",
+     "walkthrough": "'Snap!' is the shout in a children's card game when two cards match, and so what people say on finding they have the same thing.",
+     "definitionFit": "It is a brief freeze, and also a sneezer's remark on meeting a fellow sufferer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +369,31 @@
      }
     ]
    },
-   "solution": "LASTPERSON"
+   "solution": "LASTPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No-one else after",
+      "at": 0,
+      "meaning": "the one at the very end of the queue"
+     },
+     {
+      "text": "the cobbler",
+      "at": 18,
+      "meaning": "someone whose work is done on the foot-shaped block used for shaping and mending shoes"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody is left in the queue behind the shoe mender.",
+     "walkthrough": "A shoemaker's foot-shaped block is called a last, so a cobbler can be described by the tool of the trade.",
+     "definitionFit": "It is whoever ends the queue, and also a shoemaker, who works with a foot-shaped block."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 7,
@@ -138,7 +407,53 @@
     "text": "Fill the mind of a doctor with upper-class direction",
     "enumeration": "5"
    },
-   "solution": "IMBUE"
+   "solution": "IMBUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fill the mind of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "I",
+       "note": "a means one, which is I in Roman numerals"
+      },
+      {
+       "words": "doctor",
+       "at": 19,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      },
+      {
+       "words": "upper-class",
+       "at": 31,
+       "gives": "U",
+       "note": "U is a label for upper-class speech and manners"
+      },
+      {
+       "words": "direction",
+       "at": 43,
+       "gives": "E",
+       "note": "E is east, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician is being given instruction by his social superiors.",
+     "walkthrough": "The definition stops at 'of': the 'a' belongs to the wordplay, not to the doctor's mind.",
+     "definitionFit": "To inspire or steep someone in a feeling or idea is to fill their mind with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 8,
@@ -152,7 +467,30 @@
     "text": "Cause annoyance with a rock",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause annoyance",
+      "at": 0,
+      "meaning": "to provoke or irritate someone with sharp remarks"
+     },
+     {
+      "text": "a rock",
+      "at": 21,
+      "meaning": "a tall pointed pinnacle of stone, like the chalk stacks off the Isle of Wight"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone upsets people by throwing a stone.",
+     "walkthrough": "The Isle of Wight, off the south coast of England, has a famous row of chalk stacks with this name in the plural.",
+     "definitionFit": "To goad somebody is to annoy them, and a sharp pinnacle of stone has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
+   }
   },
   {
    "number": 9,
@@ -166,7 +504,52 @@
     "text": "Rising artist has light for his display",
     "enumeration": "5"
    },
-   "solution": "ARRAY"
+   "solution": "ARRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his display",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rising",
+         "at": 0,
+         "note": "rising means going up, so in a down clue the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 7,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "light",
+       "at": 18,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter on the way up gets good illumination for an exhibition.",
+     "definitionFit": "An impressive spread of things laid out to be seen is a display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rising"
+    }
+   }
   },
   {
    "number": 10,
@@ -180,7 +563,40 @@
     "text": "American city beneath wash",
     "enumeration": "7"
    },
-   "solution": "LAUNDER"
+   "solution": "LAUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wash",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American city",
+       "at": 0,
+       "gives": "LA",
+       "note": "LA is short for Los Angeles"
+      },
+      {
+       "words": "beneath",
+       "at": 14,
+       "gives": "UNDER",
+       "note": "under means below or beneath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in the United States lies below a flood of water.",
+     "definitionFit": "To launder clothes is to clean them with soap and water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wash"
+    }
+   }
   },
   {
    "number": 11,
@@ -194,7 +610,40 @@
     "text": "Look at fur one can do without",
     "enumeration": "7"
    },
-   "solution": "LOSABLE"
+   "solution": "LOSABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one can do without",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look at",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look, as in 'lo and behold'"
+      },
+      {
+       "words": "fur",
+       "at": 8,
+       "gives": "SABLE",
+       "note": "sable is the costly dark fur of a kind of marten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is urged to inspect a coat that nobody really needs.",
+     "definitionFit": "Something you can do without is something you could afford to be deprived of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,6 +656,30 @@
    "clue": {
     "text": "Grip in place",
     "enumeration": "4"
+   },
+   "solution": "VICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grip",
+      "at": 0,
+      "meaning": "a workshop tool with jaws that hold an object tight, spelt this way in Britain"
+     },
+     {
+      "text": "in place",
+      "at": 5,
+      "meaning": "a Latin preposition used in English for 'instead of', naming whoever is being replaced"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is being held firmly where it belongs.",
+     "walkthrough": "The second half is the Latin word behind titles for deputies, such as the one who stands in for a president.",
+     "definitionFit": "The clamp on a workbench holds things fast, and the Latin preposition means in the stead of someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -227,7 +700,64 @@
      }
     ]
    },
-   "solution": "MASSAPPEAL"
+   "solution": "MASSAPPEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "universal popularity",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crowd",
+       "at": 0,
+       "gives": "MASS",
+       "note": "a mass is a large body of people"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "sends",
+         "at": 6,
+         "note": "to send something back is to return it the way it came, so the piece runs the other way; this verb needs its partner"
+        },
+        {
+         "text": "back",
+         "at": 16,
+         "note": "going back means travelling from the end to the start, so the piece is read in that direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dad",
+         "at": 12,
+         "gives": "PA",
+         "note": "pa is an informal word for a father"
+        }
+       ]
+      },
+      {
+       "words": "sound",
+       "at": 26,
+       "gives": "PEAL",
+       "note": "a peal is the ringing sound of bells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is returned by a throng roaring its approval of everyone's favourite.",
+     "walkthrough": "'Sound' looks like a cue to listen for a homophone, but it is a noun here: the noise bells make.",
+     "definitionFit": "Something the general public all like is attractive to the great majority of people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +777,44 @@
      }
     ]
    },
-   "solution": "UNCLEREMUS"
+   "solution": "UNCLEREMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the plantation",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Involve",
+       "at": 0,
+       "note": "to involve can mean to entangle or make intricate, so the letters are to be tangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 8
+      },
+      {
+       "words": "cruel sun",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer begs to be put to work in the fierce heat of the fields.",
+     "walkthrough": "Joel Chandler Harris's old storyteller, a former slave, tells the Brer Rabbit tales; the definition says only where to find him.",
+     "definitionFit": "He is the narrator of the Brer Rabbit stories, set among the workers of a Georgia cotton estate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Involve"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,6 +827,41 @@
    "clue": {
     "text": "Give way about the time of self-denial",
     "enumeration": "6"
+   },
+   "solution": "RELENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 9,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "the time of self-denial",
+       "at": 15,
+       "gives": "LENT",
+       "note": "Lent is the forty days before Easter, when Christians traditionally give something up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandons their diet just as the season of abstinence arrives.",
+     "walkthrough": "'About' looks like 'around', suggesting one thing goes round another; it means 'concerning'.",
+     "definitionFit": "To soften and yield after being stern is to give way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -273,6 +875,30 @@
    "clue": {
     "text": "Dog the runner",
     "enumeration": "7"
+   },
+   "solution": "HARRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0,
+      "meaning": "a hound bred for hunting hares"
+     },
+     {
+      "text": "the runner",
+      "at": 4,
+      "meaning": "a member of a cross-country athletics club, many of which use this name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to follow an athlete everywhere.",
+     "walkthrough": "'Dog' looks like a verb, to follow closely; it is the animal.",
+     "definitionFit": "It is a hare-hunting hound, and British cross-country clubs give their athletes the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dog"
+    }
    }
   },
   {
@@ -287,7 +913,61 @@
     "text": "Send me back to stop ruler setting off",
     "enumeration": "9"
    },
-   "solution": "EMBARKING"
+   "solution": "EMBARKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "setting off",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Send",
+         "at": 0,
+         "note": "to send something back is to return it the way it came, so the piece runs the other way; this verb needs its partner"
+        },
+        {
+         "text": "back",
+         "at": 8,
+         "note": "going back means travelling from the end to the start, so the piece is read in that direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "to stop",
+       "at": 13,
+       "gives": "BAR",
+       "note": "to bar is to prevent or stop"
+      },
+      {
+       "words": "ruler",
+       "at": 21,
+       "gives": "KING",
+       "note": "a king is a ruler of a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be returned home to prevent the monarch from leaving.",
+     "definitionFit": "Going aboard ship is the start of a voyage, so it means setting off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruler"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +981,30 @@
     "text": "Sent off as being objective",
     "enumeration": "8"
    },
-   "solution": "DETACHED"
+   "solution": "DETACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sent off",
+      "at": 0,
+      "meaning": "separated from the main body and dispatched, as troops are on a special mission"
+     },
+     {
+      "text": "as being objective",
+      "at": 9,
+      "meaning": "looking at something without personal feeling or bias"
+     }
+    ],
+    "explanation": {
+     "surface": "A footballer is dismissed for giving an unbiased opinion.",
+     "walkthrough": "The first sense is military: a body of troops sent away from the main force on separate duty.",
+     "definitionFit": "Soldiers dispatched on separate duty are so described, and so is an impartial, unemotional observer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sent"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,6 +1017,48 @@
    "clue": {
     "text": "Soak in currency fraud",
     "enumeration": "8"
+   },
+   "solution": "PRETENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fraud",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in tells us that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "currency",
+       "at": 8,
+       "gives": "PENCE",
+       "note": "pence are British small change"
+      },
+      {
+       "words": "Soak",
+       "at": 0,
+       "gives": "RET",
+       "note": "to ret flax is to soak it so that the fibres loosen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is up to their neck in a crime involving banknotes.",
+     "walkthrough": "'Currency fraud' reads as one crime; cut between the words. 'Ret' is a flax-worker's word that crosswords love.",
+     "definitionFit": "A deceitful show, as in 'false ___s', is a kind of fraud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soak"
+    }
    }
   },
   {
@@ -327,6 +1072,49 @@
    "clue": {
     "text": "Questioned the old copper beyond the screen",
     "enumeration": "7"
+   },
+   "solution": "GRILLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Questioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beyond",
+       "at": 26,
+       "note": "beyond means on the far side, so one piece is placed past the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the screen",
+       "at": 33,
+       "gives": "GRILLE",
+       "note": "a grille is a lattice or screen of metal bars"
+      },
+      {
+       "words": "the old copper",
+       "at": 11,
+       "gives": "D",
+       "note": "D stood for a penny (Latin denarius) in Britain's money before 1971, and pennies were copper coins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired policeman was interviewed on the far side of a partition.",
+     "walkthrough": "'Old copper' looks like a retired policeman under interview; it is a coin, the British penny of the days before decimal money.",
+     "definitionFit": "To grill a suspect is to interrogate them hard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -340,6 +1128,35 @@
    "clue": {
     "text": "Trust him to carry things off!",
     "enumeration": "6"
+   },
+   "solution": "ROBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trust him to carry things off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trust him to carry things off",
+       "at": 0,
+       "note": "to carry things off is to succeed with style, or quite literally to take goods away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable man can be counted on to succeed whatever the difficulty.",
+     "walkthrough": "It reads as praise for a dependable man; the things he carries off are other people's property.",
+     "definitionFit": "A thief can be relied on to take away what belongs to others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carry"
+    }
    }
   },
   {
@@ -354,7 +1171,35 @@
     "text": "The pain of 8",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pain of 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pain of 8",
+       "at": 0,
+       "note": "the 8 is the answer to 8 down, a sewing tool; the pain is the sudden one in a runner's side, and the same word names what the tool makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is suffering because of a number.",
+     "walkthrough": "The number sends you to 8 down, whose answer is read here as the sewing tool. The word wanted is both a pain and that tool's work.",
+     "definitionFit": "It is a sharp pain in the side, and also a single loop of thread in sewing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pain"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,6 +1212,34 @@
    "clue": {
     "text": "Inky garb for Hamlet",
     "enumeration": "5"
+   },
+   "solution": "CLOAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inky garb for Hamlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inky garb for Hamlet",
+       "at": 0,
+       "note": "in the play the prince calls his black mourning outer garment 'inky' when he speaks to his mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Prince of Denmark has spilt ink on his clothes.",
+     "walkthrough": "The words come from Act 1, where Hamlet tells his mother that his mourning is more than his 'inky' garment. The ink is only its colour.",
+     "definitionFit": "Hamlet's black mourning garment, worn over the shoulders, is called inky in Shakespeare's text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inky"
+    }
    }
   },
   {
@@ -380,6 +1253,40 @@
    "clue": {
     "text": "Thus disposed can be alert in chapel",
     "enumeration": "10"
+   },
+   "solution": "TABERNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chapel",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Thus disposed",
+       "at": 0,
+       "note": "disposed can mean arranged, so the letters are to be set out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can be alert",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in the right frame of mind can stay awake through a church service.",
+     "walkthrough": "'Disposed' looks like 'inclined'; its other sense, 'arranged', is the one at work.",
+     "definitionFit": "Some Nonconformist places of worship, and the Mormons' in Salt Lake City, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
    }
   },
   {
@@ -393,6 +1300,59 @@
    "clue": {
     "text": "A worker leaves dazzling fish",
     "enumeration": "5"
+   },
+   "solution": "BRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 9,
+       "note": "leaves means goes away, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dazzling",
+       "at": 16,
+       "gives": "BRILLIANT",
+       "note": "brilliant means dazzlingly bright"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "I",
+         "note": "a means one, which is I in Roman numerals"
+        },
+        {
+         "words": "worker",
+         "at": 2,
+         "gives": "ANT",
+         "note": "an ant is a worker insect"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee walks away from a glittering catch.",
+     "walkthrough": "'Dazzling' seems to describe the fish, but it belongs to the wordplay. Both 'A' and 'worker' go.",
+     "definitionFit": "It is a flat sea fish, a relation of the turbot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dazzling"
+    }
    }
   },
   {
@@ -406,6 +1366,39 @@
    "clue": {
     "text": "King George has it — courage",
     "enumeration": "4"
+   },
+   "solution": "GRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "courage",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King George",
+       "at": 0,
+       "gives": "GR",
+       "note": "GR stands for Georgius Rex, the Latin royal cipher seen on old British postboxes"
+      },
+      {
+       "words": "it",
+       "at": 16,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British monarch is praised for his bravery.",
+     "definitionFit": "Grit is firmness of spirit, the pluck to keep going."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -417,8 +1410,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Egyptian maid turns up with a rock robe",
+    "text": "Egyptian maid turns up with a frock robe",
     "enumeration": "4"
+   },
+   "solution": "SARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a frock robe",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 14,
+       "note": "turning up means going upwards, so in a down clue the piece is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Egyptian maid",
+       "at": 0,
+       "gives": "IRAS",
+       "note": "Iras is one of Cleopatra's attendants in Shakespeare's 'Antony and Cleopatra'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant girl from Cairo arrives carrying a dress.",
+     "walkthrough": "The maid is from Shakespeare: Iras and Charmian wait on Cleopatra. 'Turns up' looks like 'arrives'.",
+     "definitionFit": "It is the long draped garment worn by many women in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -433,7 +1462,33 @@
     "text": "\"If you can meet with and Disaster\" (kipling)",
     "enumeration": "7"
    },
-   "solution": "TRIUMPH"
+   "solution": "TRIUMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"If you can meet with and Disaster\" (kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"If you can meet with and Disaster\" (kipling)",
+       "at": 0,
+       "note": "a line of the poem 'If' is quoted with one word left out between 'with' and 'and'; the missing word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet wonders whether the reader can cope with calamity.",
+     "walkthrough": "Rudyard Kipling's 'If' speaks of meeting two impostors and treating them just the same; Disaster is the second, and the gap is the first.",
+     "definitionFit": "It is the word missing from the quotation, the opposite of Disaster: a great success."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -446,6 +1501,35 @@
    "clue": {
     "text": "Suitable night for a story",
     "enumeration": "7"
+   },
+   "solution": "ARABIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable night for a story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable night for a story",
+       "at": 0,
+       "note": "a famous collection of tales, told by Scheherazade over a thousand and one nights, describes its nights by this adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the perfect evening for a tale by the fire.",
+     "walkthrough": "It suggests a cosy evening; the nights are those on which Scheherazade told her tales to put off her execution.",
+     "definitionFit": "The tales of Aladdin and Sinbad come from the Nights described by this word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "night"
+    }
    }
   },
   {
@@ -459,6 +1543,40 @@
    "clue": {
     "text": "Discover that Lisle hid on the high ground",
     "enumeration": "8"
+   },
+   "solution": "HILLSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the high ground",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Discover that",
+       "at": 0,
+       "note": "to discover something is to uncover what has been disguised, so the letters are to be worked into their true order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lisle hid",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds out that a person called Lisle was concealed up in the hills.",
+     "walkthrough": "'Discover' is a loose anagram signal: the solver has to find what the jumbled words conceal.",
+     "definitionFit": "The slope of a hill is ground that stands above the valley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discover"
+    }
    }
   },
   {
@@ -473,7 +1591,31 @@
     "text": "Sound fellow in literary Club",
     "enumeration": "6"
    },
-   "solution": "JINGLE"
+   "solution": "JINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound",
+      "at": 0,
+      "meaning": "the light metallic ringing made by coins or small bells"
+     },
+     {
+      "text": "fellow in literary Club",
+      "at": 6,
+      "meaning": "the strolling actor and rogue who falls in with Dickens's travellers in 'The Pickwick Papers'"
+     }
+    ],
+    "explanation": {
+     "surface": "A dependable chap belongs to a society of book lovers.",
+     "walkthrough": "'Sound' looks like 'reliable', describing the fellow. The literary club is the Pickwick Club, a club in a book and not a club for readers.",
+     "definitionFit": "It is the noise of small bells, and the name of the talkative impostor Pickwick meets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sound"
+    }
+   }
   }
  ]
 }
