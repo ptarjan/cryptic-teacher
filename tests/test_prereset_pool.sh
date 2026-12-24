@@ -4,9 +4,12 @@
 #     bash tests/test_prereset_pool.sh
 #
 # run_pool and its helpers are read out of tools/prereset_backfill.sh rather
-# than copied, with run_claude replaced by a stub that sleeps a random short
-# time and logs when it started and ended, and everything that touches git,
-# the meters or the network stubbed out. Checked off that log:
+# than copied, with run_claude replaced by a stub that logs when it started and
+# ended, and everything that touches git, the meters or the network stubbed out.
+# No verdict rests on how fast the machine is: a fake run lasts until the pool
+# has nothing left to do but wait for one (release_one), and every other step
+# waits for the event before it. The one time limit is the watchdog's.
+# Checked off that log:
 #   - at no launch are more runs in flight than the width at that moment;
 #   - a freed slot is refilled while other runs are still going;
 #   - launches are at least POOL_LAUNCH_GAP apart;
@@ -39,7 +42,7 @@ tree="$(mktemp -d)"
 # (a stub bypassed, a loop that does not end) is killed here with a verdict.
 # The sleep holds no output: killing this subshell at exit leaves it running, and one
 # holding the runner's pipe keeps the script "running" until it ends (420 s in CI).
-( sleep "${POOL_TEST_SECS:-420}" >/dev/null 2>&1; echo "FAIL the pool test did not finish in ${POOL_TEST_SECS:-420}s (hung)"; kill -TERM $$ ) &
+( sleep "${POOL_TEST_SECS:-420}" >/dev/null 2>&1; echo "FAIL the pool test did not finish in ${POOL_TEST_SECS:-420}s (hung: a fake run is waiting for something the pool never did); the last events:"; tail -n 30 "$tree/events"; kill -TERM $$ ) &
 WATCHDOG=$!
 trap 'kill $WATCHDOG 2>/dev/null; rm -rf "$tree" /tmp/ct-prereset-pooltest-$$-*' EXIT
 EVENTS="$tree/events"
@@ -49,7 +52,7 @@ WIDTH_FILE="$tree/width"
 
 export POOL_LAUNCH_GAP=0.1
 POOL_CHECK_SECS=0   # a checkpoint after every run, so a width change lands at once
-POOL_SYNC_SECS=2    # and a mid-pool sync, at least once
+POOL_SYNC_SECS=0    # and a mid-pool sync whenever no landing is under way
 RELOAD_ASKED=0      # the script sets it at its top level; reload_due reads it
 EXHAUSTED=99        # the script exports it at its top level; pool_topup_room compares the weekly meter to it
 RESET_AT=0 LANDING_FILE="$tree/landing"   # the script sets them at its top level; weekly_read records the landing in them
@@ -83,6 +86,61 @@ done
 # The shell code never moves here; the re-exec is checked at the end.
 shell_sum() { :; }
 SHELL_SUM=""
+# How long a fake run lasts, on events alone. With GATE=1 a run ends only when the
+# pool's shell lets it (release_one), one at a time, the oldest first, and only
+# when the pool has launched all it can: it is at its width or its queue is out,
+# and no landing is under way. So a freed slot is always refilled while the others
+# are still going, and a wider pool always fills, however slow the machine.
+# GATE=0: a run ends at once.
+GATE=1 RELEASED="" ORDER=()
+# What every wait below goes on for: until the watchdog's limit, so nothing outlives it.
+in_time() { [ -d "$tree" ] && [ "$SECONDS" -lt "${POOL_TEST_SECS:-420}" ]; }
+release_one() {
+  local p
+  [ "$GATE" = 1 ] && [ ${#POOL_LANDING[@]} -eq 0 ] || return 0
+  [ "${at:-0}" -ge "${#queue[@]}" ] || [ "$(pool_live)" -ge "${wide:-999}" ] || return 0
+  [ -z "$RELEASED" ] || [ -z "${POOL_RUNS[$RELEASED]:-}" ] || ! pool_session "$RELEASED" || return 0
+  for p in "${ORDER[@]}"; do
+    [ -n "${POOL_RUNS[$p]:-}" ] && [ -z "${POOL_LANDING[$p]:-}" ] && pool_session "$p" || continue
+    : >"$tree/release.${POOL_RUNS[$p]}"; RELEASED=$p
+    return 0
+  done
+}
+# The pool waits in pool_reap, and tops up with pool_topup while it re-plans: the two places runs are let go.
+eval "real_$(declare -f pool_reap)"
+pool_reap() { release_one; real_pool_reap; }
+# A launch returns once its run has logged its start, so the log has the pool's order.
+eval "real_$(declare -f pool_launch)"
+pool_launch() {
+  local rc
+  rm -f "$tree/started.$1"
+  real_pool_launch "$@"; rc=$?
+  [ "$rc" = 0 ] || return "$rc"
+  ORDER+=("$!")
+  until [ -e "$tree/started.$1" ] || ! kill -0 "$!" 2>/dev/null; do sleep 0.02; done
+  echo "launched $POOL_LAUNCHED_US" >>"$EVENTS"
+}
+eval "real_$(declare -f pool_topup)"
+pool_topup() {
+  real_pool_topup
+  release_one
+  # A planner the test hangs is given its deadline once what it was hung for has happened: a run started
+  # under it (PLAN_HANG), or its early order written (PLAN_EARLY). The pool's own check then stops it.
+  if [ -n "${PLAN_HANG:-}" ] && [ "$ROUND_LAUNCHED" -gt "$PLAN_FROM" ]; then POOL_PLAN_SECS=0; fi
+  if [ -n "${PLAN_EARLY:-}" ] && [ -e "$tree/plan-early" ]; then POOL_PLAN_SECS=0; fi
+}
+eval "real_$(declare -f pool_replan)"
+pool_replan() {
+  local POOL_PLAN_SECS=$POOL_PLAN_SECS PLAN_FROM=$ROUND_LAUNCHED   # local: a deadline given above is this plan's alone
+  rm -f "$tree/plan-early"
+  real_pool_replan
+}
+# Until no process has this argument list: a stopped planner's sleep goes when its signal lands.
+gone() {
+  local n
+  for (( n = 0; n < 600; n++ )); do ps -eo args= | grep -q "[s]leep $1" || break; sleep 0.1; done
+  ps -eo args= | grep -c "[s]leep $1"
+}
 # The per-puzzle worker the script sources; its model calls are stubbed below.
 . "$(dirname "$SCRIPT")/puzzle_worker.sh"
 # The cloud lane, off: nothing is lent out (tests/test_cloud_lane.sh runs it).
@@ -91,14 +149,12 @@ CT_CLOUD_DIR="$tree/no-cloud" . "$(dirname "$SCRIPT")/cloud_lane.sh"
 now() { echo "$EPOCHREALTIME"; }
 FAIL_ID="pooltest-$$-5"
 run_claude() {
-  local n
   echo "start $1 $(now)" >>"$EVENTS"
   [ -n "${3:-}" ] && { echo "solve $1" >>"$EVENTS"; echo '{}' >"$3"; }
-  sleep "$(awk -v r="$RANDOM" 'BEGIN{printf "%.2f", 0.5 + (r % 40) / 100}')"
-  # At width 2 the third run starts in the first one's slot: the second is still going then, however slow
-  # the pool's turn. The bound only ends a pool that drains first, which the refill check then fails.
-  if [ "$1" = "pooltest-$$-2" ]; then
-    for (( n = 0; n < 600; n++ )); do ! grep -q "^start pooltest-$$-3 " "$EVENTS" || break; sleep 0.1; done
+  : >"$tree/started.$1"
+  if [ "$GATE" = 1 ]; then
+    until [ -e "$tree/release.$1" ]; do in_time || return 1; sleep 0.05; done
+    rm -f "$tree/release.$1"
   fi
   echo "end $1 $(now)" >>"$EVENTS"
   echo "done $1" >"/tmp/ct-prereset-$1.txt"
@@ -179,14 +235,17 @@ python3() {
       case "$2" in
         --cover-first) echo "replan deadline=${CT_DEADLINE:-} now=$(date +%s)" >>"$EVENTS"
           # PLAN_UNTIL_START: a slow re-plan, slow by an event: once runs are under
-          # way it works until the pool has started one more (the first re-plan
-          # comes before any width is read and answers at once). A pool that
-          # starts nothing while it re-plans holds it to POOL_PLAN_SECS, where it
-          # is stopped and the verdict fails.
+          # way it works until the pool has started one more, or has none left to
+          # start (the first re-plan comes before any width is read and answers at
+          # once). A pool that starts nothing while it re-plans holds it until
+          # the watchdog calls the run hung.
           if [ -n "${PLAN_UNTIL_START:-}" ] && grep -q '^start ' "$EVENTS"; then
             seen=$(grep -c '^start ' "$EVENTS")
-            until [ "$(grep -c '^start ' "$EVENTS")" -gt "$seen" ]; do sleep 0.05; done
+            until [ "$(grep -c '^start ' "$EVENTS")" -gt "$seen" ] || [ "$seen" -ge "${#queue[@]}" ]; do
+              in_time || break; sleep 0.05; done
           fi
+          # PLAN_UNTIL_FILE: it works until that file is there.
+          [ -z "${PLAN_UNTIL_FILE:-}" ] || until [ -e "$PLAN_UNTIL_FILE" ] || ! in_time; do sleep 0.05; done
           # PLAN_HANG: a planner that hangs once the pool has a run under way (the
           # first re-plan comes before any width is read and starts nothing). Its
           # sleep is for a length no run waits out, so the verdict never rests on
@@ -195,12 +254,12 @@ python3() {
           # PLAN_EARLY: once a run is under way the planner has its order (here reversed) but for the
           # cover, hands it over as prereset_plan._early does, and hangs.
           if [ -n "${PLAN_EARLY:-}" ] && grep -q '^start ' "$EVENTS"; then
-            tac >"$CT_PLAN_EARLY"; sleep "$PLAN_EARLY"
+            tac >"$CT_PLAN_EARLY"; : >"$tree/plan-early"; sleep "$PLAN_EARLY"
           fi
           # PLAN_UNTIL_REFILL: a re-plan with runs under way works until the pool
           # has started a run after FAIL_ID failed, so that failure is reaped,
           # and its slot refilled, while this planner still runs. A pool that
-          # never refills holds it to POOL_PLAN_SECS, where it is stopped.
+          # never refills holds it until the watchdog calls the run hung.
           if [ -n "${PLAN_UNTIL_REFILL:-}" ] && grep -q '^start ' "$EVENTS"; then
             until awk -v id="$FAIL_ID" '$1 == "fail" && $2 == id { f = 1 } f && $1 == "start" { s = 1 }
                                         END { exit !s }' "$EVENTS"; do sleep 0.05; done
@@ -253,9 +312,9 @@ WAVE_WHAT=Annotate   # run_pool sets it in its subshell only; what is called out
 out="" handled=0
 
 # Both halves of the re-plan cases (parts 1 and 3) use these.
-replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning each second
+replan_pool() {  # replan_pool <tag>: run a reordering pool of 8, re-planning at each checkpoint
   : >"$EVENTS"
-  POOL_SYNC_SECS=${SYNC_SECS:-1} POOL_REPLANNED_US=0 handled=0
+  POOL_SYNC_SECS=0 POOL_REPLANNED_US=0 handled=0
   echo 2 >"$WIDTH_FILE"
   rm -f "$WIDTH_FILE.one" "$WIDTH_FILE.zeroed" "$WIDTH_FILE.napped"
   queue=(); for i in $(seq 1 "${POOL_N:-8}"); do queue+=("pooltest-$$-$1$i"); done
@@ -302,8 +361,12 @@ verdicts=$(awk -v gap="$POOL_LAUNCH_GAP" -v n="${#ids[@]}" '
     # runs still going that started before the latest end: a wave scheduler
     # never launches while any of those are in flight
     if (older > 0) refilled_while_busy++
-    if (last != "" && $3 - last < gap - 0.03) close_launch++
-    last = $3; started[$2]++
+    started[$2]++
+  }
+  # the pool shell stamp of each launch, taken after its fork: the next fork comes a gap later at least
+  $1 == "launched" {
+    if (last != "" && $2 - last < int(gap * 1000000)) close_launch++
+    last = $2; launches++
   }
   $1 == "end" { inflight--; older = inflight }
   $1 == "ok" || $1 == "fail" { handled[$2]++; kind[$1]++ }
@@ -323,7 +386,7 @@ verdicts=$(awk -v gap="$POOL_LAUNCH_GAP" -v n="${#ids[@]}" '
     for (id in started) if (started[id] != 1) twice++
     print "over=" over + 0
     print "refilled=" (refilled_while_busy > 0)
-    print "spacing=" close_launch + 0
+    print "spacing=" close_launch + (launches != starts)
     print "handled=" length(handled) " ok=" kind["ok"] + 0 " fail=" kind["fail"] + 0 " twice=" twice + 0
     print "peak4=" peak[4] + 0 " peak1=" peak[1] + 0
     print "syncs=" (syncs >= 2) " inflight=" (inflight_sync > 0) " started_after=" (started_after_sync > 0)
@@ -418,7 +481,7 @@ grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENT
 # A slow re-plan runs in the background: runs go on starting at the width in
 # force while it works, never past it, and its order (here reversed) is taken
 # for what is still unlaunched when it lands.
-PLAN_UNTIL_START=1 PLAN_REVERSE=1 POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 replan_pool s
+PLAN_UNTIL_START=1 PLAN_REVERSE=1 POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 replan_pool s
 check "a slow re-plan: runs start while it works, within the width, each id once" \
   "1 0 8 0" "$(replan_verdict)"
 check "the background re-plan's order is the one launched" "pooltest-$$-s8" \
@@ -426,20 +489,22 @@ check "the background re-plan's order is the one launched" "pooltest-$$-s8" \
 # A queue holding an id twice (10-16: 40 nation puzzles both filed and held
 # clues-only) gets its order back with each id once: that order is taken, and
 # the id runs once. An order that loses an id is not taken, and says why.
-PLAN_REVERSE=dedup QUEUE_DUP=3 POOL_PLAN_SECS=60 replan_pool d
+PLAN_REVERSE=dedup QUEUE_DUP=3 POOL_PLAN_SECS=600 replan_pool d
 check "a re-plan listing a twice-queued id once is taken, and the id runs once" \
   "pooltest-$$-d3 1 1" \
   "$(awk '$1 == "start" { print $2 }' "$EVENTS" | sed -n 1p) $(grep -c "^start pooltest-$$-d3 " "$EVENTS") $(printf '%s\n' "$out" | grep -cm1 '^--- re-plan done in [0-9]*s (planner [0-9?]*s): order taken')"
-PLAN_REVERSE=drop POOL_PLAN_SECS=60 replan_pool m
+PLAN_REVERSE=drop POOL_PLAN_SECS=600 replan_pool m
 check "a re-plan that loses an id is discarded, with the id named, and the order kept" \
   "1 pooltest-$$-m1" \
   "$(printf '%s\n' "$out" | grep -cm1 "but discarded.*1 ids in went missing (pooltest-$$-m8)") $(awk '$1 == "start" { print $2 }' "$EVENTS" | sed -n 1p)"
 # The planner gets a soft deadline (CT_DEADLINE) at 70% of POOL_PLAN_SECS, so a
 # cold row cache stops short of the kill with its rows stored
 # (prereset_plan.best_effort).
+before=$(date +%s)
 PLAN_REVERSE=1 POOL_PLAN_SECS=60 replan_pool t
+# 42s after the plan began: no sooner than 42s from before the pool, no later than 42s from the planner's own clock.
 check "the re-plan's planner runs under a deadline 42s out of 60" 1 \
-  "$(awk '$1 == "replan" { sub("deadline=", "", $2); sub("now=", "", $3); d = $2 - $3; print (d >= 40 && d <= 42); exit }' "$EVENTS")"
+  "$(awk -v b="$before" '$1 == "replan" { sub("deadline=", "", $2); sub("now=", "", $3); print ($2 - b >= 42 && $2 - $3 <= 42); exit }' "$EVENTS")"
 # A run that fails mid re-plan failed on its own puzzle: the pool goes on filling
 # its slots (10-15 it sank from 7 runs to 2 through one re-plan). The first
 # re-plan starts nothing (no width read yet); with a sync interval of 0 the
@@ -450,22 +515,21 @@ starts_after_fail() {  # runs started after $1 failed, before the next width rea
   awk -v id="$1" '$1 == "fail" && $2 == id { f = 1; next } f && $1 == "width" { exit }
        f && $1 == "start" { n++ } END { print n + 0 }' "$EVENTS"
 }
-SYNC_SECS=0 PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" POOL_PLAN_SECS=30 POOL_PLAN_POLL=0.1 replan_pool f
+PLAN_UNTIL_REFILL=1 FAIL_ID="pooltest-$$-f3" POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 replan_pool f
 check "a failure mid re-plan: the pool keeps filling its slots" 1 \
   "$(( $(starts_after_fail "pooltest-$$-f3") > 0 ))"
 fi  # part
 
 if part 3; then
-# A re-plan that hangs is killed at POOL_PLAN_SECS (5: a run lasts up to 0.9s and
-# the pool looks every 0.1s, so runs end and start inside the window however
-# loaded the runner), everything under it too, and the queue keeps its order.
+# A re-plan that hangs is killed at POOL_PLAN_SECS (cut to nothing once a run has
+# started under it, so one always has), everything under it too, and the queue
+# keeps its order.
 # The hang has a length of its own (1000.<pid>s): a survivor holds this test's
 # output open until the watchdog calls the run hung, so the pass is the pool's
 # stop, not a stopwatch, and no process of that length is left afterwards.
 HANG="1000.$$"
-PLAN_HANG=$HANG POOL_PLAN_SECS=5 POOL_PLAN_POLL=0.1 replan_pool h
-check "a hung re-plan is stopped at its deadline, its sleep killed with it" 0 \
-  "$(ps -eo args= | grep -c "[s]leep $HANG")"
+PLAN_HANG=$HANG POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 replan_pool h
+check "a hung re-plan is stopped at its deadline, its sleep killed with it" 0 "$(gone "$HANG")"
 check "after a hung re-plan the pool goes on, within the width, each id once" \
   "1 0 8 0" "$(replan_verdict)"
 check "a stopped re-plan is logged and leaves the order as it was" \
@@ -476,7 +540,7 @@ grep -q '^ALERT' "$EVENTS" && { echo "FAIL alert raised: $(grep '^ALERT' "$EVENT
 early_replan() {
   queue=(a1 a2 a3) at=0
   echo "start x 0" >"$EVENTS"
-  RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_EARLY="3000.$$" POOL_PLAN_SECS=3 POOL_PLAN_POLL=0.1 pool_replan
+  RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_EARLY="3000.$$" POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
   echo "queue=${queue[*]}"
 }
 early=$(early_replan 2>/dev/null)
@@ -488,9 +552,10 @@ ready_replan() {
   queue=(a1 a2 a3) at=0
   pool_topup() { :; }
   pool_finished() { echo 1; }
-  cloud_tick() { echo "cloud turn"; }
+  cloud_tick() { echo "cloud turn"; : >"$tree/cloud-turn"; }   # the planner works until there has been one
   pool_reap() { echo reaped; until [ -e "$f.done" ]; do sleep 0.05; done; sleep 0.1; }   # f: pool_replan's own
-  RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_REVERSE=1 POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
+  rm -f "$tree/cloud-turn"
+  RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_REVERSE=1 PLAN_UNTIL_FILE="$tree/cloud-turn" POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
   echo "queue=${queue[*]}"
 }
 ready=$(ready_replan 2>/dev/null)
@@ -504,7 +569,7 @@ abandon_replan() {
   local t0=$SECONDS
   queue=(a1 a2 a3) at=0
   echo "start x 0" >"$EVENTS"   # the stub planner hangs once a run has started
-  RELOAD_ASKED=1 POOL_PLANNED=0 PLAN_HANG="2000.$$" POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
+  RELOAD_ASKED=1 POOL_PLANNED=0 PLAN_HANG="2000.$$" POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
   echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} secs=$(( SECONDS - t0 ))"
 }
 # stderr apart: bash writes a killed job's "Terminated" line in pieces, and one landing inside the
@@ -512,12 +577,11 @@ abandon_replan() {
 abandoned=$(abandon_replan 2>"$tree/abandon-err")
 check "a reload asked mid re-plan abandons it, the queue keeps its order, the busy mark is cleared" \
   "1 queue=a1 a2 a3 busy= 1" \
-  "$(printf '%s\n' "$abandoned" | grep -c '^--- re-plan abandoned: a reload was asked') $(printf '%s\n' "$abandoned" | grep '^queue=' | sed 's/ secs=.*//') $(printf '%s\n' "$abandoned" | sed -n 's/.* secs=\([0-9]*\)$/\1/p' | awk '{ print ($1 < 20) }')"
+  "$(printf '%s\n' "$abandoned" | grep -c '^--- re-plan abandoned: a reload was asked') $(printf '%s\n' "$abandoned" | grep '^queue=' | sed 's/ secs=.*//') $(printf '%s\n' "$abandoned" | sed -n 's/.* secs=\([0-9]*\)$/\1/p' | awk '{ print ($1 < 300) }')"
 case "$abandoned" in *"--- re-plan abandoned: a reload was asked"*) ;; *)
   printf 'the re-plan said: %s\nits stderr: %s\nevents: %s\n' "$abandoned" "$(cat "$tree/abandon-err")" "$(cat "$EVENTS")" ;;
 esac
-sleep 6   # pool_kill_tree's KILL backstop has run
-check "and the hung planner's sleep is gone" 0 "$(ps -eo args= | grep -c "[s]leep 2000.$$")"
+check "and the hung planner's sleep is gone" 0 "$(gone "2000.$$")"
 # The re-read backlog re-admits an id this run already finished once it is
 # due again (10-14: quiptic-71/166/230/321, repaired after their runs failed,
 # waited for the next burn), and adds one filed since. An id still queued or in
@@ -542,7 +606,7 @@ readmit_backlog() {
 }
 rm -f "$EVENTS.readmitted"
 # 16 ids, so the pool is still running at a re-plan after r1 is handled however the runner is loaded.
-POOL_N=16 BACKLOG_FN=readmit_backlog POOL_PLAN_SECS=60 replan_pool r
+POOL_N=16 BACKLOG_FN=readmit_backlog POOL_PLAN_SECS=600 replan_pool r
 check "a re-plan re-admits a finished id due again and adds a new one; a queued id starts once" \
   "2 1 1" \
   "$(awk -v p="pooltest-$$-r" '$1 == "start" { s[$2]++ } END { print s[p "1"] + 0, s[p "new"] + 0, s[p "5"] + 0 }' "$EVENTS")"
@@ -601,14 +665,26 @@ check "a held answer older than its time to live is asked again" "1" "$stale_age
 COLD_HELD=() COLD_HELD_AT=()
 
 # --- landings -------------------------------------------------------------------
-# The pool with landings that take a while: a wave of runs ends at once, wider than the lanes.
+# The pool with landings that take a while: a wave of runs ends at once, wider than the lanes. A landing lasts
+# until three have been under way at once and a run has started since the first began; a sync comes due then.
 lanes_pool() (
   finish_puzzle() {
     WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
-    echo "land $1" >>"$EVENTS"; sleep 0.8; echo "landed $1" >>"$EVENTS"
+    echo "land $1" >>"$EVENTS"
+    until awk '$1 == "land" { n++ } $1 == "start" && n { s = 1 } END { exit !(n >= 3 && s) }' "$EVENTS"; do
+      in_time || break; sleep 0.05; done
+    : >"$tree/lanes-full"
+    echo "landed $1" >>"$EVENTS"
   }
+  eval "real_$(declare -f pool_land)"
+  pool_land() { real_pool_land "$@"; until grep -q "^land $1$" "$EVENTS"; do sleep 0.02; done; }   # logged before the next launch
+  eval "clock_$(declare -f pool_sync_due)"
+  pool_sync_due() { [ -e "$tree/lanes-full" ] && clock_pool_sync_due; }
   wave_width() { echo 5; }
-  POOL_SYNC_SECS=2 POOL_LANES=3 POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
+  # after the first five, no launch until three landings are under way: so runs do start under them
+  pool_pressed() { [ "$at" -ge 5 ] && [ "$(grep -c '^land ' "$EVENTS")" -lt 3 ]; }
+  GATE=0 POOL_SYNC_SECS=0 POOL_LANES=3
+  rm -f "$tree/lanes-full"
   : >"$EVENTS"
   queue=(); for i in $(seq 1 14); do queue+=("pooltest-$$-l$i"); done
   at=0
@@ -636,10 +712,10 @@ lane_pick() (
   touch -d '3 hours ago' "/tmp/ct-prereset-pooltest-$$-old.rc"; touch -d '1 hour ago' "/tmp/ct-prereset-pooltest-$$-mid.rc"
   next() { local p; p=$(pool_finished); if [ -z "$p" ]; then echo none; else echo "${POOL_RUNS[$p]##*-}"; fi; }
   next
-  sleep 30 >/dev/null & a=$!
+  sleep 600 >/dev/null & a=$!   # alive until killed below, however slow the machine
   POOL_RUNS[$a]="pooltest-$$-a" POOL_LANDING[$a]=run
   next
-  sleep 30 >/dev/null & b=$!
+  sleep 600 >/dev/null & b=$!
   POOL_RUNS[$b]="pooltest-$$-b" POOL_LANDING[$b]=run
   next                                              # both lanes taken
   : >"/tmp/ct-prereset-pooltest-$$-b.land.turn"; next   # one waits to commit: its lane is free
@@ -662,7 +738,7 @@ sessions() (
   POOL_RUNS=() POOL_LANDING=() POOL_CLOUD=() POOL_ADOPTED=() POOL_ENDED=() POOL_FIXING=0 POOL_LANDER=""
   local id pids=()
   for id in srun sland scloud sended slook; do
-    sleep 30 >/dev/null & pids+=("$!")
+    sleep 600 >/dev/null & pids+=("$!")
     POOL_RUNS[$!]="pooltest-$$-$id"
   done
   POOL_LANDING[${pids[1]}]=run POOL_CLOUD[${pids[2]}]=1
@@ -698,14 +774,14 @@ check "a run waiting for its second look holds neither the slot nor the lane, an
 # reads anew for a puzzle the window does not have.
 ahead() (
   local a b
-  POOL_RUNS=([1]=x) queue=(p1 p2 p3 p4) at=0 POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() RELOAD_ASKED=0 POOL_TURN_SECS=60
+  POOL_RUNS=([1]=x) queue=(p1 p2 p3 p4) at=0 POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() RELOAD_ASKED=0 POOL_TURN_SECS=600
   slow() { until [ -e "$tree/go" ]; do sleep 0.05; done; sed 's/$/!/'; }
   rm -f "$tree/go"
   pool_ahead t 2 p1 slow; a=$?
   pool_ahead t 2 p1 slow; echo "$a $?"
   : >"$tree/go"
-  sleep 60 >/dev/null 2>&1 & b=$!; POOL_RUNS=([$b]="pooltest-$$-ahead")
-  pool_reap; echo "$((SECONDS < 40))"
+  sleep 600 >/dev/null 2>&1 & b=$!; POOL_RUNS=([$b]="pooltest-$$-ahead")
+  pool_reap; echo "$((SECONDS < 300))"   # back for the window, long before the run's end or the turn's
   pool_ahead_over; echo "told again $?"
   pool_ahead t 2 p1 slow; echo "$? $AHEAD_RC ${AHEAD_WIN[*]} $(xargs <<<"$AHEAD_OUT")"
   pool_ahead t 2 p1 slow; until pool_ahead_over; do sleep 0.05; done
@@ -719,19 +795,20 @@ check "a window is read beside the pool, and waited for only when nothing is in 
 idle_turn() (
   POOL_RUNS=() POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() POOL_TURN_SECS=1 POOL_POLL_SECS=0.2 RELOAD_ASKED=0
   local t0=$SECONDS a
-  sleep 30 >/dev/null & a=$!
+  sleep 600 >/dev/null & a=$!
   POOL_RUNS[$a]="pooltest-$$-idle"
   pool_reap
-  echo "${#POOL_RUNS[@]} $((SECONDS - t0 < 20))"
+  echo "${#POOL_RUNS[@]} $((SECONDS - t0 < 300))"
   kill "$a" 2>/dev/null
 )
 check "with nothing ending, pool_reap gives the loop its turn" "1 1" "$(idle_turn 2>/dev/null)"
 # Memory pressure holds a launch without holding this shell, for POOL_PSI_MAX_SECS a launch.
 held_launch() (
   local id="pooltest-$$-psi" t0=$SECONDS
+  GATE=0
   queue=("$id") at=0 POOL_RUNS=() POOL_TMPL="Annotate @" POOL_PSI_FILE="$tree/psi" POOL_PSI_SINCE_US=0
   echo "some avg10=4.20 avg60=1.00 avg300=1.00 total=5" >"$POOL_PSI_FILE"
-  pool_launch "$id" >/dev/null 2>&1; echo "held $? ${#POOL_RUNS[@]} $((POOL_PSI_SINCE_US > 0)) $((SECONDS - t0 < 9))"
+  pool_launch "$id" >/dev/null 2>&1; echo "held $? ${#POOL_RUNS[@]} $((POOL_PSI_SINCE_US > 0)) $((SECONDS - t0 < 150))"   # half the hold's bound
   POOL_PSI_SINCE_US=$(( ${EPOCHREALTIME/[.,]/} - 301 * 1000000 ))
   pool_launch "$id" >/dev/null 2>&1; echo "bound $? ${#POOL_RUNS[@]} $POOL_PSI_SINCE_US"
   pool_launch "$id" >/dev/null 2>&1; echo "next $?"
@@ -754,10 +831,10 @@ floor_width() (
 check "the width under the disk's floor is 0, and is asked for once when it lifts" "12 0 0 9 9 4 1 1" "$(floor_width 2>/dev/null | xargs)"
 # The nap at width 0 ends for a result home from the cloud, or the floor lifted.
 nap() (
-  POOL_CHECK_SECS=60 POOL_TURN_SECS=1 CLOUD_DIR="$tree/nap" RELOAD_ASKED=0 POOL_FOOT_SHORT=1
+  POOL_CHECK_SECS=600 POOL_TURN_SECS=1 CLOUD_DIR="$tree/nap" RELOAD_ASKED=0 POOL_FOOT_SHORT=1
   local t0=$SECONDS
   python3() { echo "$FLOOR"; }
-  mkdir -p "$CLOUD_DIR/in"; pool_nap; echo $((SECONDS - t0 < 30))
+  mkdir -p "$CLOUD_DIR/in"; pool_nap; echo $((SECONDS - t0 < 300))
 )
 check "the nap ends when the disk is over its floor" 1 "$(FLOOR=16 nap)"
 mkdir -p "$tree/nap/in/x"; echo b >"$tree/nap/in/x/base"
@@ -836,7 +913,7 @@ for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adop
   eval "$block"
 done
 eval "$(sed -n '/^REEXEC_VARS=(/,/)$/p' "$SCRIPT")"
-POOL_LAUNCH_GAP_US=100000 POOL_CHECK_SECS=600 POOL_SYNC_SECS=1 POOL_POLL_SECS=0.2   # a checkpoint has the window read again, a turn's wait
+POOL_LAUNCH_GAP_US=100000 POOL_CHECK_SECS=600 POOL_SYNC_SECS=0 POOL_POLL_SECS=0.2   # a checkpoint has the window read again, a turn's wait
 RELOAD_ASKED=0 WATCH_PID=""
 declare -A SHAPE_RULE_OF=()
 ROUND_LAUNCHED=0 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # top-level state REEXEC_VARS carries
@@ -845,25 +922,28 @@ RUN_LOG="$tree/runlog" PRERESET_SELF="$0" SHELL_FILES=("$0") RUNS="$tree/runs" D
 queue=($IDS) at=0 requeued=" " resumed=" " WAVE_FAILED_IDS=() wide=""
 resets_in=1 RESET_AT=0 STOP_AT=0 POOL_PHASE=annotate fields=() field_i=0
 SYNC_OK_US=${EPOCHREALTIME/[.,]/}  # set at the script's top level; reexec_self carries it
-adopted_state=${CT_PRERESET_STATE:-}
 if [ -n "${CT_PRERESET_STATE:-}" ]; then
   st=$CT_PRERESET_STATE; unset CT_PRERESET_STATE
   reexec_load "$st"
   echo "adopted $$ ${POOL_RUNS[*]}" >>"$EVENTS"
 fi
 SHELL_SUM=$(shell_sum)
-# Wait until a line of the events starts with $1. The bound only ends a pool that hangs: it is a failure.
+# Wait until a line of the events starts with $1. A pool that never gets there is the watchdog's.
 until_event() {
-  local n
-  for (( n = 0; n < 600; n++ )); do ! grep -q "^$1" "$EVENTS" || return 0; sleep 0.1; done
-  echo "ALERT no event: $1" >>"$EVENTS"
+  until grep -q "^$1" "$EVENTS"; do
+    [ -d "$tree" ] && [ "$SECONDS" -lt "${POOL_TEST_SECS:-420}" ] || { echo "ALERT no event: $1" >>"$EVENTS"; return 1; }
+    sleep 0.05
+  done
 }
-# x1 ends once a sync is due by the clock; every other run outlasts the exec.
+# x1 ends once x2 and x3 have started; every other run outlasts the exec.
 run_claude() {
   echo "start $1 $CODE" >>"$EVENTS"
-  case "$1" in *-x1) sleep 1.5 ;; *) until_event adopted; sleep 0.5 ;; esac
+  case "$1" in *-x1) until_event "start ${1%1}2 "; until_event "start ${1%1}3 " ;; *) until_event adopted ;; esac
   echo "end $1" >>"$EVENTS"
 }
+# A landing is logged before the pool goes on to the refill.
+eval "real_$(declare -f pool_land)"
+pool_land() { real_pool_land "$@"; case "$1" in *-x1) until_event "landing $1" ;; esac; }
 # x1's landing lasts until its slot is refilled, so the sync comes due under it.
 finish_puzzle() {
   WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
@@ -908,10 +988,6 @@ python3() {
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
   esac
 }
-# The sync clock starts here, not at the eval of the lines above: on a loaded box
-# those take longer than POOL_SYNC_SECS and the first sync would land before any
-# run was in flight. After an exec the state carries it.
-[ -n "$adopted_state" ] || POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
 run_pool Annotate "Annotate @" 0
 echo "finished $$ $CODE" >>"$EVENTS"
 EOF
