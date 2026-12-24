@@ -16,8 +16,36 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "SIDE",
+    "sure": 94,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "FREEDOMOFSPEECH",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LATE",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "ROAST",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,70 @@
    "clue": {
     "text": "After reading love-poetry, curtailed contraception causes excess population",
     "enumeration": "9"
+   },
+   "solution": "OVERSPILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excess population",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After reading",
+       "at": 0,
+       "note": "after reading one thing you come to the next, so what follows is placed later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "love",
+       "at": 14,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so it stands for the letter that looks like zero"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed",
+         "at": 27,
+         "note": "curtailed means cut short, so a word loses its tail"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poetry",
+         "at": 19,
+         "gives": "VERSE",
+         "note": "verse is another word for poetry"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "contraception",
+       "at": 37,
+       "gives": "PILL",
+       "note": "the pill is a common form of birth control"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who gives up birth control after a dose of romantic verse helps to overcrowd the world.",
+     "walkthrough": "'Love-poetry' looks like a single kind of writing; split it at the hyphen, and 'love' is a tennis score.",
+     "definitionFit": "In Britain the word is used for people moved out of a crowded city into new housing elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "love-poetry"
+    }
    }
   },
   {
@@ -43,6 +135,44 @@
    "clue": {
     "text": "Disillusioned with a student's innards",
     "enumeration": "5"
+   },
+   "solution": "OFFAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "innards",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Disillusioned with",
+       "at": 0,
+       "gives": "OFF",
+       "note": "to be off something is to have lost your liking for it"
+      },
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "student's",
+       "at": 21,
+       "gives": "L",
+       "note": "L is for learner, the letter shown on a learner driver's car in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has lost faith in what a pupil has inside.",
+     "definitionFit": "These are the internal organs of an animal, such as liver and kidneys, sold as food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -56,6 +186,60 @@
    "clue": {
     "text": "Clergyman held up by school football team",
     "enumeration": "7"
+   },
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "football team",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 10,
+       "note": "held means gripped, so one piece is kept within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 21,
+       "gives": "ETON",
+       "note": "Eton is a famous English private school"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 15,
+         "note": "in a down clue up means the letters climb the grid, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clergyman",
+         "at": 0,
+         "gives": "REV",
+         "note": "Rev is short for Reverend, a clergyman's title"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vicar is delayed by a group of young players.",
+     "walkthrough": "'Held up' sounds like a delay, but the two words give separate instructions. The team plays in Liverpool.",
+     "definitionFit": "This is an English club from Liverpool, long in the top division."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -69,6 +253,30 @@
    "clue": {
     "text": "Could be 11 on edge",
     "enumeration": "4"
+   },
+   "solution": "SIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be 11 on",
+      "at": 0,
+      "meaning": "eleven players on the field make up a cricket or football team"
+     },
+     {
+      "text": "edge",
+      "at": 15,
+      "meaning": "a border or boundary, as of a road"
+     }
+    ],
+    "explanation": {
+     "surface": "Eleven of something might be feeling nervous.",
+     "walkthrough": "'On edge' looks like one phrase meaning nervous, and 11 like a pointer to another clue; it is simply the number of players.",
+     "definitionFit": "A team of eleven has this name, and so does the margin of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -82,6 +290,59 @@
    "clue": {
     "text": "Friend from abroad turns to embrace right girl",
     "enumeration": "4"
+   },
+   "solution": "IRMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to embrace",
+       "at": 25,
+       "note": "to embrace is to put your arms round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 19,
+         "note": "turns means goes round to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Friend from abroad",
+         "at": 0,
+         "gives": "AMI",
+         "note": "ami is the French word for a friend"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 36,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign pal swings round to hug the perfect young woman.",
+     "walkthrough": "'Right girl' looks like the ideal partner; 'right' belongs to the wordplay and only 'girl' defines.",
+     "definitionFit": "It is a female first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -105,6 +366,69 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIFEOFEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Luxury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 12,
+       "note": "to hold something is to have it within your grasp, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lease",
+       "at": 7
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in case",
+         "at": 17,
+         "gives": "IF",
+         "note": "'if' can stand for 'in case', introducing something that may happen"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "uprising",
+           "at": 34,
+           "note": "in a down clue uprising means the letters climb the grid, so they are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "enemy",
+           "at": 28,
+           "gives": "FOE",
+           "note": "a foe is an enemy"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plush rented property is kept ready in the event of a hostile rebellion.",
+     "walkthrough": "'Luxury leasehold' looks like a smart flat. 'Leasehold' has to be split, its second part being an instruction.",
+     "definitionFit": "To live in luxury is to have every comfort and no need to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leasehold"
+    }
    }
   },
   {
@@ -118,6 +442,42 @@
    "clue": {
     "text": "Retch at man's greeting",
     "enumeration": "5"
+   },
+   "solution": "HEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man's",
+       "at": 9,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "words": "greeting",
+       "at": 15,
+       "gives": "AVE",
+       "note": "ave is the Latin word for hail, a Roman greeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is so repelled by a man's hello that they feel sick.",
+     "walkthrough": "The 's in 'man's' is only a joining possessive and adds no letter.",
+     "definitionFit": "Both describe the stomach straining as if to vomit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "greeting"
+    }
    }
   },
   {
@@ -130,6 +490,54 @@
    "length": 10,
    "clue": {
     "text": "Joint case on capital racecourse"
+   },
+   "solution": "HIPPODROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "racecourse",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down clue a piece that is on another sits above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Joint",
+       "at": 0,
+       "gives": "HIP",
+       "note": "the hip is a joint of the body"
+      },
+      {
+       "words": "case",
+       "at": 6,
+       "gives": "POD",
+       "note": "a pod is the case that holds peas or beans"
+      },
+      {
+       "words": "capital",
+       "at": 14,
+       "gives": "ROME",
+       "note": "Rome is the capital of Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shared lawsuit concerns a horse-racing track in the chief city.",
+     "walkthrough": "'Joint case' suggests a legal action shared by two parties; take the words one at a time, as part of the body and part of a plant.",
+     "definitionFit": "In ancient Greece and Rome this was the course for horse and chariot races."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -143,6 +551,41 @@
    "clue": {
     "text": "Morning with girl on the Continent",
     "enumeration": "7"
+   },
+   "solution": "AMERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Continent",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "words": "girl",
+       "at": 13,
+       "gives": "ERICA",
+       "note": "Erica is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spends the early hours with a young woman in Europe.",
+     "walkthrough": "To British readers 'the Continent' means mainland Europe; here it is a different one, across the Atlantic.",
+     "definitionFit": "North and South together are often counted as a single continent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Continent"
+    }
    }
   },
   {
@@ -156,6 +599,58 @@
    "clue": {
     "text": "Residence in Crete demolished by sounding instrument",
     "enumeration": "9"
+   },
+   "solution": "ECHOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sounding instrument",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "demolished",
+         "at": 19,
+         "note": "demolished means knocked to pieces, so the letters are broken up and rebuilt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crete",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "Residence",
+       "at": 0,
+       "gives": "HOME",
+       "note": "a home is a place where someone lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A house on a Greek island is brought down by a noisy musical device.",
+     "walkthrough": "'Sounding instrument' suggests something played in an orchestra; it is a device that works with sound to take measurements.",
+     "definitionFit": "Sounding can mean measuring depth, which this device does by timing reflected sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounding"
+    }
    }
   },
   {
@@ -179,6 +674,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEDOMOFSPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right to have a loose tongue?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right to have a loose tongue?",
+       "at": 0,
+       "note": "a loose tongue belongs to someone who talks without restraint, and here that is treated as a civil liberty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims an entitlement to be indiscreet, or to have a tongue that wobbles.",
+     "walkthrough": "A loose tongue is normally a fault, that of a gossip; the clue presents it as something a constitution protects.",
+     "definitionFit": "This liberty lets people say what they like without being punished by the state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loose"
+    }
    }
   },
   {
@@ -192,6 +716,29 @@
    "clue": {
     "text": "Dead not long ago",
     "enumeration": "4"
+   },
+   "solution": "LATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dead",
+      "at": 0,
+      "meaning": "a polite word put before the name of someone who has died, as in 'my ... uncle'"
+     },
+     {
+      "text": "not long ago",
+      "at": 5,
+      "meaning": "recent, as in 'the ... government', the one that has just gone"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody died only recently.",
+     "walkthrough": "It reads as one statement about a recent death; cut it after the first word and each part means the same adjective.",
+     "definitionFit": "One word covers both the departed and what was recent."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,6 +752,57 @@
    "clue": {
     "text": "Element of game: I go in with the miners",
     "enumeration": "8"
+   },
+   "solution": "POLONIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Element",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "game",
+       "at": 11,
+       "gives": "POLO",
+       "note": "polo is a ball game played on horseback"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "go in with",
+         "at": 19,
+         "note": "to go in with others is to enter among them, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the miners",
+         "at": 30,
+         "gives": "NUM",
+         "note": "the NUM is Britain's National Union of Mineworkers"
+        },
+        {
+         "words": "I",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One aspect of the sport is that the speaker joins the pit workers underground.",
+     "walkthrough": "'Element' looks like a part of the game, but it is one from the periodic table, discovered by Marie and Pierre Curie.",
+     "definitionFit": "It is a radioactive metal, atomic number 84 in the periodic table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Element"
+    }
    }
   },
   {
@@ -218,6 +816,68 @@
    "clue": {
     "text": "Soldier sees a shooting star, it turns out he sculpts",
     "enumeration": "10"
+   },
+   "solution": "GIACOMETTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he sculpts",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "sees",
+       "at": 8,
+       "note": "to see someone is to meet them, so the pieces come together side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "shooting star",
+       "at": 15,
+       "gives": "COMET",
+       "note": "a comet is loosely called a shooting star, though strictly that is a meteor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns out",
+         "at": 33,
+         "note": "turns means goes round, so the letters come out facing the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man spots a meteor and proves to be an artist.",
+     "walkthrough": "'It turns out' reads as 'as we discover'; 'it' is really the thing to be turned.",
+     "definitionFit": "Alberto, a Swiss artist who died in 1966, made very thin bronze human figures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -231,6 +891,42 @@
    "clue": {
     "text": "Accidents caused by promiscuous relationships",
     "enumeration": "10"
+   },
+   "solution": "CASUALTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accidents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "promiscuous",
+       "at": 20,
+       "gives": "CASUAL",
+       "note": "casual describes sex without commitment"
+      },
+      {
+       "words": "relationships",
+       "at": 32,
+       "gives": "TIES",
+       "note": "ties are bonds between people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sleeping around leads to mishaps, perhaps unplanned babies.",
+     "walkthrough": "The definition is an older sense, mishaps themselves; today the word usually means the people hurt in them.",
+     "definitionFit": "The word once meant chance mishaps, especially serious or fatal ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Accidents"
+    }
    }
   },
   {
@@ -244,6 +940,63 @@
    "clue": {
     "text": "Evil destiny brings accountant into the Mafia, perhaps",
     "enumeration": "9"
+   },
+   "solution": "SYNDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Mafia, perhaps",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brings",
+       "at": 13,
+       "note": "bringing something in puts it within something else"
+      },
+      {
+       "text": "into",
+       "at": 31,
+       "note": "into shows that one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Evil",
+         "at": 0,
+         "note": "evil means bad or wrong, so the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "destiny",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "accountant",
+       "at": 20,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked fate lands a bookkeeper in the clutches of organised crime.",
+     "walkthrough": "'Into' seems to lead to the Mafia, but it finishes the instruction begun by 'brings'; the Mafia is an example of the answer, hence 'perhaps'.",
+     "definitionFit": "A crime organisation such as the Sicilian one is a group working together for profit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -257,6 +1010,61 @@
    "clue": {
     "text": "Dupe heard with girl auxiliary",
     "enumeration": "9"
+   },
+   "solution": "SUCCURSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "auxiliary",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with means one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SUCCUR",
+       "indicators": [
+        {
+         "text": "heard",
+         "at": 5,
+         "note": "heard means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dupe",
+         "at": 0,
+         "gives": "SUCKER",
+         "note": "a sucker is a person who is easily fooled"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 16,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gullible person was overheard in the company of a female helper.",
+     "walkthrough": "'Girl auxiliary' looks like a young woman in a support service, but only the last word defines. The answer is rare, used mostly of a branch of a church.",
+     "definitionFit": "As an adjective it means subsidiary, like a branch that supports a main church or institution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "auxiliary"
+    }
    }
   },
   {
@@ -270,6 +1078,30 @@
    "clue": {
     "text": "Rubbish like contents of Sunday lunch, perhaps",
     "enumeration": "5"
+   },
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 0,
+      "meaning": "used as a verb: to criticise something harshly"
+     },
+     {
+      "text": "like contents of Sunday lunch, perhaps",
+      "at": 8,
+      "meaning": "cooked in the oven, as the beef and potatoes of a traditional British Sunday lunch are"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is rude about the quality of the family's weekend meal.",
+     "walkthrough": "'Rubbish' looks like a noun insulting the food; it is a verb, and the lunch supplies a separate definition.",
+     "definitionFit": "To rubbish a person is to criticise them severely, and Sunday beef is typically cooked this way in the oven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rubbish"
+    }
    }
   },
   {
@@ -283,6 +1115,39 @@
    "clue": {
     "text": "A bit of broccoli can cause bowel trouble",
     "enumeration": "5"
+   },
+   "solution": "COLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bowel trouble",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is a portion of it, so only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broccoli can",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating a small amount of a green vegetable upsets the gut.",
+     "definitionFit": "This is a severe spasmodic pain in the abdomen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -296,6 +1161,70 @@
    "clue": {
     "text": "National VAT lost in clawback",
     "enumeration": "7"
+   },
+   "solution": "LATVIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "claw",
+         "at": 21,
+         "gives": "NAIL",
+         "note": "a claw is the nail of an animal or bird"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 13,
+         "note": "something lost is not in its proper place, so the letters have strayed from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "VAT",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country's sales tax revenue disappears when money is recovered.",
+     "walkthrough": "'Clawback' is a government's recovery of money already paid; here it splits into a word and an instruction. VAT is Britain's sales tax.",
+     "definitionFit": "A national can be a citizen of a particular country, here one on the Baltic whose capital is Riga."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clawback"
+    }
    }
   },
   {
@@ -315,6 +1244,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "URSAMINOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baby bear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "problem",
+       "at": 24,
+       "note": "a problem is something to be sorted out, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our",
+       "at": 20
+      },
+      {
+       "words": "in-arms",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parents wonder whether the infant cub they are cradling is their responsibility.",
+     "walkthrough": "The hyphens tie 'bear' to 'in-arms', like 'babe-in-arms'; the definition stops at 'bear', and the cub is in the night sky.",
+     "definitionFit": "This is the Latin name of the Little Bear, the constellation containing the Pole Star."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bear-in-arms"
+    }
    }
   },
   {
@@ -328,6 +1296,60 @@
    "clue": {
     "text": "About time compiler's included, he's suggested",
     "enumeration": "7"
+   },
+   "solution": "NOMINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's suggested",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 22,
+       "note": "included means contained, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "About",
+         "at": 0,
+         "note": "about can mean facing the other way, as in 'about turn', so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 6,
+         "gives": "EON",
+         "note": "an eon is a very long period of time"
+        }
+       ]
+      },
+      {
+       "words": "compiler's",
+       "at": 11,
+       "gives": "MINE",
+       "note": "the compiler is the person who set this puzzle, and would call what they own 'mine'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crossword setter has at last been put on the list, somebody proposes.",
+     "walkthrough": "'About time' reads as an impatient 'at last!'; take the two words separately.",
+     "definitionFit": "This is a person who has been proposed for a post or an award."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
    }
   },
   {
@@ -341,6 +1363,40 @@
    "clue": {
     "text": "Studied minutely but too soon",
     "enumeration": "8"
+   },
+   "solution": "UNTIMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too soon",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Studied",
+       "at": 0,
+       "note": "something studied has been deliberately worked over, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minutely",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone examined a thing in great detail, but before the proper moment.",
+     "walkthrough": "'Studied minutely' reads naturally as 'examined closely', which disguises an anagram with a rather loose indicator.",
+     "definitionFit": "Something that comes too soon is premature, as in an early death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minutely"
+    }
    }
   },
   {
@@ -354,6 +1410,42 @@
    "clue": {
     "text": "Rolling paunches in the dirt",
     "enumeration": "4"
+   },
+   "solution": "SMUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dirt",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rolling",
+       "at": 0,
+       "note": "rolling means turning over, so the word is turned to run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paunches",
+       "at": 8,
+       "gives": "TUMS",
+       "note": "tums is an informal word for stomachs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fat bellies are wallowing about in the mud.",
+     "definitionFit": "Both words mean grime or soot, and both are also used of obscene material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Rolling"
+    }
    }
   },
   {
@@ -367,6 +1459,41 @@
    "clue": {
     "text": "Set foot in square study",
     "enumeration": "5"
+   },
+   "solution": "TREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set foot in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "square",
+       "at": 12,
+       "gives": "T",
+       "note": "a T-square is a drawing instrument, so the letter is a kind of square"
+      },
+      {
+       "words": "study",
+       "at": 19,
+       "gives": "READ",
+       "note": "to read a subject is to study it at university"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enters a room for work that has four equal sides.",
+     "walkthrough": "'Square study' looks like the shape of a room; the words are separate, and 'study' is a verb.",
+     "definitionFit": "To step into a place is to put your foot down there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -380,6 +1507,41 @@
    "clue": {
     "text": "French for \"you live underground\"",
     "enumeration": "4"
+   },
+   "solution": "TUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "underground",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French for \"you",
+       "at": 0,
+       "gives": "TU",
+       "note": "tu is the familiar French word for 'you'"
+      },
+      {
+       "words": "live",
+       "at": 16,
+       "gives": "BE",
+       "note": "to be is to exist or live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A phrasebook offers a translation for telling someone they dwell beneath the earth.",
+     "walkthrough": "The quotation marks suggest a whole sentence to translate; only its first word is wanted in French. The definition is a railway.",
+     "definitionFit": "London's underground railway is known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -393,6 +1555,41 @@
    "clue": {
     "text": "Love the German runner",
     "enumeration": "4"
+   },
+   "solution": "ODER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "runner",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so it stands for the letter that looks like zero"
+      },
+      {
+       "words": "the German",
+       "at": 5,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to adore an athlete from Berlin.",
+     "walkthrough": "'German runner' suggests an athlete. A runner in a crossword is often something that flows, here along the German-Polish border.",
+     "definitionFit": "A river runs, and this one flows along much of the border between Germany and Poland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -416,6 +1613,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SAINTVITUSDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the shakes",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "SAINT VITUS DANCE",
+     "parts": [
+      {
+       "words": "Visits aunt",
+       "at": 0,
+       "note": "these letters are what you get if the first two words of the answer are set jigging about, as its last word tells them to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trembling person calls on a relative.",
+     "walkthrough": "The clue works backwards: the answer contains its own anagram instruction. The name comes from a saint invoked against the illness.",
+     "definitionFit": "This is the old name for chorea, a nervous disease that causes jerky involuntary movements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Visits"
+    }
    }
   },
   {
@@ -429,6 +1655,52 @@
    "clue": {
     "text": "Okapi, gnu, llama — backcloth involved",
     "enumeration": "5"
+   },
+   "solution": "LUNGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 20,
+       "note": "back means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 30,
+         "note": "involved means wrapped up within something, so the letters lie inside the words given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Okapi, gnu, llama",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three animals appear in front of a painted theatrical scene.",
+     "walkthrough": "'Backcloth' looks like stage scenery; split it, and 'back' is an instruction while 'cloth' is the definition.",
+     "definitionFit": "It is a length of fabric worn round the waist in India and south-east Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backcloth"
+    }
    }
   },
   {
@@ -442,6 +1714,60 @@
    "clue": {
     "text": "Fruit-man in blue could lead assault",
     "enumeration": "9"
+   },
+   "solution": "SPEARHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lead assault",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blue",
+       "at": 13,
+       "gives": "SAD",
+       "note": "blue means feeling unhappy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Fruit",
+         "at": 0,
+         "gives": "PEAR",
+         "note": "a pear is a fruit"
+        },
+        {
+         "words": "man",
+         "at": 6,
+         "gives": "HE",
+         "note": "he is the pronoun for a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greengrocer dressed in blue might be at the front of an attack.",
+     "walkthrough": "'Fruit-man' suggests a greengrocer and 'blue' his clothes; split him at the hyphen and take 'blue' as a mood.",
+     "definitionFit": "As a verb it means to be at the front of an attack, like the point of a thrown weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "blue"
+    }
    }
   }
  ]
