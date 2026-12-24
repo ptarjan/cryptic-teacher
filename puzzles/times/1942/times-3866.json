@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -763,10 +764,31 @@
     "enumeration": "6"
    },
    "solution": "RETAIN",
-   "annotationWithheld": {
-    "why": "Keep it near: the answer RETAIN is an anagram of IT NEAR defined by Keep, but the clue as held has no word left to signal the anagram.",
-    "clue": "Keep it near",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "it near",
+       "at": 5,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to have something always close at hand.",
+     "definitionFit": "To hold on to something and not give it up is to go on having it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near"
+    }
    }
   },
   {

@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -981,10 +982,31 @@
     "enumeration": "5"
    },
    "solution": "HABIT",
-   "annotationWithheld": {
-    "why": "'I bath as a matter of custom' is an anagram of I BATH with 'custom' as definition, but no clue word signals the anagram ('as a matter of' only joins).",
-    "clue": "I bath as a matter of custom",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a matter of custom",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I bath",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone washes regularly, out of routine.",
+     "definitionFit": "Something done regularly, almost without thinking, is a settled practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bath"
+    }
    }
   },
   {

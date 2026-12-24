@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1268,10 +1269,31 @@
     "enumeration": "6"
    },
    "solution": "TISANE",
-   "annotationWithheld": {
-    "why": "'I sent a drink': TISANE is an anagram of I SENT A with 'drink' the definition, but no word of the clue signals the anagram",
-    "clue": "I sent a drink",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I sent a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had a glass of something delivered to a friend.",
+     "definitionFit": "It is a herbal tea, an infusion of dried leaves or flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sent"
+    }
    }
   },
   {
