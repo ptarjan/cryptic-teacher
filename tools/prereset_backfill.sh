@@ -834,7 +834,10 @@ POOL_PSI_SINCE_US=0      # when the launch first held for memory pressure, this 
 POOL_PSI_FILE=/proc/pressure/memory
 POOL_DONE=0             # runs finished since the checkpoint
 POOL_FIXING=0            # 1 while a fix run of commit_puzzle, in this shell, holds it
-POOL_LANES="${CT_LAND_LANES:-5}"  # landings at their checks at once: one python each at a time (up to ~200 MB), ~25 s
+# The one limit on per-puzzle check chains at home: landings and the applying of cloud results (cloud_tick) share
+# it. One python each at a time (up to ~400 MB), ~25 s, so this is about the cores they may take. A new default
+# is taken at the re-exec of a reload.
+POOL_LANES="${CT_CHECK_LANES:-2}"
 declare -A POOL_LANDING=()  # pid -> "run" or "turn" (a bag out of turns), with " again" for a second try: each of POOL_RUNS that lands a finished run
 declare -A POOL_CLOUD=()  # pid -> 1 for each of POOL_RUNS that files what a cloud session wrote (cloud_land): python, no session here
 POOL_WAITING=()           # tails held back until more gather or nothing else is queued (pool_hold_tails)
@@ -1385,6 +1388,9 @@ pool_lane_free() {
   local p busy=0
   [ ${#POOL_LANDING[@]} -lt $((POOL_LANES * 3)) ] || return 1
   for p in "${!POOL_LANDING[@]}"; do [ -e "/tmp/ct-prereset-${POOL_RUNS[$p]}.land.turn" ] || busy=$((busy + 1)); done
+  for p in "${!POOL_CLOUD[@]}"; do   # a cloud result still being applied
+    [ -n "${POOL_LANDING[$p]:-}" ] || [ -e "/tmp/ct-prereset-${POOL_RUNS[$p]}.rc" ] || busy=$((busy + 1))
+  done
   [ "$busy" -lt "$POOL_LANES" ]
 }
 on_commit_turn() { [ -z "$POOL_LANDER" ] || : >"/tmp/ct-prereset-$POOL_LANDER.land.turn"; }

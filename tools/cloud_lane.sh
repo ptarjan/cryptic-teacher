@@ -24,7 +24,7 @@ CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
 CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time to the next pick after one that sent nothing
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
-CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~30 s and ~400 MB a puzzle, no model
+CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-1}"        # results applied at once, within the burn's one limit on check chains (POOL_LANES)
 CLOUD_HOLD_MAX="${CLOUD_HOLD_MAX:-24}"       # results the pool holds in all: applied, or waiting for a lane
 CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call that can wait minutes for its start; past
                                              # them only results that bring its reply are taken (cloud_run.sh)
@@ -361,7 +361,7 @@ cloud_picked() {
 
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
 cloud_tick() {   # stop
-  local now=${EPOCHREALTIME/[.,]/} busy=0 held=0 looks=0 dir line out run
+  local now=${EPOCHREALTIME/[.,]/} busy=0 held=0 looks=0 landing=0 dir line out run
   local -a home
   [ -d "$CLOUD_DIR" ] && [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
   for dir in "$CLOUD_DIR"/in/*/; do
@@ -377,9 +377,10 @@ cloud_tick() {   # stop
   cloud_published
   [ "${1:-0}" = 0 ] || return 0
   cloud_requeue
+  ! declare -p POOL_LANDING >/dev/null 2>&1 || landing=${#POOL_LANDING[@]}
   mapfile -t home < <(ls -tr "$CLOUD_DIR"/in/*/base 2>/dev/null)   # the longest home first
   for dir in "${home[@]%/base}"; do
-    [ "$busy" -lt "$CLOUD_LAND_MAX" ] && [ "$held" -lt "$CLOUD_HOLD_MAX" ] || break
+    [ "$busy" -lt "$CLOUD_LAND_MAX" ] && [ $((busy + landing)) -lt "${POOL_LANES:-99}" ] && [ "$held" -lt "$CLOUD_HOLD_MAX" ] || break
     [ -s "$dir/base" ] && [ ! -e "$dir/landing" ] || continue
     [ "$looks" -lt "$CLOUD_LOOK_MAX" ] || [ -e "$dir/asked" ] || continue
     cloud_land "${dir##*/}"
