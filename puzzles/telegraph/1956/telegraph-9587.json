@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 68 crossings, 0 conflicts",
+  "looked": {
+   "10-across": {
+    "answer": "FACETOFACE",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SWEET",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SATYR",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "OVERFED",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ELECT",
+    "sure": 93,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CRAMBO",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "BACON",
+    "sure": 98,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "TONIC",
+    "sure": 86,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ALCOVE",
+    "sure": 97,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "SELF",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,41 @@
    "clue": {
     "text": "Chief powerful and self-willed",
     "enumeration": "10"
+   },
+   "solution": "HEADSTRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self-willed",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chief",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "a chief is the head of a group or department"
+      },
+      {
+       "words": "powerful",
+       "at": 6,
+       "gives": "STRONG",
+       "note": "powerful and strong are synonyms for having great force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tribal leader is mighty and will not be told what to do.",
+     "walkthrough": "'Chief powerful' reads like a leader being described; take the two words separately, each giving half of the answer.",
+     "definitionFit": "Both describe an obstinate person who insists on getting their own way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chief"
+    }
    }
   },
   {
@@ -43,6 +136,40 @@
     "text": "Where in Holland the correct return is always made",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "EDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in Holland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the correct return is always",
+       "at": 17,
+       "note": "a return is a journey back, so the letters are taken from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In one part of the Netherlands, everyone is scrupulously honest on their tax form.",
+     "walkthrough": "'Return' suggests a tax form or a ticket. The place is the Dutch town that gave its name to a cheese.",
+     "definitionFit": "It is a town in the Netherlands, north of Amsterdam, so it answers the question of where."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -56,6 +183,53 @@
    "clue": {
     "text": "A listener in unsympathetic surroundings becomes quite dismal",
     "enumeration": "6"
+   },
+   "solution": "DREARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite dismal",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you that one piece sits within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 28,
+       "note": "surroundings are what lies on every side, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unsympathetic",
+       "at": 14,
+       "gives": "DRY",
+       "note": "a dry manner or response is cold and lacking in feeling"
+      },
+      {
+       "words": "A listener",
+       "at": 0,
+       "gives": "EAR",
+       "note": "the ear is the organ that listens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lending a friendly hearing to a cold crowd grows thoroughly gloomy.",
+     "walkthrough": "The listener looks like a person but is a part of the body.",
+     "definitionFit": "Both describe something gloomy, dull and cheerless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
    }
   },
   {
@@ -69,7 +243,8 @@
    "clue": {
     "enumeration": "5",
     "missing": true
-   }
+   },
+   "solution": "TOOLS"
   },
   {
    "number": 5,
@@ -82,7 +257,8 @@
    "clue": {
     "enumeration": "5",
     "missing": true
-   }
+   },
+   "solution": "ORATE"
   },
   {
    "number": 6,
@@ -95,6 +271,12 @@
    "clue": {
     "text": "He is always entera conjected according",
     "enumeration": "5"
+   },
+   "solution": "GUEST",
+   "annotationWithheld": {
+    "why": "The clue is held as 'He is always entera conjected according': words are cut off (perhaps 'entertained' and 'according to the sound', for GUESSED), and no scan or reprint gives the rest.",
+    "clue": "He is always entera conjected according",
+    "answer": "GUEST"
    }
   },
   {
@@ -114,6 +296,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRMARSHAL",
+   "annotationWithheld": {
+    "why": "The clue is held as 'This officer may no now as he used to': at least one word, probably a verb such as 'fly', is missing, and no scan gives it.",
+    "clue": "This officer may no now as he used to",
+    "answer": "AIRMARSHAL"
    }
   },
   {
@@ -128,6 +316,12 @@
     "text": "A doctor is required this island and at",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "MONTSERRAT",
+   "annotationWithheld": {
+    "why": "The clue is held as 'A doctor is required this island and at': words are missing before 'this island' and after 'at', so only MO for the doctor can be traced and the remaining letters have no visible wordplay.",
+    "clue": "A doctor is required this island and at",
+    "answer": "MONTSERRAT"
    }
   },
   {
@@ -141,6 +335,41 @@
    "clue": {
     "text": "Where one may swim and cover a circle",
     "enumeration": "4"
+   },
+   "solution": "LIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one may swim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cover",
+       "at": 23,
+       "gives": "LID",
+       "note": "a lid is the cover of a pot or box"
+      },
+      {
+       "words": "a circle",
+       "at": 29,
+       "gives": "O",
+       "note": "the letter O is drawn as a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a place to bathe and to do a lap round the ring.",
+     "walkthrough": "'Cover' looks like a verb, travelling a distance as a swimmer would, but here it is a noun.",
+     "definitionFit": "It is a British word for an open-air public swimming pool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -164,6 +393,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FACETOFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no turning back if it's this sort of encounter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no turning back if it's this sort of encounter",
+       "at": 0,
+       "note": "if neither person turns their back, the two must be looking straight at each other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fateful meeting is one from which nobody can retreat.",
+     "walkthrough": "'No turning back' sounds like being committed to a course; here it is literal, as nobody turns their back on the other person.",
+     "definitionFit": "People who meet in person look directly at one another, so neither has their back turned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -177,6 +435,68 @@
    "clue": {
     "text": "I'm going back, must be somehow about the top surely",
     "enumeration": "6"
+   },
+   "solution": "SUMMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the top surely",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "be somehow",
+         "at": 21,
+         "note": "somehow means in some way or other, so the letters may fall in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "must",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 4,
+         "note": "going back means travelling the other way, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber turning round insists that the peak must be close by.",
+     "walkthrough": "The clue reads as natural speech, with 'about' seeming to mean nearby; it is really an instruction to surround.",
+     "definitionFit": "It is the highest point of a mountain, its very peak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -190,6 +510,31 @@
    "clue": {
     "text": "This sort of meat may be twice as good in France",
     "enumeration": "5"
+   },
+   "solution": "SWEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sort of meat",
+      "at": 0,
+      "meaning": "the word that goes in front of 'meat' to name a piece of confectionery"
+     },
+     {
+      "text": "may be twice as good in France",
+      "at": 18,
+      "meaning": "the French for good is 'bon'; say it twice and you have bonbon, a piece of confectionery"
+     }
+    ],
+    "explanation": {
+     "surface": "A cut from the butcher is said to taste far better across the Channel.",
+     "walkthrough": "'Twice as good' looks like a comparison of quality, but it means the French word for good written two times.",
+     "definitionFit": "Put before 'meat' it names a sugary delicacy, and a bonbon is a piece of confectionery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twice"
+    }
    }
   },
   {
@@ -203,6 +548,40 @@
    "clue": {
     "text": "Wind resulting from weather",
     "enumeration": "7"
+   },
+   "solution": "WREATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resulting from",
+       "at": 5,
+       "note": "resulting from says one thing is made out of another, so the letters are reworked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weather",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stiff breeze is blowing because of the conditions.",
+     "walkthrough": "'Wind' looks like moving air, thanks to 'weather', but it is the verb that rhymes with 'kind'.",
+     "definitionFit": "Both mean to twist or coil round something, as smoke or ivy does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wind"
+    }
    }
   },
   {
@@ -216,6 +595,12 @@
    "clue": {
     "text": "Fed fine for a ohs dress being well know",
     "enumeration": "7"
+   },
+   "solution": "EFFENDI",
+   "annotationWithheld": {
+    "why": "The clue is held as 'Fed fine for a ohs dress being well know': 'Fed fine' is an anagram of the answer, but the words giving its signal and the definition are garbled, and no scan shows them.",
+    "clue": "Fed fine for a ohs dress being well know",
+    "answer": "EFFENDI"
    }
   },
   {
@@ -229,6 +614,35 @@
    "clue": {
     "text": "He was supposed to be a bit of a goat, but in fact he was not at all",
     "enumeration": "5"
+   },
+   "solution": "SATYR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was supposed to be a bit of a goat, but in fact he was not at all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was supposed to be a bit of a goat, but in fact he was not at all",
+       "at": 0,
+       "note": "part of him was literally goat, according to Greek myth, but as a mythical being he never existed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man had a reputation for playing the fool, though he was really quite sensible.",
+     "walkthrough": "'A bit of a goat' suggests a foolish man; take it literally, as goat in part. 'Not at all' then says he never existed.",
+     "definitionFit": "In Greek myth this woodland creature had a man's body with the legs or ears of a goat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goat"
+    }
    }
   },
   {
@@ -242,6 +656,47 @@
    "clue": {
     "text": "The desk has a private look, and a letter too",
     "enumeration": "10"
+   },
+   "solution": "SECRETAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The desk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a private",
+       "at": 13,
+       "gives": "SECRET",
+       "note": "something private is kept secret from others"
+      },
+      {
+       "words": "look",
+       "at": 23,
+       "gives": "AIR",
+       "note": "a person's air is their look or manner"
+      },
+      {
+       "words": "a letter too",
+       "at": 33,
+       "gives": "E",
+       "note": "the letter is simply one from the alphabet, E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of office furniture seems confidential, and there is some post on it.",
+     "walkthrough": "The 'letter' suggests correspondence lying on the desk, but it is only a letter of the alphabet.",
+     "definitionFit": "It is a writing cabinet with a fold-down front and drawers, also called an escritoire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -256,6 +711,48 @@
     "text": "Only a very small number is on the mark, 60 in fact",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "THREESCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "60 in fact",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is on",
+       "at": 25,
+       "note": "in a down answer, what is on something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Only a very small number",
+       "at": 0,
+       "gives": "THREE",
+       "note": "three is a low number"
+      },
+      {
+       "words": "the mark",
+       "at": 31,
+       "gives": "SCORE",
+       "note": "a score is a mark, whether a scratch on a surface or points in a test"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly any of the shots hit the target: sixty, to be exact.",
+     "walkthrough": "'On the mark' suggests accuracy, but the mark is a thing in its own right with the small number sitting on it.",
+     "definitionFit": "A score is twenty, so three of them make sixty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -269,6 +766,12 @@
    "clue": {
     "text": "This is a resting different sort wh nothing in it",
     "enumeration": "5"
+   },
+   "solution": "ROOST",
+   "annotationWithheld": {
+    "why": "The clue is held as 'This is a resting different sort wh nothing in it': the definition is cut short after 'resting' (probably 'place'), and no scan or reprint gives the missing words.",
+    "clue": "This is a resting different sort wh nothing in it",
+    "answer": "ROOST"
    }
   },
   {
@@ -282,6 +785,51 @@
    "clue": {
     "text": "The end of the famous lake is certainly strange",
     "enumeration": "5"
+   },
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certainly strange",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "The end of",
+         "at": 0,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "famous lake",
+       "at": 15,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way a celebrated stretch of water finishes is undoubtedly odd.",
+     "walkthrough": "'The end of the famous lake' reads as one phrase, but the end belongs only to the word 'the'.",
+     "definitionFit": "Both describe something uncanny or weird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -295,6 +843,51 @@
    "clue": {
     "text": "How to develop the finale of the one-time dictator",
     "enumeration": "5"
+   },
+   "solution": "EDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to develop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the finale of",
+         "at": 15,
+         "note": "a finale is the closing part, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "one-time dictator",
+       "at": 33,
+       "gives": "DUCE",
+       "note": "Mussolini, Italy's Fascist dictator, was known as Il Duce, 'the leader'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist wonders how to work up a fallen tyrant's last scene.",
+     "walkthrough": "'The finale of the one-time dictator' reads as his downfall, but the finale belongs only to the word 'the'.",
+     "definitionFit": "It means to bring out or draw forth something latent, and so to develop it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finale"
+    }
    }
   },
   {
@@ -308,6 +901,33 @@
    "clue": {
     "text": "Too much 27 down might result in one being this",
     "enumeration": "7"
+   },
+   "solution": "OVERFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too much 27 down might result in one being this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too much 27 down might result in one being this",
+       "at": 0,
+       "note": "27 down is something to eat, so think of the state of a person who has had too much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excess of whatever is at 27 down could leave a person in a sorry state.",
+     "walkthrough": "Solve 27 down first: it is a food, and the clue then describes the result of being given too much of it.",
+     "definitionFit": "Someone given too much to eat has had more nourishment than they need."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -321,6 +941,41 @@
    "clue": {
     "text": "The Old Curiosity Shop seems an appropriate place in which to find it",
     "enumeration": "5"
+   },
+   "solution": "CURIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Old Curiosity Shop seems an appropriate place in which to find it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seems an appropriate place in which to find it",
+       "at": 23,
+       "note": "a place in which to find something contains it, so look within the words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Old Curiosity Shop",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Dickens's fictional antiques dealer would be a likely source of the item.",
+     "walkthrough": "The Old Curiosity Shop is a novel by Dickens. The whole clue defines the answer, as such a shop would sell one, and also says where its letters are.",
+     "definitionFit": "It is a rare or unusual collectable object, just what a shop of antiques and oddities would stock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -334,6 +989,58 @@
    "clue": {
     "text": "A herald is required and he leads us to half of one",
     "enumeration": "5"
+   },
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A herald is required and he leads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 37,
+       "note": "to says that one piece goes on as far as the next, joining them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us",
+       "at": 34
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 40,
+         "note": "half of a word is three letters when it has six"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 48,
+         "gives": "HERALD",
+         "note": "one stands for the herald already mentioned in the clue"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We need a messenger, and the one we get guides us to only part of another.",
+     "walkthrough": "'One' refers back to the word 'herald'. The clue's opening also serves as the definition, a person who goes in front.",
+     "definitionFit": "This official walks ahead of a person of rank to announce or escort them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -347,6 +1054,41 @@
    "clue": {
     "text": "Descriptive of someone cast in a wild mould?",
     "enumeration": "7"
+   },
+   "solution": "SATANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of someone cast in a wild mould",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild mould",
+       "at": 33,
+       "note": "wild means disorderly and a mould gives a new shape, so the letters are thrown into another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast in a",
+       "at": 23
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A person has been formed with a fierce, untamed character.",
+     "walkthrough": "The words 'cast in a' look like part of the description, but they are also the letters to be shaped; the whole clue describes a devilish person.",
+     "definitionFit": "A devilish person might be said to have a wild and wicked nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
    }
   },
   {
@@ -360,6 +1102,29 @@
    "clue": {
     "text": "Choose what may be chosen",
     "enumeration": "5"
+   },
+   "solution": "ELECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose",
+      "at": 0,
+      "meaning": "to pick someone, especially by voting"
+     },
+     {
+      "text": "what may be chosen",
+      "at": 7,
+      "meaning": "a noun for those who are picked out, as in God's chosen people"
+     }
+    ],
+    "explanation": {
+     "surface": "Pick anything you like from the things on offer.",
+     "walkthrough": "The two halves sound like one instruction, but the first is a verb and the second names those who have been picked.",
+     "definitionFit": "As a verb it is to pick by vote; as a noun it is the group specially selected, as for salvation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -373,6 +1138,60 @@
    "clue": {
     "text": "Social distinction is achieved by many in a silly story",
     "enumeration": "5"
+   },
+   "solution": "ECLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social distinction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 39,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "silly",
+         "at": 44,
+         "note": "silly suggests disorder, so the letters go out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "story",
+         "at": 50,
+         "gives": "TALE",
+         "note": "a story is a tale"
+        }
+       ]
+      },
+      {
+       "words": "many",
+       "at": 34,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which crosswords use for a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people become celebrities by featuring in some daft piece of fiction.",
+     "walkthrough": "The word for 'story' has to be found first and only then rearranged, which modern setters avoid.",
+     "definitionFit": "It is a French borrowing for brilliant success or conspicuous acclaim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -386,6 +1205,35 @@
    "clue": {
     "text": "A dumb game, perhaps, but one must be fairly bright to take part",
     "enumeration": "6"
+   },
+   "solution": "CRAMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dumb game, perhaps, but one must be fairly bright to take part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dumb game, perhaps, but one must be fairly bright to take part",
+       "at": 0,
+       "note": "dumb here means silent: a party game in which rhymes are guessed has a version played in mime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pastime looks stupid, yet only clever people can join in.",
+     "walkthrough": "'Dumb' is set against 'bright' to suggest stupid, but it means without speech. 'Perhaps' is there because the game can also be played aloud.",
+     "definitionFit": "In this old rhyming game, one side guesses a word from a rhyme; the 'dumb' version is acted in mime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dumb"
+    }
    }
   },
   {
@@ -399,6 +1247,49 @@
    "clue": {
     "text": "A bit of French may be arranged in a way which is not to one's credit",
     "enumeration": "5"
+   },
+   "solution": "DEBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which is not to one's credit",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "may be arranged in a way",
+       "at": 16,
+       "note": "arranged means put in position, so the pieces are set side by side in the order needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of French",
+       "at": 6,
+       "gives": "DE",
+       "note": "the French word for 'of' is 'de'"
+      },
+      {
+       "words": "A bit",
+       "at": 0,
+       "gives": "BIT",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little of the language can be put together in a rather shameful fashion.",
+     "walkthrough": "'A bit of French' looks like a scrap of the language, but only 'of' is translated. 'Credit' is meant in the bookkeeping sense.",
+     "definitionFit": "In accounts, a sum taken from you is entered on the opposite side from credit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "credit"
+    }
    }
   },
   {
@@ -412,6 +1303,12 @@
    "clue": {
     "text": "It's only a frst ap helps",
     "enumeration": "5"
+   },
+   "solution": "DEBUT",
+   "annotationWithheld": {
+    "why": "The clue is held as 'It's only a frst ap helps': it looks like 'It's only a first' with the following words broken ('appearance' or 'step, perhaps'), and no scan or reprint settles which.",
+    "clue": "It's only a frst ap helps",
+    "answer": "DEBUT"
    }
   },
   {
@@ -425,6 +1322,35 @@
    "clue": {
     "text": "Though it is often cured it is not always saved",
     "enumeration": "5"
+   },
+   "solution": "BACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though it is often cured it is not always saved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though it is often cured it is not always saved",
+       "at": 0,
+       "note": "curing is preserving meat with salt or smoke, and to save this meat is an idiom for a narrow escape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient frequently gets better, yet sometimes cannot be rescued.",
+     "walkthrough": "'Cured' and 'saved' suggest a hospital. The first is what is done to meat, and the second comes from the idiom for rescuing someone from trouble.",
+     "definitionFit": "This meat is cured with salt, and to 'save someone's' is to rescue them from trouble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cured"
+    }
    }
   },
   {
@@ -438,6 +1364,35 @@
    "clue": {
     "text": "It can brace one though not about the head",
     "enumeration": "5"
+   },
+   "solution": "TONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can brace one though not about the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can brace one though not about the head",
+       "at": 0,
+       "note": "to brace is to invigorate, as a medicine might, and not to fasten or support as a strap would"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kind of strap supports a person, but it does not go round the skull.",
+     "walkthrough": "'Brace' and 'about the head' suggest a strap or support, but here bracing means invigorating.",
+     "definitionFit": "It is a medicine or drink that invigorates, so it has a bracing effect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brace"
+    }
    }
   },
   {
@@ -451,6 +1406,34 @@
    "clue": {
     "text": "Recess, but not the parliamentary one",
     "enumeration": "6"
+   },
+   "solution": "ALCOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recess, but not the parliamentary one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Recess, but not the parliamentary one",
+       "at": 0,
+       "note": "Parliament's recess is its holiday; the other kind is a space set back in a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is a break, though not the one that politicians take.",
+     "walkthrough": "'Parliamentary' brings holidays to mind, only for the clue to rule them out; the other sort of recess is part of a room.",
+     "definitionFit": "It is a part of a room set back into the wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recess"
+    }
    }
   },
   {
@@ -465,6 +1448,33 @@
     "text": "Such criticism requires an objective point of view",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such criticism requires an objective point of view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such criticism requires an objective point of view",
+       "at": 0,
+       "note": "the word goes in front of 'criticism', for the kind where critic and target are the same person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fair reviewer has to stand back and be impartial.",
+     "walkthrough": "The word completes a phrase with 'criticism'. The irony is that being objective is hardest when you are your own subject.",
+     "definitionFit": "Joined to 'criticism', it names the judging of one's own faults, which calls for detachment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -484,6 +1494,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BACKNUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of periodical",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put your money on",
+       "at": 0,
+       "gives": "BACK",
+       "note": "to back a horse is to bet on it"
+      },
+      {
+       "words": "a less sensitive",
+       "at": 18,
+       "gives": "NUMBER",
+       "note": "with less feeling, as when fingers are more numb than before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Invest in a magazine that is not so easily offended.",
+     "walkthrough": "'Less sensitive' suggests thicker-skinned, but it is physical feeling that has been lost. The second word is not said as it looks here.",
+     "definitionFit": "It is an earlier issue of a magazine or newspaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sensitive"
+    }
    }
   },
   {
@@ -497,6 +1543,47 @@
    "clue": {
     "text": "Here the gunners precede the sappers, but it's very uncommon",
     "enumeration": "4"
+   },
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very uncommon",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "precede",
+       "at": 17,
+       "note": "precede means go in front, so one piece is written ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gunners",
+       "at": 5,
+       "gives": "RA",
+       "note": "RA stands for the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "the sappers",
+       "at": 25,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, the British Army's sappers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this unit the artillery march ahead of the engineers, which hardly ever happens.",
+     "walkthrough": "The clue sounds like a remark on military order of march, but it gives the order of two regimental abbreviations.",
+     "definitionFit": "Both describe something seldom seen or found."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -520,6 +1607,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TONICSOLFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it should help the soloist",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rendered badly",
+       "at": 14,
+       "note": "a bad rendering is a poor performance, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solo can't If",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solo performer who plays poorly ought still to get something out of it.",
+     "walkthrough": "'Rendered badly' sounds like a poor musical performance, which suits the solo and the soloist.",
+     "definitionFit": "It is the doh-ray-me system of naming notes, which helps singers to read and pitch music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rendered"
+    }
    }
   }
  ]
