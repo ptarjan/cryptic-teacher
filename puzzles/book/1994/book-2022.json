@@ -26,8 +26,48 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "28 entries, 48 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "2-down": {
+    "answer": "SHUN",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CATTLEGRID",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "WINCHESTER",
+    "sure": 99,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "EVIDENCE",
+    "sure": 68,
+    "flag": true
+   },
+   "18-down": {
+    "answer": "CHECKERS",
+    "sure": 93,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "LAGGED",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SHEPHERD",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +81,58 @@
     "text": "The girl wants anything in red turned over",
     "enumeration": "8"
    },
-   "solution": "DAUGHTER"
+   "solution": "DAUGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned over",
+         "at": 31,
+         "note": "turned over means flipped, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "anything",
+       "at": 15,
+       "gives": "AUGHT",
+       "note": "aught is an old word for anything at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is happy with any garment at all, provided it is red and has been turned over.",
+     "walkthrough": "'Red' looks like the colour she wants to wear, but only its letters matter. 'Aught' survives mainly in phrases such as 'for aught I know'.",
+     "definitionFit": "A female child is a girl to her parents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +146,31 @@
     "text": "Avoid attention!",
     "enumeration": "4"
    },
-   "solution": "SHUN"
+   "solution": "SHUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoid",
+      "at": 0,
+      "meaning": "to keep well away from someone or something"
+     },
+     {
+      "text": "attention!",
+      "at": 6,
+      "meaning": "the clipped bark of a drill sergeant calling soldiers to stand up straight"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shy is advised to keep out of the limelight.",
+     "walkthrough": "It reads as one piece of advice; split it after the first word. On the parade ground 'attention' is shouted as little more than its last syllable, usually printed with an apostrophe in front.",
+     "definitionFit": "To steer clear of a person is to avoid them, and drill sergeants shorten their order to stand upright to this syllable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "attention"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +184,53 @@
     "text": "She'll set a good man free",
     "enumeration": "6"
    },
-   "solution": "ASTRID"
+   "solution": "ASTRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "note": "the pronoun stands for a woman's name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 7,
+       "note": "set means placed, so the pieces are put down side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "good man",
+       "at": 13,
+       "gives": "ST",
+       "note": "a good man is a saint, abbreviated to St"
+      },
+      {
+       "words": "free",
+       "at": 22,
+       "gives": "RID",
+       "note": "to rid someone of a thing is to free them of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is going to release a decent man from captivity.",
+     "walkthrough": "The definition is no more than a pronoun, so the clue asks for a female name; this one is Scandinavian.",
+     "definitionFit": "It is a Scandinavian female name, borne by a Belgian queen, so it can belong to a 'she'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +244,68 @@
     "text": "Most finish off and look up, being suckers",
     "enumeration": "7"
    },
-   "solution": "TOFFEES"
+   "solution": "TOFFEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suckers",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finish",
+         "at": 5,
+         "note": "the finish of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Most",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "off",
+       "at": 12
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 25,
+         "note": "in a down answer, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "look",
+         "at": 20,
+         "gives": "SEE",
+         "note": "to look is to see"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most people, being gullible, get to the end and raise their eyes.",
+     "walkthrough": "'Suckers' suggests gullible people, but these are things that get sucked. 'Finish off' looks like a phrase and has to be split.",
+     "definitionFit": "They are sticky sweets that you suck, here called suckers as if they did the sucking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suckers"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +319,41 @@
     "text": "Wearing this is brave — a way-out fashion",
     "enumeration": "8"
    },
-   "solution": "ABRASIVE"
+   "solution": "ABRASIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way-out fashion",
+       "at": 26,
+       "note": "way-out means eccentric, so the letters are fashioned in an unconventional order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is brave — a",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes courage to go out dressed in such an outlandish style.",
+     "walkthrough": "'Wearing' looks like having clothes on; here it is an adjective, as in wearing something away.",
+     "definitionFit": "Sandpaper is a wearing substance: it rubs a surface away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wearing"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,7 +373,35 @@
      }
     ]
    },
-   "solution": "CATTLEGRID"
+   "solution": "CATTLEGRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bars limiting the stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bars limiting the stock",
+       "at": 0,
+       "note": "the bars are metal rails laid over a pit in the road, and the stock is a farmer's animals, which will not walk across them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pubs are keeping only a small range of drinks.",
+     "walkthrough": "'Bars' and 'stock' together suggest pubs and their supplies; think of a farm instead. Cars can drive over the rails, but hoofed animals will not.",
+     "definitionFit": "Its metal rails across a road keep farm animals from straying while letting vehicles through."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,7 +415,40 @@
     "text": "Ecclesiastic circle at all sixes and sevens",
     "enumeration": "6"
    },
-   "solution": "CLERIC"
+   "solution": "CLERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ecclesiastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at all sixes and sevens",
+       "at": 20,
+       "note": "at sixes and sevens is an idiom for being in confusion, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "circle",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of churchmen is in total confusion.",
+     "walkthrough": "'Ecclesiastic circle' reads as a set of church people, with the first word an adjective; it is really a noun, one person.",
+     "definitionFit": "An ecclesiastic is a member of the clergy, such as a priest or vicar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,7 +462,51 @@
     "text": "Virile look given a Scotsman by his doctor",
     "enumeration": "8"
    },
-   "solution": "MACHISMO"
+   "solution": "MACHISMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virile look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 29,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Scotsman",
+       "at": 18,
+       "gives": "MAC",
+       "note": "Mac is a familiar name for a Scotsman"
+      },
+      {
+       "words": "his",
+       "at": 32
+      },
+      {
+       "words": "doctor",
+       "at": 36,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer, a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Scotland gets a manly appearance thanks to his physician.",
+     "definitionFit": "It is a show of aggressive manliness, the air a man puts on to seem virile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 9,
@@ -159,7 +520,58 @@
     "text": "Badly behaved lad occupying a worker and an official",
     "enumeration": "6"
    },
-   "solution": "BEADLE"
+   "solution": "BEADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an official",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "occupying",
+       "at": 18,
+       "note": "occupying means being inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a worker",
+       "at": 28,
+       "gives": "BEE",
+       "note": "a worker is a kind of bee, the sort that gathers food for the hive"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Badly behaved",
+         "at": 0,
+         "note": "badly behaved means out of order, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty boy is keeping both an employee and an officer busy.",
+     "walkthrough": "The worker belongs to a hive, not a factory. The official is best known from Mr Bumble in Dickens's 'Oliver Twist'.",
+     "definitionFit": "He was a minor parish officer in Britain, who kept order in church and dealt with the poor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,7 +585,41 @@
     "text": "The name of a French town — silver in French",
     "enumeration": "4"
    },
-   "solution": "AGEN"
+   "solution": "AGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name of a French town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silver",
+       "at": 28,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "in French",
+       "at": 35,
+       "gives": "EN",
+       "note": "the French word for 'in' is 'en'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in France has a name that means silver in the local language.",
+     "walkthrough": "'Silver in French' tempts you to translate silver as ARGENT, which is too long; only 'in' is translated.",
+     "definitionFit": "It is a town in south-west France, on the Garonne, famous for prunes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "silver"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,7 +633,58 @@
     "text": "Perverse judge turning car right",
     "enumeration": "10"
    },
-   "solution": "REFRACTORY"
+   "solution": "REFRACTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "judge",
+       "at": 9,
+       "gives": "REF",
+       "note": "a ref, short for referee, judges a sporting contest"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 15,
+         "note": "turning means going the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 23,
+         "note": "the ordinary word car, taken letter by letter"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "TORY",
+       "note": "a Tory is a Conservative, on the right in British politics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward magistrate is at the wheel, steering to one side.",
+     "walkthrough": "'Right' looks like the direction of the turn, but it is political: the Tories are Britain's Conservatives.",
+     "definitionFit": "Both describe someone stubborn who obstinately resists control."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 12,
@@ -201,7 +698,51 @@
     "text": "Skinhead drawn and laid up",
     "enumeration": "6"
    },
-   "solution": "STOWED"
+   "solution": "STOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laid up",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 4,
+         "note": "the head of the word 'skin' is its first letter, S"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Skin",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "drawn",
+       "at": 9,
+       "gives": "TOWED",
+       "note": "drawn means pulled along, as a caravan is by a car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shaven-headed youth looks haggard and is ill in bed.",
+     "walkthrough": "'Drawn' suggests a haggard face and 'laid up' illness; both are used in a more practical sense here.",
+     "definitionFit": "Goods laid up are packed away in storage for later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laid"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,7 +756,30 @@
     "text": "Rifle the city",
     "enumeration": "10"
    },
-   "solution": "WINCHESTER"
+   "solution": "WINCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rifle",
+      "at": 0,
+      "meaning": "a famous make of American repeating firearm"
+     },
+     {
+      "text": "the city",
+      "at": 6,
+      "meaning": "the cathedral city in Hampshire, once the capital of Wessex"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to ransack the town.",
+     "walkthrough": "'Rifle' looks like a verb meaning to ransack; it is a gun, the one associated with the American West.",
+     "definitionFit": "It names both an American repeating firearm and a cathedral city in Hampshire, in the south of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rifle"
+    }
+   }
   },
   {
    "number": 14,
@@ -229,7 +793,35 @@
     "text": "The need for proceeding",
     "enumeration": "8"
    },
-   "solution": "EVIDENCE"
+   "solution": "EVIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The need for proceeding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The need for proceeding",
+       "at": 0,
+       "note": "proceeding looks like moving forward, but here it is a legal action, and the need is what a court must have before it can go ahead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is necessary to carry on.",
+     "walkthrough": "'Proceeding' looks like going onward; a proceeding is also a case in court.",
+     "definitionFit": "A legal case cannot go ahead without testimony or proof to support it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "proceeding"
+    }
+   }
   },
   {
    "number": 15,
@@ -243,7 +835,40 @@
     "text": "A bomb angered constituents",
     "enumeration": "7"
    },
-   "solution": "GRENADE"
+   "solution": "GRENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bomb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constituents",
+       "at": 15,
+       "note": "constituents are component parts, so the letters are treated as loose parts to be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angered",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voters were furious about an explosive device.",
+     "walkthrough": "'Constituents' looks like an MP's voters; here they are simply the parts something is made of.",
+     "definitionFit": "It is a small explosive device, thrown by hand or fired from a launcher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constituents"
+    }
+   }
   },
   {
    "number": 16,
@@ -257,7 +882,47 @@
     "text": "Discharge a public school admitted in time",
     "enumeration": "8"
    },
-   "solution": "DETONATE"
+   "solution": "DETONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted in",
+       "at": 26,
+       "note": "admitted in means allowed inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 38,
+       "gives": "DATE",
+       "note": "a date is a particular point in time"
+      },
+      {
+       "words": "a public school",
+       "at": 10,
+       "gives": "ETON",
+       "note": "Eton is a famous English public school, which in Britain means a private, fee-paying one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school confesses, before it is too late, to having dismissed someone.",
+     "definitionFit": "To discharge an explosive is to set it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discharge"
+    }
+   }
   },
   {
    "number": 17,
@@ -271,7 +936,48 @@
     "text": "Withdraw both note and pamphlet",
     "enumeration": "7"
    },
-   "solution": "RETRACT"
+   "solution": "RETRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "both",
+       "at": 9,
+       "note": "both says that two pieces are wanted, set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 14,
+       "gives": "RE",
+       "note": "re is a note of the sol-fa scale, as in do, re, mi"
+      },
+      {
+       "words": "pamphlet",
+       "at": 23,
+       "gives": "TRACT",
+       "note": "a tract is a pamphlet, often a religious or political one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take back a message and a leaflet.",
+     "walkthrough": "'Note' sits beside 'pamphlet' as if it were something written; it is a musical one.",
+     "definitionFit": "To withdraw a statement is to take it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 18,
@@ -285,7 +991,30 @@
     "text": "People keeping an eye on the game",
     "enumeration": "8"
    },
-   "solution": "CHECKERS"
+   "solution": "CHECKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People keeping an eye on",
+      "at": 0,
+      "meaning": "those who inspect or monitor something"
+     },
+     {
+      "text": "the game",
+      "at": 25,
+      "meaning": "the American name for draughts, played on a board of 64 squares"
+     }
+    ],
+    "explanation": {
+     "surface": "Spectators are watching a match closely.",
+     "walkthrough": "It reads as one description of spectators or gamekeepers; cut it before 'the game'. British players call this board game draughts.",
+     "definitionFit": "Inspectors keep an eye on things, and the word is also the American name for the board game draughts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 19,
@@ -299,7 +1028,58 @@
     "text": "Disappearance of box — see management about it",
     "enumeration": "7"
    },
-   "solution": "ECLIPSE"
+   "solution": "ECLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disappearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 38,
+       "note": "about it means surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "management",
+         "at": 27,
+         "note": "management means handling or arranging, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "box",
+       "at": 17,
+       "gives": "CLIP",
+       "note": "to box someone's ears is to clip them, a light blow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A box has gone missing, and the bosses should be told.",
+     "walkthrough": "'Box' looks like a container; it is a blow, as in a box on the ears.",
+     "definitionFit": "The sun or moon vanishes from view when another body blocks it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
+   }
   },
   {
    "number": 20,
@@ -313,7 +1093,53 @@
     "text": "Finding a way to call back that's quite touching",
     "enumeration": "8"
    },
-   "solution": "PATHETIC"
+   "solution": "PATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite touching",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a way",
+       "at": 8,
+       "gives": "PATH",
+       "note": "a path is a way for walking along"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back means the wrong way round, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call",
+         "at": 17,
+         "gives": "CITE",
+         "note": "to cite someone is to call them, as when summoning them to court"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is rather moving that someone has managed to return a phone call.",
+     "walkthrough": "'Call back' suggests the telephone, but the two words do separate jobs.",
+     "definitionFit": "Something touching arouses pity or tender feeling, the older sense before it came to mean feeble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 21,
@@ -327,7 +1153,43 @@
     "text": "Stop, having a right to a break",
     "enumeration": "6"
    },
-   "solution": "ARREST"
+   "solution": "ARREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "right",
+       "at": 15,
+       "gives": "R"
+      },
+      {
+       "words": "a break",
+       "at": 24,
+       "gives": "REST",
+       "note": "a rest is a break from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Down tools: workers are entitled to a pause.",
+     "definitionFit": "To halt the progress of something, such as decay, is to stop it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -341,7 +1203,52 @@
     "text": "A run many dread getting involved in",
     "enumeration": "6"
    },
-   "solution": "LADDER"
+   "solution": "LADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 6,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, which setters use for many"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "getting involved in",
+         "at": 17,
+         "note": "involved means tangled or complicated, so the letters get mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dread",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people hate the idea of taking part in a long-distance race.",
+     "walkthrough": "The run is in a stocking or pair of tights, not on a road. This is the British word for it.",
+     "definitionFit": "In British English it is the line of dropped stitches in damaged tights, which Americans call a run."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 22,
@@ -355,7 +1262,30 @@
     "text": "Well wrapped up, so felt no need to move briskly",
     "enumeration": "6"
    },
-   "solution": "LAGGED"
+   "solution": "LAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well wrapped up",
+      "at": 0,
+      "meaning": "covered with insulating material, as a boiler or water pipe is"
+     },
+     {
+      "text": "felt no need to move briskly",
+      "at": 20,
+      "meaning": "dawdled and fell behind the others"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in warm clothes saw no reason to hurry along in the cold.",
+     "walkthrough": "The picture is of a walker in a thick coat. The first sense belongs to plumbing: in Britain, pipes and boilers get this treatment against heat loss and frost.",
+     "definitionFit": "Pipes are wrapped in insulation to keep the heat in, and someone who dawdled fell behind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrapped"
+    }
+   }
   },
   {
    "number": 23,
@@ -369,7 +1299,41 @@
     "text": "Little page feeling indignation at offering",
     "enumeration": "10"
    },
-   "solution": "PRESENTING"
+   "solution": "PRESENTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offering",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little page",
+       "at": 0,
+       "gives": "P",
+       "note": "p is the short form of page, as in p. 23"
+      },
+      {
+       "words": "feeling indignation at",
+       "at": 12,
+       "gives": "RESENTING",
+       "note": "to resent something is to feel indignant about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small servant boy is offended by what he has been offered.",
+     "walkthrough": "'Page' suggests a boy attendant, but it is a leaf of a book, and 'little' says to abbreviate it.",
+     "definitionFit": "To offer someone a gift or award is to hand it over formally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "page"
+    }
+   }
   },
   {
    "number": 24,
@@ -383,7 +1347,40 @@
     "text": "Begs for some task — some useful task",
     "enumeration": "4"
    },
-   "solution": "ASKS"
+   "solution": "ASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 9,
+       "note": "some means a part of, so only a portion of the text that comes next is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "task — some useful task",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone out of work pleads for a job, ideally a worthwhile one.",
+     "walkthrough": "The first 'some' is the signal; the second is part of the text it applies to.",
+     "definitionFit": "To beg for something is to request it, humbly or urgently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1394,44 @@
     "text": "A cold man will cause suffering",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffering",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "cold",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "man",
+       "at": 7,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unfeeling man is bound to make other people unhappy.",
+     "definitionFit": "Each is a word for pain, especially the dull and lasting kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1445,57 @@
     "text": "The appearance of coppers in a group",
     "enumeration": "6"
    },
-   "solution": "ASPECT"
+   "solution": "ASPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 29
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 26,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "group",
+         "at": 31,
+         "gives": "SECT",
+         "note": "a sect is a group with its own beliefs, usually religious"
+        },
+        {
+         "words": "coppers",
+         "at": 18,
+         "gives": "P",
+         "note": "coppers are low-value British coins, and p is the abbreviation for pence"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several police officers turn up together.",
+     "walkthrough": "'Coppers' suggests British slang for the police; here they are small change, pennies.",
+     "definitionFit": "The look or air that something has, as in a building of gloomy appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,7 +1509,35 @@
     "text": "The lamb's tender",
     "enumeration": "8"
    },
-   "solution": "SHEPHERD"
+   "solution": "SHEPHERD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lamb's tender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The lamb's tender",
+       "at": 0,
+       "note": "tender looks like an adjective for soft meat, but it can also be a noun, a person who tends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The roast meat is beautifully soft.",
+     "walkthrough": "The apostrophe looks like 'is', as if praising the Sunday roast; read it as a possessive and 'tender' becomes a person.",
+     "definitionFit": "He tends sheep and their young, so he is a tender of lambs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tender"
+    }
+   }
   }
  ]
 }
