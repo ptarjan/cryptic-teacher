@@ -3,12 +3,14 @@
 pushed batches while the burn keeps writing puzzles/.
 
     python3 tools/run_strip_abbreviation_notes.py count    # write nothing
-    python3 tools/run_strip_abbreviation_notes.py strip    # commit and push, series by series
+    python3 tools/run_strip_abbreviation_notes.py layout   # re-indent the files the strip refuses
+    python3 tools/run_strip_abbreviation_notes.py strip [series]   # commit and push in batches
 
 Every changed puzzle is checked: it differs from what it was only by the dropped
 restating notes, and validate_puzzle says the same errors and warnings of it. A
-batch is stripped from a fresh origin/master; a rejected push throws the commit
-away and strips the batch again.
+batch is stripped from a fresh origin/master; a rejected push rebases
+(push_checked.sh), and a rebase conflict throws the commit away and strips the
+batch again.
 """
 import collections
 import copy
@@ -28,8 +30,8 @@ import strip_abbreviation_notes
 import validate_annotations
 
 REPO = Path(__file__).resolve().parent.parent
-BATCH = 500
-TRIES = 20
+BATCH = 2000
+TRIES = 10
 
 
 def only_notes_gone(was, now):
@@ -125,11 +127,32 @@ def git(*args, **how):
     return subprocess.run(["git", "-C", str(REPO), *args], check=True, **how)
 
 
-def commit_batch(series, paths):
+def commit_push(written, subject):
+    """Commit `written` and push; whether it landed (False: a rebase conflict)."""
+    git("add", "--", *written)
+    trailer = subprocess.run([sys.executable, "tools/provenance.py", "trailer"], cwd=REPO,
+                             capture_output=True, text=True).stdout.strip()
+    os.environ["PUSH_TRIES"] = "20"
+    pushed = subprocess.run(["tools/push_checked.sh", "-m", f"{subject}\n\n{trailer}".strip()], cwd=REPO,
+                            capture_output=True, text=True)
+    last = (pushed.stdout.strip().splitlines() or ["FAILED"])[-1]
+    print(f"{subject}: {last}", flush=True)
+    if last.startswith("PUSHED"):
+        return True
+    if "rebase conflict" not in last and "push rejected" not in last:
+        sys.exit(pushed.stderr[-4000:])
+    return False
+
+
+def fresh():
+    git("fetch", "-q", "origin", "master")
+    git("reset", "-q", "--hard", "origin/master")
+
+
+def commit_batch(paths):
     """Strip `paths` as origin/master now holds them and push; (notes, puzzles)."""
     for _ in range(TRIES):
-        git("fetch", "-q", "origin", "master")
-        git("reset", "-q", "--hard", "origin/master")
+        fresh()
         notes, written = 0, []
         for path, now, dropped, why in looked([p for p in paths if os.path.exists(p)]):
             if why:
@@ -140,34 +163,60 @@ def commit_batch(series, paths):
                 written.append(os.path.relpath(path, REPO))
         if not written:
             return 0, 0
-        git("add", "--", *written)
-        trailer = subprocess.run([sys.executable, "tools/provenance.py", "trailer"], cwd=REPO,
-                                 capture_output=True, text=True).stdout.strip()
-        subject = f"Strip abbreviation notes the table derives, {series}: {notes} notes in {len(written)} puzzles"
-        pushed = subprocess.run(["tools/push_checked.sh", "-m", f"{subject}\n\n{trailer}".strip()], cwd=REPO,
-                                env={**os.environ, "PUSH_TRIES": "1"}, capture_output=True, text=True)
-        last = (pushed.stdout.strip().splitlines() or ["FAILED"])[-1]
-        print(f"{series}: {notes} notes in {len(written)} puzzles: {last}", flush=True)
-        if last.startswith("PUSHED"):
+        series = ", ".join(sorted({series_of(p) for p in written}))
+        if commit_push(written, f"Strip abbreviation notes the table derives: {notes} notes in "
+                                f"{len(written)} puzzles ({series})"):
             return notes, len(written)
-        if "push rejected" not in last:
-            sys.exit(pushed.stderr[-4000:])
-    sys.exit(f"{series}: {TRIES} pushes rejected")
+    sys.exit(f"{TRIES} attempts did not land")
 
 
-def strip():
-    by_series = collections.defaultdict(list)
+def noted(only=None):
+    """The files holding a restating note, of the series `only` or all."""
+    paths = []
     for path in puzzle_paths.puzzle_files():
+        if only and series_of(path) != only:
+            continue
         with open(path, encoding="utf-8") as fh:
             if strip_abbreviation_notes.strip_puzzle(json.load(fh)):
-                by_series[series_of(path)].append(str(path))
+                paths.append(str(path))
+    return paths
+
+
+def strip(only=None):
+    paths = noted(only)
     total, puzzles = 0, 0
-    for series, paths in sorted(by_series.items()):
-        for i in range(0, len(paths), BATCH):
-            n, p = commit_batch(series, paths[i:i + BATCH])
-            total, puzzles = total + n, puzzles + p
+    for i in range(0, len(paths), BATCH):
+        n, p = commit_batch(paths[i:i + BATCH])
+        total, puzzles = total + n, puzzles + p
     print(f"TOTAL stripped {total} notes in {puzzles} puzzles")
 
 
+def exactly(text):
+    """What a JSON text holds: every key in order, repeats and number types included."""
+    return repr(json.loads(text, object_pairs_hook=list))
+
+
+def layout():
+    """Rewrite each noted file that is not in the writers' layout, its JSON unchanged."""
+    paths = noted()
+    for _ in range(TRIES):
+        fresh()
+        written = []
+        for path in paths:
+            raw = Path(path).read_text(encoding="utf-8")
+            text = json_merge.puzzle_text(json.loads(raw))
+            if text == raw:
+                continue
+            if exactly(text) != exactly(raw):
+                print(f"REFUSED {path}: re-indenting changes its JSON")
+                continue
+            json_merge.write_atomic(path, text)
+            written.append(os.path.relpath(path, REPO))
+        print(f"{len(written)} files to re-indent: {written}")
+        if not written or commit_push(written, f"Re-indent {len(written)} puzzle files to the writers' layout"):
+            return
+    sys.exit(f"{TRIES} attempts did not land")
+
+
 if __name__ == "__main__":
-    {"count": count, "strip": strip}[sys.argv[1]]()
+    {"count": count, "layout": layout, "strip": strip}[sys.argv[1]](*sys.argv[2:])

@@ -6,10 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: count writes nothing; strip commits and pushes
+        description: count writes nothing; layout and strip commit and push
         type: choice
-        options: [count, strip]
+        options: [count, layout, strip]
         default: count
+      series:
+        description: strip only this series (empty strips all)
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -35,4 +39,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           set -o pipefail
-          python3 tools/run_strip_abbreviation_notes.py "${{ inputs.mode }}" 2>&1 | tee /tmp/strip.out
+          python3 tools/run_strip_abbreviation_notes.py "${{ inputs.mode }}" ${{ inputs.series }} 2>&1 | tee /tmp/strip.out
