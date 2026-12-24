@@ -572,6 +572,12 @@ def cmd_clear(args):
         del data[args.kind][i]
     if gone:
         save(data)
+    # --reason picks records, it does not explain the clear: a named id it left
+    # parked is said, or the caller takes it for released.
+    kept = [i for i in args.ids if i in data[args.kind]]
+    if kept:
+        sys.exit(f"failed_inputs.py clear: still parked, their reason does not say "
+                 f"{args.reason!r}: {' '.join(kept)}")
     if not args.ids:
         print(f"cleared {len(gone)} {args.kind} failures; they are tried again next run")
 
@@ -747,7 +753,7 @@ def main():
     p = sub.add_parser("clear", help="forget failures: an item succeeded, or the code that failed them changed")
     p.add_argument("kind", choices=KINDS)
     p.add_argument("ids", nargs="*", metavar="id")
-    p.add_argument("--reason", help="only failures whose reason contains this (any case)")
+    p.add_argument("--reason", help="a filter, not a note: only failures whose reason contains this (any case)")
     p.add_argument("--all", action="store_true", help="every failure of this kind")
     p.set_defaults(func=cmd_clear)
     p = sub.add_parser("skipped", help="ids to leave out tonight, one per line; given several kinds, "

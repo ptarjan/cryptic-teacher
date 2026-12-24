@@ -113,6 +113,8 @@ check "a bare clear names nothing" "$(ledger clear solve 2>&1 >/dev/null; echo "
   "failed_inputs.py clear: name the ids, a --reason, or --all"$'\n'"rc=1"
 check "clear by reason" "$(ledger clear solve --reason "PIECES JOIN")" "cleared 1 solve failures; they are tried again next run"
 check "the other stays skipped" "$(ledger skipped solve)" "ct-6"
+check "a named id its --reason does not match is said" "$(ledger clear solve --reason "CI green" ct-6 2>&1; echo "rc=$?")" \
+  "failed_inputs.py clear: still parked, their reason does not say 'CI green': ct-6"$'\n'"rc=1"
 check "clear --all" "$(ledger clear solve --all >/dev/null; ledger skipped solve)" ""
 
 echo "a record from before the puzzle hash stays skipped, held to the puzzle as it is"
