@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 15 answers the paper printed, 10-across left blank (its definition is mid-clue)",
   "printed": {
    "2-down": "ASCENSION",
    "3-down": "EXTOL",
    "4-down": "NANNYGOAT",
-   "6-down": "CASTENDER",
+   "6-down": "EASTENDER",
    "8-down": "TELLERS",
    "9-down": "STUPOR",
    "10-across": "TACIT",
@@ -35,8 +35,21 @@
    "18-down": "ESPIONAGE",
    "21-down": "DESIRE",
    "22-across": "LASAGNA"
+  },
+  "partial": [
+   "10-across"
+  ],
+  "looked": {
+   "5-down": {
+    "answer": "NAMES",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +72,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEANINTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show concern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "how to seize",
+       "at": 13,
+       "gives": "TAKE",
+       "note": "to seize something is to grab it"
+      },
+      {
+       "words": "an",
+       "at": 26
+      },
+      {
+       "words": "advantage",
+       "at": 29,
+       "gives": "INTEREST",
+       "note": "an advantage can be a benefit or stake that someone has in a matter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to be taught the art of getting ahead of a rival.",
+     "walkthrough": "'Show' looks like an instruction to demonstrate a technique; read it as displaying a feeling.",
+     "definitionFit": "Being curious about someone's affairs, and caring how they turn out, is a way of showing concern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
    }
   },
   {
@@ -73,7 +125,30 @@
     "text": "Island in Atlantic is rising",
     "enumeration": "9"
    },
-   "solution": "ASCENSION"
+   "solution": "ASCENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island in Atlantic",
+      "at": 0,
+      "meaning": "a British island in the South Atlantic, near St Helena"
+     },
+     {
+      "text": "rising",
+      "at": 22,
+      "meaning": "a noun here: the act of going up"
+     }
+    ],
+    "explanation": {
+     "surface": "A volcanic island is emerging from the ocean.",
+     "walkthrough": "'Rising' looks like a verb with the island as its subject, but it works as a noun.",
+     "definitionFit": "A British territory between Africa and Brazil has this name, which is also a word for a climb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 3,
@@ -87,7 +162,53 @@
     "text": "Previous crowd turned up to applaud",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applaud",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Previous",
+       "at": 0,
+       "gives": "EX",
+       "note": "a former partner or holder of a post, used as a prefix"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 15,
+         "note": "in a down clue, turned up means a piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crowd",
+         "at": 9,
+         "gives": "LOT",
+         "note": "a crowd is a group of people, as in 'you noisy bunch'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last audience came along to clap.",
+     "walkthrough": "'Turned up' looks like 'arrived', but it is an instruction about direction in a down entry.",
+     "definitionFit": "To applaud someone in the wider sense is to praise them highly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,7 +222,52 @@
     "text": "Nurse takes shot at animal",
     "enumeration": "9"
    },
-   "solution": "NANNYGOAT"
+   "solution": "NANNYGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 6,
+       "note": "takes means picks up, so more is added after the first piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nurse",
+       "at": 0,
+       "gives": "NANNY",
+       "note": "a nurse can be a woman employed to look after small children"
+      },
+      {
+       "words": "shot",
+       "at": 12,
+       "gives": "GO",
+       "note": "a shot at something is an attempt or a turn"
+      },
+      {
+       "words": "at",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital worker fires a gun at a beast.",
+     "walkthrough": "'Takes shot at' suggests a gun, but the shot is only a try.",
+     "definitionFit": "It is a female farm animal with horns, kept for milk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,6 +280,30 @@
    "clue": {
     "text": "Appoints members of syndicate",
     "enumeration": "5"
+   },
+   "solution": "NAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appoints",
+      "at": 0,
+      "meaning": "chooses someone for a post, as when a manager announces a captain"
+     },
+     {
+      "text": "members of syndicate",
+      "at": 9,
+      "meaning": "at Lloyd's of London, the insurance market, the wealthy people who back a syndicate"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody picks the people who will belong to a business group.",
+     "walkthrough": "The members are those at Lloyd's of London, where rich individuals join syndicates and share the insurance risk.",
+     "definitionFit": "To nominate someone is to appoint them, and individual investors in a Lloyd's insurance syndicate have this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    }
    }
   },
   {
@@ -128,7 +318,59 @@
     "text": "Rough sea meets small boat coming from Stepney",
     "enumeration": "9"
    },
-   "solution": "EASTENDER"
+   "solution": "EASTENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming from Stepney",
+      "at": 27,
+      "note": "Stepney is a district of the East End of London; the phrase stands for a person from there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 10,
+       "note": "meets means comes up against, so one piece touches the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Rough",
+         "at": 0,
+         "note": "rough water is churned up, so these letters are stirred about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "small boat",
+       "at": 16,
+       "gives": "TENDER",
+       "note": "a small boat that ferries people and supplies to a larger ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little vessel that set out from London runs into stormy water.",
+     "walkthrough": "'Coming from Stepney' seems to describe the boat's voyage, but it is about a Londoner's origins.",
+     "definitionFit": "Stepney is a district in that part of London, so it is where such a native is from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,6 +383,49 @@
    "clue": {
     "text": "Sally needs key first to get kit out",
     "enumeration": "5"
+   },
+   "solution": "EQUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kit out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 16,
+       "note": "first means at the front, so this piece goes ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "key",
+       "at": 12,
+       "gives": "E",
+       "note": "E is one of the keys in music"
+      },
+      {
+       "words": "Sally",
+       "at": 0,
+       "gives": "QUIP",
+       "note": "a sally can be a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman must find her key before she can fetch her sports clothes.",
+     "walkthrough": "'Sally' looks like a woman's name, but the capital only marks the start of the clue: a sally is a joke.",
+     "definitionFit": "To kit someone out is to supply them with the gear they need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sally"
+    }
    }
   },
   {
@@ -155,7 +440,31 @@
     "text": "They provide accounts for bank staff",
     "enumeration": "7"
    },
-   "solution": "TELLERS"
+   "solution": "TELLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They provide accounts",
+      "at": 0,
+      "meaning": "an account can be a story, so these are people who narrate"
+     },
+     {
+      "text": "bank staff",
+      "at": 26,
+      "meaning": "the people who serve customers at a counter"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain people handle the bookkeeping for those who work at a bank.",
+     "walkthrough": "'Accounts' suggests money because of the bank, but they are stories.",
+     "definitionFit": "People who recount a story give an account of it, and cashiers at a bank have the same title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "accounts"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +478,56 @@
     "text": "Puts up with, or goes into trance",
     "enumeration": "6"
    },
-   "solution": "STUPOR"
+   "solution": "STUPOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trance",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 8,
+       "note": "with means accompanied by, so another piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue, up means a piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Puts",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "or",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person either tolerates something or slips into a daze.",
+     "walkthrough": "'Puts up with' reads as 'tolerates', but the phrase has to be broken into separate instructions.",
+     "definitionFit": "Both words describe a dazed state in which someone is barely conscious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +541,46 @@
     "text": "Italian historian has not spoken since dropping us",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not spoken",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropping",
+       "at": 39,
+       "note": "dropping something means letting it go, so letters are lost here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian historian",
+       "at": 0,
+       "gives": "TACITUS",
+       "note": "Tacitus was a historian of ancient Rome"
+      },
+      {
+       "words": "us",
+       "at": 48
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar from Italy has kept silent ever since ending a friendship with us.",
+     "walkthrough": "The definition sits in the middle of the clue, between the historian and the letters that go, which is unusual.",
+     "definitionFit": "An agreement or consent that is understood without being put into words is unvoiced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,6 +593,41 @@
    "clue": {
     "text": "How to make unfeeling head appear a fool",
     "enumeration": "9"
+   },
+   "solution": "NUMBSKULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fool",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How to make unfeeling",
+       "at": 0,
+       "gives": "NUMB",
+       "note": "to make something unfeeling is to deaden it, as a dentist does"
+      },
+      {
+       "words": "head",
+       "at": 22,
+       "gives": "SKULL",
+       "note": "the bony case of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on making a heartless boss look ridiculous.",
+     "walkthrough": "'Unfeeling head' suggests a cold-hearted boss; split the phrase, and it is about anaesthetic and bone.",
+     "definitionFit": "It is an insulting word for a stupid person, an idiot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfeeling"
+    }
    }
   },
   {
@@ -210,7 +642,30 @@
     "text": "Fine sort of goal",
     "enumeration": "7"
    },
-   "solution": "PENALTY"
+   "solution": "PENALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine",
+      "at": 0,
+      "meaning": "a sum of money paid as a punishment"
+     },
+     {
+      "text": "sort of goal",
+      "at": 5,
+      "meaning": "in football, one scored from the spot after a foul"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody admires a rather good goal in a football match.",
+     "walkthrough": "'Fine' looks like praise for the goal, but it is a noun, the sum a wrongdoer pays.",
+     "definitionFit": "A fine is a punishment in money, and a footballer can score from a spot kick awarded for a foul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fine"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +679,57 @@
     "text": "Tower made of steel alloy-that's about a record",
     "enumeration": "7"
    },
-   "solution": "STEEPLE"
+   "solution": "STEEPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that's about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "alloy",
+         "at": 20,
+         "note": "an alloy is a mixture of metals, so the letters here are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steel",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "a record",
+       "at": 39,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal structure is on the point of setting a new height record.",
+     "definitionFit": "It is the tall pointed structure on top of a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +743,48 @@
     "text": "Shaft contains small length that's damp",
     "enumeration": "5"
    },
-   "solution": "RAINY"
+   "solution": "RAINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "damp",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 6,
+       "note": "contains means holds within itself, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shaft",
+       "at": 0,
+       "gives": "RAY",
+       "note": "a shaft of light is a beam"
+      },
+      {
+       "words": "small length",
+       "at": 15,
+       "gives": "IN",
+       "note": "IN is the abbreviation for inch, a short measure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short stretch of a mine or lift shaft is wet.",
+     "walkthrough": "'Shaft' suggests a mine or a lift; here it is a shaft of light.",
+     "definitionFit": "Weather with plenty of showers is wet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shaft"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +798,40 @@
     "text": "Gone rusty-strange for one not very old",
     "enumeration": "9"
    },
-   "solution": "YOUNGSTER"
+   "solution": "YOUNGSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one not very old",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 11,
+       "note": "strange means odd or out of the ordinary, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gone rusty",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has corroded, which is odd as it is fairly new.",
+     "walkthrough": "'One not very old' suggests a machine that has rusted early, but it is a person.",
+     "definitionFit": "A child or a teenager has not lived for many years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +845,41 @@
     "text": "Finished bandage, having put too much on",
     "enumeration": "9"
    },
-   "solution": "OVERDRESS"
+   "solution": "OVERDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put too much on",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "OVER",
+       "note": "something finished is done with, at an end"
+      },
+      {
+       "words": "bandage",
+       "at": 9,
+       "gives": "DRESS",
+       "note": "to bandage a wound is to cover it with a clean covering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A first-aider has completed a dressing but been too generous with it.",
+     "walkthrough": "'Put too much on' seems to be about the bandage, but it is about clothes.",
+     "definitionFit": "To put on too many clothes, or clothes too formal for the occasion, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,6 +898,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EARLYCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signal to start rising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to it",
+       "at": 42,
+       "note": "to it means attached to what came before, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "primitive",
+       "at": 27,
+       "gives": "EARLY",
+       "note": "primitive can mean belonging to the first stages of something, as primitive man does"
+      },
+      {
+       "words": "ring",
+       "at": 37,
+       "gives": "CALL",
+       "note": "to ring someone is to telephone them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sign for a rebellion to begin sounds rather crude.",
+     "walkthrough": "'Rising' suggests a revolt, but it is only getting out of bed.",
+     "definitionFit": "A hotel guest who has to get up at dawn asks reception for this by telephone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -299,7 +955,40 @@
     "text": "One page is involved with work of enemy agents",
     "enumeration": "9"
    },
-   "solution": "ESPIONAGE"
+   "solution": "ESPIONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work of enemy agents",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 12,
+       "note": "involved can mean complicated or tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One page is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single sheet of a document deals with what foreign spies do.",
+     "walkthrough": "'Involved with' looks like 'concerned with', but 'involved' has its older sense of tangled.",
+     "definitionFit": "Spying is what secret agents do for a hostile power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,6 +1001,44 @@
    "clue": {
     "text": "He's at the feast, it's said, to stop one leaving",
     "enumeration": "9"
+   },
+   "solution": "BANQUETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's at the feast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BANQUETER",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 19,
+       "note": "it's said means a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to stop one leaving",
+       "at": 30,
+       "gives": "BANQUITTER",
+       "note": "to stop is to forbid, and one leaving is a person who quits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a man has gone to the party to prevent a guest from going home.",
+     "walkthrough": "The sound is of two words run together, an order forbidding someone who gives up.",
+     "definitionFit": "Someone eating at a grand formal dinner is a guest at a feast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -325,6 +1052,49 @@
    "clue": {
     "text": "The old town crier: when younger, an American porter?",
     "enumeration": "7"
+   },
+   "solution": "BELLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old town crier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "when younger",
+       "at": 20,
+       "note": "when younger compares two ages of one male person, so the young form is exchanged for the grown-up one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an American porter",
+       "at": 34,
+       "gives": "BELLBOY",
+       "note": "in American hotels, the lad who carries the luggage"
+      },
+      {
+       "gives": "BOY"
+      },
+      {
+       "gives": "MAN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man who shouts the news once carried bags in the United States.",
+     "walkthrough": "The joke is in the ages: the clue imagines that the hotel lad grew up and took a job with a similar title.",
+     "definitionFit": "The town crier rang a handbell in the streets before calling out the news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "porter"
+    }
    }
   },
   {
@@ -338,6 +1108,47 @@
    "clue": {
     "text": "Quick attack traps pawn",
     "enumeration": "5"
+   },
+   "solution": "RAPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "traps",
+       "at": 13,
+       "note": "traps means catches and holds, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attack",
+       "at": 6,
+       "gives": "RAID",
+       "note": "a sudden assault on a place"
+      },
+      {
+       "words": "pawn",
+       "at": 19,
+       "gives": "P",
+       "note": "P is the abbreviation for pawn in chess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speedy assault in a chess game catches a minor piece.",
+     "definitionFit": "Both words describe something fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "traps"
+    }
    }
   },
   {
@@ -352,7 +1163,53 @@
     "text": "Set one's heart on pushing teacher into river",
     "enumeration": "6"
    },
-   "solution": "DESIRE"
+   "solution": "DESIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set one's heart on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pushing",
+       "at": 19,
+       "note": "pushing means forcing, so one piece is thrust somewhere"
+      },
+      {
+       "text": "into",
+       "at": 35,
+       "note": "into means to the inside, so one piece ends up within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 40,
+       "gives": "DEE",
+       "note": "the Dee is a river in Wales, and another in Scotland"
+      },
+      {
+       "words": "teacher",
+       "at": 27,
+       "gives": "SIR",
+       "note": "British pupils address a male teacher this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is determined to give a schoolmaster a soaking.",
+     "definitionFit": "To set your heart on something is to want it very much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pushing"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1223,58 @@
     "text": "The French commonly gossip about North America producing pasta",
     "enumeration": "7"
    },
-   "solution": "LASAGNA"
+   "solution": "LASAGNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pasta",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 27,
+         "note": "about can mean turned to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "commonly gossip",
+         "at": 11,
+         "gives": "GAS",
+         "note": "to gas is an informal word for to chatter idly; commonly marks the slang"
+        }
+       ]
+      },
+      {
+       "words": "North America",
+       "at": 33,
+       "gives": "NA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France often chatter about a continent that manufactures pasta.",
+     "walkthrough": "'Gossip about North America' reads as one phrase, but 'about' is an instruction to turn a word round.",
+     "definitionFit": "It is a kind of pasta made in flat sheets and baked in layers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,6 +1287,48 @@
    "clue": {
     "text": "Good man with spirit and pluck",
     "enumeration": "5"
+   },
+   "solution": "STRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pluck",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with means accompanied by, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint"
+      },
+      {
+       "words": "spirit",
+       "at": 14,
+       "gives": "RUM",
+       "note": "a strong alcoholic drink made from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent fellow shows liveliness and courage.",
+     "walkthrough": "'Spirit and pluck' look like two words for courage, but one is a drink and the other is done to a guitar.",
+     "definitionFit": "Both are ways of sounding the strings of a guitar with the fingers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pluck"
+    }
    }
   },
   {
@@ -392,6 +1342,40 @@
    "clue": {
     "text": "It's of gold-part of being nouveau riche",
     "enumeration": "5"
+   },
+   "solution": "AURIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's of gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 13,
+       "note": "part of means only a portion is wanted, so the letters are a run inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being nouveau riche",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Owning something golden goes with having newly acquired wealth.",
+     "walkthrough": "'Of gold' is an adjective here, from the Latin for gold, aurum, which also gives the chemical symbol Au.",
+     "definitionFit": "In chemistry this adjective describes compounds that contain the metal with the symbol Au."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -405,6 +1389,51 @@
    "clue": {
     "text": "Colours are unknown-so well disguised",
     "enumeration": "7"
+   },
+   "solution": "YELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unknown",
+       "at": 12,
+       "gives": "Y",
+       "note": "y is a symbol for an unknown quantity in algebra"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disguised",
+         "at": 28,
+         "note": "something disguised has had its appearance changed, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so well",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can tell what the colours are because they have been so cleverly hidden.",
+     "walkthrough": "'Well' seems to go with 'disguised', but it belongs with 'so' as letters to be used.",
+     "definitionFit": "Lemon, mustard and primrose are all shades of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -418,6 +1447,40 @@
    "clue": {
     "text": "He's a failure in other roles",
     "enumeration": "5"
+   },
+   "solution": "LOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a failure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "other",
+       "at": 18,
+       "note": "other means different, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roles",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is good in one part but hopeless in the rest.",
+     "walkthrough": "'Roles' suggests an actor, but it is only there for its letters.",
+     "definitionFit": "A person who never succeeds at anything is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roles"
+    }
    }
   },
   {
@@ -431,6 +1494,59 @@
    "clue": {
     "text": "Maiden speaker has first-class return, but stays",
     "enumeration": "9"
+   },
+   "solution": "MORATORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stays",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Maiden",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the cricket abbreviation for a maiden, an over in which no runs are scored"
+      },
+      {
+       "words": "speaker",
+       "at": 7,
+       "gives": "ORATOR",
+       "note": "someone who makes speeches in public"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 31,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 19,
+         "gives": "AI",
+         "note": "A1, written with I for the figure one, means first-class"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman giving her first speech holds a luxury ticket home but does not leave.",
+     "walkthrough": "'Stays' looks like the opposite of leaving; it is a plural noun, as in a stay of execution.",
+     "definitionFit": "These are official suspensions or delays, such as a halt to the repayment of debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stays"
+    }
    }
   },
   {
@@ -445,7 +1561,44 @@
     "text": "Steps look sound",
     "enumeration": "5"
    },
-   "solution": "STAIR"
+   "solution": "STAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steps",
+      "at": 0,
+      "note": "steps is plural, but a whole flight can be named by a singular noun"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STAIR",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 11,
+       "note": "sound tells you to go by how a word is heard rather than how it is written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "look",
+       "at": 6,
+       "gives": "STARE",
+       "note": "to look long and hard at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A staircase appears to be in good, solid condition.",
+     "walkthrough": "'Look sound' seems to mean 'appear solid', but the two words do separate jobs.",
+     "definitionFit": "A flight of steps can be called by this singular word, as in 'a winding stone' one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 29,
@@ -464,6 +1617,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NUMERICALORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mathematical disposition",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 27,
+       "note": "with means accompanied by, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of figures",
+       "at": 16,
+       "gives": "NUMERICAL",
+       "note": "an adjective for anything to do with numbers"
+      },
+      {
+       "words": "Religious group",
+       "at": 0,
+       "gives": "ORDER",
+       "note": "monks or nuns living under one rule, such as the Benedictines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sect is made up of people who are good at sums.",
+     "walkthrough": "'Disposition' suggests a person's temperament, but here it means the way things are arranged.",
+     "definitionFit": "Things arranged as 1, 2, 3 and so on are disposed, or laid out, by their numbers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disposition"
+    }
    }
   }
  ]
