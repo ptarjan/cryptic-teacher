@@ -837,6 +837,7 @@ POOL_FIXING=0            # 1 while a fix run of commit_puzzle, in this shell, ho
 POOL_LANES="${CT_LAND_LANES:-5}"  # landings at their checks at once: one python each at a time (up to ~200 MB), ~25 s
 declare -A POOL_LANDING=()  # pid -> "run" or "turn" (a bag out of turns), with " again" for a second try: each of POOL_RUNS that lands a finished run
 declare -A POOL_CLOUD=()  # pid -> 1 for each of POOL_RUNS that files what a cloud session wrote (cloud_land): python, no session here
+POOL_WAITING=()           # tails held back until more gather or nothing else is queued (pool_hold_tails)
 declare -A POOL_ENDED=()  # pid -> 1 for each of POOL_RUNS whose end pool_mark has counted
 POOL_LAND_HOLD=0         # 1 while the tree waits to move: no landing starts
 POOL_LANDER=""           # in a landing: the id its run goes by
@@ -1138,7 +1139,12 @@ pool_launch() {
   [ -s "/tmp/ct-prereset-$id.resume" ] ||
     worker_put_back "$id" "$(pool_what "$id")" "/tmp/ct-prereset-$id.resume" "$RUNS/$id.sid" >/dev/null
   [ -s "/tmp/ct-prereset-$id.resume" ] && again=", picking up its cut-off conversation"
-  pool_bag "$id" || { echo "  [$id] skipped: no clue due on it ($(bag_rule "$id")): it awaits its preamble, or its listed clues have no published text"; return 1; }
+  pool_bag "$id"
+  case $? in
+    0) ;;
+    3) return 1 ;;   # waits for more tails (pool_hold_tails)
+    *) echo "  [$id] skipped: no clue due on it ($(bag_rule "$id")): it awaits its preamble, or its listed clues have no published text"; return 1 ;;
+  esac
   pool_mark
   # A conversation that began with a cold solve keeps its fill, and has it
   # checked, however much of the grid its edits filled in.
@@ -1255,7 +1261,7 @@ pool_is_tail() {
   [ "${TAIL_OF[$id]:-1}" = 1 ]
 }
 pool_bag() {
-  local id="$1" m ids rest=() kept=() due="" size
+  local id="$1" m ids due="" size held=0
   pool_bags || return 0
   if [ ! -s "$RUNS/$id.sid" ]; then
     rm -f "$RUNS/$id.bag"
@@ -1269,14 +1275,21 @@ pool_bag() {
     # whole puzzles fill the other slots.
     local free=$(( ${wide:-1} - $(pool_live) ))
     [ "$free" -ge 1 ] || free=1
+    # Annotate's holds a bag of a few clues back for more (--hold, exit 3); the tails waiting
+    # come first among this leader's candidates.
     case "$(bag_rule)" in
-      annotate) ;;
+      annotate) any=(--hold) ;;
       blog) any=(--blog --spread "$free") ;;
       "$(bag_field)") any=(--field --spread "$free") ;;
       *) any=(--any-listed --spread "$free") ;;
     esac
-    ids=$(printf '%s\n' "${queue[@]:$((at + 1))}" | cloud_unleased |
-      python3 tools/clue_bag.py --due ${any[@]+"${any[@]}"} "$RUNS" "$id") || return 0
+    ids=$(printf '%s\n' ${POOL_WAITING[@]+"${POOL_WAITING[@]}"} "${queue[@]:$((at + 1))}" | cloud_unleased |
+      python3 tools/clue_bag.py --due ${any[@]+"${any[@]}"} "$RUNS" "$id") || held=$?
+    if [ "$held" = 3 ]; then
+      pool_hold_tails "$ids"
+      return 3
+    fi
+    [ "$held" = 0 ] || return 0
     # One puzzle's tail on its own is still a bag for every kind but Annotate (a whole puzzle
     # is its own session's worth): the view, the one write and the one check cost far fewer turns
     # than a solo run reading, checking and editing the file (blog re-check, 11-03).
@@ -1291,17 +1304,49 @@ pool_bag() {
     python3 tools/bag_turns.py "$due" >"$RUNS/$id.turns"
   fi
   [ -s "$RUNS/$id.bag" ] || return 0
-  # The members are no longer queued; this puzzle's own place at queue[at] stays.
-  # One grep over the whole tail, never one per queued id: the queue holds ~50k
-  # ids and a fork each took 30 minutes per bag on a loaded box (10-17 06:49 to
-  # 07:20), during which the pool reaped and committed nothing.
-  rest=("${queue[@]:$((at + 1))}")
-  if [ ${#rest[@]} -gt 0 ]; then
-    mapfile -t kept < <(printf '%s\n' "${rest[@]}" | grep -vxFf "$RUNS/$id.bag")
+  # The members are no longer queued, or waiting; this puzzle's own place at queue[at] stays.
+  pool_unqueue "$RUNS/$id.bag"
+  if [ ${#POOL_WAITING[@]} -gt 0 ]; then
+    mapfile -t POOL_WAITING < <(printf '%s\n' "${POOL_WAITING[@]}" | grep -vxFf "$RUNS/$id.bag")
   fi
-  queue=("${queue[@]:0:$((at + 1))}" ${kept[@]+"${kept[@]}"})
   size=$(( $(wc -l <"$RUNS/$id.bag") ))
   echo "  [$id] bag of $size puzzles${due:+, $due clues}: $(bag_rule "$id") — with: $(grep -vxF -- "$id" "$RUNS/$id.bag" | tr '\n' ' ')"
+}
+
+# Take the ids listed in file $1 out of the queue past queue[at]. One grep over the whole
+# tail, never one per queued id: the queue holds ~50k ids and a fork each took 30 minutes
+# per bag on a loaded box (10-17 06:49 to 07:20), during which the pool reaped and
+# committed nothing.
+pool_unqueue() {
+  local rest=("${queue[@]:$((at + 1))}") kept=()
+  [ ${#rest[@]} -eq 0 ] || mapfile -t kept < <(printf '%s\n' "${rest[@]}" | grep -vxFf "$1")
+  queue=("${queue[@]:0:$((at + 1))}" ${kept[@]+"${kept[@]}"})
+}
+
+# A bag too small to be worth a session while whole puzzles are queued (clue_bag.py --hold),
+# as its "<id> <clues>" lines: its puzzles leave the queue and wait in POOL_WAITING, so none
+# of them asks again. The launch goes on to the next id; queue[at] is the leader's own.
+pool_hold_tails() {
+  local f id
+  local -A have=()
+  f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-wait.XXXXXX") || return 0
+  awk '{print $1}' <<<"$1" >"$f"
+  for id in ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}; do have[$id]=1; done
+  while read -r id; do
+    [ -n "${have[$id]:-}" ] || POOL_WAITING+=("$id")
+  done <"$f"
+  pool_unqueue "$f"
+  rm -f "$f"
+  echo "  [${queue[$at]}] skipped: $(awk '{n += $2} END {print n + 0}' <<<"$1") clues on $(grep -c . <<<"$1") tails wait for more"
+}
+
+# With nothing else queued there is no whole puzzle to wait behind: the waiting tails are
+# queued again, and their bag launches whatever it holds. True when it queued any.
+pool_release_tails() {
+  [ "$at" -ge "${#queue[@]}" ] && [ ${#POOL_WAITING[@]} -gt 0 ] || return 1
+  echo "--- nothing else is queued: the ${#POOL_WAITING[@]} waiting tails run now ---"
+  queue+=("${POOL_WAITING[@]}")
+  POOL_WAITING=()
 }
 
 # Whether an adopted run has ended: its status file is written, or it is gone
@@ -1529,7 +1574,7 @@ pool_replan() {
     # puzzle is repaired (10-14: quiptic-71/166/230/321, repaired after their
     # runs failed, waited for the next run).
     if [ "$POOL_PLANNED" = 1 ]; then
-      for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids); do held[$id]=1; done
+      for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}; do held[$id]=1; done
       mapfile -t blocked < <(python3 tools/failed_inputs.py skipped annotate solve)
       plan_stage "failures on record"
       # Half of what is left at most: a slow backlog costs this re-plan its new ids, never the order.
@@ -1602,7 +1647,7 @@ pool_replan() {
   fi
   if [ -e "$f.done" ]; then
     held=()
-    for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids); do held[$id]=1; done
+    for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}; do held[$id]=1; done
     while read -r id; do
       [ -n "$id" ] && [ -z "${held[$id]:-}" ] && { held[$id]=1; queue+=("$id"); }
     done <"$f.new"
@@ -2094,7 +2139,7 @@ run_pool() {
     # shell's before the exec.
     POOL_RESUMING=0
   else
-    WAVE_WHAT="$1" POOL_TMPL="$2" POOL_REORDER="${3:-0}" POOL_PLANNED=0
+    WAVE_WHAT="$1" POOL_TMPL="$2" POOL_REORDER="${3:-0}" POOL_PLANNED=0 POOL_WAITING=()
     resumed_first
     pool_interval_start
   fi
@@ -2151,6 +2196,7 @@ run_pool() {
         pool_replan
       fi
     fi
+    [ "$stop" != 0 ] || pool_release_tails
     cloud_tick "$stop"   # the cloud lane: its results landed, its batches topped up
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
@@ -2200,6 +2246,8 @@ run_pool() {
     else
       # Nothing in flight and a reload asked (the launch loop above left for it): the loop top takes it.
       [ "$stop" != 0 ] || ! reload_due || continue
+      # The last id queued was held back as a tail: the loop top queues the waiting ones.
+      [ "$stop" != 0 ] || [ "$at" -lt "${#queue[@]}" ] || [ ${#POOL_WAITING[@]} -eq 0 ] || continue
       # Width 0 with nothing left to checkpoint: nap, then ask for the width again.
       if [ "$stop" = 0 ] && [ "$wide" = 0 ] && [ "$POOL_DONE" = 0 ] &&
          [ "$at" -lt "${#queue[@]}" ]; then
@@ -2254,7 +2302,7 @@ REEXEC_VARS=(queue at requeued resumed WAVE_FAILED_IDS WAVE_WHAT POOL_TMPL
   POOL_REORDER POOL_PLANNED POOL_RUNS POOL_SOLVING POOL_CLOUD POOL_ENDED POOL_RUN_US POOL_MARK_US POOL_STARTED_US
   POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_BEFORE POOL_FOOT_SHORT wide
   resets_in RESET_AT STOP_AT POOL_PHASE fields field_i burn_stopped
-  SHAPE_RULE_OF SHAPE_SWEPT ROUND_LAUNCHED BURN_ROUND annotate_stopped)
+  SHAPE_RULE_OF SHAPE_SWEPT ROUND_LAUNCHED BURN_ROUND annotate_stopped POOL_WAITING)
 reexec_self() {
   local state="$RUN_LOG.state" err
   # New code that does not parse would kill the burn with its runs in flight.

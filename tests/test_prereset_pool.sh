@@ -75,7 +75,7 @@ for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drai
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
-          pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over; do
+          pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over pool_release_tails; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
   eval "$block"
@@ -830,7 +830,7 @@ tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
           pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
           pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
-          pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over; do
+          pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over pool_release_tails; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }
   eval "$block"

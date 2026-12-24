@@ -288,13 +288,14 @@ def refused_at_home(ids):
 
 
 def bagger(runs):
-    """bag(lead, rest, fit): `lead` and the puzzles of `rest` (ids, in the queue's order) that share its session, as
-    the burn's launch bags them (prereset_backfill.sh pool_bag, clue_bag.py): [lead] when it is no tail.
-    `fit` says of an id whether it may be lent."""
+    """bag(lead, rest, fit): (`lead` and the puzzles of `rest` (ids, in the queue's order) that share its session, as
+    the burn's launch bags them (prereset_backfill.sh pool_bag, clue_bag.py): [lead] when it is no tail; whether
+    that bag waits for more tails, clue_bag.held_back). `fit` says of an id whether it may be lent."""
     import clue_bag
     import prereset_plan
     rows = {r["id"]: r for r in prereset_plan.index_rows()}
     skipped = clue_bag.ledger_skipped() | clue_bag.held_in_bags(runs)
+    asked = clue_bag.asked_for(rows)
 
     def bag(lead, rest, fit):
         def due(pid, row, runs, resume_dir):
@@ -304,7 +305,9 @@ def bagger(runs):
             if pid != lead and (pid in skipped or not fit(pid)):
                 return None
             return clue_bag.tail_due(pid, row, runs, resume_dir)
-        return clue_bag.bag_of(lead, rest, rows, runs, RESUME_DIR, due=due)
+        counts = {}
+        ids = clue_bag.bag_of(lead, rest, rows, runs, RESUME_DIR, due=due, counts=counts)
+        return ids, clue_bag.held_back(ids, counts, rest, rows, asked)
     return bag
 
 
@@ -318,7 +321,8 @@ def _memo(now):
 
 def pick(batch, size, queue, now=None):
     """Lease to `batch` the first jobs of `queue`, in its order, that the cloud can do, to `size` puzzles.
-    Returns their ids; the batch's record says which are one bag."""
+    Returns their ids; the batch's record says which are one bag. A bag that waits for more tails is not
+    leased: its puzzles stay in the burn's queue."""
     now = now or time.time()
     rows = log_rows()
     if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in rows):
@@ -327,6 +331,7 @@ def pick(batch, size, queue, now=None):
     runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
     until, end = now + UNSENT_S, time.monotonic() + LOOK_S
     memo, fits, mine, jobs, looked, bag, cold = _memo(now), set(), set(), [], 0, None, None
+    waiting = set()
 
     def fit(pid):
         """Whether the cloud can do `pid`. No for the rest once this pick has read its share."""
@@ -361,7 +366,7 @@ def pick(batch, size, queue, now=None):
         while at < len(queue) and sum(len(j["ids"]) for j in jobs) < size:
             pid = queue[at]
             at += 1
-            if not fit(pid):
+            if pid in waiting or not fit(pid):
                 continue
             solve = solves(pid)
             if solve:
@@ -371,7 +376,10 @@ def pick(batch, size, queue, now=None):
                     continue
             elif bag is None:
                 bag = bagger(runs)
-            ids = [pid] if solve else bag(pid, queue[at:], fit)
+            ids, waits = ([pid], False) if solve else bag(pid, queue[at:], fit)
+            if waits:
+                waiting.update(ids)
+                continue
             with locked():
                 ids = [p for p in ids if _take(p, batch, until, now)]   # a bag's all under the one lock
                 mine.update(ids)

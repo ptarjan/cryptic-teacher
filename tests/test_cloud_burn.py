@@ -203,6 +203,23 @@ class Choice(Case):
         self.assertEqual((got, cb.batches()["batch-a"]["jobs"]), (["times-3", "times-4"], [hints("times-3", "times-4")]))
         self.assertTrue(cb.holds("times-2", "batch-x"))
 
+    def test_a_bag_of_a_few_clues_waits_while_whole_puzzles_are_queued(self):
+        tails = {"times-2": 2, "times-4": 3, "times-7": 9}
+        queue = ["times-1", "times-2", "times-3", "times-4", "times-5", "times-6"]
+        self.assertEqual(self.pick("batch-a", 4, queue, tails=tails), ["times-1", "times-3", "times-5", "times-6"])
+        self.assertFalse(cb.leased("times-2") or cb.leased("times-4"))   # still the burn's
+        # Once enough have gathered they go, as one bag.
+        got = self.pick("batch-b", 4, ["times-2", "times-4", "times-7", "times-8"], tails={**tails, "times-7": 10})
+        self.assertEqual(cb.batches()["batch-b"]["jobs"], [hints("times-2", "times-4", "times-7"), solve("times-8")])
+        self.assertEqual(got, ["times-2", "times-4", "times-7", "times-8"])
+
+    def test_a_small_bag_goes_when_only_tails_remain_or_it_was_asked_for(self):
+        tails = {"times-2": 2, "times-4": 3, "times-6": 2, "times-7": 3}
+        self.assertEqual(self.pick("batch-a", 2, ["times-2", "times-4"], tails=tails), ["times-2", "times-4"])
+        with mock.patch.object(clue_bag, "asked_for", lambda rows: {"times-7"}):
+            self.assertEqual(self.pick("batch-b", 2, ["times-6", "times-7", "times-5"], tails=tails),
+                             ["times-6", "times-7"])
+
     def test_a_long_stretch_of_home_puzzles_does_not_starve_the_cloud(self):
         queue = [f"times-{n}" for n in range(200)]
         home, looks = set(queue[:150]), []

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which tail puzzles one annotate session takes together: a bag.
 
-    ids | python3 tools/clue_bag.py [--due] [--any-listed | --blog | --field] [--spread SLOTS] RUNS_DIR LEADER [RESUME_DIR]
+    ids | python3 tools/clue_bag.py [--due] [--hold | --any-listed | --blog | --field] [--spread SLOTS] RUNS_DIR LEADER [RESUME_DIR]
 
 A run pays ~25-30k tokens before its first clue, and a puzzle missing ten clues
 or fewer (a tail) has ~3.4k of work in it: measured per clue, 28.5k alone and
@@ -32,6 +32,16 @@ puzzle's clues due are the ones annotate_check.field_due finds the validator war
 fields were a session per puzzle (a whole puzzle's worth of clues for most, 1-10 for a few); a
 puzzle with more than MAX_DUE clues due is its own bag, through the same view, write and check.
 
+THE HOLD (--hold, the Annotate queue's; held_back): a session is not spent on one or a few
+clues while whole puzzles are queued. A tail leader whose bag has under MIN_BAG clues waits
+while a queued id after it is no tail; the exit status is then HELD and the ids printed are
+the ones that wait. The launcher goes on to the next puzzle and puts them first among the
+next tail leader's candidates, so they launch once MIN_BAG clues have gathered, or once
+nothing else is queued (prereset_backfill.sh pool_release_tails; a cloud pick leaves them
+in the burn's queue). No timer. A hand request (tools/data/burn_requests.json) never waits,
+and a stopped conversation is resumed without asking here. The shape, blog and field
+pools never hold: --spread sizes their bags.
+
 A bag is LEADER plus the next tails in queue order until the clues they have
 due add up to BAG_TARGET (the last one added may pass it; there is no hard
 cap: with MAX_DUE 10 a bag runs 30 to 39 clues). MAX_DUE is 10 because, over the
@@ -43,7 +53,8 @@ MIN_TARGET, so the last of a list fills the width instead of one slot. Whole puz
 due clues are what annotate_check.to_write lists, groups whole.
 
 A puzzle is bagged only when it is partly hinted (or hinted with a few clues on the shape redo list) with at most MAX_DUE clues due,
-keyed (every answer present, every clue readable), and carries no preamble or
+every clue readable, no cold solve owed (every answer present, or its blank lights
+hinted round: prereset_plan.solve_owed), and carries no preamble or
 theme clue: a preamble describes a device that runs across the clues (misprints,
 extra letters, unclued entries), which a session must see whole. A plain barred
 grid or a jumbo has none and may be bagged. Not by setter or series. One a
@@ -56,6 +67,8 @@ from pathlib import Path
 
 BAG_TARGET = 30
 MAX_DUE = 10
+MIN_BAG = 15  # --hold: fewer clues than this wait for more tails while whole puzzles are queued
+HELD = 3      # main()'s exit status for a bag that waits
 TOOLS = Path(__file__).resolve().parent
 MIN_TARGET = 6  # --spread never shrinks a bag below this many clues
 SCAN = 3000  # queue entries looked at past the leader; tails sit at its head
@@ -69,7 +82,11 @@ def due_clues(puzzle):
     if puzzle.get("preamble") or puzzle.get("themeClue") or puzzle.get("cluesUnplaced"):
         return None
     if not puzzle_is_solved(puzzle):
-        return None
+        # A blank light that no solve will be asked for again (its clue was withheld, then
+        # reopened) is hinted round, answer and all, by the same run a bag is.
+        import prereset_plan
+        if prereset_plan.solve_owed(puzzle):
+            return None
     due = annotate_check.to_write(puzzle, None)
     if not due or len(due) > MAX_DUE:
         return None
@@ -132,8 +149,9 @@ def pickable_ids(rows=None):
 
 def row_is_tail(row, redo=True):
     """Whether an index row is a tail by the index alone: 1..MAX_DUE clues due
-    (missing an annotation, plus those on the shape redo list), answers present,
-    no preamble awaited. The planner puts these at the head of the Annotate
+    (missing an annotation, plus those on the shape redo list), no preamble
+    awaited. A blank light does not rule it out: the file says whether a solve
+    is owed. The planner puts these at the head of the Annotate
     queue so they are bagged first; the file check in due_clues still decides
     at launch. The planner's tails stage uses the default (redo=True), so
     flagged-clue redo tails go ahead of the nearly-done/small-series stage.
@@ -142,7 +160,7 @@ def row_is_tail(row, redo=True):
         return False
     if not 1 <= row.get("unannotated", 0) + (redo_due(row.get("id")) if redo else 0) <= MAX_DUE:
         return False
-    return not (row.get("clues") or row.get("awaitsPreamble") or row.get("numeric")) and bool(row.get("hasSolutions"))
+    return not (row.get("clues") or row.get("awaitsPreamble") or row.get("numeric"))
 
 
 def row_outdated(row):
@@ -150,7 +168,7 @@ def row_outdated(row):
     A finished puzzle is not queued, so its file changed after the index was written (12-21: 8,465
     puzzles marked for a recheck under a burn that indexes only at its start ran one a session, at
     four times the cost a clue). The file decides, as due_clues reads it."""
-    return bool(row and row.get("annotated") and row.get("hasSolutions")
+    return bool(row and row.get("annotated")
                 and not row.get("awaitsPreamble") and not row.get("numeric") and not redo_due(row.get("id")))
 
 
@@ -200,6 +218,21 @@ def bag_of(leader, queue, rows, runs, resume_dir, target=BAG_TARGET, due=tail_du
             counts[pid] = n
             total += n
     return bag
+
+
+def held_back(bag, counts, queue, rows, asked=frozenset()):
+    """Whether `bag` (bag_of's, `counts` its clues due) waits for more tails: its leader is a
+    tail, it has under MIN_BAG clues, none of it is in `asked` (hand requests), and `queue`
+    still holds a puzzle that is no tail by the index."""
+    if bag[0] not in counts or sum(counts[p] for p in bag) >= MIN_BAG or not asked.isdisjoint(bag):
+        return False
+    return any(p not in bag and not (row_is_tail(rows.get(p)) or row_outdated(rows.get(p))) for p in queue)
+
+
+def asked_for(rows):
+    """The hand requests still owed hints (prereset_plan.requested)."""
+    import prereset_plan
+    return set(prereset_plan.requested(list(rows.values())))
 
 
 def with_listed(queue, listed, held=()):
@@ -323,7 +356,8 @@ def main(argv):
         del argv[i:i + 2]
     blog = "--blog" in argv
     field = "--field" in argv
-    argv = [a for a in argv if a not in ("--due", "--any-listed", "--blog", "--field")]
+    hold = "--hold" in argv
+    argv = [a for a in argv if a not in ("--due", "--any-listed", "--blog", "--field", "--hold")]
     if len(argv) not in (2, 3):
         print(__doc__.strip(), file=sys.stderr)
         return 2
@@ -361,7 +395,7 @@ def main(argv):
         # its listed clues have no text), and the burn drops a bag with none due.
         counts[argv[1]] = shape_clues(argv[1]) or 0
     print("\n".join(f"{pid} {counts.get(pid, 0)}" if with_due else pid for pid in bag))
-    return 0
+    return HELD if hold and held_back(bag, counts, queue, rows, asked_for(rows)) else 0
 
 
 if __name__ == "__main__":

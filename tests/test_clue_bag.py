@@ -71,7 +71,9 @@ check("a puzzle with no hints at all (no count on its row)",
 check("a puzzle more than ten clues short",
       clue_bag.tail_due("x", dict(row, unannotated=11), runs, resume) is None)
 check("a puzzle with an unreadable clue", clue_bag.tail_due("x", dict(row, clues={"present": 1, "total": 2}), runs, resume) is None)
-check("a puzzle without all its answers", clue_bag.tail_due("x", dict(row, hasSolutions=False), runs, resume) is None)
+check("a blank light does not rule a row out: the file says whether a solve is owed",
+      clue_bag.row_is_tail(dict(row, hasSolutions=False))
+      and clue_bag.row_outdated(dict(row, hasSolutions=False, annotated=True)))
 check("a puzzle awaiting its preamble", clue_bag.tail_due("x", dict(row, awaitsPreamble=True), runs, resume) is None)
 
 print("a puzzle file decides on its preamble and the clues due")
@@ -107,7 +109,12 @@ p["themeClue"] = "see preamble"
 check("a theme clue keeps the puzzle whole", clue_bag.due_clues(p) is None)
 p = stripped(2)
 p["entries"][0]["solution"] = ""
-check("an unsolved entry keeps it out", clue_bag.due_clues(p) is None)
+check("an unsolved entry a solve is owed for keeps it out", clue_bag.due_clues(p) is None)
+blank = p["entries"][0]
+blank.pop("annotation", None)
+blank["annotationWithheld"] = {"why": "mid-clue", "clue": blank["clue"]["text"], "recheck": "look again"}
+p["solutions"] = {"origin": "model", "model": "opus", "partial": [groups.entry_id(blank)]}
+check("a blank light hinted round (withheld, then reopened) is due like any clue", clue_bag.due_clues(p) == 2)
 
 print("a hinted puzzle with a few clues on the shape redo list is a tail; code-fixed reasons do not count")
 import json
@@ -190,6 +197,46 @@ shape_queue.puzzle_ids = lambda: {"a", "b", "c"}
 check("pickable_ids drops the index rows that await their preamble",
       clue_bag.pickable_ids({"a": {"awaitsPreamble": True}, "b": {}}) == {"b", "c"})
 check("pickable_ids drops the numerical rows", clue_bag.pickable_ids({"a": {"numeric": True}, "b": {}}) == {"b", "c"})
+
+print("a bag of a few clues waits for more while whole puzzles are queued (--hold)")
+hrows = {pid: {"id": pid, "unannotated": 4} for pid in ("h1", "h2", "h3", "h4")}
+hrows["w1"] = {"id": "w1", "unannotated": 30}
+two = {"h1": 4, "h2": 4}
+check("8 clues with a whole puzzle queued: held", clue_bag.held_back(["h1", "h2"], two, ["w1", "h2"], hrows))
+check("an id the index does not know is whole work", clue_bag.held_back(["h1"], two, ["new-1"], hrows))
+check("released once MIN_BAG clues have gathered",
+      not clue_bag.held_back(["h1", "h2", "h3", "h4"], dict.fromkeys(hrows, 4), ["w1"], hrows))
+check("released when only tails remain", not clue_bag.held_back(["h1", "h2"], two, ["h2", "h3", "h4"], hrows))
+check("released when nothing remains", not clue_bag.held_back(["h1"], two, [], hrows))
+check("a hand request never waits", not clue_bag.held_back(["h1", "h2"], two, ["w1"], hrows, {"h2"}))
+check("a leader that is no tail is not held", not clue_bag.held_back(["w1"], {}, ["w1"], hrows))
+
+import contextlib
+import io
+F.resolve_puzzle = lambda pid: pid
+F.read_puzzle_file = lambda path: path
+clue_bag.due_clues = {"h1": 4, "h2": 4}.get
+clue_bag.ledger_skipped = set
+prereset_plan.index_rows = lambda *a: list(hrows.values())
+
+
+def run_main(queue, *flags, asked=()):
+    prereset_plan.requested = lambda rows: list(asked)
+    stdin, out = sys.stdin, io.StringIO()
+    sys.stdin = io.StringIO("\n".join(queue))
+    try:
+        with contextlib.redirect_stdout(out):
+            rc = clue_bag.main(["--due", *flags, str(Path(tempfile.mkdtemp())), "h1", str(Path(tempfile.mkdtemp()))])
+    finally:
+        sys.stdin = stdin
+    return rc, out.getvalue().split("\n")[:-1]
+
+
+check("main --hold: exit HELD, the waiting tails named",
+      run_main(["w1", "h2"], "--hold") == (clue_bag.HELD, ["h1 4", "h2 4"]))
+check("main without --hold (shape, blog, field pools) never holds", run_main(["w1", "h2"])[0] == 0)
+check("main --hold: only tails queued, the bag goes", run_main(["h2"], "--hold")[0] == 0)
+check("main --hold: a hand request goes", run_main(["w1", "h2"], "--hold", asked=["h1"])[0] == 0)
 
 print("the bag is committed per puzzle: the worker's side is in tests/test_puzzle_worker.sh")
 print("clue_bag: all checks passed" if not fails else f"clue_bag: {fails} FAILED")

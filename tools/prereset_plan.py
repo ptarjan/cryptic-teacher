@@ -4303,13 +4303,18 @@ def unsolved(pid):
     # A filed puzzle wins over a clues-only copy of the same id (a stale reading).
     if not find(pid) and clues_only.find(pid, held_dir()):
         return True
-    puzzle = read_puzzle_file(resolve_puzzle(pid))
+    return solve_owed(read_puzzle_file(resolve_puzzle(pid)))
+
+
+def solve_owed(puzzle):
+    """unsolved() of a puzzle in hand: False too for one with blank lights that is hinted
+    round them, so a bag may take it (clue_bag.due_clues)."""
     if blank_lights_asked_again(puzzle):
         # A model's partial solve whose retry the solve ledger holds out (tools/failed_inputs.py)
         # is hinted round its blank lights, not solved again: one retry for the same inputs.
         if provenance.model_partial(puzzle):
             import failed_inputs
-            return pid not in failed_inputs.skipped_all(failed_inputs.load())["solve"]
+            return puzzle["id"] not in failed_inputs.skipped_all(failed_inputs.load())["solve"]
         return True
     return False
 
