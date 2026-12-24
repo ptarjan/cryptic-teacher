@@ -4228,15 +4228,14 @@ def stray_numbers(boxes, cut, height=None):
 
 def pooled_sub_cuts(readings, wins, height=None, word_level=(), line_level=(), dropped=None):
     """(x, ...) the cuts window_cuts finds in the boxes of any of `readings` (lists of rows of boxes) inside each of the main windows
-    `wins` ((x0, x1, right, top[, foot]): WINDOW_FOOT), the cuts within a line's height of each other one. With SUB_WORDY, a cut that only
+    `wins` ((x0, x1, right, top[, foot])), the cuts within a line's height of each other one. With SUB_WORDY, a cut that only
     `word_level` readings (some of `readings`) find is left out where the `line_level` readings' lines run across it; those left out
     are added to the list `dropped`."""
     if not (SUB_NUMBERED and SUB_POOLED):
         return ()
     found = []
-    for x0, x1, _, top, *foot in (w for w in wins if len(w) == 4 or len(w) > 4):
-        inside = [[w for part in rows for w in part if x0 <= w[0] < x1 and top <= w[1] and (not foot or w[1] <= foot[0])]
-                  for rows in readings]
+    for x0, x1, _, top, *_ in (w for w in wins if len(w) == 4 or len(w) > 4):
+        inside = [[w for part in rows for w in part if x0 <= w[0] < x1 and top <= w[1]] for rows in readings]
         sure = [c for rows, boxes in zip(readings, inside) if SUB_WORDY and any(rows is r for r in line_level)
                 for c in window_cuts(boxes, height)]
         for rows, boxes in zip(readings, inside):
@@ -4282,8 +4281,7 @@ def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, stri
     clears it, so no page's cuts reach the next page's columns(). `rapid` ({reader: rows of boxes}, the readings among `readings`
     that are the readers') tells SUB_WORDY the word-level readings from the line-level."""
     dropped = []
-    wins = windows(gbox, third, m, above, left, split, lead, right, strip)
-    cuts = pooled_sub_cuts(readings, [(*e, foot) for e, foot in zip(wins, window_feet(wins, gbox, above, left, right)) if len(e) == 4],
+    cuts = pooled_sub_cuts(readings, [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
                            median_height(readings), reader_rows(rapid or {}, True), reader_rows(rapid or {}, False), dropped)
     SUB_CUTS.set(cuts)
     SUB_DROPPED.set(tuple(sorted(dropped)))
@@ -4420,23 +4418,6 @@ def line_continued(w, kept, gutter):
                and min(v[3], w[3]) - max(v[1], w[1]) > 0.5 * (w[3] - w[1]) for v in kept)
 
 
-#: WINDOW_FOOT (window_feet; any paper; telegraph-8038, 8039, 8230, 9018, measured on the cached words): a ringed or grown window's
-#: reading reaches down beside the grid, where the Quick crossword's list is set further right than the DOWN column over it. columns()
-#: lays no word under a window's foot, but pooled_sub_cuts measured its sub-column cuts from those too, so the Quick's numbers cut every
-#: DOWN line over the grid: "8 Compensation for the ruin of one's / wardrobe?" read "Compensation for the / wardrobe?", the line ends
-#: left in a column of their own. The cuts are measured from the words the window lays. A ringed column standing over the grid (its
-#: middle within the grid's width) ends at the grid's top like the window over it: what its reading holds lower down is the print beside
-#: the grid (only a ringed column left or right of the grid runs on down).
-def window_feet(wins, grid, above=None, left=None, right=None):
-    """The y under which columns() lays no word in each window of `wins` (windows()' tuples)."""
-    gx0, gy0, gx1, gy1 = grid
-    bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
-    if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
-        bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
-    ringed = getattr(left, "ink_edges", False)
-    return [gy0 - 3 if ringed and gx0 < (w[0] + w[1]) / 2 < gx1 else w[4] if len(w) > 4 else bottom for w in wins]
-
-
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -4450,8 +4431,10 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
         # alone on its row before the DOWN heading) opening right of the grid's left edge under its foot is no clue column's line (a
         # column's lines open at its own edge, left of the grid) and would end the column there.
         lines = [ws for ws in lines if not any(w[0] >= gx0 and w[1] >= gy1 and stops(w[4]) for w in ws)]
+    bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
+    if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
+        bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
     wins = windows(grid, third, margin, above, left, split, lead, right, strip)
-    feet = window_feet(wins, grid, above, left, right)
     main = [w for w in wins if len(w) == 4]
     if isinstance(split, tuple) and len(split) == 4 and above is None and not left and not right:
         lines = without_edge_marks(lines, wins[0])
@@ -4493,8 +4476,8 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             ws = joined_cut(ws, joined_gaps, gutters, height)
         if notices:
             ws = notice_dropped(ws, notices)
-        for side, (x0, x1, right, top, *_) in enumerate(wins):
-            foot = feet[side]
+        for side, (x0, x1, right, top, *foot) in enumerate(wins):
+            foot = foot[0] if foot else bottom
             if wide_row:
                 # UNDER_OVERHANG: a row over the second column's first line is the first column's, to its far edge.
                 if side:
@@ -29381,22 +29364,6 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             span = (span[0], span[1], clip, span[3])
             clipped = max((x for x in (crop_window.clipped_edge(img, [w for ws in rr for w in ws], span)
                                        for rr in rapid.values()) if x is not None), default=None)
-    if getattr(column, "ink_edges", False):
-        # CLIPPED_ABOVE, the ringed window's: its last column ends where its own print was measured to (ringed_columns), so the words
-        # read there are put to the same test, and a column they show cut is read again to the gutter past it.
-        def ring_cut(edge):
-            foot = window_feet(windows(gbox, third, m, None, column), gbox, None, column)[-1]
-            span = (column.crop[0], column.top, edge, gbox[1])
-            return max((x for x in (crop_window.clipped_edge(img, [w for ws in rr for w in ws if w[1] <= foot], span)
-                                    for rr in rapid.values()) if x is not None), default=None)
-        clip = ring_cut(column.edges[-1])
-        if clip and clip > column.edges[-1]:
-            crop = BandCrop((column.crop[0], column.crop[1], max(column.crop[2], clip)))
-            crop.top = column.top
-            column.crop, column.edges = crop, (*column.edges[:-1], clip)
-            rapid = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
-                                        third, m, top, crop, lead, x0, right) for which in READERS}
-            verdict["clipWidened"], clipped = clip, ring_cut(clip)
     if side == "below" and top is None and not (sides or column or paper.four or third or right or over or lead or wide or beside):
         reach = (max(0, gbox[0] - m), gbox[3], min(img.width, gbox[2] + RIGHT_REACH), min(img.height, int(gbox[3] + 1.8 * gw)))
         clip = max((x for x in (crop_window.clipped_edge(img, [w for ws in lines for w in ws], reach)

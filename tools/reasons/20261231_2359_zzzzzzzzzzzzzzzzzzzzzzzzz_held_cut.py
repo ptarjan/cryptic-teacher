@@ -1,13 +1,9 @@
-"""WINDOW_FOOT + the ringed window's CLIPPED_ABOVE + LINE_UNDER (fa.window_feet / fa.pooled_sub_cuts / fa._read_page / fa.rest_after;
-read-time, cached words only, no scan, solution or key reads them).
-Fault (12-23, audit of 16 published Telegraphs: 75 of 566 clues wrong, 46 cut): (1) a ringed or grown window reaches down beside the
-grid, and pooled_sub_cuts measured sub-column cuts from the Quick crossword's numbers there, cutting every DOWN line over the grid
-("Compensation for the / wardrobe?", 8038, 8039, 8230, 9018); (2) a window over the grid ended short of its DOWN column (CLIPPED_ABOVE,
-whose due lists 38 numbers measured by hand; the ringed window had no such check); (3) edge_extended laid a cut line's longer words
-ahead of the clue's own scrap of them ("settling he will settle always", 8312).
-Due: a held puzzle whose own cached words show a column cut (fa.held_cut: a clue lacking a word both readers' line holds, or four
-numbered lines ending at a window's edge that no wider window has read), measured per page; read once after the stamp. A row an
-older, specific reason makes due keeps it."""
+"""HELD_CUT (fa.held_cut; any paper; cached words and the held file only, no scan, solution or key reads it).
+Fault (12-23, audit of 16 published Telegraphs: 75 of 566 clues wrong, 46 cut): a window over the grid ended short of its DOWN
+column, so every line lost its end. CLIPPED_ABOVE mends the reading, but its own reason lists 38 numbers measured by hand.
+Due: a held puzzle whose own cached words show a column cut (a clue lacking a word both readers' line holds, or CUT numbered lines
+ending at a window's edge that no wider window has read), measured per page; read once after the stamp. A row an older, specific
+reason makes due keeps it. Not measured: a line cut mid-window by a sub-column cut (telegraph-8038, 8039, 8230)."""
 import functools
 from pathlib import Path
 
