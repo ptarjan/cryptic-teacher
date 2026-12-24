@@ -18,7 +18,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-16",
-  "check": "29 entries, 48 crossings, 0 conflicts, agrees with the 28 answers the paper printed, 9-across left blank (its definition is mid-clue)",
+  "check": "29 entries, 48 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CHAPEAUBRAS",
    "2-down": "HAVOC",
@@ -48,13 +48,11 @@
    "27-across": "TRAVELWORN",
    "28-across": "NOON",
    "29-across": "CLANDESTINE"
-  },
-  "partial": [
-   "9-across"
-  ]
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -435,10 +433,41 @@
     "text": "A part of speech is rank if reversed",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "Clue as held: 'A part of speech is rank if reversed'. VERB reversed gives BREV (short for brevet, a military rank), but its definition 'rank' stands mid-clue and the fill check refused it, so the light was left blank; no other word is confirmed.",
-    "clue": "A part of speech is rank if reversed",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "BREV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rank",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "if reversed",
+       "at": 25,
+       "note": "reversed means turned back to front, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A part of speech",
+       "at": 0,
+       "gives": "VERB",
+       "note": "a verb is a part of speech, like a noun or an adverb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammarian claims that one class of word turns foul when it is turned round.",
+     "walkthrough": "'Rank' looks like an adjective meaning foul, but it is a noun, a grade in the army. The definition stands in the middle of the clue, with the turning signal after it.",
+     "definitionFit": "Brev. is the written abbreviation of brevet, a commission giving an officer a higher nominal grade without the matching pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rank"
+    }
    }
   },
   {

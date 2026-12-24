@@ -18,13 +18,53 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 60 crossings, 0 conflicts, 25-down left blank (its definition is mid-clue)",
-  "partial": [
-   "25-down"
-  ]
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "COPYCAT",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "HIGHCHAIR",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "NAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PEREGRINE",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CHOICE",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DRIEDUP",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "STAYER",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "PUTTHECLOCKBACK",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1339,10 +1379,44 @@
     "text": "Fossil organism dug out of pit? Just the opposite.",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "The clue's definition sits mid-clue ('pit'), so the solve's definition check refused the answer and the light was left blank; there is no filed solution to annotate.",
-    "clue": "Fossil organism dug out of pit? Just the opposite.",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "SILO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pit",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "dug out of",
+       "at": 16,
+       "note": "digging something out means extracting it from the material that surrounds it, so a run of letters is to be lifted from longer text"
+      },
+      {
+       "text": "Just the opposite",
+       "at": 32,
+       "note": "this tells you to swap the roles in the statement before it: what was said to be extracted is really the source, and the source is what gets extracted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fossil organism",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a prehistoric creature was excavated from a hole in the ground, and is flatly contradicted.",
+     "walkthrough": "The definition sits in mid-clue, which is unusual. Turn the question round, as the last sentence asks, and it is the pit that comes out of the fossil organism.",
+     "definitionFit": "Besides the familiar farm tower, the word covers an underground chamber for storing grain or fodder, or for housing a missile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pit"
+    }
    }
   },
   {
