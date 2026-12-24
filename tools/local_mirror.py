@@ -50,7 +50,7 @@ def _rows(p):
             data = f.read()
     except FileNotFoundError:
         return []
-    return data[:data.rfind(b"\n") + 1].decode().split("\n")[:-1]
+    return data[:data.rfind(b"\n") + 1].decode(errors="replace").split("\n")[:-1]
 
 
 def _size(p):
@@ -71,10 +71,21 @@ def refresh(now=None, force=False):
         return
     got = {}
     for line in _rows(p + ".got"):
-        r = json.loads(line)
+        r = _row(line)
+        if r is None:
+            continue
         got.setdefault(r["need"], set()).add(r["state"])
     _STATE.update(sig=sig, ready=set(_rows(p)), got=got, wants={}, wants_at=0)
     _new_wants()
+
+
+def _row(line):
+    """The JSON object `line` holds, or None: one torn or garbled line is skipped, never a crash of the queue (12-24)."""
+    try:
+        r = json.loads(line)
+    except ValueError:
+        return None
+    return r if isinstance(r, dict) else None
 
 
 def _new_wants():
@@ -88,7 +99,9 @@ def _new_wants():
         data = f.read()
     end = data.rfind(b"\n") + 1
     for line in data[:end].split(b"\n")[:-1]:
-        r = json.loads(line)
+        r = _row(line)
+        if r is None:
+            continue
         _STATE["wants"].setdefault(r["unit"], set()).add((r["need"], r["op"]))
     _STATE["wants_at"] += end
 
