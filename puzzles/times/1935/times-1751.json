@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PARAPHRASE",
    "1-down": "PLOUGHS",
@@ -52,6 +52,9 @@
    "28-across": "LINK"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +68,34 @@
     "text": "Rendering, -of Scripture in Scotland perhaps",
     "enumeration": "10"
    },
-   "solution": "PARAPHRASE"
+   "solution": "PARAPHRASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rendering, -of Scripture in Scotland perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rendering, -of Scripture in Scotland perhaps",
+       "at": 0,
+       "note": "rendering here means putting a text into other words, as the Church of Scotland did when it turned Bible passages into verse for singing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in Scotland is giving a performance or translation of the Bible.",
+     "walkthrough": "The Church of Scotland's metrical versions of Bible passages, collected in 1781 and sung in its services, go by this name; 'perhaps' marks them as one example.",
+     "definitionFit": "It is a restatement of a passage in different words, and the Scottish kirk sang such versions of the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rendering"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +109,31 @@
     "text": "Implements one rejects after examination",
     "enumeration": "7"
    },
-   "solution": "PLOUGHS"
+   "solution": "PLOUGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implements",
+      "at": 0,
+      "meaning": "farm tools that turn over the soil"
+     },
+     {
+      "text": "one rejects after examination",
+      "at": 11,
+      "meaning": "in old university slang, what an examiner does in failing a candidate"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody looks some tools over and then turns them down.",
+     "walkthrough": "The two halves read as one act of inspection. The second is old British university slang, in which a candidate who failed was said to be ploughed.",
+     "definitionFit": "Farm tools for turning soil, and old student slang for failing candidates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "examination"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,10 +144,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Where a re'er-do-well meets with an obstruction",
+    "text": "Where a ne'er-do-well meets with an obstruction",
     "enumeration": "9"
    },
-   "solution": "ROTTERDAM"
+   "solution": "ROTTERDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "where asks for a place, and the answer is the name of a city"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets with",
+       "at": 22,
+       "note": "meeting brings one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ne'er-do-well",
+       "at": 6,
+       "gives": "ROTTER",
+       "note": "a rotter is old British slang for a worthless or nasty person"
+      },
+      {
+       "words": "an obstruction",
+       "at": 33,
+       "gives": "DAM",
+       "note": "a dam blocks the flow of a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worthless fellow finds something blocking his way.",
+     "walkthrough": "The only definition is 'Where', which tells you to look for a place.",
+     "definitionFit": "It is a place, the great Dutch port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +203,34 @@
     "text": "Anag. of 10",
     "enumeration": "5"
    },
-   "solution": "PICOT"
+   "solution": "PICOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag. of",
+       "at": 0,
+       "note": "short for 'anagram of', a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10",
+       "at": 9,
+       "gives": "OPTIC",
+       "note": "the number points to the answer at 10 across, a word to do with the eye"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue at 10 across points straight back here, so neither can be solved alone: crossing letters have to settle which word goes where."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +244,35 @@
     "text": "Shown by a roan cur",
     "enumeration": "7"
    },
-   "solution": "RANCOUR"
+   "solution": "RANCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shown by a roan cur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "roan cur",
+       "at": 11,
+       "note": "no word signals the shuffle; setters of the day left that out, and these two words supply all seven letters"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A reddish-coated mongrel is putting on a display.",
+     "walkthrough": "The whole clue describes what an ill-tempered dog displays, while its last two words also hold the letters.",
+     "definitionFit": "It is bitter ill will, the sort of spite a snarling dog might display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roan"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +286,32 @@
     "text": "Observed",
     "enumeration": "7"
    },
-   "solution": "SIGHTED"
+   "solution": "SIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Observed",
+       "at": 0,
+       "note": "a straight synonym: noticed or caught a view of, as a lookout does with land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick to find. The word could equally mean 'remarked' or 'obeyed', so the crossing letters decide.",
+     "definitionFit": "Both mean caught a view of, as when a lookout spots a ship."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -148,6 +324,50 @@
    "clue": {
     "text": "Has lisped",
     "enumeration": "4"
+   },
+   "solution": "HATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has lisped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "lisped",
+       "at": 4,
+       "note": "someone who lisps cannot manage an S and says TH in its place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has",
+       "at": 0,
+       "gives": "HAS",
+       "note": "the clue's own word, taken as it stands"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "TH"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody has spoken with a lisp.",
+     "walkthrough": "'Has' looks like a mere helper to 'lisped', but it is the word being spoken. The result is also the old form of the same verb, so the clue defines it as well.",
+     "definitionFit": "The archaic form of the verb, familiar from the King James Bible, is what the modern one becomes on a lisping tongue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Has"
+    }
    }
   },
   {
@@ -162,7 +382,48 @@
     "text": "Make a pile",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a pile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "make tells you to build one thing by putting the pieces together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "pile",
+       "at": 7,
+       "gives": "MASS",
+       "note": "a mass is a heap or large quantity"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is out to earn a fortune.",
+     "walkthrough": "To make a pile is slang for getting rich; the whole clue defines the answer, while its last two words also spell it out.",
+     "definitionFit": "To heap things up, money above all, is to gather them into one large store."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pile"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +437,60 @@
     "text": "Shelter for mixed dances on the ice",
     "enumeration": "7"
    },
-   "solution": "HOSPICE"
+   "solution": "HOSPICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "in a down answer, a piece that is on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 12,
+         "note": "things that are mixed are stirred out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dances",
+         "at": 18,
+         "gives": "HOPS",
+         "note": "hops are informal dances"
+        }
+       ]
+      },
+      {
+       "words": "the ice",
+       "at": 28,
+       "gives": "ICE",
+       "note": "taken as it stands, without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skaters of both sexes have a roof over them as they waltz at the rink.",
+     "walkthrough": "'Mixed dances' suggests men and women partnered; here it is a word for dances that gets mixed.",
+     "definitionFit": "It is a house of rest for travellers, such as the one the monks kept at the Great St Bernard pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +504,34 @@
     "text": "Pisces",
     "enumeration": "8"
    },
-   "solution": "STARFISH"
+   "solution": "STARFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pisces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pisces",
+       "at": 0,
+       "note": "the Latin name of a zodiac sign, whose creatures swim in the night sky rather than the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks you to describe the zodiac sign literally, as a constellation picturing sea creatures; the answer is really an animal of the seashore.",
+     "definitionFit": "The zodiac sign is a constellation shaped as swimming creatures, and the seashore animal's name describes just that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pisces"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +545,34 @@
     "text": "Anag. of 3",
     "enumeration": "5"
    },
-   "solution": "OPTIC"
+   "solution": "OPTIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag. of",
+       "at": 0,
+       "note": "short for 'anagram of', a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3",
+       "at": 9,
+       "gives": "PICOT",
+       "note": "the number points to the answer at 3 down, a small loop edging lace or ribbon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue at 3 down points straight back here, so neither can be solved alone: crossing letters have to settle which word goes where."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +586,35 @@
     "text": "Drinks before they are put on",
     "enumeration": "9"
    },
-   "solution": "NIGHTCAPS"
+   "solution": "NIGHTCAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks before they are put on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drinks before they are put on",
+       "at": 0,
+       "note": "the drinks are taken last thing in the evening, and 'they' are the bedtime headgear of the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have a drink before some garments or a show are put on.",
+     "walkthrough": "'They' seems to be the drinks, but it is the old-fashioned headgear worn in bed: one word names both the late drink and what went on the head after it.",
+     "definitionFit": "Bedtime tipples share their name with the soft hats once worn for sleeping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "they"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +628,12 @@
     "text": "In winter even",
     "enumeration": "9"
    },
-   "solution": "GREATCOAT"
+   "solution": "GREATCOAT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'In winter even'. It reads as cut short after 'even' (as if 'even a small boy may wear this' or the like followed): no words define GREATCOAT and none give its letters, and there is no scan to supply the rest.",
+    "clue": "In winter even",
+    "answer": "GREATCOAT"
+   }
   },
   {
    "number": 13,
@@ -246,7 +647,47 @@
     "text": "At a West-country town I am an artist and something of a composer",
     "enumeration": "5"
    },
-   "solution": "ROSSI"
+   "solution": "ROSSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an artist and something of a composer",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "At",
+       "at": 0,
+       "note": "at means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a West-country town",
+       "at": 3,
+       "gives": "ROSS",
+       "note": "Ross-on-Wye is a town in Herefordshire, in the west of England"
+      },
+      {
+       "words": "I",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter living in the West Country boasts of dabbling in music.",
+     "walkthrough": "'Something of a composer' sounds like a modest boast about musical talent, but it is literal: the surname is the first five letters of Rossini, who wrote The Barber of Seville.",
+     "definitionFit": "Several Italian painters and sculptors bore this surname, and it is also the opening part of the name of the man who wrote William Tell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "something"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +701,12 @@
     "text": "The one who had thus",
     "enumeration": "7"
    },
-   "solution": "SADDLER"
+   "solution": "SADDLER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The one who had thus'. It is not a complete sentence and looks cut short or misread ('thus' for 'this'); no words define SADDLER and none give its letters, and there is no scan to check.",
+    "clue": "The one who had thus",
+    "answer": "SADDLER"
+   }
   },
   {
    "number": 15,
@@ -280,7 +726,35 @@
      }
     ]
    },
-   "solution": "LASTPOST"
+   "solution": "LASTPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No letters after this call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No letters after this call",
+       "at": 0,
+       "note": "the call is one blown on a bugle, though its name also suits the day's final mail collection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The postman calls, and there will be no more mail after that.",
+     "walkthrough": "It pictures a postman's final visit, but the call is sounded on a bugle in British army camps at the end of the day, and at military funerals.",
+     "definitionFit": "The bugle call that ends a soldier's day has a name that could mean the final mail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +768,35 @@
     "text": "A little dripping",
     "enumeration": "7"
    },
-   "solution": "DRIBBLE"
+   "solution": "DRIBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little dripping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little dripping",
+       "at": 0,
+       "note": "dripping is the act of falling in drops here, not the fat from a roast, and there is only a small amount of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a small helping of the fat from the roasting tin.",
+     "walkthrough": "Dripping is the fat from roast meat, which the British spread on bread; here it is only liquid falling in drops.",
+     "definitionFit": "It is a thin trickle, liquid escaping a few drops at a time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dripping"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +810,35 @@
     "text": "It most likely ends in a toss up where these grow",
     "enumeration": "9"
    },
-   "solution": "BULRUSHES"
+   "solution": "BULRUSHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It most likely ends in a toss up where these grow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It most likely ends in a toss up where these grow",
+       "at": 0,
+       "note": "the plants' name, said aloud, suggests a horned animal charging, and whoever is in its way gets thrown in the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contest held among some plants is likely to be settled by the spin of a coin.",
+     "walkthrough": "A toss-up is an even chance, but this one is done with horns: the plants' name sounds like what an angry farm animal does.",
+     "definitionFit": "They are tall waterside plants, and their name sounds like a horned beast's charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +852,32 @@
     "text": "King of Egypt",
     "enumeration": "7"
    },
-   "solution": "RAMESES"
+   "solution": "RAMESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King of Egypt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "King of Egypt",
+       "at": 0,
+       "note": "a straight description: this name was borne by eleven of the pharaohs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick to find. The name has several spellings in English, so the crossing letters matter.",
+     "definitionFit": "Eleven pharaohs of the 19th and 20th dynasties had this name, the second of them known as the Great."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +891,43 @@
     "text": "End of the vermin",
     "enumeration": "7"
    },
-   "solution": "RATTAIL"
+   "solution": "RATTAIL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 4,
+       "note": "of shows that one piece belongs to the other, so the owner is named first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vermin",
+       "at": 7,
+       "gives": "RAT",
+       "note": "a rat is a typical example of vermin"
+      },
+      {
+       "words": "End",
+       "at": 0,
+       "gives": "TAIL",
+       "note": "the tail is the hind end of an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pests have been wiped out at last.",
+     "walkthrough": "'End' sounds like extermination, but it is the animal's rear. Nothing further defines the answer, which can also be a fish or a style of spoon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +941,31 @@
     "text": "One who makes up a yarn is of use to the angler",
     "enumeration": "7"
    },
-   "solution": "SPINNER"
+   "solution": "SPINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who makes up a yarn",
+      "at": 0,
+      "meaning": "yarn here is thread, made by twisting fibres together"
+     },
+     {
+      "text": "of use to the angler",
+      "at": 27,
+      "meaning": "a lure that whirls in the water to attract fish"
+     }
+    ],
+    "explanation": {
+     "surface": "A teller of tall tales comes in handy for a fisherman.",
+     "walkthrough": "Fishermen are known for tall stories, so 'yarn' suggests a tale about the one that got away; it is also plain thread.",
+     "definitionFit": "A maker of thread, and a revolving lure used in fishing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +979,33 @@
     "text": "He's bold (anag.)",
     "enumeration": "7"
    },
-   "solution": "BEHOLDS"
+   "solution": "BEHOLDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for 'anagram', a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's bold",
+       "at": 0,
+       "note": "these two words supply all seven letters, the apostrophe being ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes gave only the letters and the label, with nothing to define the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1019,40 @@
     "text": "Fine stuff for brother rebel",
     "enumeration": "7"
    },
-   "solution": "BROCADE"
+   "solution": "BROCADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "brother",
+       "at": 15,
+       "gives": "BRO"
+      },
+      {
+       "words": "rebel",
+       "at": 23,
+       "gives": "CADE",
+       "note": "Jack Cade led the Kentish rising of 1450 against Henry VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mutinous brother is being given something splendid.",
+     "walkthrough": "'Stuff' is used in its old sense of woven cloth.",
+     "definitionFit": "It is a rich fabric woven with a raised pattern, often in gold or silver thread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1066,34 @@
     "text": "Reynolds's tragic muse",
     "enumeration": "7"
    },
-   "solution": "SIDDONS"
+   "solution": "SIDDONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reynolds's tragic muse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reynolds's tragic muse",
+       "at": 0,
+       "note": "Sir Joshua Reynolds painted a famous actress of his day in the character of the Muse of Tragedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Reynolds draws inspiration from an unhappy woman.",
+     "walkthrough": "A muse usually inspires the painter; this one was his sitter, portrayed in 1784 as Melpomene, the Muse of Tragedy.",
+     "definitionFit": "Sarah, the leading tragic actress of the 18th-century London stage, posed for the portrait."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "muse"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1107,35 @@
     "text": "Nautical pedestrian",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nautical pedestrian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nautical pedestrian",
+       "at": 0,
+       "note": "one word names both a person who goes about on foot and a cargo ship with no fixed route"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is out for a walk.",
+     "walkthrough": "It suggests a sailor on foot, but the thing at sea is a ship: a cargo steamer that picks up trade wherever it can, with no regular route.",
+     "definitionFit": "The wandering cargo steamer shares its name with someone who travels on foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pedestrian"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1149,34 @@
     "text": "The perfect German",
     "enumeration": "5"
    },
-   "solution": "ARYAN"
+   "solution": "ARYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The perfect German",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The perfect German",
+       "at": 0,
+       "note": "the ideal citizen as Nazi doctrine of the 1930s had it, not a verb tense or a flawless speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody speaks the language of Berlin without a mistake.",
+     "walkthrough": "The puzzle dates from 1935, and the clue is a sardonic glance at Nazi racial doctrine; 'perfect' is that regime's claim, not the setter's.",
+     "definitionFit": "Nazi ideology used this word for its supposed master race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perfect"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1190,35 @@
     "text": "Stain not necessarily found in a foundry",
     "enumeration": "9"
    },
-   "solution": "IRONMOULD"
+   "solution": "IRONMOULD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stain not necessarily found in a foundry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stain not necessarily found in a foundry",
+       "at": 0,
+       "note": "the stain is a rusty mark on cloth, though its name could also describe a shape for casting metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dirty mark might turn up somewhere other than a metalworks.",
+     "walkthrough": "The name suggests a hollow shape for casting metal, which a foundry would certainly have; the stain is a rust or ink mark on linen.",
+     "definitionFit": "It is the discoloration that rust or ink leaves on cloth, so a laundry is a likelier place to meet it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "foundry"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1232,34 @@
     "text": "A Casterbridge figure",
     "enumeration": "5"
    },
-   "solution": "MAYOR"
+   "solution": "MAYOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Casterbridge figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Casterbridge figure",
+       "at": 0,
+       "note": "a reference to the title of a Thomas Hardy novel of 1886, set in his fictional county town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is known around a country town.",
+     "walkthrough": "Casterbridge is Thomas Hardy's name for Dorchester, in south-west England; the figure is the civic office that Michael Henchard holds there.",
+     "definitionFit": "Hardy's novel is named after the town's chief citizen, Michael Henchard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1273,35 @@
     "text": "Is any bias here?",
     "enumeration": "9"
    },
-   "solution": "ABYSSINIA"
+   "solution": "ABYSSINIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 12,
+      "note": "here stands for a place, and the wanted answer is the name of a country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Is any bias",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, and these three words supply all nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether there is any prejudice in this place.",
+     "walkthrough": "The question had point in 1935, when Italy was threatening this country and the powers were arguing over who was impartial.",
+     "definitionFit": "It is a place, the African country now called Ethiopia, so one could say 'here' of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bias"
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1315,35 @@
     "text": "Swift monstrosity",
     "enumeration": "5"
    },
-   "solution": "YAHOO"
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift monstrosity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swift monstrosity",
+       "at": 0,
+       "note": "Swift is the writer Jonathan Swift, and the monstrosity is one of the brutish creatures he invented"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hideous thing is moving very fast.",
+     "walkthrough": "'Swift' looks like an adjective of speed, but its place at the start of the clue hides a capital: it is the author of Gulliver's Travels.",
+     "definitionFit": "In Gulliver's Travels it is a filthy brute in human shape, kept in the land of the wise horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1357,35 @@
     "text": "On a dark night this boy made light of it",
     "enumeration": "4"
    },
-   "solution": "LINK"
+   "solution": "LINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On a dark night this boy made light of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On a dark night this boy made light of it",
+       "at": 0,
+       "note": "'made light of it' is literal: before street lamps, a boy with a torch could be hired to show people home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful lad was not bothered by the darkness.",
+     "walkthrough": "To make light of something is to treat it as unimportant; this boy really made light. The answer is the torch that he carried and was named after.",
+     "definitionFit": "It is the torch of pitch and tow carried by boys who were paid to guide people through unlit streets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1399,43 @@
     "text": "Pipe and sprinklers in the garden",
     "enumeration": "10"
    },
-   "solution": "BRIERROSES"
+   "solution": "BRIERROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the garden",
+      "at": 20,
+      "note": "the phrase tells where the answer is to be found rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pipe",
+       "at": 0,
+       "gives": "BRIER",
+       "note": "a brier is a tobacco pipe made from the root of a heath shrub"
+      },
+      {
+       "words": "sprinklers",
+       "at": 9,
+       "gives": "ROSES",
+       "note": "a rose is the perforated nozzle on a watering can or hose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has laid on water, with a pipe and sprinklers for the plants.",
+     "walkthrough": "'Pipe' looks like the plumbing that feeds the sprinklers; it is one for smoking.",
+     "definitionFit": "They are prickly wild shrubs with pink or white flowers, which may be seen growing there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pipe"
+    }
+   }
   }
  ]
 }
