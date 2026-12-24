@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "PRIMER",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ARTS",
+    "sure": 72,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "OXFORD",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FARMYARD",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "POTHOLE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "EMBASSY",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "UNREADY",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "NOUS",
+    "sure": 99,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "STUB",
+    "sure": 85,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "STATIONERY",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SUNKEN",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "NURSED",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "LAYMAN",
+    "sure": 90,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "MAUD",
+    "sure": 95,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "COCK",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,45 @@
    "clue": {
     "text": "Take a shot at nothing but food",
     "enumeration": "6"
+   },
+   "solution": "POTATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take a shot",
+       "at": 0,
+       "gives": "POT",
+       "note": "to pot is to fire at something, as in a potshot"
+      },
+      {
+       "words": "at",
+       "at": 12
+      },
+      {
+       "words": "nothing",
+       "at": 15,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a gun is interested only in shooting things to eat.",
+     "walkthrough": "'Nothing but' reads as 'only'; separate the two words, and 'nothing' becomes a letter.",
+     "definitionFit": "A staple root vegetable is one example of something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -42,6 +164,30 @@
    "clue": {
     "text": "Useful manual for starting'up a cold engine",
     "enumeration": "6"
+   },
+   "solution": "PRIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useful manual",
+      "at": 0,
+      "meaning": "an elementary textbook that teaches the basics of a subject"
+     },
+     {
+      "text": "for starting'up a cold engine",
+      "at": 14,
+      "meaning": "a device that pumps a little fuel through before ignition"
+     }
+    ],
+    "explanation": {
+     "surface": "A handbook explains how to get a motor going on a chilly morning.",
+     "walkthrough": "The clue reads as one book about engines; cut after 'manual' and each half gives the word separately.",
+     "definitionFit": "Both are everyday senses: a beginner's textbook, and the small pump that feeds fuel to a motor before it fires."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manual"
+    }
    }
   },
   {
@@ -55,6 +201,45 @@
    "clue": {
     "text": "Opera to help a getting",
     "enumeration": "4"
+   },
+   "solution": "AIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 16,
+       "note": "getting means acquiring, so one piece picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to help",
+       "at": 6,
+       "gives": "AID",
+       "note": "to aid is to give help"
+      },
+      {
+       "words": "a",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical stage work is there to lend assistance.",
+     "definitionFit": "Verdi's work of 1871, set in ancient Egypt, is an example of the form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "getting"
+    }
    }
   },
   {
@@ -68,6 +253,12 @@
    "clue": {
     "text": "Expletive for the aged",
     "enumeration": "4"
+   },
+   "solution": "EGAD",
+   "annotationWithheld": {
+    "why": "'Expletive for the aged': the letters of 'aged' rearrange to the answer, but no word of the clue signals an anagram",
+    "clue": "Expletive for the aged",
+    "answer": "EGAD"
    }
   },
   {
@@ -81,6 +272,12 @@
    "clue": {
     "text": "Old epithet for a fatherly landlord lathe -and the son?",
     "enumeration": "6"
+   },
+   "solution": "HONEST",
+   "annotationWithheld": {
+    "why": "'Old epithet for a fatherly landlord lathe -and the son?': stray words 'fatherly landlord lathe' have run into the clue (the first two also stand in 21 across), and no page image shows the true text",
+    "clue": "Old epithet for a fatherly landlord lathe -and the son?",
+    "answer": "HONEST"
    }
   },
   {
@@ -94,6 +291,53 @@
    "clue": {
     "text": "With fifty this king could have finished the liver",
     "enumeration": "4"
+   },
+   "solution": "OFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this king",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with says the answer still needs something added, so that addition comes off the longer word"
+      },
+      {
+       "text": "could have finished",
+       "at": 21,
+       "note": "the longer word is what the answer would have completed, given the extra piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the liver",
+       "at": 41,
+       "gives": "OFFAL",
+       "note": "liver is an example of offal, the edible internal organs of an animal"
+      },
+      {
+       "words": "fifty",
+       "at": 5,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Given fifty of something, a monarch might have cleared his plate of meat.",
+     "walkthrough": "The clue works from the answer outwards: add the Roman numeral to the king and you get the meat.",
+     "definitionFit": "He ruled Mercia in the eighth century and is remembered for the dyke along the Welsh border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
    }
   },
   {
@@ -106,6 +350,10 @@
    "length": 4,
    "clue": {
     "text": "See 9"
+   },
+   "solution": "ARTS",
+   "annotation": {
+    "seeClue": "9-across"
    }
   },
   {
@@ -119,6 +367,48 @@
    "clue": {
     "text": "Swearing about nothing may be found in such sport",
     "enumeration": "8"
+   },
+   "solution": "COURSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such sport",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swearing",
+       "at": 0,
+       "gives": "CURSING",
+       "note": "cursing is using bad language"
+      },
+      {
+       "words": "nothing",
+       "at": 15,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players of a certain game use bad language for no reason at all.",
+     "walkthrough": "'Swearing about nothing' looks like pointless bad temper; here 'about' is a matter of position.",
+     "definitionFit": "Hunting hares with greyhounds, by sight and not scent, was a recognised field pursuit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -132,6 +422,34 @@
    "clue": {
     "text": "Many leave here as a certificated 33 across of 7 down",
     "enumeration": "6"
+   },
+   "solution": "OXFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many leave here as a certificated 33 across of 7 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many leave here as a certificated 33 across of 7 down",
+       "at": 0,
+       "note": "fill in the two other lights and the people leaving hold a BA degree, so think of a university city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crowds depart from a place carrying certificates.",
+     "walkthrough": "Solve 33 across and 7 down first: together they name the degree that the leavers have been given.",
+     "definitionFit": "Students graduate from its ancient university each year with a BA."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -145,6 +463,35 @@
    "clue": {
     "text": "There is a whole army in this domestic country spot",
     "enumeration": "8"
+   },
+   "solution": "FARMYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is a whole army in this domestic country spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is a whole army in this domestic country spot",
+       "at": 0,
+       "note": "the place is rural and lies beside a house, and the letters of 'army' stand together in its spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large body of soldiers is packed into a quiet rural homestead.",
+     "walkthrough": "No soldiers are involved: the 'whole army' is the word itself, found unbroken inside the name of the place.",
+     "definitionFit": "It is the enclosed ground beside a rural house and barns, where hens and other livestock are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "army"
+    }
    }
   },
   {
@@ -158,6 +505,41 @@
    "clue": {
     "text": "About this search now, just make a demand of some kind",
     "enumeration": "7"
+   },
+   "solution": "REQUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a demand of some kind",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "this search",
+       "at": 6,
+       "gives": "QUEST",
+       "note": "a quest is a long search"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a fuss made about a hunt that is going on.",
+     "walkthrough": "'About this search' sounds like the topic of a complaint; take 'about' alone as the heading word of a business letter.",
+     "definitionFit": "To ask for something is a polite way of demanding it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
    }
   },
   {
@@ -171,6 +553,40 @@
    "clue": {
     "text": "Please just make it pass",
     "enumeration": "6"
+   },
+   "solution": "ELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pass",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "just make it",
+       "at": 7,
+       "note": "make it tells you to form something new, so the letters are built into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Please",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begs a candidate to scrape through an exam.",
+     "walkthrough": "'Pass' suggests an exam, but here it is what time does.",
+     "definitionFit": "When hours or years go by, they pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -184,6 +600,34 @@
    "clue": {
     "text": "It won't help a car to run smoothly on the road",
     "enumeration": "7"
+   },
+   "solution": "POTHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It won't help a car to run smoothly on the road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It won't help a car to run smoothly on the road",
+       "at": 0,
+       "note": "the trouble lies in the surface being driven over and not under the bonnet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist is warned about something that is bad for the engine.",
+     "walkthrough": "'Run smoothly' suggests an engine and its oil; the fault is in the road itself.",
+     "definitionFit": "A pit worn in the tarmac gives a passing vehicle a jolt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -197,6 +641,35 @@
    "clue": {
     "text": "There is one voice at least in this political establishment",
     "enumeration": "7"
+   },
+   "solution": "EMBASSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is one voice at least in this political establishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is one voice at least in this political establishment",
+       "at": 0,
+       "note": "the building houses diplomats, and a singer's low voice, 'bass', is found in its spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At least one person is allowed to speak up in a government institution.",
+     "walkthrough": "The 'voice' is a singer's: the word for the lowest male one stands inside the name of the building.",
+     "definitionFit": "An ambassador and staff work there, representing their government in a foreign capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "voice"
+    }
    }
   },
   {
@@ -210,6 +683,46 @@
    "clue": {
     "text": "There's a unique legal wrong in this first-aid equipment",
     "enumeration": "10"
+   },
+   "solution": "TOURNIQUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first-aid equipment",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in this",
+       "at": 29,
+       "note": "in this says the letters are all to be found in the thing described, in whatever order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unique",
+       "at": 10
+      },
+      {
+       "words": "legal wrong",
+       "at": 17,
+       "gives": "TORT",
+       "note": "a tort is a civil wrong for which the law gives damages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical kit is at the centre of an unprecedented court case.",
+     "walkthrough": "The signal is loose: the clue says only that the letters are 'in this', not that they are mixed. 'Wrong' belongs with 'legal', as a noun.",
+     "definitionFit": "It is a tight band twisted round a limb to stop severe bleeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -223,6 +736,43 @@
    "clue": {
     "text": "Thomas is, of course, an ass",
     "enumeration": "7"
+   },
+   "solution": "TOMFOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thomas is, of course, an ass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thomas",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom is the short form of Thomas"
+      },
+      {
+       "words": "an ass",
+       "at": 22,
+       "gives": "FOOL",
+       "note": "an ass is a fool, a stupid person"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man named Thomas is dismissed as an idiot.",
+     "walkthrough": "The whole clue is also the definition: the word for a silly person really does contain the man's name.",
+     "definitionFit": "The word means a buffoon, and it pictures him as a man of that name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ass"
+    }
    }
   },
   {
@@ -236,6 +786,29 @@
    "clue": {
     "text": "Not prepared, like an early English King",
     "enumeration": "7"
+   },
+   "solution": "UNREADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not prepared",
+      "at": 0,
+      "meaning": "caught before one has made any arrangements"
+     },
+     {
+      "text": "like an early English King",
+      "at": 14,
+      "meaning": "the byname of Ethelred II, who reigned around the year 1000"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is caught out, just as a monarch of long ago was.",
+     "walkthrough": "King Ethelred's nickname came from an Old English word for 'ill-advised', though it now looks like the ordinary adjective.",
+     "definitionFit": "One is the ordinary adjective for being caught out; the other is the nickname of Ethelred, the Anglo-Saxon ruler."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -249,6 +822,31 @@
    "clue": {
     "text": "We French make sense",
     "enumeration": "4"
+   },
+   "solution": "NOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We French",
+      "at": 0,
+      "meaning": "the pronoun for 'we' in the French language"
+     },
+     {
+      "text": "sense",
+      "at": 15,
+      "meaning": "common sense or practical intelligence, a word taken from Greek"
+     }
+    ],
+    "explanation": {
+     "surface": "The people of France claim to be reasonable.",
+     "walkthrough": "'We French' sounds like a Frenchman speaking for his nation; it asks for a translation of 'we'.",
+     "definitionFit": "One is the French first person plural pronoun; the other is an informal British word for common intelligence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -262,6 +860,52 @@
    "clue": {
     "text": "Is it the vermin in Eric's inside that makes him so unreliable?",
     "enumeration": "7"
+   },
+   "solution": "ERRATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unreliable",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece within another"
+      },
+      {
+       "text": "inside",
+       "at": 27,
+       "note": "inside confirms that one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric's",
+       "at": 20,
+       "gives": "ERIC",
+       "note": "the man's name is used without its possessive ending"
+      },
+      {
+       "words": "the vermin",
+       "at": 6,
+       "gives": "RAT",
+       "note": "a rat is a common example of vermin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man may be untrustworthy because a pest is living in his stomach.",
+     "definitionFit": "Someone whose behaviour is unpredictable cannot be depended upon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -275,6 +919,35 @@
    "clue": {
     "text": "Of no value and usually thrown away but back is the best part of it",
     "enumeration": "4"
+   },
+   "solution": "STUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of no value and usually thrown away but back is the best part of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of no value and usually thrown away but back is the best part of it",
+       "at": 0,
+       "note": "think of what remains of a cigarette or ticket; the word 'but' written backwards supplies most of its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worthless item is mostly rubbish, though its rear side is worth having.",
+     "walkthrough": "'But back' is to be taken literally: 'but' read from right to left is three of the four letters, hence 'the best part'.",
+     "definitionFit": "The leftover end of a cigarette or a used ticket is worthless and gets discarded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -288,6 +961,41 @@
    "clue": {
     "text": "Embrace nothing but a writer",
     "enumeration": "4"
+   },
+   "solution": "HUGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a writer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Embrace",
+       "at": 0,
+       "gives": "HUG",
+       "note": "to hug is to embrace"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to put their arms round an author and nobody else.",
+     "walkthrough": "'Nothing but' reads as 'only'; separate the two words, and 'nothing' becomes a letter.",
+     "definitionFit": "Victor, the French novelist, wrote Les Miserables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -301,6 +1009,12 @@
    "clue": {
     "text": "A tent fit for a fatherly landlord French noble by the sound of it",
     "enumeration": "7"
+   },
+   "solution": "MARQUEE",
+   "annotationWithheld": {
+    "why": "'A tent fit for a fatherly landlord French noble by the sound of it': stray words 'fatherly landlord' have run into the clue (they also stand in 5 down), and no page image shows the true text",
+    "clue": "A tent fit for a fatherly landlord French noble by the sound of it",
+    "answer": "MARQUEE"
    }
   },
   {
@@ -314,6 +1028,44 @@
    "clue": {
     "text": "Sounds like a crude expletive, not pleasant to the ear",
     "enumeration": "7"
+   },
+   "solution": "RAUCOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not pleasant to the ear",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAUCOUS",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means a phrase is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a crude expletive",
+       "at": 12,
+       "gives": "RAWCUSS",
+       "note": "raw means crude, and a cuss is a swear word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has apparently uttered a rude word, and it offends the listener.",
+     "walkthrough": "'Crude' suggests vulgar, but its other sense, unrefined, is the one needed.",
+     "definitionFit": "A harsh, hoarse noise is disagreeable to listen to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crude"
+    }
    }
   },
   {
@@ -327,6 +1079,36 @@
    "clue": {
     "text": "A Scottish resort where anything goes?",
     "enumeration": "4"
+   },
+   "solution": "OBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Scottish resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O BAN",
+     "parts": [
+      {
+       "words": "where anything goes",
+       "at": 18,
+       "note": "if anything goes, nothing is forbidden: a zero and then a word for a prohibition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a holiday town in Scotland with no rules at all.",
+     "walkthrough": "'Anything goes' suggests wild behaviour; put it as 'nothing is prohibited' and the town's name appears.",
+     "definitionFit": "It is a seaside town on the west coast of Scotland, a ferry port for the Hebrides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -340,6 +1122,35 @@
    "clue": {
     "text": "Trains usually stop at its first part -on paper at any rate",
     "enumeration": "10"
+   },
+   "solution": "STATIONERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trains usually stop at its first part -on paper at any rate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trains usually stop at its first part -on paper at any rate",
+       "at": 0,
+       "note": "the item is writing paper and the like, and the start of its name is a place on a railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "According to the timetable, trains call at the beginning of somewhere.",
+     "walkthrough": "'On paper' looks like 'in theory', but it points to the goods. The first seven letters of the name are where trains stop.",
+     "definitionFit": "It means writing paper, envelopes and other office supplies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
    }
   },
   {
@@ -353,6 +1164,32 @@
    "clue": {
     "text": "Of road, eyes, or galleon",
     "enumeration": "6"
+   },
+   "solution": "SUNKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of road, eyes, or galleon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of road, eyes, or galleon",
+       "at": 0,
+       "note": "one adjective can describe all three: a lane below its banks, a tired face, and a wreck"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The three nouns have nothing in common except the adjective that can go before each of them.",
+     "definitionFit": "A lane worn below its surroundings, hollow eyes and a ship on the seabed can all be described so."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1203,34 @@
    "clue": {
     "text": "What the patient should be",
     "enumeration": "6"
+   },
+   "solution": "NURSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the patient should be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the patient should be",
+       "at": 0,
+       "note": "a patient here is someone ill, and the clue asks what ought to be done for them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who can wait calmly are told how to behave.",
+     "walkthrough": "'The patient' might be people who wait without complaint; here it is someone in a hospital bed.",
+     "definitionFit": "Someone ill in hospital ought to be looked after by the ward staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "patient"
+    }
    }
   },
   {
@@ -379,6 +1244,48 @@
    "clue": {
     "text": "A deserter gets an electrical charge for his share of things",
     "enumeration": "6"
+   },
+   "solution": "RATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his share of things",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "gets means acquires, so one piece picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A deserter",
+       "at": 0,
+       "gives": "RAT",
+       "note": "a rat is someone who abandons a cause or party"
+      },
+      {
+       "words": "an electrical charge",
+       "at": 16,
+       "gives": "ION",
+       "note": "an ion is an atom or group of atoms carrying an electrical charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runaway soldier is given a shock for taking his portion.",
+     "walkthrough": "'Charge' suggests an accusation or a shock; it is the electrically charged particle that is wanted.",
+     "definitionFit": "It is a fixed allowance, as of food in wartime, given to each person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -392,6 +1299,35 @@
    "clue": {
     "text": "He is no pro but many are required to help build him up",
     "enumeration": "6"
+   },
+   "solution": "LAYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is no pro but many are required to help build him up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is no pro but many are required to help build him up",
+       "at": 0,
+       "note": "he has no professional training, and all the letters of 'many' are used in spelling him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amateur needs a lot of supporters to boost his reputation.",
+     "walkthrough": "'Many' is not a crowd: it is the word itself, whose four letters are among the six that make him up.",
+     "definitionFit": "He is a person without professional or specialist knowledge of a subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -405,6 +1341,12 @@
    "clue": {
     "text": "A dean in a way--certainly a hot way — cert one",
     "enumeration": "4"
+   },
+   "solution": "ADEN",
+   "annotationWithheld": {
+    "why": "'A dean in a way--certainly a hot way — cert one': the end is garbled, with stray words 'way — cert' run into 'a hot one', and no page image shows the true text",
+    "clue": "A dean in a way--certainly a hot way — cert one",
+    "answer": "ADEN"
    }
   },
   {
@@ -418,6 +1360,35 @@
    "clue": {
     "text": "Some fifty years ago she was often asked out,",
     "enumeration": "4"
+   },
+   "solution": "MAUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some fifty years ago she was often asked out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some fifty years ago she was often asked out",
+       "at": 0,
+       "note": "think of a parlour song in which a lover begs a girl to come outside to the garden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was popular with suitors in her youth, half a century ago.",
+     "walkthrough": "The puzzle appeared in 1953, so this means Edwardian drawing rooms, where Tennyson's 'Come into the garden' was a favourite song.",
+     "definitionFit": "Tennyson's heroine is invited into the garden in a song that Victorian and Edwardian tenors loved."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "asked"
+    }
    }
   },
   {
@@ -431,6 +1402,46 @@
    "clue": {
     "text": "A clergyman will help an accountant to become exact",
     "enumeration": "8"
+   },
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exact",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will help",
+       "at": 12,
+       "note": "will help means one piece comes to the support of another and stands beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an accountant",
+       "at": 22,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, stretched here to the person who keeps the accounts"
+      },
+      {
+       "words": "A clergyman",
+       "at": 0,
+       "gives": "CURATE",
+       "note": "a curate is a clergyman who assists a parish priest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest lends a hand with the books so that the figures come out right.",
+     "definitionFit": "Something free from error is precise in every detail."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -444,6 +1455,12 @@
    "clue": {
     "text": "Would a sailor be this orders?",
     "enumeration": "4"
+   },
+   "solution": "ABBE",
+   "annotationWithheld": {
+    "why": "'Would a sailor be this orders?': the end of the clue is garbled, 'this orders' is not English, a word seems lost or misread before 'orders', and no page image shows the true text",
+    "clue": "Would a sailor be this orders?",
+    "answer": "ABBE"
    }
   },
   {
@@ -457,6 +1474,35 @@
    "clue": {
     "text": "A vain, vane bird",
     "enumeration": "4"
+   },
+   "solution": "COCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vain, vane bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A vain, vane bird",
+       "at": 0,
+       "note": "the bird struts proudly in the yard and its metal figure turns on a church steeple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited bird is perched up high.",
+     "walkthrough": "'Vain' and 'vane' sound the same, and both suit this bird: it is proverbially proud, and its figure shows the wind's direction.",
+     "definitionFit": "The male fowl is proverbially proud, and its figure tops many a weather vane."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vane"
+    }
    }
   },
   {
@@ -470,6 +1516,41 @@
    "clue": {
     "text": "Read carefully through habit",
     "enumeration": "6"
+   },
+   "solution": "PERUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Read carefully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "through",
+       "at": 15,
+       "gives": "PER",
+       "note": "per is Latin for through, or by means of"
+      },
+      {
+       "words": "habit",
+       "at": 23,
+       "gives": "USE",
+       "note": "use can mean habit or custom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone studies every text closely because they always have.",
+     "walkthrough": "'Through habit' reads as one phrase, 'out of custom'; each word is needed separately.",
+     "definitionFit": "To study a document closely is to go over it with care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
    }
   },
   {
@@ -483,6 +1564,61 @@
    "clue": {
     "text": "Part returns to a composer, married only to his music, of course",
     "enumeration": "8"
+   },
+   "solution": "BACHELOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "married only to his music, of course",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to says one piece is brought up to another and joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a composer",
+       "at": 16,
+       "gives": "BACH",
+       "note": "Johann Sebastian Bach is the German composer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 5,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Part",
+         "at": 0,
+         "gives": "ROLE",
+         "note": "a role is an actor's part"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of a score comes back to a man wholly devoted to his work.",
+     "walkthrough": "'Part' suggests a section of the score, but it is an actor's.",
+     "definitionFit": "A man whose only partner is his work has no wife, so he is single."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Part"
+    }
    }
   }
  ]
