@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -719,10 +720,33 @@
     "enumeration": "6"
    },
    "solution": "ERNEST",
-   "annotationWithheld": {
-    "why": "Who enters ?: ERNEST is an anagram of ENTERS, but the clue as held has no anagram indicator",
-    "clue": "Who enters ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who",
+      "at": 0,
+      "note": "who asks for a person, so a personal name answers it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "enters",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks which person is coming in.",
+     "walkthrough": "The question is its own definition: 'Who' wants a name, and the name is made from the letters of the other word.",
+     "definitionFit": "A man's first name is a reply to the question of which person is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enters"
+    }
    }
   },
   {

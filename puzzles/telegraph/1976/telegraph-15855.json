@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -576,10 +577,39 @@
     "enumeration": "5"
    },
    "solution": "BORAX",
-   "annotationWithheld": {
-    "why": "'Paint softener the artist crated': RA (artist) in BOX, but 'crated' alone must give both the container's letters BOX and the insertion indicator, so one word does two jobs",
-    "clue": "Paint softener the artist crated",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paint softener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "crated",
+       "at": 26,
+       "gives": "BOX",
+       "note": "crated means in a BOX, as goods packed for transport are"
+      },
+      {
+       "words": "artist",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter packs up a product for loosening paint.",
+     "walkthrough": "The artist sits next to 'Paint', but the paint belongs to the definition.",
+     "definitionFit": "It is a white mineral salt used in cleaning and as a softening agent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crated"
+    }
    }
   },
   {

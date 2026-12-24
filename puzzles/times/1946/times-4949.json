@@ -75,7 +75,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -726,10 +727,31 @@
     "enumeration": "6"
    },
    "solution": "TUSSLE",
-   "annotationWithheld": {
-    "why": "Lets us fight: TUSSLE is an anagram of LETS US defined by 'fight', but no word is left to signal the anagram; 'fight' would have to be both indicator and definition",
-    "clue": "Lets us fight",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fight",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lets us",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in charge gives permission for a scrap.",
+     "definitionFit": "Both words mean a scuffle, or to struggle with an opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lets"
+    }
    }
   },
   {
@@ -790,24 +812,17 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 10,
-       "note": "the letters wanted are all to be found in these words, though in another order"
-      }
-     ],
      "parts": [
       {
        "words": "Shops lie",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Stores are buried among mops and soap.",
-     "walkthrough": "'Lie' is part of the fodder, so 'in' is the only hint that the letters of SHOPS LIE are to be rearranged.",
-     "definitionFit": "Waxes and creams rubbed on furniture or shoes make them clean and shiny."
+     "surface": "Stores tell untruths about the household products they sell.",
+     "definitionFit": "They are substances rubbed on shoes, furniture or silver to clean them and make them shine."
     },
     "features": {
      "aptDefinition": false,
@@ -921,41 +936,10 @@
     "enumeration": "4"
    },
    "solution": "SHOO",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Repulsive sound",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 16,
-       "note": "the letters wanted are all to be found in what follows, though in another order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "15",
-       "at": 19,
-       "gives": "SOHO",
-       "note": "the number sends you to the answer at 15 across"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Somebody hears a disgusting noise in a certain place.",
-     "walkthrough": "'Repulsive' is meant literally: it repels, driving things away. 'In' is the only hint that the other answer's letters are to be rearranged.",
-     "definitionFit": "It is the noise people make to repel birds and animals, driving them off."
-    },
-    "features": {
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "Repulsive"
-    }
+   "annotationWithheld": {
+    "why": "Repulsive sound in 15: SHOO is an anagram of SOHO, the answer at 15 across, but no clue word signals the anagram ('in' cannot), and the unsignalled form covers only fodder printed in the clue, not letters taken from another light.",
+    "clue": "Repulsive sound in 15",
+    "answer": "SHOO"
    }
   },
   {

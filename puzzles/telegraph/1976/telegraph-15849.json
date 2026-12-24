@@ -66,7 +66,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -711,10 +712,39 @@
     "enumeration": "5"
    },
    "solution": "STOPS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Spinner aboard comes to a halt' = STOPS, TOP (spinner) inside SS (a ship). 'aboard' is the only word for both the letters SS and the insertion, so it does two jobs.",
-    "clue": "Spinner aboard comes to a halt",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comes to a halt",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 8,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "Spinner",
+       "at": 0,
+       "gives": "TOP",
+       "note": "a top is a toy that spins on its point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow bowler on a ship finishes moving.",
+     "walkthrough": "In cricket a 'spinner' is a bowler who turns the ball; this one is a child's toy.",
+     "definitionFit": "Both say that something ceases moving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spinner"
+    }
    }
   },
   {
