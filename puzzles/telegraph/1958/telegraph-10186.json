@@ -15,8 +15,116 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "HOOD",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "UNDO",
+    "sure": 88,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LINEN",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CONCUSSION",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "POLO",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TAKEN",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ENROUTE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "BALES",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BULLETHOLE",
+    "sure": 90,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SANDY",
+    "sure": 94,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "MACAW",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "CHINA",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "DRACULA",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ESSAY",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ANGEL",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "GREEN",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "HEAP",
+    "sure": 94,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "KILO",
+    "sure": 95,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "BREADFRUIT",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "TENDERSPOT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +137,12 @@
    "clue": {
     "text": "Considerate of course, and to contribute to it",
     "enumeration": "10"
+   },
+   "solution": "THOUGHTFUL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Considerate of course, and to contribute to it'. 'Considerate' defines the model answer, but no reading accounts for 'of course, and to contribute to it', and there is no scan to check the wording.",
+    "clue": "Considerate of course, and to contribute to it",
+    "answer": "THOUGHTFUL"
    }
   },
   {
@@ -42,6 +156,30 @@
    "clue": {
     "text": "Cover for an ill-fated ship",
     "enumeration": "4"
+   },
+   "solution": "HOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover",
+      "at": 0,
+      "meaning": "something pulled over the head, or over a pram or car engine"
+     },
+     {
+      "text": "an ill-fated ship",
+      "at": 10,
+      "meaning": "the British battlecruiser sunk by the Bismarck in 1941 with the loss of nearly all her crew"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is arranging insurance for a vessel that is doomed to sink.",
+     "walkthrough": "'Cover for a ship' suggests marine insurance; cut the clue after 'Cover' and each part means the same word.",
+     "definitionFit": "One sense is a covering for the head; the other is the Royal Navy battlecruiser lost in 1941."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
    }
   },
   {
@@ -55,6 +193,34 @@
    "clue": {
     "text": "Order the reverse",
     "enumeration": "4"
+   },
+   "solution": "UNDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Order the reverse",
+       "at": 0,
+       "note": "take it as a command: the instruction you give when you want something put back as it was"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in charge is calling for the opposite to be done.",
+     "walkthrough": "'Order' suggests a sequence to be turned round, but nothing here is spelt backwards: the whole clue describes a one-word command.",
+     "definitionFit": "As a command it tells someone to cancel what has been done and restore the earlier state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -68,6 +234,48 @@
    "clue": {
     "text": "Raise a demand for silence about nothing",
     "enumeration": "5"
+   },
+   "solution": "HOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a demand for silence",
+       "at": 6,
+       "gives": "HIST",
+       "note": "hist! is an old exclamation calling for quiet"
+      },
+      {
+       "words": "nothing",
+       "at": 33,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls for quiet when there is no noise at all.",
+     "walkthrough": "'Raise a demand' reads as one action, but only 'Raise' is the definition.",
+     "definitionFit": "To raise something, such as a flag or a load, is to lift it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Raise"
+    }
    }
   },
   {
@@ -81,6 +289,41 @@
    "clue": {
     "text": "Could it be made by a faker?",
     "enumeration": "5"
+   },
+   "solution": "FREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could it be made by a faker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could it be made",
+       "at": 0,
+       "note": "asking whether one thing could be made from another suggests rebuilding it from the same parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "faker",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a forger was behind a curious object.",
+     "walkthrough": "The whole clue is also the definition: showmen were known to manufacture their fairground oddities.",
+     "definitionFit": "An oddity shown at a fair might well be the work of a hoaxer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -94,6 +337,35 @@
    "clue": {
     "text": "It is often hung on itself curtailed",
     "enumeration": "5"
+   },
+   "solution": "LINEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is often hung on itself curtailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is often hung on itself curtailed",
+       "at": 0,
+       "note": "curtailed means with the tail cut off: drop the last letter and you have the thing in the garden that washing is pegged to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is draped over a shortened version of itself.",
+     "walkthrough": "'hung' and 'curtailed' suggest curtains, but this hangs out of doors on washing day.",
+     "definitionFit": "Sheets and tablecloths are pegged out to dry on a cord whose name is this word less its last letter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "curtailed"
+    }
    }
   },
   {
@@ -107,6 +379,35 @@
    "clue": {
     "text": "A shock, that may lead one use bad language at heart",
     "enumeration": "10"
+   },
+   "solution": "CONCUSSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shock, that may lead one use bad language at heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shock, that may lead one use bad language at heart",
+       "at": 0,
+       "note": "the word for this shock has a verb meaning 'to swear' as its middle four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty surprise makes someone curse inwardly.",
+     "walkthrough": "'at heart' does not mean secretly: it points to the middle of the word, where CUSS sits. The letters on either side have no clue words of their own.",
+     "definitionFit": "It is the jarring of the brain caused by a violent blow to the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -120,6 +421,60 @@
    "clue": {
     "text": "What gained Communist reverse has its place in fiction",
     "enumeration": "10"
+   },
+   "solution": "WONDERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What gained Communist reverse has its place in fiction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "What gained",
+       "at": 0,
+       "gives": "WON",
+       "note": "something that gained the victory won"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 22,
+         "note": "reverse means turn round, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Communist",
+         "at": 12,
+         "gives": "RED",
+         "note": "a red is a communist, from the colour of the flag"
+        }
+       ]
+      },
+      {
+       "words": "place",
+       "at": 38,
+       "gives": "LAND",
+       "note": "a place can be a country or territory"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The cause of a setback for the Communists turns up in a novel.",
+     "walkthrough": "'place' ends the wordplay and also belongs to the description, 'place in fiction': Lewis Carroll sent Alice there.",
+     "definitionFit": "It is the imaginary country Alice visits in Lewis Carroll's story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -133,6 +488,31 @@
    "clue": {
     "text": "A brave traveller we make game of",
     "enumeration": "4"
+   },
+   "solution": "POLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A brave traveller",
+      "at": 0,
+      "meaning": "Marco, the Venetian who journeyed to China in the thirteenth century"
+     },
+     {
+      "text": "we make game of",
+      "at": 18,
+      "meaning": "the sport played on horseback with mallets, a game that people make of it"
+     }
+    ],
+    "explanation": {
+     "surface": "People are mocking a courageous explorer.",
+     "walkthrough": "'make game of' means to mock, but here 'game' is a real one, played on horseback.",
+     "definitionFit": "Marco was the Venetian explorer of Asia, and the same word names a sport for teams on ponies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -152,6 +532,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WOODPIGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 12,
+       "note": "making one thing out of another means building it afresh from the same materials"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good pie now",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook recommends a certain bird as a tasty pie filling.",
+     "walkthrough": "The recipe is true as well as cryptic, since the bird really is baked in pies.",
+     "definitionFit": "It is a large grey bird common in British fields and woods, and often eaten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -165,6 +580,12 @@
    "clue": {
     "text": "A cake that is not this attention",
     "enumeration": "4"
+   },
+   "solution": "ICED",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A cake that is not this attention'. A word or more seems to be missing before 'attention' (perhaps a verb such as 'attracts', playing on 'not iced' and 'noticed'), and there is no scan to supply it.",
+    "clue": "A cake that is not this attention",
+    "answer": "ICED"
    }
   },
   {
@@ -178,6 +599,34 @@
    "clue": {
     "text": "What has this on is popular",
     "enumeration": "5"
+   },
+   "solution": "TAKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What has this on is popular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What has this on is popular",
+       "at": 0,
+       "note": "put the missing word where 'this' stands: with 'on' after it, the phrase says that something has caught the public's fancy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever is wearing a certain thing is in fashion.",
+     "walkthrough": "'has this on' sounds like wearing something, but 'this' stands for the answer, a verb form that goes with 'has' and 'on'.",
+     "definitionFit": "To take on, in an older informal sense, is to catch the public's fancy, and this is its past participle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -191,6 +640,41 @@
    "clue": {
     "text": "To refrain is to a rating a cause for reproach",
     "enumeration": "7"
+   },
+   "solution": "ABSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To refrain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a rating",
+       "at": 17,
+       "gives": "AB",
+       "note": "a rating is an ordinary seaman, and AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "a cause for reproach",
+       "at": 26,
+       "gives": "STAIN",
+       "note": "a blot on someone's character is something to reproach them for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor thinks it shameful to hold back.",
+     "walkthrough": "A 'rating' here is a naval one, a sailor below officer rank, not a score.",
+     "definitionFit": "To refrain from something, such as drink or voting, is to choose not to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rating"
+    }
    }
   },
   {
@@ -210,6 +694,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENROUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the way out is In",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On the way out is In",
+       "at": 0,
+       "note": "the first three words give the meaning, and the last three say that the letters of 'out' are found inside the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something going out of fashion is, oddly, the latest thing.",
+     "walkthrough": "'On the way out' looks like one phrase for something in decline; stop after 'way'. The letters surrounding 'out' have no clue words of their own.",
+     "definitionFit": "This phrase borrowed from French describes someone in the course of a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -223,6 +736,34 @@
    "clue": {
     "text": "Parcels. mostly of drinks",
     "enumeration": "5"
+   },
+   "solution": "BALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parcels. mostly of drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parcels. mostly of drinks",
+       "at": 0,
+       "note": "the word for these parcels is made up, all but its first letter, of a word for beers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Packages have arrived, and most of them hold something to drink.",
+     "walkthrough": "'mostly' describes the make-up of the word: four of its five letters spell ALES. The first letter has no clue words of its own.",
+     "definitionFit": "They are large bundles of goods such as cotton or hay, tied up for transport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
    }
   },
   {
@@ -242,6 +783,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BULLETHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the marksman aims to put in the beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the marksman aims to put in the beginning",
+       "at": 0,
+       "note": "the opening four letters of the word name the centre of a target, which is where he wants his shot to leave its mark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharpshooter plans what to do at the very start.",
+     "walkthrough": "'the beginning' is not a time: it is the beginning of the answer, BULL, the spot he is trying to hit.",
+     "definitionFit": "A shot that strikes the target leaves this puncture behind it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -261,6 +831,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOTUSEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might be less given to sloth if he came to test our ale instead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "instead",
+       "at": 59,
+       "note": "instead means in place of something, so the letters are put into different places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "test our ale",
+       "at": 46
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lazy fellow is invited to liven himself up by sampling the beer.",
+     "walkthrough": "The whole clue also describes him: in Homer's Odyssey such people live in idle, dreamy contentment on a plant, and beer would be a change of diet.",
+     "definitionFit": "In Greek legend he fed on a plant that made him idle and forgetful of home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "instead"
+    }
    }
   },
   {
@@ -274,6 +880,35 @@
    "clue": {
     "text": "This beach is suitable for children, and central too",
     "enumeration": "5"
+   },
+   "solution": "SANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This beach is suitable for children, and central too",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This beach is suitable for children, and central too",
+       "at": 0,
+       "note": "besides describing a good beach for castles, the clue says that the letters of its own word 'and' stand in the centre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday brochure praises a family beach close to everything.",
+     "walkthrough": "'and central' is meant literally: 'and' is the middle of the word. The letters at each edge have no clue words of their own.",
+     "definitionFit": "Children like a beach with fine grains for building castles, not one of pebbles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -287,6 +922,49 @@
    "clue": {
     "text": "He keeps things to himself, but if able he would be very sad",
     "enumeration": "5"
+   },
+   "solution": "MISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He keeps things to himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but if",
+       "at": 28,
+       "note": "but if sets a condition: the longer word is what you would have if the next piece were added, so take that piece away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he would be very sad",
+       "at": 40,
+       "gives": "MISERABLE",
+       "note": "very sad means wretched or deeply unhappy"
+      },
+      {
+       "words": "able",
+       "at": 35,
+       "gives": "ABLE",
+       "note": "the word itself is the piece to be taken off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secretive man would be unhappy if he were more capable.",
+     "walkthrough": "'keeps things to himself' suggests a man with secrets, but what he keeps is his money.",
+     "definitionFit": "He hoards his money and possessions and will not share them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keeps"
+    }
    }
   },
   {
@@ -300,6 +978,30 @@
    "clue": {
     "text": "Palm the parrot?",
     "enumeration": "5"
+   },
+   "solution": "MACAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Palm",
+      "at": 0,
+      "meaning": "a spiny tropical American tree of this name"
+     },
+     {
+      "text": "the parrot",
+      "at": 5,
+      "meaning": "a large, brightly coloured, long-tailed bird of Central and South America"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged to hide a bird in the hand.",
+     "walkthrough": "'Palm' looks like a verb, to conceal in the hand, but it is a tree.",
+     "definitionFit": "The name belongs both to a tropical American tree and to a large, colourful, long-tailed bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Palm"
+    }
    }
   },
   {
@@ -313,6 +1015,40 @@
    "clue": {
     "text": "Ancient country as a modern",
     "enumeration": "7"
+   },
+   "solution": "ASSYRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 16,
+       "gives": "AS"
+      },
+      {
+       "words": "a modern",
+       "at": 19,
+       "gives": "SYRIA",
+       "note": "carry 'country' over from the start of the clue: a present-day country in the Middle East, capital Damascus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old nation is behaving like an up-to-date one.",
+     "walkthrough": "'a modern' is short for 'a modern country', with the noun understood from the definition.",
+     "definitionFit": "It was an empire of the ancient Near East, centred on Nineveh in what is now Iraq."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "modern"
+    }
    }
   },
   {
@@ -326,6 +1062,12 @@
    "clue": {
     "text": "One school subject pupils to learn",
     "enumeration": "5"
+   },
+   "solution": "LATIN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'One school subject pupils to learn'. 'One school subject' defines the model answer, but the sentence is broken, no wordplay can be found in 'pupils to learn', and there is no scan to show what was printed.",
+    "clue": "One school subject pupils to learn",
+    "answer": "LATIN"
    }
   },
   {
@@ -339,6 +1081,35 @@
    "clue": {
     "text": "One is quite likely to see it in one's cups",
     "enumeration": "5"
+   },
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is quite likely to see it in one's cups",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is quite likely to see it in one's cups",
+       "at": 0,
+       "note": "take the cups as real ones, on a tea table, and think of what they are made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunkard is liable to see things that are not there.",
+     "walkthrough": "'in one's cups' is an old phrase for being drunk, which suggests pink elephants; here the cups are ordinary crockery.",
+     "definitionFit": "Fine teacups are made of this white ceramic, so you see it whenever you look at them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cups"
+    }
    }
   },
   {
@@ -352,6 +1123,35 @@
    "clue": {
     "text": "In his, novel encounters he drew first blood",
     "enumeration": "7"
+   },
+   "solution": "DRACULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In his, novel encounters he drew first blood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In his, novel encounters he drew first blood",
+       "at": 0,
+       "note": "'novel' points to a book, and drawing blood is to be taken literally, with the teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter used surprising tactics and scored the opening hit.",
+     "walkthrough": "'drew first blood' suggests a duel or a boxing match, but he is the vampire count of Bram Stoker's novel of 1897.",
+     "definitionFit": "Bram Stoker's vampire count drinks from the necks of the people he meets in the book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -365,6 +1165,35 @@
    "clue": {
     "text": "Write all of it, but make the last part oral",
     "enumeration": "5"
+   },
+   "solution": "ESSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Write all of it, but make the last part oral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Write all of it, but make the last part oral",
+       "at": 0,
+       "note": "the whole is a piece of written work, while its last three letters are a verb for speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An examiner sets a paper that finishes with a spoken test.",
+     "walkthrough": "'the last part' is the end of the answer, SAY, which is something done by mouth. The first two letters have no clue words of their own.",
+     "definitionFit": "It is a composition that a student is asked to set down on paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -378,6 +1207,47 @@
    "clue": {
     "text": "Declined to be married with an interruption",
     "enumeration": "5"
+   },
+   "solution": "WANED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interruption",
+       "at": 31,
+       "note": "an interruption breaks into something, so one piece is cut open by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be married",
+       "at": 9,
+       "gives": "WED",
+       "note": "to wed is to become husband or wife"
+      },
+      {
+       "words": "an",
+       "at": 28,
+       "gives": "AN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turned down a wedding that was going to be disrupted.",
+     "walkthrough": "'Declined' looks like 'refused', but here it means grew less, as the moon does.",
+     "definitionFit": "Something that declined grew smaller or weaker, like the moon after it is full."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Declined"
+    }
    }
   },
   {
@@ -391,6 +1261,35 @@
    "clue": {
     "text": "He got his wings on a very high plane!",
     "enumeration": "5"
+   },
+   "solution": "ANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He got his wings on a very high plane!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He got his wings on a very high plane!",
+       "at": 0,
+       "note": "'plane' means a level of existence, and the wings are the feathered kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman qualified as a pilot while flying at great altitude.",
+     "walkthrough": "A pilot 'gets his wings' when he qualifies, and 'plane' seems to confirm it; but this plane is a spiritual one, heaven.",
+     "definitionFit": "He is a winged being who lives in heaven, the highest level of existence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plane"
+    }
    }
   },
   {
@@ -404,6 +1303,41 @@
    "clue": {
     "text": "Early portion of a circuit",
     "enumeration": "5"
+   },
+   "solution": "AMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a circuit",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Early",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon, the early part of the day"
+      },
+      {
+       "words": "portion",
+       "at": 6,
+       "gives": "BIT",
+       "note": "a small piece or share of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first stretch of a race track is being described.",
+     "walkthrough": "The clue runs together as one phrase; 'Early' and 'portion' are separate pieces.",
+     "definitionFit": "In its older sense it is the boundary or compass that runs round a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circuit"
+    }
    }
   },
   {
@@ -417,6 +1351,31 @@
    "clue": {
     "text": "It's a shade popular even when there's a hole in it",
     "enumeration": "5"
+   },
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a shade",
+      "at": 0,
+      "meaning": "one of the colours, the one between blue and yellow"
+     },
+     {
+      "text": "popular even when there's a hole in it",
+      "at": 13,
+      "meaning": "the closely mown part of a golf course where the flag stands"
+     }
+    ],
+    "explanation": {
+     "surface": "A lampshade is still well liked although it is damaged.",
+     "walkthrough": "The 'hole' is no damage: it is the one a golfer putts into.",
+     "definitionFit": "It is a colour, and also the smooth turf on a golf course where the hole is cut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hole"
+    }
    }
   },
   {
@@ -430,6 +1389,47 @@
    "clue": {
     "text": "On the border, many find a ridge",
     "enumeration": "5"
+   },
+   "solution": "LEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ridge",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "on marks one piece as attached to another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50, a large number"
+      },
+      {
+       "words": "the border",
+       "at": 3,
+       "gives": "EDGE",
+       "note": "the border is the outer limit or margin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of travellers come across high ground at the frontier.",
+     "definitionFit": "Both words can mean a narrow raised or projecting strip, as of rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -443,6 +1443,31 @@
    "clue": {
     "text": "Amass a mass?",
     "enumeration": "4"
+   },
+   "solution": "HEAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amass",
+      "at": 0,
+      "meaning": "as a verb, to pile things up"
+     },
+     {
+      "text": "a mass",
+      "at": 6,
+      "meaning": "as a noun, a pile of things"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether to gather a crowd.",
+     "walkthrough": "The same five letters are printed twice, once as a verb and once as a noun with its article, and the answer can be either too.",
+     "definitionFit": "As a verb it means to pile up, and as a noun it is the pile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mass"
+    }
    }
   },
   {
@@ -456,6 +1481,12 @@
    "clue": {
     "text": "The flag that is really the end!",
     "enumeration": "4"
+   },
+   "solution": "IRIS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The flag that is really the end!'. 'The flag' defines the model answer (a plant), but nothing found explains 'that is really the end', and there is no scan to check the wording.",
+    "clue": "The flag that is really the end!",
+    "answer": "IRIS"
    }
   },
   {
@@ -469,6 +1500,35 @@
    "clue": {
     "text": "Short weight maybe",
     "enumeration": "4"
+   },
+   "solution": "KILO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short weight maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Short weight maybe",
+       "at": 0,
+       "note": "'Short' means shortened: the name of a metric weight with its second part cut off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper may be cheating his customers on the scales.",
+     "walkthrough": "'Short weight' suggests a swindle at the grocer's, but it is the word for the weight that has been shortened.",
+     "definitionFit": "It is the everyday abbreviation of the metric unit equal to a thousand grams."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -488,6 +1548,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BREADFRUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the South Seas it may help one to loaf without working",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the South Seas it may help one to loaf without working",
+       "at": 0,
+       "note": "'loaf' is a noun here as well as a verb: think of something like it that grows on a tree and needs no baker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tropical island is the perfect place for idling.",
+     "walkthrough": "'to loaf' looks like a verb, to laze about; the other sense is the baker's product, which here is picked off a tree.",
+     "definitionFit": "It is a starchy Pacific tree crop that is eaten much as a baker's product is elsewhere."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loaf"
+    }
    }
   },
   {
@@ -499,8 +1588,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Such a look backward 14 something to cotton on to",
+    "text": "Such a look backward is something to cotton on to",
     "enumeration": "4"
+   },
+   "solution": "LEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 12,
+       "note": "backward means in the opposite direction, so a piece is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something to cotton on to",
+       "at": 24,
+       "gives": "REEL",
+       "note": "sewing thread is wound on to a reel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glance over the shoulder reveals something worth understanding.",
+     "walkthrough": "To 'cotton on to' something is to grasp it, but here the cotton is real thread and needs something to be wound on.",
+     "definitionFit": "It is a sly or lustful kind of look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cotton"
+    }
    }
   },
   {
@@ -520,6 +1646,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TENDERSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point best not touched upon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A point best not touched upon",
+       "at": 0,
+       "note": "'touched' can be meant physically, of a sore place on the body, as well as of a subject in talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone advises leaving a certain topic out of the conversation.",
+     "walkthrough": "The clue works in both senses: a sore place that hurts when pressed, and a subject on which someone is easily upset.",
+     "definitionFit": "It is a sore place on the body, or a subject that someone is sensitive about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "touched"
+    }
    }
   }
  ]
