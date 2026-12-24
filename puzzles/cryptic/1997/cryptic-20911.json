@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 54 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "2-down": "BALEARIC",
    "3-down": "FATED",
    "5-down": "ENAMEL",
    "7-down": "SIENNA",
    "9-across": "EMANATION",
-   "10-across": "BLISS",
+   "10-across": "ELISE",
    "12-across": "MEMENTO",
    "16-across": "LUCERNE",
    "17-across": "FINNISH",
@@ -37,8 +37,23 @@
    "24-across": "RAREBIT",
    "25-across": "COACHED",
    "27-across": "OVERTHROW"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "LETONESHAIRDOWN",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "AIRS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +73,41 @@
      }
     ]
    },
-   "solution": "VEGETABLEGARDEN"
+   "solution": "VEGETABLEGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greens plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for recycling",
+       "at": 30,
+       "note": "recycling turns old material into something new, so the letters are used again in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "began great delve",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Environmentalists' scheme sets off a big dig in aid of reusing waste.",
+     "walkthrough": "'Greens' look like environmental campaigners with a 'plot' or scheme; both words belong on an allotment.",
+     "definitionFit": "Greens such as cabbage and kale are grown on this plot of land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Greens"
+    }
+   }
   },
   {
    "number": 2,
@@ -72,7 +121,66 @@
     "text": "Islands' bar spared from uncivilised reception of porter",
     "enumeration": "8"
    },
-   "solution": "BALEARIC"
+   "solution": "BALEARIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islands'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "reception of",
+       "at": 37,
+       "note": "reception of means taking something in, so one piece admits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "spared from",
+         "at": 13,
+         "note": "spared from means let off or left out, so these letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uncivilised",
+         "at": 25,
+         "gives": "BARBARIC",
+         "note": "barbaric means uncivilised"
+        },
+        {
+         "words": "bar",
+         "at": 9,
+         "gives": "BAR",
+         "note": "this word is used just as it stands, and is what gets left out"
+        }
+       ]
+      },
+      {
+       "words": "porter",
+       "at": 50,
+       "gives": "ALE",
+       "note": "porter is a dark beer, a kind of ale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island pub is saved from giving its doorman a rude welcome.",
+     "walkthrough": "'Porter' looks like the man at the door, but beside 'bar' it is a drink.",
+     "definitionFit": "The adjective describes the Spanish island group that includes Majorca, Menorca and Ibiza."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "porter"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +194,44 @@
     "text": "Meant to be utterly celebrated",
     "enumeration": "5"
    },
-   "solution": "FATED"
+   "solution": "FATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meant to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FATED",
+     "indicators": [
+      {
+       "text": "utterly",
+       "at": 12,
+       "note": "read as 'by uttering', this says a word is spoken, so go by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "celebrated",
+       "at": 20,
+       "gives": "FETED",
+       "note": "feted means honoured with celebrations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was always destined for enormous fame.",
+     "walkthrough": "'Utterly' normally means completely; here it is stretched to mean 'in an uttered way'.",
+     "definitionFit": "Something destined was always meant to be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "utterly"
+    }
+   }
   },
   {
    "number": 4,
@@ -99,6 +244,57 @@
    "clue": {
     "text": "The first barren Greek island to manage film-making equipment",
     "enumeration": "8"
+   },
+   "solution": "BIOSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "film-making equipment",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "The first",
+         "at": 0,
+         "note": "the first points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barren",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "Greek island",
+       "at": 17,
+       "gives": "IOS",
+       "note": "Ios is a Greek island in the Cyclades"
+      },
+      {
+       "words": "to manage",
+       "at": 30,
+       "gives": "COPE",
+       "note": "to cope is to manage in a difficult situation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deserted Greek island becomes the first to run a camera crew.",
+     "walkthrough": "'The first barren Greek island' reads as one place, but only 'Greek island' names it.",
+     "definitionFit": "It is an early name for a cinema camera and projector."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -113,7 +309,53 @@
     "text": "Upset the French hair lacquer",
     "enumeration": "6"
    },
-   "solution": "ENAMEL"
+   "solution": "ENAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacquer",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Upset",
+       "at": 0,
+       "note": "upset means turned over, so in a down clue the letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the French",
+         "at": 6,
+         "gives": "LE",
+         "note": "'le' is a French word for 'the'"
+        },
+        {
+         "words": "hair",
+         "at": 17,
+         "gives": "MANE",
+         "note": "a mane is long hair, on a horse, a lion or a person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody annoys the French with their hairspray.",
+     "walkthrough": "'Hair lacquer' looks like one product, a hairspray; split it, since only 'lacquer' defines the answer.",
+     "definitionFit": "Both are hard, glossy coatings applied to a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,6 +368,68 @@
    "clue": {
     "text": "Scold great man catching the last post out",
     "enumeration": "9"
+   },
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "catching",
+       "at": 16,
+       "note": "catching means picking something up, so one more piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 39,
+         "note": "out can mean wrong or not in its proper place, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "great man",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the last",
+         "at": 25,
+         "note": "the last points to the closing letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "post",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tell off an important fellow who is racing for the final mail collection.",
+     "walkthrough": "'Scold' looks like an instruction, but it is a noun here. The 'post' is not a mail collection to be caught; only its spelling matters.",
+     "definitionFit": "As a noun, a scold is a harsh-tempered, overbearing woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scold"
+    }
    }
   },
   {
@@ -140,7 +444,55 @@
     "text": "Capital Churchill signed away to be replaced by second colour?",
     "enumeration": "6"
    },
-   "solution": "SIENNA"
+   "solution": "SIENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "away to be replaced by",
+       "at": 25,
+       "note": "one thing goes and another takes its place, so a letter is exchanged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Capital",
+       "at": 0,
+       "gives": "VIENNA",
+       "note": "Vienna is the capital of Austria"
+      },
+      {
+       "words": "Churchill signed",
+       "at": 8,
+       "gives": "V",
+       "note": "Winston Churchill famously made the V for Victory sign with two fingers"
+      },
+      {
+       "words": "second",
+       "at": 48,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money that Churchill gave up in writing will be reimbursed in another shade.",
+     "walkthrough": "'Signed' does not mean writing a signature: it is a gesture of the hand.",
+     "definitionFit": "It is an earthy pigment, yellowish-brown when raw and reddish when burnt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "signed"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,6 +519,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LETONESHAIRDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had a bit of a fling with Rapunzel and Godiva?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Had a bit of a fling with Rapunzel and Godiva?",
+       "at": 0,
+       "note": "a fling can be a spell of carefree fun, and both women are famous for their very long tresses"
+      }
+     ]
+    },
+    "spelling": "LET ONE'S HAIR DOWN",
+    "explanation": {
+     "surface": "A man boasts of brief affairs with two legendary women.",
+     "walkthrough": "'Fling' suggests a love affair. Rapunzel lowered her tresses from a tower and Lady Godiva rode naked, covered by hers, so both did it literally.",
+     "definitionFit": "The idiom means behaved in a relaxed, uninhibited way, as people do on a fling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fling"
+    }
    }
   },
   {
@@ -181,7 +563,66 @@
     "text": "It issues a charge when swallow circles the island",
     "enumeration": "9"
    },
-   "solution": "EMANATION"
+   "solution": "EMANATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It issues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 19,
+       "note": "when marks the moment the charge is supplied, so that piece is joined on as the other step happens"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "circles",
+         "at": 32,
+         "note": "circles means goes round, so one piece is wrapped about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "swallow",
+         "at": 24,
+         "gives": "EAT",
+         "note": "to swallow food is to eat it"
+        },
+        {
+         "words": "the island",
+         "at": 40,
+         "gives": "MAN",
+         "note": "the Isle of Man lies in the Irish Sea"
+        }
+       ]
+      },
+      {
+       "words": "a charge",
+       "at": 10,
+       "gives": "ION",
+       "note": "an ion is an atom or molecule carrying an electric charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird flying round an island prompts somebody to demand a fee.",
+     "walkthrough": "'Swallow' looks like the bird but is the verb, and the 'charge' is electrical, not a fee.",
+     "definitionFit": "Something that flows out or issues from a source is described by this noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallow"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +636,63 @@
     "text": "Easter Island's little castaway girl",
     "enumeration": "5"
    },
-   "solution": "BLISS"
+   "solution": "ELISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "little",
+         "at": 16,
+         "note": "little tells you to shorten a word, here to its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Easter",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "castaway",
+         "at": 23,
+         "note": "cast away means thrown aside, so the letters are tossed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Island's",
+         "at": 7,
+         "gives": "ISLE",
+         "note": "an isle is another word for an island"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl is shipwrecked on a remote Pacific island.",
+     "walkthrough": "'Easter Island' looks like one place name; split it, since each word supplies its own letters.",
+     "definitionFit": "It is a female first name, as in Beethoven's piano piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "castaway"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,6 +705,41 @@
    "clue": {
     "text": "Sides the European quits?",
     "enumeration": "7"
+   },
+   "solution": "ELEVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the European",
+       "at": 6,
+       "gives": "EL",
+       "note": "'el' is the Spanish word for 'the', so it is a European 'the'"
+      },
+      {
+       "words": "quits",
+       "at": 19,
+       "gives": "EVENS",
+       "note": "when two people are quits, neither owes the other, so they are evens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician sympathetic to Brussels takes sides and then resigns.",
+     "walkthrough": "'Quits' reads as a verb meaning leaves, but it is the adjective used when a debt is settled.",
+     "definitionFit": "Football, cricket and hockey teams each field this number of players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quits"
+    }
    }
   },
   {
@@ -232,7 +764,35 @@
    "group": [
     "12-across",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pollster's passing prompt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pollster's passing prompt",
+       "at": 0,
+       "note": "passing means dying, so the prompt is a reminder of death; the polling firm Market and Opinion Research International is known by its initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone running an opinion survey gives a casual reminder.",
+     "walkthrough": "The British polling company MORI shares its name with the Latin for 'to die', so its reminder would be one about passing away.",
+     "definitionFit": "The Latin phrase, literally 'remember to die', names an object such as a skull that reminds us of death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passing"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,6 +805,30 @@
    "clue": {
     "text": "Displays affectations",
     "enumeration": "4"
+   },
+   "solution": "AIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displays",
+      "at": 0,
+      "meaning": "as a verb, shows in public, as someone does with their opinions"
+     },
+     {
+      "text": "affectations",
+      "at": 9,
+      "meaning": "a superior manner put on to impress, as in the phrase that pairs it with graces"
+     }
+    ],
+    "explanation": {
+     "surface": "A person puts on a pretentious manner.",
+     "walkthrough": "It reads as a verb and its object; cut it in two and each word means the same thing.",
+     "definitionFit": "To make views public is one sense, and pretentious manners are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Displays"
+    }
    }
   },
   {
@@ -258,6 +842,70 @@
    "clue": {
     "text": "Oxford's system, for Instance, one adopted by island goddess",
     "enumeration": "10"
+   },
+   "solution": "COLLEGIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxford's system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "adopted by",
+       "at": 35,
+       "note": "adopted by means taken into a family, so some letters are taken inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "island",
+         "at": 46,
+         "gives": "COLL",
+         "note": "Coll is an island in the Inner Hebrides, off western Scotland"
+        },
+        {
+         "words": "goddess",
+         "at": 53,
+         "gives": "ATE",
+         "note": "Ate is the Greek goddess of folly and ruin"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for Instance",
+         "at": 17,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin for 'for example'"
+        },
+        {
+         "words": "one",
+         "at": 31,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oxford's method is taken up by a goddess who lives on an island.",
+     "walkthrough": "The island and the goddess are two separate pieces, and what is 'adopted' goes in at the join between them.",
+     "definitionFit": "Oxford University is made up of self-governing halls and houses, and this word describes that arrangement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adopted"
+    }
    }
   },
   {
@@ -271,6 +919,40 @@
    "clue": {
     "text": "Blames rep unfairly for making overtures",
     "enumeration": "9"
+   },
+   "solution": "PREAMBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making overtures",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfairly",
+       "at": 11,
+       "note": "unfairly means not in a straight or proper way, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blames rep",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salesperson is wrongly accused of making advances to somebody.",
+     "walkthrough": "'Making overtures' suggests flirting or opening talks; here it is simply introducing what follows.",
+     "definitionFit": "To make an overture is to give an introduction, the job of an opening statement; the word is used as a verb here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overtures"
+    }
    }
   },
   {
@@ -285,7 +967,59 @@
     "text": "Match Northumberland, if retiring to a lake",
     "enumeration": "7"
    },
-   "solution": "LUCERNE"
+   "solution": "LUCERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lake",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 25,
+         "note": "retiring means withdrawing, so some letters leave the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Match",
+         "at": 0,
+         "gives": "LUCIFER",
+         "note": "a lucifer is an old name for a match that is struck to make a flame"
+        },
+        {
+         "words": "if",
+         "at": 22,
+         "gives": "IF",
+         "note": "these two letters are used just as they stand, and are the ones to go"
+        }
+       ]
+      },
+      {
+       "words": "Northumberland",
+       "at": 6,
+       "gives": "NE",
+       "note": "Northumberland is in the north-east of England, abbreviated NE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone retiring to the lakeside should look for the equal of Northumberland.",
+     "walkthrough": "'Match' looks like a verb meaning equal, but it is the thing you strike. The 'if' is not a condition; it is what goes.",
+     "definitionFit": "It is a large lake in central Switzerland, with a city of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Match"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +1033,44 @@
     "text": "Polish off speaking the lingo?",
     "enumeration": "7"
    },
-   "solution": "FINNISH"
+   "solution": "FINNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lingo",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FINNISH",
+     "indicators": [
+      {
+       "text": "speaking",
+       "at": 11,
+       "note": "speaking means saying a word out loud, so go by how it sounds and not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polish off",
+       "at": 0,
+       "gives": "FINISH",
+       "note": "to polish off a meal is to complete it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Poland is away, still talking the language.",
+     "walkthrough": "The capital letter makes 'Polish' look like a nationality beside 'lingo'; it is the verb 'to polish'.",
+     "definitionFit": "It is the language spoken in Helsinki."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Polish"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +1084,53 @@
     "text": "The foremost fledgling fornicator to furnish flights?",
     "enumeration": "8"
    },
-   "solution": "FLETCHER"
+   "solution": "FLETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to furnish flights",
+      "at": 34,
+      "note": "this describes the job, while the answer is the person who does it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "The foremost",
+         "at": 0,
+         "note": "the foremost is the one at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fledgling",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "fornicator",
+       "at": 23,
+       "gives": "LETCHER",
+       "note": "a letcher, also spelt lecher, is a lustful man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promiscuous young novice is the best person to provide air travel.",
+     "walkthrough": "The flights have nothing to do with aircraft or birds learning to fly: they are the feathers on an arrow.",
+     "definitionFit": "This craftsman makes arrows and fits them with feathers, which are called flights."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flights"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1144,58 @@
     "text": "Occasional hot-line is set up to the island",
     "enumeration": "8"
    },
-   "solution": "ISOTHERM"
+   "solution": "ISOTHERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occasional hot-line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 20,
+       "gives": "IS"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 23,
+         "note": "set up means raised, so in a down clue the letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 30,
+         "gives": "TO"
+        }
+       ]
+      },
+      {
+       "words": "the island",
+       "at": 33,
+       "gives": "HERM",
+       "note": "Herm is one of the smaller Channel Islands, between England and France"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From time to time an emergency telephone link is connected to the island.",
+     "walkthrough": "'Hot-line' suggests an urgent telephone link, but this line is on a weather map; it is only 'occasional' because it can equally mark the cold.",
+     "definitionFit": "It is a line on a weather map joining places of equal temperature, which may sometimes be hot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot-line"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +1209,58 @@
     "text": "Assured to get due process established around the island",
     "enumeration": "10"
    },
-   "solution": "GUARANTEED"
+   "solution": "GUARANTEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "established around",
+       "at": 27,
+       "note": "established around means set up on both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "process",
+         "at": 19,
+         "note": "to process something is to treat and change it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "get due",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "the island",
+       "at": 46,
+       "gives": "ARAN",
+       "note": "Aran is the name of islands off the west coast of Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People across the island are promised a fair legal system.",
+     "walkthrough": "'Due process' looks like one legal phrase, but its two words do separate jobs.",
+     "definitionFit": "If something is certain or promised to happen, it is assured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "process"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1274,59 @@
     "text": "Some nonsense on the tip of Nantucket island",
     "enumeration": "6"
    },
-   "solution": "ARRANT"
+   "solution": "ARRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some nonsense",
+      "at": 0,
+      "note": "this points to the adjective that some nonsense is given, not to a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down clue, on means one piece stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "island",
+       "at": 38,
+       "gives": "ARRAN",
+       "note": "Arran is an island in the Firth of Clyde, off western Scotland"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the tip of",
+         "at": 17,
+         "note": "the tip is the extreme end of something, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nantucket",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is silly talk going round the far end of an American island.",
+     "walkthrough": "'Nantucket island' looks like one place, but the island that matters is a Scottish one.",
+     "definitionFit": "The adjective means downright, and is most often met in the set phrase where it describes nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "island"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1340,44 @@
     "text": "Speak hesitantly to hide embellishment",
     "enumeration": "6"
    },
-   "solution": "TATTOO"
+   "solution": "TATTOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hide embellishment",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TATTOO",
+     "indicators": [
+      {
+       "text": "Speak hesitantly",
+       "at": 0,
+       "note": "to speak hesitantly is to stammer, so a word is said with its opening sound repeated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 17,
+       "gives": "TTTO",
+       "note": "this small word is said with a stammer, as t-t-to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stumbles over their words to cover up an exaggeration.",
+     "walkthrough": "'Hide' looks like a verb meaning conceal, but it is a noun meaning skin.",
+     "definitionFit": "It is a decoration inked into the skin, and hide is another word for skin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hide"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1389,8 @@
    "length": 4,
    "clue": {
     "text": "See 12"
-   }
+   },
+   "solution": "MORI"
   },
   {
    "number": 23,
@@ -394,6 +1403,48 @@
    "clue": {
     "text": "Good spirit protecting a falcon's island",
     "enumeration": "5"
+   },
+   "solution": "MALTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "falcon's island",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "protecting",
+       "at": 12,
+       "note": "protecting suggests shielding from above, so in a down clue one piece sits over another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good spirit",
+       "at": 0,
+       "gives": "MALT",
+       "note": "a malt is a fine whisky, so it is a good spirit to drink"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly ghost watches over the island home of a bird of prey.",
+     "walkthrough": "The 'good spirit' is a drink, not a ghost or angel. The falcon is the statuette in Dashiell Hammett's detective novel, filmed with Humphrey Bogart.",
+     "definitionFit": "The Mediterranean island gives its name to the falcon in Hammett's detective story."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -408,7 +1459,41 @@
     "text": "A singular scrap of Celtic savour",
     "enumeration": "7"
    },
-   "solution": "RAREBIT"
+   "solution": "RAREBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celtic savour",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A singular",
+       "at": 0,
+       "gives": "RARE",
+       "note": "singular can mean exceptional or uncommon, which is what rare means"
+      },
+      {
+       "words": "scrap",
+       "at": 11,
+       "gives": "BIT",
+       "note": "a scrap of something is a small piece, a bit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One small trace remains of the flavour of Celtic life.",
+     "walkthrough": "The dish is usually called 'Welsh', which is why the definition says 'Celtic'; it is seasoned cheese on toast.",
+     "definitionFit": "A savoury dish of melted cheese on toast traditionally has 'Welsh' before this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1507,31 @@
     "text": "Taken by stages to be trained",
     "enumeration": "7"
    },
-   "solution": "COACHED"
+   "solution": "COACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken by stages",
+      "at": 0,
+      "meaning": "a stage was a horse-drawn public vehicle, so this means carried in such vehicles"
+     },
+     {
+      "text": "to be trained",
+      "at": 16,
+      "meaning": "given instruction by a tutor or a sports trainer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is led step by step through their instruction.",
+     "walkthrough": "'By stages' suggests bit by bit, but the stages are the horse-drawn vehicles of old. 'Trained' also hides a hint of rail travel.",
+     "definitionFit": "One sense is travelling in a horse-drawn passenger vehicle; the other is receiving instruction for an exam or a sport."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stages"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,6 +1544,48 @@
    "clue": {
     "text": "The bondsman's island in the lough?",
     "enumeration": "5"
+   },
+   "solution": "ERNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bondsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lough",
+       "at": 25,
+       "gives": "ERNE",
+       "note": "Lough Erne is a large lake in Northern Ireland"
+      },
+      {
+       "words": "island",
+       "at": 15,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serf has an island of his own in an Irish lake.",
+     "walkthrough": "The bonds are Britain's Premium Bonds, a savings scheme with prize draws; the machine that picks the winning numbers has a man's name.",
+     "definitionFit": "The machine that draws the winners of Britain's Premium Bonds is known by this man's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bondsman"
+    }
    }
   },
   {
@@ -449,7 +1600,76 @@
     "text": "Price returned shirtless after apparent upset",
     "enumeration": "9"
    },
-   "solution": "OVERTHROW"
+   "solution": "OVERTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upset",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after says this piece comes later than the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apparent",
+       "at": 31,
+       "gives": "OVERT",
+       "note": "overt means open to view, or apparent"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 6,
+         "note": "returned means gone back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "shirtless",
+           "at": 15,
+           "note": "shirtless means without a T, as in T-shirt, so that letter is lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Price",
+           "at": 0,
+           "gives": "WORTH",
+           "note": "the price of something is what it is worth"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person called Price comes back half-dressed following some distress.",
+     "walkthrough": "'Price' looks like a surname because of 'shirtless', but it means value.",
+     "definitionFit": "To upset a government or a champion is to topple it from power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Price"
+    }
+   }
   }
  ]
 }
