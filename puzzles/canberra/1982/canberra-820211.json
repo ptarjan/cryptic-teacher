@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 56 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
+  "printed": {
+   "1-down": "SLAY",
+   "4-down": "SILVERPLATE",
+   "5-across": "SAMSON",
+   "7-down": "SLANDER",
+   "9-across": "AFTERALL",
+   "11-across": "CHINLESSWONDER",
+   "17-across": "ROMAN",
+   "20-down": "DENDRON",
+   "21-down": "BUSHIDO",
+   "23-down": "ANTE"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "NEUTRALITY",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "HENRYJAMES",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "EPSOM",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "GLOVE",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "MOWDOWN",
+    "sure": 94,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SANCHO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +79,57 @@
    "clue": {
     "text": "Soars freely around the gas-main",
     "enumeration": "8"
+   },
+   "solution": "SARGASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "main",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around means surrounding, so one piece has another set within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "freely",
+         "at": 6,
+         "note": "freely means without restraint, so the letters may take up any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soars",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "gas",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird or balloon glides above an underground fuel pipe.",
+     "walkthrough": "'Gas-main' looks like one pipe; split it at the hyphen, and 'main' is the old poetic word for the sea.",
+     "definitionFit": "The main is the open ocean, and this is the weedy stretch of the North Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -43,7 +144,46 @@
     "text": "Finish, say, about fifty",
     "enumeration": "4"
    },
-   "solution": "SLAY"
+   "solution": "SLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "say",
+       "at": 8
+      },
+      {
+       "words": "fifty",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests stopping at a total of roughly fifty.",
+     "walkthrough": "'Say, about fifty' reads as a rough estimate, but 'say' supplies its own letters and 'about' is not 'roughly'.",
+     "definitionFit": "To finish someone, or finish them off, is to kill them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,6 +196,41 @@
    "clue": {
     "text": "They engage renegade and revolutionaries",
     "enumeration": "7"
+   },
+   "solution": "RATCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They engage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "renegade",
+       "at": 12,
+       "gives": "RAT",
+       "note": "a rat is someone who deserts his side"
+      },
+      {
+       "words": "revolutionaries",
+       "at": 25,
+       "gives": "CHES",
+       "note": "Che Guevara was a revolutionary, so more than one of them would be Ches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group takes on a traitor and some rebels.",
+     "walkthrough": "'Engage' suggests hiring or fighting, but this is machinery: toothed parts engage when they lock together.",
+     "definitionFit": "These are toothed bars or wheels whose teeth catch on a pawl, which is how machine parts engage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engage"
+    }
    }
   },
   {
@@ -69,6 +244,65 @@
    "clue": {
     "text": "What is formed initially from a considered reduction of New York, Manhattan",
     "enumeration": "7"
+   },
+   "solution": "ACRONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is formed initially from a considered reduction of New York, Manhattan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "formed initially from",
+       "at": 8,
+       "note": "formed initially from means made out of initials, so each word gives only its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "words": "considered",
+       "at": 32
+      },
+      {
+       "words": "reduction",
+       "at": 43
+      },
+      {
+       "words": "of",
+       "at": 53
+      },
+      {
+       "words": "New",
+       "at": 56
+      },
+      {
+       "words": "York",
+       "at": 60
+      },
+      {
+       "words": "Manhattan",
+       "at": 66
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Planners think carefully about making part of New York smaller.",
+     "walkthrough": "The whole clue is also the definition: a word formed from initials is exactly what the clue asks for and what it makes.",
+     "definitionFit": "Such a word is made from the initials of a longer phrase, as NATO is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -89,7 +323,46 @@
      }
     ]
    },
-   "solution": "SILVERPLATE"
+   "solution": "SILVERPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a suitable dish",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going into",
+       "at": 19,
+       "note": "ingredients going into something are combined to make it, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liver-pale",
+       "at": 0
+      },
+      {
+       "words": "pounds",
+       "at": 12,
+       "gives": "ST",
+       "note": "ST is the abbreviation for stone, a British weight of fourteen pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several pounds of pallid offal are put in a proper serving dish.",
+     "walkthrough": "'Pounds' suggests L or LB, but here it is the British stone, fourteen pounds, used for body weight. The indicator is a loose one.",
+     "definitionFit": "Tableware coated with a precious metal is fit for serving food at a smart table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +376,41 @@
     "text": "Browne's performing as champion Hebrew",
     "enumeration": "6"
    },
-   "solution": "SAMSON"
+   "solution": "SAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "champion Hebrew",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Browne's",
+       "at": 0,
+       "gives": "SAMS",
+       "note": "Sam Browne gave his name to the officer's belt with a shoulder strap, so his first name with the possessive s"
+      },
+      {
+       "words": "performing",
+       "at": 9,
+       "gives": "ON",
+       "note": "an actor who is performing is on, that is, on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor called Browne plays a Jewish hero on stage.",
+     "walkthrough": "General Sir Sam Browne was a British army officer in India; the belt that carries his name is the clue to his first name.",
+     "definitionFit": "He was the strong man of the Book of Judges, who fought the Philistines for Israel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Browne's"
+    }
+   }
   },
   {
    "number": 6,
@@ -116,6 +423,53 @@
    "clue": {
     "text": "Flower of the female; no men are raising it",
     "enumeration": "7"
+   },
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raising it",
+       "at": 33,
+       "note": "in a down answer, raising a thing sends it up the grid, so the run is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "of",
+         "at": 7,
+         "note": "of means belonging to, so the letters belong to the words that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the female; no men are",
+         "at": 10,
+         "gives": "ENOMENA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's plant is being grown without any help from males.",
+     "walkthrough": "'Raising' suggests growing a plant, but in a down clue it sends letters up the grid.",
+     "definitionFit": "It is a garden plant of the buttercup family, also called the windflower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raising"
+    }
    }
   },
   {
@@ -130,7 +484,46 @@
     "text": "Headless Manxman not for speech?",
     "enumeration": "7"
    },
-   "solution": "SLANDER"
+   "solution": "SLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not for speech",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Headless",
+       "at": 0,
+       "note": "headless means lacking its head, so the first letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manxman",
+       "at": 9,
+       "gives": "ISLANDER",
+       "note": "a Manxman comes from the Isle of Man, in the Irish Sea, so he lives on an island"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decapitated man from the Isle of Man is unable to talk.",
+     "walkthrough": "A man with no head cannot speak, but 'not for speech' describes something that ought not to be said.",
+     "definitionFit": "It is spoken defamation, which the law says should not be uttered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Headless"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,6 +536,35 @@
    "clue": {
     "text": "A state of Switzerland",
     "enumeration": "10"
+   },
+   "solution": "NEUTRALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A state of Switzerland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A state of Switzerland",
+       "at": 0,
+       "note": "state here is a condition, the one this country is famous for keeping in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the regions that make up Switzerland is wanted.",
+     "walkthrough": "'State' suggests a canton such as Uri or Vaud, but it means a condition: the country's policy of staying out of wars.",
+     "definitionFit": "Switzerland is famous for taking no side in wars, a condition it has long maintained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -163,7 +585,35 @@
      }
     ]
    },
-   "solution": "AFTERALL"
+   "solution": "AFTERALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subsequent prelude to mitigation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subsequent prelude to mitigation",
+       "at": 0,
+       "note": "think of the phrase that opens many an excuse, and whose first word means later than"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes later, yet serves as an introduction to a plea for leniency.",
+     "walkthrough": "A prelude comes first, so a 'subsequent' one sounds like a contradiction; the phrase begins with a word for later, yet it introduces the excuse.",
+     "definitionFit": "People making excuses often start with these words, as in 'he is only a boy'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Subsequent"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,6 +632,67 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEJAVU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recollection",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "part",
+       "at": 25,
+       "note": "to part things is to separate them, so a piece comes between the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the Obscure",
+         "at": 5,
+         "note": "obscure means unclear or muddled, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jude",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "five",
+         "at": 20,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers Thomas Hardy's last novel as a serial in five episodes.",
+     "walkthrough": "'Part' looks like a noun, an instalment of the Hardy novel, but it is a verb here: 'a five' part the muddled letters.",
+     "definitionFit": "It is the feeling of remembering something that is in fact happening for the first time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -193,7 +704,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "He might 1 down the 20 across, 23 swith 22!",
+    "text": "He might 1 down the 20 across, 23's with 22!",
     "enumeration": "8,6",
     "separators": [
      {
@@ -202,7 +713,34 @@
      }
     ]
    },
-   "solution": "CHINLESSWONDER"
+   "solution": "CHINLESSWONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might 1 down the 20 across, 23's with 22!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He might 1 down the 20 across, 23's with 22",
+       "at": 0,
+       "note": "put the other answers in place of the numbers and picture the upper-class twit who would talk to those girls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man may do something drastic to a group, using an unusual weapon.",
+     "walkthrough": "With the numbers filled in, he might 'slay the debutantes with jawbone of an ass': the weapon is his own foolish chatter, at society girls making their first appearance.",
+     "definitionFit": "This is British slang for a foolish, weak-willed upper-class man, just the sort to bore girls at a society ball."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,6 +759,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SILVERFOXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We save their skins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 39,
+       "note": "possibly suggests one arrangement among several, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lives for sex",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rescuers claim to keep people alive in return for sexual favours.",
+     "walkthrough": "Saving someone's skin usually means rescuing them; here the animals are killed and only the pelt is kept.",
+     "definitionFit": "Fur traders keep the pelts of these animals, so their skins are saved, though the animals are not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skins"
+    }
    }
   },
   {
@@ -232,7 +805,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Writer's loyalties",
+    "text": "Writer's royalties",
     "enumeration": "5,5",
     "separators": [
      {
@@ -240,6 +813,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HENRYJAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0,
+      "meaning": "the American-born novelist of The Portrait of a Lady"
+     },
+     {
+      "text": "royalties",
+      "at": 9,
+      "meaning": "royal persons, here two names borne by kings of England"
+     }
+    ],
+    "explanation": {
+     "surface": "An author receives payments from the sales of books.",
+     "walkthrough": "An author's royalties are normally payments; here they are royal people, two kings' names side by side.",
+     "definitionFit": "It is the name of an American-born novelist, and each half is the name of English kings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "royalties"
+    }
    }
   },
   {
@@ -253,6 +851,31 @@
    "clue": {
     "text": "Cathartic course?",
     "enumeration": "5"
+   },
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cathartic",
+      "at": 0,
+      "meaning": "a purgative, here the salts named after a Surrey spa town"
+     },
+     {
+      "text": "course",
+      "at": 10,
+      "meaning": "a racecourse, here the English one where the Derby is run"
+     }
+    ],
+    "explanation": {
+     "surface": "A programme of study or therapy offers emotional release.",
+     "walkthrough": "'Course' suggests lessons or treatment, but horses run on this one. The Surrey town's salts, magnesium sulphate, were a well-known laxative.",
+     "definitionFit": "The town gave its name both to a laxative salt and to the track that stages the Derby."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -266,6 +889,53 @@
    "clue": {
     "text": "Forlorn excuses provide record upheaval",
     "enumeration": "5"
+   },
+   "solution": "ENROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "record",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upheaval",
+       "at": 31,
+       "note": "an upheaval is a turning over, so the run is read the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "provide",
+         "at": 16,
+         "note": "to provide is to supply, so the words supply the letters from within themselves"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Forlorn excuses",
+         "at": 0,
+         "gives": "LORNE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pitiful explanations bring about a historic amount of disruption.",
+     "walkthrough": "'Record upheaval' reads as one phrase, with 'record' an adjective; separate them, and 'record' is a verb.",
+     "definitionFit": "To put a name down on a list or register is to write it in officially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -279,6 +949,34 @@
    "clue": {
     "text": "Jowl is to cheek as hand is to -?",
     "enumeration": "5"
+   },
+   "solution": "GLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jowl is to cheek as hand is to -?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jowl is to cheek as hand is to -",
+       "at": 0,
+       "note": "each pair comes from a set phrase for closeness, so find the partner of 'hand' in the matching phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz question about anatomy asks for the missing part of the body.",
+     "walkthrough": "Anatomy suggests 'arm' or 'wrist', but the link is idiom: 'cheek by jowl' means close together, and 'hand in ...' means the same.",
+     "definitionFit": "'Cheek by jowl' and 'hand in' this item of clothing are both idioms for closeness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -293,7 +991,31 @@
     "text": "Nose and ear hirer",
     "enumeration": "5"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nose",
+      "at": 0,
+      "meaning": "a type of nose with a high bridge"
+     },
+     {
+      "text": "ear hirer",
+      "at": 9,
+      "meaning": "someone addressed by Mark Antony in Shakespeare's Julius Caesar, who was asked to lend his ears"
+     }
+    ],
+    "explanation": {
+     "surface": "A shop rents out parts of the face.",
+     "walkthrough": "The second half recalls Mark Antony's speech in Julius Caesar, 'Friends, ... countrymen, lend me your ears': the citizen has ears to let.",
+     "definitionFit": "It describes a high-bridged nose, and names the citizen whom Mark Antony asked for the loan of his ears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hirer"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,6 +1034,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do not cut across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do not cut across",
+       "at": 0,
+       "note": "if the cutting is not to go across, think of the other direction in a crossword grid, and of cutting grass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice tells walkers to keep off a short cut.",
+     "walkthrough": "It looks like a warning against taking a short cut, but it tells you which way to cut: the other way from across.",
+     "definitionFit": "If you must not cut across, cut the other way, as a scythe or machine gun does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -325,6 +1076,12 @@
    "clue": {
     "text": "The lion of the Stone Age!",
     "enumeration": "7"
+   },
+   "solution": "NEOLITH",
+   "annotationWithheld": {
+    "why": "The lion of the Stone Age! (7): NEOLITH is an anagram of 'The lion' with 'of the Stone Age' defining it, but no word of the clue as held signals the anagram",
+    "clue": "The lion of the Stone Age!",
+    "answer": "NEOLITH"
    }
   },
   {
@@ -338,6 +1095,42 @@
    "clue": {
     "text": "Piped up first time",
     "enumeration": "5"
+   },
+   "solution": "DEBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first time",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "up can mean turned to face the other way, so the word is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Piped",
+       "at": 0,
+       "gives": "TUBED",
+       "note": "carried in pipes is carried in tubes, so tubed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spoke out on the very first occasion.",
+     "walkthrough": "'Piped up' looks like one phrase meaning spoke out; take 'up' away from it, and 'piped' is about pipes.",
+     "definitionFit": "A performer's first appearance in public is the first time on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Piped"
+    }
    }
   },
   {
@@ -352,7 +1145,42 @@
     "text": "Some of the dead end Rontgen discovered in nerve-cells",
     "enumeration": "7"
    },
-   "solution": "DENDRON"
+   "solution": "DENDRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discovered in nerve-cells",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of",
+       "at": 0,
+       "note": "Some of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dead end Rontgen",
+       "at": 12,
+       "gives": "DENDRON",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The discoverer of X-rays found blind alleys in the nervous system.",
+     "walkthrough": "Wilhelm Röntgen discovered X-rays, so 'discovered' seems to belong to him; it really begins the definition.",
+     "definitionFit": "It is a branching projection of a neuron, so it is found in nerve tissue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discovered"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1194,41 @@
     "text": "Code of the Nipponese outback. Do I make this clear?",
     "enumeration": "7"
    },
-   "solution": "RUSHIDO"
+   "solution": "BUSHIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Code of the Nipponese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outback",
+       "at": 22,
+       "gives": "BUSH",
+       "note": "the outback is the wild inland country of Australia, also called the bush"
+      },
+      {
+       "words": "Do I make this clear?",
+       "at": 31,
+       "gives": "IDO",
+       "note": "a setter sure of being understood would answer this question with a two-word yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains a secret Japanese cipher used in remote Australia.",
+     "walkthrough": "The question is not a definition or an aside: its confident reply supplies the last three letters.",
+     "definitionFit": "This is the samurai's code of honour, so it is a Japanese set of rules, not a cipher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Code"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1239,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "S used one to enforce a Jew's ban on oafs",
+    "text": "5 used one to enforce a Jew's ban on oafs",
     "enumeration": "7,2,2,3",
     "separators": [
      {
@@ -393,6 +1255,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JAWBONEOFANASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "5 used one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to enforce",
+       "at": 11,
+       "note": "to enforce is to impose by force, so the letters are forced into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Jew's ban on oafs",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses authority to impose a Jewish prohibition on louts.",
+     "walkthrough": "The '5' is the answer at 5 across. In the Book of Judges he killed a thousand Philistines with this unlikely weapon.",
+     "definitionFit": "The strong man at 5 across wielded this animal bone against the Philistines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enforce"
+    }
    }
   },
   {
@@ -407,7 +1303,40 @@
     "text": "A stake in Albanian territory",
     "enumeration": "4"
    },
-   "solution": "ANTE"
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says the letters are to be found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Albanian territory",
+       "at": 11,
+       "gives": "ANTE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a financial interest in land in the Balkans.",
+     "definitionFit": "In poker it is the sum each player puts in before the deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stake"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,6 +1349,50 @@
    "clue": {
     "text": "Lacking vision, places my work in charge",
     "enumeration": "6"
+   },
+   "solution": "MYOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking vision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "places",
+       "at": 16,
+       "note": "places means puts in position, so the pieces are set down side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 23
+      },
+      {
+       "words": "work",
+       "at": 26,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "in charge",
+       "at": 31,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short-sighted boss puts what I do under someone's control.",
+     "definitionFit": "Someone short-sighted cannot see far, in the eye or in planning ahead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
    }
   },
   {
@@ -433,6 +1406,70 @@
    "clue": {
     "text": "Old Queen; one gaining weight without effort",
     "enumeration": "8"
+   },
+   "solution": "EXERTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "effort",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as old does in 'old boyfriend'"
+      },
+      {
+       "words": "Queen",
+       "at": 4,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gaining",
+         "at": 15,
+         "note": "gaining means acquiring, so one piece takes in another"
+        },
+        {
+         "text": "without",
+         "at": 30,
+         "note": "without has its old sense of outside, so one piece stands on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weight",
+         "at": 23,
+         "gives": "TON",
+         "note": "a ton is a unit of weight"
+        },
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch grows fatter with no trouble at all.",
+     "walkthrough": "'Without effort' looks like one phrase meaning easily; split it, and 'without' means outside, the opposite of 'within'.",
+     "definitionFit": "Both words mean hard work, physical or mental."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -446,6 +1483,31 @@
    "clue": {
     "text": "Panza with strings attached",
     "enumeration": "6"
+   },
+   "solution": "SANCHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Panza",
+      "at": 0,
+      "meaning": "the squire who rides with Don Quixote in Cervantes's novel"
+     },
+     {
+      "text": "with strings attached",
+      "at": 6,
+      "meaning": "describes a West African instrument, a kind of simple guitar"
+     }
+    ],
+    "explanation": {
+     "surface": "Don Quixote's squire comes with conditions, or perhaps as a puppet.",
+     "walkthrough": "'With strings attached' usually means subject to conditions, but these strings are played: the same word names a guitar-like African instrument.",
+     "definitionFit": "It is the first name of Don Quixote's squire, and also a West African stringed instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
    }
   },
   {
@@ -465,6 +1527,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "USINGONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking advantage of a",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "re fined",
+       "at": 22,
+       "gives": "U",
+       "note": "U is the old British label for upper-class, so refined, speech and manners"
+      },
+      {
+       "words": "sin",
+       "at": 31
+      },
+      {
+       "words": "that has departed",
+       "at": 35,
+       "gives": "GONE",
+       "note": "someone who has departed has left, so is gone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exploits a polished vice that is no longer around.",
+     "walkthrough": "The definition runs on to the little word 'a', which accounts for the second word of the answer. 'Refined' has been split in two by the printing.",
+     "definitionFit": "To take advantage of a thing is to employ it, and 'a' stands for a single item."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "departed"
+    }
    }
   }
  ]

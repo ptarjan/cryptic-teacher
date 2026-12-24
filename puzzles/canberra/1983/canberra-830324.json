@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BROGUE",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "NIGHT",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "UNDERSTUDY",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "STATER",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "REST",
+    "sure": 94,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "AVAST",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,58 @@
    "clue": {
     "text": "Girl is given a gun about now — new pattern",
     "enumeration": "7"
+   },
+   "solution": "BRONWEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gun",
+       "at": 16,
+       "gives": "BREN",
+       "note": "a Bren is a British light machine gun of the Second World War"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new pattern",
+         "at": 32,
+         "note": "a new pattern is a fresh arrangement, so the letters are set in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "now",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman receives a firearm at roughly this moment, in the latest design.",
+     "walkthrough": "'About now' reads as a rough time and 'new pattern' as the model of the gun; separate 'about' from 'now' and each phrase becomes an instruction.",
+     "definitionFit": "It is a woman's first name, of Welsh origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -40,8 +130,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pat's peculiarity, going on fool?",
+    "text": "Pat's peculiarity, going on foot?",
     "enumeration": "6"
+   },
+   "solution": "BROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat's peculiarity",
+      "at": 0,
+      "meaning": "Pat is a stock name for an Irishman, and the peculiarity is the way he speaks"
+     },
+     {
+      "text": "going on foot?",
+      "at": 19,
+      "meaning": "a stout leather shoe, which goes on the foot"
+     }
+    ],
+    "explanation": {
+     "surface": "An Irishman has an odd habit of walking everywhere.",
+     "walkthrough": "'Going on foot' suggests walking, but what goes on a foot is a shoe. 'Pat', short for Patrick, is an old nickname for an Irishman.",
+     "definitionFit": "One sense is an Irish accent, the other is a sturdy shoe with a punched pattern."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -55,6 +170,41 @@
    "clue": {
     "text": "Nymphs love studies",
     "enumeration": "6"
+   },
+   "solution": "OREADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nymphs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 7,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as the figure 0"
+      },
+      {
+       "words": "studies",
+       "at": 12,
+       "gives": "READS",
+       "note": "someone who studies a subject at university reads it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beautiful young spirits are fond of learning.",
+     "walkthrough": "'Love' looks like the verb of the sentence and 'studies' like its object; both have changed their part of speech.",
+     "definitionFit": "In Greek myth these were the spirits of the mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -74,6 +224,67 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WATERMELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 6,
+       "gives": "WATER",
+       "note": "water is the plainest of drinks"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 41,
+         "note": "the head of 'Maiden' is its first letter, M"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Maiden",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distributed round",
+         "at": 17,
+         "note": "things distributed round are scattered about, so the letters are spread into new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Noel",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Noel handed out juice in a Berkshire town.",
+     "walkthrough": "'Fruit drink' looks like one thing, such as squash, but only 'fruit' is the definition. Maidenhead is a town in Berkshire, England, split here into 'maiden' and 'head'.",
+     "definitionFit": "It is a large, juicy green one with red flesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maidenhead"
+    }
    }
   },
   {
@@ -87,6 +298,35 @@
    "clue": {
     "text": "The sort of thing that leads to retirement?",
     "enumeration": "5"
+   },
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of thing that leads to retirement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of thing that leads to retirement?",
+       "at": 0,
+       "note": "retiring here is going to bed, not giving up work, so ask what makes people do that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes a worker give up a job for good.",
+     "walkthrough": "'Retirement' suggests a pension and the end of a career, but to retire is also to go to bed.",
+     "definitionFit": "The coming of darkness is what sends people off to bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -98,8 +338,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Drawback about vessel de signed for fish",
+    "text": "Drawback about vessel designed for fish",
     "enumeration": "7"
+   },
+   "solution": "GURNARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back tells you to read a piece from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Draw",
+         "at": 0,
+         "gives": "DRAG",
+         "note": "to draw something along is to drag it"
+        }
+       ]
+      },
+      {
+       "words": "vessel",
+       "at": 15,
+       "gives": "URN",
+       "note": "an urn is a vase or a large container for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a snag with a boat built for catching fish.",
+     "walkthrough": "'Drawback' looks like a snag, but cut it into 'draw' and 'back' and it is a verb with an instruction. The vessel is a pot, not a trawler.",
+     "definitionFit": "It is a bottom-living sea creature with an armoured head and spiny fins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drawback"
+    }
    }
   },
   {
@@ -113,6 +407,40 @@
    "clue": {
     "text": "Soldier has a snug dram in the break",
     "enumeration": "9"
+   },
+   "solution": "GUARDSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in the break",
+       "at": 24,
+       "note": "a break leaves things in pieces, so the letters are broken up and put together again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a snug dram",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man enjoys a cosy tot of whisky while off duty.",
+     "walkthrough": "The 'break' looks like time off duty with a drink. The word is used of a member of one of the British monarch's household regiments.",
+     "definitionFit": "A member of a regiment such as the Coldstream or the Grenadiers serves in the army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -126,6 +454,48 @@
    "clue": {
     "text": "Defeat habit? Nothing in it!",
     "enumeration": "4"
+   },
+   "solution": "ROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 22,
+       "note": "in it tells you one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "habit",
+       "at": 7,
+       "gives": "RUT",
+       "note": "a rut is a dull, fixed routine"
+      },
+      {
+       "words": "Nothing",
+       "at": 14,
+       "gives": "O",
+       "note": "nothing is zero, written as the figure 0"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beating an addiction is easy.",
+     "walkthrough": "'Defeat habit' reads like advice to give something up, and 'nothing in it' like a claim that this is simple; taken literally, the last phrase is an instruction.",
+     "definitionFit": "It is a crushing loss that sends an army fleeing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -145,6 +515,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very well",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The whole",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all means the whole of something"
+      },
+      {
+       "words": "side",
+       "at": 10,
+       "gives": "RIGHT",
+       "note": "right is one of the two sides, the other being left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every member of the team looks healthy.",
+     "walkthrough": "'Side' suggests a sports team and 'very well' its good health, but 'very well' is what you say when you agree to something.",
+     "definitionFit": "Both are things you say when agreeing, sometimes a little reluctantly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -164,6 +569,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DAYGIRLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scholars",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean out of order or wrong, so the letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lady rigs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noblewoman kits out some learned people.",
+     "walkthrough": "'Rigs out' looks like a verb meaning 'fits with clothes', but only 'out' gives an instruction. 'Scholars' here is the old word for schoolchildren.",
+     "definitionFit": "They are pupils who attend a boarding school but go home each evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rigs"
+    }
    }
   },
   {
@@ -177,6 +616,12 @@
    "clue": {
     "text": "Public write concerning Tuesday opening",
     "enumeration": "5"
+   },
+   "solution": "OVERT",
+   "annotationWithheld": {
+    "why": "'Public write concerning Tuesday opening' as held: OVER (concerning) + T (Tuesday opening) gives OVERT, public, but 'write' has no job and looks like a misread word; no scan exists to read it from",
+    "clue": "Public write concerning Tuesday opening",
+    "answer": "OVERT"
    }
   },
   {
@@ -190,6 +635,51 @@
    "clue": {
     "text": "Guard made new friend by degrees",
     "enumeration": "9"
+   },
+   "solution": "GRADUALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by degrees",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "made new",
+         "at": 6,
+         "note": "something made new is refashioned, so the letters are put in a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Guard",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "friend",
+       "at": 15,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentry slowly got to know somebody he liked.",
+     "walkthrough": "'Made new friend' reads as one phrase about companionship, but 'made new' belongs to the guard and 'friend' stands alone.",
+     "definitionFit": "Something done by degrees happens little by little, one small step at a time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -203,6 +693,31 @@
    "clue": {
     "text": "Don't learn enough from an actor?",
     "enumeration": "10"
+   },
+   "solution": "UNDERSTUDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't learn enough",
+      "at": 0,
+      "meaning": "to put too little work into one's lessons, read as a made-up verb"
+     },
+     {
+      "text": "an actor",
+      "at": 24,
+      "meaning": "a performer who learns a part in order to stand in for the star"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is warned that a performer makes a poor teacher.",
+     "walkthrough": "The first half splits the word into 'under' and 'study', as if it were a verb like 'underachieve'; the second is the everyday theatrical sense.",
+     "definitionFit": "Too little schoolwork is a playful reading of its two parts, and the theatre's stand-in performer is the usual one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "learn"
+    }
    }
   },
   {
@@ -216,6 +731,41 @@
    "clue": {
     "text": "Girl making notes",
     "enumeration": "4"
+   },
+   "solution": "MIMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "notes",
+       "at": 12,
+       "gives": "MI",
+       "note": "mi is the third note of the sol-fa scale"
+      },
+      {
+       "words": "notes",
+       "at": 12,
+       "gives": "MI",
+       "note": "the plural calls for more than one, and here the same note comes again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman jots things down.",
+     "walkthrough": "The notes are sung, not written. The name is well known from the heroine of Puccini's La Boheme.",
+     "definitionFit": "It is a female first name, borne by the seamstress in Puccini's La Boheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -235,6 +785,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GREENHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "green can mean fresh, as of newly cut timber or an inexperienced person"
+      },
+      {
+       "words": "spirit",
+       "at": 6,
+       "gives": "HEART",
+       "note": "heart can mean spirit or courage, as in 'take heart'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new alcoholic drink is distilled from timber.",
+     "walkthrough": "'Spirit made from wood' suggests wood alcohol, but the spirit is courage. The tree grows in Guyana, and its hard timber is used for docks and fishing rods.",
+     "definitionFit": "It is a tough South American timber, once a favourite for fishing rods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -254,6 +839,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EARLMARSHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer of state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "production",
+         "at": 26,
+         "note": "a production is something put together, so the letters are assembled afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lear",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "arrange",
+       "at": 40,
+       "gives": "MARSHAL",
+       "note": "to marshal people or facts is to arrange them in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government official must organise a staging of Shakespeare's tragedy.",
+     "walkthrough": "The 'Lear production' suggests a theatre. The post is a real one in England: its holder, the Duke of Norfolk, organises coronations and state funerals.",
+     "definitionFit": "It is one of England's Great Officers of State, responsible for coronations and other ceremonies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   },
   {
@@ -267,6 +897,58 @@
    "clue": {
     "text": "Painter uses odd term about trade-mark",
     "enumeration": "9"
+   },
+   "solution": "REMBRANDT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 13,
+         "note": "odd means strange or irregular, so the letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "term",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "trade-mark",
+       "at": 28,
+       "gives": "BRAND",
+       "note": "a brand is the mark a maker puts on goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist speaks strangely when discussing a company logo.",
+     "walkthrough": "'About' looks like 'concerning', as if the artist were discussing the trade-mark, but it is an instruction about position.",
+     "definitionFit": "He was the Dutch master of the seventeenth century who made The Night Watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -278,8 +960,65 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tears up late scraps to make a breathing-hole",
+    "text": "Tears up lace scraps to make a breathing-hole",
     "enumeration": "8"
+   },
+   "solution": "SPIRACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breathing-hole",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down answer, up means a piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tears",
+         "at": 0,
+         "gives": "RIPS",
+         "note": "to tear cloth is to rip it"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scraps",
+         "at": 14,
+         "note": "scraps are torn fragments, so the letters are in bits to be pieced together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lace",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shreds bits of delicate fabric so as to let in air.",
+     "walkthrough": "'Tears up' looks like one verb, but 'up' is a separate instruction, which works because the answer runs down the grid.",
+     "definitionFit": "It is the opening through which an insect or a whale takes in air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -293,6 +1032,53 @@
    "clue": {
     "text": "Retain stock after quiet start",
     "enumeration": "8"
+   },
+   "solution": "PRESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after tells you which piece comes later in the answer"
+      },
+      {
+       "text": "start",
+       "at": 25,
+       "note": "start marks the piece that opens the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 19,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "words": "stock",
+       "at": 7,
+       "gives": "RESERVE",
+       "note": "a reserve is a stock kept for later use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop keeps its goods when trade is slow at first.",
+     "walkthrough": "'Retain stock' looks like a shopkeeper's decision, but 'retain' alone is the definition and 'stock' is a noun that stands apart from it.",
+     "definitionFit": "To keep something in being, or keep it safe, is to hold on to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -306,6 +1092,57 @@
    "clue": {
     "text": "Something done by scholars gets the cane, possibly",
     "enumeration": "11"
+   },
+   "solution": "PERFORMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by",
+       "at": 15,
+       "gives": "PER",
+       "note": "per means by, as in 'per post'"
+      },
+      {
+       "words": "scholars",
+       "at": 18,
+       "gives": "FORM",
+       "note": "a form is a class of pupils in a British school"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 42,
+         "note": "possibly suggests one of several arrangements, so the letters may be ordered differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cane",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils have misbehaved and may be beaten for it.",
+     "walkthrough": "'Something done by scholars' looks like a single phrase, but the definition stops at 'done'. 'Scholars' is an old word for schoolchildren, hence a class of them.",
+     "definitionFit": "The carrying out of a task or duty is a thing accomplished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cane"
+    }
    }
   },
   {
@@ -317,8 +1154,41 @@
    },
    "length": 6,
    "clue": {
-    "text": "Recordings on a tape in elude music",
+    "text": "Recordings on a tape include music",
     "enumeration": "6"
+   },
+   "solution": "SONATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "include",
+       "at": 21,
+       "note": "include means contain, so look inside the words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Recordings on a tape",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What has been taped has some tunes among it.",
+     "definitionFit": "It is a type of composition, usually for a solo instrument, such as Beethoven's Moonlight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "include"
+    }
    }
   },
   {
@@ -332,6 +1202,30 @@
    "clue": {
     "text": "Old coin, someone asserts",
     "enumeration": "6"
+   },
+   "solution": "STATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old coin",
+      "at": 0,
+      "meaning": "a piece of gold or silver money used in ancient Greece"
+     },
+     {
+      "text": "someone asserts",
+      "at": 10,
+      "meaning": "a person who declares something to be so"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody claims that a piece of money is an antique.",
+     "walkthrough": "The second half is a loose way of saying 'someone who asserts'.",
+     "definitionFit": "One sense is ancient Greek money, the other is a person who says a thing is true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "asserts"
+    }
    }
   },
   {
@@ -345,6 +1239,30 @@
    "clue": {
     "text": "Means to stop playing with the others?",
     "enumeration": "4"
+   },
+   "solution": "REST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means to stop playing",
+      "at": 0,
+      "meaning": "in written music, a sign telling the player to be silent for a time"
+     },
+     {
+      "text": "the others",
+      "at": 27,
+      "meaning": "everyone or everything left over"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants a way out of a game with the other children.",
+     "walkthrough": "'Playing' suggests children at a game, but it is a musician who stops, and only for as long as the sign on the score says.",
+     "definitionFit": "One sense is a silence marked in a musical score, the other is the remainder of a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
    }
   },
   {
@@ -364,6 +1282,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TRENCHCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The major assumed it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in tells you one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 44,
+       "gives": "TRENT",
+       "note": "the Trent is a river in the English Midlands"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 35,
+         "note": "upset means knocked over or disturbed, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coach",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer believed that a bus had overturned in the water.",
+     "walkthrough": "'Assumed' looks like 'supposed', but it also means 'put on', as one puts on clothing. The garment takes its name from the First World War, when army officers wore it.",
+     "definitionFit": "To assume can be to don, and this belted raincoat is what an army officer might have donned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "assumed"
+    }
    }
   },
   {
@@ -377,6 +1348,43 @@
    "clue": {
     "text": "Poet heard rumour",
     "enumeration": "5"
+   },
+   "solution": "NOYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NOYES",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 5,
+       "note": "heard means a word is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rumour",
+       "at": 11,
+       "gives": "NOISE",
+       "note": "noise is an old word for rumour, as in 'to noise it abroad'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse caught some gossip.",
+     "walkthrough": "'Heard' looks like the poet's action, but it is an instruction. Alfred, the English writer in question, is best known for 'The Highwayman'.",
+     "definitionFit": "Alfred of that name wrote 'The Highwayman', a favourite in English schoolrooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -390,6 +1398,53 @@
    "clue": {
     "text": "Goods are fresh, up to a point",
     "enumeration": "4"
+   },
+   "solution": "WARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "in a down answer, up means a piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fresh",
+         "at": 10,
+         "gives": "RAW",
+         "note": "raw can mean fresh, as in uncooked food or new recruits"
+        }
+       ]
+      },
+      {
+       "words": "point",
+       "at": 25,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What the shop sells is not quite as new as it might be.",
+     "walkthrough": "'Up to a point' reads as 'partly', but 'up' is an instruction about the down answer, and the point is on a compass.",
+     "definitionFit": "It means articles made for sale, as in 'glassware' or 'hardware'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -403,6 +1458,43 @@
    "clue": {
     "text": "Of course clay and nitre mix!",
     "enumeration": "9"
+   },
+   "solution": "CERTAINLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mix",
+       "at": 25,
+       "note": "to mix things is to stir them together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clay",
+       "at": 10
+      },
+      {
+       "words": "nitre",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, two substances from the ground can be blended.",
+     "definitionFit": "Both are ways of saying yes without any doubt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mix"
+    }
    }
   },
   {
@@ -416,6 +1508,34 @@
    "clue": {
     "text": "Stop on deck",
     "enumeration": "5"
+   },
+   "solution": "AVAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop on deck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stop on deck",
+       "at": 0,
+       "note": "the order a sailor would shout to bring work to a halt, not an instruction to remain on the ship's deck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stay up in the open air on a ship.",
+     "walkthrough": "'Stop' looks like 'stay', and 'on deck' like the place to stay. Instead 'on deck' says where the order is heard: it is a sailor's word.",
+     "definitionFit": "It is the nautical command to cease what you are doing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -429,6 +1549,42 @@
    "clue": {
     "text": "Woman, 21, gets top place",
     "enumeration": "7"
+   },
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top place",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      },
+      {
+       "words": "21",
+       "at": 7,
+       "gives": "REST",
+       "note": "the number sends you to the answer at 21 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who has just come of age wins first prize.",
+     "walkthrough": "The number looks like the woman's age, but it is a cross-reference to another clue in the grid. 'Top place' sounds like winning; take it literally.",
+     "definitionFit": "The highest mountain on Earth is literally the place at the top."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "21"
+    }
    }
   },
   {
@@ -440,7 +1596,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Firm has just made a fore cast",
+    "text": "Firm has just made a forecast",
     "enumeration": "3,4",
     "separators": [
      {
@@ -448,6 +1604,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forecast",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "SET",
+       "note": "something set has become firm, as jelly or concrete does"
+      },
+      {
+       "words": "just",
+       "at": 9,
+       "gives": "FAIR",
+       "note": "just can mean fair, as in a just decision"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company has recently predicted how business will go.",
+     "walkthrough": "'Firm' looks like a company and 'just' like 'recently', but both are adjectives here. The phrase is printed on the dial of a barometer.",
+     "definitionFit": "It is the reading on a barometer that predicts settled good weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
    }
   }
  ]
