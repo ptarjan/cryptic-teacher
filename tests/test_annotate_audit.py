@@ -329,6 +329,19 @@ with tempfile.TemporaryDirectory() as d:
     st = a._new_state()
     a._advance(st, f, 0, "annotate")
     check(round(a._finish(st, {}, ())["wall_min"], 2), 8.0, "wall time skips the idle gap before a resume")
+    # A run that had gone idle and gets a new order hours later was not working in between, whatever
+    # the order says; one that waited for its own background task was.
+    idle = json.dumps({"type": "cost-state"}) + "\n"
+    for told, want in (("The check refused your fill.", 8.0), ("<task-notification>done", 483.0)):
+        with open(f, "w") as fh:
+            fh.write(rec("2026-11-22T22:00:00Z", "user", message={"role": "user", "content": a.BAG_PREFIX + " x: a-1."}))
+            fh.write(asst("2026-11-22T22:05:00Z", "m1") + idle)
+            fh.write(rec("2026-11-23T06:00:00Z", "queue-operation", operation="enqueue", content=told))
+            fh.write(rec("2026-11-23T06:00:00.3Z", "user", message={"role": "user", "content": told}))
+            fh.write(asst("2026-11-23T06:03:00Z", "m2"))
+        st = a._new_state()
+        a._advance(st, f, 0, "annotate")
+        check(round(a._finish(st, {}, ())["wall_min"], 2), want, f"idle gap before {told[:20]!r}")
 for text, want in ((stop, True), ("This session holds several puzzles; for each one:\n[a-1] " + stop, True),
                    ("[a-1] " + stop, True), ("The note said: " + stop, False)):
     check(a._is_resume({"type": "queue-operation", "content": text}), want, f"a resume notice is known by its lead: {text[:40]!r}")

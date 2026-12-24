@@ -526,6 +526,17 @@ def _is_resume(rec):
         and RESUME_LEAD.match(text_of(c)) is not None
 
 
+def _is_new_order(rec):
+    """A message from outside the run. The first one after the CLI went idle resumes the session
+    (a check's refusal, hours later), so the gap before it is not work; a finished background
+    task's notice is the run's own, and the wait for it is."""
+    if rec.get("type") not in ("queue-operation", "user"):
+        return False
+    c = rec.get("content") if rec["type"] == "queue-operation" else (rec.get("message") or {}).get("content")
+    said = text_of(c).strip()
+    return bool(said) and not said.startswith("<task-notification")
+
+
 def _advance(st, path, offset, kind):
     """Parse the complete records of `path` from byte `offset` into the resumable state `st`;
     returns the new offset (a half-written last line is left for the next run)."""
@@ -551,17 +562,18 @@ def _advance(st, path, offset, kind):
             if rec.get("timestamp"):
                 st["t1"] = rec["timestamp"]
                 st["t0"] = st["t0"] or st["t1"]
+                resumed = _is_resume(rec) or (st.get("done") and _is_new_order(rec))
                 st["done"] = False      # any dated record after the CLI's idle marker: work went on
                 # active time: gaps between consecutive records, minus the idle gap that ends
-                # at a resume after an outside stop (a stop may sit hours before --resume)
+                # at a resume (a stopped or finished run may sit hours before --resume)
                 now = parse_ts(rec["timestamp"])
                 prev = st.get("t_prev")
-                if prev is not None and not _is_resume(rec) and now > prev:
+                if prev is not None and not resumed and now > prev:
                     gap = (now - prev).total_seconds()
                     st["active_s"] += gap
                     if st.get("t_check"):
                         st["active_after_check_s"] += gap
-                if prev is None or now > prev or _is_resume(rec):
+                if prev is None or now > prev or resumed:
                     st["t_prev"] = now
             if rec.get("type") == "cost-state":
                 # The CLI writes this undated record each time the run goes idle, and the run's
@@ -742,7 +754,7 @@ def bag_reports(out):
 _CACHE_DIR = pathlib.Path(os.environ.get("CT_MTIME_CACHE_DIR") or pathlib.Path.home() / ".cache" / "ct-mtime")
 _SESSION_CACHE_FILE = _CACHE_DIR / "audit-sessions.pickle"
 _LOCK_FILE = _CACHE_DIR / "annotate_audit.lock"
-_CACHE_VERSION = 6
+_CACHE_VERSION = 7
 KEEP_CACHE_DAYS = 10
 _SESSION_CACHE = {}     # (path, kind) -> (mtime, packed entry), or the unpacked {"ino", "size", "offset", "mtime", "state"}
 _cache_loaded = False
