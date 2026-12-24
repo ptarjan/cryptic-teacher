@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 24-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "MOSCOW",
    "1-down": "MYCROFT",
@@ -45,8 +45,18 @@
    "28-across": "VIRAGO",
    "29-across": "EXTENDED",
    "30-across": "SESTET"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "IRON",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,42 @@
     "text": "Doctors subdue the spirit in Russia",
     "enumeration": "6"
    },
-   "solution": "MOSCOW"
+   "solution": "MOSCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Russia",
+      "at": 26,
+      "note": "the clue gives only where the answer is to be found, leaving 'a city' unsaid"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctors",
+       "at": 0,
+       "gives": "MOS",
+       "note": "an MO is a medical officer, so more than one gives MOs"
+      },
+      {
+       "words": "subdue the spirit",
+       "at": 8,
+       "gives": "COW",
+       "note": "to cow someone is to break their spirit by intimidation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medical men in Russia are crushing somebody's will.",
+     "walkthrough": "'The spirit in Russia' sounds like vodka or national character; the spirit belongs with 'subdue', leaving only the last two words to define.",
+     "definitionFit": "The answer is a place found there, the capital city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +119,32 @@
     "text": "Sherlock's brother",
     "enumeration": "7"
    },
-   "solution": "MYCROFT"
+   "solution": "MYCROFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sherlock's brother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sherlock's brother",
+       "at": 0,
+       "note": "a plain question of knowledge: the elder Holmes brother in Conan Doyle's stories"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here. The brother works for the British government and appears in 'The Greek Interpreter'.",
+     "definitionFit": "He is the elder and, says the detective, the cleverer of the Holmes siblings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +158,40 @@
     "text": "Yankee fellow for a politician",
     "enumeration": "9"
    },
-   "solution": "STATESMAN"
+   "solution": "STATESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a politician",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yankee",
+       "at": 0,
+       "gives": "STATES",
+       "note": "Yankee means American, so of the States"
+      },
+      {
+       "words": "fellow",
+       "at": 7,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American makes a good companion for someone in parliament.",
+     "definitionFit": "It is a respectful name for an experienced political leader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +205,42 @@
     "text": "Work periods in Covent Garden",
     "enumeration": "6"
    },
-   "solution": "OPERAS"
+   "solution": "OPERAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Covent Garden",
+      "at": 13,
+      "note": "the clue says only where these are found, leaving the things themselves unsaid"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "periods",
+       "at": 5,
+       "gives": "ERAS",
+       "note": "eras are long periods of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does shifts at a London market.",
+     "walkthrough": "Covent Garden is the London district that is home to the Royal Opera House, and once held a fruit and vegetable market.",
+     "definitionFit": "They are the stage works put on at the Royal Opera House there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "periods"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +254,41 @@
     "text": "Discover a cape in the river",
     "enumeration": "8"
    },
-   "solution": "FINDHORN"
+   "solution": "FINDHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Discover",
+       "at": 0,
+       "gives": "FIND",
+       "note": "to discover something is to find it"
+      },
+      {
+       "words": "a cape",
+       "at": 9,
+       "gives": "HORN",
+       "note": "the Horn is the headland at the southern tip of South America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody pulls a cloak out of the water.",
+     "walkthrough": "The Findhorn flows through the north-east of Scotland to the Moray Firth.",
+     "definitionFit": "This is a Scottish waterway, known for its salmon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cape"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,6 +301,30 @@
    "clue": {
     "text": "The club for one who presses",
     "enumeration": "4"
+   },
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The club",
+      "at": 0,
+      "meaning": "a golf club with a metal head"
+     },
+     {
+      "text": "for one who presses",
+      "at": 9,
+      "meaning": "a tool for someone pressing clothes"
+     }
+    ],
+    "explanation": {
+     "surface": "There is a society for people who are pushy.",
+     "walkthrough": "'Club' suggests a society with members; it is one from the golf bag, and the pressing is done to laundry.",
+     "definitionFit": "One is a metal-headed golf club, the other the appliance used to smooth clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -143,7 +339,45 @@
     "text": "Gave a show, I see, to be instructive",
     "enumeration": "8"
    },
-   "solution": "DIDACTIC"
+   "solution": "DIDACTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instructive",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gave a show",
+       "at": 0,
+       "gives": "DIDACT",
+       "note": "someone who gave a show did act"
+      },
+      {
+       "words": "I",
+       "at": 13
+      },
+      {
+       "words": "see",
+       "at": 15,
+       "gives": "C",
+       "note": "see is how the letter C is said"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performance was put on for its educational value.",
+     "walkthrough": "'I see' looks like a passing remark, but it is two separate letters.",
+     "definitionFit": "Both describe something meant to teach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +397,40 @@
      }
     ]
    },
-   "solution": "ONICE"
+   "solution": "ONICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept in readiness",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as O"
+      },
+      {
+       "words": "pleasant",
+       "at": 8,
+       "gives": "NICE",
+       "note": "pleasant means nice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only disagreeable things are held in store.",
+     "definitionFit": "Something held in reserve, like champagne chilling in a bucket, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +444,49 @@
     "text": "Agree about the engagement -get knotted",
     "enumeration": "7"
    },
-   "solution": "NODATED"
+   "solution": "NODATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knotted",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agree",
+       "at": 0,
+       "gives": "NOD",
+       "note": "to nod is to show agreement"
+      },
+      {
+       "words": "the engagement",
+       "at": 12,
+       "gives": "DATE",
+       "note": "an engagement is a date, an arranged meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say yes to the wedding plans and tie the knot.",
+     "walkthrough": "'Get knotted' is a rude British way of saying 'go away'; here 'knotted' is meant literally. The answer is a rare word.",
+     "definitionFit": "The rare word comes from Latin 'nodus', a knot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,6 +499,54 @@
    "clue": {
     "text": "Spiritless sea-bird we hear",
     "enumeration": "6"
+   },
+   "solution": "CRAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiritless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "C",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 20,
+         "note": "what we hear is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 11,
+         "gives": "SEA",
+         "note": "the word for the ocean is said the same way as a single letter's name"
+        }
+       ]
+      },
+      {
+       "words": "bird",
+       "at": 15,
+       "gives": "RAVEN",
+       "note": "a raven is a large black member of the crow family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cry of a listless gull reaches us.",
+     "walkthrough": "'Sea-bird' suggests a gull or a tern, but the hyphen is a trap: only 'sea' is heard, and the bird is a land one.",
+     "definitionFit": "Someone with no spirit in this sense lacks courage: cowardly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea-bird"
+    }
    }
   },
   {
@@ -204,7 +561,54 @@
     "text": "Section of the orchestra would, we hear, turn to the left",
     "enumeration": "8"
    },
-   "solution": "WOODWIND"
+   "solution": "WOODWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Section of the orchestra",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "WOOD",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 32,
+         "note": "what we hear is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "would",
+         "at": 25,
+         "gives": "WOULD",
+         "note": "this verb is said exactly like the word for timber"
+        }
+       ]
+      },
+      {
+       "words": "turn to the left",
+       "at": 41,
+       "gives": "WIND",
+       "note": "to wind is to turn or twist, and to the left is one way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the players are rumoured to be willing to swivel round in their seats.",
+     "walkthrough": "To wind is to turn in either direction, so 'to the left' is there mainly for the picture.",
+     "definitionFit": "Flutes, oboes, clarinets and bassoons form this group of players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +622,45 @@
     "text": "Singularly discreet part of the science of government",
     "enumeration": "7"
    },
-   "solution": "POLITIC"
+   "solution": "POLITIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singularly discreet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 20,
+       "note": "part of something is less than the whole, so a letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the science of government",
+       "at": 28,
+       "gives": "POLITICS",
+       "note": "politics is the art or science of governing"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One branch of the study of ruling is remarkably tactful.",
+     "walkthrough": "'Singularly' fits twice over: it means 'remarkably', and it also suggests taking the last letter off a word that ends like a plural.",
+     "definitionFit": "Someone described this way is prudent and tactful, careful about what they say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singularly"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +674,31 @@
     "text": "Surgeon on call",
     "enumeration": "8"
    },
-   "solution": "OPERATOR"
+   "solution": "OPERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surgeon",
+      "at": 0,
+      "meaning": "someone who performs operations in a theatre"
+     },
+     {
+      "text": "on call",
+      "at": 8,
+      "meaning": "someone at work on telephone calls, at the switchboard"
+     }
+    ],
+    "explanation": {
+     "surface": "A hospital doctor is waiting to be summoned at any hour.",
+     "walkthrough": "'On call' looks like a doctor's duty rota, but the calls are the ones a telephone exchange connects.",
+     "definitionFit": "One sense performs surgery, and the other connects people by telephone at a switchboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +712,33 @@
     "text": "\" Come thou goddess fair and free, in heaven — Euphrosyne' (Milton)",
     "enumeration": "6"
    },
-   "solution": "YCLEPT"
+   "solution": "YCLEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come thou goddess fair and free, in heaven — Euphrosyne' (Milton)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Come thou goddess fair and free, in heaven — Euphrosyne' (Milton)",
+       "at": 2,
+       "note": "a line of verse with one word missing where the dash stands: an old word saying what the goddess is known as"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet calls on one of the three Graces to join him.",
+     "walkthrough": "The lines come from Milton's poem 'L'Allegro'. The dash marks the missing word, an archaic past participle.",
+     "definitionFit": "The missing word is an archaic way of saying 'named', as the goddess is by the gods."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -259,6 +751,71 @@
    "clue": {
     "text": "Stage directions upset Tess about Anne losing her head",
     "enumeration": "7"
+   },
+   "solution": "SENNETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage directions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 17,
+         "note": "something upset is knocked over and disordered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tess",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing her head",
+         "at": 39,
+         "note": "the head of a word is its first letter, which is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anne",
+         "at": 34
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress is distressed by the script, in which Anne Boleyn is beheaded.",
+     "walkthrough": "'Upset Tess about Anne' reads as one worried friend, but 'about' says where the letters go.",
+     "definitionFit": "In Elizabethan plays these called for a trumpet call to mark an entrance or exit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -272,6 +829,35 @@
    "clue": {
     "text": "It looks like my book",
     "enumeration": "4"
+   },
+   "solution": "TOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO ME",
+     "parts": [
+      {
+       "words": "It looks like my",
+       "at": 0,
+       "note": "what is my own belongs to the speaker, and the letters look like two short words pointing to that person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks they have found a volume they own.",
+     "walkthrough": "'It looks like' is about appearance on the page: put a space in the answer and it points to the speaker, as 'my' does.",
+     "definitionFit": "This is a volume, especially a large and heavy one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looks"
+    }
    }
   },
   {
@@ -286,7 +872,53 @@
     "text": "A brisk-sounding gangster for sustenance",
     "enumeration": "10"
    },
-   "solution": "LIVELIHOOD"
+   "solution": "LIVELIHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sustenance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "LIVELI",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 8,
+         "note": "sounding means a word is taken by ear, so its spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brisk",
+         "at": 2,
+         "gives": "LIVELY",
+         "note": "brisk means lively, full of energy"
+        }
+       ]
+      },
+      {
+       "words": "gangster",
+       "at": 17,
+       "gives": "HOOD",
+       "note": "hood is American slang, short for hoodlum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mobster with an energetic voice is after some food.",
+     "definitionFit": "Both words can mean the means of living, what a person earns to support themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sustenance"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +932,47 @@
     "text": "Attentive domestic follows the old boy",
     "enumeration": "9"
    },
-   "solution": "OBSERVANT"
+   "solution": "OBSERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attentive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 19,
+       "note": "follows means comes after, so one piece is placed later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old boy",
+       "at": 27,
+       "gives": "OB",
+       "note": "OB is short for old boy, a former pupil of a school"
+      },
+      {
+       "words": "domestic",
+       "at": 10,
+       "gives": "SERVANT",
+       "note": "a domestic is a household servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dutiful maid trails after her elderly master.",
+     "definitionFit": "Both describe someone who is quick to notice things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "domestic"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +986,39 @@
     "text": "A slug in the progress report",
     "enumeration": "8"
    },
-   "solution": "BULLETIN"
+   "solution": "BULLETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the progress report",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "slug",
+       "at": 2,
+       "gives": "BULLET",
+       "note": "a slug is a bullet, or a lump of metal fired from a gun"
+      },
+      {
+       "words": "in",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slimy garden pest has got into the paperwork.",
+     "walkthrough": "'Slug' suggests the garden pest, but this one is fired from a gun.",
+     "definitionFit": "It is a short official statement of news, such as one on a patient's condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slug"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1032,35 @@
     "text": "Mechanised soldiers from Rome",
     "enumeration": "10"
    },
-   "solution": "CENTURIONS"
+   "solution": "CENTURIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mechanised soldiers from Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mechanised soldiers from Rome",
+       "at": 0,
+       "note": "the name of ancient army officers was also given to a British tank, so these fighters can come with engines and tracks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The modern Italian army goes to war in armoured vehicles.",
+     "walkthrough": "The Centurion was a British battle tank introduced in 1945, which is where 'Mechanised' comes in.",
+     "definitionFit": "They were officers commanding companies in the ancient legions, and the name was reused for British tanks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mechanised"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,10 +1071,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Red automobile belonging tome",
+    "text": "Red automobile belonging to me",
     "enumeration": "7"
    },
-   "solution": "CARMINE"
+   "solution": "CARMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "automobile",
+       "at": 4,
+       "gives": "CAR",
+       "note": "an automobile is a car"
+      },
+      {
+       "words": "belonging to me",
+       "at": 15,
+       "gives": "MINE",
+       "note": "what belongs to me is mine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker owns a scarlet vehicle.",
+     "definitionFit": "It is a deep crimson shade, originally made from cochineal insects."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -355,6 +1119,45 @@
    "clue": {
     "text": "River may rise out of control",
     "enumeration": "4"
+   },
+   "solution": "ISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 6,
+       "note": "may allows that the letters could be put another way"
+      },
+      {
+       "text": "out of control",
+       "at": 15,
+       "note": "something out of control has lost its order, so the letters run wild"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rise",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Floods threaten as the water level climbs.",
+     "walkthrough": "'Rise' looks like what the water does, but it is only there for its letters. The Iser, or Jizera, is a Czech tributary of the Elbe.",
+     "definitionFit": "This is a waterway in Bohemia, a tributary of the Elbe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -368,6 +1171,41 @@
    "clue": {
     "text": "Censure the left in sympathy",
     "enumeration": "7"
+   },
+   "solution": "RAPPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sympathy",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Censure",
+       "at": 0,
+       "gives": "RAP",
+       "note": "to rap someone is to criticise them sharply"
+      },
+      {
+       "words": "the left",
+       "at": 8,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Socialists are to be condemned, though in a kindly way.",
+     "walkthrough": "'The left' looks political, but it is the nautical side.",
+     "definitionFit": "Each can mean a close understanding between people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -382,7 +1220,39 @@
     "text": "Ask in the French quickly",
     "enumeration": "6"
    },
-   "solution": "INVITE"
+   "solution": "INVITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ask",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 4
+      },
+      {
+       "words": "the French quickly",
+       "at": 7,
+       "gives": "VITE",
+       "note": "vite is the French word for quickly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put a question in a foreign language without delay.",
+     "walkthrough": "'The French' so often gives LE or LA, but here it runs on into 'quickly'.",
+     "definitionFit": "To ask someone to a party is to request that they come."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1266,48 @@
     "text": "See through regulation about a doctor",
     "enumeration": "6"
    },
-   "solution": "RUMBLE"
+   "solution": "RUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See through",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regulation",
+       "at": 12,
+       "gives": "RULE",
+       "note": "a regulation is a rule"
+      },
+      {
+       "words": "a doctor",
+       "at": 29,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Transparent rules have been drawn up concerning a medic.",
+     "walkthrough": "'See through' reads like 'transparent', but it is a verb: to see through a trick or a trickster.",
+     "definitionFit": "In British slang, this is to detect what someone is really up to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 24,
@@ -410,7 +1321,47 @@
     "text": "Food includes the point intended",
     "enumeration": "5"
    },
-   "solution": "MEANT"
+   "solution": "MEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intended",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 5,
+       "note": "includes means contains, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "MEAT",
+       "note": "meat is a kind of food"
+      },
+      {
+       "words": "the point",
+       "at": 14,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What is on the menu makes the message the host had in mind.",
+     "definitionFit": "Each is a past form for having something in mind as a purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1381,40 @@
      }
     ]
    },
-   "solution": "ETONCROP"
+   "solution": "ETONCROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hairstyle",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "supplied",
+       "at": 10,
+       "note": "read as 'in a supple way', this says the letters are bent into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Port once",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour town used to be where people got their hair done.",
+     "walkthrough": "'Supplied' looks like 'provided', but it can be read as the adverb of 'supple'. The cut was a fashion of the 1920s.",
+     "definitionFit": "It was a short, boyish women's cut of the 1920s, named after the English public school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1428,30 @@
     "text": "Information to doctor",
     "enumeration": "4"
    },
-   "solution": "DOPE"
+   "solution": "DOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Information",
+      "at": 0,
+      "meaning": "inside news, in slang"
+     },
+     {
+      "text": "to doctor",
+      "at": 12,
+      "meaning": "to tamper with something, or to drug it"
+     }
+    ],
+    "explanation": {
+     "surface": "News is being passed on to a physician.",
+     "walkthrough": "'Doctor' looks like the person being told, but it is a verb.",
+     "definitionFit": "One is slang for inside news; the other is to drug a person or a racehorse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1471,33 @@
      }
     ]
    },
-   "solution": "INACTION"
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how like an angel \" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "how like an angel \" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with its opening words missing: they say when, or in what respect, man resembles an angel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Prince of Denmark compares somebody to a heavenly being.",
+     "walkthrough": "The words are from Hamlet's speech beginning 'What a piece of work is a man'; the solver supplies what comes just before 'how like an angel'.",
+     "definitionFit": "These two words come directly before the quoted ones in the speech praising mankind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1511,48 @@
     "text": "Scold artist in a Spanish town",
     "enumeration": "6"
    },
-   "solution": "VIRAGO"
+   "solution": "VIRAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Spanish town",
+       "at": 16,
+       "gives": "VIGO",
+       "note": "Vigo is a port in Galicia, in the north-west of Spain"
+      },
+      {
+       "words": "artist",
+       "at": 6,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give a painter in Spain a telling-off.",
+     "walkthrough": "'Scold' looks like an instruction to tell somebody off, but it is a noun here.",
+     "definitionFit": "As a noun, each is an old word for a bad-tempered, nagging woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scold"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1566,30 @@
     "text": "At length it is a good match if the winner is",
     "enumeration": "8"
    },
-   "solution": "EXTENDED"
+   "solution": "EXTENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At length",
+      "at": 0,
+      "meaning": "drawn out, or stretched over a long time"
+     },
+     {
+      "text": "it is a good match if the winner is",
+      "at": 10,
+      "meaning": "a winner who is made to work hard has been in a close contest"
+     }
+    ],
+    "explanation": {
+     "surface": "In the end the contest is a fine one, provided the right person wins.",
+     "walkthrough": "'At length' looks like 'eventually', and the sentence seems to stop short; the missing last word is the answer.",
+     "definitionFit": "One sense is drawn out or prolonged; the other is pushed to the limit by an opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "length"
+    }
+   }
   },
   {
    "number": 30,
@@ -506,7 +1603,34 @@
     "text": "Comes after eight in one type of poem",
     "enumeration": "6"
    },
-   "solution": "SESTET"
+   "solution": "SESTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes after eight in one type of poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comes after eight in one type of poem",
+       "at": 0,
+       "note": "the eight are lines of verse, not a time or a number: in a sonnet, another group of lines comes after them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor in some verse turns up later than eight o'clock.",
+     "walkthrough": "'After eight' suggests the clock, or simply nine. An Italian sonnet has an octave of eight lines, then a closing group of six.",
+     "definitionFit": "It is the last six lines of a sonnet, following the octave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eight"
+    }
+   }
   }
  ]
 }
