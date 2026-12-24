@@ -27,6 +27,8 @@ printf 'import sys\nsys.path.insert(0, "%s")\nimport cloud_burn\nsys.exit(cloud_
 printf 'import re\nTRANSIENT = re.compile("weekly limit")\n' >tools/failed_inputs.py
 printf 'def session_model(sid, pid): return "claude-opus-5-6"\n' >tools/apply_annotations.py
 echo 'print("tools/data/other.json")' >tools/own_rows.py
+printf 'import sys\nopen(sys.argv[2], "w").write(" ".join(sys.argv[3:]) + " | " + " ".join(open("applies").read().split()))\n' >tools/second_look.py
+: >applies
 mkdir tools/data; echo '{}' >tools/data/other.json
 # The worker: times-2 is refused once and mended; times-4 onward meet the limit.
 cat >tools/puzzle_worker.sh <<'EOF'
@@ -44,7 +46,7 @@ worker_annotate() {   # id log sidfile task note fill
 }
 worker_bag_task() { echo "bag of $(xargs <"$1")"; }
 worker_validate_errors() { cat "$1"; }
-worker_apply() { [ "$1" = times-2 ] && ! grep -q again "$3" && { echo "mend it" >"$6"; return 3; }; return 0; }
+worker_apply() { echo "$1" >>applies; [ "$1" = times-2 ] && ! grep -q again "$3" && { echo "mend it" >"$6"; return 3; }; return 0; }
 EOF
 git add -A && git commit -qm base && git push -q origin HEAD:master
 master=$(git rev-parse HEAD)
@@ -67,8 +69,11 @@ check "nothing reached master, and the branch holds none of it" "$master 1" \
   "$(git ls-remote origin refs/heads/master | cut -f1) $(git merge-base refs/x "$master" >/dev/null 2>&1; echo $?)"
 check "one folder a puzzle and nothing else" "results" "$(git ls-tree --name-only refs/x | xargs)"
 check "the mended fill is the one sent" '{"fill": "times-2 mended"}' "$(git show refs/x:results/times-2/fill.json)"
+check "its second look is asked about there, once it is applied" "times-1 | times-1" "$(git show refs/x:results/times-1/asked)"
+check "a mended one after the mended fill is applied" "times-2 | times-1 times-2 times-2" "$(git show refs/x:results/times-2/asked)"
+check "a run cut off has none" 0 "$(git ls-tree -r --name-only refs/x results/times-4/ | grep -c asked)"
 check "the base is the clone's commit" "$master" "$(git show refs/x:results/times-1/base)"
-check "home takes the result as it is" "taken 9" "$(python3 - "$REPO/tools" <<'EOF'
+check "home takes the result as it is" "taken 10" "$(python3 - "$REPO/tools" <<'EOF'
 import subprocess, sys
 sys.path.insert(0, sys.argv[1])
 import cloud_burn as cb
@@ -90,6 +95,7 @@ check "a puzzle of its own gets the burn's task" 1 "$(grep -c '^times-13: Annota
 git fetch -q origin '+refs/heads/claude/burn-b-hint:refs/y'
 check "its puzzles' hints come under its first, with no fill" "results/times-11/ann/times-11.json results/times-11/ann/times-12.json results/times-13/ann/times-13.json" \
   "$(git ls-tree -r --name-only refs/y | grep -E 'ann|fill' | xargs)"
+check "a bag's second looks are asked about together" "times-11 times-12" "$(git show refs/y:results/times-11/asked | cut -d'|' -f1 | xargs)"
 check "as they are after the mend" 'mended: yes' "$(git show refs/y:results/times-11/ann/times-12.json)"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

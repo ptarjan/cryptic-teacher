@@ -11,8 +11,8 @@
 # hint:ID,ID..., a bag, the few clues due on each of several puzzles.
 #
 # It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<the job's first id>/
-# holds the run's exit status, log, session id, author, model, effort and base commit, its fill and its
-# annotations as it left them (a hint job's in ann/<id>.json), its withdrawal if it made one, and its rows of the
+# holds the run's exit status, log, session id, author, model, effort and base commit, the replies to its second
+# look's calls, its fill and its annotations as it left them (a hint job's in ann/<id>.json), its withdrawal if it made one, and its rows of the
 # shared tables. No puzzle file is in it: home builds that itself (tools/cloud_burn.py read_result,
 # tools/cloud_lane.sh cloud_land).
 set -uo pipefail
@@ -119,7 +119,7 @@ hint() {
 # One job: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
 # result pushed. The apply here only decides on that resume; home applies the fill again and judges.
 one() {
-  local id rec prompt rc ids=()
+  local id rec prompt rc applied ids=()
   case "$1" in hint:*) IFS=, read -ra ids <<<"${1#hint:}" ;; esac
   id="${ids[0]:-$1}" rec="$RUNS/${ids[0]:-$1}"
   prompt="${ANNOTATE_PROMPT//@/$id}"
@@ -134,11 +134,24 @@ one() {
   take_down "$id" "$rc" ${ids[@]+"${ids[@]}"}
   if [ "$rc" -eq 0 ] && [ ${#ids[@]} -eq 0 ]; then
     worker_apply "$id" "$rec.fill" "$rec.log" "$rec.verdict" "$rec.sid" "$rec.note"
-    if [ $? -eq 3 ]; then
+    applied=$?
+    if [ "$applied" -eq 3 ]; then
       worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt" "$(<"$rec.note")" "$rec.fill"
-      take_down "$id" "$?"
+      applied=$?
+      take_down "$id" "$applied"
+      if [ "$applied" -eq 0 ]; then
+        worker_apply "$id" "$rec.fill" "$rec.log" "$rec.verdict" "$rec.sid" "$rec.note"
+        applied=$?
+      fi
     fi
+  else
+    applied=$rc
   fi
+  # The second look's calls (tools/second_look.py), made here on the puzzle as home will have it: at home each would
+  # wait minutes for its start behind the machine's other work. Home judges the replies, and asks again about a clue
+  # that reads differently there.
+  [ ${#ids[@]} -gt 0 ] || ids=("$id")
+  [ "$applied" -ne 0 ] || python3 tools/second_look.py --ask "$WORK/out/$id/asked" "${ids[@]}" || true
   if [ "$rc" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; sys.exit(not f.TRANSIENT.search(open(sys.argv[1], errors="replace").read()))' "$rec.log"; then
     echo "$id" >>"$WORK/cut-off"
   else
