@@ -15,8 +15,68 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "DRAUGHTSMAN",
+   "2-down": "ROOK",
+   "4-down": "HEATHEN",
+   "6-down": "AWAY",
+   "7-down": "PLOUGHSHARE",
+   "8-across": "ROOT",
+   "8-down": "ROBBER",
+   "9-across": "ANNUAL",
+   "10-down": "LOON",
+   "11-down": "MERCHANTMAN",
+   "12-across": "LOOK",
+   "13-across": "YOKE",
+   "14-across": "HOW",
+   "18-across": "HARNESS",
+   "19-down": "SWIMMING",
+   "20-across": "CHOLERA",
+   "21-down": "OUT",
+   "22-down": "EQUINE",
+   "23-down": "CONCERT",
+   "25-down": "WOLD",
+   "26-across": "OBSTRUCT",
+   "27-down": "SUDDEN",
+   "28-across": "MAN",
+   "29-across": "ROLL",
+   "30-down": "LIMA",
+   "31-across": "ANNA",
+   "31-down": "AMOS",
+   "32-across": "DIVIDE",
+   "33-across": "DOME",
+   "34-across": "NAUGHTINESS"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "SANDWICH",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "UXBRIDGE",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ICE",
+    "sure": 92,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "HAWAII",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +90,30 @@
     "text": "He may have a chequered career, but he may have to draw the line somewhere",
     "enumeration": "11"
    },
-   "solution": "DRAUGHTSMAN"
+   "solution": "DRAUGHTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may have a chequered career",
+      "at": 0,
+      "meaning": "a piece in the board game Americans call checkers spends its working life on a chequered board"
+     },
+     {
+      "text": "he may have to draw the line somewhere",
+      "at": 36,
+      "meaning": "someone who prepares technical plans rules lines for a living"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Chequered career' and 'draw the line' are both stock phrases about conduct; take each literally, one on a game board and one on a drawing board.",
+     "definitionFit": "One sense is a playing piece moved over black and white squares, the other a person who makes technical drawings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chequered"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +127,34 @@
     "text": "The bird that may annoy a bishop",
     "enumeration": "4"
    },
-   "solution": "ROOK"
+   "solution": "ROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird that may annoy a bishop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bird that may annoy a bishop",
+       "at": 0,
+       "note": "the bishop is a chessman, so the bird must share its name with another piece on the board"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a clergyman pestered by a crow; the quarrel is really on a chessboard, where one piece can threaten another.",
+     "definitionFit": "It is a black bird of the crow family and also the castle in chess, which can attack a bishop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bishop"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,6 +167,41 @@
    "clue": {
     "text": "If it were put to rights this would be united",
     "enumeration": "6"
+   },
+   "solution": "UNTIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If it were put to rights this would be united",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put to rights",
+       "at": 11,
+       "note": "putting something to rights means setting its parts in their proper order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "united",
+       "at": 39
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something in disarray would be whole again if only somebody sorted it out.",
+     "walkthrough": "The clue runs backwards: it says the answer, once sorted, becomes the word printed at the end. The whole sentence also describes something that has come loose.",
+     "definitionFit": "Something whose knot has come loose is no longer joined, and mending it would bring the parts together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rights"
+    }
    }
   },
   {
@@ -71,7 +216,36 @@
     "text": "Unchristian culinary advice (and afterwards behead it, of course)",
     "enumeration": "7"
    },
-   "solution": "HEATHEN"
+   "solution": "HEATHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unchristian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HEAT HEN",
+     "parts": [
+      {
+       "words": "culinary advice (and afterwards behead it, of course)",
+       "at": 12,
+       "note": "a two-word kitchen instruction about warming a bird; take off its first letter and it tells you to dine on the bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook gives cruel instructions for preparing some unfortunate creature.",
+     "walkthrough": "'Behead it' sounds like butchery, but it is the instruction that loses its head: without the first letter it reads 'eat hen', the natural next step after cooking.",
+     "definitionFit": "Someone who follows no Christian faith was traditionally called this, a synonym of pagan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "behead"
+    }
+   }
   },
   {
    "number": 5,
@@ -84,6 +258,34 @@
    "clue": {
     "text": "Kent for a picnic",
     "enumeration": "8"
+   },
+   "solution": "SANDWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kent for a picnic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kent for a picnic",
+       "at": 0,
+       "note": "a place in Kent, the county in south-east England, shares its name with something packed in a picnic basket"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a suggestion for a day out in the county; the clue wants one of its towns, whose name is also something to eat there.",
+     "definitionFit": "It is an old port town in Kent, and also the bread-and-filling snack usually taken on picnics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Kent"
+    }
    }
   },
   {
@@ -98,7 +300,39 @@
     "text": "A method is absent",
     "enumeration": "4"
    },
-   "solution": "AWAY"
+   "solution": "AWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absent",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "method",
+       "at": 2,
+       "gives": "WAY",
+       "note": "a method of doing something is a way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has no system for doing things.",
+     "definitionFit": "Someone who is not present, perhaps on holiday, is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absent"
+    }
+   }
   },
   {
    "number": 7,
@@ -112,7 +346,34 @@
     "text": "This helps the farmer to a good turnover",
     "enumeration": "11"
    },
-   "solution": "PLOUGHSHARE"
+   "solution": "PLOUGHSHARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This helps the farmer to a good turnover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This helps the farmer to a good turnover",
+       "at": 0,
+       "note": "the turnover is of soil, not of money, so look for a piece of farm equipment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Turnover' suggests the farm's takings, but what gets turned over here is the earth of the field.",
+     "definitionFit": "It is the cutting blade that slices the soil so that the furrow can be turned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 8,
@@ -126,7 +387,34 @@
     "text": "Plants must take this to live",
     "enumeration": "4"
    },
-   "solution": "ROOT"
+   "solution": "ROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants must take this to live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plants must take this to live",
+       "at": 0,
+       "note": "'take' is used as in the idiom for becoming established in the ground, not for swallowing something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Water or food is the first thought, but 'take' belongs to the set phrase for a plant settling into the soil.",
+     "definitionFit": "A plant that establishes itself in the soil is said to take it, and it cannot survive otherwise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +428,34 @@
     "text": "An expert in property conveyance",
     "enumeration": "6"
    },
-   "solution": "ROBBER"
+   "solution": "ROBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An expert in property conveyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An expert in property conveyance",
+       "at": 0,
+       "note": "conveyance here is the plain carrying off of goods, not the legal transfer of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A conveyancing solicitor, who handles house sales, is the obvious candidate; this expert conveys other people's property without asking.",
+     "definitionFit": "A thief is practised at moving possessions from their owner to himself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conveyance"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +469,31 @@
     "text": "A birthday epithet",
     "enumeration": "6"
    },
-   "solution": "ANNUAL"
+   "solution": "ANNUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A birthday epithet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A birthday epithet",
+       "at": 0,
+       "note": "an epithet is a describing word, so the clue wants an adjective that suits every birthday"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A birthday comes round once a year, so this adjective describes it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +507,32 @@
     "text": "Bird",
     "enumeration": "4"
    },
-   "solution": "LOON"
+   "solution": "LOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "note": "a plain definition: the clue wants the name of a kind of bird and gives no further help"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s; the crossing letters choose the bird.",
+     "definitionFit": "It is a diving water fowl, the North American name for the bird the British call a diver."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +546,48 @@
     "text": "This vessel shows song in a fabulous creature",
     "enumeration": "11"
    },
-   "solution": "MERCHANTMAN"
+   "solution": "MERCHANTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fabulous creature",
+       "at": 26,
+       "gives": "MERMAN",
+       "note": "a merman is a mythical being, half man and half fish"
+      },
+      {
+       "words": "song",
+       "at": 18,
+       "gives": "CHANT",
+       "note": "a chant is a simple repeated song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship carries music inside some mythical beast.",
+     "walkthrough": "'Fabulous' has its older sense of belonging to fable, not of being wonderful.",
+     "definitionFit": "It is a trading ship, one that carries cargo rather than guns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 12,
@@ -193,10 +598,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "One could hardly do this with one's eves shut",
+    "text": "One could hardly do this with one's eyes shut",
     "enumeration": "4"
    },
-   "solution": "LOOK"
+   "solution": "LOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One could hardly do this with one's eyes shut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One could hardly do this with one's eyes shut",
+       "at": 0,
+       "note": "'with one's eyes shut' usually means very easily, but here it is meant literally"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom for something effortless is turned round: here closed eyes make the action impossible.",
+     "definitionFit": "Directing your gaze at something requires open eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shut"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +642,31 @@
     "text": "Not the symbol of the free",
     "enumeration": "4"
    },
-   "solution": "YOKE"
+   "solution": "YOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the symbol of the free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the symbol of the free",
+       "at": 0,
+       "note": "the clue wants an object that stands for servitude, the opposite of liberty"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The wooden bar across the necks of oxen is a traditional emblem of bondage and oppression."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -224,7 +680,12 @@
     "text": "Sing about this for display",
     "enumeration": "3"
    },
-   "solution": "HOW"
+   "solution": "HOW",
+   "annotationWithheld": {
+    "why": "Sing about this for display: SING round HOW makes SHOWING (display), so every word belongs to the wordplay and no word of the clue defines HOW",
+    "clue": "Sing about this for display",
+    "answer": "HOW"
+   }
   },
   {
    "number": 15,
@@ -237,6 +698,34 @@
    "clue": {
     "text": "A card game finishes this place in Middlesex",
     "enumeration": "8"
+   },
+   "solution": "UXBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A card game finishes this place in Middlesex",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A card game finishes this place in Middlesex",
+       "at": 0,
+       "note": "the place is a town in the old county of Middlesex, west of London, whose name ends with the name of a card game"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Finishes' sounds like ruin at the gaming table, but it only says that the last six letters of the town's name spell a card game. The first two letters are not clued.",
+     "definitionFit": "It is a town on the western edge of London, historically in Middlesex, and its closing letters name a four-player card game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "finishes"
+    }
    }
   },
   {
@@ -250,6 +739,32 @@
    "clue": {
     "text": "This often separates air and water",
     "enumeration": "3"
+   },
+   "solution": "ICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This often separates air and water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This often separates air and water",
+       "at": 0,
+       "note": "think of a pond in winter and of what lies between the water below and the air above"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In freezing weather a solid layer forms on a pond, lying between the liquid beneath and the atmosphere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "separates"
+    }
    }
   },
   {
@@ -262,6 +777,12 @@
    "length": 6,
    "clue": {
     "text": "Hidden in \"Charles, son,\" said a lady in fur, O use dainty steps if you stir On ice, dear,"
+   },
+   "solution": "IRONIC",
+   "annotationWithheld": {
+    "why": "Hidden in \"Charles, son,\" said a lady in fur, O use dainty steps if you stir On ice, dear, - the verse breaks off after 'dear,' with no enumeration; IRONIC is hidden in 'stir On ice' but the rest of the clue, with the definition, is missing",
+    "clue": "Hidden in \"Charles, son,\" said a lady in fur, O use dainty steps if you stir On ice, dear,",
+    "answer": "IRONIC"
    }
   },
   {
@@ -276,7 +797,34 @@
     "text": "One may get a distinct pull from putting this on a horse",
     "enumeration": "7"
    },
-   "solution": "HARNESS"
+   "solution": "HARNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may get a distinct pull from putting this on a horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may get a distinct pull from putting this on a horse",
+       "at": 0,
+       "note": "the thing put on the horse is equipment, not a bet, and the pull is the animal hauling a load"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Putting something on a horse suggests a wager, and a 'pull' an advantage; both are literal, for a working animal and its gear.",
+     "definitionFit": "These are the straps by which a horse is fastened to a cart so that it can haul it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pull"
+    }
+   }
   },
   {
    "number": 19,
@@ -290,7 +838,34 @@
     "text": "By no means a dry amusement",
     "enumeration": "8"
    },
-   "solution": "SWIMMING"
+   "solution": "SWIMMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By no means a dry amusement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By no means a dry amusement",
+       "at": 0,
+       "note": "dry can mean dull, but here it is the opposite of wet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dry' suggests something tedious; the clue means that you get wet doing it.",
+     "definitionFit": "It is a pastime enjoyed in a pool or the sea, so nobody stays dry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 20,
@@ -304,7 +879,32 @@
     "text": "A disease",
     "enumeration": "7"
    },
-   "solution": "CHOLERA"
+   "solution": "CHOLERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A disease",
+       "at": 0,
+       "note": "a plain definition: the clue wants the name of an illness and gives no further help"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s; the crossing letters choose the illness.",
+     "definitionFit": "It is a serious bowel infection spread by contaminated water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -318,7 +918,33 @@
     "text": "One word that may end a score",
     "enumeration": "3"
    },
-   "solution": "OUT"
+   "solution": "OUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One word that may end a score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One word that may end a score",
+       "at": 0,
+       "note": "the score is a batsman's in cricket, and the word is the umpire's verdict"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Score' could be twenty or a piece of music; it is a batsman's runs in cricket, which stop when the umpire rules against him.",
+     "definitionFit": "When a cricket umpire gives this decision, the batsman's innings is over and he adds no more runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 22,
@@ -332,7 +958,32 @@
     "text": "The motor is ousting this transport",
     "enumeration": "6"
    },
-   "solution": "EQUINE"
+   "solution": "EQUINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The motor is ousting this transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The motor is ousting this transport",
+       "at": 0,
+       "note": "written in the 1930s, when cars and lorries were replacing animals on the roads; the clue wants the adjective for that older transport"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is of its time: in 1936 carts and carriages were still giving way to motor vehicles.",
+     "definitionFit": "It is the adjective for anything to do with horses, whose work on the roads was taken over by the car."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -346,7 +997,12 @@
     "text": "Harmonious act 10 course",
     "enumeration": "7"
    },
-   "solution": "CONCERT"
+   "solution": "CONCERT",
+   "annotationWithheld": {
+    "why": "Harmonious act 10 course: '10 course' is garbled in the scan (10 down is LOON, which has no part in CONCERT), and no page image or reprint shows what the paper printed",
+    "clue": "Harmonious act 10 course",
+    "answer": "CONCERT"
+   }
   },
   {
    "number": 24,
@@ -359,6 +1015,32 @@
    "clue": {
     "text": "Pacific island",
     "enumeration": "6"
+   },
+   "solution": "HAWAII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pacific island",
+       "at": 0,
+       "note": "a plain definition: the clue wants the name of an island in the Pacific Ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s; the crossing letters choose the island.",
+     "definitionFit": "It is the largest of a volcanic group in the middle of the ocean, now an American state."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -373,7 +1055,34 @@
     "text": "This tract of country is mostly ancient",
     "enumeration": "4"
    },
-   "solution": "WOLD"
+   "solution": "WOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This tract of country is mostly ancient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This tract of country is mostly ancient",
+       "at": 0,
+       "note": "the clue wants a kind of open upland, and all but the first letter of its name spells a word for ancient"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mostly ancient' sounds like geology, but it describes the word: its last three letters mean ancient. The first letter is not clued.",
+     "definitionFit": "It is a stretch of open, rolling upland, as in the hilly districts of Yorkshire and Lincolnshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 26,
@@ -387,7 +1096,32 @@
     "text": "Hinder",
     "enumeration": "8"
    },
-   "solution": "OBSTRUCT"
+   "solution": "OBSTRUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hinder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hinder",
+       "at": 0,
+       "note": "a plain definition: the verb meaning to get in the way of something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s.",
+     "definitionFit": "Both verbs mean to block somebody's progress or get in the way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -401,7 +1135,32 @@
     "text": "Abrupt",
     "enumeration": "6"
    },
-   "solution": "SUDDEN"
+   "solution": "SUDDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abrupt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abrupt",
+       "at": 0,
+       "note": "a plain definition: the adjective for something that happens without warning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s.",
+     "definitionFit": "Both adjectives describe something quick and unexpected, such as a stop or a change."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -415,7 +1174,34 @@
     "text": "A famous race",
     "enumeration": "3"
    },
-   "solution": "MAN"
+   "solution": "MAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous race",
+       "at": 0,
+       "note": "a race can be a people or species as well as a contest of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Derby or the Boat Race comes to mind first, but this race is the human one.",
+     "definitionFit": "The word can stand for the whole human species, which is the race we all belong to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 29,
@@ -429,7 +1215,34 @@
     "text": "Few travellers would vote for this motion",
     "enumeration": "4"
    },
-   "solution": "ROLL"
+   "solution": "ROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Few travellers would vote for this motion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Few travellers would vote for this motion",
+       "at": 0,
+       "note": "the motion is a physical movement felt on board, not a proposal in a debate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Vote' and 'motion' set up a debating chamber; the motion that travellers dislike is that of a ship in rough seas.",
+     "definitionFit": "It is the side-to-side sway of a ship, which makes passengers seasick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motion"
+    }
+   }
   },
   {
    "number": 30,
@@ -443,7 +1256,32 @@
     "text": "S. American capital",
     "enumeration": "4"
    },
-   "solution": "LIMA"
+   "solution": "LIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "S. American capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "S. American capital",
+       "at": 0,
+       "note": "a plain definition: the clue wants the chief city of a country in South America"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s; the crossing letters choose the city.",
+     "definitionFit": "It is the chief city of Peru, on the Pacific coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -457,7 +1295,34 @@
     "text": "A copper — coloured maiden",
     "enumeration": "4"
    },
-   "solution": "ANNA"
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A copper — coloured maiden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A copper — coloured maiden",
+       "at": 0,
+       "note": "copper hints at small change, here a coin of old India, and maiden at a girl's name spelt the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a description of a girl's complexion; 'copper' is there to suggest a coin, and the maiden supplies the name.",
+     "definitionFit": "It is a girl's name and also a former Indian coin of low value, one sixteenth of a rupee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 31,
@@ -471,7 +1336,32 @@
     "text": "Book of the O.T",
     "enumeration": "4"
    },
-   "solution": "AMOS"
+   "solution": "AMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book of the O.T",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book of the O.T",
+       "at": 0,
+       "note": "a plain definition: O.T. is short for Old Testament, so the clue wants one of its books"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a bare definition with no wordplay, common in newspaper puzzles of the 1930s; the crossing letters choose the book.",
+     "definitionFit": "It is one of the books of the minor prophets in the Hebrew Bible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -485,7 +1375,12 @@
     "text": "Suitable part",
     "enumeration": "6"
    },
-   "solution": "DIVIDE"
+   "solution": "DIVIDE",
+   "annotationWithheld": {
+    "why": "Suitable part: 'part' as a verb defines DIVIDE, but 'Suitable' has no job in any reading, so the clue looks misread or cut short, and no page image shows what was printed",
+    "clue": "Suitable part",
+    "answer": "DIVIDE"
+   }
   },
   {
    "number": 33,
@@ -499,7 +1394,37 @@
     "text": "Architectural challenge by this puzzle, perhaps",
     "enumeration": "4"
    },
-   "solution": "DOME"
+   "solution": "DOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architectural",
+      "at": 0,
+      "note": "an adjective standing loosely for a noun: the clue wants an architectural feature"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DO ME",
+     "parts": [
+      {
+       "words": "challenge by this puzzle, perhaps",
+       "at": 14,
+       "note": "imagine the crossword speaking: it dares you, in two short words, to solve it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This crossword may be setting a difficult test in building design.",
+     "walkthrough": "The puzzle itself is imagined talking to the solver. The definition is loose, naming only the field to which the answer belongs.",
+     "definitionFit": "It is a rounded roof, a feature of buildings such as St Paul's Cathedral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "challenge"
+    }
+   }
   },
   {
    "number": 34,
@@ -513,7 +1438,12 @@
     "text": "Insane thugs (anag.)",
     "enumeration": "11"
    },
-   "solution": "NAUGHTINESS"
+   "solution": "NAUGHTINESS",
+   "annotationWithheld": {
+    "why": "Insane thugs (anag.): a bare anagram of INSANE THUGS, and no word of the clue defines NAUGHTINESS",
+    "clue": "Insane thugs (anag.)",
+    "answer": "NAUGHTINESS"
+   }
   }
  ]
 }
