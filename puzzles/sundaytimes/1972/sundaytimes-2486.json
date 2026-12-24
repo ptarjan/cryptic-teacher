@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BUFF",
+    "sure": 76,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "TRAFFIC",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "STATEOFAFFAIRS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SKIPPER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ESSEN",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "MARS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,8 +65,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Blow, for a member: of, a D political party.",
+    "text": "Blow, for a member of a political party.",
     "enumeration": "4"
+   },
+   "solution": "BUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "an old word for a punch or stroke, surviving in the game blind man's ___"
+     },
+     {
+      "text": "member of a political party",
+      "at": 12,
+      "meaning": "in Dickens's Pickwick Papers, the Eatanswill election is fought between the Blues and a rival party named after a yellowish colour"
+     }
+    ],
+    "explanation": {
+     "surface": "A setback has struck one politician.",
+     "walkthrough": "The party is fictional: it opposes the Blues at the Eatanswill election in Dickens's 'The Pickwick Papers'. The other half is an old sense of a punch.",
+     "definitionFit": "One sense is an old word for a stroke or punch; the other is a supporter of the Blues' opponents in Dickens's Eatanswill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blow"
+    }
    }
   },
   {
@@ -42,6 +104,49 @@
    "clue": {
     "text": "Flowering even without the saints.",
     "enumeration": "10"
+   },
+   "solution": "BLOSSOMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowering even without the saints",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "even without",
+       "at": 10,
+       "note": "without can mean outside, the opposite of within, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flowering",
+       "at": 0,
+       "gives": "BLOOMING",
+       "note": "a plant that is flowering is blooming"
+      },
+      {
+       "words": "the saints",
+       "at": 23,
+       "gives": "SS",
+       "note": "S is the abbreviation for saint, so two of them are SS"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A garden flourishes although no holy people are there to bless it.",
+     "walkthrough": "The whole clue is also literally true: take the two saints away and what is left still means 'flowering'.",
+     "definitionFit": "The word means coming into flower, and it would still mean that if the pair of saints were removed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -55,6 +160,58 @@
    "clue": {
     "text": "Wrecked fleet ran about a mille for port.",
     "enumeration": "9"
+   },
+   "solution": "FREMANTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wrecked",
+         "at": 0,
+         "note": "something wrecked is smashed up and out of order, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fleet ran",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "a mille",
+       "at": 24,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is mille in Latin and French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Damaged ships sailed roughly a mile to reach harbour.",
+     "walkthrough": "'About a mille' tempts you to read a rough distance at sea; 'about' is really a word of position, and 'mille' is a thousand.",
+     "definitionFit": "This is the harbour city beside Perth in Western Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -74,6 +231,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STOCKDOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds of a different kind",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Race",
+       "at": 0,
+       "gives": "STOCK",
+       "note": "race in the sense of ancestry or breed is stock"
+      },
+      {
+       "words": "pigeons",
+       "at": 5,
+       "gives": "DOVES",
+       "note": "doves and pigeons belong to the same family of birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited to race pigeons, or perhaps some other species.",
+     "walkthrough": "'Race' looks like a verb with 'pigeons' as its object, but it is a noun meaning breed or descent.",
+     "definitionFit": "These are a particular wild species, grey and nesting in holes in trees, distinct from the town pigeon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Race"
+    }
    }
   },
   {
@@ -85,8 +277,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "The two hours of \"(Romieo & Juliet).",
+    "text": "The two hours of (Romeo & Juliet).",
     "enumeration": "7"
+   },
+   "solution": "TRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The two hours of (Romeo & Juliet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The two hours of (Romeo & Juliet)",
+       "at": 0,
+       "note": "the Prologue to Shakespeare's play speaks of 'the two hours' ___ of our stage', and one word is missing from the quotation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's tragedy of young lovers takes a couple of hours to perform.",
+     "walkthrough": "This depends on knowing the Prologue to the play, in which the Chorus describes the performance about to be given.",
+     "definitionFit": "In the Prologue the Chorus calls the play 'the two hours' traffic of our stage', meaning its business."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -98,8 +317,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "An 'artist enters restaurant ants for the bottles.",
+    "text": "An artist enters restaurants for the bottles.",
     "enumeration": "7"
+   },
+   "solution": "CARAFES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bottles",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 10,
+       "note": "to enter is to go inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "restaurants",
+       "at": 17,
+       "gives": "CAFES",
+       "note": "cafes are informal restaurants"
+      },
+      {
+       "words": "An artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter goes into eating places to get the wine.",
+     "definitionFit": "These are glass containers in which wine or water is served at table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artist"
+    }
    }
   },
   {
@@ -111,7 +371,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Acted with 4 and me, might make an Impression In the theatre.",
+    "text": "Acted with 4 and me, might make an impression in the theatre.",
     "enumeration": "8,6",
     "separators": [
      {
@@ -119,6 +379,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRAMATICEFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an impression in the theatre",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make",
+       "at": 21,
+       "note": "might make says the letters could be turned into something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acted",
+       "at": 0
+      },
+      {
+       "words": "4",
+       "at": 11,
+       "gives": "TRAFFIC",
+       "note": "the number points to the answer at 4 down, which supplies its letters"
+      },
+      {
+       "words": "me",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor who shared the stage with four others hopes to be noticed.",
+     "walkthrough": "'4' is not a number of actors but a reference to the clue at 4 down, whose answer joins the letters to be rearranged.",
+     "definitionFit": "It is a striking result produced on stage, or done for show in the manner of the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
    }
   },
   {
@@ -130,8 +434,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "He may live In a democracy but he goes, back In to interpret over-enthusiastic speeches.",
+    "text": "He may live in a democracy but he goes back in to interpret over-enthusiastic speeches.",
     "enumeration": "5"
+   },
+   "solution": "VOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may live in a democracy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes back",
+       "at": 34,
+       "note": "to go back is to travel in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 44,
+         "pick": 2,
+         "note": "in tells you to look inside the words that come next for a run of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to interpret over-enthusiastic speeches",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A citizen returns home to explain some overheated political oratory.",
+     "walkthrough": "'Goes back in' sounds like a man returning indoors, but it says where the letters lie and which way they run.",
+     "definitionFit": "In a democracy citizens choose their government at the ballot box, so he is likely to be one of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -145,6 +496,42 @@
    "clue": {
     "text": "Washes up a dish.",
     "enumeration": "4"
+   },
+   "solution": "STEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dish",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "in a down clue, up means the letters climb the grid, so they are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Washes",
+       "at": 0,
+       "gives": "WETS",
+       "note": "to wash something is to wet it with water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the sink is cleaning a plate.",
+     "walkthrough": "'Washes up' is the British phrase for cleaning the dishes, but split it: 'up' is a direction in a down clue. The dish is the food, not the plate.",
+     "definitionFit": "This dish is one of meat and vegetables simmered slowly in liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -156,7 +543,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "There's a craze fora piece 'of\" music which 'is about average, but 'it brings one success.",
+    "text": "There's a craze for a piece of music which is about average, but it brings one success.",
     "enumeration": "4,3,7",
     "separators": [
      {
@@ -168,6 +555,63 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAMEANDFORTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "success",
+      "at": 79
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "which is about",
+         "at": 37,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "There's a craze",
+         "at": 0,
+         "gives": "FAD",
+         "note": "a fad is a short-lived craze"
+        },
+        {
+         "words": "average",
+         "at": 52,
+         "gives": "MEAN",
+         "note": "the mean is the average of a set of numbers"
+        }
+       ]
+      },
+      {
+       "words": "for",
+       "at": 16
+      },
+      {
+       "words": "a piece of music",
+       "at": 20,
+       "gives": "TUNE",
+       "note": "a tune is a melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mediocre song is all the rage, and its composer becomes a star.",
+     "walkthrough": "'About average' looks like a verdict on the music, but 'about' is a word of position and 'average' is the mathematical kind.",
+     "definitionFit": "Being celebrated and rich is the popular picture of having made it in life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "average"
+    }
    }
   },
   {
@@ -179,8 +623,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "In home games. It + comes, last.",
+    "text": "In home games it comes last.",
     "enumeration": "5"
+   },
+   "solution": "OMEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it comes last",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in tells you to look inside the words that come next for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "home games",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team always finishes bottom when it plays on its own ground.",
+     "walkthrough": "'It comes last' sounds like a poor sporting record, but the last place is in the Greek alphabet.",
+     "definitionFit": "This is the final letter of the Greek alphabet, so it comes after all the others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -200,6 +678,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRBATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "military action",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Translation of",
+       "at": 0,
+       "note": "a translation puts something into another form, so these letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arab title",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arabic honorific is rendered into English for use in a campaign.",
+     "walkthrough": "'Translation' suggests turning Arabic into English, but only the order of the letters changes.",
+     "definitionFit": "A fight between warplanes is one kind of combat operation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Translation"
+    }
    }
   },
   {
@@ -223,6 +735,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STATEOFAFFAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Situation",
+      "at": 0,
+      "meaning": "the way things stand at a given time"
+     },
+     {
+      "text": "a romantic country",
+      "at": 14,
+      "meaning": "a nation given over to love: a country is a political unit, and romances are liaisons"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone finds a post in a land made for lovers.",
+     "walkthrough": "The second half takes the everyday phrase literally, as a nation devoted to love affairs.",
+     "definitionFit": "The ordinary phrase means how things stand; taken literally, it is a nation made up of love liaisons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -236,6 +773,48 @@
    "clue": {
     "text": "Hero who was on my side over America?…",
     "enumeration": "10"
+   },
+   "solution": "PROMETHEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down clue, over means one piece is written above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who was on my side",
+       "at": 5,
+       "gives": "PROME",
+       "note": "someone on my side is pro me, with pro meaning in favour of"
+      },
+      {
+       "words": "America",
+       "at": 29,
+       "gives": "THEUS",
+       "note": "America is the US, here with its 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave friend backed me in a quarrel about the United States.",
+     "walkthrough": "'Over America' reads as 'on the subject of America', but in a down clue it can describe what sits on top of what.",
+     "definitionFit": "In Greek myth this Titan stole fire from the gods for mankind and was chained to a rock for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -247,8 +826,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Kind of, cycle which provides me with' something refreshing.",
+    "text": "Kind of cycle which provides me with something refreshing.",
     "enumeration": "7"
+   },
+   "solution": "METONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of cycle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 32,
+       "note": "with sets one piece alongside the next, joining them together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 29
+      },
+      {
+       "words": "something refreshing",
+       "at": 37,
+       "gives": "TONIC",
+       "note": "a tonic is a drink or medicine that revives you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain type of bike supplies the rider with a cool drink.",
+     "walkthrough": "The cycle is not a bicycle but an astronomical one: about 19 years, after which the moon's phases fall on the same dates again.",
+     "definitionFit": "It describes the 19-year period named after the Greek astronomer Meton, after which the moon's phases recur on the same dates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cycle"
+    }
    }
   },
   {
@@ -262,6 +882,30 @@
    "clue": {
     "text": "One who leaves out the leading player.",
     "enumeration": "7"
+   },
+   "solution": "SKIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who leaves out",
+      "at": 0,
+      "meaning": "a person who omits or passes over something, such as a dull chapter"
+     },
+     {
+      "text": "the leading player",
+      "at": 19,
+      "meaning": "the captain of a sports team"
+     }
+    ],
+    "explanation": {
+     "surface": "A selector drops the star of the team.",
+     "walkthrough": "It reads as one person dropping another, but the two halves describe the same word separately.",
+     "definitionFit": "Someone who omits things jumps over them, and the captain of a team is informally called this too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
    }
   },
   {
@@ -273,8 +917,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "She sings sweetly, but needs to 'take, home a pill.. for proper effect.",
+    "text": "She sings sweetly, but needs to take home a pill for proper effect.",
     "enumeration": "9"
+   },
+   "solution": "PHILOMELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She sings sweetly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for proper effect",
+       "at": 49,
+       "note": "to have the proper effect the letters must be put right, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "home a pill",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer with a lovely voice must go away and swallow her medicine.",
+     "walkthrough": "The singer is a bird: in Greek myth an Athenian princess was changed into a nightingale, and poets use her name for it.",
+     "definitionFit": "This is the poets' name for the nightingale, a bird famous for its song, after a princess in Greek myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sings"
+    }
    }
   },
   {
@@ -288,6 +966,40 @@
    "clue": {
     "text": "End fuel distribution to provide the necessary.",
     "enumeration": "7"
+   },
+   "solution": "NEEDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the necessary",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distribution",
+       "at": 9,
+       "note": "distribution means dealing things out to new places, so the letters are to be spread around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "End fuel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Petrol deliveries are to stop so that essentials can be supplied.",
+     "walkthrough": "'End' looks like an order to stop something, but it is simply part of the material to be rearranged.",
+     "definitionFit": "Both are informal ways of naming whatever is required, as in 'do the necessary', often meaning the money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
    }
   },
   {
@@ -299,8 +1011,68 @@
    },
    "length": 7,
    "clue": {
-    "text": "Direction of, hostilities\" in city, which, has lost the south",
+    "text": "Direction of hostilities in city which has lost the south.",
     "enumeration": "7"
+   },
+   "solution": "LEEWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "which has lost",
+         "at": 33,
+         "note": "losing something means it is taken away from the piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "city",
+         "at": 28,
+         "gives": "LEEDS",
+         "note": "Leeds is a large city in Yorkshire, in the north of England"
+        },
+        {
+         "words": "the south",
+         "at": 48,
+         "gives": "S",
+         "note": "S is the abbreviation for south, as on a compass"
+        }
+       ]
+      },
+      {
+       "words": "hostilities",
+       "at": 13,
+       "gives": "WAR",
+       "note": "hostilities are acts of war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is commanding the fighting in a town whose southern districts have fallen.",
+     "walkthrough": "'Direction of hostilities' suggests a general running a campaign, but the direction is one that sailors use.",
+     "definitionFit": "This is a nautical direction: the side away from the wind, sheltered from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direction"
+    }
    }
   },
   {
@@ -312,8 +1084,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Before mother. embraces one, presenting a prize.",
+    "text": "Before mother embraces one, presenting a prize.",
     "enumeration": "7"
+   },
+   "solution": "PREMIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prize",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Before",
+       "at": 0,
+       "gives": "PRE",
+       "note": "pre- is the prefix meaning before, as in prewar"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embraces",
+         "at": 14,
+         "note": "to embrace is to hold in one's arms, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mother",
+         "at": 7,
+         "gives": "MUM",
+         "note": "mum is the British familiar word for a mother"
+        },
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a ceremony, someone hands over an award before Mum gives the winner a hug.",
+     "walkthrough": "'Before mother' looks like someone standing in front of a parent; treat the two words as separate pieces.",
+     "definitionFit": "An older sense of the word is a reward or award given for merit, as at a school or show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Before"
+    }
    }
   },
   {
@@ -327,6 +1152,58 @@
    "clue": {
     "text": "Don whose crop is scattered all over the mountain.",
     "enumeration": "7"
+   },
+   "solution": "PROCTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "all over",
+       "at": 28,
+       "note": "in a down clue, over means one piece is written above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is scattered",
+         "at": 15,
+         "note": "something scattered is thrown about in all directions, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crop",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the mountain",
+       "at": 37,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, a word used especially on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farmer Don's harvest has been strewn across the hillside.",
+     "walkthrough": "'Don' looks like a farmer's first name, but he is a university man: at Oxford and Cambridge this officer is in charge of student discipline.",
+     "definitionFit": "A don is a senior member of a British university, and one may hold this disciplinary office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Don"
+    }
    }
   },
   {
@@ -350,6 +1227,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEGREESOFFROST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a warming experience",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "academic achievements",
+       "at": 7,
+       "gives": "DEGREES",
+       "note": "degrees are the awards students earn at a university"
+      },
+      {
+       "words": "Jack's",
+       "at": 0,
+       "gives": "OFFROST",
+       "note": "Jack Frost is winter personified, and the possessive 's is turned into 'of' with his surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jack's university results leave everyone cold.",
+     "walkthrough": "The Jack in question is the wintry one who paints ice on windows. The British count cold weather this way, by how far it is below freezing.",
+     "definitionFit": "The phrase measures how far the temperature lies below freezing point, which is certainly chilly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jack's"
+    }
    }
   },
   {
@@ -361,8 +1274,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Where to eat In Germany?",
+    "text": "Where to eat in Germany?",
     "enumeration": "5"
+   },
+   "solution": "ESSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to eat in Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to eat in Germany",
+       "at": 0,
+       "note": "the question can be taken two ways: a German city is wanted, and its name is also the German verb for having a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry tourist asks for a restaurant in Berlin or Munich.",
+     "walkthrough": "The city lies in the Ruhr, in western Germany. Its name is spelt just like the German for 'to eat'.",
+     "definitionFit": "It is a place in Germany, a city in the Ruhr, and its name is also the German verb 'to eat'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eat"
+    }
    }
   },
   {
@@ -374,8 +1316,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Poem In ' the', picaresque style.",
+    "text": "Poem in the picaresque style.",
     "enumeration": "4"
+   },
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in tells you to look inside the words that come next for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the picaresque style",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes verse about the adventures of a likeable rogue.",
+     "walkthrough": "'Picaresque' describes tales of roguish adventurers and invites thoughts of literary form, but here only its letters matter.",
+     "definitionFit": "This is a long narrative poem about heroic deeds, such as the Iliad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "style"
+    }
    }
   },
   {
@@ -387,8 +1363,41 @@
    },
    "length": 9,
    "clue": {
-    "text": "The candidate is: possibly not last up.",
+    "text": "The candidate is possibly not last up.",
     "enumeration": "9"
+   },
+   "solution": "POSTULANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The candidate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 17,
+       "note": "possibly suggests one way things might turn out, so the letters may take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not last up",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One applicant may not be the final person called for interview.",
+     "definitionFit": "This is a person applying to join a religious order, so a candidate for admission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -400,8 +1409,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cliff falls little 'short of the Ingenious.",
+    "text": "Cliff falls little short of the ingenious.",
     "enumeration": "5"
+   },
+   "solution": "CLEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cliff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "falls little short of",
+       "at": 6,
+       "note": "to fall a little short is to stop just before the end, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ingenious",
+       "at": 28,
+       "gives": "CLEVER",
+       "note": "ingenious people are clever"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Cliff is very nearly a genius.",
+     "walkthrough": "'Cliff' looks like a man's name at the head of the sentence, but it is a steep rock face. The answer is a rare dialect word, also found in place names.",
+     "definitionFit": "It is an old or dialect word for a steep slope or crag, a variant of 'cleeve'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cliff"
+    }
    }
   },
   {
@@ -415,6 +1463,40 @@
    "clue": {
     "text": "Study proposals, being rivals.",
     "enumeration": "10"
+   },
+   "solution": "CONTENDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rivals",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "proposals",
+       "at": 6,
+       "gives": "TENDERS",
+       "note": "tenders are formal offers to do work at a stated price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Competing firms are told to look over each other's offers.",
+     "definitionFit": "People competing for the same title or prize are one another's rivals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
    }
   },
   {
@@ -426,8 +1508,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "War spells?",
+    "text": "War spoils?",
     "enumeration": "4"
+   },
+   "solution": "MARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "War",
+      "at": 0,
+      "meaning": "the Roman god of war stands for war itself"
+     },
+     {
+      "text": "spoils",
+      "at": 4,
+      "meaning": "damages or disfigures something, as a scratch does a polished table"
+     }
+    ],
+    "explanation": {
+     "surface": "Plunder is carried off by a victorious army.",
+     "walkthrough": "'War spoils' reads as plunder, but 'spoils' is a verb here, and 'War' is personified as the Roman god.",
+     "definitionFit": "The Roman god is used as a name for war itself, and as a verb the word means damages or impairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spoils"
+    }
    }
   }
  ]
