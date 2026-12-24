@@ -1,5 +1,6 @@
 """tools/listed_solution.py: the day before's answers printed as a word list under the day's grid."""
 import _path  # first: puts tools/ on the path
+import _calls
 import listed_solution
 
 LINES = ["Y'DAY'SSOLUTION.-ACROSS: I, Fuchsia; 5. Bolster: 9, Re-", "mote; 34, Lowest.", "DowN: 1. Fervent: 2, Catspaw."]
@@ -41,3 +42,7 @@ def test_an_askew_pages_lines_keep_their_order_and_reads_of_one_reader_add_up():
 
 def test_a_number_that_falls_is_another_list():
     assert listed_solution.rising({1: "FARES", 9: "SAGA", 2: "EXIT"}) == {1: "FARES", 9: "SAGA"}
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
