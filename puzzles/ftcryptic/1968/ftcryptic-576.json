@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 7 answers the paper printed; printed-crossing fills: 19-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 7 answers the paper printed",
   "printed": {
    "14-down": "WARNING",
    "16-across": "IMPATIENCE",
@@ -27,8 +27,88 @@
    "24-down": "OWLET",
    "25-across": "ENGAGING",
    "27-across": "BILLIARD"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "OSSEOUS",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "DAVYJONES",
+    "sure": 99,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "HOSPITAL",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ONCE",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TWIST",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SCORPION",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OBJECTOR",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "GRETNA",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SAND",
+    "sure": 92,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "GENITIVE",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "STUD",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "DIGGERS",
+    "sure": 96,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "TREE",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SLEEVE",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "EXTREMES",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +127,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ODDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he ever in?",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Queer",
+       "at": 0,
+       "gives": "ODD",
+       "note": "queer in its old sense of strange or peculiar"
+      },
+      {
+       "words": "fellow",
+       "at": 6,
+       "gives": "MAN",
+       "note": "a fellow is a chap, an adult male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls on an eccentric chap who never seems to be at home.",
+     "walkthrough": "The question asks whether he is at home; it really recalls the set phrase in which this person is always 'out', the one left over from a group.",
+     "definitionFit": "In the stock phrase he is always 'out', so the answer to the question is never."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -60,6 +176,35 @@
    "clue": {
     "text": "Like anyone's skeleton, even Napoleon's bony part",
     "enumeration": "7"
+   },
+   "solution": "OSSEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like anyone's skeleton, even Napoleon's bony part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like anyone's skeleton, even Napoleon's bony part",
+       "at": 0,
+       "note": "an adjective for what every skeleton is made of; 'bony part' also puns on the emperor's surname, Bonaparte"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even a great French emperor had an ordinary skeleton inside him.",
+     "walkthrough": "'Napoleon's bony part' plays on Bonaparte, but the emperor is only decoration: the clue wants a formal adjective.",
+     "definitionFit": "The word is a formal, anatomical adjective meaning made of bone, which describes any skeleton."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -79,6 +224,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DAVYJONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His locker is submerged",
+      "at": 0,
+      "meaning": "in sailors' talk, his locker is the bottom of the sea, where the drowned go"
+     },
+     {
+      "text": "the devil",
+      "at": 25,
+      "meaning": "sailors' old nickname for the evil spirit of the sea"
+     }
+    ],
+    "explanation": {
+     "surface": "Some wretched man's cupboard has been flooded, and he is cursed for it.",
+     "walkthrough": "'the devil' sounds like an exclamation of annoyance, but it is a second description of the same figure of nautical legend.",
+     "definitionFit": "In sailors' folklore he is the fiend of the deep, and his locker is the seabed where drowned men lie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "locker"
+    }
    }
   },
   {
@@ -98,6 +267,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a first class aviator",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "excellent",
+       "at": 3,
+       "gives": "AI",
+       "note": "A1 means first-rate, and its figure 1 is written as the letter I"
+      },
+      {
+       "words": "contest",
+       "at": 13,
+       "gives": "RACE",
+       "note": "a race is a contest of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top pilot puts on a splendid competition.",
+     "walkthrough": "'first class' could also suggest A1, but here it belongs to the pilot; 'excellent' is the word that supplies it.",
+     "definitionFit": "An ace is an expert, and one who flies is a fighter pilot with many victories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contest"
+    }
    }
   },
   {
@@ -111,6 +315,35 @@
    "clue": {
     "text": "Place where one is ill-treated?",
     "enumeration": "8"
+   },
+   "solution": "HOSPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place where one is ill-treated?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place where one is ill-treated?",
+       "at": 0,
+       "note": "split the hyphenated word: someone is ill, and is treated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere people suffer cruelty and abuse.",
+     "walkthrough": "'ill-treated' normally means abused; here it is taken as being treated while ill.",
+     "definitionFit": "Patients go there when they are ill and receive medical treatment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ill-treated"
+    }
    }
   },
   {
@@ -124,6 +357,33 @@
    "clue": {
     "text": "But that two-handed engine at the door stands ready to smite (Milton)",
     "enumeration": "4"
+   },
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But that two-handed engine at the door stands ready to smite (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But that two-handed engine at the door stands ready to smite (Milton)",
+       "at": 0,
+       "note": "a line from Milton's poem Lycidas, broken off early: supply the word that comes next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fearsome weapon waits at the doorway in a line of Milton.",
+     "walkthrough": "This is a quotation to complete, from Lycidas (1637). The line goes on to say how many times the engine will smite, 'and smite no more'.",
+     "definitionFit": "It is the next word of the quotation, telling us the engine needs only a single blow."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -137,6 +397,58 @@
    "clue": {
     "text": "If you want a good likeness, give a drink to the artist before it",
     "enumeration": "8"
+   },
+   "solution": "PORTRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you want a good likeness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "give",
+       "at": 29,
+       "note": "giving one thing to another hands it over, so the two are joined side by side"
+      },
+      {
+       "text": "before",
+       "at": 56,
+       "note": "before means that what has just been named stands in front of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 36,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      },
+      {
+       "words": "artist",
+       "at": 49,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "it",
+       "at": 63
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offer the painter some alcohol first and your picture will turn out flattering.",
+     "walkthrough": "The clue reads as a tip for sitters. 'it' looks like a pronoun for the likeness, but here it is simply its own two letters.",
+     "definitionFit": "Someone who wants a good likeness wants a picture of a person, drawn or painted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -150,6 +462,30 @@
    "clue": {
     "text": "Dickensian hero in a dance",
     "enumeration": "5"
+   },
+   "solution": "TWIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian hero",
+      "at": 0,
+      "meaning": "the surname of Oliver, the workhouse boy who asked for more"
+     },
+     {
+      "text": "a dance",
+      "at": 19,
+      "meaning": "the hip-swivelling craze of the early 1960s, made famous by Chubby Checker"
+     }
+    ],
+    "explanation": {
+     "surface": "A character from a Victorian novel is taking part in a ball.",
+     "walkthrough": "'in a dance' suggests a scene from a novel, but the clue is two separate meanings of one word.",
+     "definitionFit": "Oliver has this surname in Dickens's novel, and it is also a 1960s craze on the ballroom floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -163,6 +499,41 @@
    "clue": {
     "text": "The family tree showing descent and period",
     "enumeration": "7"
+   },
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The family tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "descent",
+       "at": 24,
+       "gives": "LINE",
+       "note": "a line is a succession of ancestors and descendants, as in 'the royal line'"
+      },
+      {
+       "words": "period",
+       "at": 36,
+       "gives": "AGE",
+       "note": "an age is a long stretch of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A genealogical chart sets out who came from whom, and when.",
+     "walkthrough": "'descent' could define the whole answer by itself, but here it supplies only the first part.",
+     "definitionFit": "A family tree sets out someone's ancestry, the line of forebears they come from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
    }
   },
   {
@@ -176,6 +547,62 @@
    "clue": {
     "text": "Strangely, the river seems to move always from south to north",
     "enumeration": "6"
+   },
+   "solution": "SEVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strangely, the river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seems to move",
+       "at": 21,
+       "note": "something moving between two points lies in the space that separates them"
+      },
+      {
+       "text": "from",
+       "at": 42,
+       "note": "from one point to another marks two ends, with something running in between"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "south",
+         "at": 47,
+         "gives": "S"
+        },
+        {
+         "words": "north",
+         "at": 56,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "always",
+       "at": 35,
+       "gives": "EVER",
+       "note": "ever means always, as in 'ever faithful'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British waterway appears, oddly, to flow uphill on the map.",
+     "walkthrough": "It is Britain's longest river, rising in Wales and ending in the Bristol Channel. 'Strangely' is there because it really ends well south of its source.",
+     "definitionFit": "It is a river of Wales and England, the longest in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strangely"
+    }
    }
   },
   {
@@ -189,6 +616,35 @@
    "clue": {
     "text": "The sign has a sting in its tail",
     "enumeration": "8"
+   },
+   "solution": "SCORPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sign has a sting in its tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sign has a sting in its tail",
+       "at": 0,
+       "note": "the sign is one of the zodiac, and the sting is a real one, carried by the creature that represents it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice ends with an unpleasant surprise for anyone who reads to the bottom.",
+     "walkthrough": "'a sting in its tail' is a stock phrase for a nasty surprise at the end; take it literally. The 'sign' is astrological, not a notice.",
+     "definitionFit": "This arachnid has venom at the end of its tail and represents a sign of the zodiac."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -202,6 +658,57 @@
    "clue": {
     "text": "Foul article about the marines but the words seem stereotyped",
     "enumeration": "7"
+   },
+   "solution": "FORMULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the words seem stereotyped",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 13,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Foul",
+         "at": 0
+        },
+        {
+         "words": "marines",
+         "at": 23,
+         "gives": "RM",
+         "note": "RM stands for Royal Marines, the British naval infantry"
+        }
+       ]
+      },
+      {
+       "words": "article",
+       "at": 5,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece insults some troops, though its phrases are all clichés.",
+     "walkthrough": "'Foul' invites an anagram, but its letters stay exactly as printed. The 'article' is grammatical, not journalistic.",
+     "definitionFit": "It is a set form of words, used so routinely that it sounds stock and stereotyped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -215,6 +722,34 @@
    "clue": {
     "text": "It is hard to get him to express his agreement",
     "enumeration": "8"
+   },
+   "solution": "OBJECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is hard to get him to express his agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is hard to get him to express his agreement",
+       "at": 0,
+       "note": "a person whose whole role is to say no, so consent is not to be expected"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy or tongue-tied man struggles to say that he agrees.",
+     "walkthrough": "It sounds as if he agrees but will not say so. In fact he is against the thing altogether, like someone who refuses military service on conscience.",
+     "definitionFit": "He is someone who protests or opposes, so agreement is the last thing you will hear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "express"
+    }
    }
   },
   {
@@ -228,6 +763,35 @@
    "clue": {
     "text": "Here the blacksmith forges the bonds of wedlock",
     "enumeration": "6"
+   },
+   "solution": "GRETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here the blacksmith forges the bonds of wedlock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here the blacksmith forges the bonds of wedlock",
+       "at": 0,
+       "note": "a Scottish border village where runaway couples were married over the smith's anvil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A village smith hammers out chains for married couples.",
+     "walkthrough": "The bonds are marriages, not ironwork. English couples eloped over the border to this village, as Scottish law let them marry without parental consent.",
+     "definitionFit": "This Scottish village just over the border is famous for weddings held in its smithy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forges"
+    }
    }
   },
   {
@@ -242,7 +806,39 @@
     "text": "The wing ran wild and received an admonition",
     "enumeration": "7"
    },
-   "solution": "WARNING"
+   "solution": "WARNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an admonition",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 13,
+       "note": "wild means out of control, so the letters run about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wing ran",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One side of a political party got out of hand and was told off.",
+     "definitionFit": "It is a caution or mild rebuke, telling someone to mend their ways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wing"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,6 +851,31 @@
    "clue": {
     "text": "Grit shown in the arena",
     "enumeration": "4"
+   },
+   "solution": "SAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grit",
+      "at": 0,
+      "meaning": "small loose grains of stone; in American slang, also courage"
+     },
+     {
+      "text": "shown in the arena",
+      "at": 5,
+      "meaning": "what covers the floor of a bullring; 'arena' is itself the Latin word for it"
+     }
+    ],
+    "explanation": {
+     "surface": "A fighter displays courage before the crowd.",
+     "walkthrough": "'Grit' looks like bravery in the ring; the plain meaning is what lies on the floor there.",
+     "definitionFit": "Both point to fine grains: gritty material, and what was strewn on the floor for gladiators and bullfighters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Grit"
+    }
    }
   },
   {
@@ -269,7 +890,36 @@
     "text": "As an operatic heroine might have said with irritability",
     "enumeration": "10"
    },
-   "solution": "IMPATIENCE"
+   "solution": "IMPATIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritability",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PATIENCE",
+     "parts": [
+      {
+       "words": "As an operatic heroine might have said",
+       "at": 0,
+       "note": "the title heroine of a Gilbert and Sullivan opera of 1881, a milkmaid, introduces herself by name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered soprano snaps out her line on stage.",
+     "walkthrough": "Gilbert and Sullivan named a comic opera after its milkmaid heroine. Her introduction of herself, run together, turns her virtue into its opposite.",
+     "definitionFit": "Someone with no tolerance of delay is short-tempered and easily annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,6 +932,63 @@
    "clue": {
     "text": "A fruit on the edge of a tangled net gives nourishment",
     "enumeration": "9"
+   },
+   "solution": "NUTRIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nourishment",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on means one thing adjoins another, so the pieces sit next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 2,
+       "gives": "NUT",
+       "note": "a nut is, botanically, a dry fruit with a hard shell"
+      },
+      {
+       "words": "the edge",
+       "at": 11,
+       "gives": "RIM",
+       "note": "a rim is an outer edge, as of a cup or wheel"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 25,
+         "note": "something tangled is in a muddle, so these letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something edible caught at the side of a knotted net makes a meal.",
+     "definitionFit": "It is a formal word for food, or whatever feeds and sustains the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fruit"
+    }
    }
   },
   {
@@ -295,6 +1002,35 @@
    "clue": {
     "text": "A clear case of possession",
     "enumeration": "8"
+   },
+   "solution": "GENITIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clear case of possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A clear case of possession",
+       "at": 0,
+       "note": "the case is a grammatical one, the form of a noun that shows ownership"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is obviously haunted by a demon, or caught holding illegal goods.",
+     "walkthrough": "'case' suggests a courtroom or an exorcism; think of Latin nouns instead.",
+     "definitionFit": "In grammar this is the case that shows who or what owns something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -309,7 +1045,41 @@
     "text": "I can sell my mixture as a mixture",
     "enumeration": "10"
    },
-   "solution": "MISCELLANY"
+   "solution": "MISCELLANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mixture",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture",
+       "at": 14,
+       "pick": 1,
+       "note": "a mixture is a blend of ingredients, so these letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can sell my",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader has a blend that can be sold under that very name.",
+     "walkthrough": "'mixture' is printed twice and does a different job each time: one signals the wordplay, the other defines.",
+     "definitionFit": "It is a collection of varied things, a medley or assortment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +1093,48 @@
     "text": "Gruesome when the horse swallows the vehicle",
     "enumeration": "7"
    },
-   "solution": "MACABRE"
+   "solution": "MACABRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gruesome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 24,
+       "note": "swallowing takes something inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse",
+       "at": 18,
+       "gives": "MARE",
+       "note": "a mare is a female horse"
+      },
+      {
+       "words": "vehicle",
+       "at": 37,
+       "gives": "CAB",
+       "note": "a cab is a taxi, once a horse-drawn carriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a horrific scene, a horse gulps down the carriage it should be pulling.",
+     "definitionFit": "Both describe something horrifying, grim and connected with death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallows"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,6 +1147,30 @@
    "clue": {
     "text": "Horses for your shirt",
     "enumeration": "4"
+   },
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horses",
+      "at": 0,
+      "meaning": "a group of animals kept for breeding or racing"
+     },
+     {
+      "text": "for your shirt",
+      "at": 7,
+      "meaning": "a small removable fastener used in place of a button on formal wear"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone offers a few horses in exchange for the shirt off your back.",
+     "walkthrough": "'Horses for your shirt' sounds like barter, or like losing your shirt at the races; the two halves are separate definitions.",
+     "definitionFit": "Both are everyday senses: a breeding establishment's animals, and a fastener for a dress shirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -349,6 +1184,31 @@
    "clue": {
     "text": "Spades from down under",
     "enumeration": "7"
+   },
+   "solution": "DIGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spades",
+      "at": 0,
+      "meaning": "tools that turn over the soil"
+     },
+     {
+      "text": "from down under",
+      "at": 7,
+      "meaning": "a nickname for Australians, especially their soldiers of the First World War"
+     }
+    ],
+    "explanation": {
+     "surface": "Garden tools have been brought up from below ground.",
+     "walkthrough": "'down under' seems to be beneath the soil, but it is Australia.",
+     "definitionFit": "Spades are tools for turning earth, and the word is also a nickname for Australian soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "under"
+    }
    }
   },
   {
@@ -362,6 +1222,49 @@
    "clue": {
     "text": "When everyone is in the wager, it is a moving spectacle",
     "enumeration": "6"
+   },
+   "solution": "BALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a moving spectacle",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wager",
+       "at": 24,
+       "gives": "BET",
+       "note": "a bet is a wager"
+      },
+      {
+       "words": "everyone",
+       "at": 5,
+       "gives": "ALL",
+       "note": "all means everybody, as in 'all agreed'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is touching to see the whole crowd join the same gamble.",
+     "walkthrough": "'moving' suggests stirring the emotions; here the performers are simply in motion.",
+     "definitionFit": "It is a show performed on stage by dancers, a spectacle made of movement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -373,10 +1276,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pinocchio, though not ten, could be a musician",
+    "text": "Pinochio, though not ten, could be a musician",
     "enumeration": "6"
    },
-   "solution": "CHOPIN"
+   "solution": "CHOPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a musician",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 26,
+       "note": "could be suggests that the letters might be turned into something else by rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "though not",
+         "at": 10,
+         "note": "not signals an absence, so something has to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pinochio",
+         "at": 0
+        },
+        {
+         "words": "ten",
+         "at": 21,
+         "gives": "IO",
+         "note": "the figures 10 look like the letters I and O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The famous puppet, though under ten years old, might play an instrument.",
+     "walkthrough": "The puppet's name properly has a double C; the wordplay works only with this one-C spelling. The 'ten' is a numeral, not his age.",
+     "definitionFit": "He was the Polish composer and pianist of the nocturnes and mazurkas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ten"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1344,34 @@
     "text": "A towel for the baby bird",
     "enumeration": "5"
    },
-   "solution": "OWLET"
+   "solution": "OWLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "baby bird",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "towel",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out, so these five letters are simply rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fetches a cloth to dry a wet chick.",
+     "walkthrough": "The clue gives no signal that letters are to be rearranged; the matching length of 'towel' is the only prompt.",
+     "definitionFit": "It is the young of a nocturnal bird of prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "towel"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1385,31 @@
     "text": "Delightful when ringing a lady",
     "enumeration": "8"
    },
-   "solution": "ENGAGING"
+   "solution": "ENGAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delightful",
+      "at": 0,
+      "meaning": "charming or attractive, as of a smile"
+     },
+     {
+      "text": "when ringing a lady",
+      "at": 11,
+      "meaning": "putting a betrothal ring on her finger"
+     }
+    ],
+    "explanation": {
+     "surface": "It is lovely to telephone a woman.",
+     "walkthrough": "'ringing' looks like a telephone call, but the ring is a piece of jewellery.",
+     "definitionFit": "A charming manner has this quality, and a man giving a woman a betrothal ring is doing it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ringing"
+    }
+   }
   },
   {
    "number": 26,
@@ -417,6 +1422,35 @@
    "clue": {
     "text": "Not an actor of the wooden type, was he?",
     "enumeration": "4"
+   },
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an actor of the wooden type, was he?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an actor of the wooden type, was he?",
+       "at": 0,
+       "note": "a celebrated actor-manager of Edwardian London whose surname suggests timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatregoers agree that a certain performer was never stiff on stage.",
+     "walkthrough": "Sir Herbert Beerbohm of this surname (1852-1917) ran His Majesty's Theatre in London. His acting was not wooden, though his name was.",
+     "definitionFit": "Sir Herbert Beerbohm had this stage surname, which is also a source of wood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wooden"
+    }
    }
   },
   {
@@ -431,7 +1465,35 @@
     "text": "A sort of cue for the striker",
     "enumeration": "8"
    },
-   "solution": "BILLIARD"
+   "solution": "BILLIARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of cue for the striker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of cue for the striker",
+       "at": 0,
+       "note": "the cue is a long tapering stick, and the striker is the player whose turn it is to hit the ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker on strike, or a footballer, waits for the signal to act.",
+     "walkthrough": "'cue' suggests a signal and 'striker' a footballer or a worker who has downed tools; both belong to a game on a green baize table.",
+     "definitionFit": "The word goes before 'cue' to name the stick used in a table game with three balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "striker"
+    }
+   }
   },
   {
    "number": 28,
@@ -444,6 +1506,31 @@
    "clue": {
     "text": "An open heart may be on it, a sharper's up it",
     "enumeration": "6"
+   },
+   "solution": "SLEEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An open heart may be on it",
+      "at": 0,
+      "meaning": "someone who shows their feelings freely is said to wear their heart there"
+     },
+     {
+      "text": "a sharper's up it",
+      "at": 28,
+      "meaning": "a sharper is a card cheat, who hides an ace there"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like an operating table awaiting heart surgery.",
+     "walkthrough": "'open heart' suggests surgery and 'heart' also a playing card, but the first half is the idiom for showing your feelings.",
+     "definitionFit": "It is the part of a garment where a frank person wears their heart and a cheat conceals a card."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -455,8 +1542,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "They are without the means to make ends meet, though pro verbally they do so",
+    "text": "They are without the means to make ends meet, though proverbially they do so",
     "enumeration": "8"
+   },
+   "solution": "EXTREMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are without the means to make ends meet, though proverbially they do so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are without the means to make ends meet, though proverbially they do so",
+       "at": 0,
+       "note": "means are middle values, so these are the outer ends; a proverb says that such opposites meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor people cannot pay their bills, yet folk wisdom says they manage.",
+     "walkthrough": "'means' looks like money but is the middle ground. The far ends of anything lack a middle, and the proverb says that they meet.",
+     "definitionFit": "They are the opposite ends of a scale, with the mean lying between, and proverbially they meet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -470,6 +1586,46 @@
    "clue": {
     "text": "Standing of state in U.S. without one German",
     "enumeration": "6"
+   },
+   "solution": "STATUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 26,
+       "note": "without means lacking, so something is to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state in U.S.",
+       "at": 12
+      },
+      {
+       "words": "one German",
+       "at": 34,
+       "gives": "EIN",
+       "note": "ein is the German word for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American state's reputation once its only German has left.",
+     "walkthrough": "'state in U.S.' suggests Ohio or Texas, but its letters are used just as printed. The German is a word, not a person.",
+     "definitionFit": "Your standing is your rank or position in the eyes of others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   }
  ]
