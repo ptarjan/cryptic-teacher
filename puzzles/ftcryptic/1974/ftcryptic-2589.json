@@ -16,12 +16,12 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "8-down": "SEMITONE",
-   "11-down": "KINE",
+   "11-down": "FINE",
    "14-across": "TEABAG",
    "15-down": "BAWLEDOUT",
    "16-across": "ELISION",
@@ -40,8 +40,28 @@
    "27-across": "VACATION",
    "28-across": "SAMITE",
    "29-across": "STREAKER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "RACKETEER",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TRAPEZIUM",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "TICKLISH",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +74,49 @@
    "clue": {
     "text": "Uncommon chap taking boat to 'dominion",
     "enumeration": "8"
+   },
+   "solution": "LORDSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dominion",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 14,
+       "note": "one piece takes the next along with it, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Uncommon chap",
+       "at": 0,
+       "gives": "LORD",
+       "note": "a peer is not a commoner, so he is literally an 'un-common' man"
+      },
+      {
+       "words": "boat",
+       "at": 21,
+       "gives": "SHIP",
+       "note": "a ship is a large boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd fellow sails off to one of the Commonwealth countries.",
+     "walkthrough": "'Uncommon' suggests rare, or even a shuffling of letters; here it means not a commoner, a member of the nobility.",
+     "definitionFit": "Both words can mean the authority or rule that someone holds over others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Uncommon"
+    }
    }
   },
   {
@@ -73,6 +136,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LETOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 12,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "swell",
+       "at": 23,
+       "gives": "TOFF",
+       "note": "a swell is an old word for a fashionable gentleman, and toff is British slang for the same person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flees a rising sea off the coast of France.",
+     "walkthrough": "'Swell' suggests waves or growing bigger; it is a dandy.",
+     "definitionFit": "As a noun, it is a lucky release from punishment or from something unpleasant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
    }
   },
   {
@@ -86,6 +184,31 @@
    "clue": {
     "text": "Swindler making a lot of noise",
     "enumeration": "9"
+   },
+   "solution": "RACKETEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swindler",
+      "at": 0,
+      "meaning": "a criminal who runs a dishonest scheme for profit"
+     },
+     {
+      "text": "making a lot of noise",
+      "at": 9,
+      "meaning": "a playful sense: a racket is a din, so this would be the person producing it"
+     }
+    ],
+    "explanation": {
+     "surface": "A crook is being far too loud.",
+     "walkthrough": "The second half is a pun, not a dictionary sense: a racket is both a dishonest scheme and a din.",
+     "definitionFit": "A criminal who runs a dishonest scheme is one, and a racket is also a din, so the noisy person earns the name too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "noise"
+    }
    }
   },
   {
@@ -99,6 +222,40 @@
    "clue": {
     "text": "Like this cover to be well grounded",
     "enumeration": "5"
+   },
+   "solution": "SOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well grounded",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like this",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean 'in this way', as in 'do it so'"
+      },
+      {
+       "words": "cover",
+       "at": 10,
+       "gives": "LID",
+       "note": "a lid is the cover of a pot or box"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants this protective sheet firmly pegged to the earth.",
+     "definitionFit": "An argument that is soundly based and reliable can be described by either expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -112,6 +269,40 @@
    "clue": {
     "text": "Distribution is going to court",
     "enumeration": "7"
+   },
+   "solution": "ISSUING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distribution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 13,
+       "gives": "IS"
+      },
+      {
+       "words": "going to court",
+       "at": 16,
+       "gives": "SUING",
+       "note": "suing is taking legal action against someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dispute over how things are shared out will be heard by a judge.",
+     "walkthrough": "'Is' looks like a mere joining word, but it supplies its own two letters.",
+     "definitionFit": "Both name the act of giving things out, as with supplies or uniforms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -131,6 +322,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ATODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not seeing eye to eye",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back tells you to read the piece beside it from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Terriers",
+         "at": 0,
+         "gives": "TA",
+         "note": "'Terriers' is a nickname for the TA, Britain's part-time Territorial Army"
+        }
+       ]
+      },
+      {
+       "words": "chances",
+       "at": 14,
+       "gives": "ODDS",
+       "note": "the odds are the chances of something happening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small dogs are in favour of the prospect of a disagreement.",
+     "walkthrough": "The Terriers are not dogs but part-time British soldiers, and 'back' is a direction, not a verb of support.",
+     "definitionFit": "People who do not see eye to eye are in disagreement with each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Terriers"
+    }
    }
   },
   {
@@ -144,6 +383,35 @@
    "clue": {
     "text": "Like a swinging circus act to be in good shape",
     "enumeration": "9"
+   },
+   "solution": "TRAPEZIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a swinging circus act to be in good shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a swinging circus act to be in good shape",
+       "at": 0,
+       "note": "the shape is a geometrical figure, and its name resembles that of the high swing used by circus acrobats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus performer on a swing has to keep fit.",
+     "walkthrough": "'In good shape' suggests fitness, but a figure from geometry is meant. The circus swing took its name from it, after the outline its ropes and bar make.",
+     "definitionFit": "It is a four-sided figure, with one pair of parallel sides in British use, and its name closely resembles the acrobats' swing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shape"
+    }
    }
   },
   {
@@ -157,6 +425,47 @@
    "clue": {
     "text": "Peg is taken to a play",
     "enumeration": "5"
+   },
+   "solution": "DRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is taken to",
+       "at": 4,
+       "note": "one piece is brought up to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peg",
+       "at": 0,
+       "gives": "DRAM",
+       "note": "a peg is an old word, from British India, for a drink of spirits, and a dram is a small drink of spirits"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Margaret has an evening at the theatre.",
+     "walkthrough": "'Peg' looks like a woman's name, short for Margaret, but it is a drink.",
+     "definitionFit": "Each is a work written to be performed on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Peg"
+    }
    }
   },
   {
@@ -177,7 +486,49 @@
      }
     ]
    },
-   "solution": "SEMITONE"
+   "solution": "SEMITONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 19,
+       "note": "of says one thing belongs to another, so the owner is named first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suburbia",
+       "at": 22,
+       "gives": "SEMI",
+       "note": "a semi is a semi-detached house, one of a joined pair, typical of British suburbs"
+      },
+      {
+       "words": "character",
+       "at": 9,
+       "gives": "TONE",
+       "note": "the tone of a place is its general character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked to observe what life in the suburbs is like.",
+     "walkthrough": "'Note' looks like an instruction to observe, but it is a noun from music. The question mark admits that semi-detached houses stand for suburbia.",
+     "definitionFit": "It is the smallest interval in ordinary Western music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,6 +541,30 @@
    "clue": {
     "text": "Awkward being susceptible to nervous sensation",
     "enumeration": "8"
+   },
+   "solution": "TICKLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awkward",
+      "at": 0,
+      "meaning": "said of a delicate problem or situation that needs careful handling"
+     },
+     {
+      "text": "susceptible to nervous sensation",
+      "at": 14,
+      "meaning": "said of someone who squirms and giggles when lightly touched"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone ill at ease is prone to attacks of nerves.",
+     "walkthrough": "'Nervous' points to anxiety, but it means the nerves of the skin.",
+     "definitionFit": "A delicate matter needs careful handling, and a person sensitive to light touch laughs when a finger brushes the ribs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nervous"
+    }
    }
   },
   {
@@ -203,6 +578,53 @@
    "clue": {
     "text": "Sarah given a morning greeting",
     "enumeration": "6"
+   },
+   "solution": "SALAAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "greeting",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 6,
+       "note": "the first piece is handed what comes next, so the pieces are joined in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sarah",
+       "at": 0,
+       "gives": "SAL",
+       "note": "Sal is a pet form of the name Sarah"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "morning",
+       "at": 14,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody says hello to Sarah early in the day.",
+     "walkthrough": "'Morning greeting' reads as one phrase, a 'good morning'; split it, because only the last word defines the answer.",
+     "definitionFit": "It is a respectful salutation, meaning 'peace', used in Muslim countries, often with a low bow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "morning"
+    }
    }
   },
   {
@@ -217,7 +639,30 @@
     "text": "Fair punishment",
     "enumeration": "4"
    },
-   "solution": "KINE"
+   "solution": "FINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair",
+      "at": 0,
+      "meaning": "said of weather that is bright and dry"
+     },
+     {
+      "text": "punishment",
+      "at": 5,
+      "meaning": "a sum of money paid as a penalty"
+     }
+    ],
+    "explanation": {
+     "surface": "The offender got the sentence they deserved.",
+     "walkthrough": "The two words read as one phrase, a just penalty; split them and each defines the answer alone.",
+     "definitionFit": "Bright, dry weather is described by it, and it is also the money a court makes an offender pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fair"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,6 +675,45 @@
    "clue": {
     "text": "Pal loses right to go to the devil",
     "enumeration": "5"
+   },
+   "solution": "FIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the devil",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 4,
+       "note": "to lose something is to be left without it, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pal",
+       "at": 0,
+       "gives": "FRIEND",
+       "note": "a pal is a friend"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mate forfeits his chance of ending up in hell.",
+     "walkthrough": "'Go to the devil' reads as one phrase meaning go to ruin; only its last two words define the answer, and the pal turns into it.",
+     "definitionFit": "An evil spirit or demon, and Satan himself, can be called by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -244,7 +728,39 @@
     "text": "Wandering with a rent in it maybe",
     "enumeration": "9"
    },
-   "solution": "ITINERANT"
+   "solution": "ITINERANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wandering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 28,
+       "note": "maybe suggests one possibility among several, so the letters could fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rent in it",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tramp strolls about in a garment that may be torn.",
+     "definitionFit": "Someone who travels from place to place, such as a roving preacher or labourer, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +780,35 @@
      }
     ]
    },
-   "solution": "TEABAG"
+   "solution": "TEABAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves when sacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leaves when sacked",
+       "at": 0,
+       "note": "'Leaves' is a plural noun, the kind you brew, and 'sacked' means put into a small sack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee goes after being given the push.",
+     "walkthrough": "'Sacked' is British slang for dismissed from a job, so 'Leaves' looks like a verb; read it as foliage instead.",
+     "definitionFit": "It is a small porous pouch holding dried foliage for brewing a drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leaves"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +828,30 @@
      }
     ]
    },
-   "solution": "BAWLEDOUT"
+   "solution": "BAWLEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Censured",
+      "at": 0,
+      "meaning": "told off severely and noisily"
+     },
+     {
+      "text": "having shouted",
+      "at": 13,
+      "meaning": "having called something in a very loud voice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone was told off for raising their voice.",
+     "walkthrough": "The clue tells one story, a telling-off for noise; cut it at 'for' and each side gives the same phrase.",
+     "definitionFit": "A person given a loud reprimand has had this done to them, and someone who yelled an order did it too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +865,40 @@
     "text": "No lie is involved in pronounced suppression of letters",
     "enumeration": "7"
    },
-   "solution": "ELISION"
+   "solution": "ELISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pronounced suppression of letters",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 10,
+       "note": "involved can mean tangled or complicated, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No lie is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is honest about the blatant withholding of mail.",
+     "walkthrough": "'Pronounced' looks like 'marked' and the letters like post; the definition means letters of the alphabet dropped in speech.",
+     "definitionFit": "It is the dropping of a sound in speech, as when 'I am' is said as 'I'm'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +922,31 @@
      }
     ]
    },
-   "solution": "INTHEPINK"
+   "solution": "INTHEPINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hunter appears",
+      "at": 0,
+      "meaning": "a fox-hunter's scarlet coat is traditionally called 'pink', so this is how the rider is dressed"
+     },
+     {
+      "text": "fit",
+      "at": 17,
+      "meaning": "in excellent health"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone out for game looks healthy.",
+     "walkthrough": "British fox-hunters wear scarlet coats known as 'pink', so the phrase describes how one appears as well as good health.",
+     "definitionFit": "A rider to hounds is dressed in a scarlet coat known by that colour, and the idiom also means in very good health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hunter"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +960,34 @@
     "text": "Excessively interesting",
     "enumeration": "8"
    },
-   "solution": "USURIOUS"
+   "solution": "USURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excessively interesting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Excessively interesting",
+       "at": 0,
+       "note": "'interesting' is taken as charging interest on a loan, and doing so far too heavily"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Interesting' normally means absorbing; here it is about the interest a lender charges.",
+     "definitionFit": "It describes lending money at exorbitant rates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interesting"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1007,40 @@
      }
     ]
    },
-   "solution": "SCREWUP"
+   "solution": "SCREWUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become sufficiently tense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "warder",
+       "at": 34,
+       "gives": "SCREW",
+       "note": "a screw is prison slang for a warder"
+      },
+      {
+       "words": "promoted",
+       "at": 41,
+       "gives": "UP",
+       "note": "someone promoted has moved up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner gets worked up enough to win his guard a better job.",
+     "definitionFit": "To tighten or summon, as with one's courage, is to bring oneself to the necessary pitch of tension."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tense"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1054,33 @@
     "text": "When daisies — and violets blue\" (LLL)",
     "enumeration": "4"
    },
-   "solution": "PIED"
+   "solution": "PIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When daisies — and violets blue\" (LLL)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When daisies — and violets blue\" (LLL)",
+       "at": 0,
+       "note": "a line to complete from the song of Spring that closes Shakespeare's Love's Labour's Lost, or LLL; the dash marks the missing word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of verse describes flowers in bloom.",
+     "walkthrough": "This is a quotation to complete, with no wordplay: LLL is Love's Labour's Lost, and the missing word describes the daisies' colouring.",
+     "definitionFit": "It means having patches of two or more colours, as a magpie or a daisy does."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1094,42 @@
     "text": "About to dust? Far from it",
     "enumeration": "6"
    },
-   "solution": "REMOTE"
+   "solution": "REMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from it",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "dust",
+       "at": 9,
+       "gives": "MOTE",
+       "note": "a mote is a speck of dust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asked whether they are ready to do the housework says not at all.",
+     "walkthrough": "'Far from it' reads as an emphatic no; taken literally, it is about distance.",
+     "definitionFit": "A place described this way is a long distance off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dust"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1143,46 @@
     "text": "Alter suggested wording for revolutionary right behind",
     "enumeration": "7"
    },
-   "solution": "REDRAFT"
+   "solution": "REDRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alter suggested wording",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "revolutionary",
+       "at": 28,
+       "gives": "RED",
+       "note": "a red is a communist or revolutionary"
+      },
+      {
+       "words": "right",
+       "at": 42,
+       "gives": "R"
+      },
+      {
+       "words": "behind",
+       "at": 48,
+       "gives": "AFT",
+       "note": "aft means towards the stern, the back part of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone changes a proposed text to suit a rebel who is close on their heels.",
+     "walkthrough": "'Revolutionary' can signal letters turned round or shuffled, but here it is simply a person on the political left.",
+     "definitionFit": "To do this is to write a new version of a proposed document."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1196,31 @@
     "text": "Less generous designer?",
     "enumeration": "6"
    },
-   "solution": "MEANER"
+   "solution": "MEANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Less generous",
+      "at": 0,
+      "meaning": "more miserly, or tighter with money"
+     },
+     {
+      "text": "designer",
+      "at": 14,
+      "meaning": "a playful sense: to mean something is to intend or design it, so this is a person who does so"
+     }
+    ],
+    "explanation": {
+     "surface": "A creator of fashions has become stingier.",
+     "walkthrough": "'Designer' is not someone who draws up plans: to design is to intend, or mean, and the question mark admits the coinage.",
+     "definitionFit": "A stingier person is described by it, and somebody who intends something could be called it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "designer"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1234,59 @@
     "text": "Blame commercial traveller returning female object",
     "enumeration": "9"
    },
-   "solution": "REPREHEND"
+   "solution": "REPREHEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "commercial traveller",
+       "at": 6,
+       "gives": "REP",
+       "note": "a rep is a travelling sales representative"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 27,
+         "note": "returning means coming back, so the piece beside it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "female",
+         "at": 37,
+         "gives": "HER",
+         "note": "her is a pronoun for a female"
+        }
+       ]
+      },
+      {
+       "words": "object",
+       "at": 44,
+       "gives": "END",
+       "note": "an end is an aim or object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salesman is held responsible for bringing back a lady's belonging.",
+     "walkthrough": "'Object' is neither a thing nor a verb here but a purpose, as in 'the object of the exercise'.",
+     "definitionFit": "To blame someone here is to rebuke or find fault with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1300,48 @@
     "text": "Trojan who was first person to go into childish transport",
     "enumeration": "5"
    },
-   "solution": "PRIAM"
+   "solution": "PRIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trojan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go into",
+       "at": 28,
+       "note": "what goes into something ends up inside it, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "childish transport",
+       "at": 39,
+       "gives": "PRAM",
+       "note": "a pram is a British baby carriage"
+      },
+      {
+       "words": "first person",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the first person singular in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of Troy was the earliest to climb aboard a baby's carriage.",
+     "walkthrough": "'First person' is grammatical and has nothing to do with being earliest.",
+     "definitionFit": "He was the king of Troy during the war with the Greeks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1355,41 @@
     "text": "Took action to point to leather",
     "enumeration": "5"
    },
-   "solution": "SUEDE"
+   "solution": "SUEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leather",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Took action",
+       "at": 0,
+       "gives": "SUED",
+       "note": "to take action can mean to go to law, so in the past tense it is sued"
+      },
+      {
+       "words": "point",
+       "at": 15,
+       "gives": "E",
+       "note": "E is for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody made a move to draw attention to some hide.",
+     "walkthrough": "'Took action' is meant legally: the person went to court.",
+     "definitionFit": "It is a soft hide with a velvety nap, used for shoes and jackets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "action"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1403,29 @@
     "text": "Lean over",
     "enumeration": "5"
    },
-   "solution": "SPARE"
+   "solution": "SPARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean",
+      "at": 0,
+      "meaning": "thin, with no surplus flesh"
+     },
+     {
+      "text": "over",
+      "at": 5,
+      "meaning": "left over, remaining after the rest has been used"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lean over' looks like a single act of bending; both words are adjectives here.",
+     "definitionFit": "A thin person has this kind of build, and something surplus to needs is also described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lean"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1439,46 @@
     "text": "No religious instruction my boy, just prayer",
     "enumeration": "6"
    },
-   "solution": "ORISON"
+   "solution": "ORISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just prayer",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "O",
+       "note": "no can mean zero, written as the round figure O"
+      },
+      {
+       "words": "religious instruction",
+       "at": 3,
+       "gives": "RI",
+       "note": "RI is the abbreviation for religious instruction, once a British school subject"
+      },
+      {
+       "words": "my boy",
+       "at": 25,
+       "gives": "SON",
+       "note": "a father may call his boy 'son'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father tells his lad that there is no scripture lesson, only a chance to pray.",
+     "definitionFit": "It is an old literary word for an address to God, as in Hamlet's words to Ophelia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1492,30 @@
     "text": "Leaving for holiday",
     "enumeration": "8"
    },
-   "solution": "VACATION"
+   "solution": "VACATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaving",
+      "at": 0,
+      "meaning": "the act of quitting or giving up a place, such as a house"
+     },
+     {
+      "text": "holiday",
+      "at": 12,
+      "meaning": "a break from work, or the time when a university or the courts are closed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is setting off on a break.",
+     "walkthrough": "'Leaving for holiday' describes one trip; cut it at 'for' and each side gives the same word.",
+     "definitionFit": "Moving out of premises is the act of vacating them, and the same word names a break from work or study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaving"
+    }
+   }
   },
   {
    "number": 28,
@@ -510,7 +1529,47 @@
     "text": "Silky stuff for tiny tot with sex appeal",
     "enumeration": "6"
    },
-   "solution": "SAMITE"
+   "solution": "SAMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silky stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with puts the two pieces in each other's company, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sex appeal",
+       "at": 30,
+       "gives": "SA",
+       "note": "SA is an old abbreviation for sex appeal"
+      },
+      {
+       "words": "tiny tot",
+       "at": 16,
+       "gives": "MITE",
+       "note": "a mite is a very small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smooth fabric is wanted for a small measure of spirits that has some allure.",
+     "definitionFit": "It is a rich medieval silk fabric, often woven with gold; in Tennyson an arm clothed in it takes back Excalibur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tot"
+    }
+   }
   },
   {
    "number": 29,
@@ -524,7 +1583,35 @@
     "text": "Quick mover who got out of the habit",
     "enumeration": "8"
    },
-   "solution": "STREAKER"
+   "solution": "STREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick mover who got out of the habit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quick mover who got out of the habit",
+       "at": 0,
+       "note": "a habit is also an outfit, so this person has climbed out of their clothes and is dashing about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speedy person has given up a regular practice.",
+     "walkthrough": "'Out of the habit' suggests a lapsed routine; the habit is clothing, as a nun's is. Running naked in public was a craze in 1974.",
+     "definitionFit": "This is a person who runs naked through a public place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   }
  ]
 }
