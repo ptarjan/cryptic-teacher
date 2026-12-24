@@ -1907,6 +1907,32 @@ def first_clue_set(text):
     return "\n".join(out)
 
 
+#: A Quick's clue set printed run on under the cryptic's columns opens "ACROSS 1 Incessantly (3,3,4) 6" / "DOWN 1 Too (4) 2": the
+#: heading, a number and its word on one line (the Gale Sunday Telegraph Two-in-One, 1995-2000), where the cryptic's own headings
+#: stand alone. QUICKIE_WORD: the "Quickie No. 1494" band over that set.
+RUN_ON_HEAD = re.compile(r"^\W*(?:ACR[O0]SS|D[O0]WN)\s*[:.;]?\s*\d{1,2}\s*[A-Za-z]", re.I)
+QUICKIE_WORD = re.compile(r"qu[il1]c?k[il1]e", re.I)
+
+
+def run_on_foot(lines, grid):
+    """The y at which a run-on Quick clue set starts in the words of `lines` ([[word]]): the highest RUN_ON_HEAD line standing
+    under a heading of its own line (CLUE_HEADING) over the same column, or the QUICKIE_WORD between the two, right of the grid.
+    None where the window holds no such line."""
+    words = [w for ws in lines for w in ws]
+    heads = [w for w in words if CLUE_HEADING.match(str(w[4]).strip())]
+    runs = []
+    for w in words:
+        if not RUN_ON_HEAD.match(str(w[4])):
+            continue
+        over = [h[3] for h in heads if w[0] <= (h[0] + h[2]) / 2 <= w[2] and h[3] < w[1]]
+        if over:
+            runs.append((w[1], max(over)))
+    if not runs:
+        return None
+    foot, head = min(runs)
+    return min([foot] + [w[1] for w in words if w[0] > grid[2] and head < w[1] < foot and QUICKIE_WORD.search(str(w[4]))])
+
+
 def sunday_gutter(lines, grid, sides):
     """The x between the ACROSS and DOWN columns right of a SUNDAY_RIGHT grid: the middle of the longest run in
     [0.35, 0.75] of the grid's width beyond its right edge that the fewest words (`lines`) of the columns' rows
@@ -29768,6 +29794,12 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     above = left = None
     ring_first = False  # RING_FIRST: set where the ringed window is queued ahead of this window's VLM asks
     every = lines + [ws for r in rapid.values() for ws in r]
+    # RUN_ON_FOOT: a Quick set run on under the cryptic's columns is no part of them: every reader's words from it down are left out.
+    quick_foot = run_on_foot(every, gbox) if paper.key == "galesundaytelegraph" else None
+    if quick_foot is not None:
+        lines = [ws for ws in lines if not ws or ws[0][1] < quick_foot]
+        rapid = {k: [ws for ws in r if not ws or ws[0][1] < quick_foot] for k, r in rapid.items()}
+        every = lines + [ws for r in rapid.values() for ws in r]
     if paper.four:
         if not g:
             return refuse(verdict, "not-a-grid", f"the grid gives the clues' counts, and it is unread: {why}"), None
@@ -29829,6 +29861,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         elif indy_sunday_beside(paper, d, gbox, kind):
             left = with_under(left, gbox, img.height)
     elif sides:
+        if quick_foot is not None:
+            foot = min(sides[2], int(quick_foot))
+            left = (sides[0], sides[1], foot)
+            if isinstance(sides, AboveSides):
+                left = AboveSides(left)
+                left.top = sides.top
+            sides = left
         left = sides
         if len(sides[1]) > 1:
             left = (sides[0], (sides[1][0], *sunday_gutter(every, gbox, sides)), sides[2])
