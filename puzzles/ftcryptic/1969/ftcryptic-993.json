@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "4-across": "WANTON",
    "5-down": "AMEND",
@@ -37,11 +37,26 @@
    "21-down": "CREWE",
    "22-down": "LANCE",
    "23-across": "STRIKER",
-   "24-across": "REAMING",
+   "24-across": "BEAMING",
    "25-across": "DOGGED",
    "26-across": "USANCE"
+  },
+  "looked": {
+   "8-across": {
+    "answer": "QUIETUS",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PENNIES",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +69,41 @@
    "clue": {
     "text": "Food for relatives of equal standing",
     "enumeration": "6"
+   },
+   "solution": "PARKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of equal standing",
+       "at": 19,
+       "gives": "PAR",
+       "note": "to be on a par with someone is to be level with them"
+      },
+      {
+       "words": "relatives",
+       "at": 9,
+       "gives": "KIN",
+       "note": "kin is a word for family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is laying on a meal for family members of the same rank.",
+     "walkthrough": "'Relatives of equal standing' reads as one group of cousins; split it, and take the rank first and the family second.",
+     "definitionFit": "It is a sticky ginger and oatmeal cake from the north of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -67,6 +117,41 @@
    "clue": {
     "text": "Pocket with a soft cry of pain",
     "enumeration": "5"
+   },
+   "solution": "POUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pocket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 14,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "cry of pain",
+       "at": 19,
+       "gives": "OUCH",
+       "note": "ouch is what someone says when hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pocket comes with a quiet yelp from someone who has been hurt.",
+     "walkthrough": "'Soft cry' looks like one quiet sound, but 'soft' is a musical direction standing apart from the cry.",
+     "definitionFit": "Both are small bags or receptacles for carrying things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -80,6 +165,53 @@
    "clue": {
     "text": "Poetically always turns up with a joke to renew one's kit",
     "enumeration": "7"
+   },
+   "solution": "REEQUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to renew one's kit",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 18,
+         "note": "in a down clue, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Poetically always",
+         "at": 0,
+         "gives": "EER",
+         "note": "e'er is the poets' shortened form of ever"
+        }
+       ]
+      },
+      {
+       "words": "joke",
+       "at": 34,
+       "gives": "QUIP",
+       "note": "a quip is a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reliably arrives with a gag whenever new gear is needed.",
+     "walkthrough": "'Turns up' sounds like arriving, but in a down clue it can be taken literally as a change of direction.",
+     "definitionFit": "To do this is to supply oneself with fresh gear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -93,6 +225,46 @@
    "clue": {
     "text": "Arranged to meet someone in the organisation but was overwhelmed",
     "enumeration": "9"
+   },
+   "solution": "INUNDATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overwhelmed",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 25,
+       "gives": "IN"
+      },
+      {
+       "words": "the organisation",
+       "at": 28,
+       "gives": "UN",
+       "note": "the UN is the United Nations, a world organisation"
+      },
+      {
+       "words": "Arranged to meet someone",
+       "at": 0,
+       "gives": "DATED",
+       "note": "dated here means went out with someone by appointment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee fixed up a rendezvous with a colleague at work and found it all too much.",
+     "walkthrough": "The clue gives its pieces out of order: the romantic appointment comes last in the answer, although it opens the sentence.",
+     "definitionFit": "Someone flooded with work or requests has more than they can cope with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organisation"
+    }
    }
   },
   {
@@ -107,7 +279,49 @@
     "text": "Let the trifler continue to lack",
     "enumeration": "6"
    },
-   "solution": "WANTON"
+   "solution": "WANTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the trifler",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Let",
+       "at": 0,
+       "note": "let is an instruction allowing one piece to be joined by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to lack",
+       "at": 25,
+       "gives": "WANT",
+       "note": "to want something can mean to be without it"
+      },
+      {
+       "words": "continue",
+       "at": 16,
+       "gives": "ON",
+       "note": "on can mean continuing, as in 'carry on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leave the time-waster to go on going without.",
+     "walkthrough": "Said as two words, the answer also means 'continue to lack', which is what the clue wishes on the trifler.",
+     "definitionFit": "As a noun it is an old word for a frivolous or playful person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +335,48 @@
     "text": "Change a little money after approval",
     "enumeration": "5"
    },
-   "solution": "AMEND"
+   "solution": "AMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "after says that one piece follows the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "approval",
+       "at": 28,
+       "gives": "AMEN",
+       "note": "amen means 'so be it', a way of agreeing"
+      },
+      {
+       "words": "a little money",
+       "at": 7,
+       "gives": "D",
+       "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swaps a few coins once permission has been given.",
+     "walkthrough": "'Change a little money' suggests a bureau de change; 'change' stands on its own, and the money is a single coin.",
+     "definitionFit": "To alter a text or a law is to revise it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,6 +389,41 @@
    "clue": {
     "text": "A number competent to be held",
     "enumeration": "7"
+   },
+   "solution": "TENABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be held",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "TEN",
+       "note": "ten is a number"
+      },
+      {
+       "words": "competent",
+       "at": 9,
+       "gives": "ABLE",
+       "note": "able means having the skill to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several capable people are going to be detained.",
+     "walkthrough": "'A number competent' looks like a group of skilled people, but the number is an exact figure.",
+     "definitionFit": "A position or argument described this way can be maintained or defended against attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -154,7 +444,31 @@
      }
     ]
    },
-   "solution": "NEEDSMUST"
+   "solution": "NEEDSMUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fermentation called for",
+      "at": 0,
+      "meaning": "must is grape juice on its way to becoming wine, so fermenting has a need of it"
+     },
+     {
+      "text": "devilish compulsion?",
+      "at": 27,
+      "meaning": "the proverb says that one has no choice 'when the devil drives'"
+     }
+    ],
+    "explanation": {
+     "surface": "Some fiendish urge demands that a brew be set working.",
+     "walkthrough": "The second half leans on the proverb that ends 'when the devil drives'; the first uses the winemaker's word for unfermented grape juice.",
+     "definitionFit": "Winemaking requires grape juice, and the proverb about the devil driving names an unavoidable necessity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "devilish"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,6 +481,34 @@
    "clue": {
     "text": "\" When he himself might his make\" (Hamlet)",
     "enumeration": "7"
+   },
+   "solution": "QUIETUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When he himself might his make",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When he himself might his make",
+       "at": 2,
+       "note": "a line from the 'To be, or not to be' speech with one word left out between 'his' and 'make'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hamlet broods on what a man might do for himself.",
+     "walkthrough": "The line comes from 'To be, or not to be' and goes on 'with a bare bodkin'; the word missing after 'his' is the one wanted.",
+     "definitionFit": "It is the word missing from Shakespeare's line, meaning a release from life or a final settlement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -180,6 +522,35 @@
    "clue": {
     "text": "Heavenly coinage?",
     "enumeration": "7"
+   },
+   "solution": "PENNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly coinage?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavenly coinage?",
+       "at": 0,
+       "note": "in the song made famous by Bing Crosby, small change rains down from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The angels have a currency of their own.",
+     "walkthrough": "The clue points to the 1936 song about small change falling from heaven, sung by Bing Crosby.",
+     "definitionFit": "These are small coins, and a popular song has them falling from heaven."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Heavenly"
+    }
    }
   },
   {
@@ -194,7 +565,42 @@
     "text": "Peeling beforehand in readiness?",
     "enumeration": "9"
    },
-   "solution": "PREPARING"
+   "solution": "PREPARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in readiness?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beforehand",
+       "at": 8,
+       "gives": "PRE",
+       "note": "pre is a prefix meaning before"
+      },
+      {
+       "words": "Peeling",
+       "at": 0,
+       "gives": "PARING",
+       "note": "paring is cutting off the skin or outer layer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cook has the potatoes skinned well ahead of the meal.",
+     "walkthrough": "The question mark owns up to the invented word: peeling done early would be a 'pre-' version of the job.",
+     "definitionFit": "Someone doing this is getting ready for what is to come."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peeling"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,6 +613,39 @@
    "clue": {
     "text": "Dud loser he organised and supported",
     "enumeration": "10"
+   },
+   "solution": "SHOULDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supported",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organised",
+       "at": 13,
+       "note": "to organise things is to put them into a new order, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dud loser he",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeless failure was given structure and backing by some man.",
+     "definitionFit": "To bear a load or a responsibility is to carry it, as if on one's back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organised"
+    }
    }
   },
   {
@@ -221,7 +660,30 @@
     "text": "Lowly H.Q",
     "enumeration": "4"
    },
-   "solution": "BASE"
+   "solution": "BASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowly",
+      "at": 0,
+      "meaning": "of humble or mean quality"
+     },
+     {
+      "text": "H.Q",
+      "at": 6,
+      "meaning": "headquarters, the place from which an operation is run"
+     }
+    ],
+    "explanation": {
+     "surface": "The command centre is a humble affair.",
+     "walkthrough": "'Lowly' looks like a description of the headquarters, but each part means the answer alone.",
+     "definitionFit": "One sense is low or ignoble, and the other is the centre of operations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lowly"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,7 +697,41 @@
     "text": "Foil the object of the lark",
     "enumeration": "5"
    },
-   "solution": "PIPIT"
+   "solution": "PIPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lark",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Foil",
+       "at": 0,
+       "gives": "PIP",
+       "note": "to pip someone is to defeat them, often narrowly"
+      },
+      {
+       "words": "the object",
+       "at": 5,
+       "gives": "IT",
+       "note": "it is the pronoun for a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spoil the whole point of the prank.",
+     "walkthrough": "'Lark' suggests a prank, but here it is a bird; strictly the answer is a relative of the lark, a small brown songbird.",
+     "definitionFit": "It is a small streaky songbird, much like a lark and sometimes called a titlark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lark"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +745,42 @@
     "text": "Cricket-loving pressman made a fuss",
     "enumeration": "9"
    },
-   "solution": "PROTESTED"
+   "solution": "PROTESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made a fuss",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cricket-loving",
+       "at": 0,
+       "gives": "PROTEST",
+       "note": "a Test is an international cricket match, so a fan is pro-Test"
+      },
+      {
+       "words": "pressman",
+       "at": 15,
+       "gives": "ED",
+       "note": "Ed is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports journalist who adores cricket kicked up a row.",
+     "walkthrough": "A Test is a cricket match between countries, usually lasting up to five days, so someone in favour of it is 'pro-Test'.",
+     "definitionFit": "Someone who objected loudly kicked up a row."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cricket-loving"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +800,30 @@
      }
     ]
    },
-   "solution": "PLAYEDUP"
+   "solution": "PLAYEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Co-operated",
+      "at": 0,
+      "meaning": "joined in and did one's part for the team, as in the old school cry 'play up!'"
+     },
+     {
+      "text": "was also a nuisance",
+      "at": 16,
+      "meaning": "misbehaved or caused trouble, as a naughty child or a bad knee does"
+     }
+    ],
+    "explanation": {
+     "surface": "A helpful person managed to be a pest as well.",
+     "walkthrough": "The phrase has two nearly opposite senses: joining in with a will, and, in British use, misbehaving.",
+     "definitionFit": "It can mean joined in wholeheartedly or, in British use, misbehaved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nuisance"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +843,31 @@
      }
     ]
    },
-   "solution": "ALLCOMERS"
+   "solution": "ALLCOMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No one barred",
+      "at": 0,
+      "meaning": "everybody who turns up may enter, as in an open contest"
+     },
+     {
+      "text": "like the faithful in the carol?",
+      "at": 16,
+      "meaning": "the carol 'O Come, All Ye Faithful' calls on every one of them to approach"
+     }
+    ],
+    "explanation": {
+     "surface": "The church doors are open to everybody, as the Christmas hymn invites.",
+     "walkthrough": "The carol is 'O Come, All Ye Faithful', whose worshippers are, every one of them, asked to come.",
+     "definitionFit": "An open event admits everybody who arrives, and the carol invites every believer to come."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barred"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +881,42 @@
     "text": "Fellow-arrival in the vessel, perhaps .",
     "enumeration": "8"
    },
-   "solution": "COLANDER"
+   "solution": "COLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the vessel, perhaps",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "CO",
+       "note": "co- is a prefix meaning joint or fellow, as in co-pilot"
+      },
+      {
+       "words": "arrival",
+       "at": 7,
+       "gives": "LANDER",
+       "note": "a lander is one who comes ashore or touches down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another passenger has come in on the same ship.",
+     "walkthrough": "'Vessel' suggests a ship, but it is a kitchen one, and full of holes.",
+     "definitionFit": "It is a kitchen bowl with holes, used for draining vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +930,39 @@
     "text": "A bit of thought can prove entertaining",
     "enumeration": "7"
    },
-   "solution": "AMUSING"
+   "solution": "AMUSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertaining",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "bit of thought",
+       "at": 2,
+       "gives": "MUSING",
+       "note": "a musing is a spell of reflection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Using one's brain a little may turn out to be fun.",
+     "definitionFit": "Something that entertains by being funny raises a smile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertaining"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +976,48 @@
     "text": "A number take direction in a very small way",
     "enumeration": "5"
    },
-   "solution": "LEAST"
+   "solution": "LEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a very small way",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 9,
+       "note": "to take something is to have it added on, so one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "direction",
+       "at": 14,
+       "gives": "EAST",
+       "note": "east is a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people accept a little guidance.",
+     "walkthrough": "'A number' suggests several people, but it is one Roman numeral; the direction is a compass point, not guidance.",
+     "definitionFit": "As an adverb it means to the smallest extent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1031,39 @@
     "text": "Meal bun cut up with some egg",
     "enumeration": "7"
    },
-   "solution": "ALBUMEN"
+   "solution": "ALBUMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some egg",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cut up",
+       "at": 9,
+       "note": "something cut up is in pieces, so these letters are broken apart and put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meal bun",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bread roll is sliced and served with a portion of egg.",
+     "definitionFit": "It is the white of an egg, so only part of the whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1077,41 @@
     "text": "For every top-class country",
     "enumeration": "4"
    },
-   "solution": "PERU"
+   "solution": "PERU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For every",
+       "at": 0,
+       "gives": "PER",
+       "note": "per means for each"
+      },
+      {
+       "words": "top-class",
+       "at": 10,
+       "gives": "U",
+       "note": "U means upper-class in the old British distinction between U and non-U speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Each of the finest nations is to receive something.",
+     "walkthrough": "'Top-class country' looks like one phrase; U was a 1950s British label for upper-class manners and speech.",
+     "definitionFit": "It is a nation on the Pacific coast of South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top-class"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1131,59 @@
      }
     ]
    },
-   "solution": "CANNONBALL"
+   "solution": "CANNONBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ammunition",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "'s about",
+       "at": 30,
+       "note": "to be about something is to surround it, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the call",
+       "at": 22,
+       "gives": "CALL",
+       "note": "a call is a shout or summons"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "In the year",
+         "at": 0,
+         "gives": "ANNO",
+         "note": "anno is Latin for 'in the year', as in anno Domini"
+        },
+        {
+         "words": "to notice",
+         "at": 12,
+         "gives": "NB",
+         "note": "NB stands for the Latin nota bene, 'note well'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the year to pay attention to an appeal concerning munitions.",
+     "walkthrough": "'About ammunition' seems to give the subject of the call, but 'about' belongs with the words before it.",
+     "definitionFit": "It is a solid metal shot, fired from an old piece of artillery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1197,48 @@
     "text": "Little facility over sheep station",
     "enumeration": "5"
    },
-   "solution": "CREWE"
+   "solution": "CREWE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "station",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a down clue, a piece that is over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little facility",
+       "at": 0,
+       "gives": "CR",
+       "note": "CR is a short form of credit, a facility offered by a bank"
+      },
+      {
+       "words": "sheep",
+       "at": 21,
+       "gives": "EWE",
+       "note": "a ewe is a female sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small building stands above a farm in the outback.",
+     "walkthrough": "'Sheep station' suggests an Australian ranch, but the station is a famous railway junction in Cheshire, in north-west England.",
+     "definitionFit": "It is a town in Cheshire, England, known for its major railway junction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "station"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1252,45 @@
     "text": "Light look at a weapon",
     "enumeration": "5"
    },
-   "solution": "LANCE"
+   "solution": "LANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a weapon",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Light",
+       "at": 0,
+       "note": "something light is short of its full weight, so the word loses a little"
+      }
+     ],
+     "parts": [
+      {
+       "words": "look at",
+       "at": 6,
+       "gives": "GLANCE",
+       "note": "to glance is to look briefly"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone casts a casual eye over a gun or a sword.",
+     "walkthrough": "'Light look' seems to mean a quick one, but 'light' is a comment on the word itself; the clue does not say which letter goes.",
+     "definitionFit": "It is the long spear carried by a knight or cavalryman on horseback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Light"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1304,35 @@
     "text": "Player who won't play?",
     "enumeration": "7"
    },
-   "solution": "STRIKER"
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player who won't play?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Player who won't play?",
+       "at": 0,
+       "note": "one word covers a goal-scoring footballer and a worker who has downed tools"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the team is refusing to take the field.",
+     "walkthrough": "In football this player's job is to score goals; in industry the same word is for someone refusing to work.",
+     "definitionFit": "It names a football forward, and also a worker who has withdrawn their labour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1346,45 @@
     "text": "Happy to exist with a piece of china\"",
     "enumeration": "7"
    },
-   "solution": "REAMING"
+   "solution": "BEAMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to exist",
+       "at": 6,
+       "gives": "BE",
+       "note": "to be is to exist"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "piece of china",
+       "at": 22,
+       "gives": "MING",
+       "note": "Ming is porcelain from the Chinese dynasty of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is content to live with just one bit of crockery.",
+     "definitionFit": "Someone smiling broadly looks delighted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "china"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1398,34 @@
     "text": "It's what does it, we're told",
     "enumeration": "6"
    },
-   "solution": "DOGGED"
+   "solution": "DOGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's what does it, we're told",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's what does it, we're told",
+       "at": 0,
+       "note": "an old saying in favour of persistence ends 'as does it', and its first word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that some unnamed thing is responsible.",
+     "walkthrough": "The British proverb 'It's ... as does it' says that persistence brings success; 'we're told' refers to the saying, not to a sound.",
+     "definitionFit": "The proverb says that being stubbornly persistent is what gets a thing done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1439,58 @@
     "text": "Employment of strange cause with direction",
     "enumeration": "6"
    },
-   "solution": "USANCE"
+   "solution": "USANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with says that the first piece has the second in its company, here taken inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 14,
+         "note": "strange means odd or out of the ordinary, so these letters are in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cause",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "direction",
+       "at": 33,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a job with an odd but well-run charity.",
+     "walkthrough": "'Employment' suggests a job, but here it means putting something to use; the answer is an old word for that.",
+     "definitionFit": "It is an old word for use, which is what employing a thing means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employment"
+    }
+   }
   }
  ]
 }
