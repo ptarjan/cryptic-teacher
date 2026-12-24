@@ -285,14 +285,21 @@ def keep_unlanded(base, text, pids):
     return shape_queue.dump(out)
 
 
-def drop_pruned(text, rel):
+def drop_pruned(text, rel, pids):
     """`text` (the list as staged) without the rows the planner's prune dropped from the
     burn tree (prune_shape_queue.take_pending): nothing else commits that edit, so the
-    committed list kept its ghost rows (1804 on master against 677 in the burn)."""
+    committed list kept its ghost rows (1804 on master against 677 in the burn).
+    A row is judged on the puzzle as this commit leaves it: the tree's file for one
+    of `pids`, HEAD's for any other. The tree holds other runs' uncommitted hints,
+    and a row dropped on one of those left master its old, refused hint with no row
+    (times-6645 25d, 12-23: withheld by a bag still in flight, dropped by a
+    sibling's commit)."""
     import prune_shape_queue
     import shape_queue
     rows = json.loads(text or "[]")
-    gone = prune_shape_queue.take_pending(rows, Path(rel).stem if _is_shard(rel) else None)
+    def load(pid):
+        return (prune_shape_queue._load if pid in pids else prune_shape_queue.load_committed)(pid)
+    gone = prune_shape_queue.take_pending(rows, Path(rel).stem if _is_shard(rel) else None, load)
     if not gone:
         return text
     return shape_queue.dump([r for r in rows if r["id"] not in gone])
@@ -378,7 +385,7 @@ def stage(*pids):
                 new = hold_unchanged(text, new, pid)
             text = new
         if is_list(rel):
-            text = drop_pruned(text, rel)
+            text = drop_pruned(text, rel, set(pids))
             text = keep_unlanded(head, text, set(pids))   # after the drop: a pid's unsettled row stays
         info.append(_stage_blob(rel, text))
     git("update-index", "--index-info", stdin="".join(info))

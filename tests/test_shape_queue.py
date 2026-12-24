@@ -17,6 +17,7 @@ import annotate_check as AC
 import annotation
 import fetch_puzzle as F
 import groups
+import own_rows as OR
 import shape_queue as Q
 
 fails = 0
@@ -285,7 +286,6 @@ check("no temp file is left beside the list", not list(tmp.glob(".shape_reannota
 
 # A row leaves the queue only with the annotation that settled it
 # (own_rows.keep_unlanded): a withdrawn or failed run's pruned rows stay.
-import own_rows as OR
 head = Q.dump([{"id": "a-1#1a", "reason": "r"}, {"id": "w-1#2d", "reason": "r"},
                {"id": "w-1#3a", "reason": "r"}, {"id": "z-9#4a", "reason": "r"}])
 staged = Q.dump([{"id": "a-1#1a", "reason": "r"}, {"id": "z-9#4a", "reason": "r"}])   # w-1's rows pruned in the tree
@@ -350,6 +350,29 @@ check("... and leaves them pending", PR.pending_path().read_text().split() == ["
 check("their own takes the settled row, not one still flagged",
       PR.take_pending(rows_, Q.shard_of("stale-1"), _one) == {"stale-1#2a"})
 check("each id once", PR.pending_path().read_text() == "")
+# A commit drops a pruned row only on what it commits: another run's uncommitted hint in the
+# tree is no reason (times-6645 25d, 12-23: master kept the refused hint and lost its row).
+import puzzle_paths, subprocess
+_repo = tmp / "judged"
+_repo.mkdir()
+_file = _repo / "stale-1.json"
+def _git(*args): subprocess.run(["git", "-C", str(_repo), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                                check=True, capture_output=True)
+_git("init", "-q")
+_file.write_text(json.dumps({**pz, "entries": [entry(2, bad)]}))   # HEAD: still flagged
+_git("add", "stale-1.json")
+_git("commit", "-qm", "x")
+_file.write_text(json.dumps({**pz, "entries": [entry(2, fine)]}))  # the tree: a run in flight
+_find, puzzle_paths.find_listed = puzzle_paths.find_listed, lambda pid: _file
+_text = Q.dump([{"id": "stale-1#2a", "reason": "arity_ins: x"}])
+def _staged(*pids):
+    PR.note_pending({"stale-1#2a"})
+    return json.loads(OR.drop_pruned(_text, Q.REL + "/" + Q.shard_of("stale-1") + ".json", set(pids)))
+check("a sibling's commit keeps the row of a hint not yet committed", _staged("other-1") == json.loads(_text))
+check("the puzzle's own commit drops it", _staged("stale-1") == [])
+_git("commit", "-qam", "y")
+check("once committed, any commit of the shard drops it", _staged("other-1") == [])
+puzzle_paths.find_listed = _find
 PR.pending_path = _path
 
 # mephisto-3264 (11-15..17): a pending row on a puzzle that awaits its preamble is no one's to

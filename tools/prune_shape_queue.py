@@ -89,6 +89,21 @@ def removable(rs, load=_load):
 AUTO_EVERY_S = 1800   # the planner prunes at most this often: it loads every queued puzzle
 
 
+def load_committed(pid):
+    """Puzzle `pid` as HEAD holds its file, not as this tree has it; None where HEAD cannot say."""
+    import subprocess
+    from puzzle_paths import find_listed
+    try:
+        path = find_listed(pid)
+        if not path:
+            return None
+        head = subprocess.run(["git", "-C", str(path.parent), "show", f"HEAD:./{path.name}"],
+                              capture_output=True, text=True, check=False)
+        return json.loads(head.stdout) if head.returncode == 0 else None
+    except (SystemExit, OSError, ValueError):
+        return None
+
+
 def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
     """What the planner runs: drop the stale rows (stale_ids) and the convention-series shape
     rows (never redone, they only hid good walkthroughs) in one locked rewrite. Returns the
@@ -137,7 +152,8 @@ def take_pending(rows, shard=None, load=_load):
     """The pruned ids among `rows`, HEAD's rows of one shard ("times-18"; None: the whole list), taken
     off the file: their drop is being committed, and one that is not comes back to the tree at the next
     sync and is pruned again. The other shards' ids stay for their own commits. Each is judged once more
-    (removable): a row queued again since, or pruned by a tree with other code or files, is kept."""
+    (removable, on the puzzle `load` gives: what the commit will hold): a row queued again since, or
+    pruned by a tree with other code or files, is kept."""
     path = pending_path()
     try:
         ids = set(path.read_text().split())
