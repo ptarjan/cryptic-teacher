@@ -111,6 +111,27 @@ check("an already marked clue is refused and keeps its reason", "already marked"
 check("a lapsed note is refused", "no longer stands" in res["5-across"])
 check("a missing light and a bad id are refused", res["9-down"] == "no such light" and "not a light" in res["x"])
 
+# --- a preamble filed or changed marks the withheld clues, once per change
+def noted(preamble=None):
+    p = {"id": "x-4", "entries": [light(1), light(2, "down"), light(3, annotation={"definitions": []})]}
+    by_id(p)["1-across"][F.WITHHELD] = F.withheld_note(WHY, by_id(p)["1-across"])
+    if preamble:
+        p["preamble"] = preamble
+    return p
+
+def marks(old, new):
+    F.recheck_for_preamble(old, new)
+    return {groups.entry_id(e) for e in new["entries"] if e.get(F.WITHHELD, {}).get(F.RECHECK) == F.RECHECK_PREAMBLE}
+
+check("a preamble filed marks the withheld clue only", marks(noted(), noted("Ignore one word.")) == {"1-across"})
+check("a changed preamble marks it", marks(noted("Ignore one word."), noted("Ignore two words.")) == {"1-across"})
+check("the same preamble does not", marks(noted("Ignore one word."), noted("Ignore  one word")) == set())
+check("nor a new file, nor a preamble gone", marks(None, noted("Ignore one word.")) == set()
+      and marks(noted("Ignore one word."), noted()) == set())
+filed = noted("Ignore one word.")
+marks(noted(), filed)
+check("the annotator is sent to the preamble", "Read `preamble`" in AC.recheck_view(filed, ["1-across"])["1-across"])
+
 # --- merging: the mark and a fresh record are each one value
 def pz(**kw):
     en = {"number": 1, "direction": "down", "solution": "AB", "clue": {"text": "Clue"}}
@@ -164,6 +185,10 @@ try:
     base_record = copy.deepcopy(ea[F.WITHHELD])
     J.save_puzzle(path, p)
     check("withheld: nothing is due", F.puzzle_is_annotated(F.read_puzzle_file(path)))
+    F.write_puzzle_file(path, {**F.read_puzzle_file(path), "preamble": "Each across answer is entered as usual."})
+    check("a write that files a preamble makes it due",
+          by_id(F.read_puzzle_file(path))[a][F.WITHHELD] == {**base_record, F.RECHECK: F.RECHECK_PREAMBLE})
+    J.save_puzzle(path, p)
 
     # the tool marks it, the file fits the schema, the clue is due, the scan is named in the view
     p = F.read_puzzle_file(path)

@@ -1103,6 +1103,19 @@ def keep_reading(old, puzzle):
         puzzle.pop("preambleGrants")
 
 
+def recheck_for_preamble(old, puzzle):
+    """A preamble filed or changed by this write marks the standing withheld clues of `puzzle` `recheck`
+    (tools/recheck_withheld.py): the note may explain what stopped them. Once per change, since the run that
+    withholds one again writes a record without the mark. A change of spacing or punctuation alone is none."""
+    words = lambda p: "".join(c for c in str(p.get("preamble") or "").lower() if c.isalnum())
+    if old is None or not words(puzzle) or words(puzzle) == words(old):
+        return
+    import recheck_withheld  # here, not at the top: it is a tool that imports this module
+    for _, e in clues_by_id(puzzle):
+        if recheck_withheld.refusal(e, puzzle) is None:
+            e[WITHHELD] = {**e[WITHHELD], RECHECK: RECHECK_PREAMBLE}
+
+
 def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     """Write `puzzle` and its shim; return the path written.
 
@@ -1258,6 +1271,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = kept_held_clues(old, puzzle, kept)
     # A `spelling` held on a light with no answer becomes derived once a solve brings one.
     puzzle_schema.drop_carried_spellings(old, puzzle)
+    recheck_for_preamble(old, puzzle)
     # Every write goes through the corpus sweep's per-puzzle checks, so no
     # fetcher can write what tools/puzzle_integrity.py would report.
     import puzzle_integrity  # lazy: it imports this module
@@ -3537,6 +3551,8 @@ def unannotated_clues(puzzle):
 WITHHELD = "annotationWithheld"
 #: Optional key of that record: why the clue is due again though its text is unchanged.
 RECHECK = "recheck"
+#: The `recheck` reason a write gives when it files or changes the puzzle's preamble.
+RECHECK_PREAMBLE = "the puzzle's preamble was filed or changed"
 
 
 def withheld_note(why, entry):

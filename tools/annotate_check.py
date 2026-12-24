@@ -486,6 +486,12 @@ def recheck_view(puzzle, only):
         held = e.get(fetch_puzzle.WITHHELD)
         if (isinstance(held, dict) and held.get(fetch_puzzle.RECHECK) and "annotation" not in e
                 and (only is None or cid in only)):
+            if held[fetch_puzzle.RECHECK] == fetch_puzzle.RECHECK_PREAMBLE:
+                out[cid] = (
+                    f"withheld before ({held.get('why', '')}); looked at again because {held[fetch_puzzle.RECHECK]}. "
+                    f"Read `preamble` and hint it. If it still cannot be hinted honestly, withhold it again with "
+                    f"{{\"withheld\": \"<why>\"}}.")
+                continue
             out[cid] = (
                 f"withheld before ({held.get('why', '')}); looked at again because {held[fetch_puzzle.RECHECK]}. "
                 f"Open the scan first (`python3 tools/scan_crop.py {puzzle['id']}`). If the print differs from our text, "
