@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
+  "printed": {
+   "1-across": "CONDITIONAL",
+   "2-down": "OVID",
+   "6-down": "ANTHERS",
+   "7-down": "ACCOMPLICES",
+   "12-down": "ESTATEAGENT",
+   "14-across": "SHAMPOO",
+   "20-across": "PUTUP",
+   "20-down": "PARVENU",
+   "21-down": "PENANCE",
+   "25-down": "SPAR",
+   "27-down": "SCUM",
+   "28-across": "KEEPINTOUCH",
+   "30-across": "QUARRELSOME"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "PRAYERWHEEL",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SCAR",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "MINIMUMRATE",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DORY",
+    "sure": 93,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "MAKEBELIEVE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "OAKUM",
+    "sure": 99,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "DROPPER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "RICH",
+    "sure": 88,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RELIEVE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +98,30 @@
     "text": "A mood depending on some other factor",
     "enumeration": "11"
    },
-   "solution": "CONDITIONAL"
+   "solution": "CONDITIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mood",
+      "at": 0,
+      "meaning": "in grammar a mood is a form of the verb, like the indicative or the subjunctive"
+     },
+     {
+      "text": "depending on some other factor",
+      "at": 7,
+      "meaning": "only holding if something else holds, like an offer with strings attached"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's state of mind changes with whatever else is going on.",
+     "walkthrough": "The clue reads as one phrase about feelings; the mood is a verb form, the one expressed in English by 'would'.",
+     "definitionFit": "Grammarians use the word for the 'would' form of a verb, and generally it means subject to a proviso."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mood"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +135,52 @@
     "text": "A poet I'd nothing against to start with",
     "enumeration": "4"
    },
-   "solution": "OVID"
+   "solution": "OVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to start with",
+       "at": 27,
+       "note": "to start with says the pieces just named are placed at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 11,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      },
+      {
+       "words": "against",
+       "at": 19,
+       "gives": "V",
+       "note": "V is short for versus, meaning against"
+      },
+      {
+       "words": "I'd",
+       "at": 7,
+       "gives": "ID"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to have had no early objection to a certain poet.",
+     "definitionFit": "The Roman writer of the Metamorphoses is one of the most famous names in Latin verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "against"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,6 +193,57 @@
    "clue": {
     "text": "Cover raised outside a Celtic assembly",
     "enumeration": "4"
+   },
+   "solution": "DAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celtic assembly",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 13,
+       "note": "outside tells you that one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 6,
+         "note": "raised means lifted, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cover",
+         "at": 0,
+         "gives": "LID",
+         "note": "a lid is a cover for a pot or box"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awning has been put up in the open air where some Celts are meeting.",
+     "definitionFit": "It is the lower house of the Irish parliament, so an assembly in a Celtic country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
    }
   },
   {
@@ -70,6 +257,41 @@
    "clue": {
     "text": "Not a nut out in Somerset",
     "enumeration": "7"
+   },
+   "solution": "TAUNTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Somerset",
+      "at": 14,
+      "note": "this gives a location, and the entry is a town found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean wrong or dislocated, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a nut",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In one English county, the nuts have yet to appear on the trees.",
+     "walkthrough": "Somerset is a county in south-west England. The definition says only where the place is, leaving you to name it.",
+     "definitionFit": "This is the county town, so it is a place to be found in that part of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -83,6 +305,65 @@
    "clue": {
     "text": "An artist held up by rings and rows",
     "enumeration": "4"
+   },
+   "solution": "OARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rows",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 10,
+       "note": "held means gripped, so one piece has another on both sides of it"
+      },
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by points to the piece that does the gripping"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rings",
+       "at": 21,
+       "gives": "OS",
+       "note": "the letter O is shaped like a ring, so more than one ring is OS"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 15,
+         "note": "up in a down entry means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "An artist",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA is short for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is delayed by telephone calls and arguments.",
+     "walkthrough": "'Held up' looks like one phrase meaning delayed, but its two words do separate jobs. 'Rows' rhymes with 'toes', not with 'cows'.",
+     "definitionFit": "To propel a boat with blades is to row it, and the noun can be used as a verb for the same act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rows"
+    }
    }
   },
   {
@@ -97,7 +378,48 @@
     "text": "Busy social workers restrain her blooming features!",
     "enumeration": "7"
    },
-   "solution": "ANTHERS"
+   "solution": "ANTHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blooming features!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restrain",
+       "at": 20,
+       "note": "to restrain is to hold in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Busy social workers",
+       "at": 0,
+       "gives": "ANTS",
+       "note": "ants are proverbially industrious insects that live and work in colonies"
+      },
+      {
+       "words": "her",
+       "at": 29,
+       "gives": "HER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Overworked welfare staff stop a woman showing off her wretched face.",
+     "walkthrough": "'Blooming' sounds like a mild British swear word, but it means flowering. The social workers are insects.",
+     "definitionFit": "They are the pollen-bearing parts of a flower's stamens, so features of something in bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
+   }
   },
   {
    "number": 7,
@@ -111,7 +433,40 @@
     "text": "Accessories from comic places",
     "enumeration": "11"
    },
-   "solution": "ACCOMPLICES"
+   "solution": "ACCOMPLICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accessories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 12,
+       "note": "from says what the entry is made out of, so the letters that follow are its raw material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comic places",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Handbags and scarves have been bought in some funny locations.",
+     "walkthrough": "'Accessories' suggests belts and handbags, but these are people. 'Comic' looks like the signal for a rearrangement, yet its own letters are needed.",
+     "definitionFit": "In law an accessory is a person who helps someone else to commit a crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Accessories"
+    }
+   }
   },
   {
    "number": 8,
@@ -130,6 +485,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PRAYERWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious petition circulated in Buddhist countries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Religious petition circulated in Buddhist countries",
+       "at": 0,
+       "note": "circulated is meant physically: the written petition is spun round and round, not passed from hand to hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document about faith is being passed around for signatures in Asia.",
+     "walkthrough": "Tibetan Buddhists turn a cylinder holding written devotions, and each turn counts as saying them.",
+     "definitionFit": "It is a revolving cylinder containing sacred texts, turned by worshippers in Tibet and nearby lands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circulated"
+    }
    }
   },
   {
@@ -143,6 +527,31 @@
    "clue": {
     "text": "A cliff sometimes left by accident",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cliff",
+      "at": 0,
+      "meaning": "a steep, bare rock face, a word used in the north of England"
+     },
+     {
+      "text": "sometimes left by accident",
+      "at": 8,
+      "meaning": "a mark that may remain on the skin after an injury"
+     }
+    ],
+    "explanation": {
+     "surface": "People occasionally go away from a precipice without meaning to.",
+     "walkthrough": "'Left by accident' looks like 'departed unintentionally'; here the accident is a mishap, and something remains after it.",
+     "definitionFit": "One sense is a craggy rock face, the other the lasting mark of a healed wound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -162,6 +571,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MINIMUMRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable wage-scale for the slowest worker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable wage-scale for the slowest worker?",
+       "at": 0,
+       "note": "the lowest level of pay is also a phrase for the lowest speed, which is how the slowest person works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer wonders how much to pay the most sluggish member of staff.",
+     "walkthrough": "The pun is on a word that means both a level of pay and a speed.",
+     "definitionFit": "It is the lowest pay allowed, and could equally describe the least possible speed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wage-scale"
+    }
    }
   },
   {
@@ -175,6 +613,30 @@
    "clue": {
     "text": "Kind of mackerel boat used by U.S. surf-riders",
     "enumeration": "4"
+   },
+   "solution": "DORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of mackerel",
+      "at": 0,
+      "meaning": "a sea fish, loosely classed here with the mackerel; the best-known one has John before its name"
+     },
+     {
+      "text": "boat used by U.S. surf-riders",
+      "at": 17,
+      "meaning": "a small flat-bottomed craft, an American term, launched through the surf"
+     }
+    ],
+    "explanation": {
+     "surface": "Americans who ride the waves go out in a boat meant for catching mackerel.",
+     "walkthrough": "The break comes after 'mackerel', not after 'boat'. The fish is not strictly a mackerel, so the first half is loose.",
+     "definitionFit": "One sense is an edible sea fish and the other a small American rowing boat used in surf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mackerel"
+    }
    }
   },
   {
@@ -195,7 +657,35 @@
      }
     ]
    },
-   "solution": "ESTATEAGENT"
+   "solution": "ESTATEAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He earns his living as an accommodating go-between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He earns his living as an accommodating go-between",
+       "at": 0,
+       "note": "accommodating is meant literally, as providing accommodation: he stands between the seller and the buyer of a home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obliging man is paid for carrying messages between two parties.",
+     "walkthrough": "'Accommodating' looks like 'obliging', but this man finds people somewhere to live. The term is British; Americans say realtor.",
+     "definitionFit": "He is the middleman in house sales, helping people to find accommodation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accommodating"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,6 +704,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MAKEBELIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imaginary",
+      "at": 0,
+      "meaning": "pretended or fanciful, like a child's invented friend"
+     },
+     {
+      "text": "convert from paganism?",
+      "at": 10,
+      "meaning": "to bring someone to faith, taken as a two-word phrase about causing a person to have it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who gave up the old gods never really existed.",
+     "walkthrough": "'Convert' looks like a noun, a person; read it as a verb, and split the entry into two words for the second sense.",
+     "definitionFit": "One sense is pretend or invented; the other, read literally, is to cause someone to have faith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "convert"
+    }
    }
   },
   {
@@ -229,7 +744,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SHAMPOO"
+   "solution": "SHAMPOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head cleaner?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Head cleaner?",
+       "at": 0,
+       "note": "the head is a person's own, and the cleaner is a product and not a member of staff"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like the boss of the cleaning staff, but it is something for washing hair.",
+     "definitionFit": "It is a liquid soap for washing the hair and scalp."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 15,
@@ -242,6 +784,35 @@
    "clue": {
     "text": "Those who had time used to pick it",
     "enumeration": "5"
+   },
+   "solution": "OAKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who had time used to pick it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who had time used to pick it",
+       "at": 0,
+       "note": "to have time here is to be serving a prison sentence, and picking was a task set for convicts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People of leisure once enjoyed gathering something, perhaps flowers or fruit.",
+     "walkthrough": "'Had time' suggests leisure, but it is time in prison. Victorian convicts had to pull old tarred rope apart into fibres for caulking ships.",
+     "definitionFit": "It is loose fibre from old rope, which prisoners once had to unpick as hard labour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -253,8 +824,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Clumsy fielder provided with a bottle of eve-lotion, maybe",
+    "text": "Clumsy fielder provided with a bottle of eye-lotion, maybe",
     "enumeration": "7"
+   },
+   "solution": "DROPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clumsy fielder",
+      "at": 0,
+      "meaning": "a cricketer who fails to hold catches"
+     },
+     {
+      "text": "provided with a bottle of eye-lotion, maybe",
+      "at": 15,
+      "meaning": "a small device for letting out liquid a little at a time, often supplied with eye medicine"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer who keeps missing the ball is given something to improve his eyesight.",
+     "walkthrough": "It reads as one story about a cricketer needing eye treatment, but the clue splits after 'fielder'.",
+     "definitionFit": "One sense is a player who lets catches fall, the other the little tube supplied with eye medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "provided"
+    }
    }
   },
   {
@@ -268,6 +864,48 @@
    "clue": {
     "text": "A non-flier held by the doctor to object",
     "enumeration": "5"
+   },
+   "solution": "DEMUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "object",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 12,
+       "note": "held by says that one piece is gripped on both sides by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the doctor",
+       "at": 20,
+       "gives": "DR",
+       "note": "DR is the abbreviation for doctor"
+      },
+      {
+       "words": "A non-flier",
+       "at": 0,
+       "gives": "EMU",
+       "note": "an emu is a large Australian bird that cannot fly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous passenger is restrained by a medic so that he cannot protest.",
+     "walkthrough": "'Object' is a verb here, stressed on its second syllable. The non-flier is a bird and not an anxious traveller.",
+     "definitionFit": "Both verbs mean to raise doubts or express opposition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "non-flier"
+    }
    }
   },
   {
@@ -281,6 +919,40 @@
    "clue": {
     "text": "Means different titles",
     "enumeration": "5"
+   },
+   "solution": "NAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "titles",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 6,
+       "note": "different says that the letters appear in another arrangement from the one printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Means",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The word signifies various books or ranks.",
+     "walkthrough": "'Means' looks like the verb joining two halves of a definition, but it is there only for its letters.",
+     "definitionFit": "Both words are what a thing or person is called."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
    }
   },
   {
@@ -294,6 +966,59 @@
    "clue": {
     "text": "The French put in a vote for him",
     "enumeration": "4"
+   },
+   "solution": "ALEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 29,
+      "note": "the pronoun stands for some man, and the entry is a man's first name"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 11,
+       "note": "put in means inserted, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18,
+         "gives": "A"
+        },
+        {
+         "words": "vote",
+         "at": 20,
+         "gives": "X",
+         "note": "X is the cross a voter marks on a ballot paper"
+        }
+       ]
+      },
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of France have backed a man at the ballot box.",
+     "walkthrough": "The definition is only 'him', a common way for older clues to point to a man's first name.",
+     "definitionFit": "It is a man's first name, short for a longer one borne by a Macedonian conqueror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -307,6 +1032,35 @@
    "clue": {
     "text": "Having ample cause for laughter?",
     "enumeration": "4"
+   },
+   "solution": "RICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having ample cause for laughter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having ample cause for laughter?",
+       "at": 0,
+       "note": "a word for someone with ample means is also used of a remark or situation that is highly amusing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has every reason to be amused.",
+     "walkthrough": "'Ample' hints at the wealthy sense, while 'laughter' points to the sense in 'that's a bit ...', said of something absurd.",
+     "definitionFit": "The word describes the wealthy, who have plenty, and also something very funny or preposterous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ample"
+    }
    }
   },
   {
@@ -327,7 +1081,35 @@
      }
     ]
    },
-   "solution": "PRIMP"
+   "solution": "PUTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stood to get a seat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stood to get a seat",
+       "at": 0,
+       "note": "the seat is one in Parliament, and to stand is to offer oneself as a candidate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got to their feet in the hope of being given a chair.",
+     "walkthrough": "In Britain a candidate 'stands' for election, where an American 'runs'. The dots only lead on to the next clue.",
+     "definitionFit": "It is an older British phrase for offered oneself as a candidate in an election."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stood"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1123,35 @@
     "text": "Too early a riser?",
     "enumeration": "7"
    },
-   "solution": "PARVENU"
+   "solution": "PARVENU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too early a riser?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too early a riser?",
+       "at": 0,
+       "note": "the rising is social: someone who has come up in the world before learning its manners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets out of bed before they need to.",
+     "walkthrough": "It is not about getting out of bed. The person has gained wealth or rank sooner than others think proper.",
+     "definitionFit": "It is an upstart, somebody newly risen in wealth or position without the polish to match."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "riser"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1165,47 @@
     "text": "Small change perhaps about an act of expiation",
     "enumeration": "7"
    },
-   "solution": "PENANCE"
+   "solution": "PENANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "act of expiation",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small change perhaps",
+       "at": 0,
+       "gives": "PENCE",
+       "note": "pence are British coins of low value, so they are an example of small change"
+      },
+      {
+       "words": "an",
+       "at": 27,
+       "gives": "AN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be a slight alteration to the way somebody atones for a sin.",
+     "walkthrough": "'Small change' looks like a slight alteration, but it is money: British coins of low value.",
+     "definitionFit": "It is something done to atone for a sin, often set by a priest after confession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,6 +1218,41 @@
    "clue": {
     "text": "… the day before a mock battle in the 13th century",
     "enumeration": "7"
+   },
+   "solution": "EVESHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle in the 13th century",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 2,
+       "gives": "EVE",
+       "note": "an eve is the day before an event, as with Christmas"
+      },
+      {
+       "words": "a mock",
+       "at": 17,
+       "gives": "SHAM",
+       "note": "sham means mock or pretended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medieval soldiers are about to take part in a practice fight.",
+     "walkthrough": "'Mock battle' looks like one phrase, but the battle was real: in 1265 the future Edward I defeated and killed Simon de Montfort in Worcestershire.",
+     "definitionFit": "It was fought in 1265, when Prince Edward defeated Simon de Montfort's rebel barons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mock"
+    }
    }
   },
   {
@@ -379,8 +1264,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Thus to the wretched was his pride\" (Goldsmith: The Deserted Village)",
+    "text": "\"Thus to —— the wretched was his pride\" (Goldsmith: The Deserted Village)",
     "enumeration": "7"
+   },
+   "solution": "RELIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thus to —— the wretched was his pride\" (Goldsmith: The Deserted Village)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thus to —— the wretched was his pride\" (Goldsmith: The Deserted Village)",
+       "at": 1,
+       "note": "a quotation with one word missing, a verb for what the kindly village preacher did for the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight quotation clue: the missing verb goes after 'to'. The line is about the parson in Oliver Goldsmith's poem of 1770.",
+     "definitionFit": "The parson was proud to help and comfort the poor, and this is the verb Goldsmith used."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -394,6 +1305,47 @@
    "clue": {
     "text": "Light carriage about right for cricket, possibly",
     "enumeration": "4"
+   },
+   "solution": "GRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cricket, possibly",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Light carriage",
+       "at": 0,
+       "gives": "GIG",
+       "note": "a gig is a light two-wheeled carriage pulled by one horse"
+      },
+      {
+       "words": "right",
+       "at": 21,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small horse-drawn vehicle might suit a trip to a cricket match.",
+     "walkthrough": "'Cricket' suggests the bat-and-ball game, but it is the insect.",
+     "definitionFit": "It is an old word for a grasshopper or similar chirping insect, as in the phrase 'merry as a ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cricket"
+    }
    }
   },
   {
@@ -408,7 +1360,30 @@
     "text": "Box a crystalline mineral",
     "enumeration": "4"
    },
-   "solution": "SPAR"
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Box",
+      "at": 0,
+      "meaning": "to practise fighting with the fists, as boxers do in training"
+     },
+     {
+      "text": "a crystalline mineral",
+      "at": 4,
+      "meaning": "a general name for shiny minerals that split easily, such as fluorite or calcite"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to pack up a piece of shiny rock.",
+     "walkthrough": "'Box' looks like an order to pack the mineral, but it is about fighting.",
+     "definitionFit": "One sense is to exchange practice punches, the other a lustrous mineral that cleaves easily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Box"
+    }
+   }
   },
   {
    "number": 26,
@@ -421,6 +1396,58 @@
    "clue": {
     "text": "Witty observations to take up in-writing",
     "enumeration": "4"
+   },
+   "solution": "MOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Witty observations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writing",
+       "at": 33,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, a piece of writing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "take up",
+         "at": 22,
+         "note": "take up means lift, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 19,
+         "gives": "TO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some clever remarks deserve to be answered by letter.",
+     "definitionFit": "The French word for 'words' is used in English for clever remarks, short for the phrase ending 'justes' or beginning 'bons'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -435,7 +1462,35 @@
     "text": "A film of no purity!",
     "enumeration": "4"
    },
-   "solution": "SCUM"
+   "solution": "SCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A film of no purity!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A film of no purity!",
+       "at": 0,
+       "note": "the film is a thin layer on the surface of a liquid, and the impurity is dirt and not indecency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shockingly indecent picture is showing at the cinema.",
+     "walkthrough": "It looks like a dirty movie, but the film is a layer of dirt floating on a liquid.",
+     "definitionFit": "It is a layer of froth or filth on top of a liquid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1514,31 @@
      }
     ]
    },
-   "solution": "KEEPINTOUCH"
+   "solution": "KEEPINTOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What linesmen do",
+      "at": 0,
+      "meaning": "in football and rugby the area beyond the sideline is called touch, and these officials stay there"
+     },
+     {
+      "text": "not to lose contact?",
+      "at": 17,
+      "meaning": "to go on writing to or phoning one another"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain workers fail to do something that would stop them being cut off.",
+     "walkthrough": "The clue splits before 'not'. In football and rugby 'touch' is the area outside the sidelines, where a linesman (assistant referee) runs.",
+     "definitionFit": "Officials remain beyond the sideline, and friends who go on writing or phoning do not lose contact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "linesmen"
+    }
+   }
   },
   {
    "number": 29,
@@ -472,6 +1551,48 @@
    "clue": {
     "text": "Small Bible put in north-east part of the church",
     "enumeration": "4"
+   },
+   "solution": "NAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the church",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 12,
+       "note": "put in means inserted, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north-east",
+       "at": 19,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "words": "Small Bible",
+       "at": 0,
+       "gives": "AV",
+       "note": "AV is short for Authorised Version, the King James translation; 'small' asks for the abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pocket copy of the scriptures has been left in one corner of a place of worship.",
+     "walkthrough": "'North-east part of the church' looks like one location, but the definition starts only at 'part'.",
+     "definitionFit": "It is the long central section of the building, where the congregation sits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Small"
+    }
    }
   },
   {
@@ -486,7 +1607,42 @@
     "text": "A bolt more or less inclined to fall out?",
     "enumeration": "11"
    },
-   "solution": "QUARRELSOME"
+   "solution": "QUARRELSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inclined to fall out?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A bolt",
+       "at": 0,
+       "gives": "QUARREL",
+       "note": "a quarrel is a short, heavy arrow or bolt shot from a crossbow"
+      },
+      {
+       "words": "more or less",
+       "at": 7,
+       "gives": "SOME",
+       "note": "some before a number means approximately, as in 'some fifty people'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal fastener is loose and may drop from its hole.",
+     "walkthrough": "The bolt is not a metal fastener but ammunition for a crossbow, and 'fall out' has nothing to do with dropping.",
+     "definitionFit": "To fall out is to argue, so someone inclined to do it is always picking fights."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bolt"
+    }
+   }
   }
  ]
 }
