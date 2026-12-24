@@ -63,7 +63,8 @@ tools/data/burn_waste_seed.json), so steady waste is raised once, not daily, and
     python3 tools/burn_review.py --items              # the markings and the last list's sizes
 
 The same hour, tools/burn_log.py's "starved" alarm fires when the planned width is 4 or more and
-the mean live runs stay under half of it for 30 minutes with work queued.
+the mean live runs stay under half of it for 30 minutes with work queued for home, or the cloud runs under half of
+its batches that long with puzzles waiting for it.
 """
 import argparse
 import collections
@@ -107,6 +108,7 @@ AT_ONCE = re.compile(r"^(\d+) at once(?: \(([^)]*)\))?")
 DONE_H = re.compile(r"(\d+) done(?:/h| last hour)")
 RESETS = re.compile(r"(\d+) of (\d+) manual resets left")
 CLOUD = re.compile(r"cloud (\d+) of (\d+) batches out, (\d+) puzzles there")   # cloud_burn.status()
+HOME = re.compile(r"\d+ queued(?: \((\d+) for home\))?")   # the share is there while the rest waits for the cloud
 CAP_WORDS = (("overnight", "overnight"), ("pace unknown", "pace unknown"), ("pressure", "pressure"),
              ("memory", "memory"), ("usage pace", "quota"), ("load", "load"), ("cpu", "cpu"))
 
@@ -156,9 +158,10 @@ def dated_lines(text, mtime):
 
 
 def segments(lines, start, end):
-    """Status-line segments clipped to [start, end): [{width, cap, hours, done_h, cloud}].
+    """Status-line segments clipped to [start, end): [{width, cap, hours, done_h, cloud, own}].
     width 0 covers waiting/idle/stopped, with cap waiting/quota/idle/stopped. cloud is (batches out, batches
-    wanted, puzzles there) as last said, at most GAP_CAP_MIN before, else None."""
+    wanted, puzzles there) as last said, at most GAP_CAP_MIN before, else None. own is how many puzzles home had
+    queued while the rest waited for the cloud, None when home could take any."""
     marks, said = [], None
     for ts, rest in lines:
         if not rest.startswith("── "):
@@ -171,24 +174,26 @@ def segments(lines, start, end):
         m = AT_ONCE.match(body)
         done = DONE_H.search(body)
         done_h = int(done.group(1)) if done else None
+        home = HOME.search(body)
+        own = int(home.group(1)) if home and home.group(1) else None
         if m:
-            marks.append((ts, int(m.group(1)), cap_of(m.group(2)), done_h, cloud))
+            marks.append((ts, int(m.group(1)), cap_of(m.group(2)), done_h, cloud, own))
         elif body.startswith("waiting:"):
-            marks.append((ts, 0, "quota" if "usage pace" in body else "waiting", None, cloud))
+            marks.append((ts, 0, "quota" if "usage pace" in body else "waiting", None, cloud, None))
         elif body.startswith("idle:"):
-            marks.append((ts, 0, "idle", None, cloud))
+            marks.append((ts, 0, "idle", None, cloud, None))
         elif body.startswith("stopping:"):
-            marks.append((ts, 0, "stopped", None, cloud))
+            marks.append((ts, 0, "stopped", None, cloud, None))
     cap = datetime.timedelta(minutes=GAP_CAP_MIN)
     segs = []
-    for i, (ts, width, label, done_h, cloud) in enumerate(marks):
+    for i, (ts, width, label, done_h, cloud, own) in enumerate(marks):
         stop = ts + cap
         if i + 1 < len(marks):
             stop = min(stop, marks[i + 1][0])
         a, b = max(ts, start), min(stop, end)
         if b > a:
             segs.append({"width": width, "cap": label, "hours": (b - a).total_seconds() / 3600, "done_h": done_h,
-                         "cloud": cloud,
+                         "cloud": cloud, "own": own,
                          "start": a.timestamp(), "end": b.timestamp()})
     return segs
 

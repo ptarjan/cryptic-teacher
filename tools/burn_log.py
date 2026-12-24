@@ -68,7 +68,11 @@ WASTE_MIN = 20             # ... out of at least this many
 SHORT_S = 15 * 60          # far fewer runs than the width, or behind pace, this long is a problem
 STARVED_S = 30 * 60        # live runs averaging under STARVED_SHARE of a planned width of STARVED_MIN or more ...
 STARVED_SHARE = 0.5        # ... over this long, with work queued the whole time: the launch loop is the bottleneck
-STARVED_MIN = 4
+STARVED_MIN = 4            # (the same share of the cloud's runs, for the puzzles that wait for the cloud)
+#: The pool's line. "(N for home)" is there while the rest of the queue waits for the cloud (tools/cloud_lane.sh
+#: cloud_share): home is idle by design when it has none of its own.
+POOL_LINE = re.compile(r"^--- pool of (\d+): (\d+) in flight \(\d+ running\), (\d+) queued(?: \((\d+) for home\))?(?:, next (.*?))? ---$")
+CLOUD_OUT = re.compile(r"^(\d+) of (\d+) batches out, (\d+) puzzles there")   # cloud_burn.status()
 # ⚠️ above this many tokens per clue written in the last hour. Weighted (TokenIndex: cache reads at 0.1,
 # so a bag's turns show): a finished 30-clue blog bag measured ~12k a clue, 18k when it hit its turn cap
 # (11-03, 53 bags; 3-4k before cache reads were counted); a session per puzzle is several times that.
@@ -240,9 +244,11 @@ class Log:
         self.active = {}          # warning kind -> text while it holds
         self.since = {}           # warning kind -> when its condition began
         self.raw = collections.deque(maxlen=3)        # the last raw lines: evidence
-        self.pool = None          # (width, in flight, queued) of the latest pool line
+        self.pool = None          # (width, in flight, queued for home, queued for the cloud) of the latest pool line
+        self.share = None         # how many of the queue are home's, while the rest waits for the cloud
+        self.cloud_hist = collections.deque()  # (time, runs going, runs wanted) in the cloud, of the last STARVED_S
         self.pool_steady = False  # the latest pool line came at the same width as the one before
-        self.pool_hist = collections.deque()   # (time, width, in flight, queued) of the pool lines of the last STARVED_S
+        self.pool_hist = collections.deque()   # (time, *pool) of the pool lines of the last STARVED_S
         self.stopping = False     # the burn said it is stopping (deadline, pause): an empty pool is meant
         self.need = None          # runs the week needs, from the latest width line
         self.meters = collections.deque(maxlen=400)   # (time, points spent, commits since the last, clues since the last)
@@ -468,7 +474,7 @@ class Log:
             f"wasted runs: {nc} of {total} puzzles ({share:.0%}) in the last hour changed nothing, most from {rule} ({top_n})",
             self.nc_lines, f"wasted runs down to {share:.0%}")
         if self.pool:
-            w, n, q = self.pool
+            w, n, q, _ = self.pool
             out += self.condition(
                 now, "short", w > 0 and n < 0.75 * w and q > 0 and not self.stopping and self.pool_steady,
                 f"only {n} runs in flight against a width of {w}, with {q} queued", [self.pool_raw] if self.pool_raw else [],
@@ -516,14 +522,23 @@ class Log:
         """condition() arguments for the starved alarm: over the last STARVED_S the pool lines (the first at
         least that old) all held work queued at a width of STARVED_MIN or more, and the mean in-flight runs
         stayed under STARVED_SHARE of the mean width. Unlike "short" this is an average, not the latest line,
-        so a pool that refills between launch windows is not woken for."""
-        win = [p for p in self.pool_hist if p[0] >= now - STARVED_S]
-        old = [p for p in self.pool_hist if p[0] < now - STARVED_S]
-        base = (old[-1:] + win)
-        if self.stopping or len(base) < 3 or not old or any(p[3] <= 0 for p in base) or min(p[1] for p in base) < STARVED_MIN:
-            return False, "", [], ""
-        width = sum(p[1] for p in base) / len(base)
-        live = sum(p[2] for p in base) / len(base)
+        so a pool that refills between launch windows is not woken for. Queued means queued for home: with none
+        of its own home is idle by design, and the same is asked of the cloud, for the puzzles that wait for it."""
+        def over(hist):
+            """(the samples, their means) over the last STARVED_S; none when there are too few to say."""
+            old = [p for p in hist if p[0] < now - STARVED_S]
+            base = old[-1:] + [p for p in hist if p[0] >= now - STARVED_S]
+            if self.stopping or not old or len(base) < 3:
+                return [], ()
+            return base, [sum(col) / len(base) for col in zip(*base)]
+        base, mean = over(self.pool_hist)
+        cloud, there = over(self.cloud_hist)
+        if base and cloud and all(p[4] > 0 for p in base) and there[1] < STARVED_SHARE * there[2]:
+            return (True, f"starved: the cloud ran {there[1]:.1f} of {there[2]:.1f} runs wanted over the last {STARVED_S // 60} min, "
+                    f"with {self.pool[3]} puzzles waiting for it", [f"cloud: {self.cloud[1]}", self.pool_raw], "")
+        if not base or any(p[3] <= 0 for p in base) or min(p[1] for p in base) < STARVED_MIN:
+            return False, "", [], "the runs have work again, or none is left for them"
+        width, live = mean[1], mean[2]
         bad = live < STARVED_SHARE * width
         return (bad, f"starved: live runs averaged {live:.1f} of a planned width of {width:.1f} over the last "
                 f"{STARVED_S // 60} min, with work queued (the launch loop is the limit)",
@@ -571,7 +586,7 @@ class Log:
         if tw:
             parts.append(f"{tw[0] / 1000:.0f}k tok/clue")
         if self.queued is not None:
-            parts.append(f"{self.queued} queued")
+            parts.append(f"{self.queued} queued" + ("" if self.share is None else f" ({self.share} for home)"))
         if week:
             parts.append(week)
         if self.reset_plan:
@@ -661,6 +676,14 @@ class Log:
         m = re.match(r"^--- cloud: (.+) ---$", line)
         if m:
             self.cloud = (now, m.group(1))
+            m = CLOUD_OUT.match(m.group(1))
+            if m:
+                import cloud_burn
+                out, want, there = map(int, m.groups())
+                width = cloud_burn.RUN_WIDTH
+                self.cloud_hist.append((now, min(there, out * width), want * width))
+                while self.cloud_hist[0][0] < now - STARVED_S - 600:
+                    self.cloud_hist.popleft()
             return []
         m = re.match(r"^\s+(\d+) (?:puzzles lack answers and wait for their solution|unhinted puzzles wait on their solution reread)", line)
         if m:  # the planner's two figures of puzzles left out until a solution lands (both lines, each its own key)
@@ -719,9 +742,12 @@ class Log:
             if self.week:
                 self.week = (float(m.group(2)), self.week[1])
             return []
-        m = re.match(r"^--- pool of (\d+): (\d+) in flight \(\d+ running\), (\d+) queued", line)
+        m = POOL_LINE.match(line)
         if m:
-            pool = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            self.queued = int(m.group(3))
+            self.share = None if m.group(4) is None else int(m.group(4))
+            own = self.queued if self.share is None else self.share
+            pool = (int(m.group(1)), int(m.group(2)), own, self.queued - own)
             # The in-flight count on a pool line is what was running when that width was chosen, and
             # no newer pool line may come for 15 min while a raised width fills (11-12 22:23: "6 of
             # 11" stood until 22:38, though the runs had started). Only a pool line at the width the
@@ -733,9 +759,7 @@ class Log:
             self.pool_hist.append((now,) + pool)
             while self.pool_hist and self.pool_hist[0][0] < now - STARVED_S - 600:
                 self.pool_hist.popleft()
-            m = re.match(r"^--- pool of \d+: (\d+) in flight \(\d+ running\), (\d+) queued", line)
-            self.queued = int(m.group(2))
-            if m.group(1) == "0" and self.queued == 0:
+            if pool[1] == 0 and self.queued == 0:
                 self.nothing_since = self.nothing_since or now
                 return self.status(now)
             self.nothing_since, self.idle = None, False
@@ -1080,13 +1104,13 @@ def card_progress(lines):
                     ended.add(pid)
             flying.pop(pid, None)
             total = max(total, count)
-        elif m := re.match(r"^--- pool of \d+: (\d+) in flight \(\d+ running\), (\d+) queued(?:, next (.*?))? ---$", line.rstrip()):
-            left = int(m.group(1)) + int(m.group(2))
+        elif m := POOL_LINE.match(line.rstrip()):
+            left = int(m.group(2)) + int(m.group(3))
             total = count + left
             empty = left == 0
             planning, paused = False, ""
-            nxt = re.findall(PUZZLE, m.group(3) or "")
-            if m.group(1) == "0":
+            nxt = re.findall(PUZZLE, m.group(5) or "")
+            if m.group(2) == "0":
                 flying = {}
         elif m := re.match(r"^--- (paused: .*?)(?:; .*)? ---$", line):
             paused = m.group(1)[:80]

@@ -64,3 +64,14 @@ repository: no page image to read, no blog post to compare with, no unread pream
 few clues stays in the burn's queue while whole puzzles are queued (its docstring, "THE HOLD"). What must stay home is
 remembered for a day and does not count against the next pick, so a long stretch of it does not hold up what
 stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how many can go and why the rest cannot.
+
+**What home starts meanwhile.** While the cloud takes work, the burn starts at home only what is home's: the
+puzzles above that must stay, those its launch checks refuse, those the cloud had and did not land, conversations
+begun at home, and hand requests (which a batch may take too: whichever has a place first). The rest of the
+Annotate queue waits for the cloud, bags too; the pool's line says "N queued (M for home)". The backfills and the
+second look are home's as before. Home takes everything again by itself when the setting is 0 or the record says the
+cloud takes no work: a batch would not start, the newest batch old enough to judge (three times the slowest first
+result of the last fifty) brought nothing back, or the branches cannot be read. The status line then ends "home takes
+everything: WHY". The next session that starts, or the next result that comes home, hands the work back. The rule
+is `tools/cloud_burn.py`'s (`Whose`, `not_taking`); an idle home with nothing of its own is no fault to the burn's
+alarm or the daily review, and an idle cloud with puzzles waiting is.

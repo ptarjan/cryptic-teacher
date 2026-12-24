@@ -129,6 +129,15 @@ idle = {"sessions": 0, "sampled": 0, "candidates": 0, "spans": []}
 seg = {"width": 5, "start": 0.0, "end": 3600.0, "hours": 1.0, "cloud": (0, 6, 0)}
 check((W.live_estimate(idle, [seg]), W.cloud_estimate([seg])), (0.0, (0.0, 36.0)), "no session file is nothing live")
 check(W.cloud_estimate([dict(seg, cloud=(5, 6, 20))]), (20.0, 36.0), "live is at most the puzzles still there")
+check([W.home_planned([dict(seg, own=n)]) for n in (None, 0, 2, 900)], [5.0, 0.0, 2.0, 5.0],
+      "home can run what it has queued, when the rest waits for the cloud")
+check(W.log_items(0.0, 0.0, 50, 0, tot, (34.0, 36.0)), [], "a home with nothing of its own is no idle capacity")
+check([i["key"] for i in W.log_items(0.0, 0.0, 0, 0, tot, (3.0, 36.0))], ["width:live"], "but an idle cloud beside it is")
+owned = B.segments(B.dated_lines("10:00 ── 5 at once (memory) · 9 done/h · 50 queued (0 for home) · weekly 1% used\n"
+                                 "10:05 ── 5 at once (memory) · 9 done/h · 50 queued · weekly 1% used\n",
+                                 datetime.datetime(2026, 12, 24, 10, 6, tzinfo=B.ABT)),
+                   datetime.datetime(2026, 12, 24, 10, 0, tzinfo=B.ABT), datetime.datetime(2026, 12, 24, 10, 10, tzinfo=B.ABT))
+check([s["own"] for s in owned], [0, None], "home's share of the queue, as the status line says it")
 said = B.segments(B.dated_lines("10:00 ── 5 at once (memory) · cloud 3 of 6 batches out, 38 puzzles there, 1 back/h\n10:05 ── 5 at once (memory)\n",
                                 datetime.datetime(2026, 11, 20, 10, 6, tzinfo=B.ABT)),
                   datetime.datetime(2026, 11, 20, 9, 0, tzinfo=B.ABT), datetime.datetime(2026, 11, 20, 11, 0, tzinfo=B.ABT))

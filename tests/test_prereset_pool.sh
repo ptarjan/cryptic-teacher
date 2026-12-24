@@ -651,6 +651,27 @@ out=$(run_pool "Annotate" "Annotate @ in @PATH@" 0 2>&1)
 check "held ids start no run; the others each start and commit once" "0 6 6" \
   "$(grep -c "^start pooltest-$$-hold" "$EVENTS") $(grep -c "^start pooltest-$$-n" "$EVENTS") $(grep -c "^ok pooltest-$$-n" "$EVENTS")"
 HELD_IDS="" HOLD_SIG=0
+# While the cloud takes work only home's puzzles start here (cloud_next), and a pool whose whole queue waits for the
+# cloud goes on taking its turns. Not known at turn 1; two of six are home's from turn 2; every one is, three turns
+# after those two have ended.
+gated_pool() (
+  CLOUD_DIR="$tree/gated" GATE=0 POOL_TURN_SECS=1 turns=0 over=0
+  mkdir -p "$CLOUD_DIR"; echo "1 20" >"$CLOUD_DIR/batches"
+  cloud_tick() {
+    turns=$((turns + 1))
+    [ "$turns" != 2 ] || { CLOUD_GATE=1 CLOUD_HOME=(["pooltest-$$-c2"]=1 ["pooltest-$$-c5"]=1); echo known >>"$EVENTS"; }
+    [ "$(grep -c "^ok pooltest-$$-c[25]$" "$EVENTS")" -lt 2 ] || over=$((over + 1))
+    [ "$over" != 3 ] || { CLOUD_GATE=0; echo all >>"$EVENTS"; }
+  }
+  : >"$EVENTS"
+  queue=(); for i in 1 2 3 4 5 6; do queue+=("pooltest-$$-c$i"); done
+  at=0
+  run_pool "Annotate" "Annotate @ in @PATH@" 0
+)
+out=$(gated_pool 2>&1)
+check "with the cloud at work the pool starts home's alone, waits, and takes the rest when it may" \
+  "known c2 c5 all c1 c3 c4 c6" \
+  "$(awk '$1 == "known" || $1 == "all" { print $1 } $1 == "start" { sub(/.*-/, "", $2); print $2 }' "$EVENTS" | xargs)"
 # A kept "held" answer outlives the puzzle's solve: a finished run forgets it, so the launch asks again
 # (12-16 times-2950: solved and annotated by a run, then queued again by a reread, skipped "no answers yet").
 COLD_HELD=([pooltest-$$-stale]=1) COLD_HELD_AT=([pooltest-$$-stale]=$EPOCHSECONDS) COLD_HELD_TTL=600

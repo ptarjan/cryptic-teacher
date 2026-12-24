@@ -7,7 +7,8 @@
 #   - a result is landed as a run of the pool, judged by worker_apply's caller, and its lease ends after;
 #   - one our checks refuse ends as not landed, and one whose puzzle changed meanwhile is dropped;
 #   - a bag is landed as one bagged run, without the puzzle of it that changed meanwhile;
-#   - a puzzle given back is next in the queue, once.
+#   - a puzzle given back is next in the queue, once;
+#   - while the cloud takes work only home's puzzles start here, and every one when it does not.
 #
 #     bash tests/test_cloud_lane.sh
 set -uo pipefail
@@ -30,7 +31,7 @@ cat >"$d/cloud_burn.py" <<EOF
 import sys
 sys.path.insert(0, "$REPO/tools")
 import cloud_burn
-cloud_burn.home_only = lambda pid: None
+cloud_burn.home_only = lambda pid: "a page image" if pid in open("$d/home").read().split() else None
 cloud_burn.solves = lambda pid: True
 cloud_burn.cold_held = lambda ids: set()
 cloud_burn.apply_hints = lambda folder, pids: print("hints", folder.rpartition("/")[2], *pids, file=open("$d/calls", "a"))
@@ -42,10 +43,11 @@ cat >"$d/cloud_worker" <<EOF
 cp "\${@: -1}" "$d/brief"
 exit \$(cat "$d/worker-rc")
 EOF
-chmod +x "$d/cloud_worker"; echo 0 >"$d/worker-rc"
+chmod +x "$d/cloud_worker"; echo 0 >"$d/worker-rc"; : >"$d/home"
 python3() {
   case "$1" in
-    tools/cloud_burn.py) command python3 "$d/cloud_burn.py" "${@:2}" ;;
+    tools/cloud_burn.py) [ "$2" != home ] || [ ! -e "$d/home-fails" ] || return 1
+      command python3 "$d/cloud_burn.py" "${@:2}" ;;
     tools/own_rows.py) echo "graft $3" >>"$d/calls" ;;
     *) command python3 "$@" ;;
   esac
@@ -67,6 +69,8 @@ pool_apply_fill() { echo "applied $1 by $(cat "$RUNS/$1.by") $(cat "$RUNS/$1.fil
 pool_ask_looks() { echo "$1" >>"$d/looked"; }   # the second look's calls, made before the run ends
 echo 0 >"$d/apply-rc"
 settle_bg() { local n; for n in $(seq 100); do compgen -G "$CLOUD_DIR/$1" >/dev/null && return 0; sleep 0.1; done; return 1; }
+eval "real_$(declare -f cloud_ask)"
+cloud_ask() { :; }   # whose the puzzles are is asked in the last part alone
 log_of() { grep -c "\"event\": \"$1\".*\"$2\"" "$CLOUD_DIR/log.jsonl" 2>/dev/null; }
 result() {   # id rc: a result home, its lease held
   command python3 - "$REPO/tools" "$1" "$2" "$(git rev-parse HEAD)" <<'EOF'
@@ -234,5 +238,48 @@ queue=(done "$P-4" "$P-1") at=1
 printf '%s\n' "$P-1" "$P-3" "$P-3" >"$CLOUD_DIR/freed"
 cloud_tick 0 >/dev/null
 check "given back means next, once, and not when still queued" "$P-3 $P-4 $P-1" "${queue[*]:$at}"
+
+# --- whose a puzzle is ----------------------------------------------------------------
+cloud_ask() { real_cloud_ask; }
+CLOUD_BACK=() wide=0   # no pick beside it: the pool may start no run
+answer() {   # asked now and heard, after one a turn had begun
+  if [ -n "$CLOUD_ASKING" ]; then wait "$CLOUD_ASK_PID"; cloud_answered >/dev/null; fi
+  cloud_ask; wait "$CLOUD_ASK_PID"
+  cloud_answered >"$d/said"; said=$(<"$d/said")
+}
+next() { cloud_next; echo "$? ${queue[*]:$at}"; }
+queue=(done "$P-31" "$P-32" "$P-33" "$P-34" "$P-35") at=1
+printf '%s\n' "$P-33" "$P-35" >"$d/home"
+check "with the setting at 0 any puzzle starts here" "0 $P-31 $P-32 $P-33 $P-34 $P-35" "$(next)"
+echo "1 2" >"$CLOUD_DIR/batches"
+check "none does before it is known whose they are" "2 $P-31 $P-32 $P-33 $P-34 $P-35" "$(next)"
+CLOUD_ASK_US=0; cloud_tick 0 >/dev/null
+check "a turn asks" yes "${CLOUD_ASKING:+yes}"
+wait "$CLOUD_ASK_PID"; cloud_tick 0 >"$d/said"; said=$(grep "starts here" "$d/said")
+check "the log says it once" "--- only what the cloud cannot take starts here (2 for home) ---" "$said"
+answer; check "and not again" "" "$said"
+cloud_next
+check "home's come to the front, each part in its order" "$P-33 $P-35 $P-31 $P-32 $P-34" "${queue[*]:$at}"
+check "a bag here takes only home's" "$P-35" "$(printf '%s\n' "$P-31" "$P-35" | cloud_unleased)"
+at=3
+check "the rest waits, and stays queued" "1 $P-31 $P-32 $P-34" "$(next)"
+check "the pool's line says so" " (0 for home)" "$(cloud_share)"
+echo "0123 solve" >"$RUNS/$P-34.sid"
+check "a conversation begun here goes on here" "0 $P-34 $P-31 $P-32" "$(next)"
+rm -f "$RUNS/$P-34.sid"
+echo "$P-1" >"$CLOUD_DIR/freed"; cloud_tick 0 >/dev/null
+check "one the cloud gave back starts here" "0 $P-1 $P-31 $P-32 $P-34" "$(next)"
+queue=(done "$P-31" "$P-32") at=1
+command python3 "$d/cloud_burn.py" pick-failed batch-x
+answer
+check "a cloud that starts no batch leaves home everything" "0 $P-31 $P-32" "$(next)"
+check "and the log says why" "--- home takes everything: the last cloud batch asked for would not start ---" "$said"
+echo '{"at": 1, "event": "sent", "batch": "batch-y", "id": "x-1"}' >>"$CLOUD_DIR/log.jsonl"
+answer; check "one that starts takes them back" "1 $P-31 $P-32" "$(next)"
+: >"$d/home-fails"; answer
+check "an answer that fails keeps nothing from starting" "0 $P-31 $P-32" "$(next)"
+rm -f "$d/home-fails"; answer; echo 0 >"$CLOUD_DIR/batches"
+check "nor does a setting put back to 0" "0 $P-31 $P-32" "$(next)"
+wide=1
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

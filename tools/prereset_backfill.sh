@@ -1340,10 +1340,12 @@ pool_hold_tails() {
   echo "  [${queue[$at]}] skipped: $(awk '{n += $2} END {print n + 0}' <<<"$1") clues on $(grep -c . <<<"$1") tails wait for more"
 }
 
-# With nothing else queued there is no whole puzzle to wait behind: the waiting tails are
-# queued again, and their bag launches whatever it holds. True when it queued any.
+# With nothing else queued that may start here (cloud_next) there is no whole puzzle to wait behind: the waiting
+# tails are queued again, and their bag launches whatever it holds. True when it queued any.
 pool_release_tails() {
-  [ "$at" -ge "${#queue[@]}" ] && [ ${#POOL_WAITING[@]} -gt 0 ] || return 1
+  [ ${#POOL_WAITING[@]} -gt 0 ] || return 1
+  cloud_next
+  [ $? = 1 ] || return 1
   echo "--- nothing else is queued: the ${#POOL_WAITING[@]} waiting tails run now ---"
   queue+=("${POOL_WAITING[@]}")
   POOL_WAITING=()
@@ -1675,6 +1677,7 @@ pool_replan() {
     else
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded, the queue keeps its order: $why ---"
     fi
+    CLOUD_ASK_US=0   # whose the new ones are, a hand request among them, is asked at once
   fi
   rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.held" "$f.early" "$f.early.tmp"
   POOL_PLAN_BUSY=""
@@ -1818,7 +1821,7 @@ pool_topup() {
   footprint_hold
   case "${wide:-}" in ''|*[!0-9]*) return ;; esac
   # As run_pool fills: a finished run waiting to be landed holds no slot, up to twice the width in all.
-  while [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
+  while [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && cloud_next &&
         pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
     [ $? -ne 2 ] || break   # held for memory, or its reads are not in
@@ -1857,7 +1860,7 @@ pool_interval_start() {
   pool_mark
   POOL_RUN_US=0
   POOL_STARTED_US=$POOL_MARK_US
-  echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued${queue[$at]:+, next ${queue[*]:$at:3}} ---"
+  echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued$(cloud_share)${queue[$at]:+, next ${queue[*]:$at:3}} ---"
 }
 
 # End the interval: after_wave logs the meter and decides on its failures, and
@@ -2104,7 +2107,7 @@ footprint_hold() {
   elif [ "$POOL_FOOT_SHORT" = 1 ]; then
     POOL_FOOT_SHORT=0
     wide=$(wave_width)
-    echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued ---"
+    echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued$(cloud_share) ---"
   fi
   [ "$wide" -le "$cap" ] || wide=$cap
 }
@@ -2211,7 +2214,7 @@ run_pool() {
     # long backlog of landings still stops the launching. What came home from the cloud is held to a
     # number of its own (CLOUD_HOLD_MAX), so it never takes the place of a run here.
     while [ "$stop" = 0 ] && [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
-          [ "$at" -lt "${#queue[@]}" ] && ! pool_pressed && ! reload_due; do
+          cloud_next && ! pool_pressed && ! reload_due; do
       # A reload asked (reload_due) is taken at the loop top: 12-10 a long run of skips never got there,
       # and the reload that would have dropped them waited for the skips to end.
       # A pause made during the fill (each launch can wait minutes) stops it here.
@@ -2243,6 +2246,12 @@ run_pool() {
     elif [ "$launch_rc" = 2 ]; then
       sleep "$POOL_TURN_SECS"   # held for memory with nothing in flight to wait for
       continue
+    elif [ "$stop" = 0 ] && [ "$wide" -gt 0 ] && [ "$at" -lt "${#queue[@]}" ] && ! cloud_next; then
+      # All that is queued waits for the cloud, and nothing of it is home yet. Its turns go on, and the checkpoints.
+      if [ $(( ${EPOCHREALTIME/[.,]/} - POOL_STARTED_US )) -lt $(( POOL_CHECK_SECS * 1000000 )) ]; then
+        reload_due || sleep "$POOL_TURN_SECS"
+        continue
+      fi
     else
       # Nothing in flight and a reload asked (the launch loop above left for it): the loop top takes it.
       [ "$stop" != 0 ] || ! reload_due || continue
@@ -2261,7 +2270,7 @@ run_pool() {
         if [ "$wide" != 0 ]; then
           NAP_SAID=0
           # The lane shows the last pool line: replace the stale nap line.
-          echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued ---"
+          echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued$(cloud_share) ---"
         fi
         continue
       fi
@@ -2867,7 +2876,7 @@ if [ -n "$REEXEC_STATE" ]; then
   reexec_load "$REEXEC_STATE" || { alert "the pre-reset backfill re-execed but could not read its state $REEXEC_STATE — stopping; the runs it had in flight resume at the next start."; exit 1; }
   # The width and the queue now, so the human log's restart line comes with a full status.
   wave_width >/dev/null
-  echo "--- pool of ${wide:-0}: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued ---"
+  echo "--- pool of ${wide:-0}: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued$(cloud_share) ---"
   echo "adopted ${#POOL_ADOPTED[@]} runs in flight: ${POOL_RUNS[*]}"
 fi
 reload_watch

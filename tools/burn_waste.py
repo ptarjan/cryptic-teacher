@@ -24,7 +24,8 @@ its wall share, the number the review ranks on:
   keys             key names in the annotation files the runs wrote (KEY_TOKENS output tokens each)
   width:live       capacity left idle while puzzles are queued, home and cloud together, over the times home may
                    run (its planned width above 0). Home: estimated live sessions (sampled active time, scaled to
-                   the files not sampled) against the planned width the burn log reported. Cloud, from the log's
+                   the files not sampled) against the planned width the burn log reported, or the puzzles home had
+                   queued when those were fewer: the rest wait for the cloud by design. Cloud, from the log's
                    "cloud X of Y batches out, Z puzzles there": Y batches of cloud_burn.RUN_WIDTH runs wanted, of
                    which at most X batches' worth and at most Z run (waiting puzzles count as running: an upper
                    bound). Weight is the capacity lost
@@ -288,6 +289,14 @@ def cloud_estimate(segs):
     return round(live / hours, 2), round(planned / hours, 2)
 
 
+def home_planned(segs):
+    """The mean of the runs home could have had going, over the same segments: its width, or what it had queued."""
+    run = [s for s in segs if s["width"] > 0]
+    hours = sum(s["hours"] for s in run)
+    could = sum((s["width"] if s.get("own") is None else min(s["width"], s["own"])) * s["hours"] for s in run)
+    return round(could / hours, 2) if hours else 0.0
+
+
 def live_estimate(res, segs):
     """Mean live sessions over the burn log's running segments ({width, start, end}, width above 0): the sampled
     sessions' time inside those segments, scaled up to every file of the window. None when there is nothing to scale."""
@@ -346,9 +355,7 @@ def waste_list(start, end, segs, skips, starts, n=SAMPLE):
     res = analyse(start, end, n)
     items, context = items_of(res)
     items = [dict(i, label=f"{i['label']} (home only)") for i in items]
-    run = [s for s in segs if s["width"] > 0]
-    hours = sum(s["hours"] for s in run)
-    planned_avg = round(sum(s["width"] * s["hours"] for s in run) / hours, 2) if hours else 0.0
+    planned_avg = home_planned(segs)
     live = live_estimate(res, segs)
     cloud = cloud_estimate(segs)
     items = sorted(items + log_items(live, planned_avg, skips, starts, res["tot"], cloud), key=lambda i: (-i["weight"], i["key"]))

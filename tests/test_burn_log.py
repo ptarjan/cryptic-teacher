@@ -428,5 +428,21 @@ check(pools(14, [6] * 5), [], "less than 30 minutes of pool lines is not yet sta
 check(pools(14, [6, 7, 6, 14, 13, 14, 13, 14]), [], "a pool that refills (mean over half) is not starved")
 check(pools(14, [2] * 8, queued=0), [], "nothing queued: nothing to launch")
 check(pools(3, [0] * 8), [], "a planned width under 4 is not watched")
+# While the cloud takes work home starts only its own: idle with none is by design, an idle cloud is not.
+def shared(own, out, there, flights=0, n=8):
+    log = B.Log()
+    log.feed(WIDTH, T)
+    got = []
+    for i in range(n):
+        at = T + 1 + i * 300
+        got += log.feed(f"--- cloud: {out} of 6 batches out, {there} puzzles there, 9 back/h ---", at)
+        got += log.feed(f"--- pool of 14: {flights} in flight (0 running), 900 queued ({own} for home), next a-1 ---", at + 1)
+        got += log.feed("sync: tree at x", at + 2)
+    return [x for x in got if "starved" in x or "in flight against" in x], " ".join(log.width_lines)
+check(shared(0, 6, 90)[0], [], "home idle with nothing of its own while the cloud works is no fault")
+check("900 queued (0 for home)" in shared(0, 6, 90)[1], True, "the width log says home's share")
+check(["the cloud ran 0.0 of 36.0" in x for x in shared(0, 0, 0)[0]], [True], "both idle with work queued is one")
+check(len([x for x in shared(50, 6, 90)[0] if "starved: live runs" in x]), 1, "so is home idle with its own work queued")
+check(shared(50, 6, 90, flights=14)[0], [], "both at work is none")
 
 sys.exit(1 if fails else 0)

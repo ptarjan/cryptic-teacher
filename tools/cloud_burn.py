@@ -16,6 +16,15 @@ what is out still comes home.
 
     python3 tools/cloud_burn.py batches [N [SIZE]]   # print the setting, or write it
 
+WHOSE A PUZZLE IS is decided here and nowhere else (class Whose): a pick, the burn's launch gate and `count` all ask
+it. While the cloud takes work, home starts only what is home's: what a cloud run cannot do (home_only), what the
+burn's launch checks refuse (home puts that on record), what the cloud had and did not land, and a conversation
+begun at home. A hand request starts at whichever side has a place first. Everything else waits for a batch.
+
+WHEN HOME TAKES EVERYTHING (not_taking): the setting is 0, or the record says the cloud takes no work: the last
+batch asked for would not start, the newest one old enough to judge brought nothing back, or its branches cannot
+be read. The next session that starts, or the next result that comes home, hands the work back.
+
 THE SESSION'S MODEL is a file beside it, `session`: "MODEL [once]", the model of a batch's own session, which only
 starts the runs, waits and reports (the runs name theirs). With `once` the next batch sent has it and the file is
 gone. No file is off: the session has the account's default.
@@ -37,6 +46,7 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py free BATCH ID...        # give ids back
     cloud_burn.py settle OUTCOME ID...    # their results were landed or judged: their leases end
     cloud_burn.py hints DIR ID...         # put the hints of the result in DIR on the committed puzzles (apply_hints)
+    ids | cloud_burn.py home              # of a queue, what home may start: "all WHY", or "own UNREAD" and the ids
     ids | cloud_burn.py count             # of a queue, how many the cloud can do, and how many stay home for what
     cloud_burn.py leased ID               # exit 0 while ID is lent out, 3 when it is free (an ended lease is removed)
     cloud_burn.py status                  # the width log's words; nothing when no batch was out lately
@@ -81,8 +91,15 @@ LEAST = 5
 ONCE_S = 7 * 86400
 #: Nothing is picked for this long after a session that would not start.
 REST_S = 1800
-#: Why a puzzle must stay home is not asked again for this long; nor one the launch checks refused, for this.
+#: Whose a puzzle is is not asked again for this long; nor one the launch checks refused, for this.
 MEMO_S, REFUSED_S = 86400, 3600
+#: Why home may start a puzzle a pick could still take: no batch is filled with so few (LEAST).
+TOO_FEW = "too few are left for a batch"
+#: Seconds one answer to the launch gate may read puzzles for. What it did not reach is the cloud's until the next.
+HOME_S = 60
+#: A batch has brought nothing when SLOW times the slowest first result of the last JUDGED batches is past (12-24: 3
+#: minutes as a rule, 5 at worst in 50), or, with fewer than FIRSTS to go by, when its time is up.
+SLOW, JUDGED, FIRSTS = 3, 50, 5
 #: A closed batch's branch is deleted after this: the session's report has been read by then.
 KEEP_BRANCH_S = 6 * 3600
 #: What reading a puzzle, or a stranger's annotations of one, ends with when it cannot be done.
@@ -326,12 +343,51 @@ def bagger(runs):
     return bag
 
 
-def _memo(now):
-    """{id: [until, why]} of the puzzles found to stay home, those whose time is up left out."""
-    try:
-        return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > now}
-    except (OSError, ValueError):
-        return {}
+class Whose:
+    """Whose each puzzle of the queue is: the one rule the picks, the burn's launch gate and `count` share.
+    What home_only said is remembered in home_only.json, {id: [until, why]}, "" for the cloud's."""
+
+    def __init__(self, now=None):
+        self.now = now or time.time()
+        self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
+        self.memo, self.new, last = self._read(), {}, {}
+        for r in log_rows():
+            if r["event"] in ("sent", "landed") and self.now - r["at"] < ONCE_S:
+                last[r["id"]] = r["event"]
+        self.sent = {pid for pid, event in last.items() if event == "sent"}
+
+    def _read(self):
+        try:
+            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now}
+        except (OSError, ValueError):
+            return {}
+
+    def known(self, pid):
+        """Why `pid` is home's, "" when it is the cloud's, None when its file must be read to tell."""
+        if pid in self.sent:
+            return "the cloud had it, and it did not land"
+        # A run at home that was stopped has its record here, and its conversation is resumed there.
+        if (self.runs / f"{pid}.sid").exists() or (RESUME_DIR / f"ct-prereset-{pid}.resume").exists():
+            return "its conversation is at home"
+        return self.memo[pid][1] if pid in self.memo else None
+
+    def ask(self, pid):
+        """home_only's answer, "" for the cloud's, asked now and remembered."""
+        try:
+            why = home_only(pid) or ""
+        except UNREAD as e:
+            why = f"unread: {type(e).__name__}"
+        self.note([pid], why, MEMO_S)
+        return why
+
+    def note(self, pids, why, secs):
+        for pid in pids:
+            self.memo[pid] = self.new[pid] = [int(self.now + secs), why]
+
+    def save(self):
+        if self.new:
+            with locked():   # a pick and the gate's answer may write side by side
+                _replace(root() / "home_only.json", json.dumps({**self._read(), **self.new}))
 
 
 def pick(batch, size, queue, now=None):
@@ -339,34 +395,27 @@ def pick(batch, size, queue, now=None):
     Returns their ids; the batch's record says which are one bag. A bag that waits for more tails is not
     leased: its puzzles stay in the burn's queue."""
     now = now or time.time()
-    rows = log_rows()
-    if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in rows):
+    if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in log_rows()):
         return []
-    sent = {r["id"] for r in rows if r["event"] == "sent" and now - r["at"] < ONCE_S}
-    runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
+    whose = Whose(now)
     until, end = now + UNSENT_S, time.monotonic() + LOOK_S
-    memo, fits, mine, jobs, looked, bag, cold = _memo(now), set(), set(), [], 0, None, None
+    fits, mine, jobs, looked, cut, bag, cold = set(), set(), [], 0, False, None, None
     waiting = set()
 
     def fit(pid):
         """Whether the cloud can do `pid`. No for the rest once this pick has read its share."""
-        nonlocal looked
-        if pid in mine or pid in memo or pid in sent:
+        nonlocal looked, cut
+        if pid in mine:
             return False
         if pid in fits:
             return True
+        if whose.known(pid) not in (None, "", TOO_FEW) or leased(pid, now):
+            return False
         if looked >= LOOK or time.monotonic() > end:
+            cut = True
             return False
-        # A run at home that was stopped has its record here, and its conversation is resumed there.
-        if leased(pid, now) or (runs / f"{pid}.sid").exists() or (RESUME_DIR / f"ct-prereset-{pid}.resume").exists():
-            return False
-        looked += 1
-        try:
-            why = home_only(pid)
-        except UNREAD as e:
-            why = f"unread: {type(e).__name__}"
-        if why:
-            memo[pid] = [int(now + MEMO_S), why]
+        looked += 1   # one remembered as the cloud's is read again before it is lent
+        if whose.ask(pid):
             return False
         fits.add(pid)
         return True
@@ -387,10 +436,10 @@ def pick(batch, size, queue, now=None):
             if solve:
                 cold = cold_held(queue[at - 1:]) if cold is None else cold
                 if pid in cold:
-                    memo[pid] = [int(now + REFUSED_S), "no cold solve of it is started now"]
+                    whose.note([pid], "no cold solve of it is started now", REFUSED_S)
                     continue
             elif bag is None:
-                bag = bagger(runs)
+                bag = bagger(whose.runs)
             ids, waits = ([pid], False) if solve else bag(pid, queue[at:], fit)
             if waits:
                 waiting.update(ids)
@@ -407,7 +456,7 @@ def pick(batch, size, queue, now=None):
         # Asked with the leases standing (the module's docstring: the nightly's lock). What it refuses is
         # made up from further down the queue, and not asked again at once: the same ids stand first next time.
         bad = refused_at_home(new)
-        memo.update((p, [int(now + REFUSED_S), "the burn's own launch checks refuse it"]) for p in bad)
+        whose.note(bad, "the burn's own launch checks refuse it", REFUSED_S)
         with locked():
             # Still in the burn's queue, so not named in freed: cloud_lane.sh takes out only what is printed here.
             for p in bad:
@@ -416,8 +465,10 @@ def pick(batch, size, queue, now=None):
             save()
         if not bad:
             break
-    _replace(root() / "home_only.json", json.dumps(memo))
     keep = [p for j in jobs for p in j["ids"]]
+    if len(keep) < min(LEAST, size) and not cut:
+        whose.note(keep, TOO_FEW, REFUSED_S)   # else nobody would start them
+    whose.save()
     until = time.time() + UNSENT_S
     with locked():
         if len(keep) < min(LEAST, size):
@@ -432,15 +483,73 @@ def pick(batch, size, queue, now=None):
 
 
 def count(queue):
-    """{why: how many} of the ids of `queue`, "" for those a pick could send. Reads each, changes nothing."""
-    out = {}
+    """{why: how many} of the ids of `queue`, "" for the cloud's. Reads what is not remembered, changes nothing."""
+    whose, out = Whose(), {}
     for pid in dict.fromkeys(queue):
-        try:
-            why = home_only(pid) or ""
-        except UNREAD as e:
-            why = f"unread: {type(e).__name__}"
+        why = whose.known(pid)
+        if why is None:
+            why = whose.ask(pid)
         out[why] = out.get(why, 0) + 1
     return out
+
+
+def not_taking(now=None):
+    """Why home takes everything, by what is on record of the cloud, or "" while the cloud takes work."""
+    if not setting()[0]:
+        return "the cloud's setting is 0"
+    refused, sent, first, there = False, {}, {}, {}
+    for r in log_rows():
+        batch = r["batch"]
+        if r["event"] == "sent":
+            refused = False
+            sent.setdefault(batch, r["at"])
+            there[batch] = there.get(batch, 0) + 1
+        elif r["event"] == "home":
+            first.setdefault(batch, r["at"])
+        elif r["event"] == "freed":
+            refused = refused or r.get("why") == "not sent"
+            there[batch] = there.get(batch, 0) - 1
+        elif r["event"] == "pick-failed":
+            refused = True
+    if refused:
+        return "the last cloud batch asked for would not start"
+    order = sorted(sent, key=sent.get)
+    took = [first[b] - sent[b] for b in order if b in first][-JUDGED:]
+    slow = min(SLOW * max(took), HOURS * 3600) if len(took) >= FIRSTS else HOURS * 3600
+    try:   # when the branches were last read, and when that was last tried (note_poll)
+        read, tried = map(int, (root() / "polled").read_text().split())
+    except (OSError, ValueError):
+        read = tried = 0
+    if tried - read > slow:
+        return f"the cloud's branches could not be read for {(tried - read) // 60} min"
+    for b in reversed(order):   # the newest that can be judged says how the cloud stands
+        if b in first:
+            return ""
+        # Silence counts once a look at the branches has heard it: a burn that was paused looked at none.
+        if there[b] <= 0 or read - sent[b] > slow:
+            return f"cloud batch {b} brought nothing back"
+    return ""
+
+
+def home(queue, now=None):
+    """What home may start of `queue`: ("all", why, []) for everything, or ("own", how many are not read yet, ids)."""
+    why = not_taking()
+    if why:
+        return "all", why, []
+    import prereset_plan
+    asked, whose = set(prereset_plan.requested([])), Whose(now)
+    end, own, unread = time.monotonic() + HOME_S, [], 0
+    for pid in dict.fromkeys(queue):
+        why = "asked for by hand" if pid in asked else whose.known(pid)
+        if why is None:
+            if time.monotonic() > end:
+                unread += 1
+                continue
+            why = whose.ask(pid)
+        if why:
+            own.append(pid)
+    whose.save()
+    return "own", unread, own
 
 
 # --- sending --------------------------------------------------------------------
@@ -744,6 +853,15 @@ def poll(now=None):
             _save(batch, rec)
 
 
+def note_poll(ok, at):
+    """Put on record that the branches were looked at: "<when they were last read> <when that was last tried>"."""
+    try:
+        read = int((root() / "polled").read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        read = int(at)
+    _replace(root() / "polled", f"{int(at) if ok else read} {int(at)}\n")
+
+
 def settle(outcome, pids):
     """The results of `pids` were landed or judged: their leases end, and a result goes with its last puzzle."""
     with locked():
@@ -855,6 +973,9 @@ def status(now=None):
             f"{last.count('landed')} landed/h"]
     bits += [f"{last.count(k)} {words}/h" for k, words in (("not-landed", "refused by our checks"), ("moved", "changed meanwhile"),
                                                           ("freed", "given back")) if k in last]
+    why = want and not_taking()
+    if why:
+        bits.append(f"home takes everything: {why}")
     return ", ".join(bits)
 
 
@@ -887,6 +1008,8 @@ def main(argv):
     elif cmd == "pick" and len(args) == 1:
         for pid in pick(args[0], setting()[1], sys.stdin.read().split()):
             print(pid)
+    elif cmd == "pick-failed" and len(args) == 1:   # it ended without an answer (cloud_lane.sh cloud_pick)
+        log("pick-failed", args[0])
     elif cmd == "send" and len(args) >= 2:
         return 0 if send(args[0], args[1:]) else 1
     elif cmd == "poll" and not args:
@@ -896,7 +1019,12 @@ def main(argv):
                 fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 return 0
-            poll()
+            at, ok = time.time(), False
+            try:
+                poll()
+                ok = True
+            finally:
+                note_poll(ok, at)
     elif cmd == "free" and args:
         with locked():
             for p in args[1:]:
@@ -905,6 +1033,11 @@ def main(argv):
         settle(args[0], args[1:])
     elif cmd == "hints" and len(args) >= 2:
         apply_hints(args[0], args[1:])
+    elif cmd == "home" and not args:
+        what, word, ids = home(sys.stdin.read().split())
+        print(what, word)
+        for pid in ids:
+            print(pid)
     elif cmd == "count" and not args:
         for why, n in sorted(count(sys.stdin.read().split()).items(), key=lambda r: -r[1]):
             print(f"{n}\t{why or 'can go to the cloud'}")
