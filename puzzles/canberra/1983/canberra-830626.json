@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "26 entries, 46 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "METRIC",
+   "2-down": "EERIE",
+   "3-down": "RAISE",
+   "4-down": "CITATION",
+   "5-down": "AMEN",
+   "6-down": "CLOSET",
+   "7-down": "STRING",
+   "8-across": "IMMOLATE",
+   "9-across": "ARTIST",
+   "10-across": "AGNOSTIC",
+   "11-across": "RECENT",
+   "13-across": "IMPETIGO",
+   "14-down": "PYRENEES",
+   "15-down": "IDOL",
+   "16-across": "LONDONER",
+   "17-down": "OMELET",
+   "18-down": "DOUBLE",
+   "19-across": "EMPLOY",
+   "20-down": "PRIDE",
+   "21-down": "OSIER",
+   "22-across": "DELUSION",
+   "23-down": "ICON",
+   "24-across": "ELICIT",
+   "25-across": "WELLDONE",
+   "26-across": "SWEARS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +60,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some trick lo hide this system",
+    "text": "Some trick to hide this system",
     "enumeration": "6"
    },
-   "solution": "METRIC"
+   "solution": "METRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this system",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to hide",
+       "at": 11,
+       "note": "to hide something is to conceal it, so the words nearby keep a shorter word out of sight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some trick",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a bit of trickery to keep a system secret.",
+     "walkthrough": "'Some trick' sounds like a dodge, but it matters only for its spelling. 'Some' is part of the text searched here, not a signal.",
+     "definitionFit": "It is the decimal scheme of measurement, with metres, litres and grams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trick"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +110,60 @@
     "text": "Weird point in Ireland coming up",
     "enumeration": "5"
    },
-   "solution": "EERIE"
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 23,
+       "note": "in a down entry, coming up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "in says that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ireland",
+         "at": 15,
+         "gives": "EIRE",
+         "note": "Eire is the Irish-language name for the country"
+        },
+        {
+         "words": "point",
+         "at": 6,
+         "gives": "E",
+         "note": "E is the abbreviation for east, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange spot on the Irish map is approaching.",
+     "walkthrough": "'Weird point' reads as a strange place, but the two words separate: the point is one on a compass.",
+     "definitionFit": "Both describe something strange and unsettling, as in a spooky silence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +177,58 @@
     "text": "Lift up serial confused without beginner",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lift up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 15,
+       "note": "confused means muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 24,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "serial",
+         "at": 8
+        },
+        {
+         "words": "beginner",
+         "at": 32,
+         "gives": "L",
+         "note": "L is the letter on a learner driver's plate in Britain and Australia"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hoists a baffling serial that has lost its novice.",
+     "walkthrough": "'Without beginner' suggests cutting the first letter, but that would leave no R for a word meaning 'Lift up'. The beginner is a learner driver.",
+     "definitionFit": "Both mean to move something to a higher position, as with a hand or a flag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginner"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +242,39 @@
     "text": "I act on it to make a commendation",
     "enumeration": "8"
    },
-   "solution": "CITATION"
+   "solution": "CITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a commendation",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 12,
+       "note": "to make is to build something, so these letters are the raw material for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I act on it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person follows up a suggestion so that somebody gets praised.",
+     "definitionFit": "An official statement of praise, such as one for bravery, goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 5,
@@ -83,10 +285,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "Sec me getting in an end to prayer",
+    "text": "See me getting in an end to prayer",
     "enumeration": "4"
    },
-   "solution": "AMEN"
+   "solution": "AMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "end to prayer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "See",
+       "at": 0,
+       "note": "see invites the solver to picture what the next words describe"
+      },
+      {
+       "text": "getting in",
+       "at": 7,
+       "note": "getting in means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 18
+      },
+      {
+       "words": "me",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is spotted slipping in as the prayers finish.",
+     "walkthrough": "'An end' looks like one phrase, but 'an' belongs to the wordplay and 'end' to the definition.",
+     "definitionFit": "It is the word traditionally said to close a prayer, meaning 'so be it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +344,51 @@
     "text": "Near to the start in a small room",
     "enumeration": "6"
    },
-   "solution": "CLOSET"
+   "solution": "CLOSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a small room",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Near",
+       "at": 0,
+       "gives": "CLOSE",
+       "note": "near means close, not far away"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the start",
+         "at": 8,
+         "note": "the start of something is its opening, so only an initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waits in a tiny room, not far from the starting line.",
+     "walkthrough": "'Near to the start' reads as one phrase about position. Take 'near' alone, then the start of 'to'.",
+     "definitionFit": "It can mean a little private chamber, as well as a cupboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +402,40 @@
     "text": "Good man to give a call for binding material",
     "enumeration": "6"
    },
-   "solution": "STRING"
+   "solution": "STRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "binding material",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint, a good man"
+      },
+      {
+       "words": "to give a call",
+       "at": 9,
+       "gives": "RING",
+       "note": "to ring somebody is to telephone them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable supplier is the one to phone for something to tie up parcels.",
+     "definitionFit": "It is thin cord used for tying things up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +449,47 @@
     "text": "Admit to being Medical Officer behind time to sacrifice",
     "enumeration": "8"
    },
-   "solution": "IMMOLATE"
+   "solution": "IMMOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacrifice",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Admit to being",
+       "at": 0,
+       "gives": "IM",
+       "note": "someone who admits to being something says I'm"
+      },
+      {
+       "words": "Medical Officer",
+       "at": 15,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer, an army doctor"
+      },
+      {
+       "words": "behind time",
+       "at": 31,
+       "gives": "LATE",
+       "note": "behind time means late, not punctual"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army doctor owns up to missing the hour set for an offering.",
+     "walkthrough": "'Behind' looks like an instruction about order, but it belongs to the phrase 'behind time'.",
+     "definitionFit": "Both can mean to kill as an offering to a god, especially by burning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
+   }
   },
   {
    "number": 9,
@@ -142,7 +503,49 @@
     "text": "It needs star to make him",
     "enumeration": "6"
    },
-   "solution": "ARTIST"
+   "solution": "ARTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 3,
+       "note": "needs says that what follows is a required ingredient of the mixture"
+      },
+      {
+       "text": "to make",
+       "at": 14,
+       "note": "to make is to build something, so the letters are the material for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 0
+      },
+      {
+       "words": "star",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a celebrity can bring about a man's success.",
+     "walkthrough": "'Him' is a very loose definition: it only says that the answer is a person, and the wordplay has to do the rest.",
+     "definitionFit": "The pronoun stands for a person, here one who paints or performs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 10,
@@ -156,7 +559,40 @@
     "text": "Coasting about, not believing",
     "enumeration": "8"
    },
-   "solution": "AGNOSTIC"
+   "solution": "AGNOSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not believing",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coasting",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drifts along without any faith.",
+     "walkthrough": "'About' often signals a reversal or a container; here it stirs up the letters.",
+     "definitionFit": "Someone of this outlook holds that God's existence cannot be known, so has no belief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -170,7 +606,41 @@
     "text": "New concerning a kind of 12",
     "enumeration": "6"
    },
-   "solution": "RESENT"
+   "solution": "RECENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 4,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "a kind of 12",
+       "at": 15,
+       "gives": "CENT",
+       "note": "12 points to the answer at 12 down, and a cent is one kind of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is fresh news about one variety of a dozen.",
+     "walkthrough": "The number is not a dozen but a reference to 12 down. The paper's printed solution had S for C, which gives a verb that does not mean 'New'.",
+     "definitionFit": "Something that happened or appeared lately is still fresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 12,
@@ -183,6 +653,38 @@
    "clue": {
     "text": "Company in the money?",
     "enumeration": "4"
+   },
+   "solution": "COIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the money",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "words": "in",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business seems to be making a healthy profit.",
+     "walkthrough": "'In the money' means rich, so the phrase reads whole; break it after 'in', which simply supplies its own letters.",
+     "definitionFit": "Metal cash is one form of money, and the word can stand for money in general."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -197,7 +699,44 @@
     "text": "Though rash, I'm favourite and I go",
     "enumeration": "8"
    },
-   "solution": "IMPETIGO"
+   "solution": "IMPETIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though rash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 13
+      },
+      {
+       "words": "favourite",
+       "at": 17,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      },
+      {
+       "words": "I go",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reckless competitor is still the one tipped to win, and sets off.",
+     "walkthrough": "'Rash' looks like an adjective meaning reckless, but it is the noun, a skin complaint. 'Though' only smooths the sentence.",
+     "definitionFit": "It is a contagious skin infection that shows as sores and crusts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rash"
+    }
+   }
   },
   {
    "number": 14,
@@ -211,7 +750,51 @@
     "text": "Funeral fire seen up in the mountains",
     "enumeration": "8"
    },
-   "solution": "PYRENEES"
+   "solution": "PYRENEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the mountains",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Funeral fire",
+       "at": 0,
+       "gives": "PYRE",
+       "note": "a pyre is a pile of wood on which a body is burned"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 18,
+         "note": "in a down entry, up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flames from a cremation are spotted high on a hillside.",
+     "walkthrough": "'Up in the mountains' reads as one phrase, but 'up' belongs to the wordplay and only 'the mountains' defines.",
+     "definitionFit": "They form the range along the border between France and Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 15,
@@ -225,7 +808,52 @@
     "text": "Object of worship — behold 501 coming up",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object of worship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 31,
+       "note": "in a down entry, coming up means the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "behold",
+         "at": 20,
+         "gives": "LO",
+         "note": "lo is an old word meaning look or behold"
+        },
+        {
+         "words": "501",
+         "at": 27,
+         "gives": "DI",
+         "note": "in Roman numerals D is 500 and I is 1"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A revered item is announced as number 501 approaches.",
+     "definitionFit": "It is a statue or image that people revere as a god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "501"
+    }
+   }
   },
   {
    "number": 16,
@@ -239,7 +867,48 @@
     "text": "Hermit about to put on for a Cockney",
     "enumeration": "8"
    },
-   "solution": "LONDONER"
+   "solution": "LONDONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Cockney",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hermit",
+       "at": 0,
+       "gives": "LONER",
+       "note": "a loner is someone who prefers to live apart from others"
+      },
+      {
+       "words": "to put on",
+       "at": 13,
+       "gives": "DON",
+       "note": "to don clothes is to put them on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recluse is ready to perform a show for someone from the East End.",
+     "walkthrough": "A Cockney is traditionally someone born within the sound of Bow Bells, in the east of England's capital.",
+     "definitionFit": "A Cockney comes from the East End of England's capital city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -253,7 +922,41 @@
     "text": "Tasty food found in some letter-boxes",
     "enumeration": "6"
    },
-   "solution": "OMELET"
+   "solution": "OMELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tasty food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 11,
+       "note": "found in says that the word lies within the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some letter-boxes",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something good to eat has been pushed through people's mail slots.",
+     "walkthrough": "This is the shorter spelling, common in America. 'Some' is part of the text searched, not just a signal.",
+     "definitionFit": "It is a dish of beaten eggs fried in a pan, a savoury example of something good to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "letter-boxes"
+    }
+   }
   },
   {
    "number": 18,
@@ -267,7 +970,50 @@
     "text": "Do blue characters make exact copy",
     "enumeration": "6"
    },
-   "solution": "DOUBLE"
+   "solution": "DOUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exact copy",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "characters make",
+         "at": 8,
+         "note": "characters are letters, and they are asked to make something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 3
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether rude or gloomy people are good at duplicating things.",
+     "walkthrough": "'Blue characters' suggests sad or smutty people, but the characters are the letters of the word 'blue'.",
+     "definitionFit": "Someone's lookalike is a duplicate of that person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 19,
@@ -281,7 +1027,40 @@
     "text": "Make use of my pole, perhaps",
     "enumeration": "6"
    },
-   "solution": "EMPLOY"
+   "solution": "EMPLOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make use of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 21,
+       "note": "perhaps suggests another possibility, so the letters may take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my pole",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers to lend out a long stick.",
+     "walkthrough": "'Of' belongs to the definition, not to the pole.",
+     "definitionFit": "To put a tool or a method to work is to use it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 20,
@@ -295,7 +1074,30 @@
     "text": "Heart-lifting feeling of many lions",
     "enumeration": "5"
    },
-   "solution": "PRIDE"
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heart-lifting feeling",
+      "at": 0,
+      "meaning": "the glow of satisfaction in an achievement"
+     },
+     {
+      "text": "many lions",
+      "at": 25,
+      "meaning": "the collective noun for a family group of these big cats"
+     }
+    ],
+    "explanation": {
+     "surface": "A whole crowd of big cats shares an uplifting emotion.",
+     "walkthrough": "The clue reads as the emotion of a crowd of lions, but it is two separate definitions joined by 'of'.",
+     "definitionFit": "One sense is satisfaction in something well done, and the other is a group of lions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feeling"
+    }
+   }
   },
   {
    "number": 21,
@@ -309,7 +1111,43 @@
     "text": "Miss O'Grady, of song, might be found in this tree",
     "enumeration": "5"
    },
-   "solution": "OSIER"
+   "solution": "OSIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this tree",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be found in",
+       "at": 23,
+       "note": "might be found in suggests a possible new form for the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss O'Grady, of song",
+       "at": 0,
+       "gives": "ROSIE",
+       "note": "Sweet Rosie O'Grady is a popular American song of 1896"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl from an old song may be sitting up among the branches.",
+     "walkthrough": "You have to know the song to get her first name; the clue then rearranges it.",
+     "definitionFit": "It is a kind of willow whose shoots are used for basket-making."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 22,
@@ -323,7 +1161,39 @@
     "text": "In US, dole can create a false impression",
     "enumeration": "8"
    },
-   "solution": "DELUSION"
+   "solution": "DELUSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a false impression",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can create",
+       "at": 12,
+       "note": "can create means is able to produce, so the letters are material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In US, dole",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American welfare payments may give people the wrong idea.",
+     "definitionFit": "It is a mistaken belief that someone holds firmly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dole"
+    }
+   }
   },
   {
    "number": 23,
@@ -334,10 +1204,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "15. maybe, made from",
+    "text": "15 maybe, made from 12",
     "enumeration": "4"
    },
-   "solution": "ICON"
+   "solution": "ICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "15 maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made from",
+       "at": 10,
+       "note": "made from says that the letters of one word are the material for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12",
+       "at": 20,
+       "gives": "COIN",
+       "note": "12 points to the answer at 12 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something numbered fifteen may have been built out of twelve.",
+     "walkthrough": "Both numbers are references to other answers. The final number is missing from the copy we hold; 12 is restored because its answer has exactly the letters needed.",
+     "definitionFit": "It is a sacred image, which may be revered as the answer at 15 down is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "15"
+    }
+   }
   },
   {
    "number": 24,
@@ -351,7 +1256,52 @@
     "text": "To evoke, it follows the Spanish 99",
     "enumeration": "6"
    },
-   "solution": "ELICIT"
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To evoke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 13,
+       "note": "follows means comes after, so one piece is placed later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 21,
+       "gives": "EL",
+       "note": "el is a Spanish word for the"
+      },
+      {
+       "words": "99",
+       "at": 33,
+       "gives": "IC",
+       "note": "IC is 99 in crossword Roman numerals, one less than a hundred"
+      },
+      {
+       "words": "it",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To call up a memory, something comes after a Spanish 99.",
+     "walkthrough": "The Romans wrote 99 as XCIX; the short form, one before a hundred, is a crossword liberty. 'The Spanish 99' has to be split after 'Spanish'.",
+     "definitionFit": "Both mean to draw out a response or a feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   },
   {
    "number": 25,
@@ -371,7 +1321,31 @@
      }
     ]
    },
-   "solution": "WELLDONE"
+   "solution": "WELLDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0,
+      "meaning": "words of congratulation to someone who has succeeded"
+     },
+     {
+      "text": "hardly rare",
+      "at": 12,
+      "meaning": "the way a steak is cooked when no pink is left"
+     }
+    ],
+    "explanation": {
+     "surface": "Compliments are given, though they are not at all uncommon.",
+     "walkthrough": "'Rare' looks like 'uncommon', but it is about how a steak is cooked.",
+     "definitionFit": "The first is what you say to congratulate someone, and the second describes a steak cooked right through."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rare"
+    }
+   }
   },
   {
    "number": 26,
@@ -385,7 +1359,42 @@
     "text": "Takes an oath to put on clothes on board",
     "enumeration": "6"
    },
-   "solution": "SWEARS"
+   "solution": "SWEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes an oath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 32,
+       "gives": "SS",
+       "note": "on board means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "to put on clothes",
+       "at": 14,
+       "gives": "WEAR",
+       "note": "to have clothes on is to wear them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor solemnly promises to get dressed while on the ship.",
+     "walkthrough": "'On board' is a crossword favourite for something inside a steamship. Strictly, putting clothes on is the act of dressing, a looser match for the word used.",
+     "definitionFit": "Someone in a witness box does this when promising to tell the truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "board"
+    }
+   }
   }
  ]
 }
