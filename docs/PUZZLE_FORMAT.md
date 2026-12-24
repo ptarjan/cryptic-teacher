@@ -748,6 +748,5 @@ Other fields:
 Every allowed value is listed in `tools/provenance.py` and nowhere else.
 `tools/puzzle_integrity.py` validates against those same dicts.
 `tests/test_provenance.py` proves it: it deletes a value and checks that the
-corpus is then rejected. `tools/backfill_provenance.py` writes the blocks. It is
-idempotent and safe to re-run. New puzzles get the blocks automatically, because
+corpus is then rejected. Every puzzle gets the blocks because
 `write_puzzle_file` stamps them on every write.

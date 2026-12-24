@@ -32,15 +32,13 @@
 #
 #   4. REAL PUZZLES PASS. Run against files on disk, not synthetic dicts. The
 #      sample below holds one puzzle of every grid origin, solution origin and
-#      retrieval channel in the corpus; walking all ~43,000 files (or the whole
-#      git history, as backfill_provenance.py does without --only) is minutes,
+#      retrieval channel in the corpus; walking all ~43,000 files is minutes,
 #      and a test runs in seconds.
 import contextlib
 import copy
 import io
 import json
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -343,14 +341,15 @@ same("its answers are now the write-up's", now, "writeup")
 same("and the file remembers they were once ours", remembers, "model")
 same("a model fill rewritten as a model fill records nothing", still_model, False)
 
-print("the backfill is idempotent: a second run over written puzzles changes nothing")
-out5 = subprocess.run([sys.executable, "tools/backfill_provenance.py", "--dry-run", "--report",
-                       "--only", *SAMPLE], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                      text=True).stdout
-m = re.search(r"^([0-9]+) puzzles", out5, re.M)
-same("all of the sample is read", m.group(1) if m else "", str(len(SAMPLE)))
-m = re.search(r"would change ([0-9]+)", out5)
-same("nothing left to change", m.group(1) if m else "", "0")
+print("a written puzzle's provenance derives to itself: a rewrite changes nothing")
+moved = []
+for pid in SAMPLE:
+    path = fetch_puzzle.resolve_puzzle(pid)
+    puzzle = fetch_puzzle.read_puzzle_file(path)
+    prov = p.derive(puzzle, fetch_puzzle.generator_of(path), (puzzle.get("source") or {}).get("acquiredOn"))
+    if any(puzzle.get(k) != prov[k] for k in ("source", "solutions", "annotatedBy")):
+        moved.append(pid)
+same("nothing left to change", moved, [])
 
 print("the authored puzzle's id parses like any other and stamps as ours")
 puzzle = {

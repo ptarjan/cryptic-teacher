@@ -976,8 +976,7 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     origin this grid's answers had BEFORE the ones in it now — "model" for a
     grid we cold-solved and the paper has since confirmed, which only git
     remembers. Everything else comes off the puzzle and the tables above. Pure
-    — it reads no files and no clock, so tools/backfill_provenance.py can be
-    re-run to a fixed point.
+    — it reads no files and no clock, so a written puzzle derives to itself.
     """
     series = series_of_id(puzzle["id"])
     old_source = puzzle.get("source") or {}
@@ -1008,7 +1007,7 @@ def derive(puzzle, claimed, acquired_on, previously=None):
         ("unknown", "authored") else "published")
     solutions = {"origin": origin}
     # Carried across, not re-derived: which grids were once model-solved is
-    # knowable only from git (see backfill_provenance.machine_solved_ever), and
+    # in no file but this one, and
     # the write that replaces a model fill is the last thing that knows it was
     # one. Only written when it differs from where the answers stand now.
     previously = (previously or old_solutions.get("previousOrigin")
@@ -1045,8 +1044,7 @@ def stamp(puzzle, tool):
     goes through it and no fetcher can forget to record where its puzzle came
     from. `acquiredOn` is today only for a file that has never had it:
     the date a puzzle arrived does not change because something rewrote its
-    annotations, and tools/backfill_provenance.py's git-derived dates must
-    survive every later write.
+    annotations.
     """
     source = puzzle.get("source") or {}
     series, host = series_of_id(puzzle["id"]), host_of(source.get("url"))
@@ -1072,8 +1070,8 @@ def check(puzzle):
     solutions = puzzle.get("solutions")
     if not isinstance(source, dict) or not isinstance(solutions, dict):
         return ["no source or no solutions block — where this puzzle and its "
-                "answers came from is unrecorded (tools/backfill_provenance.py "
-                "writes them)"]
+                "answers came from is unrecorded (fetch_puzzle.write_puzzle_file "
+                "stamps them)"]
 
     for key in SOURCE_REQUIRED:
         if key not in source:
