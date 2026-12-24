@@ -288,21 +288,24 @@ key_puzzle() {  # $1 file, $2 origin, $3 answer of 1d or "", $4 answer of 2d, $5
   python3 - "$@" <<'EOF'
 import json, sys
 f, origin, one, two, ann = sys.argv[1:6]
-es = [{"number": n, "direction": "down", "clue": {"text": f"Clue {n}"}, **({"solution": s} if s else {}),
-       **({"annotation": {"definition": ann}} if ann else {})} for n, s in ((1, one), (2, two))]
+es = [{"number": n, "direction": "down", "length": length, "clue": {"text": f"Clue {n}"}, **({"solution": s} if s else {}),
+       **({"annotation": {"definition": ann}} if ann else {})} for n, s, length in ((1, one, 4), (2, two, 3))]
 s = {"origin": origin, **({"model": "m"} if origin == "model" else {})}
 open(f, "w").write(json.dumps({"id": "kk-1", "solutions": s, "entries": es}, indent=1) + "\n")
 EOF
 }
+# The rows are ones that hold against their puzzles: the push leaves off a row that does not (test_push_puzzle_holds.sh).
+why="the page crop shows the printed answer, not the one served"
 mkdir -p puzzles/kk tools/data/source_answer_wrong
 key_puzzle puzzles/kk/kk-1.json unsolved "" CAT ""
-printf '{\n "kk-0/1-down": ["A", "B", "why"]\n}\n' >tools/data/source_answer_wrong/kk-00.json
+echo '{"id": "kk-0", "entries": [{"number": 1, "direction": "down", "length": 1, "solution": "B"}]}' >puzzles/kk/kk-0.json
+printf '{\n "kk-0/1-down": ["A", "B", "%s"]\n}\n' "$why" >tools/data/source_answer_wrong/kk-00.json
 g add puzzles/kk tools/data/source_answer_wrong && g commit -qm "File kk-1" -- puzzles/kk tools/data/source_answer_wrong && "$push" 2>/dev/null
 g -C "$tmp/other" pull -q --rebase origin master 2>/dev/null
 key_puzzle "$tmp/other/puzzles/kk/kk-1.json" published TASK COD ""
 g -C "$tmp/other" commit -qam "Key kk-1" && g -C "$tmp/other" push -q origin HEAD:master
 key_puzzle puzzles/kk/kk-1.json model TACK COD Fish
-printf '{\n "kk-0/1-down": ["A", "B", "why"],\n "kk-1/1-down": ["TASK", "TACK", "why"],\n "kk-1/2-down": ["CAT", "COD", "why"]\n}\n' >tools/data/source_answer_wrong/kk-00.json
+printf '{\n "kk-0/1-down": ["A", "B", "%s"],\n "kk-1/1-down": ["TASK", "TACK", "%s"],\n "kk-1/2-down": ["CAT", "COD", "%s"]\n}\n' "$why" "$why" "$why" >tools/data/source_answer_wrong/kk-00.json
 g commit -qm "Annotate kk-1" -- puzzles/kk tools/data/source_answer_wrong
 "$push" 2>"$tmp/rows.err" || { echo "FAIL: kk-1's hints were refused over origin's key:"; cat "$tmp/rows.err"; rc=1; }
 git fetch -q origin master
