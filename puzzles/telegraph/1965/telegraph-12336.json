@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "INTRIGUING",
+   "1-down": "IMAM",
+   "2-down": "TRAPPISTS",
+   "4-down": "UNNERVE",
+   "5-down": "NOVELTY",
+   "10-across": "AMASS",
+   "11-across": "NEVERMIND",
+   "12-across": "SPANDREL",
+   "14-down": "COURTCRAFT",
+   "15-across": "OBSERVE",
+   "16-down": "RETAKING",
+   "18-down": "LOUISIANA",
+   "19-across": "RISOTTO",
+   "20-down": "OLDBEAN",
+   "21-across": "PASTURE",
+   "21-down": "PHANTOM",
+   "22-across": "CRACK",
+   "23-down": "ARIEL",
+   "24-across": "DEADLOSS",
+   "25-down": "LABEL",
+   "27-across": "ALIGNMENT",
+   "29-across": "TILT",
+   "30-across": "ANIMALFARM"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "IBSEN",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ILIUM",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "BEDRAGGLED",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "TREMBLES",
+    "sure": 99,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "YULELOG",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "BRAND",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +93,30 @@
     "text": "Fascinating political activity behind the scenes?",
     "enumeration": "10"
    },
-   "solution": "INTRIGUING"
+   "solution": "INTRIGUING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fascinating",
+      "at": 0,
+      "meaning": "holding the attention, arousing curiosity"
+     },
+     {
+      "text": "political activity behind the scenes",
+      "at": 12,
+      "meaning": "secret plotting to win power or favour"
+     }
+    ],
+    "explanation": {
+     "surface": "Backstage politics is being described as an absorbing subject.",
+     "walkthrough": "The clue reads as one remark on politics, with 'Fascinating' describing the activity. Cut it after that word and each half defines the answer alone.",
+     "definitionFit": "Something that arouses curiosity is fascinating, and plotting in secret is what schemers in politics do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fascinating"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +130,59 @@
     "text": "I'm a man without an official position in the mosque",
     "enumeration": "4"
    },
-   "solution": "IMAM"
+   "solution": "IMAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "official position in the mosque",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "I'm is used as it stands, with the apostrophe ignored"
+      },
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 10,
+         "note": "without means lacking, so some letters are to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 6
+        },
+        {
+         "words": "an",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man admits that he holds no formal post at his place of worship.",
+     "walkthrough": "The natural phrase is 'without an official position'. Split it after 'an', and the definition says the opposite of the surface: he does have a post.",
+     "definitionFit": "The person who leads the prayers holds this office among Muslims."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +196,35 @@
     "text": "They are ordered to keep quiet!",
     "enumeration": "9"
    },
-   "solution": "TRAPPISTS"
+   "solution": "TRAPPISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are ordered to keep quiet!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are ordered to keep quiet!",
+       "at": 0,
+       "note": "ordered can mean belonging to a religious order, and this one is known for its silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some noisy people have been told to hush.",
+     "walkthrough": "'Ordered' looks like 'commanded'. Here it also means being in a monastic order, one whose monks are famous for speaking as little as possible.",
+     "definitionFit": "These Cistercian monks belong to an order whose rule discourages talking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,6 +237,34 @@
    "clue": {
     "text": "Famous North country dramatist",
     "enumeration": "5"
+   },
+   "solution": "IBSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous North country dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous North country dramatist",
+       "at": 0,
+       "note": "the North country here is a nation in the north of Europe, not the north of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known playwright hails from the north of England.",
+     "walkthrough": "'North country' usually means northern England to a British reader. The country meant is Norway, whose best-known playwright wrote A Doll's House and Hedda Gabler.",
+     "definitionFit": "Henrik, the Norwegian author of Peer Gynt and Hedda Gabler, was a playwright from a northern land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -85,7 +279,12 @@
     "text": "Psychological designed to do so",
     "enumeration": "7"
    },
-   "solution": "UNNERVE"
+   "solution": "UNNERVE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Psychological designed to do so (7)'. A noun after 'Psychological' (probably 'warfare') has been lost, no scan exists, and the sentence does not make sense without it.",
+    "clue": "Psychological designed to do so",
+    "answer": "UNNERVE"
+   }
   },
   {
    "number": 5,
@@ -99,7 +298,30 @@
     "text": "Not the usual type of thing to find in a cracker, perhaps",
     "enumeration": "7"
    },
-   "solution": "NOVELTY"
+   "solution": "NOVELTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the usual type of thing",
+      "at": 0,
+      "meaning": "something new or out of the ordinary"
+     },
+     {
+      "text": "find in a cracker, perhaps",
+      "at": 31,
+      "meaning": "a small cheap toy or trinket, such as falls out when a Christmas cracker is pulled"
+     }
+    ],
+    "explanation": {
+     "surface": "Something surprising has turned up inside a Christmas cracker.",
+     "walkthrough": "A Christmas cracker is a paper tube that two British diners pull apart at the table; it holds a motto, a paper hat and a small toy.",
+     "definitionFit": "Something new is not the usual thing, and the trinket inside a Christmas cracker goes by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "find"
+    }
+   }
   },
   {
    "number": 6,
@@ -112,6 +334,48 @@
    "clue": {
     "text": "I'm splitting a pound for member",
     "enumeration": "4"
+   },
+   "solution": "LIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "member",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "splitting",
+       "at": 4,
+       "note": "splitting means dividing something in two by coming between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pound",
+       "at": 14,
+       "gives": "LB",
+       "note": "lb is the abbreviation for a pound in weight"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "I'm is used as it stands, with the apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sharing a pound with a fellow club member.",
+     "walkthrough": "The pound looks like money being shared out, but it is the pound of weight. The 'member' belongs to a body, not a club.",
+     "definitionFit": "An arm or a leg is a member of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -125,6 +389,30 @@
    "clue": {
     "text": "A bone some Greeks took a long time to get",
     "enumeration": "5"
+   },
+   "solution": "ILIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bone",
+      "at": 0,
+      "meaning": "the broad upper bone of the pelvis"
+     },
+     {
+      "text": "some Greeks took a long time to get",
+      "at": 7,
+      "meaning": "the city of Troy, besieged for ten years, under its Latin name"
+     }
+    ],
+    "explanation": {
+     "surface": "Some Greeks waited ages to be given a bone.",
+     "walkthrough": "The surface has Greeks waiting for a bone. The thing they took so long to get was Troy, which held out against their siege for ten years.",
+     "definitionFit": "It is part of the hip, and also another name for Troy, captured only after a ten-year siege."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -138,6 +426,34 @@
    "clue": {
     "text": "Appearing the worse for being trailed through the wet",
     "enumeration": "10"
+   },
+   "solution": "BEDRAGGLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appearing the worse for being trailed through the wet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appearing the worse for being trailed through the wet",
+       "at": 0,
+       "note": "trailed means pulled along the ground, as a long skirt might be through puddles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks a sorry sight after being pulled through puddles.",
+     "walkthrough": "This is close to a plain dictionary description, with no letter play. 'Trailed' means pulled along behind, not followed.",
+     "definitionFit": "Something limp, soaked and dirty looks as if it had been pulled along muddy ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trailed"
+    }
    }
   },
   {
@@ -149,8 +465,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "And Satan when he sees The weakest saint upon his knees\" (Cowper)",
+    "text": "\"And Satan — when he sees The weakest saint upon his knees\" (Cowper)",
     "enumeration": "8"
+   },
+   "solution": "TREMBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And Satan — when he sees The weakest saint upon his knees\" (Cowper)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And Satan — when he sees The weakest saint upon his knees\" (Cowper)",
+       "at": 1,
+       "note": "a line of verse with its verb left out, which the solver supplies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The devil reacts to the sight of a feeble believer at prayer.",
+     "walkthrough": "The dash marks a gap in a quotation, a common kind of clue in old puzzles. The lines are from William Cowper's hymn 'What various hindrances we meet', in praise of prayer.",
+     "definitionFit": "The missing verb says that the devil shakes with fear at the sight of anyone praying."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -165,7 +508,39 @@
     "text": "A service hoard",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hoard",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "service",
+       "at": 2,
+       "gives": "MASS",
+       "note": "a mass is a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the services has a secret store.",
+     "walkthrough": "'Hoard' looks like a noun after 'A service', but the definition needs it as a verb.",
+     "definitionFit": "To hoard is to gather and pile up a large quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hoard"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +560,42 @@
      }
     ]
    },
-   "solution": "NEVERMIND"
+   "solution": "NEVERMIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't matter!",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "NEVER",
+       "note": "the question mark invites the opposite word: the reverse of always is 'at no time'"
+      },
+      {
+       "words": "matter",
+       "at": 7,
+       "gives": "MIND",
+       "note": "the opposite again: matter is physical substance, and its traditional opposite is the thinking part of us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a thing is always important and is told that it is not.",
+     "walkthrough": "No word tells you to take opposites; only the question mark hints at it. 'Matter' is a noun here, the physical stuff contrasted with thought, as in 'mind over matter'.",
+     "definitionFit": "Both are things said to tell someone not to worry about a trifle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +609,39 @@
     "text": "Lend spar for shaping to the space about an arch",
     "enumeration": "8"
    },
-   "solution": "SPANDREL"
+   "solution": "SPANDREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the space about an arch",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for shaping",
+       "at": 10,
+       "note": "shaping means giving something a new form, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lend spar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to lend a pole that will be shaped to fit around an arch.",
+     "definitionFit": "In architecture this is the roughly triangular area between the curve of an arch and the frame around it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spar"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,6 +654,12 @@
    "clue": {
     "text": "Graduate doctor with a ous snake",
     "enumeration": "5"
+   },
+   "solution": "MAMBA",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Graduate doctor with a ous snake (5)'. The adjective before 'snake' has lost its beginning (probably 'poisonous' or 'venomous') and no scan exists to show which was printed. The wordplay itself is clear: MA + MB + A.",
+    "clue": "Graduate doctor with a ous snake",
+    "answer": "MAMBA"
    }
   },
   {
@@ -232,7 +680,35 @@
      }
     ]
    },
-   "solution": "COURTCRAFT"
+   "solution": "COURTCRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The art of 1 across exhibited by the skilful tennis-player?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The art of 1 across exhibited by the skilful tennis-player?",
+       "at": 0,
+       "note": "one place serves two arts: scheming around a monarch, and clever play in a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever tennis player shows a talent for plotting.",
+     "walkthrough": "Put the solution of 1 across into the clue to read it. Schemers once practised their art around a king or queen, and tennis players practise theirs in a place of the same name.",
+     "definitionFit": "Royal palaces were the home of political scheming, and a good tennis player has tactical skill between the lines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "art"
+    }
+   }
   },
   {
    "number": 15,
@@ -246,7 +722,40 @@
     "text": "Keep to a verbose arrangement",
     "enumeration": "7"
    },
-   "solution": "OBSERVE"
+   "solution": "OBSERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 18,
+       "note": "an arrangement is a way of ordering things, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "verbose",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to stick to a long-winded agreement.",
+     "walkthrough": "'Verbose' means long-winded in the surface, but only its letters matter.",
+     "definitionFit": "To keep to a rule or a custom is to comply with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 16,
@@ -260,7 +769,60 @@
     "text": "Little Catherine turns up in the arena, filming the scene again",
     "enumeration": "8"
    },
-   "solution": "RETAKING"
+   "solution": "RETAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "filming the scene again",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the arena",
+       "at": 29,
+       "gives": "RING",
+       "note": "a ring is an arena, as at a circus or a boxing match"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 17,
+         "note": "in a down answer, turning up means being written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Little Catherine",
+         "at": 0,
+         "gives": "KATE",
+         "note": "Little marks a short form of the name, and Kate is short for Catherine"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young Catherine arrives at the arena and shoots the scene once more.",
+     "walkthrough": "'Turns up' looks like 'arrives'. It is a direction to read upwards, which works because this is a down answer.",
+     "definitionFit": "On a film set, each attempt at a scene is a take, so to film it again is to do another take."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,6 +841,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YULELOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cheerful blazer for the winter holiday season!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cheerful blazer for the winter holiday season!",
+       "at": 0,
+       "note": "a blazer can be something that blazes, not only a jacket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a bright jacket to wear at Christmas.",
+     "walkthrough": "'Blazer' looks like a jacket, but it is something that blazes: the large piece of wood traditionally burnt on the hearth at Christmas.",
+     "definitionFit": "It is a big piece of wood that burns cheerfully in the fireplace at Christmas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blazer"
+    }
    }
   },
   {
@@ -293,7 +884,32 @@
     "text": "The Pelican State",
     "enumeration": "9"
    },
-   "solution": "LOUISIANA"
+   "solution": "LOUISIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Pelican State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Pelican State",
+       "at": 0,
+       "note": "the nickname of one of the United States, which has the bird on its flag and seal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge with no wordplay. The state is in the American South, on the Gulf of Mexico, and its largest city is New Orleans.",
+     "definitionFit": "This is the official nickname of the American state whose capital is Baton Rouge."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -307,7 +923,40 @@
     "text": "Its root makes a popular dish in Italy",
     "enumeration": "7"
    },
-   "solution": "RISOTTO"
+   "solution": "RISOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a popular dish in Italy",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 9,
+       "note": "makes means creates something from the materials given, so letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Its root",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Italians enjoy cooking the root of a certain plant.",
+     "walkthrough": "The surface suggests a root vegetable, but the dish is made with rice. 'Its root' matters only for its letters.",
+     "definitionFit": "It is a creamy rice dish from northern Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "root"
+    }
+   }
   },
   {
    "number": 20,
@@ -327,7 +976,42 @@
      }
     ]
    },
-   "solution": "OLDBEAN"
+   "solution": "OLDBEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiar address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of advanced age",
+       "at": 30,
+       "gives": "OLD",
+       "note": "old means of advanced age"
+      },
+      {
+       "words": "a runner",
+       "at": 21,
+       "gives": "BEAN",
+       "note": "a runner is a climbing bean plant with long green pods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly athlete is spoken to in a friendly way.",
+     "walkthrough": "The runner is a vegetable, the runner bean, not an athlete. The 'address' is a way of speaking to someone, not a place to live.",
+     "definitionFit": "It is a dated British way of speaking to a friend, like 'old chap'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
+   }
   },
   {
    "number": 21,
@@ -341,7 +1025,12 @@
     "text": "A good man in unspoilt ing land",
     "enumeration": "7"
    },
-   "solution": "PASTURE"
+   "solution": "PASTURE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A good man in unspoilt ing land (7)'. The definition has lost the start of a word (probably 'grazing land') and no scan exists to show it. The wordplay is clear: A + ST in PURE.",
+    "clue": "A good man in unspoilt ing land",
+    "answer": "PASTURE"
+   }
   },
   {
    "number": 21,
@@ -355,7 +1044,40 @@
     "text": "The spirit of Hampton and…",
     "enumeration": "7"
    },
-   "solution": "PHANTOM"
+   "solution": "PHANTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of can mean made from, as in a house of cards, so a new word is made from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hampton",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghost haunts Hampton.",
+     "walkthrough": "Hampton calls to mind Hampton Court, the palace near London said to be haunted. 'Of' is a slight signal for an anagram: read it as 'made out of'. The dots run on to 23 down.",
+     "definitionFit": "A spirit here is a ghost or apparition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1091,29 @@
     "text": "First-rate quip?",
     "enumeration": "5"
    },
-   "solution": "CRACK"
+   "solution": "CRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First-rate",
+      "at": 0,
+      "meaning": "excellent, as in a marksman called a ... shot"
+     },
+     {
+      "text": "quip",
+      "at": 11,
+      "meaning": "a witty remark or joke"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked whether a joke was an excellent one.",
+     "walkthrough": "'First-rate' looks like an adjective describing the quip, but each half defines the answer separately.",
+     "definitionFit": "The word describes an expert, as with elite troops, and it is also an informal term for a joke."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1127,12 @@
     "text": "… the one Prospero",
     "enumeration": "5"
    },
-   "solution": "ARIEL"
+   "solution": "ARIEL",
+   "annotationWithheld": {
+    "why": "Clue as held: '… the one Prospero (5)'. The clue breaks off: a verb after 'Prospero' (perhaps 'freed') has been lost, and no scan exists to show it.",
+    "clue": "… the one Prospero",
+    "answer": "ARIEL"
+   }
   },
   {
    "number": 24,
@@ -403,7 +1152,35 @@
      }
     ]
    },
-   "solution": "DEADLOSS"
+   "solution": "DEADLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite of quick profit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opposite of quick profit?",
+       "at": 0,
+       "note": "take the opposite of each word separately, with quick in its old sense of living"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what the reverse of easy money would be.",
+     "walkthrough": "'Quick' is used in its old sense of 'living', as in 'the quick and the dead'. Take the opposite of that word and then of 'profit'.",
+     "definitionFit": "The phrase means a complete failure, the reverse of a venture that makes easy money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quick"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1194,35 @@
     "text": "It surely has to be put on record",
     "enumeration": "5"
    },
-   "solution": "LABEL"
+   "solution": "LABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It surely has to be put on record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It surely has to be put on record",
+       "at": 0,
+       "note": "the record is a gramophone disc, and something is stuck on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An important fact must be officially written down.",
+     "walkthrough": "'Put on record' usually means officially noted. Here the record is a gramophone disc, and the thing put on it is the paper circle in the middle.",
+     "definitionFit": "The paper circle in the centre of a gramophone disc gives the title and the performer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,6 +1235,12 @@
    "clue": {
     "text": "A crazy turn? be, now!",
     "enumeration": "4"
+   },
+   "solution": "ADAM",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A crazy turn? be, now! (4)'. Words are missing before 'be' and no definition can be read in what remains; no scan exists. A + MAD turned upwards would give ADAM, but nothing left in the clue defines it.",
+    "clue": "A crazy turn? be, now!",
+    "answer": "ADAM"
    }
   },
   {
@@ -444,7 +1255,35 @@
     "text": "Properly dressed recruits are brought into it",
     "enumeration": "9"
    },
-   "solution": "ALIGNMENT"
+   "solution": "ALIGNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Properly dressed recruits are brought into it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Properly dressed recruits are brought into it",
+       "at": 0,
+       "note": "in drill, to dress is to line up in a straight rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New soldiers in neat uniforms are led into a room.",
+     "walkthrough": "'Dressed' looks like a matter of uniforms. On the parade ground, soldiers who 'dress' move into a straight line, as in the order 'Right dress!'",
+     "definitionFit": "Recruits who dress properly on parade end up standing in a straight line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressed"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,6 +1296,30 @@
    "clue": {
     "text": "Trade-mark for which 3 down was responsible",
     "enumeration": "5"
+   },
+   "solution": "BRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trade-mark",
+      "at": 0,
+      "meaning": "a name or sign that identifies a maker's goods"
+     },
+     {
+      "text": "for which 3 down was responsible",
+      "at": 11,
+      "meaning": "the title of a verse play of 1866 by the dramatist at 3 down"
+     }
+    ],
+    "explanation": {
+     "surface": "The person at 3 down is said to have designed a company's logo.",
+     "walkthrough": "You need the solution of 3 down. That dramatist wrote a verse play about an uncompromising priest, and its title is the priest's surname.",
+     "definitionFit": "A maker's name on goods is a trade-mark, and the same word is the title of a Norwegian verse play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "responsible"
+    }
    }
   },
   {
@@ -471,7 +1334,30 @@
     "text": "Lean over a canvas awning",
     "enumeration": "4"
    },
-   "solution": "TILT"
+   "solution": "TILT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean over",
+      "at": 0,
+      "meaning": "to slope or tip to one side"
+     },
+     {
+      "text": "a canvas awning",
+      "at": 10,
+      "meaning": "a cloth cover for a cart, boat or stall"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone bends across a canvas sunshade.",
+     "walkthrough": "The clue reads as one instruction. Cut it after 'over': the second meaning is an old word for the cloth cover of a wagon or boat.",
+     "definitionFit": "To slope to one side is to lean over, and the same word names a cloth cover for a wagon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 30,
@@ -491,7 +1377,35 @@
      }
     ]
    },
-   "solution": "ANIMALFARM"
+   "solution": "ANIMALFARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orwell's satirical work about a beastly take-over!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orwell's satirical work about a beastly take-over!",
+       "at": 0,
+       "note": "beastly is meant literally: the take-over is carried out by beasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Orwell wrote a satire about a nasty business deal.",
+     "walkthrough": "'Beastly' usually means nasty. Here it is literal, because in George Orwell's book of 1945 the livestock drive out the owner and run the place themselves.",
+     "definitionFit": "In the book, pigs and other livestock overthrow Mr Jones and take charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   }
  ]
 }

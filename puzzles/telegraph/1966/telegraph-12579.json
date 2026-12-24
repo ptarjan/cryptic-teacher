@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-down": "USHANT",
    "2-down": "MOUNTAIN",
@@ -39,8 +39,38 @@
    "23-across": "BANISTER",
    "24-down": "ASIA",
    "26-across": "MILIEU"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "STRAWSINTHEWIND",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "NIL",
+    "sure": 82,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "STERLET",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "NIGHTS",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "EATS",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,7 +84,40 @@
     "text": "Strangely haunts a French island",
     "enumeration": "6"
    },
-   "solution": "USHANT"
+   "solution": "USHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a French island",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strangely",
+       "at": 0,
+       "note": "strangely means in an odd way, so the letters it governs take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "haunts",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spectre keeps up its weird visits to an isle off France.",
+     "walkthrough": "'Haunts' reads as a ghostly verb but is only raw letters. The island lies off the western tip of Brittany.",
+     "definitionFit": "Ushant (Ouessant in French) lies off the coast of Brittany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "haunts"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,7 +131,35 @@
     "text": "A mole's mound is often the source of its creation",
     "enumeration": "8"
    },
-   "solution": "MOUNTAIN"
+   "solution": "MOUNTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mole's mound is often the source of its creation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mole's mound is often the source of its creation",
+       "at": 0,
+       "note": "think of the proverbial exaggeration in which a small heap of earth is made into something huge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small burrowing animal's heap of earth gives rise to something.",
+     "walkthrough": "It sounds like natural history, but it rests on a saying about people who blow up a trivial problem.",
+     "definitionFit": "People who exaggerate are said to make this huge peak out of a molehill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creation"
+    }
+   }
   },
   {
    "number": 3,
@@ -88,7 +179,35 @@
      }
     ]
    },
-   "solution": "SPANISHCHESTNUT"
+   "solution": "SPANISHCHESTNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That hoary one about the Caudillo?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That hoary one about the Caudillo?",
+       "at": 0,
+       "note": "a hoary old joke has a nickname taken from a nut, and the Caudillo was General Franco, which gives the joke its nationality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to retell an ancient joke concerning General Franco.",
+     "walkthrough": "Caudillo, 'leader', was the title Franco took as dictator. The stale joke about him doubles as the name of a tree with edible nuts.",
+     "definitionFit": "An old joke is a chestnut, and one about Franco would concern Spain; together they name the sweet nut tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hoary"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,7 +221,34 @@
     "text": "Oddly enough, putting in a worse position",
     "enumeration": "7"
    },
-   "solution": "BESTING"
+   "solution": "BESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oddly enough, putting in a worse position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oddly enough, putting in a worse position",
+       "at": 0,
+       "note": "the oddity is that a verb built on the opposite of 'worst' still means defeating someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By a strange turn, someone is being left worse off than before.",
+     "walkthrough": "'Oddly' looks like a signal to rearrange letters or take alternate ones, but it is a comment on English: to 'worst' an opponent means the same thing.",
+     "definitionFit": "Getting the better of an opponent leaves that opponent worse off, though the verb comes from a superlative of 'good'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oddly"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +276,35 @@
      }
     ]
    },
-   "solution": "ONWITHTHEMOTLEY"
+   "solution": "ONWITHTHEMOTLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plea for cover by the operatic clown, and",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A plea for cover by the operatic clown, and",
+       "at": 0,
+       "note": "the cover is a costume: the clown is Canio in Pagliacci, whose famous aria calls for his stage clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer in an opera begs for somewhere to shelter.",
+     "walkthrough": "'Cover' suggests shelter, but it is clothing: a jester's many-coloured dress. The closing 'and' merely runs on into the next clue.",
+     "definitionFit": "This is the traditional English title of 'Vesti la giubba', the aria in which Canio prepares to put on his costume."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +318,49 @@
     "text": "… bully calling from under about fifty!",
     "enumeration": "6"
    },
-   "solution": "BELLOW"
+   "solution": "BELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bully calling",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "under",
+       "at": 21,
+       "gives": "BELOW",
+       "note": "under and this word both mean lower than"
+      },
+      {
+       "words": "fifty",
+       "at": 33,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug shouts from beneath roughly fifty of something.",
+     "walkthrough": "'Bully' suggests a thug, but here it means 'like a bull'. 'About fifty' is not an approximation either: 'about' is a container.",
+     "definitionFit": "The loud roar of a bull is a 'bully' sort of call."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bully"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +374,30 @@
     "text": "Dull dwelling?",
     "enumeration": "4"
    },
-   "solution": "FLAT"
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0,
+      "meaning": "lacking sparkle or interest, like a lifeless performance or stale beer"
+     },
+     {
+      "text": "dwelling",
+      "at": 5,
+      "meaning": "a British word for an apartment, a home on one floor"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody's home is a dreary place to live.",
+     "walkthrough": "The two words read as one description of a dreary home, but each defines the answer separately.",
+     "definitionFit": "The adjective means lifeless or lacking sparkle, and the noun is the British term for an apartment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dull"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +411,41 @@
     "text": "Capital spot met as one goes through Czechoslovakia!",
     "enumeration": "4"
    },
-   "solution": "OSLO"
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "met as one goes through",
+       "at": 13,
+       "note": "something met on the way through is found inside, part of a longer run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Czechoslovakia",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller crossing Czechoslovakia comes upon a first-rate place.",
+     "walkthrough": "'Capital' reads like the old exclamation for 'excellent', and the trip suggests Prague; the capital wanted is Scandinavian.",
+     "definitionFit": "It is the chief city of Norway, so a spot that is a capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,6 +458,44 @@
    "clue": {
     "text": "Sounds like a goody, this dish!-",
     "enumeration": "3"
+   },
+   "solution": "PIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dish",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PIE",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a goody",
+       "at": 12,
+       "gives": "PI",
+       "note": "pi is old British school slang for pious, so a goody-goody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody thinks a certain dish will be a treat.",
+     "walkthrough": "A 'goody' looks like a tasty treat, but it is a sanctimonious person.",
+     "definitionFit": "It is a baked food with a pastry crust, served as a course at table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "goody"
+    }
    }
   },
   {
@@ -199,7 +510,35 @@
     "text": "The point of a Dorcas meeting?",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The point of a Dorcas meeting?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The point of a Dorcas meeting?",
+       "at": 0,
+       "note": "Dorcas societies were church groups that made clothes for the poor, so the point is a sharp thing in use there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a church ladies' gathering is for.",
+     "walkthrough": "'Point' seems to mean purpose, but it is a literal sharp tip. Dorcas, in the Acts of the Apostles, made garments for the needy.",
+     "definitionFit": "Members of a Dorcas society met to sew, so this sharp tool was the point in both senses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +552,35 @@
     "text": "It gave the Light Brigade a right-and-left",
     "enumeration": "6"
    },
-   "solution": "CANNON"
+   "solution": "CANNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gave the Light Brigade a right-and-left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gave the Light Brigade a right-and-left",
+       "at": 0,
+       "note": "recall Tennyson's poem on the charge at Balaclava, and what fired on the riders from either side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cavalrymen take a pair of quick punches from an opponent.",
+     "walkthrough": "A 'right-and-left' suggests a boxer's two punches or two shots from a double-barrelled gun; here it is the two sides in Tennyson's 'The Charge of the Light Brigade'.",
+     "definitionFit": "Tennyson has these big guns to the right and to the left of the six hundred horsemen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right-and-left"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +594,36 @@
     "text": "Poetically-shaped structures disposed in groups of three",
     "enumeration": "8"
    },
-   "solution": "TRIOLETS"
+   "solution": "TRIOLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetically-shaped structures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TRIO LETS",
+     "parts": [
+      {
+       "words": "disposed in groups of three",
+       "at": 29,
+       "note": "a set of three, then lettings: things disposed of to tenants three at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Buildings of lyrical design stand in clusters of three.",
+     "walkthrough": "'Structures' suggests architecture, but these are verses. A triolet has eight lines and only two rhymes, with its first line used three times.",
+     "definitionFit": "They are short poems of eight lines with a fixed pattern of rhyme and repetition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "structures"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,6 +650,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STRAWSINTHEWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hints for harvesters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hints for harvesters?",
+       "at": 0,
+       "note": "the hints are small signs of what is coming, and their idiomatic name is about loose stalks blowing around a field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm workers are offered some useful tips on bringing in the crop.",
+     "walkthrough": "It looks like advice to farmers. The idiom for slight signs of future events happens to picture stalks blowing about at harvest time.",
+     "definitionFit": "The idiom means small indications of how things will turn out, and harvesters see the literal stalks blow about."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hints"
+    }
    }
   },
   {
@@ -267,6 +692,35 @@
    "clue": {
     "text": "Shortest way to say nothing?",
     "enumeration": "3"
+   },
+   "solution": "NIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortest way to say nothing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shortest way to say nothing?",
+       "at": 0,
+       "note": "saying nothing is not staying silent here: it is uttering a very brief word for zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants the quickest method of keeping quiet.",
+     "walkthrough": "'Say nothing' suggests silence, but the clue wants a word that says 'nothing'. It is the usual British word for a football score of zero.",
+     "definitionFit": "It is a three-letter word for zero, much shorter than 'nothing' itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -281,7 +735,40 @@
     "text": "It has succulent leaves and takes chaps in somehow",
     "enumeration": "7"
    },
-   "solution": "SPINACH"
+   "solution": "SPINACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has succulent leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 43,
+       "note": "somehow means in one way or another, so the letters may fall in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chaps in",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant with juicy foliage manages to fool some fellows.",
+     "walkthrough": "'Takes chaps in' reads as deceiving men, but 'takes' only introduces the letters to be used.",
+     "definitionFit": "It is a green vegetable grown for its juicy, edible foliage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chaps"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +782,34 @@
     "text": "Evidence of paronomasia",
     "enumeration": "3"
    },
-   "solution": "PUN"
+   "solution": "PUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidence of paronomasia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidence of paronomasia",
+       "at": 0,
+       "note": "paronomasia is the learned term for playing on words, so an instance of wordplay is the evidence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor or detective finds signs of some obscure condition.",
+     "walkthrough": "Paronomasia sounds like a disease, but it is the rhetorical term for wordplay.",
+     "definitionFit": "Paronomasia is playing on words that sound alike, and one example of it is the evidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Evidence"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +823,35 @@
     "text": "Well figured out (and in!)",
     "enumeration": "7"
    },
-   "solution": "SHAPELY"
+   "solution": "SHAPELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well figured out (and in!)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well figured out (and in!)",
+       "at": 0,
+       "note": "the figure is a body, one that goes out and in at the right places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has worked out a problem very cleverly.",
+     "walkthrough": "'Figured out' suggests solving a problem; the bracketed 'and in' turns 'figure' into a body with curves.",
+     "definitionFit": "It describes someone with an attractive figure that curves out and in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figured"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +871,31 @@
      }
     ]
    },
-   "solution": "POTHOLES"
+   "solution": "POTHOLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explored by speleologists",
+      "at": 0,
+      "meaning": "Speleologists study caves, including these deep vertical shafts worn in limestone."
+     },
+     {
+      "text": "they provide work for tinkers",
+      "at": 27,
+      "meaning": "tinkers mended cooking vessels, so gaps in the metal gave them a living"
+     }
+    ],
+    "explanation": {
+     "surface": "Cavers' haunts keep travelling menders in business.",
+     "walkthrough": "Tinkers were travelling menders of metal pans. The same letters, cut in two, name what they repaired.",
+     "definitionFit": "Speleologists study caves, including these deep vertical shafts worn in limestone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,6 +908,35 @@
    "clue": {
     "text": "Small-size container of the finest caviare",
     "enumeration": "7"
+   },
+   "solution": "STERLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small-size container of the finest caviare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Small-size container of the finest caviare",
+       "at": 0,
+       "note": "the container is alive: a little fish that carries the prized roe inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny jar holds the best delicacy in the shop.",
+     "walkthrough": "'Container' suggests a jar or tin, but caviare is first held in the fish. This is one of the smallest sturgeons.",
+     "definitionFit": "It is a small species of sturgeon, whose roe makes highly prized caviare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "container"
+    }
    }
   },
   {
@@ -356,7 +951,42 @@
     "text": "\"Dug in Main Street\" (anag.) (beneath judgment!)",
     "enumeration": "15"
    },
-   "solution": "UNDERESTIMATING"
+   "solution": "UNDERESTIMATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beneath judgment",
+      "at": 30,
+      "note": "a loose fit: the phrase points to judging that comes in below the true value"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 21,
+       "note": "this is the standard short form of 'anagram', stating openly that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dug in Main Street",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roadworks on the high street are too poor to deserve comment.",
+     "walkthrough": "The setter prints the anagram openly. The definition is loose: 'beneath judgment' normally means contemptible, but here the judgment itself is too low.",
+     "definitionFit": "To do this is to form an opinion that falls below the true worth or size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beneath"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1000,35 @@
     "text": "For those who would live for ever, this is the preparation",
     "enumeration": "6"
    },
-   "solution": "ELIXIR"
+   "solution": "ELIXIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For those who would live for ever, this is the preparation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For those who would live for ever, this is the preparation",
+       "at": 0,
+       "note": "the preparation is something mixed up in a laboratory, the potion alchemists sought to give eternal life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People hoping for eternal life are told how to get ready.",
+     "walkthrough": "'Preparation' suggests getting ready, perhaps by prayer; it is a medicine someone has mixed.",
+     "definitionFit": "Alchemists searched for this potion, said to prolong life indefinitely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "preparation"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,6 +1041,35 @@
    "clue": {
     "text": "Astronomers will perhaps see through them",
     "enumeration": "6"
+   },
+   "solution": "NIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Astronomers will perhaps see through them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Astronomers will perhaps see through them",
+       "at": 0,
+       "note": "see through means stay up until the end of, as stargazers do with the hours of darkness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stargazers might not be fooled by certain people.",
+     "walkthrough": "'See through them' suggests telescopes, or not being deceived; here it is lasting from start to finish.",
+     "definitionFit": "Astronomers may stay awake through the dark hours, when the stars can be observed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "through"
+    }
    }
   },
   {
@@ -397,7 +1084,35 @@
     "text": "It can be ridden down by a flighty youngster, but…",
     "enumeration": "8"
    },
-   "solution": "BANISTER"
+   "solution": "BANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be ridden down by a flighty youngster, but…",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can be ridden down by a flighty youngster, but…",
+       "at": 0,
+       "note": "flighty hints at a flight of stairs, and the ride is a child's slide to the bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A giddy young rider charges something to the ground.",
+     "walkthrough": "'Flighty' seems to mean frivolous, but it is about a flight of stairs. The closing 'but…' only leads into the next clue.",
+     "definitionFit": "Children love to slide down this handrail beside a staircase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flighty"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1126,62 @@
     "text": "Where Malaysia meets Siam",
     "enumeration": "4"
    },
-   "solution": "ASIA"
+   "solution": "ASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Malaysia meets Siam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Where",
+         "at": 0,
+         "note": "where points to a place of contact, so only the closing edge of the name beside it is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Malaysia",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "meets",
+         "at": 15,
+         "note": "meets means coming up against, so what is wanted is the opening stretch that makes the contact"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Siam",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Two neighbouring countries share a border somewhere.",
+     "walkthrough": "The whole clue does double duty: it describes the place, and the names set side by side contain it. Siam is the old name of Thailand.",
+     "definitionFit": "Malaysia and Siam, now Thailand, are neighbours on this continent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "meets"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,6 +1194,40 @@
    "clue": {
     "text": "… this, however, needs a lot of thought",
     "enumeration": "6"
+   },
+   "solution": "THOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this, however",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "a lot of",
+       "at": 23,
+       "note": "a lot of something is most of it but not all, so the end is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thought",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One matter, by contrast, calls for serious reflection.",
+     "walkthrough": "'However' looks like a passing remark, but it is the definition. The opening dots only carry on from the previous clue.",
+     "definitionFit": "Both words can mean 'nevertheless', as in 'It was fun, though'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "however"
+    }
    }
   },
   {
@@ -438,7 +1242,33 @@
     "text": "The boulevardier's social environment",
     "enumeration": "6"
    },
-   "solution": "MILIEU"
+   "solution": "MILIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boulevardier's social environment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The boulevardier's social environment",
+       "at": 0,
+       "note": "a boulevardier is a fashionable man about Paris, so the word for his surroundings is borrowed from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Parisian man about town moves in his usual circles.",
+     "walkthrough": "There is little disguise: 'boulevardier' is there to hint that the word for social surroundings is French.",
+     "definitionFit": "It means someone's social surroundings, and like the boulevardier it comes from French."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -451,6 +1281,44 @@
    "clue": {
     "text": "In Suffolk it looks and sounds agreeable",
     "enumeration": "3"
+   },
+   "solution": "EYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Suffolk it looks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 24,
+       "note": "sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agreeable",
+       "at": 31,
+       "gives": "AYE",
+       "note": "aye means yes, the word of someone who agrees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot in an English county seems pleasant to the visitor.",
+     "walkthrough": "'Looks and sounds agreeable' reads as one pleasant impression, but 'looks' belongs to the definition: it is what the organ does. Suffolk is a county in eastern England.",
+     "definitionFit": "It is a small town in Suffolk, and also the organ that looks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
    }
   },
   {
@@ -464,6 +1332,34 @@
    "clue": {
     "text": "Common commons",
     "enumeration": "4"
+   },
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common commons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Common commons",
+       "at": 0,
+       "note": "commons is an old word for provisions, as in a college dining hall, and common here means colloquial"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Commons' suggests open land or Parliament, but it is an old word for rations, as in 'short commons'. 'Common' marks the word wanted as slang.",
+     "definitionFit": "It is an informal word for food, and commons are provisions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "commons"
+    }
    }
   }
  ]

@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "8-down": {
+    "answer": "UNDERRATED",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "MURDERYARN",
+    "sure": 90,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "WORKTORULE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SNORTER",
+    "sure": 90,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "SHORT",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "HEART",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "TRUSTEE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TALLIES",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "RETORT",
+    "sure": 95,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BOLT",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "HESITATION",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,69 @@
    "clue": {
     "text": "He must go back into details of star lore",
     "enumeration": "10"
+   },
+   "solution": "ASTROLOGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He must go back into details of star lore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 16,
+       "note": "into means one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "details of",
+         "at": 21,
+         "note": "the details are the small separate parts of a thing, so the letters are taken apart and put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "star lore",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 11,
+         "note": "back tells you to read a piece from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man has to return to studying the finer points of what the stars foretell.",
+     "walkthrough": "The whole clue both describes the person and supplies the wordplay; 'details of' is a loose signal that the letters need sorting out.",
+     "definitionFit": "Someone who reads the heavens for a living has to keep returning to the finer points of the zodiac."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -42,6 +168,47 @@
    "clue": {
     "text": "Shout nothing out when your mouth is!",
     "enumeration": "4"
+   },
+   "solution": "SHUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when your mouth is",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 14,
+       "note": "out means something leaves, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shout",
+       "at": 0
+      },
+      {
+       "words": "nothing",
+       "at": 6,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to yell even though their lips are closed and no sound comes.",
+     "walkthrough": "The picture asks for the impossible, yelling with your lips together; 'out' really belongs with 'nothing'.",
+     "definitionFit": "If your lips are pressed together, that is the state your mouth is in: closed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -55,6 +222,48 @@
    "clue": {
     "text": "Steering device, more primitive if it's just singled!",
     "enumeration": "6"
+   },
+   "solution": "RUDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steering device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "if it's just singled",
+       "at": 32,
+       "note": "singled hints at a doubled letter: the word described has that letter only once, so the answer has it twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more primitive",
+       "at": 17,
+       "gives": "RUDER",
+       "note": "ruder means more roughly made, as in a rude hut"
+      },
+      {
+       "gives": "D"
+      },
+      {
+       "gives": "DD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of steering gear would be cruder if there were only one of it.",
+     "walkthrough": "The wordplay runs backwards: it tells you what the answer would mean if its double letter were a single one.",
+     "definitionFit": "It is the hinged blade at the stern that turns a boat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singled"
+    }
    }
   },
   {
@@ -68,6 +277,58 @@
    "clue": {
     "text": "Crime nearly broken about the century",
     "enumeration": "7"
+   },
+   "solution": "LARCENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 13,
+         "note": "broken means in pieces, so the letters are split up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nearly",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "the century",
+       "at": 26,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawbreaking was almost stamped out around the turn of the century.",
+     "walkthrough": "'Nearly broken' suggests something almost beaten, and 'about the century' sounds like a date; both are instructions about letters.",
+     "definitionFit": "It is the legal term for theft, one kind of offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nearly"
+    }
    }
   },
   {
@@ -81,6 +342,36 @@
    "clue": {
     "text": "Happy young G-man",
     "enumeration": "4"
+   },
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "G LAD",
+     "parts": [
+      {
+       "words": "young G-man",
+       "at": 6,
+       "note": "a young man is a lad, and here he has the letter G in front of him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youthful FBI agent is in a cheerful mood.",
+     "walkthrough": "A G-man is an American federal agent, but here the hyphen simply fixes the letter G to a word for a young man.",
+     "definitionFit": "Both words describe someone who is pleased or cheerful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "G-man"
+    }
    }
   },
   {
@@ -94,6 +385,63 @@
    "clue": {
     "text": "Grinning, include a mixed gin in the charge",
     "enumeration": "7"
+   },
+   "solution": "RINGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grinning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "include a",
+       "at": 10,
+       "note": "include means to take something in, so one piece holds another"
+      },
+      {
+       "text": "in the",
+       "at": 30,
+       "note": "in marks the piece that does the holding"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 37,
+       "gives": "RENT",
+       "note": "rent is the charge made for the use of a property"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 20,
+         "note": "mixed means stirred together, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smiling customer asks for a gin cocktail to be covered by the bill.",
+     "walkthrough": "The answer is a rare word, used mostly in botany and zoology, from the Latin for showing the teeth.",
+     "definitionFit": "It describes a mouth or a flower that is gaping wide open, as in a broad toothy smile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -107,6 +455,58 @@
    "clue": {
     "text": "Batman remade beds outside for fighting men",
     "enumeration": "10"
+   },
+   "solution": "COMBATANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fighting men",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 19,
+       "note": "outside means one piece stands round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beds",
+       "at": 14,
+       "gives": "COTS",
+       "note": "cots are small beds"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "remade",
+         "at": 7,
+         "note": "remade means made again in a new form, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Batman",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer's servant has made up the soldiers' beds again out in the open.",
+     "walkthrough": "A batman is a British army officer's personal servant, which makes the barrack-room picture so natural; his letters are all that matter.",
+     "definitionFit": "They are the people who take part in a battle, such as soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Batman"
+    }
    }
   },
   {
@@ -120,6 +520,33 @@
    "clue": {
     "text": "That celebrated, cultivated, nobleman (Gilbert: Gondoliers)",
     "enumeration": "10"
+   },
+   "solution": "UNDERRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That celebrated, cultivated, nobleman (Gilbert: Gondoliers)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That celebrated, cultivated, nobleman (Gilbert: Gondoliers)",
+       "at": 0,
+       "note": "a line quoted from a comic opera with one of its adjectives left out; the missing word is what you need"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line from a Gilbert and Sullivan opera praises a famous and refined aristocrat.",
+     "walkthrough": "The nobleman is the Duke of Plaza-Toro, in W. S. Gilbert's words for The Gondoliers (1889). The comma after 'cultivated' marks where the third adjective has been dropped.",
+     "definitionFit": "The song calls the Duke of Plaza-Toro 'celebrated, cultivated' and then this, meaning not valued as highly as he deserves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -133,6 +560,46 @@
    "clue": {
     "text": "A grain of Carbon or Nitrogen",
     "enumeration": "4"
+   },
+   "solution": "CORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A grain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Carbon",
+       "at": 11,
+       "gives": "C",
+       "note": "C is the chemical symbol for carbon"
+      },
+      {
+       "words": "or",
+       "at": 18
+      },
+      {
+       "words": "Nitrogen",
+       "at": 21,
+       "gives": "N",
+       "note": "N is the chemical symbol for nitrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist has a tiny speck of one element or another.",
+     "walkthrough": "'A grain of' sounds like a small quantity of a chemical, but this grain grows in a field.",
+     "definitionFit": "It is a cereal crop, such as wheat in Britain or maize in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grain"
+    }
    }
   },
   {
@@ -152,6 +619,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MURDERYARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe it describes the thread used to choke the victims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe it describes the thread used to choke the victims",
+       "at": 0,
+       "note": "a thread is spun fibre, but the same word for it also means a story, here one about killing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective wonders which cord the strangler used.",
+     "walkthrough": "The second word has two senses, a spun thread and a tale, so a crime story could also be the name of the strangler's cord.",
+     "definitionFit": "A tale of killing is a crime story, and the same two words could name a strangler's thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thread"
+    }
    }
   },
   {
@@ -165,6 +661,47 @@
    "clue": {
     "text": "Risk taken by doctor in a storm",
     "enumeration": "6"
+   },
+   "solution": "GAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk taken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a storm",
+       "at": 24,
+       "gives": "GALE",
+       "note": "a gale is a very strong wind"
+      },
+      {
+       "words": "doctor",
+       "at": 14,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic bravely ventures out in dreadful weather.",
+     "definitionFit": "It is a bet or venture whose outcome is uncertain, so a chance somebody takes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -178,6 +715,42 @@
    "clue": {
     "text": "Call for jingoism!",
     "enumeration": "7"
+   },
+   "solution": "WARRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "jingoism",
+       "at": 9,
+       "gives": "WAR",
+       "note": "jingoism is noisy patriotism that is eager for armed conflict, which gives the first half"
+      },
+      {
+       "words": "jingoism",
+       "at": 9,
+       "gives": "RANT",
+       "note": "a jingoist's speech is a loud tirade, which gives the second half"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is demanding loud, aggressive patriotism.",
+     "walkthrough": "The one word 'jingoism' supplies both halves, read as a bellicose tirade.",
+     "definitionFit": "As verbs both mean to justify or require, as when a matter demands attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
    }
   },
   {
@@ -201,6 +774,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WORKTORULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striking alternative",
+      "at": 0,
+      "meaning": "a form of protest used instead of a strike: staff do only what the regulations demand"
+     },
+     {
+      "text": "advice to a lazy sovereign",
+      "at": 21,
+      "meaning": "an idle monarch might be told that reigning takes effort"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Striking' looks like 'impressive', but it is about industrial action; in the second half the last word becomes a verb, to reign.",
+     "definitionFit": "It is industrial action short of a strike, and it also tells an idle monarch to make an effort in order to reign."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Striking"
+    }
    }
   },
   {
@@ -214,6 +811,50 @@
    "clue": {
     "text": "Politically natural development under a king? Hardly!",
     "enumeration": "10"
+   },
+   "solution": "REVOLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politically natural development under a king? Hardly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 32,
+       "note": "in a down clue, under means one piece is written below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "king",
+       "at": 40,
+       "gives": "R",
+       "note": "R stands for Rex, Latin for king"
+      },
+      {
+       "words": "natural development",
+       "at": 12,
+       "gives": "EVOLUTION",
+       "note": "evolution is the gradual natural development of living things"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody doubts that a monarchy would allow politics to grow and change gradually.",
+     "walkthrough": "The whole clue is also the definition: a king would hardly call his own overthrow a natural development.",
+     "definitionFit": "The overthrow of a monarchy is a sudden political upheaval, hardly gradual growth under a king."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "natural"
+    }
    }
   },
   {
@@ -227,6 +868,57 @@
    "clue": {
     "text": "Weeds are to be found in a back street",
     "enumeration": "5"
+   },
+   "solution": "TARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weeds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in a",
+       "at": 10,
+       "note": "something found in a place is inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back tells you to read a piece from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 32,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "words": "are",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unwanted plants grow in a neglected lane behind the houses.",
+     "walkthrough": "'Are' looks like a plain verb, but it supplies letters.",
+     "definitionFit": "These are the unwanted plants among the wheat in the biblical parable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
    }
   },
   {
@@ -240,6 +932,31 @@
    "clue": {
     "text": "A terrific blow for a pig!",
     "enumeration": "7"
+   },
+   "solution": "SNORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A terrific blow",
+      "at": 0,
+      "meaning": "an informal word for a very strong wind, a real blow"
+     },
+     {
+      "text": "a pig",
+      "at": 20,
+      "meaning": "an animal known for the noise it makes through its nose"
+     }
+    ],
+    "explanation": {
+     "surface": "Some poor hog is hit extremely hard.",
+     "walkthrough": "The 'blow' is a gale rather than a punch, and the pig is named for the noise it makes.",
+     "definitionFit": "The word is slang for a violent gale, and a pig is an animal that grunts through its nose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -253,6 +970,35 @@
    "clue": {
     "text": "It shouldn't take an electrician long to find",
     "enumeration": "5"
+   },
+   "solution": "SHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shouldn't take an electrician long to find",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It shouldn't take an electrician long to find",
+       "at": 0,
+       "note": "an electrician looks for a fault where current takes too brief a path, and 'long' hints at its opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competent tradesman ought to locate the thing quickly.",
+     "walkthrough": "The joke turns on 'long': the fault is named by the opposite word.",
+     "definitionFit": "It is the everyday name for an electrical fault in which current bypasses its proper circuit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -266,6 +1012,62 @@
    "clue": {
     "text": "Might it enable one to find a small church in a Scottish back-water?",
     "enumeration": "5"
+   },
+   "solution": "YACHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might it enable one to find a small church in a Scottish back-water?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 57,
+         "note": "back tells you to read a piece from its last letter to its first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "water",
+         "at": 62,
+         "gives": "TAY",
+         "note": "the Tay is Scotland's longest river, which is why the clue says Scottish"
+        }
+       ]
+      },
+      {
+       "words": "small church",
+       "at": 30,
+       "gives": "CH",
+       "note": "CH is a short form of church"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A visitor wonders how to reach a tiny kirk in a remote part of Scotland.",
+     "walkthrough": "A 'back-water' is a quiet, remote place; split at the hyphen it is a river to be turned round. The whole clue also says what the vessel could be used for.",
+     "definitionFit": "A sailing boat could carry you up a remote Scottish inlet to look for a little kirk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "back-water"
+    }
    }
   },
   {
@@ -279,6 +1081,46 @@
    "clue": {
     "text": "Tear away driver headed off and tailed",
     "enumeration": "4"
+   },
+   "solution": "RIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tear away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "headed off and tailed",
+       "at": 17,
+       "note": "losing the head and the tail means the first and last letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "driver",
+       "at": 10
+      },
+      {
+       "gives": "D"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rush off as a motorist is cut off by one car and followed by another.",
+     "walkthrough": "'Tear away' looks like speeding off, but this tear is a rip.",
+     "definitionFit": "This old verb means to rend or wrench apart, so to rip something off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tear"
+    }
    }
   },
   {
@@ -292,6 +1134,44 @@
    "clue": {
     "text": "Its taste (for blood presumably!) returns",
     "enumeration": "4"
+   },
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its taste (for blood presumably!) returns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 34,
+       "note": "returns means it comes back, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taste",
+       "at": 4,
+       "gives": "TANG",
+       "note": "a tang is a sharp taste"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some creature finds itself craving blood once more.",
+     "walkthrough": "The whole clue describes the insect as well as spelling it: its taste for blood keeps bringing it back.",
+     "definitionFit": "It is a small biting fly that keeps coming back to feed on blood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -305,6 +1185,31 @@
    "clue": {
     "text": "Card which should be taken by the timorous",
     "enumeration": "5"
+   },
+   "solution": "HEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card",
+      "at": 0,
+      "meaning": "any one of the thirteen in one of the red suits"
+     },
+     {
+      "text": "which should be taken by the timorous",
+      "at": 5,
+      "meaning": "to take this is to gain courage, just what nervous people need"
+     }
+    ],
+    "explanation": {
+     "surface": "Nervous players are advised to pick up one particular card.",
+     "walkthrough": "The second half rests on a set phrase: people who are afraid are told to 'take' this, meaning to be brave.",
+     "definitionFit": "It is a playing card of a red suit, and frightened people are told to take it, meaning to gain courage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -318,6 +1223,36 @@
    "clue": {
     "text": "What to do if you find a frozen ewe on the moors!",
     "enumeration": "7"
+   },
+   "solution": "HEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the moors",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HEAT HER",
+     "parts": [
+      {
+       "words": "What to do if you find a frozen ewe",
+       "at": 0,
+       "note": "a ewe is a female sheep, and one that is frozen needs to be warmed up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker comes across a sheep half dead with cold on the hills.",
+     "walkthrough": "The advice is about a female animal, so split the answer after its fourth letter and read it as an instruction. The definition only says where the plant is found.",
+     "definitionFit": "It is the low purple-flowered shrub that covers upland Britain, so it is what you find there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "frozen"
+    }
    }
   },
   {
@@ -331,6 +1266,34 @@
    "clue": {
     "text": "He takes care of things legally",
     "enumeration": "7"
+   },
+   "solution": "TRUSTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He takes care of things legally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He takes care of things legally",
+       "at": 0,
+       "note": "someone whom the law puts in charge of property that is held for the benefit of others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man always deals with his affairs within the law.",
+     "walkthrough": "'Legally' suggests merely staying within the law, but it points to a formal legal office.",
+     "definitionFit": "The law makes this person responsible for managing property on behalf of somebody else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "legally"
+    }
    }
   },
   {
@@ -344,6 +1307,30 @@
    "clue": {
     "text": "Labels for matches",
     "enumeration": "7"
+   },
+   "solution": "TALLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labels",
+      "at": 0,
+      "meaning": "tags or tickets fixed to things such as plants or goods to identify them"
+     },
+     {
+      "text": "matches",
+      "at": 11,
+      "meaning": "a verb here: agrees or corresponds"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone needs stickers to go on matchboxes.",
+     "walkthrough": "'Matches' looks like things you strike, but it is a verb: one account matches another.",
+     "definitionFit": "They are identifying tags, and as a verb the word means agrees or corresponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matches"
+    }
    }
   },
   {
@@ -357,6 +1344,43 @@
    "clue": {
     "text": "Bound to be pronounced trust",
     "enumeration": "7"
+   },
+   "solution": "TRUSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRUSSED",
+     "indicators": [
+      {
+       "text": "to be pronounced",
+       "at": 6,
+       "note": "pronounced means said out loud, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trust",
+       "at": 23,
+       "gives": "TRUST",
+       "note": "this is the word to say, just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of confidence is sure to be very noticeable.",
+     "walkthrough": "'Bound to be' reads as 'certain to be', but the first word stands alone and means tied.",
+     "definitionFit": "A chicken ready for roasting is tied up with string, and so is a prisoner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
    }
   },
   {
@@ -373,6 +1397,40 @@
     "asPrinted": [
      "TTs"
     ]
+   },
+   "solution": "SESTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a group",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 8,
+       "note": "form means to shape something, so the letters are shaped into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See TTs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch some teetotallers get together and start a club.",
+     "walkthrough": "TTs are teetotallers, people who drink no alcohol, but only their letters count.",
+     "definitionFit": "It is a set of six, especially the last six lines of a sonnet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -386,6 +1444,31 @@
    "clue": {
     "text": "Repartee which may be dispensed with?",
     "enumeration": "6"
+   },
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repartee",
+      "at": 0,
+      "meaning": "a quick, witty reply"
+     },
+     {
+      "text": "which may be dispensed with",
+      "at": 9,
+      "meaning": "a glass vessel that a chemist may use when making up medicines"
+     }
+    ],
+    "explanation": {
+     "surface": "Witty conversation is something we could do without.",
+     "walkthrough": "'Dispensed with' normally means done without; here it means used for dispensing, as a chemist does.",
+     "definitionFit": "It is a sharp reply, and also a long-necked glass vessel used in a chemist's work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispensed"
+    }
    }
   },
   {
@@ -399,6 +1482,57 @@
    "clue": {
     "text": "A shilling first-class return to the continent",
     "enumeration": "4"
+   },
+   "solution": "ASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the continent",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "shilling",
+       "at": 2,
+       "gives": "S",
+       "note": "S is the abbreviation for shilling, an old British coin worth a twentieth of a pound"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 23,
+         "note": "return means go back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first-class",
+         "at": 11,
+         "gives": "AI",
+         "note": "A1, first-class, is written with the figure one as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A luxury ticket to Europe and back costs hardly anything.",
+     "walkthrough": "To a British reader 'the continent' is mainland Europe, but here it is a different one.",
+     "definitionFit": "It is the largest of the world's great land masses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -412,6 +1546,34 @@
    "clue": {
     "text": "What refreshment — room patrons do when the train whistles?",
     "enumeration": "4"
+   },
+   "solution": "BOLT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What refreshment — room patrons do when the train whistles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What refreshment — room patrons do when the train whistles",
+       "at": 0,
+       "note": "at the whistle they gulp down their food and dash for the platform, and one verb covers both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers in a station buffet hear that their train is about to leave.",
+     "walkthrough": "One verb means both to gulp food down and to rush away, and these customers have to do both.",
+     "definitionFit": "It means to gulp food hurriedly and also to run off suddenly, as passengers must at the whistle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -425,6 +1587,35 @@
    "clue": {
     "text": "Erring in a manner of speaking",
     "enumeration": "10"
+   },
+   "solution": "HESITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erring in a manner of speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Erring in a manner of speaking",
+       "at": 0,
+       "note": "not making mistakes, but saying 'er' again and again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is, so to speak, making a mistake.",
+     "walkthrough": "Split the first word as 'er-ring': it is what a speaker does by saying 'er' while searching for a word.",
+     "definitionFit": "A speaker who keeps saying 'er' is pausing uncertainly before going on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Erring"
+    }
    }
   },
   {
@@ -438,6 +1629,42 @@
    "clue": {
     "text": "Scottish palm upsets the silly fellow",
     "enumeration": "4"
+   },
+   "solution": "LOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish palm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 14,
+       "note": "to upset something is to turn it over, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the silly fellow",
+       "at": 21,
+       "gives": "FOOL",
+       "note": "a fool is a silly person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exotic tree growing in Scotland distresses some foolish man.",
+     "walkthrough": "The palm is part of the hand, not a tree, and the answer is a Scots dialect word.",
+     "definitionFit": "It is the Scots word for the inner part of the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "palm"
+    }
    }
   },
   {
@@ -457,6 +1684,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REALESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Properties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "anything but dream",
+       "at": 12,
+       "gives": "REAL",
+       "note": "something that is not a dream actually exists"
+      },
+      {
+       "words": "houses",
+       "at": 31,
+       "gives": "ESTATE",
+       "note": "a housing estate is a group of houses built together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These homes on the market are far from what any buyer longs for.",
+     "walkthrough": "'Dream houses' looks like one phrase meaning ideal homes; cut it between the two words.",
+     "definitionFit": "It is the term, chiefly American, for land and the buildings on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dream"
+    }
    }
   }
  ]

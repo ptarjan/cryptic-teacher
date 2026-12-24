@@ -15,8 +15,57 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
+  "printed": {
+   "2-down": "RISINGS",
+   "3-down": "EXPRESSES",
+   "4-down": "PUFFS",
+   "7-down": "SHORTCOMMONS",
+   "8-across": "HANDSUP",
+   "13-across": "CASES",
+   "16-across": "MANIFESTS",
+   "17-down": "NETBALL",
+   "19-across": "PASTE",
+   "20-down": "SUNDAYS",
+   "21-across": "OUTRUNS",
+   "22-down": "SEDAN",
+   "23-across": "GLEANER",
+   "24-across": "STACKED"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CORRESPONDED",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "FACTUAL",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ROMANCE",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "SEEKSREST",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PLAYINGGAMES",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +78,30 @@
    "clue": {
     "text": "Were in harmony, so exchanged letters",
     "enumeration": "12"
+   },
+   "solution": "CORRESPONDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were in harmony",
+      "at": 0,
+      "meaning": "matched or agreed with one another, as two accounts might"
+     },
+     {
+      "text": "exchanged letters",
+      "at": 20,
+      "meaning": "wrote to each other by post"
+     }
+    ],
+    "explanation": {
+     "surface": "Two people who got on well together became pen-friends.",
+     "walkthrough": "'Harmony' suggests music or friendship, but the first half only means that things agreed; the second half is about the post.",
+     "definitionFit": "Things that match are in agreement, and people who write to each other by post do the other sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harmony"
+    }
    }
   },
   {
@@ -41,6 +114,12 @@
    "length": 7,
    "clue": {
     "text": "Some of their presentations a very wide of th"
+   },
+   "solution": "CINEMAS",
+   "annotationWithheld": {
+    "why": "'Some of their presentations a very wide of th': the feed lost the ends of the lines (probably '... are very wide of the ...'), so the words that complete the clue are missing and there is no page image to supply them.",
+    "clue": "Some of their presentations a very wide of th",
+    "answer": "CINEMAS"
    }
   },
   {
@@ -55,7 +134,39 @@
     "text": "Is going round insurrections",
     "enumeration": "7"
    },
-   "solution": "RISINGS"
+   "solution": "RISINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insurrections",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "going round",
+       "at": 3,
+       "gives": "RINGS",
+       "note": "going round means moving in rings, so the other piece sits in that word"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rebellions seem to be spreading through the population.",
+     "walkthrough": "'Is' looks like the verb of the sentence, with news of revolt travelling about; here it is two letters to be placed.",
+     "definitionFit": "Uprisings against authority are revolts, which is what insurrections are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +179,12 @@
    "clue": {
     "text": "Definitely state get a move on!"
    },
-   "solution": "EXPRESSES"
+   "solution": "EXPRESSES",
+   "annotationWithheld": {
+    "why": "'Definitely state get a move on!': printed with no count and cut at the line end, so the words between 'state' and 'get' (a plural subject, or the s of 'states') are missing; neither half fits the answer as held.",
+    "clue": "Definitely state get a move on!",
+    "answer": "EXPRESSES"
+   }
   },
   {
    "number": 4,
@@ -82,7 +198,12 @@
     "text": "Gives audible the long run",
     "enumeration": "5"
    },
-   "solution": "PULPS"
+   "solution": "PUFFS",
+   "annotationWithheld": {
+    "why": "'Gives audible the long run': words are missing after 'audible' (what is given, and how the long run comes in), and there is no page image to supply them.",
+    "clue": "Gives audible the long run",
+    "answer": "PUFFS"
+   }
   },
   {
    "number": 5,
@@ -93,8 +214,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "A bad uncle to a colonel!",
+    "text": "A bad uncle to us a colonel!",
     "enumeration": "7"
+   },
+   "solution": "NUCLEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a colonel",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "to means one piece is attached to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A bad",
+         "at": 0,
+         "note": "something bad has gone wrong or is out of order, so the letters it touches need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uncle",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative with a wicked streak turns out to be an army officer.",
+     "walkthrough": "The officer is there for the sound of the rank: 'colonel' is said just like 'kernel', and that is the word the definition needs.",
+     "definitionFit": "Say 'colonel' and you hear 'kernel', the central core of something, as of an atom or cell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "colonel"
+    }
    }
   },
   {
@@ -108,6 +280,12 @@
    "clue": {
     "text": "Rival a non-f",
     "enumeration": "7"
+   },
+   "solution": "EMULATE",
+   "annotationWithheld": {
+    "why": "'Rival a non-f': the clue is cut short in the middle of a word (probably 'non-flier', the emu, and then words for 'late'), and there is no page image to supply the rest.",
+    "clue": "Rival a non-f",
+    "answer": "EMULATE"
    }
   },
   {
@@ -128,7 +306,12 @@
      }
     ]
    },
-   "solution": "SHORTCOMMONS"
+   "solution": "SHORTCOMMONS",
+   "annotationWithheld": {
+    "why": "'Not long before spaces furnish meagre!': the noun after 'meagre' (fare, rations or the like) is missing, so the clue as held has no definition for the noun phrase it answers.",
+    "clue": "Not long before spaces furnish meagre!",
+    "answer": "SHORTCOMMONS"
+   }
   },
   {
    "number": 8,
@@ -148,7 +331,41 @@
      }
     ]
    },
-   "solution": "HANDSUP"
+   "solution": "HANDSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a threatening injunction",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Passes",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "passes something to a person, as at the dinner table"
+      },
+      {
+       "words": "to a higher level",
+       "at": 7,
+       "gives": "UP",
+       "note": "to a higher level means in the direction of the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refers a menacing court order to their superiors.",
+     "walkthrough": "'Injunction' suggests a judge's order, but here it is any command, and the one giving it is holding a gun.",
+     "definitionFit": "It is the order barked by a gunman or a robber, telling victims to raise their arms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "injunction"
+    }
+   }
   },
   {
    "number": 9,
@@ -161,6 +378,33 @@
    "clue": {
     "text": "Based on realities, unlike",
     "enumeration": "7"
+   },
+   "solution": "FACTUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Based on realities, unlike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Based on realities, unlike",
+       "at": 0,
+       "note": "a straight description: grounded in what really happened, in contrast with the kind of story the next clue goes on to describe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something true to life is contrasted with something that is not.",
+     "walkthrough": "The sentence runs on into 11 across, whose subject is the thing this one is 'unlike'; there is no letter-play here.",
+     "definitionFit": "Something that rests on what is true, not on invention, is grounded in reality."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -180,6 +424,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIGHTHEARTED",
+   "annotationWithheld": {
+    "why": "'Cheerful to le out': words are missing in the middle of the clue ('to le... out'), so only the definition 'Cheerful' survives and the wordplay cannot be read.",
+    "clue": "Cheerful to le out",
+    "answer": "LIGHTHEARTED"
    }
   },
   {
@@ -193,6 +443,33 @@
    "clue": {
     "text": "… a tale remote from daily life",
     "enumeration": "7"
+   },
+   "solution": "ROMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tale remote from daily life",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "a tale remote from daily life",
+       "at": 2,
+       "note": "a straight description of a kind of fiction: adventure, chivalry or love, far from ordinary events"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story has nothing to do with the everyday world.",
+     "walkthrough": "The dots carry on from 9 across, whose true account is set against this kind of story; there is no letter-play here.",
+     "definitionFit": "In its older literary sense it is a story of chivalry or adventure far removed from ordinary experience."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -206,6 +483,40 @@
    "clue": {
     "text": "He bangs into shape a common gaming-house",
     "enumeration": "7"
+   },
+   "solution": "SHEBANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a common gaming-house",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into shape",
+       "at": 9,
+       "note": "putting something into shape means re-forming it, so the letters it touches are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He bangs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man hammers a run-down casino until it looks respectable.",
+     "walkthrough": "Most people know the word only from 'the whole ...', meaning the whole affair; in older slang it was a low drinking or gambling den.",
+     "definitionFit": "It is old slang for a disreputable saloon or gambling den."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bangs"
+    }
    }
   },
   {
@@ -220,7 +531,31 @@
     "text": "Legal hearings often carried out in the street",
     "enumeration": "5"
    },
-   "solution": "CASES"
+   "solution": "CASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal hearings",
+      "at": 0,
+      "meaning": "matters brought before a court to be tried"
+     },
+     {
+      "text": "often carried out in the street",
+      "at": 15,
+      "meaning": "pieces of luggage, which people carry when they are out in the street"
+     }
+    ],
+    "explanation": {
+     "surface": "Trials are frequently held out of doors, on the public road.",
+     "walkthrough": "'Carried out' looks like 'performed', but split it: things carried, when one is out in the street.",
+     "definitionFit": "Lawsuits are heard in court, and suitcases or briefcases are carried by people walking along the street."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 14,
@@ -239,6 +574,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEEKSREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feels the need for a respite",
+      "at": 0,
+      "meaning": "wants a break from work or effort"
+     },
+     {
+      "text": "searches for the remainder",
+      "at": 33,
+      "meaning": "looks for whatever is left over"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone worn out goes looking for whatever is still missing.",
+     "walkthrough": "The second half turns on another sense of its last word: not a break, but what is left over.",
+     "definitionFit": "A tired person looks for repose, and one who hunts for what is left over looks for the balance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "remainder"
+    }
    }
   },
   {
@@ -253,6 +613,12 @@
     "text": "Such people put difficulties",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "EASYGOING",
+   "annotationWithheld": {
+    "why": "'Such people put difficulties': words are missing (as held it says the opposite of the answer, so a negative or the end of the sentence has been lost), and there is no page image to supply them.",
+    "clue": "Such people put difficulties",
+    "answer": "EASYGOING"
    }
   },
   {
@@ -267,7 +633,29 @@
     "text": "Plainly shows the cargo-lists",
     "enumeration": "9"
    },
-   "solution": "MANIFESTS"
+   "solution": "MANIFESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plainly shows",
+      "at": 0,
+      "meaning": "displays openly, so that anyone can see"
+     },
+     {
+      "text": "the cargo-lists",
+      "at": 14,
+      "meaning": "the documents that itemise what a ship is carrying"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone openly displays the papers for a ship's load.",
+     "walkthrough": "The clue reads as one act, displaying some papers; cut it in two and the first half is a verb, the second a plural noun.",
+     "definitionFit": "To make something evident is to show it plainly, and a ship's list of goods has the same name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +670,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NETSALL"
+   "solution": "NETBALL",
+   "annotationWithheld": {
+    "why": "'It might be yet lacks kick': words are missing after 'It might be' (what the game might be), and there is no page image to supply them.",
+    "clue": "It might be yet lacks kick",
+    "answer": "NETBALL"
+   }
   },
   {
    "number": 18,
@@ -296,6 +689,12 @@
     "text": "Married or sin but master of",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "FLUNKEY",
+   "annotationWithheld": {
+    "why": "'Married or sin but master of': cut at the ends of the lines (probably 'Married or single ... but master of ...'), so the words that would define the answer are missing.",
+    "clue": "Married or sin but master of",
+    "answer": "FLUNKEY"
    }
   },
   {
@@ -310,7 +709,30 @@
     "text": "Some soft plastic costume jewellery perhaps",
     "enumeration": "5"
    },
-   "solution": "PASTE"
+   "solution": "PASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some soft plastic",
+      "at": 0,
+      "meaning": "a soft mixture that can be moulded, 'plastic' meaning pliable"
+     },
+     {
+      "text": "costume jewellery perhaps",
+      "at": 18,
+      "meaning": "imitation gems, made of a hard shiny glass"
+     }
+    ],
+    "explanation": {
+     "surface": "Cheap ornaments seem to be made from bendy synthetic material.",
+     "walkthrough": "'Plastic' suggests the modern synthetic stuff, but it has its older sense, able to be moulded.",
+     "definitionFit": "A mouldable mixture such as dough or glue fits the first half, and the glass used for fake gems the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plastic"
+    }
+   }
   },
   {
    "number": 19,
@@ -323,6 +745,12 @@
    "clue": {
     "text": "Such bonds ar to those seeks come",
     "enumeration": "7"
+   },
+   "solution": "PREMIUM",
+   "annotationWithheld": {
+    "why": "'Such bonds ar to those seeks come': the ends of the lines are lost (probably 'are ... to those seeking ... income'), so the clue cannot be read as printed.",
+    "clue": "Such bonds ar to those seeks come",
+    "answer": "PREMIUM"
    }
   },
   {
@@ -336,7 +764,12 @@
    "clue": {
     "text": "Restful times fo workers, but no"
    },
-   "solution": "SUNDAYS"
+   "solution": "SUNDAYS",
+   "annotationWithheld": {
+    "why": "'Restful times fo workers, but no': the clue is cut short after 'but no', so its second half is missing, and there is no page image to supply it.",
+    "clue": "Restful times fo workers, but no",
+    "answer": "SUNDAYS"
+   }
   },
   {
    "number": 21,
@@ -350,7 +783,34 @@
     "text": "Makes faster progress than the other fellow",
     "enumeration": "7"
    },
-   "solution": "OUTRUNS"
+   "solution": "OUTRUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes faster progress than the other fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes faster progress than the other fellow",
+       "at": 0,
+       "note": "a straight description of the winner of a race on foot, leaving a rival behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One man gets on in life more quickly than his rival.",
+     "walkthrough": "'Progress' suggests a career, but it is the plain business of covering ground on foot.",
+     "definitionFit": "Someone who goes quicker on foot than a rival leaves that rival behind in the race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +825,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SEDAN"
+   "solution": "SEDAN",
+   "annotationWithheld": {
+    "why": "'A battle the D an ignominious': the ends of the lines are lost, so what followed 'the D' and 'ignominious' is missing, and there is no page image to supply it.",
+    "clue": "A battle the D an ignominious",
+    "answer": "SEDAN"
+   }
   },
   {
    "number": 23,
@@ -379,7 +844,35 @@
     "text": "One who doubtless picks up some useful tips as he goes along",
     "enumeration": "7"
    },
-   "solution": "CLEANER"
+   "solution": "GLEANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who doubtless picks up some useful tips as he goes along",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who doubtless picks up some useful tips as he goes along",
+       "at": 0,
+       "note": "the tips are the ears of corn at the ends of the stalks, gathered up by someone walking over a field after the harvest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An apprentice learns handy bits of advice while doing the job.",
+     "walkthrough": "'Tips' looks like advice, or a waiter's extra money; here they are ears of corn left lying by the reapers.",
+     "definitionFit": "This person follows the reapers through a field, gathering the ears of corn left behind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tips"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +886,31 @@
     "text": "Worked in a warehouse maybe, and made a pile",
     "enumeration": "7"
    },
-   "solution": "STACKED"
+   "solution": "STACKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worked in a warehouse maybe",
+      "at": 0,
+      "meaning": "put goods on top of one another in a store, as a job"
+     },
+     {
+      "text": "made a pile",
+      "at": 33,
+      "meaning": "arranged things in a heap"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone with a humble job in a store became very rich.",
+     "walkthrough": "'Made a pile' is slang for earning a fortune, but here the pile is a real heap of goods.",
+     "definitionFit": "Warehouse staff heap goods one on top of another, and anyone who does that has built a pile."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pile"
+    }
+   }
   },
   {
    "number": 25,
@@ -406,6 +923,40 @@
    "clue": {
     "text": "Mimic, but time it a little differently",
     "enumeration": "7"
+   },
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mimic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "little differently",
+       "at": 21,
+       "note": "doing something differently means changing the arrangement, so these letters come in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time it a",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Copy an entertainer's act, but change the pace slightly.",
+     "walkthrough": "'A little differently' reads as one phrase, but the 'a' is needed among the letters to be rearranged.",
+     "definitionFit": "To mimic someone is to copy their speech or behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -425,6 +976,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLAYINGGAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which many find diversion, on various boards maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which many find diversion, on various boards maybe",
+       "at": 0,
+       "note": "the diversion is amusement, and the boards are the ones marked out for chess, draughts and the like"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people enjoy themselves serving on several committees, or treading the stage.",
+     "walkthrough": "'Boards' could be company directors or the stage; here they are the squared kind, for chess or draughts.",
+     "definitionFit": "It is a pastime that amuses many people, often with chess, draughts or other sets using a board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boards"
+    }
    }
   }
  ]
