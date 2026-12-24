@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 25-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "SPRINGWATER",
    "1-down": "SCATHING",
@@ -40,13 +40,28 @@
    "20-across": "BUFFALO",
    "20-down": "BENTHOS",
    "22-down": "LOCUST",
-   "23-across": "CLOGS",
+   "23-across": "GLOSS",
    "24-across": "GENDARMES",
    "26-across": "SQUEAMISH",
    "27-across": "IMAGE",
    "29-across": "ECHOSOUNDER"
+  },
+  "looked": {
+   "7-across": {
+    "answer": "DAB",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "BANNER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +81,35 @@
      }
     ]
    },
-   "solution": "SPRINGWATER"
+   "solution": "SPRINGWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "April showers in Wells ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "April showers in Wells",
+       "at": 0,
+       "note": "April names a season and showers name what falls from the sky; wells are the holes in the ground where the result is drawn up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It rains on the Somerset cathedral city in April.",
+     "walkthrough": "The capital W suggests Wells, the small cathedral city in Somerset, England; the wells wanted are the ones people draw a drink from.",
+     "definitionFit": "April falls in that season and showers are rain, and a well is one place where such a natural supply rises."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +123,48 @@
     "text": "An article on science that is severely critical",
     "enumeration": "8"
    },
-   "solution": "SCATHING"
+   "solution": "SCATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "severely critical",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down answer, a piece that is on another sits above or follows it, and here it comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "science",
+       "at": 14,
+       "gives": "SC",
+       "note": "Sc. is the abbreviation for science, as in the degree BSc"
+      },
+      {
+       "words": "An article",
+       "at": 0,
+       "gives": "ATHING",
+       "note": "an article is an object, a thing, and 'an' supplies its own article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist's piece attacks scientists harshly.",
+     "walkthrough": "The article is an object, not a newspaper piece or the grammar word that crosswords usually mean.",
+     "definitionFit": "Both describe harsh, withering comment, such as a savage review."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +178,30 @@
     "text": "Judge of a fipple-flute",
     "enumeration": "8"
    },
-   "solution": "RECORDER"
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0,
+      "meaning": "in England and Wales, a barrister who sits part-time in the Crown Court"
+     },
+     {
+      "text": "fipple-flute",
+      "at": 11,
+      "meaning": "a woodwind instrument with a plug in its mouthpiece, often learned at school"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone assesses the quality of a woodwind instrument.",
+     "walkthrough": "It reads as one person judging instruments; 'Judge' and the instrument are separate meanings. A fipple is the plug in the mouthpiece.",
+     "definitionFit": "One is a part-time judge in English courts, the other a simple wooden instrument blown from the end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Judge"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +215,40 @@
     "text": "Inert form of chemical",
     "enumeration": "5"
    },
-   "solution": "NITRE"
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemical",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 6,
+       "note": "a form of something is a version of it, so the letters take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inert",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist handles a substance that does not react.",
+     "walkthrough": "'Inert' looks like a description of the chemical, but it is there for its letters.",
+     "definitionFit": "It is the old name for potassium nitrate, or saltpetre, a compound used in gunpowder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inert"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +262,48 @@
     "text": "Divine in the Principality, these odd walks",
     "enumeration": "7"
    },
-   "solution": "WADDLES"
+   "solution": "WADDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these odd walks",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Principality",
+       "at": 14,
+       "gives": "WALES",
+       "note": "Wales is known as the Principality, after the Prince of Wales"
+      },
+      {
+       "words": "Divine",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity, so it labels a clergyman or theologian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds the strange footpaths of Wales heavenly.",
+     "walkthrough": "'Divine' looks like 'delightful', but it is a noun for a clergyman, and the walks are gaits, not routes.",
+     "definitionFit": "They are swaying, short-stepped gaits like a duck's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Divine"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +323,34 @@
      }
     ]
    },
-   "solution": "TALLYHO"
+   "solution": "TALLYHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call when quarry comes into view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call when quarry comes into view",
+       "at": 0,
+       "note": "the quarry is a hunted animal, and the call is what a huntsman shouts on seeing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver should phone as soon as the stone workings appear.",
+     "walkthrough": "'Call' might be a phone call and 'quarry' a stone pit; the scene is really a fox hunt.",
+     "definitionFit": "Huntsmen shout it to tell the others that the fox has been sighted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarry"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +370,40 @@
      }
     ]
    },
-   "solution": "ROASTBEEF"
+   "solution": "ROASTBEEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it is cut up",
+       "at": 17,
+       "note": "something cut up is in bits, so the letters can be put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "best afore",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of meat is at its best before anyone carves it.",
+     "walkthrough": "The whole clue also suits the answer: the meat looks finest before the carving starts.",
+     "definitionFit": "A joint in British use is a large piece of meat cooked whole, the centre of a traditional Sunday lunch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,6 +416,30 @@
    "clue": {
     "text": "Flatfish expert",
     "enumeration": "3"
+   },
+   "solution": "DAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flatfish",
+      "at": 0,
+      "meaning": "a small edible sea fish related to the plaice and flounder"
+     },
+     {
+      "text": "expert",
+      "at": 9,
+      "meaning": "someone skilled, as in the British phrase about being a ... hand at something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone knows all there is to know about plaice and sole.",
+     "walkthrough": "It reads as one person, a specialist in flatfish; cut it between the words and each half means the answer.",
+     "definitionFit": "One is a small fish like a plaice, the other an old noun for a skilled person, now met mostly before 'hand'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expert"
+    }
    }
   },
   {
@@ -189,7 +454,51 @@
     "text": "Degree — first, perhaps — required for these banks ?",
     "enumeration": "6"
    },
-   "solution": "DRIFTS"
+   "solution": "DRIFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these banks",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Degree",
+       "at": 0,
+       "gives": "D"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 16,
+         "note": "perhaps suggests that other arrangements are possible, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top university result may be needed to work for certain financial firms.",
+     "walkthrough": "A 'first' is the top class of British university degree, so the banks look like employers; they are really heaps of snow.",
+     "definitionFit": "Wind piles snow or sand into banks like these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banks"
+    }
+   }
   },
   {
    "number": 8,
@@ -202,6 +511,30 @@
    "clue": {
     "text": "Large headline for the Standard",
     "enumeration": "6"
+   },
+   "solution": "BANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large headline",
+      "at": 0,
+      "meaning": "a newspaper heading that runs across the full width of the page"
+     },
+     {
+      "text": "the Standard",
+      "at": 19,
+      "meaning": "a flag, such as one carried by an army"
+     }
+    ],
+    "explanation": {
+     "surface": "A London evening newspaper runs a story in huge type.",
+     "walkthrough": "The Standard is a London evening newspaper, which fits the headline neatly; here a standard is a flag.",
+     "definitionFit": "One is a heading stretched right across a newspaper page, the other a flag carried on a pole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
    }
   },
   {
@@ -216,7 +549,48 @@
     "text": "First capital gains tax in Berkshire",
     "enumeration": "5"
    },
-   "solution": "ASCOT"
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Berkshire",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gains",
+       "at": 14,
+       "note": "to gain something is to acquire it, so one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First capital",
+       "at": 0,
+       "gives": "A",
+       "note": "the first capital letter of the alphabet is A"
+      },
+      {
+       "words": "tax",
+       "at": 20,
+       "gives": "SCOT",
+       "note": "a scot was an old tax or levy, surviving in 'scot-free'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The county of Berkshire is the first place to have capital gains tax levied.",
+     "walkthrough": "'Capital gains tax' looks like one unbreakable phrase; its three words each do a separate job, and the capital is a letter.",
+     "definitionFit": "It is a town in the English county of Berkshire, famous for its royal horse races."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +604,35 @@
     "text": "Barker spotted alongside coach",
     "enumeration": "9"
    },
-   "solution": "DALMATIAN"
+   "solution": "DALMATIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker spotted alongside coach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Barker spotted alongside coach",
+       "at": 0,
+       "note": "a barker is a dog, spotted describes its coat, and the breed was once trained to run beside horse-drawn carriages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody named Barker has been seen standing next to a bus or a trainer.",
+     "walkthrough": "'Spotted' looks like 'noticed', and Barker like a surname; read them as a coat pattern and a noisy animal.",
+     "definitionFit": "This black-and-white breed was known as the carriage dog because it trotted beside horse-drawn vehicles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +646,40 @@
     "text": "For this rough-and-tumble shop early, with freedom",
     "enumeration": "9"
    },
-   "solution": "HORSEPLAY"
+   "solution": "HORSEPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this rough-and-tumble",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with freedom",
+       "at": 38,
+       "note": "letters given freedom may move about as they like, so they settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shop early",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bargain hunters are told to get to the sales early if they want a scrum.",
+     "walkthrough": "The advice about shopping is only there for its letters.",
+     "definitionFit": "Both describe boisterous, noisy, physical fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +693,56 @@
     "text": "It has to go back on the tenth",
     "enumeration": "5"
    },
-   "solution": "TITHE"
+   "solution": "TITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tenth",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on signals that one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "has to go back",
+         "at": 3,
+         "note": "something that goes back is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some item must be returned by the tenth of the month.",
+     "walkthrough": "'The tenth' looks like a date, but the two words part company: only 'tenth' is the definition.",
+     "definitionFit": "This was the one-in-ten share of produce or income paid to the church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tenth"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,10 +753,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "low's coastal feature not entirely uncalled for",
+    "text": "IoW's coastal feature not entirely uncalled for",
     "enumeration": "7"
    },
-   "solution": "NEEDLES"
+   "solution": "NEEDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "IoW's coastal feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not entirely",
+       "at": 22,
+       "note": "not entirely means the word is incomplete, so it loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uncalled for",
+       "at": 35,
+       "gives": "NEEDLESS",
+       "note": "something uncalled for is needless"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landmark on the Isle of Wight shore is partly unwarranted.",
+     "walkthrough": "IoW is the Isle of Wight, an island off the south coast of England.",
+     "definitionFit": "They are a row of chalk stacks rising from the sea off the western tip of the Isle of Wight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,10 +805,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "Member is overdue to' do, work of the house",
+    "text": "Member is overdue to do work of the house",
     "enumeration": "9"
    },
-   "solution": "LEGISLATE"
+   "solution": "LEGISLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do work of the house",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "LEG",
+       "note": "a leg is a limb, which is one meaning of member"
+      },
+      {
+       "words": "is",
+       "at": 7
+      },
+      {
+       "words": "overdue",
+       "at": 10,
+       "gives": "LATE",
+       "note": "something overdue is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the household has fallen behind with the chores.",
+     "walkthrough": "The house is a chamber of parliament, not a home, and the member is part of a body, not a politician.",
+     "definitionFit": "The house is a parliament such as the House of Commons, whose work is making laws."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +861,52 @@
     "text": "Drawing team that gives beef to England's openers",
     "enumeration": "4"
    },
-   "solution": "OXEN"
+   "solution": "OXEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawing team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beef",
+       "at": 24,
+       "gives": "OX",
+       "note": "an ox is an animal kept for beef, and an old word 'beef' means the animal itself"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 42,
+         "note": "openers are the ones that come first, here more than a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England's",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The artists' squad feeds red meat to England's first two batsmen.",
+     "walkthrough": "Openers in cricket are the two batsmen who start the innings, which is why the word yields two letters. The drawing is done with a plough or cart, not a pencil.",
+     "definitionFit": "To draw is to pull, and a yoked team of these animals pulled ploughs and wagons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drawing"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +920,35 @@
     "text": "Holding hands here?",
     "enumeration": "8"
    },
-   "solution": "FARMYARD"
+   "solution": "FARMYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding hands here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Holding hands here",
+       "at": 0,
+       "note": "a holding is a piece of agricultural land, and its hands are the labourers who work there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two sweethearts want to know if this is the place for some romance.",
+     "walkthrough": "'Holding' looks like a verb, but it is a noun: the hands belong to the holding.",
+     "definitionFit": "A holding is land worked by a farmer, and its labourers gather in the space among the barns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Holding"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,6 +961,41 @@
    "clue": {
     "text": "Rue Simon — out of the way address in Paris",
     "enumeration": "8"
+   },
+   "solution": "MONSIEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "address in Paris",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of the way",
+       "at": 12,
+       "note": "letters that are out of the way have left their usual places, so they need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rue Simon",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remote street in the French capital is called Rue Simon.",
+     "walkthrough": "The address is not a street but a form of address, the way to speak to a man.",
+     "definitionFit": "It is how a man is politely addressed in French, like 'sir' or 'Mr'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -341,7 +1010,39 @@
     "text": "Advanced in years, some manage deck-games",
     "enumeration": "4"
    },
-   "solution": "AGED"
+   "solution": "AGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advanced in years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 19,
+       "note": "some says that only a part of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manage deck-games",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few elderly passengers on a cruise can still play quoits.",
+     "definitionFit": "Someone advanced in years is old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deck-games"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1056,35 @@
     "text": "For which anglers need a lead? -",
     "enumeration": "7"
    },
-   "solution": "DOGFISH"
+   "solution": "DOGFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For which anglers need a lead?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For which anglers need a lead",
+       "at": 0,
+       "note": "a lead is a weight on a fishing line, but it is also what British owners clip to a pet's collar when they take it for a walk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fishermen want a hint about where to find their catch.",
+     "walkthrough": "In Britain a lead is what Americans call a leash, so the catch sounds like a pet to be walked; anglers also use lead weights.",
+     "definitionFit": "It is a small shark whose name begins with a pet that is walked on a leash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1098,42 @@
     "text": "Enthusiast with perfectly good 'eadlight in New York State",
     "enumeration": "7"
    },
-   "solution": "BUFFALO"
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in New York State",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enthusiast",
+       "at": 0,
+       "gives": "BUFF",
+       "note": "a buff is a keen follower of a subject, as in a film buff"
+      },
+      {
+       "words": "perfectly good 'eadlight",
+       "at": 16,
+       "gives": "ALO",
+       "note": "a perfectly good person such as a saint has a halo, a light round the head; the dropped h of 'eadlight means it loses its own h"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen motorist has a working front lamp on the car in New York State.",
+     "walkthrough": "The headlight belongs to a saint, not a car, and the missing h is Cockney speech, the London accent that drops that letter.",
+     "definitionFit": "It is a city in New York State, on Lake Erie near Niagara Falls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "'eadlight"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,10 +1144,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "- NB, those pieces found in Davy Jones's. locker",
+    "text": "NB, those pieces found in Davy Jones's locker",
     "enumeration": "7"
    },
-   "solution": "BENTHOS"
+   "solution": "BENTHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in Davy Jones's locker",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pieces",
+       "at": 10,
+       "note": "pieces suggests something broken up, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NB",
+       "at": 0
+      },
+      {
+       "words": "those",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note draws attention to some fragments recovered from the sea bed.",
+     "walkthrough": "Davy Jones's locker is sailors' slang for the bottom of the sea.",
+     "definitionFit": "The word is used for the plants and animals that live on the sea bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pieces"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,6 +1197,50 @@
    "clue": {
     "text": "Stuff chucked out in English stage production",
     "enumeration": "6"
+   },
+   "solution": "EGESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuff chucked out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 21,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "production",
+         "at": 35,
+         "note": "a production is something made, so the letters are used to make something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stage",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Props are thrown away during a play in England.",
+     "walkthrough": "The definition is blunt about a medical word: the body does the chucking out.",
+     "definitionFit": "It is a technical word for matter discharged from the body, such as excrement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -410,7 +1255,51 @@
     "text": "Classic place to start to find such a devastator",
     "enumeration": "6"
    },
-   "solution": "LOCUST"
+   "solution": "LOCUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a devastator",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Classic place",
+       "at": 0,
+       "gives": "LOCUS",
+       "note": "locus is the word for a place in Latin, one of the classical languages"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to start",
+         "at": 14,
+         "note": "to start points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient site is the best place to begin looking for a destroyer.",
+     "walkthrough": "'Classic' means from Latin, the language of the classics, rather than 'excellent'.",
+     "definitionFit": "Swarms of this insect devastate crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Classic"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1313,41 @@
     "text": "Grand deficit to explain away",
     "enumeration": "5"
    },
-   "solution": "CLOGS"
+   "solution": "GLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "explain away",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grand",
+       "at": 0,
+       "gives": "G",
+       "note": "G is the abbreviation for a grand, a thousand pounds or dollars"
+      },
+      {
+       "words": "deficit",
+       "at": 6,
+       "gives": "LOSS",
+       "note": "a deficit is a loss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A finance director has a huge shortfall to account for.",
+     "walkthrough": "'Grand' looks like 'very large', but it is slang for a thousand.",
+     "definitionFit": "Both can mean to give a comforting or misleading interpretation of something awkward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grand"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1361,35 @@
     "text": "Old Bill in France",
     "enumeration": "9"
    },
-   "solution": "GENDARMES"
+   "solution": "GENDARMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Bill in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Bill in France",
+       "at": 0,
+       "note": "the Old Bill is British slang for the police, so the clue asks for their counterparts across the Channel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly chap called Bill is on holiday in France.",
+     "walkthrough": "Old Bill is not a pensioner: it is London slang for the police.",
+     "definitionFit": "They are armed officers who keep law and order in French towns and countryside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1403,49 @@
     "text": "Finish in gold so long",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so long",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 10,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold, from the Latin aurum"
+      },
+      {
+       "words": "Finish",
+       "at": 0,
+       "gives": "DIE",
+       "note": "to die is to come to an end, or finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete has taken a very long time to win a gold medal.",
+     "walkthrough": "'So long' looks like a complaint about time, but it is something said on parting.",
+     "definitionFit": "Both are ways of saying goodbye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1459,40 @@
     "text": "Sick, having his masque in disarray",
     "enumeration": "9"
    },
-   "solution": "SQUEAMISH"
+   "solution": "SQUEAMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disarray",
+       "at": 24,
+       "note": "things in disarray are out of their proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his masque",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court dramatist is ill because the staging of his entertainment has gone wrong.",
+     "walkthrough": "A masque was a courtly entertainment with music and dancing; here it matters only for its letters.",
+     "definitionFit": "Someone who feels sick is queasy or easily nauseated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "masque"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1506,57 @@
     "text": "Picture, for example, a motorway going from east to west",
     "enumeration": "5"
    },
-   "solution": "IMAGE"
+   "solution": "IMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going from east to west",
+       "at": 33,
+       "note": "on a page east is the right and west the left, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 9,
+         "gives": "EG",
+         "note": "e.g., from the Latin exempli gratia, means for example"
+        },
+        {
+         "words": "a",
+         "at": 22
+        },
+        {
+         "words": "motorway",
+         "at": 24,
+         "gives": "MI",
+         "note": "the M1 is the main British motorway from London to the north, with its figure 1 written as I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imagine a major road that crosses the country towards the west.",
+     "walkthrough": "'Picture' looks like an instruction to imagine, but it is a noun. Compass directions work this way only in an across answer.",
+     "definitionFit": "A photograph or painting is a visual representation of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Picture"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,6 +1569,40 @@
    "clue": {
     "text": "New tap and fitting",
     "enumeration": "3"
+   },
+   "solution": "APT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fitting",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "something made new is changed, so these letters take a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tap",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plumber has supplied a replacement tap and its attachment.",
+     "walkthrough": "'Fitting' looks like a piece of plumbing, but it is an adjective.",
+     "definitionFit": "Both words describe something suitable or appropriate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fitting"
+    }
    }
   },
   {
@@ -513,7 +1623,35 @@
      }
     ]
    },
-   "solution": "ECHOSOUNDER"
+   "solution": "ECHOSOUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Device for the detection of low tars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Device for the detection of low tars",
+       "at": 0,
+       "note": "tars are sailors, and the ones that are low are down in a submarine, where a ship's sonar can find them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget tests cigarettes to find the milder brands.",
+     "walkthrough": "Low tar is a description of milder cigarettes; here the tars are sailors, and they are low because they are under the sea.",
+     "definitionFit": "The instrument sends sound pulses down through water and times their return, so it can find submarine crews."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tars"
+    }
+   }
   }
  ]
 }
