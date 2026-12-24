@@ -19,9 +19,11 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import _path  # puts tools/ on sys.path
 import fetch_common
+import fetch_independent as fi
 import fetch_observer as obs
 import fetch_privateeye as pe
 import fetch_puzzle
+import puzzle_integrity
 
 failures = []
 
@@ -167,6 +169,86 @@ pe.puzzle_path = lambda series, num: eye / f"{series}-{num}.json"
 check("eye --refresh-unsolved", run(pe, "--refresh-unsolved"),
       (0, [NO_POST, "9: solutions still withheld",
            "refresh-unsolved: 0/1 puzzle(s) gained solutions"]))
+
+# ---------- the Independent ----------
+
+indy = Path(tempfile.mkdtemp())
+TODAY, YESTERDAY, BEFORE = fi.days_back(3)
+CELLS = "".join(f'<cell x="{i + 1}" y="1" solution="{c}"></cell>' for i, c in enumerate("SOLVE"))
+
+
+def feed_day(number):
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<crossword-compiler xmlns="http://crossword.info/xml/crossword-compiler">'
+            '<rectangular-puzzle xmlns="http://crossword.info/xml/rectangular-puzzle">'
+            f'<metadata><title>No. {number:,} by Phi</title></metadata>'
+            f'<crossword><grid width="5" height="1">{CELLS}</grid>'
+            '<word id="1" x="1-5" y="1"></word>'
+            '<clues ordering="normal"><title>Across</title>'
+            '<clue word="1" number="1" format="5">Work out this one</clue>'
+            '</clues></crossword></rectangular-puzzle></crossword-compiler>').encode("utf-8")
+
+
+DAYS = {YESTERDAY: feed_day(12000)}
+
+
+def indy_page(url):
+    for ymd, body in DAYS.items():
+        if url == fi.FEED.format(ymd=ymd):
+            return body
+    raise gone(url)
+
+
+series = fi.series_for(YESTERDAY)
+pid = f"{series}-12000"
+indy_reindexed = []
+RERUNS, fi.RERUNS_FROM = fi.RERUNS_FROM, "999999"
+fi.http_get = indy_page
+fi.puzzle_path = lambda name, num: indy / f"{name}-{num}.json"
+fi.newest_held = lambda name: None
+fi.reindex_changed = lambda: indy_reindexed.append(1)
+
+check("indy --latest, new", run(fi, "--latest"), (0, [f"fetched {pid} ({YESTERDAY})", pid]))
+check("indy generator", written[-1], (pid, "tools/fetch_independent.py"))
+check("indy --latest, held", run(fi, "--latest"), (3, [f"up-to-date {pid}"]))
+check("indy --latest reindexes nothing", len(indy_reindexed), 0)
+check("indy one date", run(fi, YESTERDAY), (0, [f"refreshed {pid} ({YESTERDAY})"]))
+check("indy one date reindexes", len(indy_reindexed), 1)
+check("indy --check", run(fi, "--check"), (0, ["feed ok: No 12,000 by Phi, 1 entries"]))
+check("indy --backfill", run(fi, "--backfill", "3"),
+      (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: HTTP 404",
+           "backfill done: 0 fetched, 1 skipped, 2 unavailable"]))
+DAYS[BEFORE] = feed_day(11999)
+other = f"{fi.series_for(BEFORE)}-11999"
+
+
+def refuse(path, puzzle, generator=None):
+    raise puzzle_integrity.RefusedWrite("requested a-1 but the page served the clues of b-2")
+
+
+fetch_puzzle.write_puzzle_file = refuse
+check("indy refused day", run(fi, "--backfill", "3"),
+      (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: source served b-2's clues for a-1; skipping, will retry",
+           "backfill done: 0 fetched, 1 skipped, 2 unavailable"]))
+fetch_puzzle.write_puzzle_file = write
+fi.RERUNS_FROM = "000000"
+check("indy rerun day", run(fi, "--backfill", "3"),
+      (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: rerun {other} (feed replays old puzzles)",
+           "backfill done: 0 fetched, 2 skipped, 1 unavailable"]))
+fi.RERUNS_FROM = "999999"
+check("indy new day", run(fi, "--backfill", "3"),
+      (0, [f"skip {TODAY}: HTTP 404", f"fetched {other} ({BEFORE})",
+           "backfill done: 1 fetched, 1 skipped, 1 unavailable"]))
+fi.RERUNS_FROM = RERUNS
+oldest = indy / "independent-1.json"
+oldest.write_text(json.dumps({"id": "independent-1", "date": "2020-01-08"}))
+fi.puzzle_files = lambda *names: [oldest]
+check("indy --extend", run(fi, "--extend", "2"),
+      (0, ["skip 200107: HTTP 404", "skip 200106: HTTP 404",
+           "backfill done: 0 fetched, 0 skipped, 2 unavailable"]))
+check("indy --extend-sundays", run(fi, "--extend-sundays", "1"),
+      (0, ["skip 200105: HTTP 404", "backfill done: 0 fetched, 0 skipped, 1 unavailable"]))
+check("indy bad date", refused(fi, "tomorrow"), "Expected a YYMMDD date, got: tomorrow")
 
 if failures:
     print("\n".join(failures))

@@ -49,8 +49,6 @@ annotations), then rebuilds the index via fetch_puzzle.reindex_changed().
 import codecs
 import re
 import sys
-import os
-import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -58,9 +56,11 @@ from datetime import date, datetime, timedelta, timezone
 
 import puzzle_integrity
 import enumeration  # a clue's printed counts; tools/enumeration.py
-from fetch_puzzle import (http_bytes, flatten_clue, separators,
-                          merge_annotations, plain_text, puzzle_files, puzzle_path,
-                          read_puzzle_file, reindex_changed, source_clue, write_puzzle_file)
+import fetch_common  # the command line, save and walk the daily fetchers share
+from fetch_common import days_back, span
+from fetch_puzzle import (http_bytes, flatten_clue, newest_held, separators,
+                          plain_text, puzzle_files, puzzle_path, read_puzzle_file,
+                          reindex_changed, source_clue)
 import series as series_meta
 
 FEED = ("https://ams.cdn.arkadiumhosted.com/assets/gamesfeed/independent/"
@@ -239,12 +239,6 @@ def inner_xml(el):
     # and the space before an italicised title lives at the END of the <span>
     # before it. Stripping inside welds "Nashville for" onto "American Idol".
     return "".join(parts)
-
-
-def span(attr):
-    """"1-5" -> (1, 5); "7" -> (7, 7). Cell coordinates are 1-based here."""
-    lo, _, hi = attr.partition("-")
-    return int(lo), int(hi or lo)
 
 
 def _cp1252_byte(exc):
@@ -464,16 +458,15 @@ def parse(xml_bytes, ymd):
     }
 
 
+def file_puzzle(puzzle, ymd):
+    """File the puzzle parsed from one date key."""
+    return fetch_common.save(puzzle, puzzle_path(puzzle["series"], puzzle["number"]),
+                             generator="tools/fetch_independent.py", note=f" ({ymd})")
+
+
 def fetch_day(ymd):
     """Fetch one date, whichever of the two series that day carries."""
-    puzzle = parse(http_get(FEED.format(ymd=ymd)), ymd)
-    path = puzzle_path(puzzle["series"], puzzle["number"])
-    is_new = not path.exists()
-    if not is_new:
-        merge_annotations(puzzle, read_puzzle_file(path))
-    write_puzzle_file(path, puzzle, generator="tools/fetch_independent.py")
-    print(("fetched " if is_new else "refreshed ") + f"{puzzle['id']} ({ymd})")
-    return puzzle
+    return file_puzzle(parse(http_get(FEED.format(ymd=ymd)), ymd), ymd)
 
 
 def _refusal_line(err):
@@ -482,11 +475,6 @@ def _refusal_line(err):
     if m:
         return (f"source served {m[2]}'s clues for {m[1]}; skipping, will retry")
     return f"{err}; skipping, will retry"
-
-
-def days_back(n, end=None):
-    end = end or date.today()
-    return [(end - timedelta(days=i)).strftime("%y%m%d") for i in range(n)]
 
 
 def oldest_held(series):
@@ -526,14 +514,6 @@ def sundays_back(n, end=None):
 RERUNS_FROM = "261101"
 
 
-def newest_held_number(series):
-    """The highest puzzle number on disk for one series, read from file names."""
-    root = puzzle_path(series, 1).parent.parent
-    numbers = [int(m[1]) for f in root.glob(f"*/{series}-*.json")
-               if (m := re.fullmatch(rf"{series}-(\d+)\.json", f.name))]
-    return max(numbers, default=None)
-
-
 def latest():
     """The newest day the feed has, if we don't already have it. Returns the
     puzzle, or None for "nothing new" — which the caller turns into exit 3, the
@@ -551,7 +531,7 @@ def latest():
             if err.code != 404:
                 raise
             continue
-        newest = newest_held_number(puzzle["series"])
+        newest = newest_held(puzzle["series"])
         if ymd >= RERUNS_FROM or (newest and puzzle["number"] < newest):
             # (The date test catches Sundays, whose replayed 2023 numbers sit
             # above the old Sunday sequence's 1,9xx and so pass the number test.)
@@ -567,7 +547,7 @@ def latest():
             print(f"up-to-date {puzzle['id']}")
             return None
         try:
-            return fetch_day(ymd)
+            return file_puzzle(puzzle, ymd)
         except puzzle_integrity.RefusedWrite as err:
             # The feed served another puzzle's clues under this date (a source
             # mixup, not our URL). The guard was right to refuse; skip the day,
@@ -577,86 +557,59 @@ def latest():
 
 
 def backfill(ymds):
-    fetched = skipped = missing = 0
-    # Keyed by id, not number: this feed alone carries two sequences, and a bare
-    # number would have made Sunday No 1,903 look like one we already had the
-    # day the Quiptic reaches 1,903.
-    have = {p["id"] for p in (read_puzzle_file(f) for f in puzzle_files())}
-    for ymd in ymds:
-        try:
-            # Cheap pre-skip is impossible — the feed is keyed by date and the
-            # number only appears inside the file — so we always download, but
-            # 12KB a day is nothing and it doubles as a re-check that old days
-            # are still served.
-            puzzle = parse(http_get(FEED.format(ymd=ymd)), ymd)
-        except urllib.error.HTTPError as err:
-            print(f"skip {ymd}: HTTP {err.code}")
-            missing += 1
-            continue
-        except Exception as err:  # one bad day is reported, not the run's end
-            print(f"skip {ymd}: {type(err).__name__}: {err}")
-            missing += 1
-            continue
-        if puzzle["id"] in have:
-            skipped += 1
-        elif ymd >= RERUNS_FROM:
+    def one(ymd):
+        # No pre-skip: the feed is keyed by date and the number is only inside
+        # the file, so every day is downloaded. 12KB a day is nothing and it
+        # doubles as a re-check that old days are still served.
+        puzzle = parse(http_get(FEED.format(ymd=ymd)), ymd)
+        if puzzle_path(puzzle["series"], puzzle["number"]).exists():
+            return False
+        if ymd >= RERUNS_FROM:
             # The feed replays 2023 puzzles under 2026 dates: not new, not ours.
             print(f"skip {ymd}: rerun {puzzle['id']} (feed replays old puzzles)")
-            skipped += 1
-        else:
-            try:
-                fetch_day(ymd)
-                fetched += 1
-            except puzzle_integrity.RefusedWrite as err:
-                print(f"skip {ymd}: {_refusal_line(err)}")
-                missing += 1
-        time.sleep(1)
-    reindex_changed()
-    print(f"backfill done: {fetched} fetched, {skipped} skipped, {missing} unavailable")
+            return False
+        file_puzzle(puzzle, ymd)
+
+    def refused(ymd, err):
+        if isinstance(err, puzzle_integrity.RefusedWrite):
+            return f"skip {ymd}: {_refusal_line(err)}"
+
+    fetch_common.walk(ymds, None, one, finish=reindex_changed, explain=refused,
+                      summary="backfill done: {fetched} fetched, {skipped} skipped, "
+                              "{missing} unavailable")
 
 
-def main(argv):
-    if not argv or argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
-    if argv[0] == "--check":
-        puzzle = parse(http_get(FEED.format(ymd=days_back(2)[1])), days_back(2)[1])
-        print(f"feed ok: No {puzzle['number']:,} by {puzzle['setter'] or 'no named setter'}, "
-              f"{len(puzzle['entries'])} entries")
-        return 0
-    if argv[0] == "--backfill":
-        backfill(days_back(int(argv[1]) if len(argv) > 1 else 30))
-        return 0
-    if argv[0] == "--sundays":
-        backfill(sundays_back(int(argv[1]) if len(argv) > 1 else 52))
-        return 0
-    # The two --extend forms walk older instead of newer, one per series. Both
-    # anchor the day before the oldest of that series we hold; for the Sunday
-    # walk sundays_back then snaps it to the Sunday before.
-    if argv[0] == "--extend":
-        n = int(argv[1]) if len(argv) > 1 else 30
-        held = oldest_held("independent")
-        backfill(days_back(n, held - timedelta(days=1) if held else None))
-        return 0
-    if argv[0] == "--extend-sundays":
-        n = int(argv[1]) if len(argv) > 1 else 26
-        held = oldest_held("indysunday")
-        backfill(sundays_back(n, held - timedelta(days=1) if held else None))
-        return 0
-    if argv[0] == "--latest":
-        puzzle = latest()
-        if not puzzle:
-            return 3
-        # No reindex here: recording one puzzle must not cost a whole-corpus pass
-        # (it ran a daily unit past its limit). The filers do not reindex; the index
-        # is untracked and rebuilt when the next unit's tree starts (ct_generated).
-        print(puzzle["id"])
-        return 0
+def extend(series, walk_back, n):
+    """`n` dates older than the oldest `series` we hold: the day before it, and
+    back from there (sundays_back snaps to the Sunday before)."""
+    held = oldest_held(series)
+    backfill(walk_back(n, held - timedelta(days=1) if held else None))
+
+
+def check():
+    ymd = days_back(2)[1]
+    puzzle = parse(http_get(FEED.format(ymd=ymd)), ymd)
+    print(f"feed ok: No {puzzle['number']:,} by {puzzle['setter'] or 'no named setter'}, "
+          f"{len(puzzle['entries'])} entries")
+
+
+def one_date(argv):
     if not re.fullmatch(r"\d{6}", argv[0]):
         raise SystemExit(f"Expected a YYMMDD date, got: {argv[0]}")
     if fetch_day(argv[0]):
         reindex_changed()
-    return 0
+
+
+def main(argv):
+    count = fetch_common.count
+    return fetch_common.command_line(
+        argv, __doc__, latest=lambda: fetch_common.report_latest(latest()), commands={
+            "--check": lambda rest: check(),
+            "--backfill": lambda rest: backfill(days_back(count(rest, 30))),
+            "--sundays": lambda rest: backfill(sundays_back(count(rest, 52))),
+            "--extend": lambda rest: extend("independent", days_back, count(rest, 30)),
+            "--extend-sundays": lambda rest: extend("indysunday", sundays_back, count(rest, 26)),
+        }, otherwise=one_date)
 
 
 if __name__ == "__main__":

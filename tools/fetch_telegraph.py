@@ -58,6 +58,7 @@ import mtime_cache
 import puzzle_paths
 import series as series_meta
 from validate_base import letters as _letters
+from fetch_common import span
 from fetch_puzzle import (duplicated_clues,
     flatten_clue,
     is_continuation,
@@ -274,12 +275,6 @@ def cp1252(text):
     control (U+0080-U+009F) where the dash or quote should be."""
     return re.sub("[\x80-\x9f]", lambda m: m.group().encode("latin-1").decode("cp1252", "replace"),
                   text)
-
-
-def span(text):
-    """"3-9" -> (3, 9), "7" -> (7, 7); 1-based, as the bucket writes them."""
-    a, _, b = str(text).partition("-")
-    return int(a), int(b or a)
 
 
 SEE = re.compile(r"^\s*see\s+(\d+)\s*(across|down|ac|dn|a|d)?\s*\.?\s*$", re.I)

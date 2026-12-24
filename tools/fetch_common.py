@@ -22,6 +22,7 @@ convert() reads a different source format.
 
 import time
 import urllib.error
+from datetime import date, timedelta
 
 import provenance
 
@@ -67,19 +68,26 @@ def report_latest(puzzle):
 # ---------- one puzzle ----------
 
 
-def save(puzzle, path, generator):
+def span(text):
+    """"3-9" -> (3, 9), "7" -> (7, 7): the 1-based cell spans Crossword Compiler
+    XML, the Observer and the Telegraph bucket write."""
+    lo, _, hi = str(text).partition("-")
+    return int(lo), int(hi or lo)
+
+
+def save(puzzle, path, generator, note=""):
     """File a fetched puzzle at `path`, carrying our annotations across from the
-    file already there, and say which it was. Returns the puzzle."""
+    file already there, and say which it was (then `note`). Returns the puzzle."""
     from fetch_puzzle import merge_annotations, read_puzzle_file, write_puzzle_file
     is_new = not path.exists()
     if not is_new:
         merge_annotations(puzzle, read_puzzle_file(path))
     write_puzzle_file(path, puzzle, generator=generator)
-    print(("fetched " if is_new else "refreshed ") + puzzle["id"])
+    print(("fetched " if is_new else "refreshed ") + puzzle["id"] + note)
     return puzzle
 
 
-# ---------- walking a run of numbers ----------
+# ---------- walking a run of numbers or dates ----------
 
 
 def numbers_in(files, series):
@@ -95,42 +103,59 @@ def older(oldest, count, floor=1):
     return range(oldest - 1, max(oldest - 1 - count, floor - 1), -1)
 
 
-def walk(numbers, held, fetch, what="backfill", finish=None, stop_statuses=()):
-    """Fetch each number in turn, skipping what `held` says is on disk and
-    reporting what fails without stopping. Returns how many arrived.
+def days_back(n, end=None, fmt="%y%m%d"):
+    """The `n` days ending at `end` (today), newest first, as date keys."""
+    end = end or date.today()
+    return [(end - timedelta(days=i)).strftime(fmt) for i in range(n)]
 
-    A paper's numbers are sequential but not gapless, so a 404 is normal. An
-    HTTP status in `stop_statuses` is not: the fetch has already backed off
-    through its own retries, so recording a gap would bake a lie into the
-    archive, and the walk stops instead. `finish` runs once at the end (the
-    Guardian and the Observer rebuild the index there), stopped or not. One
-    polite second per number actually requested.
+
+def walk(keys, held, fetch, what="backfill", finish=None, stop_statuses=(), pause=1,
+         summary=None, explain=None):
+    """Fetch each key (a puzzle number, or a feed's date) in turn, reporting what
+    fails without stopping. Returns how many arrived.
+
+    `held(key)` true means it is on disk and nothing is asked; a feed that only
+    says what a day holds once asked passes None, and its `fetch(key)` returns
+    False for one there is nothing to file from. A paper's numbers are
+    sequential but not gapless, so a 404 is normal. An HTTP status in
+    `stop_statuses` is not: the fetch has already backed off through its own
+    retries, so recording a gap would bake a lie into the archive, and the walk
+    stops instead. `finish` runs once at the end, stopped or not. `pause`
+    seconds after each key asked for, 0 where tools/http_fetch.py paces the
+    host. `explain(key, err)` may give its own line for a failure it knows, and
+    `summary` the closing line.
     """
     fetched = skipped = missing = 0
-    for num in numbers:
-        if held(num):
+    for key in keys:
+        if held and held(key):
             skipped += 1
             continue
         try:
-            fetch(num)
-            fetched += 1
+            if fetch(key) is False:
+                skipped += 1
+            else:
+                fetched += 1
         except urllib.error.HTTPError as err:
             if err.code in stop_statuses:
-                print(f"STOPPING at {num}: HTTP {err.code} after every retry — "
+                print(f"STOPPING at {key}: HTTP {err.code} after every retry — "
                       f"{fetched} fetched before it started refusing")
                 if finish:
                     finish()
                 raise
-            print(f"skip {num}: HTTP {err.code}")
+            print(f"skip {key}: HTTP {err.code}")
             missing += 1
         except Exception as err:  # one bad puzzle is reported, not the walk's end
-            print(f"skip {num}: {type(err).__name__}: {err}")
+            line = explain(key, err) if explain else None
+            print(line or f"skip {key}: {type(err).__name__}: {err}")
             missing += 1
-        time.sleep(1)
+        if pause:
+            time.sleep(pause)
     if finish:
         finish()
-    print(f"{what + ' ' if what else ''}done: {fetched} fetched, {skipped} already present, "
-          f"{missing} unavailable")
+    if summary is None:
+        summary = (what + " " if what else "") + (
+            "done: {fetched} fetched, {skipped} already present, {missing} unavailable")
+    print(summary.format(fetched=fetched, skipped=skipped, missing=missing))
     return fetched
 
 

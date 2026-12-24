@@ -75,8 +75,7 @@ import fetch_common  # the command line, save, walk and refresh the daily fetche
 from fetch_puzzle import (read_puzzle_view, http_bytes, flatten_clue, grade_model_fill,
                           print_grade, puzzle_files, puzzle_path, read_puzzle_file,
                           reindex_changed, write_puzzle_file)
-from fetch_independent import span  # same 1-based "2-7"/"7" span format
-                                     # for a different paper's crossword
+from fetch_common import span
 import provenance
 import series as series_meta
 from groups import entry_id
