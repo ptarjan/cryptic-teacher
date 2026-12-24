@@ -998,7 +998,8 @@ def corrected_puzzle(path, ann, data=DATA):
             clue["text"] = row[0]
         else:
             clue["text"] = clue_to_mend(clue_rows.get(f"{puzzle.get('id')}/{eid}"), clue.get("text") or "")
-    if isinstance(ann, dict):   # a light sent back holds the answer the apply will file for it
+    if isinstance(ann, dict) and (puzzle.get("solutions") or {}).get("reopened"):
+        # a light sent back holds the answer the apply will file for it
         import apply_solution
         apply_solution.file_reopened(puzzle, ann, apply_annotations.sent_back(path))
     return puzzle
