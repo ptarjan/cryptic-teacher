@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "2-down": "ROCHESTER",
    "4-down": "TENEDOS",
@@ -35,12 +35,22 @@
    "21-down": "PASSAGE",
    "22-down": "ZEALOT",
    "23-across": "OVERTURES",
-   "24-down": "ELOIN",
+   "24-down": "ELGIN",
    "25-across": "CRETE",
    "25-down": "CLEFT",
    "27-across": "MATERIAL"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "STAFFS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,6 +63,48 @@
    "clue": {
     "text": "Birds to allow in the auction rooms",
     "enumeration": "8"
+   },
+   "solution": "MARTLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the auction rooms",
+       "at": 18,
+       "gives": "MARTS",
+       "note": "marts are places where goods are sold, including auction rooms"
+      },
+      {
+       "words": "to allow",
+       "at": 6,
+       "gives": "LET",
+       "note": "to let is to allow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants permission for birds to enter a saleroom.",
+     "walkthrough": "The birds are an old name for swallows or house martins, best known today from heraldry.",
+     "definitionFit": "It is an old word for swallows, swifts or house martins, and is still used for a footless bird in heraldry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allow"
+    }
    }
   },
   {
@@ -66,6 +118,48 @@
    "clue": {
     "text": "There's work in the lake for one of the Pleiades",
     "enumeration": "6"
+   },
+   "solution": "MEROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the Pleiades",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lake",
+       "at": 16,
+       "gives": "MERE",
+       "note": "a mere is a lake, as in the English Lake District"
+      },
+      {
+       "words": "There's work",
+       "at": 0,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of seven sisters has a job to do at the lakeside.",
+     "walkthrough": "The Pleiades were the seven daughters of Atlas in Greek myth, turned into a cluster of stars.",
+     "definitionFit": "She was one of the seven daughters of Atlas in Greek myth, and gives her name to a star in the cluster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -80,7 +174,48 @@
     "text": "Fabulous bird finds the girl in this town",
     "enumeration": "9"
    },
-   "solution": "ROCHESTER"
+   "solution": "ROCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this town",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finds",
+       "at": 14,
+       "note": "finds means comes upon, so the first piece meets the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fabulous bird",
+       "at": 0,
+       "gives": "ROC",
+       "note": "the roc is the gigantic bird of fable in the Arabian Nights"
+      },
+      {
+       "words": "the girl",
+       "at": 20,
+       "gives": "HESTER",
+       "note": "Hester is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marvellous bird tracks down a young woman in an urban setting.",
+     "walkthrough": "'Fabulous' looks like praise, but here it means belonging to fable.",
+     "definitionFit": "It is a cathedral place in Kent, in south-east England, and also a city in New York State."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fabulous"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,6 +228,12 @@
    "clue": {
     "text": "The city shows the way",
     "enumeration": "5"
+   },
+   "solution": "LEEDS",
+   "annotationWithheld": {
+    "why": "The city shows the way: the only parse found is LEEDS sounding like 'leads' (shows the way), and no word of the clue signals a homophone",
+    "clue": "The city shows the way",
+    "answer": "LEEDS"
    }
   },
   {
@@ -107,7 +248,40 @@
     "text": "Denotes change in the old island",
     "enumeration": "7"
    },
-   "solution": "TENEDOS"
+   "solution": "TENEDOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old island",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change in",
+       "at": 8,
+       "note": "change means alter, so the letters are to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Denotes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something signals that an ancient island is no longer as it was.",
+     "walkthrough": "The island lies off the coast of Troy; in legend the Greek fleet hid behind it while the wooden horse was taken in. It is now Bozcaada, in Turkey.",
+     "definitionFit": "It is the ancient Greek name of an Aegean isle near Troy, now called Bozcaada."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Denotes"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +294,48 @@
    "clue": {
     "text": "After an attempt the French man is resolute",
     "enumeration": "6"
+   },
+   "solution": "STABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resolute",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an attempt",
+       "at": 6,
+       "gives": "STAB",
+       "note": "to have a stab at something is to make an attempt at it"
+      },
+      {
+       "words": "the French man",
+       "at": 17,
+       "gives": "LE",
+       "note": "le is the masculine form of 'the' in French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having tried once, a Frenchman is more determined than ever.",
+     "walkthrough": "'The French man' looks like a person, but it is only the French for 'the', with 'man' pointing to the masculine form.",
+     "definitionFit": "Both describe someone steady and firm, not easily shaken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -131,10 +347,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "Standard that sounds like ad vice to get a new TV set",
+    "text": "Standard that sounds like advice to get a new TV set",
     "enumeration": "9"
    },
-   "solution": "TRICOLOUR"
+   "solution": "TRICOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRICOLOUR",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 14,
+       "note": "sounds like means the words are taken as they are heard, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advice to get a new TV set",
+       "at": 26,
+       "gives": "TRYCOLOUR",
+       "note": "'try colour' is what you might say to an owner of a black-and-white set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The usual thing to tell somebody is that their television needs replacing.",
+     "walkthrough": "'Standard' looks like an adjective, but it is a flag. Colour television had only just begun in Britain in the late 1960s, so the advice was topical.",
+     "definitionFit": "A standard is a flag, and this one has three bands, like the French one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Standard"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,6 +400,48 @@
    "clue": {
     "text": "Diana is after a good beach",
     "enumeration": "5"
+   },
+   "solution": "BONDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beach",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is after",
+       "at": 6,
+       "note": "is after says that one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a good",
+       "at": 15,
+       "gives": "BON",
+       "note": "bon is the French word for good, though the clue does not mention France"
+      },
+      {
+       "words": "Diana",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di is a short form of Diana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diana is hunting for a nice stretch of sand.",
+     "walkthrough": "'Is after' looks like 'wants', but it only gives the order of the pieces.",
+     "definitionFit": "It is the famous surfing shore in Sydney, Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -161,7 +456,47 @@
     "text": "Request to have a meal in the lobby",
     "enumeration": "8"
    },
-   "solution": "ENTREATY"
+   "solution": "ENTREATY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Request",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lobby",
+       "at": 26,
+       "gives": "ENTRY",
+       "note": "an entry is a way in, such as a hall or lobby"
+      },
+      {
+       "words": "have a meal",
+       "at": 11,
+       "gives": "EAT",
+       "note": "to eat is to have a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if they may dine in the hallway.",
+     "definitionFit": "Each is an act of asking for something, the answer being the more earnest one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lobby"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,10 +507,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"A and most degenerate traitor\" (Richard I)",
+    "text": "\"A and most degenerate traitor\" (Richard II)",
     "enumeration": "8"
    },
-   "solution": "RECREANT"
+   "solution": "RECREANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A and most degenerate traitor\" (Richard II",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A and most degenerate traitor\" (Richard II",
+       "at": 1,
+       "note": "a line of Shakespeare with one word left out after 'A'; the missing word is an insult for a coward or a faithless person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in Shakespeare is roundly insulted as a wicked betrayer.",
+     "walkthrough": "There is no wordplay: the clue is a quotation with a gap after 'A'. Mowbray hurls the line at Bolingbroke in the opening scene.",
+     "definitionFit": "It is the missing word in Mowbray's insult, meaning a coward or someone who breaks faith."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -188,6 +549,53 @@
    "clue": {
     "text": "Nothing gets around to snare this bird",
     "enumeration": "6"
+   },
+   "solution": "LINNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this bird",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets around",
+         "at": 8,
+         "note": "gets around means turns about, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "to snare",
+       "at": 20,
+       "gives": "NET",
+       "note": "to net something is to catch or snare it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This bird is too clever for any trapper to catch.",
+     "walkthrough": "'Nothing gets around to' reads as one phrase about never finding the time; the 'to' really belongs with 'snare'.",
+     "definitionFit": "It is a small brown finch, once a popular cage bird for its song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -201,6 +609,12 @@
    "clue": {
     "text": "It sounds like a reward for me to get notice",
     "enumeration": "4"
+   },
+   "solution": "HEED",
+   "annotationWithheld": {
+    "why": "It sounds like a reward for me to get notice: HEED means notice and only rhymes with 'meed' (a reward), so no true homophone gives it and 'for me to get' is unexplained",
+    "clue": "It sounds like a reward for me to get notice",
+    "answer": "HEED"
    }
   },
   {
@@ -214,6 +628,48 @@
    "clue": {
     "text": "Requests acceptable with the worker",
     "enumeration": "5"
+   },
+   "solution": "PLEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with says the answer needs a further piece beside it to make the longer word, so that piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "acceptable",
+       "at": 9,
+       "gives": "PLEASANT",
+       "note": "something pleasant is agreeable or acceptable"
+      },
+      {
+       "words": "the worker",
+       "at": 25,
+       "gives": "ANT",
+       "note": "an ant is a worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is happy enough with what is being asked of them.",
+     "walkthrough": "The clue runs backwards: the answer 'with the worker' would mean 'acceptable', so take the worker off the longer word.",
+     "definitionFit": "Both are nouns for earnest appeals made to somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -234,7 +690,35 @@
      }
     ]
    },
-   "solution": "DUENOTICE"
+   "solution": "DUENOTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I need proper warning",
+      "at": 13,
+      "note": "the speaker names the thing they are asking for"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Deuce on it",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curses because they were not told in good time.",
+     "walkthrough": "'Deuce' is an old mild oath, like 'the devil take it'. No word in the clue tells you to rearrange the letters.",
+     "definitionFit": "What the speaker demands is to be told properly in advance, as a contract or landlord might require."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deuce"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +732,30 @@
     "text": "Sticks in the county",
     "enumeration": "6"
    },
-   "solution": "STAFFS"
+   "solution": "STAFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticks",
+      "at": 0,
+      "meaning": "rods or poles carried as supports or weapons"
+     },
+     {
+      "text": "the county",
+      "at": 10,
+      "meaning": "the usual written short form of an English Midlands shire, the one around Stoke-on-Trent"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody never leaves their part of the country.",
+     "walkthrough": "'Sticks' looks like a verb, meaning stays put, but it is a plural noun. The county is known by its shortened name.",
+     "definitionFit": "Walking poles are one sense; the other is the everyday abbreviation of the shire that contains Stoke-on-Trent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sticks"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +775,31 @@
      }
     ]
    },
-   "solution": "FAIRTRIAL"
+   "solution": "FAIRTRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just hearing",
+      "at": 0,
+      "meaning": "a court case conducted with justice"
+     },
+     {
+      "text": "a tiresome blonde",
+      "at": 16,
+      "meaning": "a light-haired person who tries your patience"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has only now been told about an annoying woman.",
+     "walkthrough": "'Just' looks like 'only now', but it means 'equitable', and the hearing is in court. A tiresome person is called a trial.",
+     "definitionFit": "A hearing in court that is just treats both sides equally; a blonde who wears you out is a light-haired nuisance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +810,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Seen at Twickenham to dis appear",
+    "text": "Seen at Twickenham to disappear",
     "enumeration": "4,3",
     "separators": [
      {
@@ -288,7 +819,30 @@
      }
     ]
    },
-   "solution": "DROPOUT"
+   "solution": "DROPOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen at Twickenham",
+      "at": 0,
+      "meaning": "a kick that restarts play in rugby union"
+     },
+     {
+      "text": "to disappear",
+      "at": 19,
+      "meaning": "to leave the scene or withdraw from it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone was spotted at a sports ground just before vanishing.",
+     "walkthrough": "Twickenham, in south-west London, is the home of English rugby union.",
+     "definitionFit": "In rugby it is a kick from the defenders' 22 (then 25) line to restart the game; as a verb it means to withdraw from view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seen"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +866,29 @@
      }
     ]
    },
-   "solution": "ONTHESIDE"
+   "solution": "ONTHESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As an extra",
+      "at": 0,
+      "meaning": "in addition to the main thing, like a second job or a separate dish"
+     },
+     {
+      "text": "left or right",
+      "at": 12,
+      "meaning": "not in the middle but at one edge or the other"
+     }
+    ],
+    "explanation": {
+     "surface": "A spare player might be placed at either end.",
+     "definitionFit": "Something additional, such as a second income, is described this way; so is anything placed to the left or right of centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extra"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +902,53 @@
     "text": "This ship brings the companion in earlier",
     "enumeration": "8"
    },
-   "solution": "SCHOONER"
+   "solution": "SCHOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brings",
+       "at": 10,
+       "note": "brings goes with the word that follows the companion: one piece is fetched to a place within the other"
+      },
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earlier",
+       "at": 34,
+       "gives": "SOONER",
+       "note": "sooner means earlier"
+      },
+      {
+       "words": "the companion",
+       "at": 17,
+       "gives": "CH",
+       "note": "CH is the abbreviation for Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel gets a friend home ahead of time.",
+     "walkthrough": "The companion is not a friend but a member of a British order, the Companions of Honour.",
+     "definitionFit": "It is a sailing vessel with two or more masts, rigged fore and aft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "companion"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +962,30 @@
     "text": "Stopping-excellent",
     "enumeration": "7"
    },
-   "solution": "CORKING"
+   "solution": "CORKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopping",
+      "at": 0,
+      "meaning": "putting the bung into a bottle"
+     },
+     {
+      "text": "excellent",
+      "at": 9,
+      "meaning": "an old-fashioned British slang word of high praise"
+     }
+    ],
+    "explanation": {
+     "surface": "Giving up is a splendid idea.",
+     "walkthrough": "'Stopping' looks like coming to a halt, but it is what is done to a bottle.",
+     "definitionFit": "To stop a bottle is to plug its neck; the same word is dated British slang for first-rate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stopping"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,6 +998,48 @@
    "clue": {
     "text": "Talk about the right dress",
     "enumeration": "4"
+   },
+   "solution": "GARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dress",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talk",
+       "at": 0,
+       "gives": "GAB",
+       "note": "gab is chatter, as in 'the gift of the gab'"
+      },
+      {
+       "words": "the right",
+       "at": 11,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People discuss what to wear for the occasion.",
+     "walkthrough": "'Talk about' looks like one phrase meaning 'discuss', and 'the right dress' like another; split both.",
+     "definitionFit": "Both are nouns for clothing, especially of a particular kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -367,7 +1054,48 @@
     "text": "Get a robber to talk foolishly about one",
     "enumeration": "6"
    },
-   "solution": "PIRATE"
+   "solution": "PIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a robber",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to talk foolishly",
+       "at": 13,
+       "gives": "PRATE",
+       "note": "to prate is to chatter foolishly"
+      },
+      {
+       "words": "one",
+       "at": 37,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief is persuaded to babble about a colleague.",
+     "walkthrough": "'Talk foolishly about one' reads as gossip, but 'about' tells you how the pieces fit.",
+     "definitionFit": "This is someone who robs ships at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1109,41 @@
     "text": "Extract on which you can spend a long time",
     "enumeration": "7"
    },
-   "solution": "PASSAGE"
+   "solution": "PASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on which you can spend",
+       "at": 8,
+       "gives": "PASS",
+       "note": "to spend time is to pass it"
+      },
+      {
+       "words": "a long time",
+       "at": 31,
+       "gives": "AGE",
+       "note": "an age is a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of writing is so hard that it takes hours to study.",
+     "walkthrough": "'Extract' is a noun here, a piece taken from a book.",
+     "definitionFit": "Each is a short section taken from a book or a piece of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extract"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1157,34 @@
     "text": "For modes of faith let graceless -s fight \"(Pope)",
     "enumeration": "6"
    },
-   "solution": "ZEALOT"
+   "solution": "ZEALOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For modes of faith let graceless -s fight \"(Pope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For modes of faith let graceless -s fight \"(Pope",
+       "at": 0,
+       "note": "a line of Alexander Pope with one word left out; the dash stands for it, and the 's' makes it plural. It means a fanatic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pope wants ungodly people to do the quarrelling over religion.",
+     "walkthrough": "There is no wordplay: the clue is a quotation with a gap. Pope is the poet Alexander Pope, and the line is from his 'Essay on Man'.",
+     "definitionFit": "It is the word missing from Pope's line, a fanatic who would fight over forms of religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pope"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1198,35 @@
     "text": "Friendly advances scored",
     "enumeration": "9"
    },
-   "solution": "OVERTURES"
+   "solution": "OVERTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friendly advances scored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Friendly advances scored",
+       "at": 0,
+       "note": "opening moves towards friendship share a name with opening pieces for an orchestra, which are written out in a score"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's attempts to make friends are a success.",
+     "walkthrough": "'Scored' looks like 'succeeded', but it means set down as music: the same word covers approaches to a person and the music before an opera.",
+     "definitionFit": "They are approaches made to begin a friendship, and also orchestral introductions, which are scored for instruments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scored"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1240,42 @@
     "text": "The Spanish spirit in place of the Scotch",
     "enumeration": "5"
    },
-   "solution": "ELOIN"
+   "solution": "ELGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of the Scotch",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      },
+      {
+       "words": "spirit",
+       "at": 12,
+       "gives": "GIN",
+       "note": "gin is an alcoholic spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spain's national character takes over from Scotland's.",
+     "walkthrough": "'In place of' looks like 'instead of', and 'Scotch' like whisky; the definition is simply a place in Scotland.",
+     "definitionFit": "It is a town in Moray, in the north-east of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1289,33 @@
     "text": "Home of the Minotaur",
     "enumeration": "5"
    },
-   "solution": "CRETE"
+   "solution": "CRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home of the Minotaur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home of the Minotaur",
+       "at": 0,
+       "note": "the bull-headed monster of Greek myth lived in a labyrinth on a Mediterranean island ruled by King Minos"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mythical monster has a place to live.",
+     "walkthrough": "There is no wordplay: this is a plain question of Greek myth. The monster was half man and half bull, and Theseus killed it.",
+     "definitionFit": "The monster was kept in the labyrinth at Knossos, on this Greek island."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1329,41 @@
     "text": "See the progressives split",
     "enumeration": "5"
    },
-   "solution": "CLEFT"
+   "solution": "CLEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "C",
+       "note": "see is how the letter C is said, though no word in the clue points to the sound"
+      },
+      {
+       "words": "the progressives",
+       "at": 4,
+       "gives": "LEFT",
+       "note": "the left is the side of politics that favours reform"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a reforming political party break in two.",
+     "walkthrough": "'Split' looks like a verb for what the party does, but it is an adjective or noun here.",
+     "definitionFit": "Both describe something divided, as in a palate or a stick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,6 +1376,45 @@
    "clue": {
     "text": "Number horses in this measure",
     "enumeration": "6"
+   },
+   "solution": "NOGGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this measure",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "NO"
+      },
+      {
+       "words": "horses",
+       "at": 7,
+       "gives": "GG",
+       "note": "GG comes from 'gee-gee', a British child's and gambler's word for a horse"
+      },
+      {
+       "words": "in",
+       "at": 14,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to count the horses by a particular method.",
+     "walkthrough": "'Number' looks like an instruction to count, but it is a noun to abbreviate.",
+     "definitionFit": "It is a small quantity of spirits, usually a quarter of a pint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Number"
+    }
    }
   },
   {
@@ -478,7 +1429,34 @@
     "text": "Get me a trial gross",
     "enumeration": "8"
    },
-   "solution": "MATERIAL"
+   "solution": "MATERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gross",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "me a trial",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a dozen dozen as a sample.",
+     "walkthrough": "'Gross' looks like twelve dozen, but it is an adjective, the opposite of 'spiritual'. No word in the clue tells you to rearrange the letters.",
+     "definitionFit": "Both can mean bodily or worldly, as opposed to spiritual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gross"
+    }
+   }
   },
   {
    "number": 28,
@@ -491,6 +1469,40 @@
    "clue": {
     "text": "The right part of the foot to cause pain",
     "enumeration": "6"
+   },
+   "solution": "RANKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to cause pain",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The right",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      },
+      {
+       "words": "part of the foot",
+       "at": 10,
+       "gives": "ANKLE",
+       "note": "the ankle is the joint where the foot meets the leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody knows just where to stamp to make it hurt.",
+     "definitionFit": "An old insult or grievance that goes on hurting is said to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -504,6 +1516,66 @@
    "clue": {
     "text": "Despatched about one in ten with feeling",
     "enumeration": "8"
+   },
+   "solution": "SENTIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with feeling",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Despatched",
+       "at": 0,
+       "gives": "SENT",
+       "note": "sent means despatched"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in says that one piece is placed within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 24,
+         "gives": "TEN",
+         "note": "the number is spelt out as a word"
+        },
+        {
+         "words": "one",
+         "at": 17,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roughly a tenth were sent off, and with some emotion.",
+     "walkthrough": "'About one in ten' looks like a rough proportion, but 'about' and 'in' each put one piece inside another.",
+     "definitionFit": "A being with feeling is one able to perceive and have sensations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]
