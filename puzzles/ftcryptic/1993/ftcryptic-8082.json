@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "TOPTABLE",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "FLIGHT",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "LIKE",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "INTEREST",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "GRANNY",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,69 @@
    "clue": {
     "text": "Out east their other newspaper is saving money",
     "enumeration": "6"
+   },
+   "solution": "THRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saving money",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "other",
+         "at": 15,
+         "note": "other means different, so the letters are to be put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Out",
+           "at": 0,
+           "note": "out tells you that something is to be taken away and left behind"
+          }
+         ],
+         "parts": [
+          {
+           "words": "their",
+           "at": 9
+          },
+          {
+           "words": "east",
+           "at": 4,
+           "gives": "E",
+           "note": "E is the compass abbreviation for east"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "newspaper",
+       "at": 21,
+       "gives": "FT",
+       "note": "FT is the Financial Times, the paper this puzzle appeared in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival newspaper in the Orient is cutting its costs.",
+     "walkthrough": "'Out east' reads as 'in the Orient', but 'out' is an instruction and 'east' is what it applies to.",
+     "definitionFit": "Someone careful with cash, who spends little and puts the rest by, practises this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Out"
+    }
    }
   },
   {
@@ -48,6 +144,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOPTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where social climbers like to dine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where social climbers like to dine",
+       "at": 0,
+       "note": "climbers want to get as high as they can, and at a formal dinner the most important guests sit together in one place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious people pick out a fashionable restaurant.",
+     "walkthrough": "It suggests a smart restaurant; think of the seating at a wedding or banquet, where the guests of honour sit apart.",
+     "definitionFit": "The guests of honour sit there at a formal meal, so people keen to rise in society want a seat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "climbers"
+    }
    }
   },
   {
@@ -61,6 +186,48 @@
    "clue": {
     "text": "Plunders the pouch the soldiers are holding",
     "enumeration": "8"
+   },
+   "solution": "RANSACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plunders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are holding",
+       "at": 32,
+       "note": "to hold something is to have it in one's grip, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the soldiers",
+       "at": 19,
+       "gives": "RANKS",
+       "note": "the ranks are the ordinary soldiers of an army"
+      },
+      {
+       "words": "the pouch",
+       "at": 9,
+       "gives": "SAC",
+       "note": "a sac is a pouch in an animal or plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raids a bag that troops are carrying.",
+     "walkthrough": "The pouch is the biological sort, in an animal or plant, not the kind a soldier carries.",
+     "definitionFit": "To go through a place stealing whatever can be found is to plunder it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pouch"
+    }
    }
   },
   {
@@ -74,6 +241,31 @@
    "clue": {
     "text": "Steps up to spin the ball",
     "enumeration": "6"
+   },
+   "solution": "FLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steps up",
+      "at": 0,
+      "meaning": "a set of stairs from one floor to the next"
+     },
+     {
+      "text": "to spin the ball",
+      "at": 9,
+      "meaning": "in cricket, a slow bowler does this by tossing the ball up in a high, deceptive arc"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer comes forward to bowl some slow deliveries.",
+     "walkthrough": "'Steps up' looks like a verb, meaning comes forward; read 'steps' as a noun.",
+     "definitionFit": "A staircase is a run of steps going up, and a cricket spin bowler gives the ball a teasing arc."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Steps"
+    }
    }
   },
   {
@@ -87,6 +279,54 @@
    "clue": {
     "text": "Transport for bachelor feeling queasy the morning after",
     "enumeration": "8"
+   },
+   "solution": "BROUGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 50,
+       "note": "after puts the next piece behind what has come before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bachelor",
+       "at": 14,
+       "gives": "B",
+       "note": "B is the abbreviation for bachelor, as in the degree BA"
+      },
+      {
+       "words": "feeling queasy",
+       "at": 23,
+       "gives": "ROUGH",
+       "note": "to feel rough is to feel ill, often from drink"
+      },
+      {
+       "words": "the morning",
+       "at": 38,
+       "gives": "AM",
+       "note": "AM (ante meridiem) is the time before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungover single man needs a lift home the day after a party.",
+     "walkthrough": "'The morning after' reads as one phrase for a hangover; here 'after' only tells you the order.",
+     "definitionFit": "It was a light, closed, horse-drawn carriage of the nineteenth century, named after Lord Brougham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -100,6 +340,51 @@
    "clue": {
     "text": "Cycle up a hill",
     "enumeration": "4"
+   },
+   "solution": "ROTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cycle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down entry, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 9
+        },
+        {
+         "words": "hill",
+         "at": 11,
+         "gives": "TOR",
+         "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone faces a hard ride on a bicycle.",
+     "walkthrough": "'Cycle' is not a bicycle ride but a noun: something that comes round again in turn.",
+     "definitionFit": "A list of duties that go round a group in turn is a repeating cycle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cycle"
+    }
    }
   },
   {
@@ -113,6 +398,57 @@
    "clue": {
     "text": "International body throw out the yen as not up to standard",
     "enumeration": "8"
+   },
+   "solution": "UNWORTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not up to standard",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "International body",
+       "at": 0,
+       "gives": "UN",
+       "note": "the UN is the United Nations"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 25,
+         "note": "out can mean dislocated or wrong, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "throw",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "the yen",
+       "at": 29,
+       "gives": "Y",
+       "note": "Y is an abbreviation for yen, the Japanese currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A global organisation rejects Japan's money as too weak.",
+     "walkthrough": "'Throw out' reads as one verb, meaning reject; take the two words separately.",
+     "definitionFit": "Something that falls short of what is required does not deserve approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throw"
+    }
    }
   },
   {
@@ -126,6 +462,45 @@
    "clue": {
     "text": "Catch hold of a hot pipe",
     "enumeration": "6"
+   },
+   "solution": "HOOKAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pipe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Catch hold of",
+       "at": 0,
+       "gives": "HOOK",
+       "note": "to hook something is to catch it, as an angler does a fish"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "hot",
+       "at": 16,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to burn a hand on the plumbing.",
+     "walkthrough": "The pipe is for smoking, not for plumbing.",
+     "definitionFit": "It is an oriental smoking device that draws the tobacco smoke through water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pipe"
+    }
    }
   },
   {
@@ -139,6 +514,40 @@
    "clue": {
     "text": "Another damned craze!",
     "enumeration": "6"
+   },
+   "solution": "MADDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craze",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Another",
+       "at": 0,
+       "note": "another means a different one, so the letters make a different word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "damned",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fed up with yet another silly fashion.",
+     "walkthrough": "'Craze' looks like a noun, a passing fashion; it is a verb here.",
+     "definitionFit": "As a verb, to craze someone is to drive them insane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craze"
+    }
    }
   },
   {
@@ -152,6 +561,71 @@
    "clue": {
     "text": "Authority on Irish currency holding one day's turnover",
     "enumeration": "6"
+   },
+   "solution": "PUNDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authority on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 28,
+       "note": "holding means having something in its grasp, so one piece is kept within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irish currency",
+       "at": 13,
+       "gives": "PUNT",
+       "note": "the punt was the Irish pound, replaced by the euro in 2002"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turnover",
+         "at": 46,
+         "note": "turnover suggests being flipped round, so what it goes with is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 36,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "day's",
+           "at": 40,
+           "gives": "D",
+           "note": "D is the abbreviation for day"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial expert keeps the takings of a single day in Irish pounds.",
+     "walkthrough": "'Turnover' looks like a business's takings, but it is to be read as 'turned over'.",
+     "definitionFit": "A person who is called on to give expert opinions in a field, often on television."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    }
    }
   },
   {
@@ -165,6 +639,40 @@
    "clue": {
     "text": "Awkward step down to the fish tank",
     "enumeration": "8"
+   },
+   "solution": "STEWPOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fish tank",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Awkward",
+       "at": 0,
+       "note": "awkward means clumsy or ungainly, so the letters are put out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step down",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a tricky descent to reach the aquarium.",
+     "walkthrough": "The tank is not an aquarium: it is the kind of pool that monasteries and manor houses kept to supply their kitchens.",
+     "definitionFit": "Fish were kept alive in such a pool until they were needed for the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tank"
+    }
    }
   },
   {
@@ -178,6 +686,42 @@
    "clue": {
     "text": "Muffle second lepidopterist",
     "enumeration": "7"
+   },
+   "solution": "SMOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muffle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 7,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "lepidopterist",
+       "at": 14,
+       "gives": "MOTHER",
+       "note": "a lepidopterist studies butterflies and moths, so could be called a 'moth-er'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One butterfly collector is being kept quiet.",
+     "walkthrough": "The 'lepidopterist' is a pun: the word looks like a parent, but is to be read as a person who deals with moths.",
+     "definitionFit": "To cover something so that its sound or air is cut off, as with a cushion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lepidopterist"
+    }
    }
   },
   {
@@ -191,6 +735,40 @@
    "clue": {
     "text": "Hate a man to become an object of loathing",
     "enumeration": "8"
+   },
+   "solution": "ANATHEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an object of loathing",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 11,
+       "note": "to become is to turn into something else, so the letters change into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hate a man",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Despising some fellow turns you into a hated figure yourself.",
+     "walkthrough": "The words being rearranged carry much the same feeling as the definition, which makes the clue hang together.",
+     "definitionFit": "The word once meant a thing cursed by the Church, and now means anything utterly detested."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
    }
   },
   {
@@ -204,6 +782,60 @@
    "clue": {
     "text": "Able in a period of retirement to be mysterious",
     "enumeration": "6"
+   },
+   "solution": "ARCANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mysterious",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "of retirement",
+         "at": 17,
+         "note": "to retire is to go back or withdraw, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a period",
+         "at": 8,
+         "gives": "ERA",
+         "note": "an era is a long period of history"
+        }
+       ]
+      },
+      {
+       "words": "Able",
+       "at": 0,
+       "gives": "CAN",
+       "note": "someone who is able to do a thing can do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A capable person turns enigmatic after giving up work.",
+     "walkthrough": "'A period of retirement' looks like the years after work; retiring here is going back.",
+     "definitionFit": "Both describe something secret, understood by only a few."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -217,6 +849,45 @@
    "clue": {
     "text": "Leave a student to get frozen",
     "enumeration": "7"
+   },
+   "solution": "CONGEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get frozen",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "CONGE",
+       "note": "a congé is a formal leave-taking or permission to depart, from French"
+      },
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "student",
+       "at": 8,
+       "gives": "L",
+       "note": "L stands for learner, as on the plates of British learner drivers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody abandons a young scholar out in the bitter cold.",
+     "walkthrough": "'Leave' looks like a verb, meaning abandon; it is a noun, a formal farewell or permission to go.",
+     "definitionFit": "To pass from liquid to solid through cold is the word's original sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
    }
   },
   {
@@ -230,6 +901,29 @@
    "clue": {
     "text": "Enjoy the same thing",
     "enumeration": "4"
+   },
+   "solution": "LIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enjoy",
+      "at": 0,
+      "meaning": "to take pleasure in something or be fond of it"
+     },
+     {
+      "text": "the same thing",
+      "at": 6,
+      "meaning": "something of an equal kind, as in 'I never saw the ___'"
+     }
+    ],
+    "explanation": {
+     "surface": "Two people share a single taste.",
+     "walkthrough": "It reads as one phrase about shared tastes; divide it after 'Enjoy' and each part gives the word.",
+     "definitionFit": "To be fond of something is to enjoy it, and as a noun the word means an equal or a match."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -243,6 +937,39 @@
    "clue": {
     "text": "Wasting a prize",
     "enumeration": "7"
+   },
+   "solution": "ATROPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "prize",
+       "at": 10,
+       "gives": "TROPHY",
+       "note": "a trophy is a cup or similar award given to a winner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is squandering an award they have won.",
+     "walkthrough": "'Wasting' looks like a verb meaning squandering; here it is a noun, the medical sense.",
+     "definitionFit": "It is the medical term for a muscle or organ shrinking away through lack of use or nourishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wasting"
+    }
    }
   },
   {
@@ -256,6 +983,29 @@
    "clue": {
     "text": "Profit from hobby",
     "enumeration": "8"
+   },
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profit",
+      "at": 0,
+      "meaning": "the money earned by lending or saving a sum"
+     },
+     {
+      "text": "hobby",
+      "at": 12,
+      "meaning": "a pastime that somebody follows for pleasure"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody makes money out of a favourite pastime.",
+     "walkthrough": "It reads as making a pastime pay; divide it at 'from' and each side gives the word.",
+     "definitionFit": "Savings earn it as a return, and a pastime that holds your attention is one too."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -269,6 +1019,41 @@
    "clue": {
     "text": "Biased towards a soft operator",
     "enumeration": "8"
+   },
+   "solution": "PARTISAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biased towards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 17,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "operator",
+       "at": 22,
+       "gives": "ARTISAN",
+       "note": "an artisan is a skilled manual worker, one who operates tools"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody favours a smooth and gentle dealer.",
+     "walkthrough": "'Soft operator' brings to mind a 'smooth operator', a charming schemer; the two words are separate pieces.",
+     "definitionFit": "Someone who strongly favours one side or cause does not judge fairly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operator"
+    }
    }
   },
   {
@@ -282,6 +1067,47 @@
    "clue": {
     "text": "The party orders the time for the apocalypse",
     "enumeration": "8"
+   },
+   "solution": "DOOMSDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the apocalypse",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The party",
+       "at": 0,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "orders",
+       "at": 10,
+       "gives": "OMS",
+       "note": "OM is the Order of Merit, a British honour, so more than one gives OMS"
+      },
+      {
+       "words": "the time",
+       "at": 17,
+       "gives": "DAY",
+       "note": "a day is a stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Political leaders fix the hour at which the world will end.",
+     "walkthrough": "'Orders' looks like a verb, meaning commands; it is a plural noun, the honours.",
+     "definitionFit": "Both name the end of the world, when the Last Judgement is to come."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
    }
   },
   {
@@ -295,6 +1121,57 @@
    "clue": {
     "text": "Rail against hiving off English as a central element",
     "enumeration": "7"
+   },
+   "solution": "INVEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rail against",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "as a central element",
+       "at": 32,
+       "note": "a central element sits in the middle, so one piece goes at the heart of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 20,
+         "note": "off can mean gone bad or not right, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hiving",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 24,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Protest at a plan to split English from the core of the syllabus.",
+     "walkthrough": "'Hiving off' is a phrase for separating part of an organisation; here its two words do different jobs.",
+     "definitionFit": "To speak or write with bitter hostility about something, the verb sense of 'rail'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rail"
+    }
    }
   },
   {
@@ -306,8 +1183,51 @@
    },
    "length": 4,
    "clue": {
-    "text": "Freeze, it's ' said, at a party outside these days",
+    "text": "Freeze, it's said, at a party outside these days",
     "enumeration": "4"
+   },
+   "solution": "DADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Freeze, it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 30,
+       "note": "outside puts one piece on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a party",
+       "at": 22,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      },
+      {
+       "words": "these days",
+       "at": 38,
+       "gives": "AD",
+       "note": "AD (anno Domini) marks the present era, the years since Christ"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests outdoors at a modern party complain of the cold.",
+     "walkthrough": "The definition has a sound joke of its own: say 'freeze' and you also say 'frieze', a decorative band on a wall.",
+     "definitionFit": "Said aloud, 'freeze' is 'frieze', a decorated band along a wall, which is what this is on the lower part."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Freeze"
+    }
    }
   },
   {
@@ -321,6 +1241,58 @@
    "clue": {
     "text": "Habitual user did badly in the play",
     "enumeration": "6"
+   },
+   "solution": "ADDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitual user",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the play",
+       "at": 27,
+       "gives": "ACT",
+       "note": "an act is a main division of a play"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 18,
+         "note": "badly means poorly done, so the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "did",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regular drug taker gave a poor performance on stage.",
+     "walkthrough": "'Did badly' reads as a poor performance, but it is a word followed by an instruction to disturb it.",
+     "definitionFit": "It is a person who cannot stop taking a drug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
    }
   },
   {
@@ -334,6 +1306,48 @@
    "clue": {
     "text": "Go to law about shoddy work on the sculpture…",
     "enumeration": "6"
+   },
+   "solution": "STATUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sculpture…",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go to law",
+       "at": 0,
+       "gives": "SUE",
+       "note": "to sue is to take someone to court"
+      },
+      {
+       "words": "shoddy work",
+       "at": 16,
+       "gives": "TAT",
+       "note": "tat is a British word for tasteless, badly made goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhappy patron takes a careless carver to court.",
+     "walkthrough": "'About' looks like 'concerning', the reason for the lawsuit; it means 'around'.",
+     "definitionFit": "It is a figure carved in stone or cast in metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -347,6 +1361,41 @@
    "clue": {
     "text": "… and the rest of the girl artist",
     "enumeration": "6"
+   },
+   "solution": "ETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and the rest",
+       "at": 2,
+       "gives": "ETC",
+       "note": "etc, short for et cetera, means 'and the other things'"
+      },
+      {
+       "words": "the girl",
+       "at": 18,
+       "gives": "HER",
+       "note": "her means belonging to the girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remainder of a female painter's body goes the way of the statue.",
+     "walkthrough": "The dots only carry the surface on from the clue before; the wordplay stands alone.",
+     "definitionFit": "This artist makes prints from designs bitten into a metal plate with acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -360,6 +1409,58 @@
    "clue": {
     "text": "Hesitate over their five hundred lead",
     "enumeration": "6"
+   },
+   "solution": "DITHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hesitate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lead",
+       "at": 33,
+       "note": "to lead is to go in front, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "five hundred",
+       "at": 20,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 9,
+         "note": "over can mean upset or knocked over, so the letters are tumbled about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rivals are unsure what to do about a team's lead of 500.",
+     "walkthrough": "'Hesitate over' runs together as a phrase, but the definition stops at its first word.",
+     "definitionFit": "To be unable to make up one's mind and keep wavering between choices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -373,6 +1474,58 @@
    "clue": {
     "text": "The real truth edited out, monsieur, in \"Le Figaro\" perhaps",
     "enumeration": "8"
+   },
+   "solution": "FACTOTUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Le Figaro\" perhaps",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The real truth",
+       "at": 0,
+       "gives": "FACT",
+       "note": "a fact is something known to be true"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "edited",
+         "at": 15,
+         "note": "edited means revised, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "monsieur",
+       "at": 27,
+       "gives": "M",
+       "note": "M is the French abbreviation for monsieur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French newspaper has cut the facts from its report.",
+     "walkthrough": "'Le Figaro' looks like the Paris newspaper; it is the barber, who sings 'Largo al factotum' in Rossini's 'The Barber of Seville'.",
+     "definitionFit": "Figaro the barber boasts in his famous aria of being the man who does every job in the city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Figaro"
+    }
    }
   },
   {
@@ -386,6 +1539,41 @@
    "clue": {
     "text": "The flowering of the satirist's work",
     "enumeration": "4"
+   },
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flowering",
+      "at": 0,
+      "note": "the clue uses this loosely as a noun, for a thing that flowers"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "of means belonging to, so the answer is a part of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the satirist's work",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comic writer's talent comes into full bloom.",
+     "walkthrough": "'Flowering' suggests a talent reaching its peak; take it literally, as something in a garden.",
+     "definitionFit": "It is a garden plant with showy blooms, often purple or yellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flowering"
+    }
    }
   },
   {
@@ -405,6 +1593,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHEORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as an idea",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone who is at home is in"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 30,
+         "note": "out can mean dislocated or wrong, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he",
+         "at": 8
+        },
+        {
+         "words": "nothing",
+         "at": 15,
+         "gives": "O",
+         "note": "O looks like a zero, so it stands for nothing"
+        },
+        {
+         "words": "try",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored man in the house cannot find anything to experiment with.",
+     "walkthrough": "'Try out' reads as one verb, meaning test; separate the two words, as each has its own job.",
+     "definitionFit": "Something that works only as an idea works on paper, not necessarily in practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -418,6 +1661,58 @@
    "clue": {
     "text": "Gradually brought in to turn heads after a quiet start",
     "enumeration": "6"
+   },
+   "solution": "PHASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gradually brought in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 35,
+       "note": "after tells you which piece comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 43,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet or soft"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 24,
+         "note": "to turn is to change or twist round, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heads",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newcomer begins modestly but is soon attracting admiring looks.",
+     "walkthrough": "'Turn heads' reads as attracting admiring looks, but it is an instruction followed by the word it works on.",
+     "definitionFit": "A change made in stages, not all at once, is introduced this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -431,6 +1726,55 @@
    "clue": {
     "text": "Article on constructing non-British batteries",
     "enumeration": "8"
+   },
+   "solution": "TREATISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constructing",
+       "at": 11,
+       "note": "constructing means building, so the letters are assembled into something new"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "non",
+         "at": 24,
+         "note": "non means not, so something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "batteries",
+         "at": 36
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine piece explains how to make foreign power cells.",
+     "walkthrough": "'Non-British' looks like 'foreign', but it is telling you what the batteries must do without.",
+     "definitionFit": "It is a formal written work dealing with one subject at length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "non-British"
+    }
    }
   },
   {
@@ -444,6 +1788,31 @@
    "clue": {
     "text": "Not, we hear, for the older woman",
     "enumeration": "6"
+   },
+   "solution": "GRANNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, we hear",
+      "at": 0,
+      "meaning": "said aloud, 'not' is also 'knot', and this is a kind of knot: a reef knot tied wrongly, so that it slips"
+     },
+     {
+      "text": "the older woman",
+      "at": 18,
+      "meaning": "an affectionate family name for a parent's mother"
+     }
+    ],
+    "explanation": {
+     "surface": "Rumour has it that something is unsuitable for a lady of advanced years.",
+     "walkthrough": "'We hear' belongs to the first definition alone: it turns 'not' into 'knot'.",
+     "definitionFit": "One is a type of knot, heard in 'not'; the other is a family's name for a grandmother."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Not"
+    }
    }
   }
  ]
