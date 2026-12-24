@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "CRATER",
+   "2-down": "ADDUCE",
+   "3-down": "SENATE",
+   "4-down": "ALLPRESENT",
+   "5-across": "VENEER",
+   "6-down": "EGGSALAD",
+   "7-down": "ELECTRIC",
+   "8-down": "REDOLENT",
+   "9-across": "ARDENTLY",
+   "10-across": "AGREED",
+   "11-across": "ETCETERA",
+   "12-across": "CARTEL",
+   "13-down": "FINALSCENE",
+   "14-across": "ASPIRATION",
+   "16-down": "SCORPION",
+   "17-down": "ADHESION",
+   "19-down": "ATHENE",
+   "20-down": "PRONTO",
+   "21-down": "SCOTCH",
+   "22-across": "LARDER",
+   "23-across": "ESOTERIC",
+   "24-across": "SPIRIT",
+   "25-across": "BETELNUT",
+   "26-across": "AWNING",
+   "27-across": "BEHEMOTH"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CLASSWAR",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "ACCIDENTAL",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +80,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLASSWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Social conflict",
+      "at": 0,
+      "meaning": "a struggle between the ranks of society, in the Marxist sense"
+     },
+     {
+      "text": "trouble for teachers?",
+      "at": 24,
+      "meaning": "pupils in a schoolroom in open battle, taking the phrase literally"
+     }
+    ],
+    "explanation": {
+     "surface": "Strife in society is making life hard for school staff.",
+     "walkthrough": "The question mark warns that the second half takes a political phrase literally, as fighting in a schoolroom.",
+     "definitionFit": "Marx's term for the struggle between rich and poor could equally describe a schoolroom in revolt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Social"
+    }
    }
   },
   {
@@ -49,7 +119,12 @@
     "text": "Hole in old coin",
     "enumeration": "6"
    },
-   "solution": "CRATER"
+   "solution": "CRATER",
+   "annotationWithheld": {
+    "why": "'Hole in old coin' (6): 'Hole' defines CRATER, but 'in old coin' yields no wordplay for it as held (no old coin gives the letters); a word is probably misread and there is no scan to check",
+    "clue": "Hole in old coin",
+    "answer": "CRATER"
+   }
   },
   {
    "number": 2,
@@ -63,7 +138,41 @@
     "text": "Cite present-day dictator",
     "enumeration": "6"
    },
-   "solution": "ADDUCE"
+   "solution": "ADDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "present-day",
+       "at": 5,
+       "gives": "AD",
+       "note": "AD marks the years of the present era, as opposed to BC"
+      },
+      {
+       "words": "dictator",
+       "at": 17,
+       "gives": "DUCE",
+       "note": "Duce, Italian for leader, was the title of the Fascist dictator Benito Mussolini"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to name a tyrant ruling now.",
+     "walkthrough": "'Present-day dictator' suggests a living tyrant, but the words split, and this one died in 1945.",
+     "definitionFit": "To cite something as evidence is to bring it forward in an argument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present-day"
+    }
+   }
   },
   {
    "number": 3,
@@ -77,7 +186,58 @@
     "text": "Governing body set out to include girl",
     "enumeration": "6"
    },
-   "solution": "SENATE"
+   "solution": "SENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Governing body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 23,
+       "note": "to include something is to contain it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "out can mean out of place, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 34,
+       "gives": "ENA",
+       "note": "Ena is a girl's name, as in Queen Ena of Spain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruling council made a point of admitting a young woman.",
+     "walkthrough": "'Set out' reads as a verb meaning intended, but the two words do separate jobs.",
+     "definitionFit": "The upper house of parliament in Australia or the United States helps to govern the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 4,
@@ -88,7 +248,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A couple of novices hero — and no absentees",
+    "text": "A couple of novices here — and no absentees",
     "enumeration": "3,7",
     "separators": [
      {
@@ -97,7 +257,45 @@
      }
     ]
    },
-   "solution": "ALLPRESENT"
+   "solution": "ALLPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no absentees",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "couple of novices",
+       "at": 2,
+       "gives": "LL",
+       "note": "L is the letter on a learner driver's plate, so two novices give two of them"
+      },
+      {
+       "words": "here",
+       "at": 20,
+       "gives": "PRESENT",
+       "note": "present means here, as in answer to a roll call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two beginners have turned up, and nobody is missing.",
+     "walkthrough": "The L comes from the L-plate a learner driver must show on a car in Britain and Australia.",
+     "definitionFit": "If nobody is missing, the whole group has turned up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novices"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +309,40 @@
     "text": "Specious superficial show partly to save ne'er do-well",
     "enumeration": "6"
    },
-   "solution": "VENEER"
+   "solution": "VENEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specious superficial show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "partly",
+       "at": 26,
+       "note": "partly means only some of what is written here is wanted, so take a run of letters from within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to save ne'er do-well",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shallow pretence is put on to help rescue a good-for-nothing.",
+     "walkthrough": "'Ne'er do-well' looks like a person to be described, but only its opening letters matter.",
+     "definitionFit": "A thin decorative layer over cheap wood came to mean any attractive but false outward appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "save"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +362,46 @@
      }
     ]
    },
-   "solution": "EGGSALAD"
+   "solution": "EGGSALAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a meal",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Urges",
+       "at": 0,
+       "gives": "EGGS",
+       "note": "eggs, as in 'eggs on', means urges"
+      },
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "youth",
+       "at": 8,
+       "gives": "LAD",
+       "note": "a lad is a young man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone presses a teenager to do the cooking.",
+     "walkthrough": "'Urges' looks like the main verb, with the youth as cook; it is really a word usually followed by 'on'.",
+     "definitionFit": "It is a light dish of chopped boiled food, often with mayonnaise, eaten for lunch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Urges"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +415,61 @@
     "text": "Thrilling to be chosen by rich majority",
     "enumeration": "8"
    },
-   "solution": "ELECTRIC"
+   "solution": "ELECTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrilling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be chosen",
+       "at": 10,
+       "gives": "ELECT",
+       "note": "elect means chosen but not yet in office, as in 'president elect'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "majority",
+         "at": 31,
+         "note": "a majority is the greater part, so most of the word is kept and its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rich",
+         "at": 26
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is exciting to be picked by most of the wealthy.",
+     "walkthrough": "'Rich majority' suggests a crowd of wealthy voters, but 'majority' tells you how much of a word to use.",
+     "definitionFit": "A thrilling atmosphere at a concert or match is said to be charged with excitement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "majority"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +483,40 @@
     "text": "Suggesting association led tenor astray",
     "enumeration": "8"
    },
-   "solution": "REDOLENT"
+   "solution": "REDOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggesting association",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "astray",
+       "at": 33,
+       "note": "astray means wandered from the right path, so the letters leave their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "led tenor",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hint that some club corrupted an opera singer.",
+     "walkthrough": "'Association' looks like a club that did the leading, but it belongs to the definition: an association of ideas.",
+     "definitionFit": "Something that strongly evokes something else, as a smell does, calls up a link in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "association"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +530,44 @@
     "text": "Enthusiastically lent roughly about a yard",
     "enumeration": "8"
    },
-   "solution": "ARDENTLY"
+   "solution": "ARDENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enthusiastically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roughly about",
+       "at": 22,
+       "note": "roughly about suggests things thrown around without care, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lent",
+       "at": 17
+      },
+      {
+       "words": "yard",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keenly loaned out nearly three feet of something.",
+     "walkthrough": "'About a yard' reads as an approximate length, and a yard is often just Y or YD; here the whole word goes into the mix. The 'a' is only an article.",
+     "definitionFit": "Doing something with burning passion is doing it with great eagerness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yard"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,7 +581,53 @@
     "text": "Consented to have old soldier in",
     "enumeration": "6"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 10,
+       "note": "to have something is to hold it, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old",
+       "at": 18,
+       "gives": "AGED",
+       "note": "aged means old"
+      },
+      {
+       "words": "soldier",
+       "at": 22,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone said yes to inviting a veteran into the house.",
+     "walkthrough": "'Old soldier' looks like one phrase for a veteran, but the two words are separate pieces.",
+     "definitionFit": "To have said yes to a proposal is to have given consent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +647,51 @@
      }
     ]
    },
-   "solution": "ETCETERA"
+   "solution": "ETCETERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and so on",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 6,
+         "note": "out can mean dislocated or wrong, so the letters need putting in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree-cat",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is showing a companion an animal in the branches, among other things.",
+     "walkthrough": "'Point out' looks like a single verb, but the two words do separate jobs.",
+     "definitionFit": "This Latin phrase means 'and the rest', used to cut a list short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +705,53 @@
     "text": "Combination to get vehicle over obstruction",
     "enumeration": "6"
    },
-   "solution": "CARTEL"
+   "solution": "CARTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 19,
+       "gives": "CAR",
+       "note": "a car is a road vehicle"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 27,
+         "note": "over can mean turned over, so the piece it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "obstruction",
+         "at": 32,
+         "gives": "LET",
+         "note": "a let is an old word for a hindrance, as in 'without let or hindrance' and a let in tennis"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Teamwork is needed to drive across something blocking the road.",
+     "walkthrough": "'Over' looks like a sign of position, one piece above another, but it turns a piece round.",
+     "definitionFit": "In business, a combination is a group of firms acting together to control prices or a market."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +771,31 @@
      }
     ]
    },
-   "solution": "FINALSCENE"
+   "solution": "FINALSCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End of play",
+      "at": 0,
+      "meaning": "the last part of a drama, just before the curtain falls"
+     },
+     {
+      "text": "Wembley, perhaps",
+      "at": 15,
+      "meaning": "Wembley is the London stadium where football's FA Cup is decided, so it is the setting for the deciding match"
+     }
+    ],
+    "explanation": {
+     "surface": "The whistle goes to finish a match at a famous football ground.",
+     "walkthrough": "With Wembley, a London football stadium, 'play' looks like sport; it is a play in the theatre.",
+     "definitionFit": "It is the last part of a drama, or the place where a cup is decided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,7 +809,55 @@
     "text": "Hope snake gets one share",
     "enumeration": "10"
    },
-   "solution": "ASPIRATION"
+   "solution": "ASPIRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "gets means acquires, so the first piece has the others added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snake",
+       "at": 5,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake, the kind said to have killed Cleopatra"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "share",
+       "at": 20,
+       "gives": "RATION",
+       "note": "a ration is a fixed share, as of food in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wishes a serpent to receive a single portion.",
+     "walkthrough": "'Hope' reads as a verb with the rest as the wish; it is really a noun.",
+     "definitionFit": "A hope of achieving something is an ambition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Hope"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,6 +870,58 @@
    "clue": {
     "text": "Dance at which one sat out on Roman military engine",
     "enumeration": "8"
+   },
+   "solution": "BALLISTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman military engine",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dance",
+       "at": 0,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 23,
+         "note": "out can mean out of place, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sat",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a party, someone rested on an ancient war machine instead of dancing.",
+     "walkthrough": "'Sat out' is what a dancer does when missing a dance, but its two words do separate jobs.",
+     "definitionFit": "It was a giant crossbow used by Roman armies to hurl bolts and stones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -279,10 +933,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sign of No. Corps, maybe",
+    "text": "Sign of No. I Corps, maybe",
     "enumeration": "8"
    },
-   "solution": "SCORPION"
+   "solution": "SCORPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 21,
+       "note": "maybe suggests things could be otherwise, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No. I Corps",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This could be the emblem of an army formation.",
+     "walkthrough": "'Sign' looks like a military badge, but it is one of the twelve in the zodiac.",
+     "definitionFit": "It is the eighth sign of the zodiac, more often called by its Latin form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +983,58 @@
     "text": "Sticking to head-shaking at Jerusalem",
     "enumeration": "8"
    },
-   "solution": "ADHESION"
+   "solution": "ADHESION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 25,
+       "note": "at means close by, so one piece is put next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shaking",
+         "at": 17,
+         "note": "shaking means moving about violently, so the letters are jolted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "head",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "Jerusalem",
+       "at": 28,
+       "gives": "SION",
+       "note": "Sion, also spelt Zion, is the hill in Jerusalem whose name is used for the whole city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes on showing disapproval in the holy city.",
+     "walkthrough": "'Head-shaking' looks like a gesture of refusal, but the hyphen joins two words with separate jobs.",
+     "definitionFit": "Sticking is the action of one surface holding fast to another, as glue does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head-shaking"
+    }
+   }
   },
   {
    "number": 18,
@@ -309,6 +1047,30 @@
    "clue": {
     "text": "Grammatical type of note, perhaps",
     "enumeration": "10"
+   },
+   "solution": "ACCIDENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grammatical",
+      "at": 0,
+      "meaning": "in older grammar a word's inflections, such as case and number, were called its accidents"
+     },
+     {
+      "text": "type of note, perhaps",
+      "at": 12,
+      "meaning": "in music, a sharp, flat or natural that is not in the key signature"
+     }
+    ],
+    "explanation": {
+     "surface": "A short written message is of the kind that obeys the rules of language.",
+     "walkthrough": "'Note' suggests a written message because of 'Grammatical', but it is a musical one. The grammar sense is old and rare, linked to 'accidence', the study of inflections.",
+     "definitionFit": "The word describes a word's inflections in old grammar, and names a sharp or flat foreign to the key."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -323,7 +1085,62 @@
     "text": "She was wise to include hen in tea-party",
     "enumeration": "6"
    },
-   "solution": "ATHENE"
+   "solution": "ATHENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was wise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 13,
+       "note": "to include something is to contain it, so one piece goes round another"
+      },
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "party",
+         "at": 35,
+         "note": "a party is a lively, disorderly affair, so the letters mingle in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "hen",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostess sensibly invited a chicken to an afternoon gathering.",
+     "walkthrough": "The 'tea-party' is not an event: 'party' is a loose signal to mix up the word beside it.",
+     "definitionFit": "She was the Greek goddess of wisdom, whose emblem was the owl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1154,51 @@
     "text": "Professional somehow not ready",
     "enumeration": "6"
    },
-   "solution": "PRONTO"
+   "solution": "PRONTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 13,
+         "note": "somehow means in one way or another, so the letters can be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert is for some reason unprepared.",
+     "walkthrough": "'Not ready' looks like one phrase meaning unprepared, but 'not' is only there for its letters. The word means 'ready' in Italian, and 'promptly' in English.",
+     "definitionFit": "It is Italian for 'prepared', and English borrowed it for 'at once'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1212,30 @@
     "text": "Score with a drink",
     "enumeration": "6"
    },
-   "solution": "SCOTCH"
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Score",
+      "at": 0,
+      "meaning": "to cut or scratch a line in a surface"
+     },
+     {
+      "text": "a drink",
+      "at": 11,
+      "meaning": "a whisky made in the land north of England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wins a point or a partner thanks to a beverage.",
+     "walkthrough": "'Score' suggests goals or a successful seduction, but it means to make a cut, as on a hopscotch court.",
+     "definitionFit": "It means to cut a line in a surface, and it is also a whisky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Score"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1249,42 @@
     "text": "Stock of provisions for fat queen",
     "enumeration": "6"
    },
-   "solution": "LARDER"
+   "solution": "LARDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stock of provisions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fat",
+       "at": 24,
+       "gives": "LARD",
+       "note": "lard is pig fat used in cooking"
+      },
+      {
+       "words": "queen",
+       "at": 28,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great store of food is kept for an overweight monarch.",
+     "walkthrough": "'Fat queen' looks like one person, but the fat is a noun, the kind used in cooking.",
+     "definitionFit": "The word for a cool food cupboard also means the supply of food kept in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fat"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1298,51 @@
     "text": "Broken toes schoolboy kept secret",
     "enumeration": "8"
    },
-   "solution": "ESOTERIC"
+   "solution": "ESOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept secret",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "broken means no longer whole or in order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toes",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "schoolboy",
+       "at": 12,
+       "gives": "ERIC",
+       "note": "Eric is the hero of Eric, or Little by Little, F. W. Farrar's Victorian school story"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil hid the injury to his feet.",
+     "walkthrough": "'Kept' looks like the schoolboy's verb, but it belongs to the definition.",
+     "definitionFit": "Knowledge confined to a small circle of initiates is hidden from everyone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1356,30 @@
     "text": "Courage in drink",
     "enumeration": "6"
    },
-   "solution": "SPIRIT"
+   "solution": "SPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courage",
+      "at": 0,
+      "meaning": "boldness or fighting mettle, as shown by a plucky team"
+     },
+     {
+      "text": "drink",
+      "at": 11,
+      "meaning": "a strong distilled liquor such as gin or whisky"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone finds bravery at the bottom of a glass.",
+     "walkthrough": "The clue suggests Dutch courage, bravery got from alcohol, but each half simply means the same word.",
+     "definitionFit": "It can mean pluck and mettle, or a distilled liquor such as whisky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Courage"
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1399,40 @@
      }
     ]
    },
-   "solution": "BETELNUT"
+   "solution": "BETELNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Areca fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 12,
+       "note": "found in says the answer can be got out of these letters, which are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blue tent",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tropical fruit has turned up inside a coloured camping shelter.",
+     "walkthrough": "'Found in' usually points to consecutive letters, but no such run is there. It is a loose signal for a rearrangement, with the question mark as a warning.",
+     "definitionFit": "The seed of the areca palm is chewed with leaves and lime across southern Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,7 +1446,43 @@
     "text": "Yawning head off with sun-shade",
     "enumeration": "6"
    },
-   "solution": "AWNING"
+   "solution": "AWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sun-shade",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "head off",
+       "at": 8,
+       "note": "head off means the top is removed, so the word loses its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yawning",
+       "at": 0
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleepy person sets off carrying a parasol.",
+     "walkthrough": "'Head off' looks like a verb meaning to depart, but it is an instruction to behead a word.",
+     "definitionFit": "A canvas cover stretched above a shop window or patio keeps the sun off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,7 +1496,58 @@
     "text": "Biblical beast as well out side eastern border",
     "enumeration": "8"
    },
-   "solution": "BEHEMOTH"
+   "solution": "BEHEMOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out side",
+       "at": 23,
+       "note": "out side, normally printed as one word, puts one piece around the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as well",
+       "at": 15,
+       "gives": "BOTH",
+       "note": "both, used with 'and', means as well: 'both rich and famous' is 'rich and famous as well'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eastern",
+         "at": 32,
+         "gives": "E"
+        },
+        {
+         "words": "border",
+         "at": 40,
+         "gives": "HEM",
+         "note": "a hem is the border of a garment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature from scripture is also roaming beyond a frontier in the east.",
+     "walkthrough": "'Eastern border' looks like one frontier, but its words are separate, and the border is on a piece of clothing.",
+     "definitionFit": "The huge creature described in the Book of Job is often thought to be a hippopotamus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
+   }
   }
  ]
 }
