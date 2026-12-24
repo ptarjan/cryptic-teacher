@@ -120,6 +120,7 @@ check "what the pool had started is given back, the other sent" "$P-2" "$(ls "$C
 check "the brief names only that one" "yes no" \
   "$(grep -q "opus medium $P-2\$" "$d/brief" && echo yes) $(grep -q "$P-3" "$d/brief" && echo yes || echo no)"
 check "the queue keeps the rest" "$P-4" "${queue[*]:$at}"
+check "after a batch was sent the next pick need not wait" 0 "$CLOUD_PICK_US"
 check "a bag does not take it" "$P-4" "$(printf '%s\n' "$P-2" "$P-4" | cloud_unleased)"
 check "a re-plan is told of it" "$P-2" "$(cloud_ids)"
 cloud_tick 0

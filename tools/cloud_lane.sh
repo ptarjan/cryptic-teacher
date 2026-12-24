@@ -15,7 +15,7 @@
 # With no setting and nothing out, every function here returns at once.
 CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
-CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time between two picks
+CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time to the next pick after one that sent nothing
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
 CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~10 s a puzzle, no model
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0
@@ -207,6 +207,7 @@ cloud_picked() {
   queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
   [ ${#back[@]} -eq 0 ] || python3 tools/cloud_burn.py free "$batch" "${back[@]}"
   [ ${#send[@]} -gt 0 ] || return 0
+  CLOUD_PICK_US=0   # there was work to send: a setting not yet filled gets its next batch at once
   ( CT_CLOUD_MODEL="$(burn_model)" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" \
       python3 tools/cloud_burn.py send "$batch" "${send[@]}" ) 9>&- &
 }
