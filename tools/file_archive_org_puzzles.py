@@ -24187,6 +24187,8 @@ def readers_of(key):
             held = json.loads((CROPS / "rapid" / f"{key}.{reader_key(which)}.json").read_text())
             for o in [held, *(held.get("more") or ())]:
                 ws = [(w[0], w[1], w[2], w[3], str(w[4])) for w in o.get("words") or () if len(w) >= 5]
+                foot = quick_caption_foot([[w] for w in ws])  # QUICK_FOOT: no mend takes a line from the Quick set
+                ws = ws if foot is None else [w for w in ws if w[1] < foot]
                 if ws:
                     windows.append((o["box"][2], ws))
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
@@ -30105,10 +30107,15 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     every = lines + [ws for r in rapid.values() for ws in r]
     # RUN_ON_FOOT: a Quick set run on under the cryptic's columns is no part of them: every reader's words from it down are left out.
     quick_foot = run_on_foot(every, gbox) if paper.key == "galesundaytelegraph" else None
+    if quick_foot is None:
+        # QUICK_FOOT: a Quick set under the cryptic's lists, or under its grid, on any paper.
+        quick_foot = quick_caption_foot(lines, *rapid.values(), grid_foot=gbox and gbox[3])
     if quick_foot is not None:
-        lines = [ws for ws in lines if not ws or ws[0][1] < quick_foot]
-        rapid = {k: [ws for ws in r if not ws or ws[0][1] < quick_foot] for k, r in rapid.items()}
+        lines = over_foot(lines, quick_foot)
+        rapid = {k: over_foot(r, quick_foot) for k, r in rapid.items()}
         every = lines + [ws for r in rapid.values() for ws in r]
+        if not every:
+            return refuse(verdict, "quick-set", "the window holds the Quick crossword's lists alone"), None
     if paper.four:
         if not g:
             return refuse(verdict, "not-a-grid", f"the grid gives the clues' counts, and it is unread: {why}"), None
@@ -30382,7 +30389,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                     continue
                 more = alone_words(img, wins, foot, which, rapid[which], lost)
                 if more is not rapid[which]:
-                    rapid[which] = more
+                    rapid[which] = more = over_foot(more, quick_foot)
                     cols[which] = columns(more, gbox, third, m, above, left, split, lead, right, strip)
                     verdict["readAlone"] = sorted(lost)
         # SOLO_READ: a light number only one reading opens a clue on is read alone, in tiles, by each RapidOCR
@@ -30404,7 +30411,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             more = alone_words(img, wins, gbox[3] + 1.8 * gw if not (above or right or left) else (
                 gbox[1] - 3 if above else right[2] if right else left[2]), which, rapid[which], need)
             if more is not rapid[which]:
-                rapid[which] = more
+                rapid[which] = more = over_foot(more, quick_foot)
                 cols[which] = columns(more, gbox, third, m, above, left, split, lead, right, strip)
                 verdict["readSolo"] = sorted(set(verdict.get("readSolo") or ()) | need)
         texts = {k: column_text(c) for k, c in cols.items()}
@@ -30431,8 +30438,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             # from the reply's place in the list, between its neighbours' entries, which a reply of named clues lacks.
             prints_counts = lists_counted(texts)  # not `counted`: the four-column branch above calls the module's counted()
             wanted = [numbers_in(list(cols.values()), vlm_for, i) for i in kept] if only and prints_counts else None
-            asked = "\n".join(vlm.read_columns(f"{d}#{n}", img, [tight[i] or before[i] for i in kept], instead=[before[i] for i in kept],
-                                               numbers=wanted)) \
+            asked = "\n".join(map(quick_text_cut, vlm.read_columns(  # QUICK_FOOT: each column's reply, its own caption
+                f"{d}#{n}", img, [tight[i] or before[i] for i in kept], instead=[before[i] for i in kept], numbers=wanted))) \
                 if only is None or only else None
             if asked is not None:
                 texts["vlm"] = vlm_note_cut("\n".join(numbered_heading(t) or t for t in asked.splitlines()))
@@ -38344,6 +38351,61 @@ def quick_captions(lines):
             if -10 <= c[1] - q[3] <= QUICK_STACK_DROP and abs(c[0] - q[0]) <= QUICK_STACK_SHIFT:
                 boxes.append((min(q[0], c[0]), q[1], max(q[2], c[2]), c[3]))
     return boxes
+
+
+#: QUICK_FOOT (every paper, read-time only: no scan, solution or key reads it). The Quick's clues are numbered as the cryptic's are,
+#: so a window that ran on into them laid "11 To drive" on the cryptic's 11 across (telegraph-11772, 1963-09-30: the Quick set under
+#: the cryptic's lists, left of its grid, filled 14 of 28 lights, most through the VLM's reply to the column's crop, which named them
+#: all). The mark that tells the two apart is the print's own: under the Quick's caption no clue ends on a count, where the
+#: cryptic's do over it. A count level with the caption or under it (the cryptic's lists run on beside it, or a Quick that prints
+#: its counts, quick_set) leaves the words as they were.
+QUICK_FOOT = True
+
+
+#: The Quick's own ACROSS heading, in capitals, alone or run on its caption's line.
+QUICK_HEAD = re.compile(r"ACR[O0]SS")
+
+
+def quick_caption_foot(*readings, grid_foot=None):
+    """The y from which the words of `readings` (each reader's [[word]] of one window) are the Quick crossword's (QUICK_FOOT): the
+    top of the highest Quick caption (quick_captions) any of them prints with its own ACROSS heading (under_quick) and no clue
+    count (CLUE_COUNT_WORD) under it, where a count stands over it (the cryptic's lists) or it stands under the cryptic's grid
+    (`grid_foot`: the 1940s page's Quick under the grid, its window holding no cryptic clue). A count under it that one reader
+    alone of several prints is a speck (1963-09-30: Tesseract's "(1)" in the solution grid under the Quick). None where there is
+    no such caption."""
+    readings = [[w for ws in lines for w in ws] for lines in readings]
+    readings = [words for words in readings if words]
+    caps = quick_captions([[w] for words in readings for w in words]) if QUICK_FOOT else []
+    # The Quick's ACROSS under it: a clue's "quack" set over its "cross" is no caption (1934-08-20, a page that prints no counts).
+    caps = [c for c in caps if any(QUICK_HEAD.search(str(w[4])) and under_quick(w[:4], [c]) for words in readings for w in words)]
+    if not caps:
+        return None
+    top = min(c[1] for c in caps)
+    counts = [[w[3] > top for w in words if CLUE_COUNT_WORD.search(str(w[4]))] for words in readings]
+    if sum(True in under for under in counts) >= min(2, len(readings)) \
+            or not (any(False in under for under in counts) or grid_foot is not None and top >= grid_foot):
+        return None
+    return top
+
+
+def over_foot(lines, foot):
+    """The printed `lines` ([[word]]) that start over y `foot`; all of them with no foot."""
+    return lines if foot is None else [ws for ws in lines if not ws or ws[0][1] < foot]
+
+
+def quick_text_cut(text):
+    """`text`, the VLM's reply to one column's crop, ended at the line of its Quick caption ("QUICK CROSSWORD", or the two words on
+    two lines) where no line under it ends on a clue count and the caption opens the reply or a line over it does (QUICK_FOOT);
+    `text` itself otherwise."""
+    lines = (text or "").split("\n")
+    for at, line in enumerate(lines):
+        under = lines[at + 1] if at + 1 < len(lines) else ""
+        if not (len(line) < 30 and QUICK_CAPTION.search(line) or QUICK_WORD.match(line) and CROSSWORD_WORD.match(under)) \
+                or not any(QUICK_HEAD.search(t) for t in lines[at:at + 3]):
+            continue
+        counted_ = [bool(CLUE_COUNT_WORD.search(t)) for t in lines]
+        return "\n".join(lines[:at]) if QUICK_FOOT and (not at or any(counted_[:at])) and not any(counted_[at:]) else text
+    return text
 
 
 #: The reason of a Gale Telegraph 1980-99 page refused "the ink under the title is ~480x500, not a grid" (census r302: 122 rows,
@@ -49536,6 +49598,47 @@ def preamble_filled(puzzle, path, tool=TOOL):
     return old
 
 
+def quick_taken(old, puzzle):
+    """[lights] whose clue in the held file `old` is the Quick's and `puzzle` gives another (QUICK_FOOT): the lines the page's cached
+    words print under its Quick caption hold the whole of it, from a numbered or whole line on, and none over it holds it. The whole:
+    the Quick's "14 A fish" opens the cryptic's "A fish partly barrel-shaped" too. A filed mix of the two sets has every light
+    filled, so improves() found nothing to add and quick_held no Quick set (telegraph-11772: 14 of 28 lights). Never a light the
+    reading leaves blank, nor one a person read or a source_clue_wrong row names."""
+    readings, spare = [], named_lights(old)
+    for which in READERS:
+        try:
+            held = json.loads((CROPS / "rapid" / f"{old.get('date')}_{old.get('number')}.{reader_key(which)}.json").read_text())
+            readings.append([tuple(w) for o in [held, *(held.get("more") or ())] for w in o.get("words") or () if len(w) == 5])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    foot = quick_caption_foot(*[[[w] for w in words] for words in readings])
+    if foot is None:
+        return []
+
+    def letters(text):
+        return re.sub(r"[^a-z0-9]", "", text.lower())
+    over, under = [], []
+    for w in (w for words in readings for w in words):
+        text = str(w[4])
+        bare = re.sub(r"^\W*\d{1,2}(?!\d)", "", text)
+        (over if w[1] < foot else under).append((letters(bare), bare != text))
+
+    def printed(clue, lines):
+        parts = {line for line, _ in lines if len(line) >= 3}
+        ends = {0}
+        for at in range(len(clue)):
+            if at in ends:
+                # the first line opens the clue on its number (or is the whole clue); each later one runs on from it
+                ends |= {at + len(p) for p in parts if clue.startswith(p, at)
+                         and (at or p == clue or (p, True) in lines and len(p) >= 4)}
+        return len(clue) in ends or any(numbered and line.startswith(clue) for line, numbered in lines)
+    now = {entry_id(e): letters((e.get("clue") or {}).get("text") or "") for e in puzzle["entries"]}
+    return [lid for e in old["entries"] for lid in [entry_id(e)]
+            for was in [letters((e.get("clue") or {}).get("text") or "")]
+            if len(was) >= 3 and lid not in spare and now.get(lid) and now[lid] != was
+            and printed(was, under) and not printed(was, over)]
+
+
 def improves(puzzle, path, tool=TOOL):
     """Whether `puzzle` should replace the file at `path`: one `tool`
     filed, on the same grid, that the new reading beats on clues or answers
@@ -49558,7 +49661,8 @@ def improves(puzzle, path, tool=TOOL):
     if not all(have(old, f) <= have(puzzle, f) for f in ("clue", "solution")):
         return False
     # TWICE_GIVEN: a reread that prints the wrong light of a held read_twice pair its own clue adds none, but replaces the file
-    return filled(puzzle) != filled(old) or bool(twice_given(old, puzzle) and not named_lights(old) & set(twice_given(old, puzzle)))
+    return filled(puzzle) != filled(old) or bool(quick_taken(old, puzzle)) \
+        or bool(twice_given(old, puzzle) and not named_lights(old) & set(twice_given(old, puzzle)))
 
 
 def mend_lights(old, puzzle):
@@ -49595,6 +49699,7 @@ def keep_held_clues(puzzle, old):
     lost = {i for ids in duplicated_clues(old["entries"], times=(old.get("source") or {}).get("publisher") == "Times")
             for i in ids} | strayed(old, spaces=False) | set(faults(old))
     lost |= set(twice_given(old, puzzle))  # TWICE_GIVEN: the wrong light of a held read_twice pair takes the reread's clue
+    lost |= set(quick_taken(old, puzzle))  # QUICK_FOOT: the Quick's clue is never kept over the cryptic's
     named = named_lights(old)
     lost -= named  # a light a source_clue_wrong row names keeps its held words (named_lights)
     was = {entry_id(e): e for e in old["entries"]}
