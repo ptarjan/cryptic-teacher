@@ -1,0 +1,100 @@
+"""tools/push_checks.py refuses, before a push, what the changed scripts would turn CI red with.
+
+    python3 tests/test_push_checks.py
+"""
+import _calls
+import _path  # puts tools/ on sys.path
+import ast
+import subprocess
+
+import push_checks
+
+OCR_REMOTE = 'CALLS = {"here": print, "read": "reader.read"}\n'
+READER = "def read():\n    import helper\n"
+LOCK = "def lock():\n    import fcntl\n"
+BASE = {
+    "tools/ocr_remote.py": OCR_REMOTE,
+    "tools/reader.py": READER,
+    "tools/helper.py": LOCK,
+    "tools/quotes.py": "def straight(t):\n    return t\n",
+    "tools/entry.py": "import quotes\n",
+    "tools/job.sh": "set -o pipefail\nps | grep x >/dev/null\n",
+    "tests/test_copy.sh": 'cp tools/entry.py tools/quotes.py "$tmp/tools/"\n',
+}
+
+
+def shadows(source):
+    return push_checks.shadowed(ast.parse(source))
+
+
+def test_a_module_name_bound_to_something_else():
+    assert shadows("import quotes\ndef quotes(a):\n    pass\ndef f(t):\n    return quotes.straight(t)\n") == {"quotes": 2}
+    assert shadows("import index\nindex = load()\nindex.Index()\n") == {"index": 2}
+    assert shadows("import index\nx = index.load()\nindex = 1\nprint(index)\n") == {}
+    assert shadows("index = 1\nimport index\nindex.load()\n") == {}
+    assert shadows("try:\n    import yaml\nexcept ImportError:\n    yaml = None\nyaml.load()\n") == {}
+    assert shadows("import index\ndef f():\n    index = []\n    index.append(1)\nindex.load()\n") == {}
+
+
+def test_a_posix_import_the_desktop_can_reach():
+    assert push_checks.desktop_posix(BASE) == []
+    top = BASE | {"tools/helper.py": "import os, fcntl\n"}
+    assert [p.split(" at the top")[0] for p in push_checks.desktop_posix(top)] == ["tools/helper.py: imports fcntl"]
+    assert push_checks.desktop_posix(BASE | {"tools/unreached.py": "import fcntl\n"}) == []
+    assert push_checks.desktop_reach(BASE.get, []) == set(), "read() is by module name"
+
+
+def test_the_desktop_call_table_is_read():
+    assert push_checks.desktop_calls(OCR_REMOTE) == ["reader.read"]
+    real = (push_checks.ROOT / "tools" / "ocr_remote.py").read_text(encoding="utf-8")
+    assert "gale_listener.read_there" in push_checks.desktop_calls(real)
+
+
+def test_new_only_ignores_line_numbers():
+    assert push_checks.new_only(["a:3: x", "a:9: x", "b:1: y"], ["a:2: x"]) == ["a:9: x", "b:1: y"]
+
+
+def push(repo, files):
+    for name, text in files.items():
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-qm", "x"], check=True)
+
+
+def problems(repo, monkeypatch, base, head):
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    push(repo, base)
+    push(repo, head)
+    monkeypatch.setattr(push_checks, "REPO", repo)
+    return push_checks.script_problems("HEAD^", sorted(head))
+
+
+def test_each_mistake_a_push_adds_is_named(tmp_path, monkeypatch):
+    found = problems(tmp_path, monkeypatch, BASE, {
+        "tools/helper.py": "import fcntl\n",
+        "tools/entry.py": "import quotes\nimport helper\n",
+        "tools/job.sh": "set -o pipefail\nps | grep -q x\n",
+        "tools/file_it.py": 'def words(t):\n    return t.replace("\u2019", "\'")\n',
+        "tools/shadow.py": "import quotes\n\n\ndef quotes():\n    return quotes.straight\n",
+        "tools/broken.py": "def (:\n",
+    })
+    expected = ["tools/broken.py:1: syntax error", "tools/file_it.py:2 in words()",
+                "tools/helper.py: imports fcntl", "tools/job.sh:2: `| grep -q`",
+                "tools/shadow.py:4: `quotes` is a module",
+                "tests/test_copy.sh copies tools/entry.py into a scratch tree without tools/helper.py"]
+    assert len(found) == len(expected), found
+    assert all(any(line.startswith(start) for line in found) for start in expected), found
+
+
+def test_what_the_base_already_had_is_not_refused(tmp_path, monkeypatch):
+    bad = BASE | {"tools/helper.py": "import fcntl\n", "tools/entry.py": "import quotes\nimport helper\n",
+                  "tools/job.sh": "set -o pipefail\nps | grep -q x\n"}
+    assert problems(tmp_path, monkeypatch, bad, {"tools/helper.py": "import fcntl\nimport os\n",
+                                                 "tools/job.sh": "# moved down a line\n" + bad["tools/job.sh"]}) == []
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

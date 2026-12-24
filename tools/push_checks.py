@@ -9,8 +9,17 @@ the week to 2026-12-24, tools/ci_reds.py):
   * no lint suppression comment in a changed .py (tools/no_noqa.sh, as tests/test_no_noqa.sh asks it);
   * a changed tests/test_*.py calls the tests it defines (tests/test_tests_are_called.py);
   * the SOURCE_CLUE_WRONG and SOURCE_ANSWER_WRONG rows of a changed puzzle, and the rows added or edited, hold
-    against the puzzle file and sit in their own shard (tests/_source_rows.py). Only what BASE did not already
-    have wrong is refused.
+    against the puzzle file and sit in their own shard (tests/_source_rows.py);
+  * a changed .py or .sh under tools/, tests/ or sync/:
+      - parses (a .py);
+      - binds no name of a module it imports to something else and then uses it as the module;
+      - has no `| grep -q` under pipefail, and a test that copies tools/ modules into a scratch tree copies what
+        they import (tools/code_checks.py);
+      - imports no POSIX-only module at the top of a module the Windows OCR desktop can reach
+        (tests/test_ocr_remote.py);
+      - holds no OCR text fix outside the central modules (tests/test_ocr_text_central.py).
+
+Only what BASE did not already have wrong is refused.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
 
@@ -21,9 +30,11 @@ their trees still know them as published). A row nobody edited, whose puzzle the
 only named: the puzzle is finished work and the row a correction, so neither is taken out. Prints the commit to
 push, then a line per row held or named.
 """
+import ast
 import collections
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -36,6 +47,12 @@ HEAD = "HEAD"
 REPO = ROOT
 #: A row that says wrong: what, the row as judged, the row BASE has (either None when absent), and its shard.
 Fault = collections.namedtuple("Fault", "problems row was shard")
+#: Python's POSIX-only modules: the OCR desktop is Windows.
+POSIX_ONLY = {"fcntl", "termios", "pwd", "grp", "resource"}
+#: An import statement read off its line: (indent, the `from` module, the `import` list). Scanning the text
+#: is 30 times as fast as parsing the desktop's 230 modules, and finds the same reach.
+IMPORT = re.compile(r"^([ \t]*)(?:from[ \t]+(\w+)[\w.]*[ \t]+import\b|import[ \t]+([\w.]+(?:[ \t]+as[ \t]+\w+)?"
+                    r"(?:[ \t]*,[ \t]*[\w.]+(?:[ \t]+as[ \t]+\w+)?)*))", re.MULTILINE)
 
 
 def git(*args, **how):
@@ -70,6 +87,171 @@ def uncalled_problems(tests):
             out.append(f"{path}: nothing calls {', '.join(dead)}; end it with "
                        '`if __name__ == "__main__": _calls.run(globals())` (tests/_calls.py)')
     return out
+
+
+def texts(rev, paths):
+    return {p: b.decode("utf-8", "replace") for p, b in blobs(rev, paths).items()}
+
+
+def scripts(rev):
+    """{path: text} of the modules of tools/ and the shell scripts of tools/ and tests/ at `rev`."""
+    names = git("ls-tree", "-r", "--name-only", rev, "tools/", "tests/", text=True).splitlines()
+    return texts(rev, [n for n in names if n.endswith(".sh") or re.fullmatch(r"tools/[^/]+\.py", n)])
+
+
+def parsed_imports(source):
+    """The modules `source` imports anywhere in it."""
+    names = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names |= {a.name.split(".")[0] for a in node.names}
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            names.add(node.module.split(".")[0])
+    return names
+
+
+def line_imports(source, top=False):
+    """The same, read off the lines; with `top`, only the unindented ones."""
+    names = set()
+    for indent, module, listed in IMPORT.findall(source):
+        if not (top and indent):
+            names |= {module} if module else {part.split()[0].split(".")[0] for part in listed.split(",")}
+    return names
+
+
+def desktop_calls(source):
+    """The "module.function" entries of the CALLS table in ocr_remote.py's `source`."""
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "CALLS" for t in node.targets):
+            return [v.value for v in node.value.values if isinstance(v, ast.Constant)]
+    return []
+
+
+def desktop_reach(read, calls, imports=parsed_imports):
+    """The tools/ modules the OCR desktop's serve path can import: each import statement, in a function or
+    not, followed from ocr_remote and the modules `calls` names. `read(module)` is the module's source, or
+    None when tools/ has no such module."""
+    reach, todo = set(), ["ocr_remote", *(c.split(".")[0] for c in calls)]
+    while todo:
+        module = todo.pop()
+        if module in reach or (source := read(module)) is None:
+            continue
+        reach.add(module)
+        todo += imports(source)
+    return reach
+
+
+def desktop_posix(files):
+    reach = desktop_reach(lambda m: files.get(f"tools/{m}.py"), desktop_calls(files["tools/ocr_remote.py"]),
+                          line_imports)
+    return [f"tools/{m}.py: imports {name} at the top, and the OCR desktop (Windows) can import this module: "
+            "import it where it is used"
+            for m in sorted(reach) for name in sorted(line_imports(files[f"tools/{m}.py"], top=True) & POSIX_ONLY)]
+
+
+def shadowed(tree):
+    """{name: line} of the modules `tree` imports, binds to something else at its top level (the line), and
+    still uses as the module: any `name.x` for a def or class, one below the line for an assignment."""
+    imports, bound, defined = collections.defaultdict(list), {}, set()
+
+    def walk(nodes):
+        for node in nodes:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                bound.setdefault(node.name, node.lineno)
+                defined.add(node.name)
+                continue
+            if isinstance(node, (ast.ExceptHandler, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp,
+                                 ast.GeneratorExp)):
+                continue
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    imports[a.asname or a.name.split(".")[0]].append(node.lineno)
+            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                bound.setdefault(node.id, node.lineno)
+            walk(ast.iter_child_nodes(node))
+
+    walk(tree.body)
+    found = {}
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)):
+            continue
+        name, at = node.value.id, node.lineno
+        if name in imports and name in bound and (name in defined or at > bound[name]
+                                                  and not any(bound[name] < i <= at for i in imports[name])):
+            found[name] = bound[name]
+    return found
+
+
+def new_only(now, was):
+    """Those of the messages `now` that `was` has none like, line numbers aside."""
+    def bare(message):
+        return re.sub(r":\d+\b", "", message, count=1)
+
+    had = collections.Counter(map(bare, was))
+    out = []
+    for message in now:
+        if had[bare(message)]:
+            had[bare(message)] -= 1
+        else:
+            out.append(message)
+    return out
+
+
+def script_problems(base, changed):
+    """What the changed scripts have wrong at HEAD that BASE had not, one line each."""
+    import code_checks
+    import test_ocr_text_central as central
+
+    paths = [p for p in changed if p.endswith((".py", ".sh")) and p.startswith(("tools/", "tests/", "sync/"))]
+    now, was = texts(HEAD, paths), texts(base, paths)
+    problems = []
+    trees = {}
+    for path, source in now.items():
+        if not path.endswith(".py"):
+            continue
+        try:
+            trees[path] = ast.parse(source)
+        except SyntaxError as err:
+            problems.append(f"{path}:{err.lineno}: syntax error: {err.msg}")
+    def before(path):
+        try:
+            return ast.parse(was.get(path, ""))
+        except SyntaxError:
+            return ast.parse("")
+
+    for path, tree in trees.items():
+        if found := shadowed(tree):
+            had = shadowed(before(path))
+            problems += [f"{path}:{line}: `{name}` is a module this file imports, bound here to something else "
+                         "and still used as the module; rename one"
+                         for name, line in found.items() if name not in had]
+        if path.startswith("tools/") and path.count("/") == 1:
+            name = path.split("/")[1]
+            if found := central.unlisted(name, now[path])[0]:
+                found = new_only(found, central.unlisted(name, was[path])[0] if before(path).body else [])
+            problems += [f"{hit} -- an OCR text fix belongs in tools/clue_text.py; a key or typography is listed "
+                         "in ALLOWED of tests/test_ocr_text_central.py" for hit in found]
+
+    def shell(files):
+        return code_checks.check_pipefail_grep({p: t for p, t in files.items() if p.endswith(".sh")})
+
+    problems += new_only(shell(now), shell(was))
+
+    # The two that read other files than the changed ones: only when the change can have moved their answer.
+    moved = any(set(IMPORT.findall(now[p])) != set(IMPORT.findall(was.get(p, "")))
+                for p in trees if p.startswith("tools/") and p.count("/") == 1)
+    whole = []
+    if moved or any(code_checks.SHELL_TEST.fullmatch(p) for p in now):
+        whole.append(code_checks.check_copies)
+    if moved or "tools/ocr_remote.py" in trees:
+        whole.append(desktop_posix)
+    if whole:
+        head = scripts(HEAD)
+        found = [(check, check(head)) for check in whole]
+        if any(lines for _, lines in found):
+            old = scripts(base)
+            problems += [line for check, lines in found if lines for line in new_only(lines, check(old))]
+    return problems
 
 
 def puzzle_paths(rev, ids):
@@ -176,6 +358,7 @@ def main(argv):
     bad += uncalled_problems(tests) if tests else []
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
+    bad += script_problems(base, changed)
     for problem in bad:
         print(f"push_checks: {problem}")
     return 1 if bad else 0

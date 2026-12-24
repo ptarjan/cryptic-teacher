@@ -306,21 +306,12 @@ def block1():
 
 
 def block2():
-    import ast, importlib.abc, sys
+    import importlib.abc, sys
     from pathlib import Path
-    POSIX_ONLY = {"fcntl", "termios", "pwd", "grp", "resource"}
     import ocr_remote
-    reach, todo = set(), ["ocr_remote"] + [f.split(".")[0] for f in ocr_remote.CALLS.values() if isinstance(f, str)]
-    while todo:
-        m = todo.pop()
-        if m in reach or not Path(f"{m}.py").exists():
-            continue
-        reach.add(m)
-        for node in ast.walk(ast.parse(Path(f"{m}.py").read_text())):
-            if isinstance(node, ast.Import):
-                todo += [a.name.split(".")[0] for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
-                todo.append(node.module.split(".")[0])
+    from push_checks import POSIX_ONLY, desktop_reach
+    reach = desktop_reach(lambda m: Path(f"{m}.py").read_text() if Path(f"{m}.py").exists() else None,
+                          [f for f in ocr_remote.CALLS.values() if isinstance(f, str)])
     class NoPosix(importlib.abc.MetaPathFinder):
         def find_spec(self, name, path, target=None):
             if name in POSIX_ONLY:

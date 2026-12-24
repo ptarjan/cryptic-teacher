@@ -96,8 +96,7 @@ def scopes(tree):
     return out
 
 
-def hits(path):
-    src = path.read_text(encoding="utf-8")
+def hits(src):
     tree = ast.parse(src)
     where = scopes(tree)
     found = []
@@ -145,20 +144,30 @@ def imports(tree):
     return names
 
 
-def is_reader(path):
-    return bool(READER_NAME.match(path.stem)) or bool(imports(ast.parse(path.read_text(encoding="utf-8"))) & READER_IMPORT)
+def is_reader(stem, src):
+    return bool(READER_NAME.match(stem)) or bool(imports(ast.parse(src)) & READER_IMPORT)
+
+
+def unlisted(name, src):
+    """(the hits of tools/<name>, whose text is `src`, that ALLOWED does not list; the ALLOWED keys its
+    other hits use). tools/push_checks.py asks this of a push's changed files."""
+    bad, used = [], set()
+    if name.startswith("test_") or name in CENTRAL or not is_reader(name.removesuffix(".py"), src):
+        return bad, used
+    for line, fn, why, seg in hits(src):
+        if (name, fn) in ALLOWED:
+            used.add((name, fn))
+        else:
+            bad.append(f"tools/{name}:{line} in {fn}(): {why}: {seg}")
+    return bad, used
 
 
 def violations():
     bad, used = [], set()
     for path in sorted(TOOLS.glob("*.py")):
-        if path.name.startswith("test_") or path.name in CENTRAL or not is_reader(path):
-            continue
-        for line, fn, why, seg in hits(path):
-            if (path.name, fn) in ALLOWED:
-                used.add((path.name, fn))
-                continue
-            bad.append(f"tools/{path.name}:{line} in {fn}(): {why}: {seg}")
+        found, listed = unlisted(path.name, path.read_text(encoding="utf-8"))
+        bad += found
+        used |= listed
     return bad, used
 
 
