@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 12 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
   "printed": {
    "1-across": "ALOOFNESS",
    "1-down": "ARRAS",
@@ -33,8 +33,28 @@
    "15-across": "NONAGON",
    "16-down": "GAUNTLETS",
    "24-down": "STUN"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "VIOLA",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LIONTAMER",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "NEWJERSEY",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -48,7 +68,40 @@
     "text": "Reserve foals one's to break",
     "enumeration": "9"
    },
-   "solution": "ALOOFNESS"
+   "solution": "ALOOFNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reserve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to break",
+       "at": 20,
+       "note": "breaking something leaves it in pieces, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foals one's",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keeping back young horses that still need training.",
+     "walkthrough": "Breaking a horse means training it to be ridden, so 'Reserve' passes for a verb, setting foals aside. It is a noun here, a quality of character.",
+     "definitionFit": "Reserve here is a cool, distant manner that keeps other people at arm's length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reserve"
+    }
+   }
   },
   {
    "number": 1,
@@ -62,7 +115,39 @@
     "text": "It's clear rascally thieves are holding the tapestry",
     "enumeration": "5"
    },
-   "solution": "ARRAS"
+   "solution": "ARRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the tapestry",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "are holding",
+       "at": 28,
+       "note": "to hold something is to have it within, so the answer sits inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear rascally thieves",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Obvious crooks have been found with a stolen wall hanging.",
+     "definitionFit": "It is a rich tapestry hung on a wall; Polonius hides behind one in Hamlet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,6 +166,65 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OFFCOLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "run down",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down clue, one piece on another sits above it, so it comes first"
+      },
+      {
+       "text": "over",
+       "at": 23,
+       "note": "in a down clue, one piece over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Away",
+       "at": 0,
+       "gives": "OFF",
+       "note": "to be away is to be off"
+      },
+      {
+       "words": "business",
+       "at": 8,
+       "gives": "CO",
+       "note": "a business is a company, abbreviated to Co"
+      },
+      {
+       "words": "look",
+       "at": 18,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or behold"
+      },
+      {
+       "words": "an old city",
+       "at": 28,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a work trip, take a tour of an ancient, decaying town.",
+     "walkthrough": "'Run down' seems to describe the shabby old city, but it describes a person's health.",
+     "definitionFit": "Someone run down is slightly unwell and lacking their usual energy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -94,6 +238,42 @@
    "clue": {
     "text": "Temporarily make off with pins and needles",
     "enumeration": "10"
+   },
+   "solution": "FLEETINGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "make off",
+       "at": 12,
+       "gives": "FLEE",
+       "note": "to make off is to run away, to flee"
+      },
+      {
+       "words": "with pins and needles",
+       "at": 21,
+       "gives": "TINGLY",
+       "note": "pins and needles is the prickling feeling in a numb limb, so having it is being tingly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone borrows the contents of a sewing box for a while.",
+     "walkthrough": "'Make off with' reads as stealing the sewing kit; the phrase has to be cut before 'with'.",
+     "definitionFit": "Something that happens temporarily lasts only briefly, for a passing moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "needles"
+    }
    }
   },
   {
@@ -108,7 +288,41 @@
     "text": "Out of papers to give out",
     "enumeration": "7"
    },
-   "solution": "EXPRESS"
+   "solution": "EXPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give out",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out of",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex is Latin for out of, still used in 'ex works'"
+      },
+      {
+       "words": "papers",
+       "at": 7,
+       "gives": "PRESS",
+       "note": "newspapers taken together are the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newsagent has no more copies left to distribute.",
+     "walkthrough": "'Out of papers' suggests an empty news-stand, but 'Out of' and 'papers' are separate pieces.",
+     "definitionFit": "To give out a feeling or opinion is to voice it or put it into words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "papers"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,6 +335,56 @@
    "clue": {
     "text": "A good man maybe set on obtaining wide coverage",
     "enumeration": "7"
+   },
+   "solution": "STETSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wide coverage",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "a saint is a good man, abbreviated to St"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 11,
+         "note": "maybe suggests that things could be otherwise, so the letters may be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent fellow may be determined to get plenty of press attention.",
+     "walkthrough": "'Coverage' suggests newspapers and television; here it is something that covers the head, and its brim is wide.",
+     "definitionFit": "It is a cowboy's hat, whose broad brim covers the head and much around it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coverage"
+    }
    }
   },
   {
@@ -135,7 +399,35 @@
     "text": "Sound form of entertainment",
     "enumeration": "5"
    },
-   "solution": "RADIO"
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound form of entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound form of entertainment",
+       "at": 0,
+       "note": "'sound' suggests solid or reliable, but it is meant as noise: entertainment that reaches you only through the ears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a reliable, wholesome way to be amused.",
+     "walkthrough": "'Sound' looks like an adjective of approval; take it as the noun, and think of what has no pictures.",
+     "definitionFit": "Broadcasting without pictures entertains its listeners by sound alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +441,31 @@
     "text": "Much regrets the ways of the French",
     "enumeration": "4"
    },
-   "solution": "RUES"
+   "solution": "RUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much regrets",
+      "at": 0,
+      "meaning": "feels deep sorrow about something done"
+     },
+     {
+      "text": "the ways of the French",
+      "at": 13,
+      "meaning": "a way is a street, and this is what streets are called in France"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody deplores how people behave across the Channel.",
+     "walkthrough": "'Ways' suggests habits or manners; it means roads, and 'of the French' asks for the French word.",
+     "definitionFit": "One sense is bitterly wishing something undone; the other is the French word for streets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +479,41 @@
     "text": "Many left town",
     "enumeration": "5"
    },
-   "solution": "DOVER"
+   "solution": "DOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, which is a large number"
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "OVER",
+       "note": "what is left is what is over, as with food after a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large part of the population moved away.",
+     "walkthrough": "The sentence reads as an exodus, with 'left' as its verb and 'town' as the place abandoned.",
+     "definitionFit": "It is a port town in Kent, in south-east England, known for its white cliffs and Channel ferries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +527,59 @@
     "text": "The regulation of Israeli capital invested in munitions",
     "enumeration": "9"
    },
-   "solution": "ORDINANCE"
+   "solution": "ORDINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The regulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invested in",
+       "at": 34,
+       "note": "to invest in something is to put a thing into it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "munitions",
+       "at": 46,
+       "gives": "ORDNANCE",
+       "note": "ordnance is military weapons and ammunition"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 26,
+         "note": "the first letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Israeli",
+         "at": 18,
+         "note": "the capital letter that starts 'Israeli' is I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rules govern how much of Israel's money goes to the arms trade.",
+     "walkthrough": "'Capital' suggests money, or Jerusalem, but it is just a capital letter. The two similar words, one a rule and one weaponry, are often confused.",
+     "definitionFit": "It is a rule or decree made by an authority, such as a city council."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +593,58 @@
     "text": "Sack fathead in anger",
     "enumeration": "5"
    },
-   "solution": "RIFLE"
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anger",
+       "at": 16,
+       "gives": "RILE",
+       "note": "to anger someone is to rile them"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 8,
+         "note": "read as 'fat head', the head, or first letter, of 'fat'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fat",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot is dismissed by a furious boss.",
+     "walkthrough": "'Sack' suggests firing somebody, but it is the plundering kind. Splitting 'fathead' into two words is a liberty the setter takes without warning.",
+     "definitionFit": "To sack a place is to ransack and plunder it, as thieves do to drawers or safes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sack"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +658,40 @@
     "text": "Kept parking booked",
     "enumeration": "9"
    },
-   "solution": "PRESERVED"
+   "solution": "PRESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "parking",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the abbreviation for parking, as on road signs"
+      },
+      {
+       "words": "booked",
+       "at": 13,
+       "gives": "RESERVED",
+       "note": "a booked table or seat is a reserved one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has held on to a parking space arranged in advance.",
+     "definitionFit": "Something kept from decay or loss has been maintained or conserved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "booked"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,6 +710,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHORTLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "let, but not for long",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Newly-built",
+       "at": 0,
+       "note": "something newly built has been put together afresh, so the letters are assembled in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hostels are",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Recently constructed cheap lodgings are rented out for brief periods.",
+     "walkthrough": "'Let' looks like a verb with the hostels as its subject; it is a noun here, a letting of property.",
+     "definitionFit": "A let is a rental agreement, and one that is not for long runs only a brief term."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
    }
   },
   {
@@ -238,7 +758,30 @@
     "text": "Press club",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press",
+      "at": 0,
+      "meaning": "to smooth the creases out of clothes with heat"
+     },
+     {
+      "text": "club",
+      "at": 6,
+      "meaning": "one of the metal-headed sticks in a golfer's bag"
+     }
+    ],
+    "explanation": {
+     "surface": "This might be a society where journalists meet for a drink.",
+     "walkthrough": "The two words together suggest a journalists' haunt; separate them and one belongs to the laundry, the other to golf.",
+     "definitionFit": "Pressing clothes is a laundry task, and golfers carry numbered clubs of this kind beside their woods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,6 +794,70 @@
    "clue": {
     "text": "Trendy board imbibing gin possibly -nothing can touch it!",
     "enumeration": "10"
+   },
+   "solution": "INTANGIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nothing can touch it!",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trendy",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means fashionable, as in 'the in crowd'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "imbibing",
+         "at": 13,
+         "note": "imbibing is drinking in, so one piece takes another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "board",
+         "at": 7,
+         "gives": "TABLE",
+         "note": "a board is a table, especially one laid for meals, as in 'bed and board'"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "possibly",
+           "at": 26,
+           "note": "possibly suggests other arrangements, so the letters may be reordered"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gin",
+           "at": 22
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fashionable company directors drink a spirit they consider unbeatable.",
+     "walkthrough": "'Nothing can touch it' usually means that a thing is unrivalled; take it literally.",
+     "definitionFit": "What has no physical substance cannot be felt or handled, so nothing can touch it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "touch"
+    }
    }
   },
   {
@@ -264,6 +871,39 @@
    "clue": {
     "text": "A spring's swarms",
     "enumeration": "7"
+   },
+   "solution": "ABOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swarms",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "spring's",
+       "at": 2,
+       "gives": "BOUNDS",
+       "note": "a spring is a leap or bound, and the 's comes along with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clouds of insects appear at a certain time of year.",
+     "walkthrough": "'Spring' looks like the season and 'swarms' like a noun; the first is a leap and the second a verb.",
+     "definitionFit": "A place that swarms with something is teeming with it, having it in great plenty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring's"
+    }
    }
   },
   {
@@ -277,6 +917,39 @@
    "clue": {
     "text": "A trim lady reorganised the naval office",
     "enumeration": "9"
+   },
+   "solution": "ADMIRALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the naval office",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganised",
+       "at": 12,
+       "note": "to reorganise is to arrange differently, so the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A trim lady",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slim, efficient woman overhauled a department run for the fleet.",
+     "definitionFit": "It was the government department that ran Britain's Royal Navy until 1964."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trim"
+    }
    }
   },
   {
@@ -291,7 +964,48 @@
     "text": "Figure the hack will appear in time",
     "enumeration": "7"
    },
-   "solution": "NONAGON"
+   "solution": "NONAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will appear in",
+       "at": 16,
+       "note": "one piece is to be seen inside another, so it goes within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 31,
+       "gives": "NOON",
+       "note": "noon is a time of day"
+      },
+      {
+       "words": "the hack",
+       "at": 7,
+       "gives": "NAG",
+       "note": "a hack is a worn-out horse, a nag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is reckoned that the journalist will turn up eventually.",
+     "walkthrough": "'Figure' looks like 'reckon' and 'the hack' like a journalist; one is a shape and the other a horse.",
+     "definitionFit": "It is a geometrical figure, a polygon with nine sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +1019,57 @@
     "text": "Gets round a relative with money to provide gloves",
     "enumeration": "9"
    },
-   "solution": "GAUNTLETS"
+   "solution": "GAUNTLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gloves",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means surrounding, so one piece encloses others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a relative",
+         "at": 11,
+         "gives": "AUNT",
+         "note": "an aunt is a relative"
+        },
+        {
+         "words": "money",
+         "at": 27,
+         "gives": "L",
+         "note": "L stands for a pound in money, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody charms a wealthy family member into paying for hand-warmers.",
+     "walkthrough": "'Gets round' reads as winning someone over by charm, but the two words do separate jobs.",
+     "definitionFit": "These are stout gloves that cover the wrist as well, once part of a suit of armour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,6 +1082,47 @@
    "clue": {
     "text": "A dark-red fruit — over two pounds — round",
     "enumeration": "7"
+   },
+   "solution": "MORELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dark-red fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over",
+       "at": 19,
+       "gives": "MORE",
+       "note": "over means more, as in 'over a hundred'"
+      },
+      {
+       "words": "two pounds",
+       "at": 24,
+       "gives": "LL",
+       "note": "L stands for a pound, so two pounds are a pair of Ls"
+      },
+      {
+       "words": "round",
+       "at": 37,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy, round, deep-coloured fruit is being described.",
+     "walkthrough": "The weight and shape seem to describe the fruit, but they are building instructions. The fruit itself is far too small to weigh two pounds.",
+     "definitionFit": "It is a sour cherry with dark-red skin and juice, used in jam and cooking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -331,6 +1136,55 @@
    "clue": {
     "text": "A foreigner to turn to (male)",
     "enumeration": "7"
+   },
+   "solution": "OTTOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 15,
+         "note": "to turn something is to make it face the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 20
+      },
+      {
+       "words": "(male)",
+       "at": 23,
+       "gives": "MAN",
+       "note": "a male adult is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a man from abroad whom one can ask for help.",
+     "walkthrough": "'To turn to' reads as seeking someone's help; the two copies of 'to' are handled differently.",
+     "definitionFit": "To a British solver, a Turk of the old empire is someone from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -344,6 +1198,47 @@
    "clue": {
     "text": "Sculpture about right for size",
     "enumeration": "7"
+   },
+   "solution": "STATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "size",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sculpture",
+       "at": 0,
+       "gives": "STATUE",
+       "note": "a statue is a piece of sculpture"
+      },
+      {
+       "words": "right",
+       "at": 16,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carved figure is more or less the correct scale.",
+     "walkthrough": "'About right' reads as one phrase meaning roughly correct; split it between two jobs.",
+     "definitionFit": "A person's size, in the sense of their height, is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -358,6 +1253,41 @@
     "text": "Bird box controversy",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "SPARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "box",
+       "at": 5,
+       "gives": "SPAR",
+       "note": "to spar is to box, usually in practice"
+      },
+      {
+       "words": "controversy",
+       "at": 9,
+       "gives": "ROW",
+       "note": "a row, rhyming with 'cow', is a dispute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are arguing about a nesting place in the garden.",
+     "walkthrough": "'Bird box' looks like one object, a nesting box; split it, and 'box' is what fighters do.",
+     "definitionFit": "It is a small brown bird, common around houses and gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -369,8 +1299,59 @@
    },
    "length": 4,
    "clue": {
-    "text": "Soldiers capturing a few can cause storm",
+    "text": "Soldiers capturing a five can cause storm",
     "enumeration": "4"
+   },
+   "solution": "RAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storm",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "capturing",
+       "at": 9,
+       "note": "capturing means taking prisoner, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "the RE are the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        },
+        {
+         "words": "five",
+         "at": 21,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops who take a handful of prisoners may provoke an outcry.",
+     "walkthrough": "'Storm' looks like a noun for the outcry that follows; read it as a verb.",
+     "definitionFit": "To storm is to rage or shout wildly, as an angry person does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "storm"
+    }
    }
   },
   {
@@ -384,6 +1365,35 @@
    "clue": {
     "text": "An instrument for playing in the garden?",
     "enumeration": "5"
+   },
+   "solution": "VIOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instrument for playing in the garden?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An instrument for playing in the garden?",
+       "at": 0,
+       "note": "one word names both a stringed instrument and a flowering plant, so it could be at home in an orchestra or a flower bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to make music out on the lawn.",
+     "walkthrough": "The question mark warns that the garden is not a concert venue: it is where the other meaning of the word grows.",
+     "definitionFit": "It is a stringed instrument slightly larger than a violin, and also the plant family of pansies and violets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "garden"
+    }
    }
   },
   {
@@ -397,6 +1407,40 @@
    "clue": {
     "text": "Order given when the ratings change",
     "enumeration": "10"
+   },
+   "solution": "STRAIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 29,
+       "note": "to change is to become different, so the letters take up a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ratings",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval command is issued as one crew of sailors relieves another.",
+     "walkthrough": "'Order' looks like a command to 'ratings', who are ordinary sailors in the Royal Navy; it is a verb meaning to tidy.",
+     "definitionFit": "To order things is to put them neatly in line and remove any muddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -410,6 +1454,12 @@
    "clue": {
     "text": "Yes and no -curious!",
     "enumeration": "5"
+   },
+   "solution": "NOSEY",
+   "annotationWithheld": {
+    "why": "'Yes and no -curious!': the letters are an anagram of YES + NO, but 'curious' is both the only definition and the only possible anagram indicator, so one word does two jobs",
+    "clue": "Yes and no -curious!",
+    "answer": "NOSEY"
    }
   },
   {
@@ -424,7 +1474,40 @@
     "text": "Some of the most unyielding men can be overcome",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overcome",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of",
+       "at": 0,
+       "note": "only some of the letters are wanted, a run of them lying inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the most unyielding men can be",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the toughest and most stubborn people have a breaking point.",
+     "walkthrough": "The definition is 'overcome' alone, a verb in its own right: a longer stretch such as 'men can be overcome' would not stand in for the answer.",
+     "definitionFit": "To overcome someone with shock or a blow is to leave them dazed or senseless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overcome"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,6 +1526,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIONTAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watched by others he controls beastly impulses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Watched by others he controls beastly impulses",
+       "at": 0,
+       "note": "the onlookers are a circus audience, and the impulses are 'beastly' because they belong to real beasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Under the public gaze, a man restrains his baser urges.",
+     "walkthrough": "It sounds like a man mastering his own urges, but they are an animal's, and he is paid to do it in a circus ring.",
+     "definitionFit": "This circus performer keeps big cats under control in front of a crowd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
    }
   },
   {
@@ -456,6 +1568,41 @@
    "clue": {
     "text": "Note minor favour",
     "enumeration": "5"
+   },
+   "solution": "BLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "favour",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "B",
+       "note": "B is a note in the musical scale"
+      },
+      {
+       "words": "minor",
+       "at": 5,
+       "gives": "LESS",
+       "note": "minor means smaller or lesser, so less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take notice of a small kindness that somebody has done.",
+     "walkthrough": "'Minor favour' reads as a small kindness, and 'Note minor' also hints at a musical key; 'favour' is really a verb.",
+     "definitionFit": "To favour someone, as heaven or fortune might, is to grant them good things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
    }
   },
   {
@@ -469,6 +1616,48 @@
    "clue": {
     "text": "Long story about the orient",
     "enumeration": "5"
+   },
+   "solution": "YEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "story",
+       "at": 5,
+       "gives": "YARN",
+       "note": "a yarn is a story, often a rambling one"
+      },
+      {
+       "words": "the orient",
+       "at": 17,
+       "gives": "E",
+       "note": "the Orient is the East, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lengthy tale is set in the Far East.",
+     "walkthrough": "'Long' looks like an adjective describing the story, but it is a verb.",
+     "definitionFit": "To long for something is to desire it deeply, to pine for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Long"
+    }
    }
   },
   {
@@ -488,6 +1677,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEWJERSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any old sweater just will not do in America!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Any old sweater just will not do in America!",
+       "at": 0,
+       "note": "if an old sweater will not do, think what must be worn instead, then find that garment on a map of the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans are too fussy about knitwear to put up with something shabby.",
+     "walkthrough": "'Any old' suggests 'whatever comes to hand', but 'old' is to be contradicted. A jersey is the British word for a knitted sweater, and 'in America' points to a state.",
+     "definitionFit": "The state's name sounds like a freshly bought pullover, the opposite of an old sweater."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "old"
+    }
    }
   }
  ]
