@@ -328,7 +328,7 @@ def answer_typos(puzzle, raw, fill, sources=None):
         return {}, [f"{eid}: answerTypo is for an answer misread off a scan; this puzzle's source "
                     f"is {source}, whose printed answers are not misread" for eid in claims]
     by_id = {entry_id(e): e for e in puzzle["entries"]}
-    rows = sharded_table.load("source_answer_wrong")
+    rows = sharded_table.of_puzzle("source_answer_wrong", puzzle.get("id"))
     printed = provenance.printed_answers(puzzle)
     problems, fixes = [], {}
     for eid, v in claims.items():

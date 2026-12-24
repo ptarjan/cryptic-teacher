@@ -18,7 +18,9 @@ row goes and a merge never sees one row in two files. Every shard is a flat
 object keyed "puzzle id/entry id", one row per line (json_merge.dump_lines), and
 merged per key by .gitattributes' json-keys driver.
 
-load(name) is the whole table; update(name, {key: row, or None to drop it}) changes
+load(name) is the whole table; of_puzzle(name, id) is the rows of the one shard that holds
+that puzzle's, for a caller that looks up one puzzle (the whole table is hundreds of files
+to parse); update(name, {key: row, or None to drop it}) changes
 those rows and no others. For a table not sharded they read and write the one
 file tools/data/<name>.json, so a caller needs not know.
 
@@ -109,6 +111,18 @@ def load(name, data=None):
     for p in files(name, data):
         rows.update(_read(p))
     return rows
+
+
+def of_puzzle(name, pid, data=None):
+    """The rows of table `name` that puzzle `pid`'s are among: its one shard ({} when there
+    is none), so another puzzle's row missing here says nothing. Read from disk each call: a
+    sibling run files rows between two calls."""
+    if not sharded(name):
+        return load(name, data)
+    try:
+        return _read(folder(name, data) / f"{shard_of(str(pid))}.json")
+    except FileNotFoundError:
+        return {}
 
 
 def split(rows):

@@ -240,6 +240,19 @@ with tempfile.TemporaryDirectory() as tmp:
     same("drop_unshown drops it", gone, ["13-across"])
     same("and the table no longer holds it", sharded_table.load("source_clue_wrong", Path(tmp)), {})
 
+# of_puzzle() is load() cut to the puzzle's shard, whichever part that is.
+with tempfile.TemporaryDirectory() as tmp:
+    rows = {k: bad_row for k in ("times-18001/1-across", "times-18749/3-down", "times-18740/9-down", "azed-82/32-across")}
+    for table in ("source_clue_wrong", "setter_error"):
+        sharded_table.save(table, rows, Path(tmp))
+        for pid in ("times-18001", "times-18749", "azed-82", "times-19001", "nosuch"):
+            mine = lambda t: {k: v for k, v in t.items() if k.startswith(pid + "/")}
+            same(f"of_puzzle({table}, {pid}) holds that puzzle's rows",
+                 mine(sharded_table.of_puzzle(table, pid, Path(tmp))), mine(rows))
+    same("and reads its shard alone",
+         set(sharded_table.of_puzzle("source_clue_wrong", "times-18749", Path(tmp))),
+         {"times-18749/3-down", "times-18740/9-down"})
+
 # Every committed shard holds only the rows its name picks. A shard cut into more
 # parts (sharded_table.PART) without its rows being moved leaves a stale copy
 # that load() lets override the real one and save() deletes, so a worker's

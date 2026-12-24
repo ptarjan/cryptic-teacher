@@ -44,8 +44,9 @@ puzzle_path.write_text(json.dumps({"id": "times-396", "entries": [
     light(26, "across", STALE, "CONNED"), light(28, "down", "Rodin takes a bite", "ROBINS")]}))
 rows = {"times-396/26-across": [STALE, FIXED, "Scan reads: the feed ran on into the next clue"],
         "times-396/28-down": ["Rodin takes a bite", "Robin takes a bite", "OCR misread: Rodin"]}
-real_load = AC.sharded_table.load
-AC.sharded_table.load = lambda name, data=None: rows if name == "source_clue_wrong" else real_load(name, data)
+real_rows = AC.sharded_table.of_puzzle
+AC.sharded_table.of_puzzle = lambda name, pid, data=None: (
+    rows if name == "source_clue_wrong" else real_rows(name, pid, data))
 
 def fresh():
     return {"26-across": {"def": "Swindled", "wp": "cd([Swindled])",

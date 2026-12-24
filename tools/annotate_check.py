@@ -867,7 +867,7 @@ def drop_noop_printed_clue(path, pending, data=DATA):
         return []
     puzzle = read_puzzle_file(path)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.load("source_clue_wrong", data)
+    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
     committed = validate_annotations.committed_entries(path)
     dropped = []
     for eid, a in ann.items():
@@ -905,7 +905,7 @@ def corrected_puzzle(path, ann, data=DATA):
     misdirectedWord to "none" on every check (times-396 26-across, 28-down; the apply then
     refused, and the burn's re-check after restore_puzzle did too, discarding two solves)."""
     puzzle = read_puzzle_file(path)
-    clue_rows = sharded_table.load("source_clue_wrong", data)
+    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
     for e in puzzle["entries"]:
         clue = e.get("clue")
         if not isinstance(clue, dict):
@@ -946,7 +946,7 @@ def mend_misprinted_clues(path, pending, data=DATA):
     if not isinstance(ann, dict) or (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return []
     by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.load("source_clue_wrong", data)
+    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
     changed = []
     for eid, a in ann.items():
         if not (isinstance(a, dict) and annotation.is_model(a) and eid in by_id):
@@ -1003,7 +1003,7 @@ def mend_short_misread_evidence(path, pending, data=DATA):
     if not isinstance(ann, dict):
         return []
     by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.load("source_clue_wrong", data)
+    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
     short = lambda s, p, w: any("characters" in x
                                 for x in validate_annotations.clue_row_problems(s, p, w))
     changed = []
@@ -1055,7 +1055,7 @@ def drop_unread_rewords(path, pending, data=DATA):
             or not any(isinstance(a, dict) and "printedClue" in a for a in ann.values())):
         return {}
     by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.load("source_clue_wrong", data)
+    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
     committed = V.committed_entries(path) or {}
     out = {}
     for eid, a in ann.items():
@@ -1121,8 +1121,8 @@ def file_rows(path, pending, data=DATA, page_get=None):
     unknown = sorted({eid for _, eid, _ in wants} - set(by_id))
     if unknown:
         return [], f"{', '.join(unknown)}: not an entry of {puzzle['id']}, so nothing to file"
-    answer_rows = sharded_table.load("source_answer_wrong", data)
-    clue_rows = sharded_table.load("source_clue_wrong", data)
+    answer_rows = sharded_table.of_puzzle("source_answer_wrong", puzzle.get("id"), data)
+    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
     printed = provenance.printed_answers(puzzle)
     committed = validate_annotations.committed_entries(path)
     fixes ={eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
