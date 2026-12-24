@@ -15,8 +15,77 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 68 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "TENDERNESS",
+   "3-down": "DUENNA",
+   "5-down": "EVOKE",
+   "6-down": "STYLE",
+   "7-down": "FLYINGFISH",
+   "9-across": "CLIO",
+   "10-across": "MINERALOGY",
+   "11-across": "LEVIED",
+   "13-down": "INSPIRE",
+   "14-down": "VERBOSE",
+   "15-across": "CANAL",
+   "15-down": "CAMBERWELL",
+   "16-down": "NASTURTIUM",
+   "17-down": "LARNE",
+   "18-across": "ANGLE",
+   "20-across": "MISER",
+   "22-across": "NOISOME",
+   "23-across": "ELUDE",
+   "25-down": "SWIFTS",
+   "26-across": "BERET",
+   "27-down": "RADIO",
+   "28-down": "TRADE",
+   "31-across": "INDIANFILE",
+   "32-across": "LOUD"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "ROADS",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GOLDBEATER",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SIEVE",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ADIEU",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "IDIOT",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BRIEF",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "FLOWERSHOW",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +99,61 @@
     "text": "In Sterne's case perhaps there's possibly an end of affection",
     "enumeration": "10"
    },
-   "solution": "TENDERNESS"
+   "solution": "TENDERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affection",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece is to be found within another"
+      },
+      {
+       "text": "there's possibly an",
+       "at": 25,
+       "note": "says that something may be discovered there, so a piece sits within the other letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "case perhaps",
+         "at": 12,
+         "note": "perhaps suggests the letters could be otherwise, so they are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sterne's",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "end",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the novelist Sterne had fallen out of love.",
+     "walkthrough": "Laurence Sterne wrote 'Tristram Shandy', but only the letters of the name matter. 'An end of affection' sounds like love dying; the last word alone is what is wanted.",
+     "definitionFit": "Affection is a gentle fondness, the feeling shown in loving care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +166,40 @@
    "clue": {
     "text": "Obviously nothing good to live up to",
     "enumeration": "4"
+   },
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously nothing good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up to",
+       "at": 31,
+       "note": "in a down entry, up means the letters are read from the bottom towards the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "live",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's standards are so low that there is no ideal to follow.",
+     "walkthrough": "'Live up to' reads as one phrase about standards; split it, and 'up' is a direction in the grid.",
+     "definitionFit": "Something wicked plainly has nothing good in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -57,7 +214,35 @@
     "text": "The shadow, as it were, of senorita",
     "enumeration": "6"
    },
-   "solution": "DUENNA"
+   "solution": "DUENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shadow, as it were, of senorita",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shadow, as it were, of senorita",
+       "at": 0,
+       "note": "a shadow here is a person who follows someone everywhere, in this case an older woman watching over a young Spanish one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young Spanish woman casts a dark shape on the ground.",
+     "walkthrough": "The shadow is a companion, not a patch of shade: Spanish families employed a chaperone to go everywhere with an unmarried daughter.",
+     "definitionFit": "A chaperone in a Spanish household follows her young charge about like a shadow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shadow"
+    }
+   }
   },
   {
    "number": 4,
@@ -70,6 +255,34 @@
    "clue": {
     "text": "Many of them are designated A or B",
     "enumeration": "5"
+   },
+   "solution": "ROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many of them are designated A or B",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many of them are designated A or B",
+       "at": 0,
+       "note": "in Britain the letters A and B, followed by a number, classify the routes that traffic uses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of things, perhaps exam papers, is sorted into two grades.",
+     "walkthrough": "A and B suggest marks or blood groups. In Britain they label major and lesser traffic routes, such as the A1.",
+     "definitionFit": "British highways are classified by letter, the A1 and the B1040 for instance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "designated"
+    }
    }
   },
   {
@@ -84,7 +297,53 @@
     "text": "Bring out the girl, she's all right at heart",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "she's",
+       "at": 20,
+       "note": "read as 'she has', so this piece holds another one"
+      },
+      {
+       "text": "at heart",
+       "at": 36,
+       "note": "at heart means in the middle, so the other piece goes at the centre"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 10,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      },
+      {
+       "words": "all right",
+       "at": 26,
+       "gives": "OK",
+       "note": "OK is an informal way to say all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges that a shy girl be encouraged, for she is good underneath.",
+     "walkthrough": "'Bring out the girl' sounds like helping someone lose their shyness; the definition stops after two words.",
+     "definitionFit": "To call up a memory or feeling is to bring it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 6,
@@ -95,10 +354,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Manner writing or once a means to it",
+    "text": "Manner of writing or once a means to it",
     "enumeration": "5"
    },
-   "solution": "STYLE"
+   "solution": "STYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manner of writing",
+      "at": 0,
+      "meaning": "the way an author puts words together"
+     },
+     {
+      "text": "once a means to it",
+      "at": 21,
+      "meaning": "a pointed tool with which people in ancient times wrote on wax tablets"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone reflects on how people write and what they once wrote with.",
+     "walkthrough": "The second half uses an old sense: the word was once also the name of the writing tool now called a stylus.",
+     "definitionFit": "An author's characteristic way with words, and the old pointed instrument used for writing on wax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 7,
@@ -109,7 +391,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Is this the one one you feel like when out of your element?",
+    "text": "Is this the one you feel like when out of your element?",
     "enumeration": "6-4",
     "separators": [
      {
@@ -118,7 +400,35 @@
      }
     ]
    },
-   "solution": "FLYINGFISH"
+   "solution": "FLYINGFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this the one you feel like when out of your element?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this the one you feel like when out of your element?",
+       "at": 0,
+       "note": "the element is water, and the creature is one that leaves it to glide through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked how they feel in unfamiliar surroundings.",
+     "walkthrough": "The idiom for being out of your element is 'a fish out of water'; the clue asks which kind really does leave the water.",
+     "definitionFit": "This sea creature leaps from the water, its natural element, and glides above the waves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "element"
+    }
+   }
   },
   {
    "number": 8,
@@ -137,6 +447,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOLDBEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He strikes to get really worthwhile leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He strikes to get really worthwhile leaves",
+       "at": 0,
+       "note": "the striking is done with a hammer, and the leaves are very thin sheets of precious metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker downs tools to win decent holidays.",
+     "walkthrough": "'Strikes' and 'leaves' suggest industrial action for better holidays. The striking is hammering, and the leaves are the thin metal sheets used in gilding.",
+     "definitionFit": "This craftsman hammers precious metal into the thin leaf used for gilding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strikes"
+    }
    }
   },
   {
@@ -151,7 +490,35 @@
     "text": "Muse historically",
     "enumeration": "4"
    },
-   "solution": "CLIO"
+   "solution": "CLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muse historically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Muse historically",
+       "at": 0,
+       "note": "muse is a noun here: one of the nine Greek goddesses of the arts, the one in charge of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to ponder the past.",
+     "walkthrough": "'Muse' looks like a verb, to ponder; it is one of the nine sister goddesses of Greek myth, each with her own art.",
+     "definitionFit": "In Greek myth she is the goddess who presides over history."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Muse"
+    }
+   }
   },
   {
    "number": 10,
@@ -165,7 +532,35 @@
     "text": "The science of the dug-out?",
     "enumeration": "10"
    },
-   "solution": "MINERALOGY"
+   "solution": "MINERALOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The science of the dug-out?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The science of the dug-out?",
+       "at": 0,
+       "note": "the dug-out is whatever has been dug out of the earth, such as ores and crystals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers make a careful study of building their shelters.",
+     "walkthrough": "A dug-out is a soldiers' underground shelter or a hollowed canoe; take it literally, as what has been dug out of the ground.",
+     "definitionFit": "It is the study of ores, crystals and other substances dug from the earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dug-out"
+    }
+   }
   },
   {
    "number": 11,
@@ -179,7 +574,65 @@
     "text": "A form of 2 down of French about imposed rates",
     "enumeration": "6"
    },
-   "solution": "LEVIED"
+   "solution": "LEVIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imposed rates",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A form of",
+         "at": 0,
+         "note": "another form of something is a different arrangement of it, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "2 down",
+         "at": 10,
+         "gives": "EVIL",
+         "note": "this points to the answer at that number in the grid, whose letters are used"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 27,
+         "note": "about can mean turned round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of French",
+         "at": 17,
+         "gives": "DE",
+         "note": "the French word for 'of' is de"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One kind of French tax is being discussed.",
+     "walkthrough": "'Imposed' is a past tense verb here, with 'rates' its object: British rates were local property taxes.",
+     "definitionFit": "To have charged a tax is to have imposed it; rates were a British local tax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -192,6 +645,35 @@
    "clue": {
     "text": "Only the finest are allowed to go through it…",
     "enumeration": "5"
+   },
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only the finest are allowed to go through it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only the finest are allowed to go through it",
+       "at": 0,
+       "note": "finest means smallest in grain, not best, and the thing is a kitchen tool with a mesh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exclusive gateway admits only the very best people.",
+     "walkthrough": "'Finest' sounds like highest quality; it means the smallest particles, those that pass through a mesh.",
+     "definitionFit": "A mesh for sifting lets only the smallest grains pass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "finest"
+    }
    }
   },
   {
@@ -206,7 +688,39 @@
     "text": "To instruct by divine influence in part of the church maybe",
     "enumeration": "7"
    },
-   "solution": "INSPIRE"
+   "solution": "INSPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To instruct by divine influence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 32
+      },
+      {
+       "words": "part of the church maybe",
+       "at": 35,
+       "gives": "SPIRE",
+       "note": "a spire is the tall pointed top of a church tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Religious teaching takes place in one area of a church.",
+     "walkthrough": "'In part of the church' looks like where the teaching happens, but 'in' supplies its own letters.",
+     "definitionFit": "Prophets were said to be guided by God, breathed into by a divine power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 14,
@@ -220,7 +734,32 @@
     "text": "Wordy",
     "enumeration": "7"
    },
-   "solution": "VERBOSE"
+   "solution": "VERBOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wordy",
+       "at": 0,
+       "note": "given to using too many words; the clue is a plain description with nothing else to work out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is simply a synonym, with no wordplay to confirm it, so the crossing letters have to do that.",
+     "definitionFit": "Someone long-winded uses more words than are needed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -234,7 +773,57 @@
     "text": "… but can all but fifty barge through this?",
     "enumeration": "5"
    },
-   "solution": "CANAL"
+   "solution": "CANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barge through this",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "can",
+       "at": 6
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but",
+         "at": 14,
+         "pick": 2,
+         "note": "all but something means everything except it, so that part is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 10
+        },
+        {
+         "words": "fifty",
+         "at": 18,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people, all except fifty, push their way through a gap.",
+     "walkthrough": "'Barge' looks like a verb, to push rudely; it is the flat-bottomed boat. The opening dots only carry on from the clue before.",
+     "definitionFit": "It is a man-made waterway, and a barge is a boat that travels through one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barge"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +837,47 @@
     "text": "This beauty certainly looks well supporting an arched form",
     "enumeration": "10"
    },
-   "solution": "CAMBERWELL"
+   "solution": "CAMBERWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This beauty certainly",
+      "at": 0,
+      "note": "the beauty is a butterfly whose name begins with this word; 'certainly' only adds emphasis"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 33,
+       "note": "in a down entry, the piece that supports another stands beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an arched form",
+       "at": 44,
+       "gives": "CAMBER",
+       "note": "a camber is a slight upward curve, as on the surface of a road"
+      },
+      {
+       "words": "well",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attractive person looks good holding up an arch.",
+     "walkthrough": "The Camberwell Beauty is a butterfly, named after the district of south London where it was first noticed in Britain.",
+     "definitionFit": "The word goes before 'Beauty' in the name of a dark-winged butterfly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beauty"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +891,41 @@
     "text": "It must run a bit wild but is cultivated too",
     "enumeration": "10"
    },
-   "solution": "NASTURTIUM"
+   "solution": "NASTURTIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is cultivated too",
+      "at": 27,
+      "note": "a verb phrase standing for the thing that gardeners cultivate"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bit wild",
+       "at": 14,
+       "note": "wild means out of control, so the letters run into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It must run a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden plant spreads untidily even though someone looks after it.",
+     "walkthrough": "The whole clue also describes the plant, a trailing garden flower that sprawls if left alone. The 'a' belongs with the letters, not with 'bit'.",
+     "definitionFit": "It is a bright trailing flower grown in gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 17,
@@ -276,7 +939,40 @@
     "text": "Learn another way to spell port",
     "enumeration": "5"
    },
-   "solution": "LARNE"
+   "solution": "LARNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "another way to spell",
+       "at": 6,
+       "note": "spelling a word another way means putting its letters in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Learn",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is told to master an alternative spelling of a short word.",
+     "walkthrough": "It is a ferry port in Northern Ireland, on the coast north of Belfast.",
+     "definitionFit": "This harbour town in Northern Ireland has ferries to Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 18,
@@ -290,7 +986,31 @@
     "text": "To look for a catch may be obtuse",
     "enumeration": "5"
    },
-   "solution": "ANGLE"
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To look for a catch",
+      "at": 0,
+      "meaning": "to fish with a rod and line, where the catch is what you land"
+     },
+     {
+      "text": "may be obtuse",
+      "at": 20,
+      "meaning": "in geometry, obtuse describes one of between 90 and 180 degrees"
+     }
+    ],
+    "explanation": {
+     "surface": "Suspecting a trick may be a sign of stupidity.",
+     "walkthrough": "The 'catch' is a fish, not a snag, and 'obtuse' belongs to geometry, not to slow wits.",
+     "definitionFit": "Someone fishing hopes for a catch, and a geometrical corner over 90 degrees is obtuse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "obtuse"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,6 +1023,34 @@
    "clue": {
     "text": "It means farewell to one's friends",
     "enumeration": "5"
+   },
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It means farewell to one's friends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It means farewell to one's friends",
+       "at": 0,
+       "note": "a word of parting borrowed from French, said to those one is leaving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decision will cost somebody all their companions.",
+     "walkthrough": "'It means' sounds like a sad consequence, as if friendships must end; it simply gives the meaning of a word.",
+     "definitionFit": "It is a French word for goodbye, also used in English."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -316,6 +1064,57 @@
    "clue": {
     "text": "Made certain like us turning colour",
     "enumeration": "7"
+   },
+   "solution": "ASSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 13,
+       "gives": "AS",
+       "note": "as can mean like, in comparisons"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 21,
+         "note": "turning means going round to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "colour",
+       "at": 29,
+       "gives": "RED",
+       "note": "red is a colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody else was convinced, blushing just as we did.",
+     "walkthrough": "'Turning colour' reads as one phrase, blushing or going pale; the two words do separate jobs.",
+     "definitionFit": "To have guaranteed something is to have made it certain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -327,10 +1126,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "He may be avaricious and is certainly bore",
+    "text": "He may be avaricious and is certainly a bore",
     "enumeration": "5"
    },
-   "solution": "MISER"
+   "solution": "MISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be avaricious",
+      "at": 0,
+      "meaning": "a person who hoards money and hates to spend it"
+     },
+     {
+      "text": "certainly a bore",
+      "at": 28,
+      "meaning": "a large tool for boring wells in the ground"
+     }
+    ],
+    "explanation": {
+     "surface": "A greedy man is also very dull company.",
+     "walkthrough": "'Bore' looks like a tedious person. The word has a rarer second meaning, a boring tool used in sinking wells.",
+     "definitionFit": "One who hoards money is avaricious, and the rarer sense is a tool that bores into the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 21,
@@ -343,6 +1166,35 @@
    "clue": {
     "text": "His delight was a play by Sherwood",
     "enumeration": "5"
+   },
+   "solution": "IDIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His delight was a play by Sherwood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His delight was a play by Sherwood",
+       "at": 0,
+       "note": "the title of the play is this person's, with an apostrophe, followed by the word Delight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre lover particularly enjoyed one dramatist's work.",
+     "walkthrough": "Robert E. Sherwood was an American dramatist, and 'Idiot's Delight' (1936) won him a Pulitzer Prize. Sherwood Forest and Robin Hood are not involved.",
+     "definitionFit": "Robert Sherwood's 1936 stage work was named after this foolish person's 'Delight'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "delight"
+    }
    }
   },
   {
@@ -357,7 +1209,48 @@
     "text": "Possibly an outcry about the order is objectionable",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "objectionable",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Possibly an outcry",
+       "at": 0,
+       "gives": "NOISE",
+       "note": "an outcry is one example of a noise"
+      },
+      {
+       "words": "the order",
+       "at": 25,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People may protest at a command they find offensive.",
+     "walkthrough": "'The order' looks like a command; it is an honour, given by the British monarch to a small number of distinguished people.",
+     "definitionFit": "Something foul-smelling or offensive is objectionable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,7 +1264,60 @@
     "text": "Dodge the point before the fight becomes rough",
     "enumeration": "5"
    },
-   "solution": "ELUDE"
+   "solution": "ELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "before means this piece comes ahead of the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the point",
+       "at": 6,
+       "gives": "E",
+       "note": "E is for east, a point of the compass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "becomes rough",
+         "at": 33,
+         "note": "rough means disordered, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the fight",
+         "at": 23,
+         "gives": "DUEL",
+         "note": "a duel is a fight between two people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter is advised to avoid the sword tip before things turn nasty.",
+     "walkthrough": "'Dodge the point' sounds like avoiding a blade or an argument; the definition is the first word alone.",
+     "definitionFit": "To escape from someone by cunning is to dodge them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,6 +1330,40 @@
    "clue": {
     "text": "As leading man, we object to her",
     "enumeration": "5"
+   },
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leading man",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "we object",
+       "at": 16,
+       "gives": "US",
+       "note": "the object form of 'we' is us, as in 'they saw us'"
+      },
+      {
+       "words": "her",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male star says that the cast do not want a certain actress.",
+     "walkthrough": "'Object' is the grammatical term, not a protest, and the 'leading man' leads people to their seats.",
+     "definitionFit": "In a theatre or at a wedding, he leads people to their places."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -398,7 +1378,48 @@
     "text": "Birds give direction astern of fleet",
     "enumeration": "6"
    },
-   "solution": "SWIFTS"
+   "solution": "SWIFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "astern of",
+       "at": 21,
+       "note": "astern means behind a ship, so this piece comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fleet",
+       "at": 31,
+       "gives": "SWIFT",
+       "note": "fleet can be an adjective meaning fast"
+      },
+      {
+       "words": "direction",
+       "at": 11,
+       "gives": "S",
+       "note": "S is for south, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seabirds behind a group of ships show which way to sail.",
+     "walkthrough": "'Fleet' looks like ships, helped by 'astern'; it is the adjective meaning quick.",
+     "definitionFit": "They are fast-flying birds that resemble swallows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fleet"
+    }
+   }
   },
   {
    "number": 26,
@@ -412,7 +1433,48 @@
     "text": "About to wager about a cap",
     "enumeration": "5"
    },
-   "solution": "BERET"
+   "solution": "BERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cap",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to wager",
+       "at": 6,
+       "gives": "BET",
+       "note": "to bet is to wager money"
+      },
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is on the point of betting on a piece of headgear.",
+     "walkthrough": "The two uses of 'about' do different jobs: one means 'concerning' and the other 'around'.",
+     "definitionFit": "It is a soft flat round cap associated with France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,6 +1487,35 @@
    "clue": {
     "text": "Not offering lengthy employment to a barman?",
     "enumeration": "5"
+   },
+   "solution": "BRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not offering lengthy employment to a barman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not offering lengthy employment to a barman?",
+       "at": 0,
+       "note": "the barman works at the Bar, the legal profession, and is given his work in a bundle of papers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub will only take on staff for a short time.",
+     "walkthrough": "The 'barman' is a barrister, a British court lawyer, not a pub worker. The papers that give him work share a name with a word for 'short'.",
+     "definitionFit": "A barrister's instructions go by this name, which also means short, so the work sounds far from lengthy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barman"
+    }
    }
   },
   {
@@ -439,7 +1530,35 @@
     "text": "Such activity may be pleasing to the ear but dangerous",
     "enumeration": "5"
    },
-   "solution": "RADIO"
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such activity may be pleasing to the ear but dangerous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such activity may be pleasing to the ear but dangerous",
+       "at": 0,
+       "note": "put the word in front of 'activity': as two words it is broadcasting, as one word it is a nuclear hazard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hobby makes a nice sound but carries a risk.",
+     "walkthrough": "'Such activity' tells you to join the missing word to 'activity'. Broadcasts please the ear; the single joined word is what makes uranium dangerous.",
+     "definitionFit": "Broadcasting pleases the ear, and the same letters before 'activity' name the danger from uranium."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "activity"
+    }
+   }
   },
   {
    "number": 28,
@@ -453,7 +1572,34 @@
     "text": "Buying at this price is not for the average consumer",
     "enumeration": "5"
    },
-   "solution": "TRADE"
+   "solution": "TRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buying at this price is not for the average consumer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Buying at this price is not for the average consumer",
+       "at": 0,
+       "note": "the price is the lower one charged to shopkeepers and others in the business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is too expensive for ordinary shoppers.",
+     "walkthrough": "It sounds like a price too high for most people; it is really a lower one that the public is not offered.",
+     "definitionFit": "This kind of price is a wholesale one, offered to businesses and not to the public."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
+   }
   },
   {
    "number": 29,
@@ -466,6 +1612,46 @@
    "clue": {
     "text": "Her intelligence takes precedence, so dry up!",
     "enumeration": "6"
+   },
+   "solution": "WITHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dry up",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes precedence",
+       "at": 17,
+       "note": "taking precedence means going first, so this piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intelligence",
+       "at": 4,
+       "gives": "WIT",
+       "note": "wit is intelligence or quickness of mind"
+      },
+      {
+       "words": "Her",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rude speaker tells someone to be quiet because a cleverer woman should speak.",
+     "walkthrough": "'Dry up!' sounds like a rude order to stop talking; it means what plants do without water.",
+     "definitionFit": "Plants without water shrivel and lose their moisture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -479,6 +1665,40 @@
    "clue": {
     "text": "A cathedral tone is in part a matter of voice",
     "enumeration": "4"
+   },
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a matter of voice",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is in part",
+       "at": 17,
+       "note": "in part means that only some of the letters are wanted, a run inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cathedral tone",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sound heard in a great church depends partly on the singers.",
+     "walkthrough": "The clue reads as a remark on church music; only a stretch of the letters is needed.",
+     "definitionFit": "It is a singing range, that of a high male or low female singer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -499,7 +1719,41 @@
      }
     ]
    },
-   "solution": "INDIANFILE"
+   "solution": "INDIANFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Method of progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the brave",
+       "at": 37,
+       "gives": "INDIAN",
+       "note": "brave is an old word for a Native American warrior, called an Indian in 1961"
+      },
+      {
+       "words": "used to wear down",
+       "at": 19,
+       "gives": "FILE",
+       "note": "a file is a rough metal tool used to wear a surface down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gradual campaign is meant to exhaust courageous people.",
+     "walkthrough": "'Brave' is a noun, a warrior, not an adjective. The answer is a dated phrase for walking one behind another, now usually 'single file'.",
+     "definitionFit": "It is a way of moving along, with people walking one behind another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brave"
+    }
+   }
   },
   {
    "number": 32,
@@ -513,7 +1767,60 @@
     "text": "Look, you sound a number and make it truly audible!",
     "enumeration": "4"
    },
-   "solution": "LOUD"
+   "solution": "LOUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "truly audible",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word meaning look"
+      },
+      {
+       "op": "homophone",
+       "spelt": "U",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 10,
+         "note": "sound means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 6,
+         "gives": "YOU",
+         "note": "the word you is said the same way as the name of a single letter"
+        }
+       ]
+      },
+      {
+       "words": "a number",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer is urged to perform a song so that everyone can hear it.",
+     "walkthrough": "'Sound a number' suggests performing a song; here the number is a Roman numeral.",
+     "definitionFit": "Something at high volume can certainly be heard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 33,
@@ -532,6 +1839,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLOWERSHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its prizes are sought by a growing number of enthusiasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its prizes are sought by a growing number of enthusiasts",
+       "at": 0,
+       "note": "the enthusiasts are gardeners, who are growing plants, not increasing in number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competition is becoming more and more popular.",
+     "walkthrough": "'Growing' sounds like increasing; these enthusiasts are the ones doing the growing, in their gardens.",
+     "definitionFit": "Gardeners compete there for prizes with the blooms they have grown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "growing"
+    }
    }
   }
  ]

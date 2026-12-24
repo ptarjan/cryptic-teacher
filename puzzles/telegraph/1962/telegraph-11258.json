@@ -15,8 +15,66 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "RETAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SCORCH",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "RIPARIAN",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HONEYBEE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "STINGRAY",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SKETCHBOOK",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EPILOGUE",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "KRUGER",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LONGHAIR",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "EGRESS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,56 @@
    "clue": {
     "text": "Sounds like-repeated advice to hold a funeral, but vitamin B might have prevented it",
     "enumeration": "8"
+   },
+   "solution": "BERIBERI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vitamin B might have prevented it",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "repeated",
+       "at": 12,
+       "note": "something repeated is said a second time, so one piece is used twice over"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "BERI",
+       "indicators": [
+        {
+         "text": "Sounds like",
+         "at": 0,
+         "note": "a word is to be taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "advice to hold a funeral",
+         "at": 21,
+         "gives": "BURY",
+         "note": "anyone told to hold a funeral is being told to bury"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps urging a burial, though the right vitamins might have saved the patient.",
+     "walkthrough": "The medical half is literal: this wasting disease comes from a lack of thiamine, which is vitamin B1.",
+     "definitionFit": "The illness is caused by a shortage of thiamine, so a proper diet would have warded it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "funeral"
+    }
    }
   },
   {
@@ -42,6 +150,49 @@
    "clue": {
     "text": "Some of our transport to the Orient in front on figures!",
     "enumeration": "6"
+   },
+   "solution": "BREAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in front on figures",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 22,
+       "note": "one piece leads on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some of our transport",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR is British Rail, the nationalised railway of the setter's day"
+      },
+      {
+       "words": "the Orient",
+       "at": 25,
+       "gives": "EAST",
+       "note": "the Orient is the East, the lands of Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British vehicles bound for Asia are leading in the statistics.",
+     "walkthrough": "The figures are human bodies, not numbers, and 'in front' says which side of the body to look at.",
+     "definitionFit": "It is on the front of the human figure, the chest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
    }
   },
   {
@@ -55,6 +206,30 @@
    "clue": {
     "text": "Recount the shopkeeper's price?",
     "enumeration": "6"
+   },
+   "solution": "RETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recount",
+      "at": 0,
+      "meaning": "to tell a story or pass on details"
+     },
+     {
+      "text": "the shopkeeper's price",
+      "at": 8,
+      "meaning": "what a customer pays in a shop, as opposed to the wholesale price"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is asked to add up a tradesman's charge again.",
+     "walkthrough": "'Recount' looks like counting again, but it means telling.",
+     "definitionFit": "To relate a tale in detail, and the price charged to the public over the counter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recount"
+    }
    }
   },
   {
@@ -68,6 +243,41 @@
    "clue": {
     "text": "Big red effort needed between east and west?",
     "enumeration": "6"
+   },
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed between east and west",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "effort",
+       "at": 8,
+       "note": "an effort is an attempt at making something, so these letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Big red",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Soviets must work hard to improve relations across the Iron Curtain.",
+     "walkthrough": "In 1962 east and west meant the Cold War. They are also two of the seats at a card table, which gives the clue its second meaning.",
+     "definitionFit": "A structure spans the gap between two sides, and it is also the card game in which East and West are partners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -82,6 +292,40 @@
     "text": "Part of Greater London for the poor man to get about in",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "ROEHAMPTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Greater London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get about in",
+       "at": 40,
+       "note": "to get about is to move around, so these letters change their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the poor man",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless fellow wanders through a district of the capital.",
+     "walkthrough": "The setter turns 'the poor man' into an apt wanderer, since this London suburb is a well-to-do one.",
+     "definitionFit": "It is a suburb in south-west London, near Putney and Richmond Park."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -95,6 +339,35 @@
    "clue": {
     "text": "Set a very hot pace",
     "enumeration": "6"
+   },
+   "solution": "SCORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set a very hot pace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Set a very hot pace",
+       "at": 0,
+       "note": "'hot' works twice: going extremely fast, and burning the surface of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner goes off at a punishing speed.",
+     "walkthrough": "The informal sense of tearing along at speed supplies the pace; the everyday sense, to burn, supplies the heat.",
+     "definitionFit": "Informally, to travel at great speed; literally, to singe with heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
    }
   },
   {
@@ -108,6 +381,60 @@
    "clue": {
     "text": "Its case is hard, and it might get a raw substitute for its beam",
     "enumeration": "8"
+   },
+   "solution": "CRAYFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its case is hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "might get a",
+       "at": 25,
+       "note": "to get something is to have it put in, so one part is open to exchange"
+      },
+      {
+       "text": "substitute for its",
+       "at": 41,
+       "note": "a substitute takes another's place, so one run of letters is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 22,
+       "gives": "CRAWFISH",
+       "note": "the creature under its variant name, as it is spelt once the exchange has been made"
+      },
+      {
+       "words": "raw",
+       "at": 37,
+       "gives": "RAW",
+       "note": "this word is the run that changes places"
+      },
+      {
+       "words": "beam",
+       "at": 60,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a difficult position may be given an inferior light.",
+     "walkthrough": "The clue describes the exchange from the other side: replace the beam with 'raw' and you have the creature's other name, crawfish.",
+     "definitionFit": "This freshwater relative of the lobster has a tough outer shell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -121,6 +448,35 @@
    "clue": {
     "text": "Why not try this sort of location for a bank-holiday?",
     "enumeration": "8"
+   },
+   "solution": "RIPARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why not try this sort of location for a bank-holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Why not try this sort of location for a bank-holiday",
+       "at": 0,
+       "note": "a bank holiday is a British public holiday, but the bank here is the one beside a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends a place to spend a public holiday.",
+     "walkthrough": "The hyphen helps the pun: a holiday spent on a bank, with water running past.",
+     "definitionFit": "The adjective describes anything situated on the bank of a river."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bank-holiday"
+    }
    }
   },
   {
@@ -140,6 +496,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HONEYBEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The buzzer that produces the sweetest thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The buzzer that produces the sweetest thing",
+       "at": 0,
+       "note": "a buzzer suggests an electric bell, but this one is an insect that buzzes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pressing an electric bell brings something delightful.",
+     "walkthrough": "'Buzzer' is meant literally, as a thing that buzzes, and the sweet thing is what it stores in the comb.",
+     "definitionFit": "This insect hums as it flies and makes a sweet food from nectar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buzzer"
+    }
    }
   },
   {
@@ -153,6 +538,40 @@
    "clue": {
     "text": "We indent for woven product",
     "enumeration": "8"
+   },
+   "solution": "ENTWINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woven",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "product",
+       "at": 20,
+       "note": "a product is something made from raw material, so these letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We indent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm places an order for some textile goods.",
+     "walkthrough": "'Woven product' looks like one phrase for cloth, and 'indent' like an official order for goods; 'woven' stands alone as the definition.",
+     "definitionFit": "Strands that are twisted or laced together fit both descriptions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
    }
   },
   {
@@ -166,6 +585,48 @@
    "clue": {
     "text": "A boat whose spread includes an indication of early times",
     "enumeration": "6"
+   },
+   "solution": "SAMPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 20,
+       "note": "one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spread",
+       "at": 13,
+       "gives": "SPAN",
+       "note": "the spread of a bridge or of wings is its span"
+      },
+      {
+       "words": "an indication of early times",
+       "at": 29,
+       "gives": "AM",
+       "note": "AM marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broad vessel carries some relic of antiquity.",
+     "walkthrough": "'Early times' suggests ancient history, but it means only the morning hours on a clock.",
+     "definitionFit": "It is a small flat-bottomed craft used on rivers and harbours in China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -185,6 +646,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STINGRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The angler who hooks one will not find it spineless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The angler who hooks one will not find it spineless",
+       "at": 0,
+       "note": "'spineless' suggests cowardly, but here it is literal: this catch carries a sharp, venomous spine on its tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fisherman discovers that his catch puts up a brave fight.",
+     "walkthrough": "'Spineless' plays on lacking courage and on lacking an actual spine.",
+     "definitionFit": "This flat fish has a barbed, poisonous spine on its whip-like tail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spineless"
+    }
    }
   },
   {
@@ -198,6 +688,46 @@
    "clue": {
     "text": "A very loud fish causing a breach of the peace",
     "enumeration": "6"
+   },
+   "solution": "AFFRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a breach of the peace",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "very loud",
+       "at": 2,
+       "gives": "FF",
+       "note": "FF stands for fortissimo, the musical instruction to play very loudly"
+      },
+      {
+       "words": "fish",
+       "at": 12,
+       "gives": "RAY",
+       "note": "a ray is a flat-bodied sea fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy sea creature disturbs everybody's quiet.",
+     "definitionFit": "In law, it is a fight in a public place that frightens other people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -217,6 +747,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SKETCHBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ideas from which larger works may be drawn are often outlined in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ideas from which larger works may be drawn are often outlined in it",
+       "at": 0,
+       "note": "'drawn' and 'outlined' sound like planning in words, but both are meant literally, with a pencil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plans for great projects are commonly summarised in some document.",
+     "walkthrough": "'Drawn' can mean derived or made with a pencil, and 'works' can be paintings.",
+     "definitionFit": "An artist makes rough preliminary drawings in this pad before starting a painting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drawn"
+    }
    }
   },
   {
@@ -230,6 +789,41 @@
    "clue": {
     "text": "Useful implement some wheel, braces have",
     "enumeration": "10"
+   },
+   "solution": "SPOKESHAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useful implement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some wheel, braces",
+       "at": 17,
+       "gives": "SPOKES",
+       "note": "the rods that brace a wheel, joining hub to rim, are its spokes"
+      },
+      {
+       "words": "have",
+       "at": 36,
+       "gives": "HAVE",
+       "note": "this word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy tool that certain wheel braces possess.",
+     "walkthrough": "A wheel brace is a real tool for wheel nuts, but here the braces are the rods inside the wheel. Ignore the comma.",
+     "definitionFit": "It is a small two-handled plane for shaping curved wood, once used by wheelwrights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "braces"
+    }
    }
   },
   {
@@ -243,6 +837,35 @@
    "clue": {
     "text": "It has the last word, that's final",
     "enumeration": "8"
+   },
+   "solution": "EPILOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has the last word, that's final",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has the last word, that's final",
+       "at": 0,
+       "note": "having the last word usually means winning an argument; here the final words are those that close a play or book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists on winning the argument, and there is no appeal.",
+     "walkthrough": "'The last word' is literal here: nothing in the play or book is spoken or printed after it.",
+     "definitionFit": "It is the closing speech or section of a play or book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "word"
+    }
    }
   },
   {
@@ -256,6 +879,57 @@
    "clue": {
     "text": "The, vastness of the confused danger to civilisation's cradle",
     "enumeration": "8"
+   },
+   "solution": "GRANDEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vastness",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 37,
+       "note": "one piece leads on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 21,
+         "note": "confused things are muddled up, so these letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "civilisation's cradle",
+       "at": 40,
+       "gives": "UR",
+       "note": "Ur was an ancient Sumerian city in Mesopotamia, the region called the cradle of civilisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An immense and bewildering threat hangs over the birthplace of humanity.",
+     "definitionFit": "Something of imposing scale, such as a mountain range, has this quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cradle"
+    }
    }
   },
   {
@@ -269,6 +943,58 @@
    "clue": {
     "text": "It is best used in a call for help, to a fire for example",
     "enumeration": "8"
+   },
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is best used in a call for help, to a fire for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "used in",
+         "at": 11,
+         "note": "one piece is employed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call for help",
+         "at": 21,
+         "gives": "SOS",
+         "note": "SOS is the Morse distress signal"
+        },
+        {
+         "words": "best",
+         "at": 6,
+         "gives": "BEST"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something proves handy when the fire brigade is summoned.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay. In 1962 this mineral was still the standard material for fireproof clothing and blankets.",
+     "definitionFit": "This fibrous mineral does not burn, so it was used to protect people from flames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "best"
+    }
    }
   },
   {
@@ -282,6 +1008,49 @@
    "clue": {
     "text": "City that supplies drinks to the right place!",
     "enumeration": "10"
+   },
+   "solution": "PORTSMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 26,
+       "note": "one piece leads on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drinks",
+       "at": 19,
+       "gives": "PORTS",
+       "note": "port is a fortified wine, here in the plural"
+      },
+      {
+       "words": "the right place",
+       "at": 29,
+       "gives": "MOUTH",
+       "note": "the right place for a drink to go is the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town makes sure that refreshments reach the proper destination.",
+     "walkthrough": "'The right place' sounds like an address, but the drinks are on their way to someone's lips.",
+     "definitionFit": "It is a naval port on the south coast of England, a city since 1926."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -295,6 +1064,34 @@
    "clue": {
     "text": "He played an important part in S. African history…",
     "enumeration": "6"
+   },
+   "solution": "KRUGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He played an important part in S. African history",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He played an important part in S. African history",
+       "at": 0,
+       "note": "read plainly: a statesman who led the Boers against the British"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor or statesman is remembered for his role in a nation's past.",
+     "walkthrough": "This is general knowledge with almost no disguise. The dots only join the clue to the next one.",
+     "definitionFit": "Paul, president of the Transvaal, led Boer resistance to Britain before and during the Boer War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -308,6 +1105,53 @@
    "clue": {
     "text": "… and as another country is upset he helps to keep order in E. Africa",
     "enumeration": "6"
+   },
+   "solution": "ASKARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he helps to keep order in E. Africa",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 6,
+       "gives": "AS",
+       "note": "this word is used just as it stands"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 25,
+         "note": "to upset a thing is to turn it over, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another country",
+         "at": 9,
+         "gives": "IRAK",
+         "note": "Irak is an older spelling of Iraq"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "While a neighbouring state is in turmoil, a peacekeeper serves in Africa.",
+     "walkthrough": "The opening 'and' only carries on from the previous clue, whose country was South Africa.",
+     "definitionFit": "He was a locally recruited soldier or policeman serving a colonial power in East Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -321,6 +1165,49 @@
    "clue": {
     "text": "A number on earth evince a great need",
     "enumeration": "6"
+   },
+   "solution": "DEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number on earth evince a great need",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "in a down clue one piece rests on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "earth",
+       "at": 12,
+       "gives": "EARTH",
+       "note": "this word is used just as it stands"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Several people in the world are plainly very poor.",
+     "walkthrough": "'A number' suggests a crowd of people, but it is one Roman numeral. The whole clue also pictures the situation, many people showing want, with 'a great need' as its core.",
+     "definitionFit": "When many people go severely short of something, there is a scarcity of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -334,6 +1221,48 @@
    "clue": {
     "text": "Note in the vessel, to postpone sailing?",
     "enumeration": "6"
+   },
+   "solution": "LINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to postpone sailing",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessel",
+       "at": 12,
+       "gives": "LINER",
+       "note": "a liner is a large passenger ship"
+      },
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A written message on board asks the captain to delay departure.",
+     "walkthrough": "The note is a musical one, not a message left for the captain.",
+     "definitionFit": "Someone who puts off sailing is staying on instead of leaving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -347,6 +1276,60 @@
    "clue": {
     "text": "One who prefers the letter to the spirit, and splits hairs within",
     "enumeration": "8"
+   },
+   "solution": "PHARISEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who prefers the letter to the spirit, and splits hairs within",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 59,
+       "note": "one piece is to be placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "letter",
+       "at": 20,
+       "gives": "PEE",
+       "note": "the name of the letter P, spelt out"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "splits",
+         "at": 46,
+         "note": "splitting something breaks it up, so these letters are separated and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hairs",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stickler for the rules quibbles over tiny distinctions.",
+     "walkthrough": "The whole clue also describes the person: in the Gospels this Jewish sect is accused of keeping to the letter of the law and missing its spirit.",
+     "definitionFit": "The name came to mean a strict legalist who observes rules and neglects their purpose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -360,6 +1343,41 @@
    "clue": {
     "text": "It has got the arrangement to house the kin of 23across",
     "enumeration": "6"
+   },
+   "solution": "GHETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has got the arrangement to house the kin of 23across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 15,
+       "note": "an arrangement puts things into a new order, and here it is letters that are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "got the",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some building is laid out so as to accommodate a person's relatives.",
+     "walkthrough": "The whole clue is the definition. The person at 23 across belonged to a Jewish sect, so 'kin' means the Jewish people, once confined to such districts.",
+     "definitionFit": "It was the quarter of a city, first in Venice, where Jews were made to live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
    }
   },
   {
@@ -379,6 +1397,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most women do not favour it, not wanting a put-up job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most women do not favour it, not wanting a put-up job",
+       "at": 0,
+       "note": "a 'put-up job' is normally a fraud arranged in advance; here it is the chore of pinning something up on the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women on the whole disapprove of a prearranged swindle.",
+     "walkthrough": "The clue dates from 1962 and speaks of the fashion of its day: tresses worn down to the shoulders had to be pinned up.",
+     "definitionFit": "Tresses of this kind need pinning up, a task the setter says most women would avoid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
    }
   },
   {
@@ -392,6 +1439,34 @@
    "clue": {
     "text": "One way out",
     "enumeration": "6"
+   },
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One way out",
+       "at": 0,
+       "note": "read plainly: a path by which somebody leaves a place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a single means of escape from trouble.",
+     "walkthrough": "There is hardly any disguise here; the only trap is hearing 'one-way' as a traffic rule.",
+     "definitionFit": "It is a formal word for an exit, or for the act of leaving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -405,6 +1480,12 @@
    "clue": {
     "text": "In a melee a kris starts a sort of 12 across",
     "enumeration": "8"
+   },
+   "solution": "SKIRMISH",
+   "annotationWithheld": {
+    "why": "'In a melee a kris starts a sort of 12 across': 'in a melee' shuffles 'kris' into SKIR, which 'starts' the answer, but no clue word accounts for the remaining letters MISH",
+    "clue": "In a melee a kris starts a sort of 12 across",
+    "answer": "SKIRMISH"
    }
   }
  ]
