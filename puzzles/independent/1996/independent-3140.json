@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "TAKEHEART",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "STICKTOONESGUNS",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OPERAGOER",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "STAND",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SWEETSHOP",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ASOLDASTHEHILLS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +68,53 @@
    "clue": {
     "text": "Cooked, glowing with heat in oven? On the contrary",
     "enumeration": "7"
+   },
+   "solution": "ROASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one piece inside another"
+      },
+      {
+       "text": "On the contrary",
+       "at": 35,
+       "note": "on the contrary turns the statement round, so the container and the contents swap roles"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glowing with heat",
+       "at": 8,
+       "gives": "RED",
+       "note": "something heated until it glows is red"
+      },
+      {
+       "words": "oven",
+       "at": 29,
+       "gives": "OAST",
+       "note": "an oast is a kiln for drying hops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks whether a dish is hot from the oven and is told quite the opposite.",
+     "walkthrough": "'On the contrary' sounds like a denial of the whole description; it only swaps which thing is inside which. An oast is a hop-drying kiln, a familiar sight in the English county of Kent.",
+     "definitionFit": "Meat prepared by dry heat has been cooked this way, so the general word covers the particular method."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contrary"
+    }
    }
   },
   {
@@ -43,6 +128,43 @@
    "clue": {
     "text": "Dish with rice — it's mixed with roots",
     "enumeration": "7"
+   },
+   "solution": "RISOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish with rice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed with",
+       "at": 22,
+       "note": "mixed with says that the letters on either side are stirred together into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 17
+      },
+      {
+       "words": "roots",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rice meal has root vegetables stirred through it.",
+     "definitionFit": "It is a creamy Italian meal made by cooking rice slowly in stock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roots"
+    }
    }
   },
   {
@@ -62,6 +184,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANIMATEDCARTOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disney feature?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "ANIMATED + CARTOON",
+     "parts": [
+      {
+       "words": "No actor",
+       "at": 0,
+       "note": "read as an instruction, the second word of the solution set in lively motion by the first gives these letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Disney film seems to have no performer in it.",
+     "walkthrough": "The clue shows the result, and the solution is the instruction that produces it. The surface is also apt: such a film has drawings, not people, on screen.",
+     "definitionFit": "Disney is famous for feature-length films made from drawings, such as Snow White; the question mark marks an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -81,6 +233,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be encouraged",
+      "at": 0,
+      "meaning": "to gain confidence or new hope"
+     },
+     {
+      "text": "make plans for a transplant?",
+      "at": 18,
+      "meaning": "a literal reading: a surgeon preparing for such an operation has to collect the donated organ"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient is urged to be positive and prepare for an operation.",
+     "walkthrough": "The second half treats a familiar idiom as a literal job for a transplant surgeon.",
+     "definitionFit": "The idiom means to gain confidence, and a surgeon planning a transplant would literally need to collect that organ."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "transplant"
+    }
    }
   },
   {
@@ -94,6 +271,63 @@
    "clue": {
     "text": "After a climb, out-of-condition Dave's first to wilt",
     "enumeration": "5"
+   },
+   "solution": "DROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wilt",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 39,
+         "note": "first picks out the opening letter of the word it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dave's",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "After a climb",
+         "at": 0,
+         "note": "after a climb means having gone upwards, so in a down entry the letters read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out-of-condition",
+         "at": 15,
+         "gives": "POOR",
+         "note": "something out of condition is in a poor state"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unfit Dave is the earliest of the hikers to flag once they have gone uphill.",
+     "walkthrough": "'First to wilt' reads as one phrase about the weakest walker; 'first' belongs with 'Dave's'.",
+     "definitionFit": "A flower short of water hangs down limply, which is what both verbs describe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -107,6 +341,48 @@
    "clue": {
     "text": "Large lorry to which the French object",
     "enumeration": "7"
+   },
+   "solution": "ARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "object",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to which",
+       "at": 12,
+       "note": "to which says the next piece is added on to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Large lorry",
+       "at": 0,
+       "gives": "ARTIC",
+       "note": "artic is British shorthand for an articulated lorry, a truck with a separate trailer"
+      },
+      {
+       "words": "the French",
+       "at": 21,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French people protest against a huge truck.",
+     "walkthrough": "'The French object' reads as a nation protesting; 'object' is the noun, a thing, and stands alone as the definition.",
+     "definitionFit": "Both words name a thing or item, as in a household item."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -126,6 +402,80 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AUNATUREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unclad?",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so what comes before it goes round something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Relative",
+         "at": 0,
+         "gives": "AUNT",
+         "note": "an aunt is a relative"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "breaking",
+           "at": 9,
+           "note": "breaking suggests smashing something up, so the letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rule",
+           "at": 18
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 39,
+         "note": "initially points to the opening letter of the word it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "appearing",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member flouts the dress code by turning up with nothing on.",
+     "walkthrough": "'Rule about appearing' reads as one phrase, a dress code; 'about' in fact works as a container.",
+     "definitionFit": "The French phrase means in the natural state, used in English for being naked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -139,6 +489,42 @@
    "clue": {
     "text": "Experience some nourishment as terrible",
     "enumeration": "5"
+   },
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 11,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nourishment as terrible",
+       "at": 16,
+       "gives": "TASTE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody finds a meal quite awful.",
+     "walkthrough": "'Experience' looks like a verb governing the awful food; it stands apart as the definition, and 'some' starts the wordplay.",
+     "definitionFit": "To sample something briefly, such as freedom or success, is to experience it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -158,6 +544,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COURTMARTIALLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arraigned?",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Date",
+       "at": 0,
+       "gives": "COURT",
+       "note": "to date someone is to court them"
+      },
+      {
+       "words": "Roman poet",
+       "at": 5,
+       "gives": "MARTIAL",
+       "note": "Martial was a Roman poet known for his epigrams"
+      },
+      {
+       "words": "brought",
+       "at": 18,
+       "gives": "LED",
+       "note": "led can mean brought, as in brought along by the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman writer's companion for the evening is brought in and charged.",
+     "walkthrough": "'Date' looks like a noun, the poet's companion; it is a verb, to go out with. The question mark allows that only a military arraignment is meant.",
+     "definitionFit": "A soldier brought before a military tribunal is arraigned; the question mark signals that this is one kind of arraignment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Date"
+    }
    }
   },
   {
@@ -171,6 +598,40 @@
    "clue": {
     "text": "Tried ornamenting sad eyes",
     "enumeration": "7"
+   },
+   "solution": "ESSAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ornamenting",
+       "at": 6,
+       "note": "ornamenting suggests decorating or dressing something up, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sad eyes",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone attempted to brighten up a mournful look with make-up.",
+     "walkthrough": "'Tried ornamenting' reads as one attempt with make-up; split the two words, since the first alone is the definition.",
+     "definitionFit": "Both are past-tense verbs meaning attempted; the longer one is formal and literary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ornamenting"
+    }
    }
   },
   {
@@ -198,6 +659,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STICKTOONESGUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insist on self-defence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Insist on self-defence?",
+       "at": 0,
+       "note": "the usual sense is refusing to back down in an argument; taken literally, it is holding fast to the weapons that protect you"
+      }
+     ]
+    },
+    "spelling": "STICK TO ONE'S GUNS",
+    "explanation": {
+     "surface": "Someone demands the right to protect themselves.",
+     "definitionFit": "Someone who refuses to give up their position keeps insisting, and weapons kept close are a means of protection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "self-defence"
+    }
    }
   },
   {
@@ -211,6 +701,51 @@
    "clue": {
     "text": "Attendant finally spots rubbish",
     "enumeration": "5"
+   },
+   "solution": "TRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbish",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 10,
+         "note": "finally points to the closing letter of the word it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Attendant",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "spots",
+       "at": 18,
+       "gives": "RASH",
+       "note": "an outbreak of spots on the skin is a rash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cleaner eventually notices some litter.",
+     "walkthrough": "'Spots' looks like a verb meaning notices; it is a noun, the kind found on skin.",
+     "definitionFit": "Both mean refuse or garbage, the American word matching the British one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spots"
+    }
    }
   },
   {
@@ -224,6 +759,52 @@
    "clue": {
     "text": "Clearly taking one in without a fuss",
     "enumeration": "9"
+   },
+   "solution": "PATIENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without a fuss",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 8,
+       "note": "taking, completed by a later word, means that one piece absorbs another"
+      },
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in completes the phrase about absorbing, so a piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clearly",
+       "at": 0,
+       "gives": "PATENTLY",
+       "note": "patently means obviously or clearly"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone obviously welcomes a guest into their home with no bother.",
+     "definitionFit": "Waiting calmly, with no complaint, is doing it with no fuss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
    }
   },
   {
@@ -243,6 +824,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OPERAGOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ring-side seat for me!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ring-side seat for me!",
+       "at": 0,
+       "note": "the Ring is Wagner's cycle of four music dramas, so the speaker has a seat in the audience for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxing fan demands a place close to the action.",
+     "walkthrough": "'Ring-side' wants to be about boxing or the circus; the capital R that any first word carries hides the title of Wagner's Ring cycle.",
+     "definitionFit": "The speaker buys a seat to hear Wagner's Ring performed, so belongs to a musical theatre audience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ring-side"
+    }
    }
   },
   {
@@ -262,6 +872,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OFFSEASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "separated by",
+       "at": 33,
+       "note": "separated by says that something comes between the two parts of the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opposing states",
+       "at": 17,
+       "gives": "OFFON",
+       "note": "off and on are the two opposite states of a switch"
+      },
+      {
+       "words": "oceans",
+       "at": 46,
+       "gives": "SEAS",
+       "note": "oceans are seas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two hostile countries on far sides of the sea enjoy a lull.",
+     "walkthrough": "'Opposing states' suggests hostile countries; think of a light switch.",
+     "definitionFit": "At a holiday resort it is the time of year when few visitors come and business is slack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "states"
+    }
    }
   },
   {
@@ -275,6 +928,30 @@
    "clue": {
     "text": "Display principled resistance",
     "enumeration": "5"
+   },
+   "solution": "STAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display",
+      "at": 0,
+      "meaning": "a booth or stall showing goods at an exhibition"
+     },
+     {
+      "text": "principled resistance",
+      "at": 8,
+      "meaning": "a firm refusal to give way on a matter of conscience, as something a person takes or makes"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to show defiance on a point of conscience.",
+     "walkthrough": "'Display' looks like a verb with 'principled resistance' as its object; cut the clue between them and each part is a noun.",
+     "definitionFit": "An exhibition stall shows goods, and a person taking one against injustice is resisting on principle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Display"
+    }
    }
   },
   {
@@ -294,6 +971,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SWEETSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where suckers are parted from their lolly? Yes and no",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where suckers are parted from their lolly? Yes and no",
+       "at": 0,
+       "note": "suckers are people who suck confectionery, and lolly is both British slang for money and a treat on a stick: they hand over the first and leave with the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gullible people are cheated out of their money somewhere, or perhaps they are not.",
+     "walkthrough": "'Suckers' suggests dupes at a casino. 'Lolly' is British slang for money and also a lollipop, which explains 'Yes and no': customers lose one kind and gain the other.",
+     "definitionFit": "It is a place selling confectionery, where customers part with their money and come away with something to suck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suckers"
+    }
    }
   },
   {
@@ -307,6 +1013,48 @@
    "clue": {
     "text": "Old coin one found in Tube",
     "enumeration": "5"
+   },
+   "solution": "DUCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 13,
+       "note": "found in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tube",
+       "at": 22,
+       "gives": "DUCT",
+       "note": "a duct is a tube or channel carrying air, liquid or cables"
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a hundred'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody picks up an antique penny on the London Underground.",
+     "walkthrough": "The capital on 'Tube' suggests the London Underground, known as the Tube; here it is only a pipe.",
+     "definitionFit": "It was a gold or silver piece once used as money in several European countries, notably Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tube"
+    }
    }
   },
   {
@@ -320,6 +1068,72 @@
    "clue": {
     "text": "Stupid person runs everyone over during failure",
     "enumeration": "7"
+   },
+   "solution": "DULLARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 33,
+       "note": "during means in the course of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "failure",
+       "at": 40,
+       "gives": "DUD",
+       "note": "a dud is something that fails to work"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 28,
+         "note": "over suggests turning something over, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "runs",
+           "at": 14,
+           "gives": "R",
+           "note": "R is the cricket abbreviation for runs"
+          },
+          {
+           "words": "everyone",
+           "at": 19,
+           "gives": "ALL",
+           "note": "all can mean everyone"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot driver knocks down the whole crowd when something goes wrong.",
+     "walkthrough": "'Runs everyone over' reads as a driving disaster; 'runs' is the cricket score, and 'over' is a separate instruction.",
+     "definitionFit": "It is an old-fashioned insult for someone slow-witted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -333,6 +1147,49 @@
    "clue": {
     "text": "Voices raised in arguments beside river",
     "enumeration": "9"
+   },
+   "solution": "FALSETTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voices raised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beside",
+       "at": 27,
+       "note": "beside sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 34,
+       "gives": "FAL",
+       "note": "the Fal is a river in Cornwall, in south-west England"
+      },
+      {
+       "words": "arguments",
+       "at": 17,
+       "gives": "SETTOS",
+       "note": "set-tos are arguments or fights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People shout at each other in a row on the riverbank.",
+     "walkthrough": "The voices are raised in pitch, not in volume or anger.",
+     "definitionFit": "These are singing voices pushed up above the normal male range, so they are raised in pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raised"
+    }
    }
   },
   {
@@ -346,6 +1203,57 @@
    "clue": {
     "text": "Saturday is this setter, we hear; he hopes to do this!",
     "enumeration": "7"
+   },
+   "solution": "SATISFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he hopes to do this!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Saturday",
+       "at": 0,
+       "gives": "SAT"
+      },
+      {
+       "words": "is",
+       "at": 9
+      },
+      {
+       "op": "homophone",
+       "spelt": "FY",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 25,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this setter",
+         "at": 12,
+         "gives": "PHI",
+         "note": "the setter of this puzzle is Phi, whose name is the Greek letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The compiler of the Saturday puzzle has a hope for it.",
+     "walkthrough": "The setter's name is printed with the puzzle, and here it is part of the wordplay. The Greek letter is said to rhyme with 'pie'.",
+     "definitionFit": "A setter hopes to please or content the solvers, so the clue describes the aim of the job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -359,6 +1267,40 @@
    "clue": {
     "text": "An allergy unfortunately affecting the voice-box",
     "enumeration": "9"
+   },
+   "solution": "LARYNGEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affecting the voice-box",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunately",
+       "at": 11,
+       "note": "unfortunately suggests things have gone wrong, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An allergy",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's allergic reaction has sadly left them hoarse.",
+     "walkthrough": "The whole clue reads as one medical complaint, but 'affecting the voice-box' stands alone as an adjective phrase.",
+     "definitionFit": "The voice-box is the larynx, and this adjective describes anything to do with it, such as a complaint of the throat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfortunately"
+    }
    }
   },
   {
@@ -372,6 +1314,69 @@
    "clue": {
     "text": "Move gingerly, being nearly naked, say, on rising",
     "enumeration": "5"
+   },
+   "solution": "NUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move gingerly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 21,
+         "note": "nearly says the word is not quite complete, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "naked",
+         "at": 28,
+         "gives": "NUDE",
+         "note": "nude means naked"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on rising",
+         "at": 40,
+         "note": "on rising means going up, so in a down entry the letters read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 35,
+         "gives": "EG",
+         "note": "say can mean for example, which is e.g."
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wearing hardly anything gets out of bed with great care.",
+     "walkthrough": "'On rising' suggests getting out of bed; in a down clue it is an instruction about direction.",
+     "definitionFit": "To shift something with small, gentle pushes is to move it with care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -385,6 +1390,68 @@
    "clue": {
     "text": "Lecturer's attention occupied by overture from Haydn (a composer)",
     "enumeration": "5"
+   },
+   "solution": "LEHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a composer",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lecturer",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "occupied by",
+         "at": 21,
+         "note": "occupied by says that one piece has another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "attention",
+         "at": 11,
+         "gives": "EAR",
+         "note": "someone's ear is their attention, as in having the boss's ear"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "overture from",
+           "at": 33,
+           "note": "an overture is an opening, so this takes the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Haydn",
+           "at": 47
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music academic is absorbed in the opening of a Haydn work.",
+     "walkthrough": "Haydn is named as if he were the composer wanted, but he supplies only his opening; the definition is a different one.",
+     "definitionFit": "Franz, who wrote the operetta The Merry Widow, was an Austro-Hungarian writer of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overture"
+    }
    }
   },
   {
@@ -398,6 +1465,46 @@
    "clue": {
     "text": "Peculiarity I observed in Italian restaurant",
     "enumeration": "5"
+   },
+   "solution": "TRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peculiarity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "observed in",
+       "at": 14,
+       "note": "observed in says that one piece is seen inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian restaurant",
+       "at": 26,
+       "gives": "TRAT",
+       "note": "trat is a short informal form of trattoria"
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner notices something odd while eating at a trattoria.",
+     "walkthrough": "'I observed' reads as a diner and a verb; the 'I' is just a letter, and 'observed in' says where it is seen.",
+     "definitionFit": "A characteristic that marks a person out is a distinguishing feature of theirs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "observed"
+    }
    }
   },
   {
@@ -429,6 +1536,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASOLDASTHEHILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At one's peak age?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At one's peak age?",
+       "at": 0,
+       "note": "peak can be a summit, so this describes someone whose years match those of high ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in the prime of life.",
+     "walkthrough": "'Peak age' suggests the prime of life; take 'peak' as a summit and the person is the very opposite of youthful.",
+     "definitionFit": "The simile means extremely ancient, comparing a person's years with those of raised ground, or peaks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peak"
+    }
    }
   },
   {
@@ -442,6 +1578,59 @@
    "clue": {
     "text": "Forcibly extract information about round prison",
     "enumeration": "7"
+   },
+   "solution": "DUNGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forcibly extract",
+       "at": 0,
+       "gives": "DUN",
+       "note": "to dun is to press someone hard for payment, extracting money from them"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "information",
+         "at": 17,
+         "gives": "GEN",
+         "note": "gen is British slang for information"
+        },
+        {
+         "words": "round",
+         "at": 35,
+         "gives": "O",
+         "note": "the letter O is round in shape"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Interrogators squeeze details out of someone concerning a circular jail.",
+     "walkthrough": "'Information about' looks like one phrase, and 'round' looks like a description of the prison; both words belong to the wordplay.",
+     "definitionFit": "It is an underground cell, typically beneath a castle, where captives were locked up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -455,6 +1644,41 @@
    "clue": {
     "text": "Quickly charge, without great intent",
     "enumeration": "7"
+   },
+   "solution": "RAPIDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "charge",
+       "at": 8,
+       "gives": "RAP",
+       "note": "a rap is a criminal charge, as in a murder rap"
+      },
+      {
+       "words": "without great intent",
+       "at": 16,
+       "gives": "IDLY",
+       "note": "idly means with no particular purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a sudden rush forward but does not really mean it.",
+     "walkthrough": "'Quickly charge' looks like an order to rush; the comma is misleading, since the two words belong to different parts of the clue.",
+     "definitionFit": "Both adverbs mean at high speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   }
  ]

@@ -16,7 +16,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
+  "printed": {
+   "1-across": "DOUBLE",
+   "1-down": "DISPATCH",
+   "2-down": "USUALLY",
+   "3-down": "LORGNETTE",
+   "5-down": "LEMONSQUEEZERS",
+   "6-down": "HYPER",
+   "7-down": "BAZOOKA",
+   "10-across": "SQUIREDOM",
+   "12-across": "ATLANTA",
+   "14-across": "CRYPT",
+   "15-across": "TEQUILAS",
+   "18-across": "AUVERGNE",
+   "23-across": "WHOSWHO",
+   "26-across": "OUIJA"
+  },
   "hand": {
    "1-across": "2026-12-24",
    "10-across": "2026-12-24",
@@ -32,8 +51,33 @@
    "5-down": "2026-12-24",
    "6-down": "2026-12-24",
    "7-down": "2026-12-24"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "TRACKS",
+    "sure": 93,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "REJIGGED",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "CABLE",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BEEHIVE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,7 +91,35 @@
     "text": "How to make a score of ten?",
     "enumeration": "6"
    },
-   "solution": "DOUBLE"
+   "solution": "DOUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to make a score of ten?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to make a score of ten?",
+       "at": 0,
+       "note": "a score is also the number twenty, so the question asks what to do to ten to arrive at twenty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player wonders how to reach ten points in a game.",
+     "walkthrough": "The false path is a points total of ten. Read 'score' as the old word for twenty, and 'of ten' as 'out of ten'.",
+     "definitionFit": "Multiplying ten by two gives twenty, which is a score."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 1,
@@ -61,7 +133,42 @@
     "text": "Murder is e.g. Morse's area of policing",
     "enumeration": "8"
    },
-   "solution": "DISPATCH"
+   "solution": "DISPATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "e.g. Morse's",
+       "at": 10,
+       "gives": "DIS",
+       "note": "Morse, the Oxford sleuth of British books and television, is an example of a DI, a detective inspector, here with the possessive 's"
+      },
+      {
+       "words": "area of policing",
+       "at": 23,
+       "gives": "PATCH",
+       "note": "a police officer's patch is the district he or she covers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inspector Morse specialises in homicide cases.",
+     "walkthrough": "Inspector Morse is the Oxford detective of Colin Dexter's novels and the British television series. 'Area of policing' looks like a speciality, but it is a district.",
+     "definitionFit": "Each can mean to kill someone, as a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "area"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +182,64 @@
     "text": "Universities holding a girl's first, as normal",
     "enumeration": "7"
    },
-   "solution": "USUALLY"
+   "solution": "USUALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as normal",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 13,
+         "note": "holding means gripping on both sides, so one piece goes round another"
+        },
+        {
+         "text": "first",
+         "at": 30,
+         "note": "first says that only the opening letter of the name is held, the rest being left outside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Universities",
+         "at": 0,
+         "gives": "UU",
+         "note": "U is the abbreviation for university, so the plural gives two of them"
+        },
+        {
+         "words": "a girl's",
+         "at": 21,
+         "gives": "S",
+         "note": "the girl is Sally, and this is her initial"
+        }
+       ]
+      },
+      {
+       "words": "a girl's",
+       "at": 21,
+       "gives": "ALLY",
+       "note": "the rest of the name Sally, once its initial is taken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Colleges host a female student's debut, just as they always do.",
+     "walkthrough": "'A girl's first' sounds like a first-class degree. The girl is not named, so her name has to be guessed; only its first letter sits between the universities.",
+     "definitionFit": "Both say that something happens in the ordinary way, as it mostly does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +253,56 @@
     "text": "Molten core of bottle-green glass?",
     "enumeration": "9"
    },
-   "solution": "LORGNETTE"
+   "solution": "LORGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glass?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Molten",
+       "at": 0,
+       "note": "molten means melted, so the letters are made fluid and flow into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "core of",
+         "at": 7,
+         "note": "the core of something is its inside, so the outer letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bottle",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "green",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The centre of a piece of bottle-coloured glass is still in liquid form.",
+     "walkthrough": "'Bottle-green' has to be split at its hyphen: 'core of' affects only the first half. The glass is one to look through.",
+     "definitionFit": "It is an eyeglass held up to the eyes on a handle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glass"
+    }
+   }
   },
   {
    "number": 4,
@@ -102,6 +315,46 @@
    "clue": {
     "text": "All the letters, including two from abroad? Not quite",
     "enumeration": "8"
+   },
+   "solution": "ALPHABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All the letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 44,
+       "note": "not quite says the piece falls just short of complete, so its last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "including two from abroad",
+       "at": 17,
+       "gives": "ALPHABETA",
+       "note": "the two are letters from the Greek set, its first pair, alpha and beta"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks the post and finds a couple of items from overseas, but not everything.",
+     "walkthrough": "'Letters' suggests post, and 'abroad' foreign stamps; both are about written characters, the foreign ones being Greek.",
+     "definitionFit": "It is the full set of characters, A to Z, used in writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -122,7 +375,35 @@
      }
     ]
    },
-   "solution": "LEMONSQUEEZERS"
+   "solution": "LEMONSQUEEZERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press using these to produce juicy extracts from otherwise useless articles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Press using these to produce juicy extracts from otherwise useless articles",
+       "at": 0,
+       "note": "press is a verb here, the extracts are liquid, and the useless articles are sour yellow fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers rely on certain sources to get racy quotations out of dull stories.",
+     "walkthrough": "'Press', 'extracts' and 'articles' all suggest journalism. 'Useless articles' also fits because a dud product, such as a bad car, is called a lemon.",
+     "definitionFit": "These kitchen gadgets extract the juice from citrus fruit when you press down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +417,42 @@
     "text": "One promotes some cushy perks",
     "enumeration": "5"
    },
-   "solution": "HYPER"
+   "solution": "HYPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One promotes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 13,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cushy perks",
+       "at": 18,
+       "gives": "HYPER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person advertises a few of the easy benefits of a job.",
+     "walkthrough": "The answer is a noun here, someone who hypes, not the adjective meaning overexcited.",
+     "definitionFit": "A person who hypes something publicises it heavily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promotes"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +466,35 @@
     "text": "Arm held over one's shoulder",
     "enumeration": "7"
    },
-   "solution": "BAZOOKA"
+   "solution": "BAZOOKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arm held over one's shoulder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arm held over one's shoulder",
+       "at": 0,
+       "note": "an arm can be a weapon, and this one is supported on the shoulder when it is fired"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a friendly limb draped round them.",
+     "walkthrough": "'Arm' looks like the limb, given the shoulder nearby; it is the singular of 'arms', a weapon.",
+     "definitionFit": "It is a portable rocket launcher, fired from the shoulder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Arm"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,6 +507,30 @@
    "clue": {
     "text": "Racing circuits for dogs",
     "enumeration": "6"
+   },
+   "solution": "TRACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing circuits",
+      "at": 0,
+      "meaning": "courses on which cars, runners or horses compete"
+     },
+     {
+      "text": "dogs",
+      "at": 20,
+      "meaning": "a verb here: follows someone closely and persistently"
+     }
+    ],
+    "explanation": {
+     "surface": "Greyhounds have stadiums where they can compete.",
+     "walkthrough": "Greyhound racing makes 'dogs' look like the animals; read it as a verb.",
+     "definitionFit": "Both fit: courses where races are run, and follows or trails somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dogs"
+    }
    }
   },
   {
@@ -176,6 +544,40 @@
    "clue": {
     "text": "Gave out land, say, redistributed in beneficial way",
     "enumeration": "14"
+   },
+   "solution": "ADVANTAGEOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in beneficial way",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "redistributed",
+       "at": 20,
+       "note": "redistributed means shared out afresh, so the letters are given new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gave out land, say",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Estates were handed out again, perhaps, so that people would profit.",
+     "walkthrough": "'Say' looks like the usual signal for an example or for something heard, but here it only supplies letters.",
+     "definitionFit": "Something done this way brings profit or helps somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -190,7 +592,68 @@
     "text": "Almost wriggle way back into part of country",
     "enumeration": "9"
    },
-   "solution": "SQUIREDOM"
+   "solution": "SQUIREDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of country",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost says the word is not quite finished, so it loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wriggle",
+         "at": 7,
+         "gives": "SQUIRM",
+         "note": "to squirm is to wriggle"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back says the piece is to be read from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 15,
+         "gives": "MODE",
+         "note": "a mode is a way of doing something"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly manages to squeeze themselves home to a rural area.",
+     "walkthrough": "A squire was the chief landowner of an English country district.",
+     "definitionFit": "It is the district or estate held by a squire, the main local landowner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,6 +666,44 @@
    "clue": {
     "text": "Peter is a pronounced favourite of Italian consumers",
     "enumeration": "5"
+   },
+   "solution": "PIZZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "favourite of Italian consumers",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PIZZA",
+     "indicators": [
+      {
+       "text": "pronounced",
+       "at": 11,
+       "note": "pronounced means spoken, so the piece is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peter is a",
+       "at": 0,
+       "gives": "PETESA",
+       "note": "Pete is short for Peter, and 'Pete is a' contracts to 'Pete's a'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Peter is hugely popular with shoppers in Italy.",
+     "walkthrough": "'Pronounced' looks like 'marked' and 'consumers' like shoppers; these consumers are eating. Peter has to be shortened to the familiar Pete before you say it.",
+     "definitionFit": "It is an Italian dish loved by diners, who consume it in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumers"
+    }
    }
   },
   {
@@ -217,7 +718,63 @@
     "text": "Worker in maps almost identifies old Olympic site",
     "enumeration": "7"
    },
-   "solution": "ATLANTA"
+   "solution": "ATLANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old Olympic site",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 15,
+         "note": "almost says the word is not quite complete, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maps",
+         "at": 10,
+         "gives": "ATLAS",
+         "note": "an atlas is a book of maps"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cartographer comes close to locating the ancient ruins of Olympia.",
+     "walkthrough": "'Old Olympic site' suggests ancient Greece, but the Games in question were held in 1996.",
+     "definitionFit": "This American city in Georgia hosted the Summer Games of 1996."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Worker"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,6 +787,59 @@
    "clue": {
     "text": "Still in race, runs inside county",
     "enumeration": "7"
+   },
+   "solution": "NORFOLK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "county",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 20,
+       "note": "inside puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Still in",
+         "at": 0,
+         "gives": "NO",
+         "note": "a cricket batsman who is still in is 'not out', shortened to NO on the scorecard"
+        },
+        {
+         "words": "race",
+         "at": 9,
+         "gives": "FOLK",
+         "note": "folk can mean a people or race"
+        }
+       ]
+      },
+      {
+       "words": "runs",
+       "at": 15,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor who has not dropped out jogs within the county boundary.",
+     "walkthrough": "'Still in race' reads as one phrase about a runner; cut it after 'in'. The first half is cricket, not athletics.",
+     "definitionFit": "It is a shire in the east of England, on the North Sea coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -244,7 +854,12 @@
     "text": "vault",
     "enumeration": "5"
    },
-   "solution": "CRYPT"
+   "solution": "CRYPT",
+   "annotationWithheld": {
+    "why": "The clue as held is the single word 'vault', in lower case, so its opening words (the wordplay for CRYPT) are missing, and there is no scan to read them from.",
+    "clue": "vault",
+    "answer": "CRYPT"
+   }
   },
   {
    "number": 15,
@@ -258,7 +873,40 @@
     "text": "Lots of strong drink — rum its equal",
     "enumeration": "8"
    },
-   "solution": "TEQUILAS"
+   "solution": "TEQUILAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots of strong drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rum",
+       "at": 23,
+       "note": "rum can mean odd or strange, so the letters it points to are put in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its equal",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large quantity of spirits is on offer, and rum is just as good.",
+     "walkthrough": "'Rum' sits among the drinks as if it were one of them, but it is the adjective meaning odd.",
+     "definitionFit": "Several measures or kinds of the Mexican spirit, so the plural 'lots' fits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,6 +925,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INCOMETAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money deducted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devastating",
+       "at": 18,
+       "note": "devastating means wrecking, so the letters are broken up and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to Mexican",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cut in pay is a terrible blow to a man from Mexico.",
+     "definitionFit": "It is the levy taken out of wages before they are paid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devastating"
+    }
    }
   },
   {
@@ -290,6 +971,31 @@
    "clue": {
     "text": "Provided with new kit, danced again?",
     "enumeration": "8"
+   },
+   "solution": "REJIGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provided with new kit",
+      "at": 0,
+      "meaning": "re-equipped or refitted, as a factory might be"
+     },
+     {
+      "text": "danced again?",
+      "at": 23,
+      "meaning": "to jig is to dance, and re- means again; the question mark warns that this is a fanciful sense"
+     }
+    ],
+    "explanation": {
+     "surface": "Given a fresh outfit, somebody took to the floor once more.",
+     "walkthrough": "'Danced again' takes the word apart: a jig is a lively dance, and re- repeats it. No dictionary gives that sense, hence the question mark.",
+     "definitionFit": "One sense is refitted with equipment; the other, playfully, is having done a lively folk step once more."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kit"
+    }
    }
   },
   {
@@ -304,7 +1010,58 @@
     "text": "To Jules, covering good part of France",
     "enumeration": "8"
    },
-   "solution": "AUVERGNE"
+   "solution": "AUVERGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of France",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0,
+       "gives": "AU",
+       "note": "au is a French word for 'to', in keeping with the French name that follows"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covering",
+         "at": 10,
+         "note": "covering means wrapping round, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jules",
+         "at": 3,
+         "gives": "VERNE",
+         "note": "Jules Verne was the French author of Around the World in Eighty Days"
+        },
+        {
+         "words": "good",
+         "at": 19,
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message for Jules, who is travelling across a large area of France.",
+     "walkthrough": "'A good part of France' looks like a large share of the country; 'good' belongs to the wordplay instead.",
+     "definitionFit": "It is a region of central France, known for its extinct volcanoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "covering"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,6 +1074,67 @@
    "clue": {
     "text": "Get cross in timeless tutorial about Dutch?",
     "enumeration": "7"
+   },
+   "solution": "UXORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about Dutch?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get tells the solver to bring one piece to where the next signal says"
+      },
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "timeless",
+         "at": 13,
+         "note": "t is the abbreviation for time, so timeless takes every T away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tutorial",
+         "at": 22
+        },
+        {
+         "gives": "TT"
+        }
+       ]
+      },
+      {
+       "words": "cross",
+       "at": 4,
+       "gives": "X",
+       "note": "an X is a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student loses their temper in an endless lesson on the language of the Netherlands.",
+     "walkthrough": "'Dutch' is not the language: 'my old Dutch' is London slang for one's wife.",
+     "definitionFit": "The adjective means relating to a wife, and 'Dutch' is Cockney slang for a wife."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dutch"
+    }
    }
   },
   {
@@ -330,6 +1148,29 @@
    "clue": {
     "text": "Measure rope",
     "enumeration": "5"
+   },
+   "solution": "CABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0,
+      "meaning": "a nautical unit of length, about a tenth of a sea mile"
+     },
+     {
+      "text": "rope",
+      "at": 8,
+      "meaning": "a strong, thick line, used for mooring or hauling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Measure' looks like an instruction to size up some rope; it is a noun, a sailor's unit of distance.",
+     "definitionFit": "Both are nautical nouns: a length of about 200 yards, and a heavy line used on ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Measure"
+    }
    }
   },
   {
@@ -343,6 +1184,31 @@
    "clue": {
     "text": "Queen's residence is a busy place",
     "enumeration": "7"
+   },
+   "solution": "BEEHIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen's residence",
+      "at": 0,
+      "meaning": "the queen is an insect, the mother of a colony"
+     },
+     {
+      "text": "a busy place",
+      "at": 21,
+      "meaning": "somewhere full of activity, where everybody is hard at work"
+     }
+    ],
+    "explanation": {
+     "surface": "Buckingham Palace is always bustling with people.",
+     "walkthrough": "'Queen's residence' suggests Buckingham Palace or Windsor Castle; this queen lays eggs.",
+     "definitionFit": "A queen bee lives in one, and the word is also used of anywhere humming with activity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Queen's"
+    }
    }
   },
   {
@@ -356,6 +1222,48 @@
    "clue": {
     "text": "Noise of rush — outside courts, keep quiet!",
     "enumeration": "6"
+   },
+   "solution": "SWOOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noise of rush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 16,
+       "note": "outside puts one piece round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keep quiet!",
+       "at": 32,
+       "gives": "SH",
+       "note": "sh is what you say to ask for silence"
+      },
+      {
+       "words": "courts",
+       "at": 24,
+       "gives": "WOOS",
+       "note": "a verb here: to woo is to court someone, so courts gives woos"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traffic roars past the law courts, where people are asked for silence.",
+     "walkthrough": "'Courts' looks like the place where judges sit, but it is about romance.",
+     "definitionFit": "It is the sound made by something that rushes through the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "courts"
+    }
    }
   },
   {
@@ -376,7 +1284,42 @@
      }
     ]
    },
-   "solution": "WHOSWHO"
+   "solution": "WHOSWHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a work of non-fiction",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 9,
+       "note": "novel can mean new, so the letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Show how",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "WHO'S WHO",
+    "explanation": {
+     "surface": "Someone is asked to demonstrate that a novel is really a factual book.",
+     "walkthrough": "'Novel' looks like a work of fiction, set against 'non-fiction', but here it is an adjective meaning new.",
+     "definitionFit": "It is an annual reference book of short biographies of notable people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 24,
@@ -389,6 +1332,57 @@
    "clue": {
     "text": "Primarily wooded English area, literarily described",
     "enumeration": "5"
+   },
+   "solution": "WEALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Primarily wooded English area, literarily described",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Primarily",
+       "at": 0,
+       "note": "primarily can mean 'at the start', so only the opening letter of each word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wooded",
+       "at": 10
+      },
+      {
+       "words": "English",
+       "at": 17
+      },
+      {
+       "words": "area",
+       "at": 25
+      },
+      {
+       "words": "literarily",
+       "at": 31
+      },
+      {
+       "words": "described",
+       "at": 42
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A mostly forested part of England is portrayed in books.",
+     "walkthrough": "The whole clue is both definition and wordplay. The capitalised name is used of a once heavily wooded district of Kent, Surrey and Sussex in south-east England.",
+     "definitionFit": "It is a literary word for forested or open country, and names a district of south-east England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Primarily"
+    }
    }
   },
   {
@@ -402,6 +1396,69 @@
    "clue": {
     "text": "Last of 4 zebra I'm upsetting runs off in African river",
     "enumeration": "7"
+   },
+   "solution": "ZAMBEZI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African river",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Last of 4",
+       "at": 0,
+       "gives": "Z",
+       "note": "4 points to the answer at 4 across, the full set of characters; its last member is Z"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upsetting",
+         "at": 20,
+         "note": "upsetting means disturbing, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "off",
+           "at": 35,
+           "note": "off says that something is taken away from the letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "zebra I'm",
+           "at": 10
+          },
+          {
+           "words": "runs",
+           "at": 30,
+           "gives": "R",
+           "note": "R is the cricket abbreviation for runs"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final one of four zebras is startled by someone and bolts into a river in Africa.",
+     "walkthrough": "'4' is a clue number, not a count of animals: solve 4 across first, then take the final member of what it names.",
+     "definitionFit": "It flows through southern Africa and over the Victoria Falls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
    }
   },
   {
@@ -416,7 +1473,41 @@
     "text": "Positive reactions from neighbours in Europe for this board",
     "enumeration": "5"
    },
-   "solution": "OUIJA"
+   "solution": "OUIJA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this board",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Positive reactions from neighbours in Europe",
+       "at": 0,
+       "gives": "OUI",
+       "note": "France is one of the neighbours, and oui is the French for yes"
+      },
+      {
+       "words": "Positive reactions from neighbours in Europe",
+       "at": 0,
+       "gives": "JA",
+       "note": "Germany is the other neighbour, and ja is the German for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearby European countries give their approval to a governing committee.",
+     "walkthrough": "'Board' looks like a committee, but it is the lettered one used at seances to receive messages from spirits.",
+     "definitionFit": "It is the name of the lettered board used at seances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,6 +1526,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SURETHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly!",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in mess",
+       "at": 10,
+       "note": "in mess means in disorder, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hungriest",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is the most famished soldier to be found in the dining hall? Of course!",
+     "walkthrough": "A mess is also a military dining room, which is why the hungriest might be there; here it means a muddle.",
+     "definitionFit": "Both are cheerful ways of saying yes or agreeing to a request."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mess"
+    }
    }
   },
   {
@@ -454,6 +1580,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HALFDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sun and others?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributed",
+       "at": 10,
+       "note": "distributed means scattered about, so the letters are spread into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flashy ad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garish advertisement is circulated in several tabloid newspapers.",
+     "walkthrough": "The Sun is a British tabloid newspaper, so the clue seems to be about the press. Here it is short for Sunday, only part of the word.",
+     "definitionFit": "Sun, Mon and Tue are each only part of a day's name, a playful sense of time off work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sun"
+    }
    }
   },
   {
@@ -467,6 +1628,54 @@
    "clue": {
     "text": "Former top player is reported to be better",
     "enumeration": "6"
+   },
+   "solution": "EXCEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be better",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in ex-husband"
+      },
+      {
+       "op": "homophone",
+       "spelt": "CEED",
+       "indicators": [
+        {
+         "text": "is reported",
+         "at": 18,
+         "note": "is reported means the word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "top player",
+         "at": 7,
+         "gives": "SEED",
+         "note": "a seed is a player ranked among the best in a tournament draw"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired champion is said to be recovering from illness.",
+     "walkthrough": "'Former top player' reads as one retired star; split it after 'former'. The seed is a tennis term.",
+     "definitionFit": "To go beyond or surpass something is to be better than it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "better"
+    }
    }
   }
  ]
