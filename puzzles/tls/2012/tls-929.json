@@ -15,8 +15,101 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PAPYRUS",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "PRESTER",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ROMANYRYE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "LOCULUS",
+    "sure": 87,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CURIO",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SERGEANT",
+    "sure": 88,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "METEORITE",
+    "sure": 88,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "THEIRONHEEL",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "DRFRANKENSTEIN",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SPADILLE",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ORCHARD",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "MELBA",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "BARTH",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "CHEERLESS",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CUE",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ENDGAME",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "LAERTES",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +122,31 @@
    "clue": {
     "text": "Typeface for early edition of paper",
     "enumeration": "7"
+   },
+   "solution": "PAPYRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typeface",
+      "at": 0,
+      "meaning": "a well-known computer font with rough, hand-drawn edges, designed by Chris Costello"
+     },
+     {
+      "text": "early edition of paper",
+      "at": 13,
+      "meaning": "the ancient Egyptian writing sheet made from reeds, a forerunner of the modern kind"
+     }
+    ],
+    "explanation": {
+     "surface": "A newspaper picks the lettering for its first print run of the day.",
+     "walkthrough": "'Paper' looks like a newspaper and 'edition' like a print run; it is the writing material itself, in its ancient version.",
+     "definitionFit": "One sense is a font with a rough-edged look, the other the reed writing sheet of ancient Egypt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "edition"
+    }
    }
   },
   {
@@ -42,6 +160,65 @@
    "clue": {
     "text": "He was led astray in average Wordsworth work",
     "enumeration": "6"
+   },
+   "solution": "PEDLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "meaning": "the man himself, a travelling seller of small goods"
+     },
+     {
+      "text": "Wordsworth work",
+      "at": 29,
+      "meaning": "a poem about that man, later worked into The Excursion"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "average",
+       "at": 21,
+       "gives": "PAR",
+       "note": "par is the usual or average standard"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 11,
+         "note": "astray means off the proper path, so the letters wander out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "led",
+         "at": 7,
+         "note": "this word supplies the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is misled by one of Wordsworth's more mediocre poems.",
+     "walkthrough": "'Average' seems to run down the poem, but it is a piece of the wordplay. The poem is named after a man, so 'He' defines it as well.",
+     "definitionFit": "Wordsworth wrote a poem of this name about a wandering salesman, who is the 'He' of the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "average"
+    }
    }
   },
   {
@@ -55,6 +232,34 @@
    "clue": {
     "text": "Elusive royal minister, followed by John (John Buchan)…",
     "enumeration": "7"
+   },
+   "solution": "PRESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elusive royal minister, followed by John (John Buchan)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elusive royal minister, followed by John (John Buchan)",
+       "at": 0,
+       "note": "a minister here is a priest; the legendary Christian priest-king whom travellers never found has John as his second word, and John Buchan used him as a title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician who is hard to find is chased by the author of The Thirty-Nine Steps.",
+     "walkthrough": "'Minister' suggests politics, but this one is a priest who was also a king. Buchan's novel of 1910 is set in southern Africa and bears his name.",
+     "definitionFit": "It is an old word for a priest, kept in the name of the legendary king that comes before 'John'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister"
+    }
    }
   },
   {
@@ -74,6 +279,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROMANYRYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he follows Lavengro",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "he follows Lavengro",
+       "at": 6,
+       "note": "George Borrow's Lavengro (1851) has a sequel, published in 1857, whose title describes a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody walks along behind a man named Lavengro.",
+     "walkthrough": "'Follows' is about dates of publication: this is Borrow's next book. The title is a Romani phrase for a gentleman who lives among the Gypsies.",
+     "definitionFit": "Borrow's sequel to Lavengro is named after a man who joins the Gypsies and learns their language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -87,6 +320,41 @@
    "clue": {
     "text": "Wayward marshal seen incessantly taking Assyria to war",
     "enumeration": "11"
+   },
+   "solution": "SHALMANESER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "incessantly taking Assyria to war",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wayward",
+       "at": 0,
+       "note": "wayward means refusing to keep to the proper course, so the letters leave their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marshal seen",
+       "at": 8,
+       "note": "these two words supply the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unruly officer keeps dragging an ancient empire into battle.",
+     "walkthrough": "Several Assyrian kings had this name. The third of them, in the ninth century BC, led his army out in almost every year of his reign.",
+     "definitionFit": "The Assyrian king of this name campaigned nearly every year that he ruled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marshal"
+    }
    }
   },
   {
@@ -100,6 +368,34 @@
    "clue": {
     "text": "A place for Sir Thomas Browne's subterranean artefacts",
     "enumeration": "7"
+   },
+   "solution": "LOCULUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place for Sir Thomas Browne's subterranean artefacts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A place for Sir Thomas Browne's subterranean artefacts",
+       "at": 0,
+       "note": "Browne's Urn Burial (1658) is about buried funeral urns, so the clue wants the recess in a tomb where such an urn stood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old author needs somewhere to keep the things he has dug up.",
+     "walkthrough": "The artefacts are the funeral urns of Browne's essay Hydriotaphia, or Urn Burial. The answer is Latin for 'little place', which 'A place' nods to.",
+     "definitionFit": "In an ancient tomb or catacomb this is the small chamber or niche that held a body or an urn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artefacts"
+    }
    }
   },
   {
@@ -113,6 +409,48 @@
    "clue": {
     "text": "Heraldic flower starts literary interest somehow",
     "enumeration": "3"
+   },
+   "solution": "LIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heraldic flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "starts",
+       "at": 16,
+       "note": "starts are beginnings, so only the opening letter of each word that follows is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "literary",
+       "at": 23
+      },
+      {
+       "words": "interest",
+       "at": 32
+      },
+      {
+       "words": "somehow",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom on a coat of arms gets somebody reading books.",
+     "walkthrough": "'Starts' reads as a verb, but it is a plural noun. The flower is more familiar in the phrase 'fleur-de-' plus the answer.",
+     "definitionFit": "In heraldry this is the stylised lily, or fleur, used on coats of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -126,6 +464,30 @@
    "clue": {
     "text": "Bric-a brac at the Illyrian court",
     "enumeration": "5"
+   },
+   "solution": "CURIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bric-a brac",
+      "at": 0,
+      "meaning": "an ornament or odd collectable object of the sort seen in antique shops"
+     },
+     {
+      "text": "at the Illyrian court",
+      "at": 12,
+      "meaning": "Illyria is the setting of Twelfth Night, and this gentleman attends Duke Orsino there"
+     }
+    ],
+    "explanation": {
+     "surface": "A royal palace on the Adriatic is full of trinkets.",
+     "walkthrough": "Illyria is where Shakespeare set Twelfth Night. The character is a minor one, who invites the Duke to go hunting.",
+     "definitionFit": "One sense is a collectable ornament, the other a gentleman serving Orsino in Twelfth Night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
    }
   },
   {
@@ -139,6 +501,41 @@
    "clue": {
     "text": "Oddly diluted saboteur encountered by Shirley",
     "enumeration": "7"
+   },
+   "solution": "LUDDITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saboteur encountered by Shirley",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Oddly",
+       "at": 0,
+       "note": "oddly means in a strange way, so the letters fall into an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diluted",
+       "at": 6,
+       "note": "this word supplies the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shirley meets a strangely watered-down secret agent.",
+     "walkthrough": "'Oddly' can point to alternate letters, but here every letter is used. Shirley is the heroine of Charlotte Brontë's 1849 novel, set during the machine-breaking riots in Yorkshire.",
+     "definitionFit": "Workers who smashed the new textile machines attack a mill in Brontë's novel Shirley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diluted"
+    }
    }
   },
   {
@@ -152,6 +549,35 @@
    "clue": {
     "text": "Graves essayist as NCO?",
     "enumeration": "8"
+   },
+   "solution": "SERGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graves essayist as NCO?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Graves essayist as NCO?",
+       "at": 0,
+       "note": "the essayist is Charles Lamb, and Robert Graves wrote a novel about a soldier with that surname, so the clue wants the soldier's rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer on cemeteries joins the army and gets his stripes.",
+     "walkthrough": "'Graves' is the author Robert, not burial places. His novel of 1940 follows a soldier named Lamb through the American War of Independence.",
+     "definitionFit": "It is the non-commissioned rank held by Lamb in the title of Robert Graves's novel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Graves"
+    }
    }
   },
   {
@@ -171,6 +597,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DREAMDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kenneth Grahame stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "discovered in untidy",
+       "at": 24,
+       "note": "something untidy is out of order, so what we want is found by rearranging letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dame's yard",
+       "at": 45,
+       "note": "these two words supply the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lost tales by a children's author turn up in an old lady's messy courtyard.",
+     "walkthrough": "Grahame is best known for The Wind in the Willows; this is his 1898 collection about childhood, the sequel to The Golden Age.",
+     "definitionFit": "It is the title of Grahame's 1898 collection of tales about a family of children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yard"
+    }
    }
   },
   {
@@ -184,6 +645,43 @@
    "clue": {
     "text": "Waugh horseman, say, once again a visitor-",
     "enumeration": "5"
+   },
+   "solution": "RYDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once again a visitor",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RYDER",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 16,
+       "note": "say asks for a word to be spoken, so it is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Waugh horseman",
+       "at": 0,
+       "gives": "RIDER",
+       "note": "a horseman is a rider, and Waugh names the novelist whose character is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mounted man in an Evelyn Waugh novel drops in for a second time.",
+     "walkthrough": "The definition recalls the subtitle of Brideshead Revisited, 'The Sacred and Profane Memories of Captain Charles' plus this surname. He comes back to the great house as a wartime officer.",
+     "definitionFit": "Charles, the narrator of Brideshead Revisited, returns to the house he knew in his youth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "horseman"
+    }
    }
   },
   {
@@ -197,6 +695,41 @@
    "clue": {
     "text": "-not as different Pinter protagonist",
     "enumeration": "5"
+   },
+   "solution": "ASTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinter protagonist",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 8,
+       "note": "different means changed from what it was, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not as",
+       "at": 1,
+       "note": "these two words supply the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Harold Pinter hero is less unusual than somebody else.",
+     "walkthrough": "The dash only links this clue to the one before. The character is the gentle brother who brings the tramp Davies home in The Caretaker.",
+     "definitionFit": "He is one of the two brothers in Pinter's play The Caretaker (1960)."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -210,6 +743,35 @@
    "clue": {
     "text": "Extraterrestrial identified and photographed!",
     "enumeration": "9"
+   },
+   "solution": "METEORITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extraterrestrial identified and photographed!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extraterrestrial identified and photographed!",
+       "at": 0,
+       "note": "an extraterrestrial need not be alive: this one is a lump of rock from space that anyone can examine and take pictures of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has finally caught an alien on camera and named it.",
+     "walkthrough": "'Extraterrestrial' suggests a little green man, but the word only means 'from beyond the Earth'.",
+     "definitionFit": "A rock that has fallen from space comes from beyond the Earth, yet it can be picked up, named and photographed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Extraterrestrial"
+    }
    }
   },
   {
@@ -233,6 +795,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEIRONHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London's",
+      "at": 0,
+      "meaning": "a novel of 1908 by the American writer Jack London"
+     },
+     {
+      "text": "club area not the sweet spot",
+      "at": 9,
+      "meaning": "on a golf club with a metal head, the part nearest the shaft, where a ball is badly struck"
+     }
+    ],
+    "explanation": {
+     "surface": "The capital's nightlife district is not the best place to be.",
+     "walkthrough": "'London' is Jack, the novelist, not the city, and the club is for golf. The sweet spot is the middle of the club face, where the ball is struck best.",
+     "definitionFit": "One sense is Jack London's novel about a tyranny in America, the other the inner end of a golf club's head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "London's"
+    }
    }
   },
   {
@@ -252,6 +839,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRFRANKENSTEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victor of Gothic fiction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Victor of Gothic fiction",
+       "at": 0,
+       "note": "Victor is a man's first name here, not a winner: the scientist in Mary Shelley's novel of 1818"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wins a prize for writing tales of horror.",
+     "walkthrough": "'Victor' looks like a winner but is a Christian name. In Mary Shelley's novel he is a student, and the title of doctor comes from later film versions.",
+     "definitionFit": "Victor is the first name of the scientist who creates the monster in Mary Shelley's Gothic novel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Victor"
+    }
    }
   },
   {
@@ -265,6 +881,41 @@
    "clue": {
     "text": "Burns wine no good for Romantic poet",
     "enumeration": "9"
+   },
+   "solution": "SWINBURNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Romantic poet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "no good",
+       "at": 11,
+       "note": "no good means faulty or spoilt, so the letters need to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Burns wine",
+       "at": 0,
+       "note": "these two words supply the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Robert Burns's drink is not fit for a fellow poet.",
+     "walkthrough": "'Burns' looks like the Scottish poet but is only a source of letters. Algernon Charles was a Victorian, so 'Romantic' describes his style more than his period.",
+     "definitionFit": "Algernon Charles wrote passionate verse in the Victorian age, in the line of the Romantics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Burns"
+    }
    }
   },
   {
@@ -278,6 +929,34 @@
    "clue": {
     "text": "She sits all night at cards, and ogles at -\"(Goldsmith)",
     "enumeration": "8"
+   },
+   "solution": "SPADILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She sits all night at cards, and ogles at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She sits all night at cards, and ogles at",
+       "at": 0,
+       "note": "the line breaks off before its last word, the name of the ace of spades in old card games such as ombre and quadrille"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman stays up gambling and making eyes at someone.",
+     "walkthrough": "The line is from Goldsmith, and the solver must finish it. What the lady stares at is no gentleman but a card.",
+     "definitionFit": "Goldsmith's card-player gazes at the ace of spades, the top trump in ombre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ogles"
+    }
    }
   },
   {
@@ -297,6 +976,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PROFESSORDINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Badger's second choice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 37,
+       "note": "leading means going in front, so one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a don",
+       "at": 31,
+       "gives": "PROFESSOR",
+       "note": "a don is a university teacher, here one of the highest rank"
+      },
+      {
+       "words": "a sort of dog",
+       "at": 45,
+       "gives": "DINGO",
+       "note": "a wild dog of Australia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badger's wife picks an academic who is out walking his pet.",
+     "walkthrough": "Mrs Bayham Badger, in Dickens's Bleak House, talks endlessly about her earlier husbands. The first was Captain Swosser of the Royal Navy; this scientist was the second.",
+     "definitionFit": "He was the second husband of Mrs Bayham Badger in Bleak House."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Badger's"
+    }
    }
   },
   {
@@ -310,6 +1032,34 @@
    "clue": {
     "text": "Source of cider associated with source of wine by Vita",
     "enumeration": "7"
+   },
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of cider associated with source of wine by Vita",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of cider associated with source of wine by Vita",
+       "at": 0,
+       "note": "cider comes from apple trees and wine from a vineyard; Vita Sackville-West joined the two places in the title of a book of poems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vita is an expert on where different drinks come from.",
+     "walkthrough": "Vita Sackville-West published a book of verse in 1921 whose title is this word, then 'and Vineyard'.",
+     "definitionFit": "Cider apples grow here, and Vita Sackville-West paired the place with a vineyard in a title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -323,6 +1073,43 @@
    "clue": {
     "text": "Creator of an English Gotterdammerung sounds like a gem",
     "enumeration": "7"
+   },
+   "solution": "GARNETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creator of an English Gotterdammerung",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GARNETT",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 38,
+       "note": "sounds like means a word is judged by the ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gem",
+       "at": 50,
+       "gives": "GARNET",
+       "note": "a deep red semi-precious stone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English answer to Wagner's opera is said to be a real treasure.",
+     "walkthrough": "Götterdämmerung means 'twilight of the gods'. Richard, of the British Museum library, published a book of tales called The Twilight of the Gods in 1888.",
+     "definitionFit": "Richard wrote The Twilight of the Gods, which is the English for Wagner's German title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "gem"
+    }
    }
   },
   {
@@ -336,6 +1123,40 @@
    "clue": {
     "text": "Good innkeepers from Ibsen",
     "enumeration": "6"
+   },
+   "solution": "GHOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Ibsen",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G"
+      },
+      {
+       "words": "innkeepers",
+       "at": 5,
+       "gives": "HOSTS",
+       "note": "innkeepers are the landlords who receive guests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some decent Norwegian landlords appear in a play by Ibsen.",
+     "walkthrough": "The definition is only 'from Ibsen', so the solver has to name one of his works. This one, of 1881, shocked audiences with its talk of inherited disease.",
+     "definitionFit": "It is the English title of a play of 1881 by the Norwegian dramatist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "innkeepers"
+    }
    }
   },
   {
@@ -349,6 +1170,41 @@
    "clue": {
     "text": "Italian stories of the French clan",
     "enumeration": "9"
+   },
+   "solution": "DECAMERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the French",
+       "at": 16,
+       "gives": "DE",
+       "note": "the French word for 'of' is de"
+      },
+      {
+       "words": "clan",
+       "at": 30,
+       "gives": "CAMERON",
+       "note": "a Scottish Highland clan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tales from Italy tell of a noble family in France.",
+     "walkthrough": "The clan is Scottish although the clue points to France. Boccaccio wrote the book in the fourteenth century.",
+     "definitionFit": "It is Boccaccio's collection of a hundred tales, told by ten young people fleeing the plague in Florence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -362,6 +1218,29 @@
    "clue": {
     "text": "Soprano's dessert",
     "enumeration": "5"
+   },
+   "solution": "MELBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soprano's",
+      "at": 0,
+      "meaning": "Dame Nellie, the Australian opera singer who took her stage name from Melbourne"
+     },
+     {
+      "text": "dessert",
+      "at": 10,
+      "meaning": "a sweet of fruit, ice cream and raspberry sauce, most often made with peaches"
+     }
+    ],
+    "explanation": {
+     "surface": "An opera singer is eating her pudding.",
+     "walkthrough": "The two parts are connected: the chef Escoffier created the peach dish in honour of the singer.",
+     "definitionFit": "One sense is the Australian singer Dame Nellie, the other the peach and ice cream sweet named after her."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -375,6 +1254,35 @@
    "clue": {
     "text": "Letters he wrote were fictional",
     "enumeration": "5"
+   },
+   "solution": "BARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letters he wrote were fictional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Letters he wrote were fictional",
+       "at": 0,
+       "note": "LETTERS is the title of a 1979 novel by an American author, so what he wrote really was fiction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's correspondence turns out to be completely made up.",
+     "walkthrough": "'Letters' looks like ordinary post, but it is a book title: John, the author wanted, also wrote The Sot-Weed Factor.",
+     "definitionFit": "The American novelist John wrote LETTERS (1979), a novel told through invented correspondence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Letters"
+    }
    }
   },
   {
@@ -388,6 +1296,42 @@
    "clue": {
     "text": "He is in nearly all his own books",
     "enumeration": "5"
+   },
+   "solution": "LYALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is in nearly all his own books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that the wanted run of letters lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nearly all his own books",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A vain author puts himself into almost everything he publishes.",
+     "walkthrough": "The whole clue is both definition and wordplay: the author's surname can be seen inside 'nearly all'. Gavin was a British thriller writer, author of Midnight Plus One.",
+     "definitionFit": "Gavin, the British thriller writer, often told his stories in the first person, and his name sits in the clue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -401,6 +1345,34 @@
    "clue": {
     "text": "\"All's —, dark and deadly\" gloomy observation from Kent",
     "enumeration": "9"
+   },
+   "solution": "CHEERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"All's —, dark and deadly\" gloomy observation from Kent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"All's —, dark and deadly\" gloomy observation from Kent",
+       "at": 0,
+       "note": "Kent is the loyal earl in King Lear, and the dash stands for the missing word of a line he speaks in the last scene"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in a county of south-east England takes a very bleak view of things.",
+     "walkthrough": "'Kent' looks like the English county, but he is the Earl of Kent, telling Lear near the end of the play that nothing is well.",
+     "definitionFit": "Kent's line in the final scene of King Lear needs this word for joyless and bleak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kent"
+    }
    }
   },
   {
@@ -414,6 +1386,35 @@
    "clue": {
     "text": "Garrick often spoke on it",
     "enumeration": "3"
+   },
+   "solution": "CUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garrick often spoke on it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garrick often spoke on it",
+       "at": 0,
+       "note": "Garrick was an actor, so what he spoke on was not a subject but the signal to begin his lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Garrick gave many lectures about his favourite subject.",
+     "walkthrough": "'Spoke on' suggests a topic, but David Garrick was the great actor of the eighteenth century, and he spoke when his turn came.",
+     "definitionFit": "An actor speaks when he hears the words that signal his turn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -427,6 +1428,30 @@
    "clue": {
     "text": "Critical part of chess game in Irish play",
     "enumeration": "7"
+   },
+   "solution": "ENDGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critical part of chess game",
+      "at": 0,
+      "meaning": "the last stage of a match on the board, when few pieces are left"
+     },
+     {
+      "text": "Irish play",
+      "at": 31,
+      "meaning": "a one-act drama of 1957 by the Dublin-born writer Samuel Beckett"
+     }
+    ],
+    "explanation": {
+     "surface": "A chess match reaches its tense moment on stage in Dublin.",
+     "walkthrough": "Beckett was Irish, though he first wrote this work in French, as Fin de partie. He took its title from chess.",
+     "definitionFit": "One sense is the closing phase of chess, the other Beckett's drama with Hamm and Clov."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -440,6 +1465,35 @@
    "clue": {
     "text": "He killed his father's killer, and his father's killer killed his father's killer",
     "enumeration": "7"
+   },
+   "solution": "LAERTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He killed his father's killer, and his father's killer killed his father's killer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He killed his father's killer, and his father's killer killed his father's killer",
+       "at": 0,
+       "note": "'his' changes owner: the man wanted kills Hamlet, who had killed Polonius, and Hamlet kills Claudius, who had killed Hamlet's own father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloody family feud goes round and round until nobody can follow it.",
+     "walkthrough": "The last 'his father's killer' belongs to Hamlet, not to the man wanted: Claudius murdered the old king. All of the revenge happens in the last scene.",
+     "definitionFit": "The son of Polonius wounds Hamlet, who killed Polonius, with a poisoned sword."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "his"
+    }
    }
   }
  ]
