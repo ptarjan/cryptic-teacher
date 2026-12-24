@@ -18,13 +18,38 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 56 crossings, 0 conflicts, 14-across left blank (its definition is mid-clue)",
-  "partial": [
-   "14-across"
-  ]
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SNOWBALL",
+    "sure": 90,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "SESAME",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "TAILCOATS",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ETCHINGS",
+    "sure": 94,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "MEANS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -836,10 +861,56 @@
    "clue": {
     "text": "Alan went to restore old transport system in Cork"
    },
-   "annotationWithheld": {
-    "why": "The definition 'old transport system' sits mid-clue, between 'Alan went to restore' and 'in Cork', so the answer was refused and the light is blank; the wordplay is an anagram of ALAN WENT inside CORK.",
-    "clue": "Alan went to restore old transport system in Cork",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "CANALNETWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old transport system",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cork",
+       "at": 45
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to restore",
+         "at": 10,
+         "note": "to restore something is to rebuild it, so the letters here are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alan went",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "CANAL NETWORK",
+    "explanation": {
+     "surface": "A man called Alan travelled to Ireland to rebuild some vintage trams or railways in a southern city.",
+     "walkthrough": "The definition sits in the middle of the clue, with wordplay on both sides, so neither end defines the answer. 'Cork' is no destination here: its own letters are the container.",
+     "definitionFit": "Before the railways, barges carried Britain's goods along linked man-made waterways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cork"
+    }
    }
   },
   {

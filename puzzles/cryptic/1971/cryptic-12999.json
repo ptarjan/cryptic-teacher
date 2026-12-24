@@ -18,13 +18,63 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "29 entries, 56 crossings, 0 conflicts, 16-across left blank (its definition is mid-clue)",
-  "partial": [
-   "16-across"
-  ]
+  "check": "29 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DATE",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "STAINER",
+    "sure": 94,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "STALKS",
+    "sure": 87,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "TESTATOR",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TACKLE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PENNYFARTHINGS",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "POSER",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "RIDER",
+    "sure": 85,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "KICKS",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CHAMBER",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -811,13 +861,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "The last anglers to carry, flies of retrograde pattern!.",
+    "text": "The last anglers to carry flies of retrograde pattern!",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "The clue is 'The last anglers to carry flies of retrograde pattern!'. The wordplay is sound (reversed hidden in 'last anglers'), but its definition 'flies' sits mid-clue, which the solve's check refuses.",
-    "clue": "The last anglers to carry, flies of retrograde pattern!.",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "GNATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flies",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "of retrograde pattern",
+       "at": 32,
+       "note": "retrograde means moving backwards, so what has been found is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "to carry",
+         "at": 17,
+         "note": "carrying something means having it inside, so the letters wanted are held within the neighbouring text"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The last anglers",
+         "at": 0,
+         "gives": "STANG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dwindling band of fishermen still use lures tied in an old-fashioned style.",
+     "walkthrough": "An angler's flies are artificial lures, and the clue wants the living insects. The definition sits mid-clue, between the two instructions, so neither end of the clue defines the answer.",
+     "definitionFit": "These are tiny two-winged biting insects, the kind that swarm near water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flies"
+    }
    }
   },
   {

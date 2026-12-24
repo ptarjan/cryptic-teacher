@@ -18,13 +18,33 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 56 crossings, 0 conflicts, 25-across left blank (its definition is mid-clue)",
-  "partial": [
-   "25-across"
-  ]
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "SWITCH",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TELLTALE",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "LEADER",
+    "sure": 92,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PRIDE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1282,10 +1302,58 @@
     "text": "A fuel-supplier makes a bloomer in Welsh town",
     "enumeration": "8"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "A fuel-supplier makes a bloomer in Welsh town",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "MARIGOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in shows that one part of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Welsh town",
+       "at": 35,
+       "gives": "MOLD",
+       "note": "Mold is a town in Flintshire, north-east Wales"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "fuel-supplier",
+         "at": 2,
+         "gives": "RIG",
+         "note": "a rig drills for oil or gas, so it supplies fuel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coal or oil merchant commits an embarrassing blunder while doing business in Wales.",
+     "walkthrough": "The definition is in the middle of the clue, not at either end. 'Makes a bloomer' sounds like committing a blunder, but here a bloomer is something that blooms.",
+     "definitionFit": "It is a garden plant with orange or yellow flowers, so it is literally something that blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
