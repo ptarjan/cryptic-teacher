@@ -254,8 +254,11 @@ kill "$CLOUD_PICK_PID"; wait "$CLOUD_PICK_PID" 2>/dev/null; CLOUD_PICKING=""
 # --- whose a puzzle is ----------------------------------------------------------------
 cloud_ask() { real_cloud_ask; }
 CLOUD_BACK=() wide=0   # no pick beside it: the pool may start no run
-answer() {   # asked now and heard, after one a turn had begun
+heard() {   # one a turn began is over: it reads the record, so before the record changes
   if [ -n "$CLOUD_ASKING" ]; then wait "$CLOUD_ASK_PID"; cloud_answered >/dev/null; fi
+}
+answer() {   # asked now and heard
+  heard
   cloud_ask; wait "$CLOUD_ASK_PID"
   cloud_answered >"$d/said"; said=$(<"$d/said")
 }
@@ -281,6 +284,8 @@ check "a conversation begun here goes on here" "0 $P-34 $P-31 $P-32" "$(next)"
 rm -f "$RUNS/$P-34.sid"
 echo "$P-1" >"$CLOUD_DIR/freed"; cloud_tick 0 >/dev/null
 check "one the cloud gave back starts here" "0 $P-1 $P-31 $P-32 $P-34" "$(next)"
+check "and it is asked again whose they are" yes "${CLOUD_ASKING:+yes}"
+heard
 queue=(done "$P-31" "$P-32") at=1
 command python3 "$d/cloud_burn.py" pick-failed batch-x
 answer
