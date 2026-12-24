@@ -16,8 +16,106 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 61 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "EXHIBITS",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SANDWICH",
+    "sure": 99,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "GUIDEDOG",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "OWNING",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BOPEEP",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BOWLER",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "INTEREST",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "EGG",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "NAP",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PROVIDED",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "REHEARSE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "DEGREE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SCREEN",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "FLEECE",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "SUITES",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "LOUVRE",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ELEMENTS",
+    "sure": 98,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "BRIDGE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +128,60 @@
    "clue": {
     "text": "Officer's quarters housing retired soldiers",
     "enumeration": "6"
+   },
+   "solution": "ENSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "housing",
+       "at": 19,
+       "note": "housing means giving shelter to, so one piece has another lodged within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 10,
+       "gives": "ENSN",
+       "note": "quarters are compass points: here East, North, South and North again"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 27,
+         "note": "retired means gone back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 35,
+         "gives": "GI",
+         "note": "GI is a US soldier, here standing for soldiers in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer's lodgings have been turned into a home for old soldiers.",
+     "walkthrough": "'Quarters' looks like accommodation, but it means points of the compass, with one of them used twice.",
+     "definitionFit": "It was once the lowest commissioned rank in the British infantry, and is still a junior rank in the US Navy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
    }
   },
   {
@@ -43,6 +195,30 @@
    "clue": {
     "text": "Presents some evidence at court",
     "enumeration": "8"
+   },
+   "solution": "EXHIBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presents",
+      "at": 0,
+      "meaning": "a verb here: puts on show, as a gallery does"
+     },
+     {
+      "text": "some evidence at court",
+      "at": 9,
+      "meaning": "objects or documents shown to a judge and jury"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawyer lays some proof before the judge.",
+     "walkthrough": "It reads as one sentence about a lawyer; cut after the first word and there are two definitions, a verb and a plural noun.",
+     "definitionFit": "To show something publicly is to present it, and items produced as proof in a trial have this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Presents"
+    }
    }
   },
   {
@@ -56,6 +232,31 @@
    "clue": {
     "text": "Old port and a snack",
     "enumeration": "8"
+   },
+   "solution": "SANDWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old port",
+      "at": 0,
+      "meaning": "a town in Kent, once a busy harbour and now two miles from the sea"
+     },
+     {
+      "text": "a snack",
+      "at": 13,
+      "meaning": "a filling between two slices of bread"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone enjoys a glass of vintage wine with a bite to eat.",
+     "walkthrough": "'Port' next to 'snack' suggests the drink; it is a harbour. The town is one of the medieval Cinque Ports of south-east England, whose harbour silted up.",
+     "definitionFit": "One is a Kent town that was a medieval harbour; the other is filled bread eaten as a light meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -75,6 +276,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GUIDEDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An animal looking for his master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An animal looking for his master",
+       "at": 0,
+       "note": "'looking for' can mean using its eyes on someone's behalf, not trying to find them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost pet is searching for its owner.",
+     "walkthrough": "The animal is not lost at all: it looks for its master in the sense of doing the looking instead of its master.",
+     "definitionFit": "It is trained to see on behalf of a blind owner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -88,6 +318,46 @@
    "clue": {
     "text": "Joined in, without being searched",
     "enumeration": "8"
+   },
+   "solution": "COMBINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without has its old sense of outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being searched",
+       "at": 19,
+       "gives": "COMBED",
+       "note": "to comb a place is to search it thoroughly, so combed means searched"
+      },
+      {
+       "words": "in",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got into the event without the guards frisking them.",
+     "walkthrough": "'Joined in' reads as one phrase, but the definition stops after its first word.",
+     "definitionFit": "Things that have been joined have been merged or united into one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -101,6 +371,30 @@
    "clue": {
     "text": "Admitting being the proprietor?",
     "enumeration": "6"
+   },
+   "solution": "OWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admitting",
+      "at": 0,
+      "meaning": "confessing, as when someone finally comes clean about a misdeed"
+     },
+     {
+      "text": "being the proprietor",
+      "at": 10,
+      "meaning": "having something as your property"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone confesses that the business belongs to them.",
+     "walkthrough": "It reads as one confession; the break comes after the first word. The first sense usually has 'up' or 'to' after it.",
+     "definitionFit": "Confessing to a deed and possessing property share this one verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Admitting"
+    }
    }
   },
   {
@@ -120,6 +414,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BOPEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She recovered her charges in rhyme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She recovered her charges in rhyme",
+       "at": 0,
+       "note": "charges are those in someone's care, here a flock in a nursery rhyme that came home by itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman gets her fees back and tells of it in verse.",
+     "walkthrough": "'Charges' looks like money. In the nursery rhyme a little shepherdess loses her sheep and later finds them, without their tails.",
+     "definitionFit": "She is the nursery-rhyme shepherdess who lost her sheep and got them back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
    }
   },
   {
@@ -133,6 +456,40 @@
    "clue": {
     "text": "Ten are ordered to be more smart",
     "enumeration": "6"
+   },
+   "solution": "NEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more smart",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 8,
+       "note": "ordered can mean arranged, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten are",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people are told to improve their appearance.",
+     "walkthrough": "'Ordered' looks like a command from a sergeant, but here it means arranged.",
+     "definitionFit": "Someone more smart in appearance is tidier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -146,6 +503,48 @@
    "clue": {
     "text": "Knock out some facts about aircraft",
     "enumeration": "6"
+   },
+   "solution": "DAKOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aircraft",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some facts",
+       "at": 10,
+       "gives": "DATA",
+       "note": "data are facts or items of information"
+      },
+      {
+       "words": "Knock out",
+       "at": 0,
+       "gives": "KO",
+       "note": "KO is the boxing abbreviation for a knockout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quickly writes down a few details of planes.",
+     "walkthrough": "'Facts about aircraft' looks like one phrase, but 'about' belongs with the facts and the last word stands alone as the definition.",
+     "definitionFit": "It is the Douglas transport plane used widely in the Second World War, known by this name in the RAF."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -165,6 +564,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HANGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "don't complete",
+       "at": 9,
+       "note": "not completing something means stopping short, so the last letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a suspended sentence",
+       "at": 24,
+       "gives": "HANGING",
+       "note": "a death sentence carried out by rope leaves the prisoner suspended"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An offender is told to wait and not serve out a deferred prison term.",
+     "walkthrough": "In law a suspended sentence is one the offender need not serve unless they offend again; here the person sentenced is what gets suspended.",
+     "definitionFit": "Both mean to stay put and persevere until things change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suspended"
+    }
    }
   },
   {
@@ -178,6 +617,65 @@
    "clue": {
     "text": "Carrier hit back with half the guns",
     "enumeration": "8"
+   },
+   "solution": "KNAPSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back tells you to read what it points at from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hit",
+         "at": 8,
+         "gives": "SPANK",
+         "note": "to spank is to hit with an open hand"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 22,
+         "note": "half means only one of two equal parts is kept, here the opening one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the guns",
+         "at": 27,
+         "gives": "ACKACK",
+         "note": "ack-ack is wartime British slang for anti-aircraft guns"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft carrier returns fire with only half its guns working.",
+     "walkthrough": "'Carrier' suggests a warship, but this one is worn on the shoulders.",
+     "definitionFit": "It is a bag that carries a hiker's or soldier's belongings on the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Carrier"
+    }
    }
   },
   {
@@ -191,6 +689,35 @@
    "clue": {
     "text": "Kentucky derby?",
     "enumeration": "6"
+   },
+   "solution": "BOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kentucky derby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kentucky derby",
+       "at": 0,
+       "note": "derby is the American word for a kind of hat, and Kentucky says to use the American sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to name the famous horse race run at Louisville each May.",
+     "walkthrough": "'Kentucky' is there to signal American usage: the British have another name for the round, hard felt hat that Americans call a derby.",
+     "definitionFit": "An American in Kentucky would call this hard, round felt hat a derby."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "derby"
+    }
    }
   },
   {
@@ -204,6 +731,30 @@
    "clue": {
     "text": "The attraction of profit",
     "enumeration": "8"
+   },
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The attraction",
+      "at": 0,
+      "meaning": "the quality that draws your curiosity or attention to something"
+     },
+     {
+      "text": "profit",
+      "at": 18,
+      "meaning": "the return a saver or lender earns on money"
+     }
+    ],
+    "explanation": {
+     "surface": "Making money has its own appeal.",
+     "walkthrough": "It reads as one idea, the lure of money; divide it and each part gives the same word.",
+     "definitionFit": "Something attractive holds your curiosity, and the gain on a loan or savings account is a profit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attraction"
+    }
    }
   },
   {
@@ -217,6 +768,56 @@
    "clue": {
     "text": "Lizards using a double disguise",
     "enumeration": "7"
+   },
+   "solution": "IGUANAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguise",
+       "at": 23,
+       "note": "a disguise changes how something looks, so the letters are made to appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "using",
+       "at": 8
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 16,
+         "note": "double means that what it points at is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reptiles have a two-layered way of hiding themselves.",
+     "walkthrough": "'A double disguise' reads as one thing, but only the 'a' is doubled.",
+     "definitionFit": "They are large lizards of tropical America, often with a spiny crest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
    }
   },
   {
@@ -230,6 +831,34 @@
    "clue": {
     "text": "It may be consumed from a cup",
     "enumeration": "3"
+   },
+   "solution": "EGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be consumed from a cup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be consumed from a cup",
+       "at": 0,
+       "note": "consumed can mean eaten as well as drunk, and one small cup holds a breakfast food, not a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing a drink such as tea or coffee.",
+     "walkthrough": "A drink is the natural first thought, but 'consumed' avoids saying 'drunk': the cup is the little stand for something boiled.",
+     "definitionFit": "When boiled, it is served at breakfast in its own small cup and eaten with a spoon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cup"
+    }
    }
   },
   {
@@ -243,6 +872,57 @@
    "clue": {
     "text": "Powerful businessman Tony gets upset about company",
     "enumeration": "6"
+   },
+   "solution": "TYCOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Powerful businessman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets upset",
+         "at": 26,
+         "note": "upset means disturbed or knocked over, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tony",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "company",
+       "at": 43,
+       "gives": "CO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business magnate called Tony is distressed about his firm.",
+     "walkthrough": "'Upset about' reads as a single phrase about feelings, but its two words give separate instructions.",
+     "definitionFit": "It means a business magnate, from a Japanese title for a great lord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -256,6 +936,30 @@
    "clue": {
     "text": "Fancy to win a card-game",
     "enumeration": "3"
+   },
+   "solution": "NAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy to win",
+      "at": 0,
+      "meaning": "to tip a horse as the best bet of the day"
+     },
+     {
+      "text": "a card-game",
+      "at": 13,
+      "meaning": "a trick-taking game in which players say how many of five tricks they will take"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone feels confident before a hand of cards.",
+     "walkthrough": "In British racing papers this word marks the tipster's strongest selection. The card game is short for Napoleon.",
+     "definitionFit": "A tipster gives this label to the horse most fancied, and it is also a game named after Napoleon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fancy"
+    }
    }
   },
   {
@@ -269,6 +973,42 @@
    "clue": {
     "text": "Pop up and down",
     "enumeration": "3"
+   },
+   "solution": "DAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "up and down",
+       "at": 4,
+       "note": "in a down entry this says the letters read the same going up as going down"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pop",
+       "at": 0,
+       "gives": "DAD",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps bobbing up and dropping back.",
+     "walkthrough": "'Pop up' looks like a verb, but the first word stands alone as a noun for a family member.",
+     "definitionFit": "Both are informal names for a father."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pop"
+    }
    }
   },
   {
@@ -282,6 +1022,43 @@
    "clue": {
     "text": "A celebration to be enjoyed for a night, we hear",
     "enumeration": "7"
+   },
+   "solution": "GALAHAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a night, we hear",
+      "at": 32,
+      "note": "said aloud, 'night' is the same as 'knight', which is the real definition"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A celebration",
+       "at": 0,
+       "gives": "GALA",
+       "note": "a gala is a festive public occasion"
+      },
+      {
+       "words": "to be enjoyed",
+       "at": 14,
+       "gives": "HAD",
+       "note": "had can mean enjoyed, as in 'a good time was had by all'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News comes of a party that will go on for one enjoyable night.",
+     "walkthrough": "'We hear' works on the definition, not the wordplay: it turns 'night' into 'knight'.",
+     "definitionFit": "He was the purest of King Arthur's Round Table warriors, the one who found the Holy Grail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "night"
+    }
    }
   },
   {
@@ -295,6 +1072,40 @@
    "clue": {
     "text": "Elegant braid one makes",
     "enumeration": "8"
+   },
+   "solution": "DEBONAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elegant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 18,
+       "note": "makes means constructs, so the letters are the materials for building something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "braid one",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is plaiting a stylish braid.",
+     "walkthrough": "'Elegant' seems to describe the braid, but it is the definition on its own.",
+     "definitionFit": "It describes someone suave, stylish and charming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "braid"
+    }
    }
   },
   {
@@ -308,6 +1119,30 @@
    "clue": {
     "text": "Lent on condition",
     "enumeration": "8"
+   },
+   "solution": "PROVIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lent",
+      "at": 0,
+      "meaning": "supplied, as when someone lent support"
+     },
+     {
+      "text": "on condition",
+      "at": 5,
+      "meaning": "a conjunction meaning 'if' or 'as long as'"
+     }
+    ],
+    "explanation": {
+     "surface": "Money was handed over with strings attached.",
+     "walkthrough": "It reads as one phrase about a loan with terms; separate the verb from the rest.",
+     "definitionFit": "To lend help is to supply it, and the same word means 'as long as' when setting terms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lent"
+    }
    }
   },
   {
@@ -321,6 +1156,35 @@
    "clue": {
     "text": "How players train",
     "enumeration": "8"
+   },
+   "solution": "REHEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How players train",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How players train",
+       "at": 0,
+       "note": "players can be actors, as in Shakespeare's day, and what they do before opening night is their training"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a question about a football team's fitness routine.",
+     "walkthrough": "Sport is the first thought, but these players are on the stage.",
+     "definitionFit": "Actors practise a play in this way before they perform it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -334,6 +1198,34 @@
    "clue": {
     "text": "Extent of one's education",
     "enumeration": "6"
+   },
+   "solution": "DEGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extent of one's education",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extent of one's education",
+       "at": 0,
+       "note": "extent means a level or amount, and one word for that is also a university award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking how far a person went at school.",
+     "walkthrough": "The same word measures how far anything goes, as in 'to some extent', and names what a graduate has gained.",
+     "definitionFit": "It is a word for a level or amount, and also the university qualification that shows how far one studied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extent"
+    }
    }
   },
   {
@@ -347,6 +1239,30 @@
    "clue": {
     "text": "Film test",
     "enumeration": "6"
+   },
+   "solution": "SCREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film",
+      "at": 0,
+      "meaning": "to show a movie to an audience, or cinema in general"
+     },
+     {
+      "text": "test",
+      "at": 5,
+      "meaning": "to check people for a disease"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor is being tried out for a part in a movie.",
+     "walkthrough": "'Film test' suggests an actor's audition, but the two words are separate definitions.",
+     "definitionFit": "Cinema is known by this word, and to check patients for illness is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "test"
+    }
    }
   },
   {
@@ -360,6 +1276,35 @@
    "clue": {
     "text": "Strip of property, perhaps",
     "enumeration": "6"
+   },
+   "solution": "FLEECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strip of property, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strip of property, perhaps",
+       "at": 0,
+       "note": "strip looks like a noun, a narrow piece of land, but it is a verb: to take someone's belongings from them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An estate agent is describing a narrow piece of land.",
+     "walkthrough": "Read 'strip' as a command: to strip someone of property is to swindle them, as a shearer strips a sheep of its wool.",
+     "definitionFit": "It means to swindle people out of what they own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strip"
+    }
    }
   },
   {
@@ -379,6 +1324,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And what is more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "real gent it seems",
+       "at": 20,
+       "gives": "SWELL",
+       "note": "a swell is an old word for a fashionably dressed man who looks like a gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker adds that some man appears to be a true gentleman.",
+     "walkthrough": "The opening words sound like chat leading into the clue, but they are the definition.",
+     "definitionFit": "Both mean 'in addition' or 'too'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -392,6 +1370,57 @@
    "clue": {
     "text": "Sadly robbed of 500 pounds, as an estimate",
     "enumeration": "3"
+   },
+   "solution": "SAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as an estimate",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "robbed of",
+       "at": 6,
+       "note": "to be robbed is to have something taken away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sadly",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "500",
+         "at": 16,
+         "gives": "D",
+         "note": "D is the Roman numeral for 500"
+        },
+        {
+         "words": "pounds",
+         "at": 20,
+         "gives": "L",
+         "note": "L stands for pounds, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky victim has had about five hundred pounds stolen.",
+     "walkthrough": "'500 pounds' looks like one sum of money, but the number and the currency each give a letter. 'Sadly' supplies its own letters.",
+     "definitionFit": "Both introduce a rough figure, as in 'it will take, for example, ten minutes'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sadly"
+    }
    }
   },
   {
@@ -405,6 +1434,31 @@
    "clue": {
     "text": "Musical pieces three-piece combinations?",
     "enumeration": "6"
+   },
+   "solution": "SUITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical pieces",
+      "at": 0,
+      "meaning": "sets of dances or short movements, such as Bach's for cello"
+     },
+     {
+      "text": "three-piece combinations",
+      "at": 15,
+      "meaning": "a sofa and two matching armchairs sold together"
+     }
+    ],
+    "explanation": {
+     "surface": "A concert offers works written for trios.",
+     "walkthrough": "'Three-piece' suggests a trio of musicians. In Britain a three-piece is a sofa and two matching armchairs.",
+     "definitionFit": "Holst's The Planets is one in music, and a matching sofa and two armchairs make another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "three-piece"
+    }
    }
   },
   {
@@ -418,6 +1472,46 @@
    "clue": {
     "text": "Company with deficit states huge figure",
     "enumeration": "8"
+   },
+   "solution": "COLOSSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "huge figure",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "words": "deficit",
+       "at": 13,
+       "gives": "LOSS",
+       "note": "a deficit is a shortfall, the money a business has lost"
+      },
+      {
+       "words": "states",
+       "at": 21,
+       "gives": "US",
+       "note": "the States are the United States, abbreviated to US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm in the red announces an enormous sum.",
+     "walkthrough": "'States' looks like a verb and 'figure' like a number; the first is a country and the second a statue.",
+     "definitionFit": "It is a gigantic statue, like the ancient one of the sun god at Rhodes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {
@@ -431,6 +1525,31 @@
    "clue": {
     "text": "Art gallery for the blind",
     "enumeration": "6"
+   },
+   "solution": "LOUVRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Art gallery",
+      "at": 0,
+      "meaning": "the famous one in Paris that holds the Mona Lisa"
+     },
+     {
+      "text": "the blind",
+      "at": 16,
+      "meaning": "a window covering made of sloping slats that let in air and some light"
+     }
+    ],
+    "explanation": {
+     "surface": "A gallery has been set up for visitors who cannot see.",
+     "walkthrough": "'The blind' suggests people without sight; it is a window fitting.",
+     "definitionFit": "One is the Paris museum that is home to the Mona Lisa; the other is a slatted window shutter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blind"
+    }
    }
   },
   {
@@ -444,6 +1563,30 @@
    "clue": {
     "text": "The weather required for electric fires",
     "enumeration": "8"
+   },
+   "solution": "ELEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The weather",
+      "at": 0,
+      "meaning": "wind, rain and cold, which people outdoors are said to brave"
+     },
+     {
+      "text": "required for electric fires",
+      "at": 12,
+      "meaning": "the wires or bars that glow and give out the heat"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone waits for a day cold enough to switch the heater on.",
+     "walkthrough": "It reads as one phrase about a chilly day; break it after 'weather'. An electric fire is the British name for a plug-in room heater.",
+     "definitionFit": "We brave wind and rain under this name, and an electric heater needs these parts to get hot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weather"
+    }
    }
   },
   {
@@ -457,6 +1600,41 @@
    "clue": {
     "text": "Reward put out for key worker",
     "enumeration": "6"
+   },
+   "solution": "WARDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "key worker",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 7,
+       "note": "put out can mean dislocated, as with a shoulder, so the letters are out of their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reward",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bonus is offered to an essential member of staff.",
+     "walkthrough": "A key worker is usually someone in an essential job; this one works with keys.",
+     "definitionFit": "A prison officer locks and unlocks the cells, so works with keys."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -470,6 +1648,36 @@
    "clue": {
     "text": "Unnecessary to curtail one's requirements",
     "enumeration": "8"
+   },
+   "solution": "NEEDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unnecessary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NEED LESS",
+     "parts": [
+      {
+       "words": "to curtail one's requirements",
+       "at": 12,
+       "note": "to curtail requirements is to want a smaller amount than before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no reason to cut back on what one wants.",
+     "walkthrough": "The answer has to be split in two to match the longer part of the clue.",
+     "definitionFit": "Both describe something that is not required and could be done without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curtail"
+    }
    }
   },
   {
@@ -483,6 +1691,31 @@
    "clue": {
     "text": "Card game requiring two banks",
     "enumeration": "6"
+   },
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card game",
+      "at": 0,
+      "meaning": "a game of bidding and tricks for two pairs of partners"
+     },
+     {
+      "text": "requiring two banks",
+      "at": 10,
+      "meaning": "a crossing over a river must rest on both of its sides"
+     }
+    ],
+    "explanation": {
+     "surface": "A gambling game has such high stakes that it takes two bankers.",
+     "walkthrough": "In a card game the bank is the money held by the dealer; here the banks belong to a river.",
+     "definitionFit": "One is a trick-taking game for four people; the other is a river crossing, which needs a bank at each end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banks"
+    }
    }
   }
  ]
