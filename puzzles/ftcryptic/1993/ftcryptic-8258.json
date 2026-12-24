@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 14-across",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "ANCESTOR",
    "1-down": "AFFECT",
@@ -81,8 +81,23 @@
    "20-down": "2026-12-24",
    "21-down": "2026-12-24",
    "24-down": "2026-12-24"
+  },
+  "looked": {
+   "16-across": {
+    "answer": "SHUFFLE",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "CAREER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -96,7 +111,45 @@
     "text": "Predecessor leaving no traces around",
     "enumeration": "8"
    },
-   "solution": "ANCESTOR"
+   "solution": "ANCESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Predecessor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 12,
+       "note": "leaving things lying about suggests they are scattered, so the letters end up out of place"
+      },
+      {
+       "text": "around",
+       "at": 30,
+       "note": "around can mean here and there, in no fixed order, so the letters are strewn about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no traces",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who held the post earlier has vanished without a clue.",
+     "walkthrough": "'Leaving no traces' sounds like a disappearance, but 'no traces' is raw material; the two words either side of it work together as 'leaving around'.",
+     "definitionFit": "A forebear came before you in the family line, just as a predecessor came before you in a post."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "traces"
+    }
+   }
   },
   {
    "number": 1,
@@ -110,7 +163,30 @@
     "text": "Pretend to have influence on events",
     "enumeration": "6"
    },
-   "solution": "AFFECT"
+   "solution": "AFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretend",
+      "at": 0,
+      "meaning": "to put on a show of a feeling or manner"
+     },
+     {
+      "text": "have influence on events",
+      "at": 11,
+      "meaning": "to make a difference to what happens"
+     }
+    ],
+    "explanation": {
+     "surface": "A boaster acts as though he can change the course of history.",
+     "walkthrough": "It reads as one act of bluffing; stop after 'Pretend' and each part means the same word.",
+     "definitionFit": "To put on, as with an accent, and to make a difference to something are both senses of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretend"
+    }
+   }
   },
   {
    "number": 2,
@@ -124,7 +200,53 @@
     "text": "Scotsman goes up to join university",
     "enumeration": "9"
    },
-   "solution": "CAMBRIDGE"
+   "solution": "CAMBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "university",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes up",
+         "at": 9,
+         "note": "in a down answer, going up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scotsman",
+         "at": 0,
+         "gives": "MAC",
+         "note": "Mac is a nickname for a Scotsman, from the start of many Scottish surnames"
+        }
+       ]
+      },
+      {
+       "words": "to join",
+       "at": 17,
+       "gives": "BRIDGE",
+       "note": "to bridge is to join two sides, as across a gap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student from Glasgow starts his degree.",
+     "walkthrough": "In Britain, to 'go up' is to start at university, so the surface is a natural phrase for a new student.",
+     "definitionFit": "It is one of England's two oldest seats of learning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -138,7 +260,63 @@
     "text": "Shots of Surrey opener stir the Oval",
     "enumeration": "5"
    },
-   "solution": "SALVO"
+   "solution": "SALVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opener",
+         "at": 16,
+         "note": "the opener of a word is the letter it starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Surrey",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stir",
+         "at": 23,
+         "note": "to stir is to mix up, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Oval",
+         "at": 28,
+         "gives": "OVAL",
+         "note": "the Oval is a cricket ground in south London, and only its name is used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer batting first for his county thrills the home crowd.",
+     "walkthrough": "Surrey play their home matches at the Oval, a London cricket ground, so 'Shots' and 'opener' look like batting; the shots are gunfire.",
+     "definitionFit": "Several guns fired together give a burst of shots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shots"
+    }
+   }
   },
   {
    "number": 4,
@@ -152,7 +330,41 @@
     "text": "Late deliveries outstanding",
     "enumeration": "7"
    },
-   "solution": "OVERDUE"
+   "solution": "OVERDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deliveries",
+       "at": 5,
+       "gives": "OVER",
+       "note": "in cricket an over is a set of six deliveries, the balls bowled to a batsman"
+      },
+      {
+       "words": "outstanding",
+       "at": 16,
+       "gives": "DUE",
+       "note": "a debt that is outstanding is due, still to be paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parcels that should have arrived some time ago are still missing.",
+     "walkthrough": "The deliveries are not post: they are balls bowled in cricket.",
+     "definitionFit": "A train or library book past its expected time is late."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deliveries"
+    }
+   }
   },
   {
    "number": 5,
@@ -166,7 +378,35 @@
     "text": "Say what you like, it's free!",
     "enumeration": "6"
    },
-   "solution": "SPEECH"
+   "solution": "SPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say what you like, it's free!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Say what you like, it's free",
+       "at": 0,
+       "note": "'free' suggests no charge, but here it is the liberty to express any opinion without being punished"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous host invites guests to order whatever they fancy at no cost.",
+     "walkthrough": "The clue leans on a well-known civil liberty: the word 'free' is regularly put in front of the answer.",
+     "definitionFit": "Talking is what you do when you say what you like, and in a democracy it is famously free."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 6,
@@ -180,7 +420,35 @@
     "text": "Accommodation for top people?",
     "enumeration": "9"
    },
-   "solution": "PENTHOUSE"
+   "solution": "PENTHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation for top people?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accommodation for top people",
+       "at": 0,
+       "note": "'top' suggests the most important people, but it can also be taken literally as the highest floor of a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Important guests need somewhere suitable to stay.",
+     "walkthrough": "The people may well be rich, but what makes them 'top' is the number of floors below them.",
+     "definitionFit": "It is a flat, usually a luxurious one, on the highest storey of a building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 7,
@@ -194,7 +462,35 @@
     "text": "A theatrical number",
     "enumeration": "5"
    },
-   "solution": "ETHER"
+   "solution": "ETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A theatrical number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A theatrical number",
+       "at": 0,
+       "note": "the theatre is a hospital's operating room, and a 'number' is something that makes you numb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big song is performed in a West End show.",
+     "walkthrough": "'Number' is said with a silent B here: it is a thing that numbs. In Britain an operating room is called a theatre.",
+     "definitionFit": "This chemical was an early anaesthetic, used to numb patients during surgery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 8,
@@ -208,7 +504,47 @@
     "text": "Beaten by Noah's son and only daughter",
     "enumeration": "8"
    },
-   "solution": "HAMMERED"
+   "solution": "HAMMERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Noah's son",
+       "at": 10,
+       "gives": "HAM",
+       "note": "Ham was one of the three sons of Noah in the Bible, with Shem and Japheth"
+      },
+      {
+       "words": "only",
+       "at": 25,
+       "gives": "MERE",
+       "note": "mere means only, as in a mere child"
+      },
+      {
+       "words": "daughter",
+       "at": 30,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two children of famous families inflict a defeat, or a thrashing.",
+     "walkthrough": "'Only daughter' looks like one phrase about a girl with no sisters, but the two words do separate jobs.",
+     "definitionFit": "A side that has lost heavily, or metal that has been struck repeatedly, has been beaten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "only"
+    }
+   }
   },
   {
    "number": 9,
@@ -219,10 +555,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "They maybe happy playing cards",
+    "text": "They may be happy playing cards",
     "enumeration": "8"
    },
-   "solution": "FAMILIES"
+   "solution": "FAMILIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be happy playing cards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be happy playing cards",
+       "at": 0,
+       "note": "'happy' is part of the name of a children's card game, in which players collect sets such as Mr Bun the baker and the other Buns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some contented people are enjoying a hand of whist.",
+     "walkthrough": "Happy Families is a traditional British children's card game, so 'playing cards' is a noun here, not something the happy people are doing.",
+     "definitionFit": "In the British card game each set of four cards is a household of parents and children, called happy in the title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "happy"
+    }
+   }
   },
   {
    "number": 10,
@@ -236,7 +600,40 @@
     "text": "A song from Iolanthe, maybe",
     "enumeration": "6"
    },
-   "solution": "ANTHEM"
+   "solution": "ANTHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from says the letters are to be taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Iolanthe, maybe",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to place a tune, perhaps one out of a Gilbert and Sullivan operetta.",
+     "walkthrough": "'Maybe' looks like a shrug about which show the tune belongs to, but its first letter is needed.",
+     "definitionFit": "It is a piece of choral music, or a nation's or group's rousing tune, so a kind of song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maybe"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +647,42 @@
     "text": "Goddess, one's double",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "double",
+       "at": 15,
+       "note": "double says the piece is to be written twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's",
+       "at": 9,
+       "gives": "IS",
+       "note": "one is I as a Roman numeral, and it keeps its 's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mortal woman looks exactly like a divine being.",
+     "walkthrough": "'One's double' sounds like a lookalike, but it is an instruction.",
+     "definitionFit": "She was a major deity of ancient Egypt, the wife of Osiris and mother of Horus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +696,41 @@
     "text": "Load the vehicle and leave",
     "enumeration": "5"
    },
-   "solution": "CARGO"
+   "solution": "CARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Load",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the vehicle",
+       "at": 5,
+       "gives": "CAR",
+       "note": "a car is an everyday vehicle"
+      },
+      {
+       "words": "leave",
+       "at": 21,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is told to fill up the van and set off.",
+     "walkthrough": "'Load' looks like an order to the driver, but it is a noun.",
+     "definitionFit": "A load is the freight that a ship, lorry or plane carries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Load"
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +744,31 @@
     "text": "Let off a gun — and lose a hand!",
     "enumeration": "9"
    },
-   "solution": "DISCHARGE"
+   "solution": "DISCHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let off a gun",
+      "at": 0,
+      "meaning": "to fire a weapon"
+     },
+     {
+      "text": "lose a hand",
+      "at": 20,
+      "meaning": "to dismiss a worker, 'hand' being an employee, as in a farm hand"
+     }
+    ],
+    "explanation": {
+     "surface": "Careless shooting costs someone part of an arm.",
+     "walkthrough": "The gory accident is a matter of staffing: the 'hand' is a member of the workforce.",
+     "definitionFit": "To fire a weapon and to sack an employee are both senses of the one verb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +782,54 @@
     "text": "Back in ballet, Ted offered Swan Lake",
     "enumeration": "6"
    },
-   "solution": "ODETTE"
+   "solution": "ODETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swan Lake",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "Back says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 5,
+         "note": "in says the letters lie inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ballet, Ted offered",
+         "at": 8,
+         "gives": "ETTEDO",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ted returns to the dance world and proposes a Tchaikovsky classic.",
+     "walkthrough": "The definition is loose: it names the ballet, and the answer is its heroine, the princess turned into a swan.",
+     "definitionFit": "She is the enchanted swan princess, the leading role in Tchaikovsky's ballet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,7 +843,40 @@
     "text": "Scold or nag: matter for putting straight",
     "enumeration": "9"
    },
-   "solution": "TERMAGANT"
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for putting straight",
+       "at": 21,
+       "note": "putting something straight means rearranging it, so the letters need sorting into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nag: matter",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to tell off or pester a person over a problem that needs fixing.",
+     "walkthrough": "'Scold or nag' looks like a pair of verbs, but 'Scold' is a noun, the old word for a quarrelsome woman, and 'nag' belongs with 'matter'.",
+     "definitionFit": "Both are old words for a bad-tempered, nagging woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scold"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +890,31 @@
     "text": "Behave shiftily before embarking on the deal",
     "enumeration": "7"
    },
-   "solution": "SHUFFLE"
+   "solution": "SHUFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behave shiftily",
+      "at": 0,
+      "meaning": "to act evasively, dodging a straight answer"
+     },
+     {
+      "text": "before embarking on the deal",
+      "at": 16,
+      "meaning": "what a card player does to the pack before handing the cards out"
+     }
+    ],
+    "explanation": {
+     "surface": "A shady businessman acts suspiciously just ahead of signing a contract.",
+     "walkthrough": "'The deal' suggests business, but it is the handing out of cards. The second half says when the action happens rather than strictly defining it.",
+     "definitionFit": "One sense is to be evasive; the other is to mix the pack, which card players do before dealing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +928,40 @@
     "text": "Find a shoe badly made",
     "enumeration": "9"
    },
-   "solution": "FASHIONED"
+   "solution": "FASHIONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 12,
+       "note": "badly suggests something done wrongly, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Find a shoe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is told to look for some poor-quality footwear.",
+     "walkthrough": "'Badly made' looks like a single description of the shoe, but the two words have separate jobs.",
+     "definitionFit": "Something shaped or crafted by hand has been made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +981,43 @@
      }
     ]
    },
-   "solution": "LOWSONGS"
+   "solution": "LOWSONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior numbers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inferior",
+       "at": 0,
+       "gives": "LOW",
+       "note": "low can mean inferior, as in low rank"
+      },
+      {
+       "words": "numbers",
+       "at": 9,
+       "gives": "SONGS",
+       "note": "numbers can be songs, as in a show's big musical number"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some figures are smaller than others.",
+     "walkthrough": "'Numbers' suggests arithmetic, but they are pieces of music. The whole clue also describes the answer.",
+     "definitionFit": "Tunes of poor quality, or of lowly character, would be inferior musical numbers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 19,
@@ -368,7 +1031,40 @@
     "text": "Ended series, having exceeded time allowed",
     "enumeration": "7"
    },
-   "solution": "OVERRUN"
+   "solution": "OVERRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having exceeded time allowed",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ended",
+       "at": 0,
+       "gives": "OVER",
+       "note": "something that has ended is over"
+      },
+      {
+       "words": "series",
+       "at": 6,
+       "gives": "RUN",
+       "note": "a series is a run, as in a run of wins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television show has finished after going on longer than its slot.",
+     "definitionFit": "A meeting or programme that has gone on past its scheduled finish has done this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "series"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,10 +1075,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "A hara thing to catch",
+    "text": "A hard thing to catch",
     "enumeration": "4"
    },
-   "solution": "NAIL"
+   "solution": "NAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hard thing",
+      "at": 0,
+      "meaning": "a metal spike, proverbially tough in the saying 'as hard as ...'"
+     },
+     {
+      "text": "to catch",
+      "at": 13,
+      "meaning": "informally, to catch a criminal or a culprit"
+     }
+    ],
+    "explanation": {
+     "surface": "Something proves tricky to grab hold of.",
+     "walkthrough": "'Hard' looks like 'difficult', but it is the toughness of the proverbial comparison; the clue divides after 'thing'.",
+     "definitionFit": "We say 'hard as nails', and police who nail a suspect have caught him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1115,35 @@
     "text": "Smile when you say that!",
     "enumeration": "6"
    },
-   "solution": "CHEESE"
+   "solution": "CHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smile when you say that!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smile when you say that",
+       "at": 0,
+       "note": "it sounds like a warning to someone who has been rude, but it points to the word a photographer asks people to say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough cowboy warns a man who has just insulted him.",
+     "walkthrough": "The line echoes a famous threat from the Western 'The Virginian'; here the setting is a photograph, not a saloon.",
+     "definitionFit": "Photographers ask sitters to say this word because its long vowel stretches the mouth into a grin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smile"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1157,41 @@
     "text": "Folds when credit becomes derestricted",
     "enumeration": "7"
    },
-   "solution": "CREASES"
+   "solution": "CREASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "credit",
+       "at": 11,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "becomes derestricted",
+       "at": 18,
+       "gives": "EASES",
+       "note": "a rule or limit that eases becomes less strict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business collapses once lending rules are relaxed.",
+     "walkthrough": "'Folds' looks like a company going bust, but these are lines in cloth or paper.",
+     "definitionFit": "Lines pressed into cloth or paper are folds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Folds"
+    }
+   }
   },
   {
    "number": 22,
@@ -423,6 +1204,30 @@
    "clue": {
     "text": "Profession has run rapidly out of control",
     "enumeration": "6"
+   },
+   "solution": "CAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profession",
+      "at": 0,
+      "meaning": "a person's working life or line of work"
+     },
+     {
+      "text": "run rapidly out of control",
+      "at": 15,
+      "meaning": "to rush wildly along, as a runaway car might"
+     }
+    ],
+    "explanation": {
+     "surface": "A whole line of work has got into chaos.",
+     "walkthrough": "'Run' belongs with what follows it: split the clue after 'has' and each part means the same word.",
+     "definitionFit": "The noun is a person's line of work; the verb is to hurtle along wildly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -437,7 +1242,35 @@
     "text": "Craft likely to go under",
     "enumeration": "9"
    },
-   "solution": "SUBMARINE"
+   "solution": "SUBMARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft likely to go under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Craft likely to go under",
+       "at": 0,
+       "note": "'go under' suggests sinking or going bust, but this vessel is built to dive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaky boat, or a struggling trade, looks close to failing.",
+     "walkthrough": "Going under is normally a disaster for a boat; for this one it is the whole point.",
+     "definitionFit": "It is a naval vessel designed to travel beneath the waves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1284,36 @@
     "text": "Twice decorated peer?",
     "enumeration": "5"
    },
-   "solution": "BARON"
+   "solution": "BARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peer?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BAR ON",
+     "parts": [
+      {
+       "words": "Twice decorated",
+       "at": 0,
+       "note": "a second award of the same medal is marked by a metal strip added to the ribbon, so someone decorated twice is wearing that strip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord has been given two medals.",
+     "walkthrough": "In Britain, a soldier who wins the same medal again gets no second medal, only a bar to fix on the ribbon of the first.",
+     "definitionFit": "This is the lowest rank of the British nobility, so its holder is one kind of peer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decorated"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1327,31 @@
     "text": "Country offering the finest service",
     "enumeration": "5"
    },
-   "solution": "CHINA"
+   "solution": "CHINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0,
+      "meaning": "a large nation in East Asia"
+     },
+     {
+      "text": "offering the finest service",
+      "at": 8,
+      "meaning": "the fine porcelain used for the best tea or dinner service, a 'service' being a matching set of crockery"
+     }
+    ],
+    "explanation": {
+     "surface": "One nation looks after its visitors better than any other.",
+     "walkthrough": "'Service' suggests waiters and hotels, but it is a set of plates and cups.",
+     "definitionFit": "It is an Asian nation, and also the delicate porcelain that a best tea service is made of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 25,
@@ -478,6 +1364,69 @@
    "clue": {
     "text": "It's about time I am in credit with rising account",
     "enumeration": "5"
+   },
+   "solution": "CIRCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's about time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "am in",
+         "at": 18,
+         "note": "am in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "credit",
+         "at": 24,
+         "gives": "CR",
+         "note": "CR is the bookkeeping abbreviation for credit"
+        },
+        {
+         "words": "I",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 36,
+         "note": "in a down answer, rising means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "account",
+         "at": 43,
+         "gives": "AC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank customer is relieved to see the balance finally going up.",
+     "walkthrough": "'It's about time' sounds like impatience, but read it literally: the word means 'about' and is used with dates.",
+     "definitionFit": "This Latin word for 'about' is put before a date, so it is an 'about' concerned with time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -492,7 +1441,45 @@
     "text": "Standard a number considered average",
     "enumeration": "6"
    },
-   "solution": "NORMAL"
+   "solution": "NORMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "considered average",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Standard",
+       "at": 0,
+       "gives": "NORM",
+       "note": "a norm is a standard"
+      },
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "words": "number",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statistician treats one figure as typical.",
+     "walkthrough": "'Standard' could itself define the answer, but it is needed as the first piece; the definition is at the other end.",
+     "definitionFit": "Something regarded as typical or ordinary is thought of as average."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 27,
@@ -506,7 +1493,35 @@
     "text": "Part friends?",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part friends?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part friends",
+       "at": 0,
+       "note": "'part' is a verb here, meaning to separate people who were close"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are only halfway to liking each other.",
+     "walkthrough": "'Part friends' can suggest people who are partly friends, or who leave on good terms; here someone drives them apart.",
+     "definitionFit": "To alienate people who were once close is to part friends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 28,
@@ -520,7 +1535,35 @@
     "text": "One has no reason to want it",
     "enumeration": "6"
    },
-   "solution": "SANITY"
+   "solution": "SANITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One has no reason to want it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One has no reason to want it",
+       "at": 0,
+       "note": "'reason' is the power of clear thought and 'want' means to lack, so whoever lacks this has no reason"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cannot see why anybody would wish for a thing.",
+     "walkthrough": "'Want' has its older sense, to be without, and 'reason' is not a motive but a working mind.",
+     "definitionFit": "It is soundness of mind: a person who wants, or lacks, it is without reason."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 29,
@@ -534,7 +1577,35 @@
     "text": "Man's man, for instance",
     "enumeration": "8"
    },
-   "solution": "ISLANDER"
+   "solution": "ISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's man, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's man, for instance",
+       "at": 0,
+       "note": "the first 'Man' is the Isle of Man, which lies in the Irish Sea between Britain and Ireland; 'for instance' shows he is one example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a rugged type who prefers male company.",
+     "walkthrough": "The capital at the start of the clue hides the fact that 'Man' is a place name.",
+     "definitionFit": "A man from the Isle of Man is one example of someone who lives surrounded by sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man's"
+    }
+   }
   }
  ]
 }
