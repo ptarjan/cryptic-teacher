@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,9 +77,9 @@
    },
    "solution": "BATS",
    "annotationWithheld": {
-    "why": "'Requisite marines down Wound up.' is words of other clues run together by OCR; the clue for BATS itself is missing",
-    "clue": "Requisite marines down Wound up.",
-    "recheck": "the page scan is now shown"
+    "why": "Held as 'marines down Wound up.': 'marines' and the heading 'down' are stray words run into the clue, and no scan or reprint shows the clue as printed",
+    "clue": "marines down Wound up.",
+    "answer": "BATS"
    }
   },
   {
@@ -270,10 +271,41 @@
     "countFrom": "grid"
    },
    "solution": "OTTO",
-   "annotationWithheld": {
-    "why": "'An extremely recreation, naughty abstainer. 22He's constantly.' has stray 'recreation,' and '22He's constantly' run in from other clues",
-    "clue": "An extremely recreation, naughty abstainer. 22He's constantly.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "An extremely",
+       "at": 0,
+       "note": "extremely is taken as 'at the extremes', so one piece stands at both ends of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "naughty",
+       "at": 13,
+       "gives": "OO",
+       "note": "naughty is read as 'made of noughts', and a nought looks like the letter O"
+      },
+      {
+       "words": "abstainer",
+       "at": 21,
+       "gives": "TT",
+       "note": "TT is short for teetotal, or a teetotaller, someone who drinks no alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who refuses drink is nevertheless very badly behaved.",
+     "walkthrough": "The answer is a man's name, which no word of the clue defines. 'Naughty' is a pun on nought, the figure zero."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "naughty"
+    }
    }
   },
   {
@@ -290,9 +322,29 @@
     "countFrom": "grid"
    },
    "solution": "TROLL",
-   "annotationWithheld": {
-    "why": "'Singing cave-farewell.' has 'farewell' run in from 18-down where the end of the clue's hyphenated word (probably 'dweller') should be",
-    "clue": "Singing cave-farewell."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singing",
+      "at": 0,
+      "meaning": "an old use: a song whose parts are sung in turn, or the act of singing one heartily"
+     },
+     {
+      "text": "cave-dweller",
+      "at": 8,
+      "meaning": "a creature of Scandinavian folklore, a giant or dwarf living in caves or hills"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody who lives in a cavern is giving a tuneful performance.",
+     "walkthrough": "It reads as one musical hermit; split it after the first word, whose sense survives mainly in the carol line about an ancient Yuletide carol.",
+     "definitionFit": "The first is an old word for hearty song, and the second is the ugly being of Scandinavian legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Singing"
+    }
    }
   },
   {
@@ -378,10 +430,40 @@
     "countFrom": "grid"
    },
    "solution": "TACIT",
-   "annotationWithheld": {
-    "why": "'This urn is re-. shifting his quar-served, ters.' has stray 'shifting his quarters' from 22-across run through it",
-    "clue": "This urn is re-. shifting his quar-served, ters.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "This stands for the entry itself, set in front of the next word, so that word must come off a longer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is reserved",
+       "at": 9,
+       "gives": "TACITURN",
+       "note": "a reserved person is taciturn, saying little"
+      },
+      {
+       "words": "urn",
+       "at": 5,
+       "note": "these letters are the part to be taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has already booked a particular vase.",
+     "walkthrough": "No word defines the answer directly: the clue says what it would become with 'urn' added. 'Reserved' is about manner, not booking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reserved"
+    }
    }
   },
   {
@@ -663,10 +745,31 @@
     "countFrom": "grid"
    },
    "solution": "ENFILADE",
-   "annotationWithheld": {
-    "why": "'One way, of course, appearance of a for a soldier to end spirit Thomas a life, needs cooling.' has stray 'appearance of a', 'spirit Thomas' and 'needs cooling' run in from 5-down",
-    "clue": "One way, of course, appearance of a for a soldier to end spirit Thomas a life, needs cooling.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way, of course, for a soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "end a life",
+       "at": 37,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man has a particular method of killing.",
+     "walkthrough": "The fodder also carries on the definition, since this kind of gunfire is one way for a soldier to kill.",
+     "definitionFit": "It is gunfire that sweeps a line of troops from end to end, one method of attack open to a soldier."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -682,7 +785,49 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MANXMAN"
+   "solution": "MANXMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 20,
+       "note": "between means one piece stands in the middle, with the other on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two",
+       "at": 28,
+       "gives": "MANMAN",
+       "note": "two refers back to the word 'man', which is therefore written twice"
+      },
+      {
+       "words": "a cross",
+       "at": 12,
+       "gives": "X",
+       "note": "a cross is the shape of the letter X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This fellow is a hybrid of two different kinds.",
+     "walkthrough": "'A cross between two' sounds like breeding, but it is a picture of the letters. The Isle of Man lies in the Irish Sea between Britain and Ireland.",
+     "definitionFit": "He is a male native of the Isle of Man, an island in the Irish Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 18,
@@ -764,10 +909,30 @@
     "countFrom": "grid"
    },
    "solution": "NEEDFUL",
-   "annotationWithheld": {
-    "why": "'Requisite, marines down wound up.' has stray 'marines down wound up' run in from other clues",
-    "clue": "Requisite, marines down wound up.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requisite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Requisite",
+       "at": 0,
+       "note": "a plain definition with no wordplay: think of another word for necessary"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: early Times puzzles mixed straight definitions with their cryptic clues.",
+     "definitionFit": "Both mean necessary, required for the purpose in hand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -785,9 +950,9 @@
    },
    "solution": "LEGATEE",
    "annotationWithheld": {
-    "why": "'He benefits by an' is cut short; the rest, probably 'entrance in the shelter', was run into 23-down",
-    "clue": "He benefits by an",
-    "recheck": "the page scan is now shown"
+    "why": "Held as 'He benefits by an entrance shelter.': GATE goes in LEE, but the words that put it there (probably 'in the') are missing and no scan or reprint shows them",
+    "clue": "He benefits by an entrance shelter.",
+    "answer": "LEGATEE"
    }
   },
   {
@@ -930,15 +1095,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Grotesque but to mantic finale.",
+    "text": "Grotesque but romantic finale.",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "ANTIC",
-   "annotationWithheld": {
-    "why": "'Grotesque but to entrance in the mantic finale, shelter.' has stray 'entrance in the' and 'shelter' run in from 20-down",
-    "clue": "Grotesque but to entrance in the mantic finale, shelter.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grotesque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "finale",
+       "at": 23,
+       "note": "a finale is the closing part, so only the end of the neighbouring word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "romantic",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A love story closes in a bizarre but touching way.",
+     "walkthrough": "The answer is now mostly a noun for a prank; as an old adjective it meant bizarre or fantastic.",
+     "definitionFit": "As an old adjective it meant bizarre or fantastically odd, like the carved figures on old buildings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finale"
+    }
    }
   },
   {
