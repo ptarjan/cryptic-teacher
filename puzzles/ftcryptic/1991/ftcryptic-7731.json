@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 6 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 6 answers the paper printed",
   "printed": {
    "6-down": "PUREMATHEMATICS",
    "7-down": "ACTOR",
@@ -26,8 +26,38 @@
    "16-down": "LAMPOONER",
    "22-across": "LARVA",
    "23-down": "RURAL"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HARDBACK",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "NUMERATOR",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "REEFER",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SETTLER",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "FISTFUL",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,6 +70,35 @@
    "clue": {
     "text": "Tortoise-book?",
     "enumeration": "8"
+   },
+   "solution": "HARDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tortoise-book?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tortoise-book",
+       "at": 0,
+       "note": "a tortoise carries a stiff shell behind it, and one kind of book has stiff covers: the same description suits both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book about tortoises, or perhaps one written for them.",
+     "walkthrough": "The hyphen invites you to think of a book on reptiles; ask instead what the animal and a volume from the library could both be called.",
+     "definitionFit": "A tortoise has a rigid shell over its spine, and a book bound in stiff boards goes by the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tortoise-book"
+    }
    }
   },
   {
@@ -53,6 +112,46 @@
    "clue": {
     "text": "He settled on Caribbean island with Priam's wife",
     "enumeration": "6"
+   },
+   "solution": "HECUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priam's wife",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "settled on",
+       "at": 3,
+       "note": "in a down clue, a piece that has settled on another sits on top of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "words": "Caribbean island",
+       "at": 14,
+       "gives": "CUBA",
+       "note": "Cuba is the largest island in the Caribbean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man runs off to the tropics with the king of Troy's queen.",
+     "definitionFit": "In Greek myth she was the queen of Troy, mother of Hector and Paris, married to King Priam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "settled"
+    }
    }
   },
   {
@@ -66,6 +165,48 @@
    "clue": {
     "text": "Eats in lines? There is such disorderly racket",
     "enumeration": "9"
+   },
+   "solution": "ROWDINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is such disorderly racket",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lines",
+       "at": 8,
+       "gives": "ROWS",
+       "note": "rows are lines of things or people"
+      },
+      {
+       "words": "Eats",
+       "at": 0,
+       "gives": "DINES",
+       "note": "someone who dines eats a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Queueing for food in a canteen makes a dreadful din.",
+     "walkthrough": "The definition is the whole second sentence: where people behave like that, there is a disorderly racket.",
+     "definitionFit": "Noisy, unruly behaviour is a disorderly racket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -93,6 +234,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIRDSOFAFEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those with one bent",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "freely",
+       "at": 44,
+       "note": "freely means without restraint, so letters may move about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bar offers aid",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub gives generous help to people who share a crooked limb.",
+     "walkthrough": "'Bent' is a noun here, a natural inclination, so 'one bent' is a single shared taste. The answer comes from a proverb about who flock together.",
+     "definitionFit": "People who share an inclination are alike in tastes, and the proverb says they flock together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bent"
+    }
    }
   },
   {
@@ -106,6 +282,41 @@
    "clue": {
     "text": "Outline of study-trip",
     "enumeration": "7"
+   },
+   "solution": "CONTOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 11,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "trip",
+       "at": 17,
+       "gives": "TOUR",
+       "note": "a tour is a trip round several places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher hands round the plan for an educational visit.",
+     "walkthrough": "'Study-trip' looks like one thing, an educational visit; split it at the hyphen.",
+     "definitionFit": "The outline of a shape is its bounding line, as on a map where such lines join points of equal height."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study-trip"
+    }
    }
   },
   {
@@ -119,6 +330,48 @@
    "clue": {
     "text": "Odds against Whip being wet",
     "enumeration": "6"
+   },
+   "solution": "SPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wet",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 5,
+       "note": "something leaning against another thing touches it, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Odds",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the abbreviation for starting price, the final odds on a horse"
+      },
+      {
+       "words": "Whip",
+       "at": 13,
+       "gives": "LASH",
+       "note": "to whip is to strike with a lash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bookmakers think it unlikely that a party disciplinarian will prove feeble.",
+     "walkthrough": "'Wet' was a 1980s British political label for a moderate Conservative, and a Whip enforces party discipline, so the surface is about politics; the definition is ordinary water.",
+     "definitionFit": "To throw water over someone is to wet them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wet"
+    }
    }
   },
   {
@@ -139,7 +392,35 @@
      }
     ]
    },
-   "solution": "PUREMATHEMATICS"
+   "solution": "PUREMATHEMATICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simply R3",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simply R3",
+       "at": 0,
+       "note": "schools teach the three Rs, reading, writing and arithmetic, so R3 is the third of them; simply suggests that it comes with nothing mixed in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a bare code or a formula.",
+     "walkthrough": "'The three Rs' is a traditional name for the basic school subjects: reading, 'riting and 'rithmetic. Number three is the one to do with numbers.",
+     "definitionFit": "The third of the three Rs is arithmetic, and 'simply' says it is studied for itself, not applied."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "R3"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +434,42 @@
     "text": "Bill Hill who may have hard lines?",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who may have hard lines?",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, a bill to be paid"
+      },
+      {
+       "words": "Hill",
+       "at": 5,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, a word common in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill Hill may be suffering bad luck.",
+     "walkthrough": "'Hard lines' is a British expression of sympathy meaning bad luck; here the lines are in a script and are difficult to learn.",
+     "definitionFit": "A stage performer has lines to learn, and some of them may be difficult."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +483,39 @@
     "text": "Armorial bearings Harry led out",
     "enumeration": "8"
    },
-   "solution": "HERALDRY"
+   "solution": "HERALDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armorial bearings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 28,
+       "note": "out can mean dislocated or not in place, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Harry led",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harry led a procession displaying coats of arms.",
+     "definitionFit": "Coats of arms and the emblems on them are the subject of this art."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bearings"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,6 +528,58 @@
    "clue": {
     "text": "Norman leader surrounded by his lady-friends, here in France",
     "enumeration": "6"
+   },
+   "solution": "AMIENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here in France",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 14,
+       "note": "what is surrounded by something has it on both sides, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his lady-friends",
+       "at": 28,
+       "gives": "AMIES",
+       "note": "a Norman is French, and amies is the French for female friends"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 7,
+         "note": "the leader is the one at the front, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Norman",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Norman chief enjoys female company at home in France.",
+     "walkthrough": "The friends must be named in French because 'his' refers to the Norman.",
+     "definitionFit": "It is a cathedral city in northern France, so a place that is 'here in France'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -193,6 +593,48 @@
    "clue": {
     "text": "Be in debt, held by credit? Shrink from that!",
     "enumeration": "5"
+   },
+   "solution": "COWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrink from that!",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 12,
+       "note": "what is held by something has it on both sides, so one piece grips the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 20,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "Be in debt",
+       "at": 0,
+       "gives": "OWE",
+       "note": "to be in debt is to owe money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning against living on borrowed money.",
+     "walkthrough": "'That' in the definition points back to the whole idea of debt in the surface, but only the shrinking matters.",
+     "definitionFit": "Someone who shrinks from a threat crouches back in fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shrink"
+    }
    }
   },
   {
@@ -207,7 +649,35 @@
     "text": "Fractional dividend",
     "enumeration": "9"
    },
-   "solution": "NUMERATOR"
+   "solution": "NUMERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fractional dividend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fractional dividend",
+       "at": 0,
+       "note": "in arithmetic a dividend is the number to be divided, and in a fraction that number has its own name and place, above the line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shareholders receive a disappointingly tiny payout.",
+     "walkthrough": "Forget the company shares: 'dividend' is the arithmetical term, and 'fractional' means belonging to a fraction, not very small.",
+     "definitionFit": "The top number of a fraction is the one being divided by the bottom number."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dividend"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,6 +690,41 @@
    "clue": {
     "text": "Old nagging woman is well overweight",
     "enumeration": "9"
+   },
+   "solution": "BRIMSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old nagging woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "well over",
+       "at": 21,
+       "gives": "BRIM",
+       "note": "to well over is to be so full that liquid reaches the edge and spills"
+      },
+      {
+       "words": "weight",
+       "at": 30,
+       "gives": "STONE",
+       "note": "a stone is a British unit of weight, fourteen pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly scold has put on far too many pounds.",
+     "walkthrough": "'Overweight' has to be cut in two, and 'well' is a verb, as when tears well up. The definition is an archaic use of a word better known for sulphur and hellfire.",
+     "definitionFit": "In old use, now archaic, the word for sulphur was also a name for a scolding woman, a virago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -234,7 +739,44 @@
     "text": "Fatal to lose time in lesson",
     "enumeration": "5"
    },
-   "solution": "MORAL"
+   "solution": "MORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lesson",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to lose",
+       "at": 6,
+       "note": "to lose something is to be without it afterwards, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fatal",
+       "at": 0,
+       "gives": "MORTAL",
+       "note": "a fatal wound is a mortal one"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher warns that dawdling in class is disastrous.",
+     "definitionFit": "The message a fable teaches is its lesson."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lesson"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,6 +789,35 @@
    "clue": {
     "text": "Smoking-jacket?",
     "enumeration": "6"
+   },
+   "solution": "REEFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoking-jacket?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smoking-jacket",
+       "at": 0,
+       "note": "one word covers something that is smoked, a cannabis cigarette, and a thick double-breasted jacket first worn by sailors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman's velvet coat for an evening with cigars.",
+     "walkthrough": "A smoking jacket is a real garment, but the hyphen asks for one word that belongs both to smoking and to jackets.",
+     "definitionFit": "It is a slang name for a cannabis cigarette and also a sailor's heavy coat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smoking-jacket"
+    }
    }
   },
   {
@@ -261,7 +832,31 @@
     "text": "Colonist who stumps up",
     "enumeration": "7"
    },
-   "solution": "SETTLER"
+   "solution": "SETTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colonist",
+      "at": 0,
+      "meaning": "a person who goes to live in a new land"
+     },
+     {
+      "text": "who stumps up",
+      "at": 9,
+      "meaning": "to stump up is British slang for paying what is owed, so this is the person who clears the bill"
+     }
+    ],
+    "explanation": {
+     "surface": "A pioneer reluctantly hands over the cash.",
+     "walkthrough": "'Stumps up' could suggest a pioneer clearing tree stumps from the land, but it is British slang for paying.",
+     "definitionFit": "One sense is a pioneer who makes a home abroad; the other is a person who pays a bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stumps"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +870,40 @@
     "text": "One who takes off damaged room-panel",
     "enumeration": "9"
    },
-   "solution": "LAMPOONER"
+   "solution": "LAMPOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who takes off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 18,
+       "note": "something damaged is knocked out of shape, so letters are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "room-panel",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person removes a broken piece of wall covering.",
+     "walkthrough": "'Takes off' looks like removing the panel; it means mimics or mocks.",
+     "definitionFit": "To take someone off is to mimic or ridicule them, as a satirist does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,6 +916,44 @@
    "clue": {
     "text": "Being well-off makes a fellow articulate",
     "enumeration": "8"
+   },
+   "solution": "AFFLUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being well-off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "fellow",
+       "at": 23,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in the letters after a scholar's name"
+      },
+      {
+       "words": "articulate",
+       "at": 30,
+       "gives": "FLUENT",
+       "note": "a fluent speaker is an articulate one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealth gives a man the confidence to speak well.",
+     "definitionFit": "Someone well-off is rich, with plenty of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -301,6 +967,35 @@
    "clue": {
     "text": "Maximum single holding of US dollars?",
     "enumeration": "7"
+   },
+   "solution": "FISTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maximum single holding of US dollars?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maximum single holding of US dollars",
+       "at": 0,
+       "note": "a single hand can hold only so many banknotes, and a 1964 Clint Eastwood western has that quantity of dollars in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial regulator limits how much American currency one investor may own.",
+     "walkthrough": "'Holding' sounds like an investment, but it is meant literally, with one hand. The dollars recall the Clint Eastwood western whose title starts 'A' and ends 'of Dollars'.",
+     "definitionFit": "It is as much as one closed hand can grasp, the amount of dollars in the Clint Eastwood film title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "holding"
+    }
    }
   },
   {
@@ -314,6 +1009,40 @@
    "clue": {
     "text": "Discover in Belloc a teacher",
     "enumeration": "6"
+   },
+   "solution": "LOCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means inside, so the answer lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Belloc a teacher",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer Hilaire Belloc turns out to have a gift for instruction.",
+     "walkthrough": "Hilaire Belloc was an Anglo-French writer, known for comic verse such as Cautionary Tales for Children.",
+     "definitionFit": "To discover where something is means to find its position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discover"
+    }
    }
   },
   {
@@ -327,6 +1056,51 @@
    "clue": {
     "text": "Jackdaw's home is a right-hand, converted semi",
     "enumeration": "6"
+   },
+   "solution": "RHEIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jackdaw's home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a right-hand",
+       "at": 18,
+       "gives": "RH",
+       "note": "RH is the abbreviation for right-hand"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "converted",
+         "at": 32,
+         "note": "something converted is changed into another form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "semi",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bird lives in one half of a pair of remodelled houses.",
+     "walkthrough": "The bird comes from 'The Jackdaw of Rheims', a comic poem in the Ingoldsby Legends, in which it steals a cardinal's ring.",
+     "definitionFit": "The French cathedral city is where the thieving bird of the Ingoldsby Legends poem lived."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "semi"
+    }
    }
   },
   {
@@ -340,6 +1114,47 @@
    "clue": {
     "text": "Bend back and come back on day of victory",
     "enumeration": "7"
+   },
+   "solution": "RECURVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bend back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in a down clue, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "come back",
+       "at": 14,
+       "gives": "RECUR",
+       "note": "a dream that keeps coming back is said to recur"
+      },
+      {
+       "words": "day of victory",
+       "at": 27,
+       "gives": "VE",
+       "note": "VE Day, 8 May 1945, marked victory in Europe in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stoop, then return for the anniversary celebrations.",
+     "definitionFit": "To bend back is to arch in the opposite direction, as the tips of some archery bows do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bend"
+    }
    }
   },
   {
@@ -353,6 +1168,40 @@
    "clue": {
     "text": "Let off for free-day",
     "enumeration": "6"
+   },
+   "solution": "SPARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "free",
+       "at": 12,
+       "gives": "SPARE",
+       "note": "spare time is free time"
+      },
+      {
+       "words": "day",
+       "at": 17,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers are excused from duty to enjoy a holiday.",
+     "walkthrough": "'Free-day' looks like a holiday; split it at the hyphen.",
+     "definitionFit": "Someone let off a punishment has been shown mercy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free-day"
+    }
    }
   },
   {
@@ -367,7 +1216,40 @@
     "text": "Grub of particular value",
     "enumeration": "5"
    },
-   "solution": "LARVA"
+   "solution": "LARVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of can mean belonging to or coming from, so the answer is a part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "particular value",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some food is especially worth having.",
+     "walkthrough": "'Grub' looks like slang for food; here it is the insect kind.",
+     "definitionFit": "A grub is an insect in its young, wormlike stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grub"
+    }
+   }
   },
   {
    "number": 23,
@@ -381,7 +1263,34 @@
     "text": "Like Cobbett's rides upcountry?",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Cobbett's rides upcountry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Cobbett's rides upcountry",
+       "at": 0,
+       "note": "William Cobbett toured the English countryside on horseback and published his account in 1830; the clue asks for the adjective in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horseman travels far into the interior.",
+     "walkthrough": "You need the book: William Cobbett, an English journalist, described the state of farming in 'Rural Rides' (1830).",
+     "definitionFit": "It describes the countryside, and it is the word before 'Rides' in the title of William Cobbett's book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upcountry"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,6 +1313,52 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COCKAHOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In very high spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "give",
+       "at": 22,
+       "note": "to give a person something is to hand it to them, so the first piece receives what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the boss",
+       "at": 27,
+       "gives": "COCK",
+       "note": "cock is an informal word for the leader or chief, as in cock of the walk"
+      },
+      {
+       "words": "a",
+       "at": 36
+      },
+      {
+       "words": "ring",
+       "at": 38,
+       "gives": "HOOP",
+       "note": "a hoop is a circular band"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy employee decides to telephone the manager.",
+     "walkthrough": "'Give the boss a ring' sounds like a phone call, but the ring is a round object.",
+     "definitionFit": "Someone in very high spirits is exultant, crowing with delight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -417,6 +1372,47 @@
    "clue": {
     "text": "Fungus prominent on the ground",
     "enumeration": "9"
+   },
+   "solution": "EARTHSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fungus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in an across clue, a piece that is on another is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ground",
+       "at": 20,
+       "gives": "EARTH",
+       "note": "the ground is the earth beneath our feet"
+      },
+      {
+       "words": "prominent",
+       "at": 7,
+       "gives": "STAR",
+       "note": "star as an adjective means outstanding, as in a star pupil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mushroom stands out clearly on the forest floor.",
+     "definitionFit": "This is a woodland fungus related to puffballs, whose outer layer splits into pointed rays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prominent"
+    }
    }
   },
   {
@@ -430,6 +1426,47 @@
    "clue": {
     "text": "The Bull's main meal has no starter",
     "enumeration": "5"
+   },
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bull's",
+      "at": 0,
+      "note": "read as the bull's ring: on a target, the ring that belongs next to the bullseye"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no starter",
+       "at": 21,
+       "note": "a starter is the thing that comes first, so the opening letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "main meal",
+       "at": 11,
+       "gives": "DINNER",
+       "note": "dinner is the main meal of the day"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pub called the Bull serves no first course.",
+     "walkthrough": "The Bull looks like a pub serving food, but it is the bullseye of a target, and 'starter' is an opening letter instead of a first course.",
+     "definitionFit": "On a shooting target, this is the ring next to the bullseye, or a shot that lands there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bull's"
+    }
    }
   },
   {
@@ -443,6 +1480,47 @@
    "clue": {
     "text": "Roof-workers left in rows",
     "enumeration": "6"
+   },
+   "solution": "TILERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roof-workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rows",
+       "at": 21,
+       "gives": "TIERS",
+       "note": "tiers are rows of seats, one above another"
+      },
+      {
+       "words": "left",
+       "at": 13,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders were abandoned in the middle of arguments.",
+     "walkthrough": "'Rows' could rhyme with 'cows' and mean quarrels; here it rhymes with 'toes' and means lines.",
+     "definitionFit": "People who cover a roof with slabs of baked clay or slate work up there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rows"
+    }
    }
   },
   {
@@ -456,6 +1534,58 @@
    "clue": {
     "text": "Such classes certain to be wantonly idle outside",
     "enumeration": "8"
+   },
+   "solution": "LEISURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such classes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 41,
+       "note": "outside means on the exterior, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wantonly",
+         "at": 27,
+         "note": "wantonly means in an unrestrained way, so letters are put in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "idle",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "certain to be",
+       "at": 13,
+       "gives": "SURE",
+       "note": "someone who is certain to be chosen is sure to be chosen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some school groups will inevitably laze about in the open air.",
+     "walkthrough": "'Classes' are social classes, not school lessons, and 'such' points to the description in the surface: people who can afford to be idle.",
+     "definitionFit": "The well-off, with plenty of free time and no need to work, are described as these classes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "classes"
+    }
    }
   }
  ]
