@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "PALMYDAYS",
    "4-down": "SEVERED",
@@ -45,8 +45,18 @@
    "27-across": "ADDITION",
    "28-across": "ORDERS",
    "16-across": "PLASTER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "TAPING",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,6 +75,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TYPECAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "always put in same role",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kind",
+       "at": 0,
+       "gives": "TYPE",
+       "note": "kind here is a noun, a sort or variety"
+      },
+      {
+       "words": "players",
+       "at": 5,
+       "gives": "CAST",
+       "note": "players are the actors in a production"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Generous actors are forever given the same part.",
+     "walkthrough": "'Kind' looks like an adjective praising the actors; it is a noun meaning a sort.",
+     "definitionFit": "An actor who is only ever offered one sort of part has been pigeonholed this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kind"
+    }
    }
   },
   {
@@ -78,6 +123,30 @@
    "clue": {
     "text": "Recording is binding",
     "enumeration": "6"
+   },
+   "solution": "TAPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recording",
+      "at": 0,
+      "meaning": "capturing sound or pictures on magnetic ribbon"
+     },
+     {
+      "text": "binding",
+      "at": 13,
+      "meaning": "fastening something with a sticky strip"
+     }
+    ],
+    "explanation": {
+     "surface": "A contract to make an album cannot be broken.",
+     "walkthrough": "'Binding' suggests a legal obligation, but it is a physical fastening.",
+     "definitionFit": "Storing sound on magnetic ribbon and fastening a parcel with adhesive strip share this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "binding"
+    }
    }
   },
   {
@@ -98,7 +167,42 @@
      }
     ]
    },
-   "solution": "PALMYDAYS"
+   "solution": "PALMYDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prosperous era",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on one's hands",
+       "at": 5,
+       "gives": "PALMY",
+       "note": "a playful adjective made from the inner part of the hand"
+      },
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "DAYS",
+       "note": "days are a stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When the economy booms, a person is left with nothing to do.",
+     "walkthrough": "'Time on one's hands' normally means idle hours; the setter takes the hands literally and forms an adjective from the inner part of them.",
+     "definitionFit": "A flourishing period, from the tree whose branches were a symbol of victory, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,6 +215,52 @@
    "clue": {
     "text": "Soldiers in company right to have afterthought",
     "enumeration": "5"
+   },
+   "solution": "CORPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 26,
+       "note": "to have something is to possess it, so what comes before has the next piece added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 12,
+       "gives": "CO"
+      },
+      {
+       "words": "right",
+       "at": 20,
+       "gives": "R"
+      },
+      {
+       "words": "afterthought",
+       "at": 34,
+       "gives": "PS",
+       "note": "PS stands for postscript, a thought added after a letter is signed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops in a military unit are justified in thinking again.",
+     "walkthrough": "'Company' looks like a military unit beside 'Soldiers', but it is the business kind.",
+     "definitionFit": "A large army formation is a body of troops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -125,7 +275,41 @@
     "text": "Cut appears serious to little daughter",
     "enumeration": "7"
    },
-   "solution": "SEVERED"
+   "solution": "SEVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "serious",
+       "at": 12,
+       "gives": "SEVERE",
+       "note": "severe means serious, as of an injury"
+      },
+      {
+       "words": "little daughter",
+       "at": 23,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, 'little' pointing to the short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl is alarmed by her wound.",
+     "walkthrough": "'Cut' looks like a noun, a wound, but it is a past participle.",
+     "definitionFit": "Something chopped right off has been separated by a blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +323,40 @@
     "text": "Rustic cover for the church over there",
     "enumeration": "6"
    },
-   "solution": "THATCH"
+   "solution": "THATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rustic cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over there",
+       "at": 28,
+       "gives": "THAT",
+       "note": "the thing over there, as opposed to this one here, is pointed out with this word"
+      },
+      {
+       "words": "church",
+       "at": 21,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distant country church has a rural roof.",
+     "walkthrough": "'Over there' does not describe a place; it is a pointing word, as in 'the one over there'.",
+     "definitionFit": "Straw or reed roofing is the traditional covering of a country cottage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,7 +376,12 @@
      }
     ]
    },
-   "solution": "HALFPLATE"
+   "solution": "HALFPLATE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Material 6 inches by 41 inches that could be developed'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Material 6½ inches by 4¾ inches that could be developed' (OCR misread: the feed reads '6' and '41' where the standard photographic size is 6½ by 4¾ inches, fractions the scan lost), which is more than a misread and has no scan behind it.",
+    "clue": "Material 6 inches by 41 inches that could be developed",
+    "answer": "HALFPLATE"
+   }
   },
   {
    "number": 7,
@@ -173,7 +395,41 @@
     "text": "Italian poet gives news agency a ring",
     "enumeration": "5"
    },
-   "solution": "TASSO"
+   "solution": "TASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "news agency",
+       "at": 19,
+       "gives": "TASS",
+       "note": "Tass was the official news agency of the Soviet Union"
+      },
+      {
+       "words": "a ring",
+       "at": 31,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer from Italy telephones the press.",
+     "walkthrough": "'Gives a ring' suggests a phone call, but the ring is a shape.",
+     "definitionFit": "Torquato, the sixteenth-century author of 'Jerusalem Delivered', wrote in Italian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +443,41 @@
     "text": "Present call crossing a county town",
     "enumeration": "8"
    },
-   "solution": "HEREFORD"
+   "solution": "HEREFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a county town",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Present call",
+       "at": 0,
+       "gives": "HERE",
+       "note": "what a person calls out at a register to show they are present"
+      },
+      {
+       "words": "crossing",
+       "at": 13,
+       "gives": "FORD",
+       "note": "a ford is a shallow place where a river can be crossed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones now while walking through a provincial town.",
+     "walkthrough": "'Present call' is the reply given at a roll-call. A county town is the administrative centre of a British county.",
+     "definitionFit": "This cathedral city near the Welsh border was the administrative centre of its own English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,10 +488,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "Golden treasurer finds friend serious'",
+    "text": "Golden treasurer finds friend serious",
     "enumeration": "8"
    },
-   "solution": "PALGRAVE"
+   "solution": "PALGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golden treasurer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "friend",
+       "at": 23,
+       "gives": "PAL",
+       "note": "a pal is an informal word for a friend"
+      },
+      {
+       "words": "serious",
+       "at": 30,
+       "gives": "GRAVE",
+       "note": "grave means serious or solemn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid keeper of the funds discovers that a companion is in earnest.",
+     "walkthrough": "No accountant is involved: 'The Golden Treasury' is a famous anthology of English verse, first published in 1861, and the clue wants its editor.",
+     "definitionFit": "Francis Turner, the Victorian anthologist, compiled 'The Golden Treasury' of English poems."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "treasurer"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +540,40 @@
     "text": "Caught by person defeated coming nearer",
     "enumeration": "6"
    },
-   "solution": "CLOSER"
+   "solution": "CLOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming nearer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "person defeated",
+       "at": 10,
+       "gives": "LOSER",
+       "note": "someone defeated in a contest is a loser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fugitive is captured by the beaten opponent who is approaching.",
+     "definitionFit": "Something approaching is at a smaller distance than it was."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +587,42 @@
     "text": "At 51 member is drooping",
     "enumeration": "4"
    },
-   "solution": "LIMP"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drooping",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "51",
+       "at": 3,
+       "gives": "LI",
+       "note": "LI is 51 in Roman numerals"
+      },
+      {
+       "words": "member",
+       "at": 6,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in middle age is losing their vigour.",
+     "walkthrough": "'51' looks like an age, but it is there for its Roman numerals.",
+     "definitionFit": "Something that hangs loosely, with no stiffness, is drooping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +636,36 @@
     "text": "Poet giving contradictory answers",
     "enumeration": "5"
    },
-   "solution": "NOYES"
+   "solution": "NOYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO YES",
+     "parts": [
+      {
+       "words": "contradictory answers",
+       "at": 12,
+       "note": "the two opposite replies to a question, the negative one first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse cannot make up his mind when questioned.",
+     "walkthrough": "Alfred of that name was an English poet, best known for 'The Highwayman'.",
+     "definitionFit": "Alfred, the English writer of 'The Highwayman', bears this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "answers"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,10 +676,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "Mac gives artist at home con-elusive evidence",
+    "text": "Mac gives artist at home conclusive evidence",
     "enumeration": "9"
    },
-   "solution": "RAINPROOF"
+   "solution": "RAINPROOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist",
+       "at": 10,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "at home",
+       "at": 17,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "conclusive evidence",
+       "at": 25,
+       "gives": "PROOF",
+       "note": "proof is evidence that settles a matter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman supplies a painter in his house with facts that settle the case.",
+     "walkthrough": "'Mac' looks like a Scotsman's name; it is the British short form of mackintosh, a coat for wet weather.",
+     "definitionFit": "A mackintosh is a coat that keeps out wet weather, and the adjective also serves as a noun for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mac"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,6 +732,41 @@
    "clue": {
     "text": "Covering I would call colourless",
     "enumeration": "6"
+   },
+   "solution": "PALLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colourless",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Covering",
+       "at": 0,
+       "gives": "PALL",
+       "note": "a pall is a cloth spread over a coffin"
+      },
+      {
+       "words": "I would",
+       "at": 9,
+       "gives": "ID",
+       "note": "I would is shortened to I'd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives their verdict on a drab cloth.",
+     "walkthrough": "'Covering' looks like a verb, but it is a noun: the cloth laid over a coffin.",
+     "definitionFit": "A face drained of colour is pale or wan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Covering"
+    }
    }
   },
   {
@@ -290,7 +787,42 @@
      }
     ]
    },
-   "solution": "LAYREADER"
+   "solution": "LAYREADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ministerial assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put down",
+       "at": 29,
+       "gives": "LAY",
+       "note": "to lay something is to put it down"
+      },
+      {
+       "words": "language book",
+       "at": 38,
+       "gives": "READER",
+       "note": "a reader is a book of passages for people learning a language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician's aide must stop studying a foreign tongue.",
+     "walkthrough": "'Ministerial' suggests government, but this minister is in church: the assistant is a person, not ordained, who may take some services.",
+     "definitionFit": "This person is not ordained but helps a church minister by conducting some services."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ministerial"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +836,41 @@
     "text": "Quiet one with staying power dressing",
     "enumeration": "7"
    },
-   "solution": "PLASTER"
+   "solution": "PLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dressing",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "words": "one with staying power",
+       "at": 6,
+       "gives": "LASTER",
+       "note": "one who lasts, or endures, is a laster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent person with great stamina is putting on clothes.",
+     "walkthrough": "'Dressing' has nothing to do with clothes; it goes on a wound.",
+     "definitionFit": "A sticky strip put over a cut is a dressing for the wound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dressing"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,10 +881,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Doa't commit yourself increase in speed",
+    "text": "Don't commit yourself increase in speed",
     "enumeration": "9"
    },
-   "solution": "TEMPORISE"
+   "solution": "TEMPORISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't commit yourself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEMPO RISE",
+     "parts": [
+      {
+       "words": "increase in speed",
+       "at": 22,
+       "note": "a growth in the pace of a piece of music, put as two nouns together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is advised against promising to go faster.",
+     "definitionFit": "To play for time and avoid a decision is to hold back from any commitment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commit"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +925,47 @@
     "text": "Phoney pussyfoot has no voice",
     "enumeration": "8"
    },
-   "solution": "FALSETTO"
+   "solution": "FALSETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "voice",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Phoney",
+       "at": 0,
+       "gives": "FALSE",
+       "note": "phoney means false or sham"
+      },
+      {
+       "words": "pussyfoot",
+       "at": 7,
+       "gives": "TT",
+       "note": "a pussyfoot is an old word for a prohibitionist, so a teetotaller, abbreviated to TT"
+      },
+      {
+       "words": "no",
+       "at": 21,
+       "gives": "O",
+       "note": "no, meaning none, is nought, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sham ditherer cannot speak.",
+     "walkthrough": "'Pussyfoot' was the nickname of W. E. Johnson, an American campaigner against alcohol, and came to mean anyone opposed to drink.",
+     "definitionFit": "A man singing above his normal range uses this high register."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pussyfoot"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +979,41 @@
     "text": "Like Speaker to become a metallurgist",
     "enumeration": "7"
    },
-   "solution": "ASSAYER"
+   "solution": "ASSAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a metallurgist",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like and as both introduce a comparison"
+      },
+      {
+       "words": "Speaker",
+       "at": 5,
+       "gives": "SAYER",
+       "note": "someone who speaks is one who says things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to follow the presiding officer of the Commons into a career in metals.",
+     "walkthrough": "The capital suggests the presiding officer of the House of Commons, but any person who talks will do.",
+     "definitionFit": "This expert tests ores and precious metals to find how pure they are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Speaker"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +1027,40 @@
     "text": "Scatter right away",
     "enumeration": "4"
    },
-   "solution": "ROUT"
+   "solution": "ROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scatter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      },
+      {
+       "words": "away",
+       "at": 14,
+       "gives": "OUT",
+       "note": "someone away from home is out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People must disperse at once.",
+     "walkthrough": "'Right away' reads as 'immediately'; the two words work separately.",
+     "definitionFit": "To put an army to disorderly flight is to scatter it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,6 +1073,40 @@
    "clue": {
     "text": "Not wideawake enough to read my miscellany",
     "enumeration": "6"
+   },
+   "solution": "DREAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not wideawake enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "miscellany",
+       "at": 32,
+       "note": "a miscellany is a jumbled assortment, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "read my",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drowsy person cannot manage the author's collection of writings.",
+     "walkthrough": "'Miscellany' looks like a book of assorted pieces, which hides its job as the signal for a mixture.",
+     "definitionFit": "Someone whose thoughts drift as if half asleep is not fully alert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miscellany"
+    }
    }
   },
   {
@@ -387,7 +1121,35 @@
     "text": "Germany's Chinatown",
     "enumeration": "7"
    },
-   "solution": "DRESDEN"
+   "solution": "DRESDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Germany's Chinatown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Germany's Chinatown",
+       "at": 0,
+       "note": "split the second word after 'China' and think of porcelain, not of people from Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German city has a district full of Asian shops and restaurants.",
+     "walkthrough": "The town is known for fine china, the porcelain, made at nearby Meissen.",
+     "definitionFit": "This Saxon city gave its name to a celebrated porcelain, so it is a town of china."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chinatown"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1163,31 @@
     "text": "One who is inclined to be thinner",
     "enumeration": "6"
    },
-   "solution": "LEANER"
+   "solution": "LEANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is inclined",
+      "at": 0,
+      "meaning": "a person who tilts to one side, or props themselves against a wall"
+     },
+     {
+      "text": "thinner",
+      "at": 26,
+      "meaning": "with less fat on the body"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody would like to lose weight.",
+     "walkthrough": "'Inclined to be' reads as 'wanting to be', but the inclination is physical: a slope.",
+     "definitionFit": "A person tilting to one side is inclined, and someone with less fat is slimmer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1207,41 @@
      }
     ]
    },
-   "solution": "SLIDERULE"
+   "solution": "SLIDERULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calculator",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Slip",
+       "at": 0,
+       "gives": "SLIDE",
+       "note": "to slip is to lose grip and glide along a surface"
+      },
+      {
+       "words": "control",
+       "at": 5,
+       "gives": "RULE",
+       "note": "to control a country is to rule it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quietly hands command over to an adding machine.",
+     "walkthrough": "The calculator is not electronic: it is a sliding stick marked with logarithmic scales, used before pocket machines took over.",
+     "definitionFit": "Engineers multiplied and divided with this sliding logarithmic instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slip"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1255,12 @@
     "text": "One pound to a penny (old style) it's an epic",
     "enumeration": "5"
    },
-   "solution": "ILIAD"
+   "solution": "ILIAD",
+   "annotationWithheld": {
+    "why": "Clue as held: 'One pound to a penny (old style) it's an epic'. One = I, pound = L, a = A, old penny = D give only ILAD; no clue word supplies the second I. A word (perhaps 'one' after 'pound') seems to have been lost, and no page image exists to confirm it.",
+    "clue": "One pound to a penny (old style) it's an epic",
+    "answer": "ILIAD"
+   }
   },
   {
    "number": 25,
@@ -449,7 +1274,42 @@
     "text": "Pole writes a poem",
     "enumeration": "5"
    },
-   "solution": "ANODE"
+   "solution": "ANODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "AN",
+       "note": "the article a becomes an before a vowel"
+      },
+      {
+       "words": "poem",
+       "at": 14,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem addressed to someone or something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Warsaw composes some verse.",
+     "walkthrough": "'Pole' wants to be a person from Poland; it is an electrical terminal.",
+     "definitionFit": "The positive terminal of an electrical device is one of its two poles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1323,43 @@
     "text": "A politician I excuse",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excuse",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "politician",
+       "at": 2,
+       "gives": "LIB",
+       "note": "a Lib is a member of the former British Liberal Party"
+      },
+      {
+       "words": "I",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets a member of parliament off.",
+     "walkthrough": "'I excuse' reads as subject and verb, but 'excuse' is a noun.",
+     "definitionFit": "A plea of having been elsewhere is an excuse, and the word is used loosely for any excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excuse"
+    }
+   }
   },
   {
    "number": 26,
@@ -477,7 +1373,30 @@
     "text": "Shares intervals",
     "enumeration": "6"
    },
-   "solution": "THIRDS"
+   "solution": "THIRDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shares",
+      "at": 0,
+      "meaning": "equal parts when something is split among three"
+     },
+     {
+      "text": "intervals",
+      "at": 7,
+      "meaning": "in music, gaps between notes such as C and E"
+     }
+    ],
+    "explanation": {
+     "surface": "A company's stock is divided up by periods of time.",
+     "walkthrough": "'Intervals' suggests breaks in a play or gaps in time, but these are measured between musical notes.",
+     "definitionFit": "Three equal portions of a whole, and musical gaps spanning three notes of the scale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intervals"
+    }
+   }
   },
   {
    "number": 27,
@@ -491,7 +1410,56 @@
     "text": "Summing up puts one dad into a confused state",
     "enumeration": "8"
    },
-   "solution": "ADDITION"
+   "solution": "ADDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summing up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 11,
+       "note": "puts here means places or arranges, with the rest of the signal to say in what condition"
+      },
+      {
+       "text": "a confused state",
+       "at": 29,
+       "note": "a confused state is one of disorder, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "dad",
+       "at": 20
+      },
+      {
+       "words": "into",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father is bewildered by the judge's closing speech.",
+     "walkthrough": "'Into' reads as part of the instruction, but it is among the letters to be mixed. 'Summing up' suggests a judge's address; here it is plain arithmetic.",
+     "definitionFit": "Finding the total of several numbers is the arithmetic of doing a sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Summing"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1473,30 @@
     "text": "Directions taken by clergy men",
     "enumeration": "6"
    },
-   "solution": "ORDERS"
+   "solution": "ORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Directions",
+      "at": 0,
+      "meaning": "commands or instructions about what to do"
+     },
+     {
+      "text": "taken by clergy men",
+      "at": 11,
+      "meaning": "a person ordained as a priest is said to take these, called holy"
+     }
+    ],
+    "explanation": {
+     "surface": "Vicars are following a route.",
+     "walkthrough": "'Directions taken' suggests a route, but these are instructions rather than compass points.",
+     "definitionFit": "Commands tell people what to do, and a man entering the priesthood takes the holy kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Directions"
+    }
+   }
   },
   {
    "number": 29,
@@ -518,6 +1509,48 @@
    "clue": {
     "text": "Contrive to get locomotive to carry the Queen initially",
     "enumeration": "8"
+   },
+   "solution": "ENGINEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 27,
+       "note": "to carry is to bear something along, so the first piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "locomotive",
+       "at": 16,
+       "gives": "ENGINE",
+       "note": "a locomotive is the railway engine that pulls a train"
+      },
+      {
+       "words": "the Queen initially",
+       "at": 36,
+       "gives": "ER",
+       "note": "the initials of Queen Elizabeth, from Elizabeth Regina; she was on the throne when this appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone schemes to have a royal passenger travel first by train.",
+     "walkthrough": "'Initially' seems to say when the Queen travels; it asks for her initials.",
+     "definitionFit": "To arrange or bring something about by skilful planning is to contrive it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   }
  ]
