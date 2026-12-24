@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "THICKSKINNED",
    "2-down": "HOURI",
@@ -48,8 +48,28 @@
    "28-across": "VIOLA",
    "29-across": "RANSOMS",
    "30-across": "SPENDTHRIFTS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "NEGRESS",
+    "sure": 93,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "LUGGAGE",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "GARBO",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +89,35 @@
      }
     ]
    },
-   "solution": "THICKSKINNED"
+   "solution": "THICKSKINNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In view of the proverb beauty should go farther with such people than with others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In view of the proverb beauty should go farther with such people than with others",
+       "at": 0,
+       "note": "the proverb says that beauty is only so deep, and depth is measured by the body's outer layer; these people have more of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good looks ought to win certain people more success in life than they win the rest of us.",
+     "walkthrough": "The proverb is 'beauty is only skin-deep'. Taken literally, a deeper covering means a deeper beauty, though the usual sense of the answer is hard to offend.",
+     "definitionFit": "People insensitive to insult are said to have a hide of extra depth, so a beauty that goes only that far would go farther in them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "farther"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +132,40 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "HOURI"
+   "solution": "HOURI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 16,
+      "note": "the pronoun stands for a woman of a particular kind, a nymph of the Muslim paradise"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "HOUR",
+       "note": "an hour is a measure of time"
+      },
+      {
+       "words": "I",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker and the passing years together shape a woman.",
+     "walkthrough": "'Her' is a very loose definition: all it says is that the answer is female.",
+     "definitionFit": "The word names a beautiful maiden of the Muslim paradise, so 'her' can refer to one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +180,41 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CREST"
+   "solution": "CREST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 9,
+       "note": "when sets a condition: the longer word is what you would have once the other piece were added, so that piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dejected",
+       "at": 0,
+       "gives": "CRESTFALLEN",
+       "note": "crestfallen means dejected"
+      },
+      {
+       "words": "fallen",
+       "at": 14,
+       "note": "the word is used exactly as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is downcast after taking a tumble.",
+     "walkthrough": "No word defines the answer. The clue says what the answer means once 'fallen' is joined to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fallen"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +229,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SISTERS"
+   "solution": "SISTERS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'On the South Coast'. It looks cut short: the answer needs a word such as 'seven' (the Seven Sisters are chalk cliffs in Sussex), and there is no page image to read the rest from.",
+    "clue": "On the South Coast",
+    "answer": "SISTERS"
+   }
   },
   {
    "number": 5,
@@ -129,7 +249,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INSIPID"
+   "solution": "INSIPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lacking taste",
+       "at": 0,
+       "note": "a plain definition with no wordplay: taste here is flavour, not good judgement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition; the only trap is reading 'taste' as refinement, which would suggest vulgar.",
+     "definitionFit": "Food without flavour is bland, and so by extension is a dull person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taste"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,6 +289,33 @@
     "text": "What \"that coal-black mammie\" was.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "NEGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What \"that coal-black mammie\" was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What \"that coal-black mammie\" was",
+       "at": 0,
+       "note": "the quoted words echo a popular song of the 1920s, and the clue asks for a period term for the woman described"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener recalls the woman in an old popular song.",
+     "walkthrough": "This is a straight definition from 1933. The answer is a dated word for a Black woman and is now considered offensive.",
+     "definitionFit": "The quoted phrase describes a Black woman, for whom this was a common term at the time; it is now offensive."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -158,7 +331,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DENTURE"
+   "solution": "DENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toothsome article",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Toothsome article",
+       "at": 0,
+       "note": "toothsome normally means tasty, but here it is taken literally as having teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something on offer looks delicious.",
+     "walkthrough": "'Toothsome' usually means delicious; the clue takes it at its word, as 'full of teeth'.",
+     "definitionFit": "A plate of false teeth is an object made up of teeth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Toothsome"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +374,35 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "EARTHTREMORS"
+   "solution": "EARTHTREMORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They cut the ground from under one's feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They cut the ground from under one's feet",
+       "at": 0,
+       "note": "the idiom means to undermine a person's argument, but here it is the actual soil that gives way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opponents demolish somebody's argument before it can be made.",
+     "walkthrough": "To 'cut the ground from under' someone is to leave their case without support. Here the ground is real, and it shakes.",
+     "definitionFit": "Minor quakes shake the land on which a person is standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +417,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PAUPERS"
+   "solution": "PAUPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the needy",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A supper",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An evening meal is laid on as charity for poor people.",
+     "walkthrough": "'Supper' and 'needy' suggest a soup kitchen, but the meal supplies only letters. Times setters of the 1930s often left an anagram unsignalled.",
+     "definitionFit": "'The needy' means poor people as a group, those with no means of support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supper"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +459,32 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "PRESERVATIVE"
+   "solution": "PRESERVATIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the setter's own abbreviation, stating outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Revives pater",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: the setter prints only the letters and the label, a common kind of clue in the 1930s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +499,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "GENOA"
+   "solution": "GENOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "no age",
+       "at": 8,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town seems to be timeless, or too new to have a history.",
+     "walkthrough": "The phrase 'of no age' reads as a description of the place, yet it only supplies the letters. Times setters of the 1930s often left an anagram unsignalled.",
+     "definitionFit": "It is a large Italian port, the birthplace of Columbus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +541,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TRIER"
+   "solution": "TRIER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Touchy footballer? china shop.' The words 'china shop' are strays run in from 24-across, and there is no page image to read the printed clue from.",
+    "clue": "Touchy footballer? china shop.",
+    "answer": "TRIER"
+   }
   },
   {
    "number": 12,
@@ -248,7 +561,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EPISTLE"
+   "solution": "EPISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seven letters in one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seven letters in one",
+       "at": 0,
+       "note": "one letter, of the kind sent by post, has a name that is itself seven letters of the alphabet long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has packed seven pieces of correspondence into a single envelope.",
+     "walkthrough": "'Letters' is first the alphabet kind, then the posted kind: the word wanted takes seven of the former to spell and means one of the latter.",
+     "definitionFit": "It is a formal word for a written message, such as those of St Paul, and is spelt with seven characters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +604,53 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SIGMA"
+   "solution": "SIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Greek letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would be",
+       "at": 18,
+       "note": "would be tells what the answer turns into, so the longer word is where you start"
+      },
+      {
+       "text": "with",
+       "at": 38,
+       "note": "with marks the extra piece that makes up the longer word, so it has to be taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a disgrace",
+       "at": 27,
+       "gives": "STIGMA",
+       "note": "a stigma is a mark of disgrace"
+      },
+      {
+       "words": "an English one",
+       "at": 43,
+       "gives": "T",
+       "note": "'one' stands for a letter, so this is a letter of the English alphabet: T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character from the Greek alphabet would be shamed by the company of an English one.",
+     "walkthrough": "The clue runs backwards: it tells you what the answer becomes once a letter is added. The clue does not say which English letter; the word for disgrace settles it.",
+     "definitionFit": "It is the eighteenth character of the Greek alphabet, the equivalent of S."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disgrace"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +665,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ERUPT"
+   "solution": "ERUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rash beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rash beginning",
+       "at": 0,
+       "note": "here a rash is a crop of spots on the skin, and the phrase points to what it does when it first appears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made a reckless start.",
+     "walkthrough": "'Rash' looks like an adjective meaning hasty; it is the noun, the spots on the skin. The answer is the verb for what such spots do at the start.",
+     "definitionFit": "To break out, as spots do on the skin, is how such an outbreak begins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rash"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +708,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ENIGMAS"
+   "solution": "ENIGMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Puzzles",
+       "at": 0,
+       "note": "a plain definition with no wordplay: read it as a plural noun, things that are hard to explain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as many clues of the 1930s were, so the crossing letters do the rest.",
+     "definitionFit": "Both words are plural nouns for riddles or mysteries."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +748,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DESCENT"
+   "solution": "DESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many are proud of such a come-down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many are proud of such a come-down",
+       "at": 0,
+       "note": "the coming down is through the generations of a family, not a loss of status"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people take pride in a humiliating loss of position.",
+     "walkthrough": "A 'come-down' is normally a humiliation, which nobody is proud of. Here it is a family line coming down from its ancestors.",
+     "definitionFit": "Ancestry, or lineage, is a matter of family pride, and the same word means a movement downwards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come-down"
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +791,43 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CHAFF"
+   "solution": "CHAFF",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 13,
+       "note": "off says that something has been taken away, as in a price with money off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "CHAFFINCH",
+       "note": "a chaffinch is a common European songbird"
+      },
+      {
+       "words": "an inch",
+       "at": 5,
+       "gives": "INCH",
+       "note": "the measure is used as the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marksman has missed a bird by the narrowest margin.",
+     "walkthrough": "No word defines the answer. 'An inch off' suggests a near miss, but the inch is really in the bird's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +842,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "VITALLY"
+   "solution": "VITALLY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Six correspond in a verb beauty should lively way, go farther with such'. The words 'verb beauty should' and 'go farther with such' are strays run in from 1-across, and there is no page image to read the printed clue from.",
+    "clue": "Six correspond in a verb beauty should lively way, go farther with such",
+    "answer": "VITALLY"
+   }
   },
   {
    "number": 19,
@@ -353,7 +862,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TRIPODS"
+   "solution": "TRIPODS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "the setter's own abbreviation, stating outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disport",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer: the setter prints only the letters and the label, a common kind of clue in the 1930s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -367,6 +901,35 @@
     "text": "Effects of travel.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "LUGGAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Effects of travel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Effects of travel",
+       "at": 0,
+       "note": "effects can be personal belongings, as in household effects, and these are the ones taken on a journey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going abroad has changed somebody, for better or worse.",
+     "walkthrough": "'Effects' wants to mean results, such as tiredness or a broader mind; it is belongings.",
+     "definitionFit": "Bags and cases are the personal belongings that go with a traveller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Effects"
+    }
    }
   },
   {
@@ -382,7 +945,42 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "YEARNED"
+   "solution": "YEARNED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 14,
+       "note": "before gives the order: one piece stands in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Twelve months",
+       "at": 0,
+       "gives": "YEAR",
+       "note": "a year lasts twelve months"
+      },
+      {
+       "words": "Edward",
+       "at": 21,
+       "gives": "NED",
+       "note": "Ned is a pet form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The date is a year ahead of King Edward's reign.",
+     "walkthrough": "No word defines the answer: the whole clue is wordplay, though it reads like a date in royal history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edward"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +995,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DURABLE"
+   "solution": "DURABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lasting",
+       "at": 0,
+       "note": "a plain definition with no wordplay: read it as an adjective, able to stand long use"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as many clues of the 1930s were, so the crossing letters do the rest.",
+     "definitionFit": "Both adjectives describe something that resists wear and stays in good condition for a long time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1035,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DEBORAH"
+   "solution": "DEBORAH",
+   "annotationWithheld": {
+    "why": "Clue as held: 'As her'. It is cut short after two words, leaving neither a definition nor wordplay for the answer, and there is no page image to read the rest from.",
+    "clue": "As her",
+    "answer": "DEBORAH"
+   }
   },
   {
    "number": 23,
@@ -427,7 +1055,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "THING"
+   "solution": "THING",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Set it to make it ebullient, needy.' The word 'needy' is a stray run in from 9-across, and the rest seems to want 'see' (see + the answer is 'seething', ebullient) where 'Set' is held; there is no page image to check.",
+    "clue": "Set it to make it ebullient, needy.",
+    "answer": "THING"
+   }
   },
   {
    "number": 24,
@@ -442,7 +1075,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BUFFALO"
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last place in which to open a china shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last place in which to open a china shop",
+       "at": 0,
+       "note": "the saying about a bull in a china shop is the key: the place wanted is a city that shares its name with bull-like cattle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper is warned off the worst possible town for selling crockery.",
+     "walkthrough": "A 'bull in a china shop' is a proverbially clumsy person. The city is in New York State, and its name also belongs to a large horned beast.",
+     "definitionFit": "This American city sounds full of heavy horned cattle, which would be ruinous to crockery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1118,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "FUNGI"
+   "solution": "FUNGI",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Cryptogams, struggle.' The word 'struggle' is a stray run in from 26-down, and there is no page image to read the printed clue from.",
+    "clue": "Cryptogams, struggle.",
+    "answer": "FUNGI"
+   }
   },
   {
    "number": 26,
@@ -472,7 +1138,39 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ABOUT"
+   "solution": "ABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "struggle",
+       "at": 13,
+       "gives": "BOUT",
+       "note": "a bout is a fight or contest, as in boxing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The matter in question is a fight of some kind.",
+     "walkthrough": "The clue reads as one phrase, but its first word alone is the definition.",
+     "definitionFit": "Both are prepositions meaning on the subject of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
+   }
   },
   {
    "number": 27,
@@ -486,6 +1184,35 @@
     "text": "Star mostly raiment.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "GARBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star mostly raiment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Star mostly raiment",
+       "at": 0,
+       "note": "the star is a film actress, and all but the last letter of her surname spells a word for clothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity on show is more costume than person.",
+     "walkthrough": "'Mostly' describes the star's name, not the raiment: four of its five letters spell 'garb'. She was the Swedish-born film actress Greta, famous when this puzzle appeared in 1933.",
+     "definitionFit": "Greta was among the most famous screen actresses of the 1930s, and most of her surname is a word for clothes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Star"
+    }
    }
   },
   {
@@ -501,7 +1228,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "VIOLA"
+   "solution": "VIOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical flower",
+       "at": 0,
+       "note": "one word names both a garden plant and a stringed instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom in the garden can carry a tune.",
+     "definitionFit": "The plant is a relative of the pansy, and the instrument of the same name is slightly larger than a violin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Musical"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1269,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RANSOMS"
+   "solution": "RANSOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Propitiations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Propitiations",
+       "at": 0,
+       "note": "a plain definition with no wordplay: a plural noun for things offered to win back favour or to atone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition in a religious sense: a price paid to atone for sin.",
+     "definitionFit": "In theology both are payments of atonement, offered to redeem sinners."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -531,7 +1309,35 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "SPENDTHRIFTS"
+   "solution": "SPENDTHRIFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have no saving grace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have no saving grace",
+       "at": 0,
+       "note": "saving is meant in the money sense: these people lack the virtue of putting any by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are so bad that nothing at all redeems them.",
+     "walkthrough": "A 'saving grace' is a quality that redeems someone's faults; here the grace that is missing is the habit of saving money.",
+     "definitionFit": "People who squander their money lack the virtue of thrift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saving"
+    }
+   }
   }
  ]
 }
