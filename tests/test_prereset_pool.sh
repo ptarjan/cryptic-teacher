@@ -76,6 +76,8 @@ shell_sum() { :; }
 SHELL_SUM=""
 # The per-puzzle worker the script sources; its model calls are stubbed below.
 . "$(dirname "$SCRIPT")/puzzle_worker.sh"
+# The cloud lane, off: nothing is lent out (tests/test_cloud_lane.sh runs it).
+CT_CLOUD_DIR="$tree/no-cloud" . "$(dirname "$SCRIPT")/cloud_lane.sh"
 
 now() { echo "$EPOCHREALTIME"; }
 FAIL_ID="pooltest-$$-5"

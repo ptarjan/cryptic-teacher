@@ -546,7 +546,8 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       # apply_annotations reads their author. Their validation is
       # worker_finish's to act on; hints that did not land at all (2) leave
       # the fill without them, and the rows they filed without their clues.
-      CLAUDE_CODE_SESSION_ID="$(worker_sid "$sidfile")" python3 tools/annotate_check.py "$id" >>"$verdict" 2>&1
+      # WORKER_BY: the author's exact model id, for a run whose session is on another machine (tools/cloud_lane.sh).
+      CLAUDE_CODE_SESSION_ID="$(worker_sid "$sidfile")" python3 tools/annotate_check.py "$id" ${WORKER_BY:+--by "$WORKER_BY"} >>"$verdict" 2>&1
       rc=$?
       [ "$rc" -ne 2 ] && return 0
       discard_puzzle "$id"

@@ -373,11 +373,25 @@ def scan_path(puzzle):
     return scan_state(puzzle)[0]
 
 
+def no_page_image(puzzle):
+    """Whether scan_state would answer (None, True), a certain no, asked without cutting a crop."""
+    import edition_commit
+    import scan_crop
+    if not (edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)):
+        return True
+    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS or downloads.share_unreachable():
+        return False
+    return not scan_crop.can_crop(puzzle["id"])
+
+
 def scan_state(puzzle):
     """(path, none): scan_path's answer, and whether a None is certain. Not when
     the share is down or dropped mid-read (nothing concluded), nor when the
     puzzle is outside provenance.OCR_CHANNELS but scan_crop would still cut a
-    crop for it: only a puzzle scan_crop answers "no crop" for is certain."""
+    crop for it: only a puzzle scan_crop answers "no crop" for is certain.
+    CT_NO_PAGE_IMAGE=1 says that home, which has the pages, has answered so (tools/cloud_run.sh)."""
+    if os.environ.get("CT_NO_PAGE_IMAGE") == "1":
+        return None, True
     import edition_commit
     import scan_crop
     off_scan = edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)  # else scan_crop.crop raises NoCrop before reading anything

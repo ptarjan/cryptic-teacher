@@ -158,6 +158,8 @@ export OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" rem
 # what is done with it, the same code the nightly (tools/daily_update.sh)
 # runs; this script only picks and paces the ids.
 . "$REPO/tools/puzzle_worker.sh"
+# cloud_tick / cloud_leased — puzzles of the queue lent to cloud sessions, off until its setting says otherwise.
+. "$REPO/tools/cloud_lane.sh"
 # Each run's sid file and fill, kept where a restart and the tree's reset leave
 # them (worker_runs), so a run the restart stopped resumes.
 RUNS="$(worker_runs prereset_backfill)" || exit 1
@@ -627,6 +629,7 @@ run_claude() {
       WORKER_EFFORT="$RUSH_EFFORT"
     fi
   fi
+  rm -f "$RUNS/$tag.by"   # this run's session is here to say who wrote its hints
   echo "$WORKER_MODEL" 2>/dev/null >"$RUNS/$tag.model" || true
   echo "$WORKER_EFFORT" 2>/dev/null >"$RUNS/$tag.effort" || true
   if [ "$DRY_RUN" = 1 ]; then
@@ -696,6 +699,7 @@ pool_fill_kept() {
 pool_apply_fill() {   # id -> worker_apply's status for the run's finished fill
   local id="$1"
   # The fill is the model's that ran it (run_claude's choice), not the shell's default.
+  WORKER_BY="$(cat "$RUNS/$id.by" 2>/dev/null)" \
   WORKER_EFFORT="$(cat "$RUNS/$id.effort" 2>/dev/null || echo "$ANNOTATE_EFFORT")" \
   WORKER_MODEL="$(cat "$RUNS/$id.model" 2>/dev/null || echo "$MODEL")" \
     worker_apply "$id" "$RUNS/$id.fill" "/tmp/ct-prereset-$id.txt" "/tmp/ct-prereset-$id.verdict" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.resume"
@@ -948,6 +952,7 @@ pool_refuse() {   # id kind: 0 when refused and recorded against its inputs (the
 
 pool_launch() {
   local id="$1" prompt wait_us fill="" pfile
+  [ "$DRY_RUN" != 1 ] && cloud_leased "$id" && { echo "  [$id] skipped: a cloud session has it"; return 1; }
   # A queued id whose file is gone from this tree (renamed or unfiled since the plan was read): no run, no alert.
   pool_checks_of "$id"
   pfile=$(pool_path "$id")
@@ -1157,7 +1162,7 @@ pool_bag() {
       "$(bag_field)") any=(--field --spread "$free") ;;
       *) any=(--any-listed --spread "$free") ;;
     esac
-    ids=$(printf '%s\n' "${queue[@]:$((at + 1))}" |
+    ids=$(printf '%s\n' "${queue[@]:$((at + 1))}" | cloud_unleased |
       python3 tools/clue_bag.py --due ${any[@]+"${any[@]}"} "$RUNS" "$id") || return 0
     # One puzzle's tail on its own is still a bag for every kind but Annotate (a whole puzzle
     # is its own session's worth): the view, the one write and the one check cost far fewer turns
@@ -1332,7 +1337,7 @@ pool_replan() {
     # puzzle is repaired (10-14: quiptic-71/166/230/321, repaired after their
     # runs failed, waited for the next run).
     if [ "$POOL_PLANNED" = 1 ]; then
-      for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null); do held[$id]=1; done
+      for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids); do held[$id]=1; done
       mapfile -t blocked < <(python3 tools/failed_inputs.py skipped annotate solve)
       plan_stage "failures on record"
       # Half of what is left at most: a slow backlog costs this re-plan its new ids, never the order.
@@ -1407,7 +1412,7 @@ pool_replan() {
   fi
   if [ -e "$f.done" ]; then
     held=()
-    for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null); do held[$id]=1; done
+    for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids); do held[$id]=1; done
     while read -r id; do
       [ -n "$id" ] && [ -z "${held[$id]:-}" ] && { held[$id]=1; queue+=("$id"); }
     done <"$f.new"
@@ -1943,6 +1948,7 @@ run_pool() {
       POOL_PLANNED=1 POOL_REPLANNED_US=$POOL_SYNCED_US
       pool_replan
     fi
+    cloud_tick "$stop"   # the cloud lane: its results landed, its batches topped up
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
     trim_tick   # small footprint: finished sessions' page images cut
@@ -2029,7 +2035,7 @@ run_pool() {
 # tools/burn_log.py is here too: its filter only restarts on a re-exec, so a change to it
 # alone moved the tree but left the old filter warning (11-12 23:40, a fixed false alert).
 SHELL_FILES=("$REPO/tools/prereset_backfill.sh" "$REPO/tools/puzzle_worker.sh"
-  "$REPO/tools/claude_session.sh" "$REPO/tools/alert.sh" "$REPO/tools/claude_path.sh"
+  "$REPO/tools/cloud_lane.sh" "$REPO/tools/claude_session.sh" "$REPO/tools/alert.sh" "$REPO/tools/claude_path.sh"
   "$REPO/tools/burn_log.py")
 PRERESET_SELF="$REPO/tools/prereset_backfill.sh"
 shell_sum() {

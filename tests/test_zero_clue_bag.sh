@@ -12,6 +12,7 @@ DRY_RUN=0 WAVE_WHAT="Backfill wordplay.delSingle for" wide=1 at=0
 POOL_RUNS=() queue=(lead)
 declare -A SHAPE_RULE_OF=()
 eval "$(sed -n '/^pool_what() {/,/^}/p;/^bag_rule() {/,/^}/p;/^bag_field() {/,/^}/p;/^pool_bags() {/,/^}/p;/^pool_bag() {/,/^}/p;/^pool_is_tail() {/,/^}/p' "$SCRIPT")"
+CT_CLOUD_DIR="$tree/no-cloud" . "$REPO/tools/cloud_lane.sh"   # nothing is lent out: the queue passes through
 # pool_is_tail asks tools/clue_bag.py --tails through tools/low_cpu.sh, which no stub here reaches:
 # the window's answer is given, so the real function runs its cached branch and the index is not read.
 declare -A TAIL_OF=([lead]=1)

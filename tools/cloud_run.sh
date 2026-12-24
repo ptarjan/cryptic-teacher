@@ -1,0 +1,160 @@
+#!/bin/bash
+# The cloud side of a hint batch (docs/cloud-workers.md "A hint batch"): run in a Claude Code cloud session,
+# never at home, it solves and annotates the batch's puzzles several at a time with the burn's own worker
+# (tools/puzzle_worker.sh) and pushes what each run left, for home to check and land.
+#
+#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT ID...   # start the batch beside this shell
+#   tools/cloud_run.sh wait BATCH                           # up to 9 minutes; prints "all done" at the end
+#   tools/cloud_run.sh report BATCH USAGE_FILE              # the report commit, once all are done
+#
+# It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<id>/ holds the
+# run's exit status, log, session id, author, model, effort and base commit, its fill and its annotations as it
+# left them, its withdrawal if it made one, and its rows of the shared tables. No puzzle file is in it: home
+# builds that itself (tools/cloud_burn.py read_result, tools/cloud_lane.sh cloud_land).
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+usage() { sed -n '2,16p' tools/cloud_run.sh >&2; exit 2; }
+[ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud_run.sh runs in a cloud session only" >&2; exit 1; }
+[ $# -ge 2 ] || usage
+cmd="$1" batch="$2"
+shift 2
+case "$batch" in *[!a-z0-9-]*|'') echo "no batch name: $batch" >&2; exit 2 ;; esac
+WORK="${TMPDIR:-/tmp}/ct-cloud-$batch"
+BRANCH="claude/burn-$batch"
+#: Runs at once: 350-490 MB each of the VM's 16 GB, and its 4 cores are what their checks wait for.
+WIDTH="${CT_CLOUD_WIDTH:-6}"
+#: Runs in a row that a limit, the login or the network ended before the rest are left for home.
+CUT_OFF_MAX=4
+
+# Commit $WORK/tree as it stands on the batch's branch, with message $1, and push it. One at a time.
+publish() (
+  flock 7
+  local tree commit parent=() path pause
+  export GIT_INDEX_FILE="$WORK/index"
+  export GIT_AUTHOR_NAME="Hint batch" GIT_AUTHOR_EMAIL=noreply@anthropic.com
+  export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+  rm -f "$GIT_INDEX_FILE"
+  ( cd "$WORK/tree" && find . -type f | sed 's|^\./||' ) | while IFS= read -r path; do
+    printf '100644 %s\t%s\n' "$(git hash-object -w --no-filters "$WORK/tree/$path")" "$path"
+  done | git update-index --add --index-info || return 1
+  tree=$(git write-tree) || return 1
+  [ ! -s "$WORK/head" ] || parent=(-p "$(<"$WORK/head")")
+  commit=$(git commit-tree "$tree" ${parent[@]+"${parent[@]}"} -m "$1") || return 1
+  for pause in 0 5 20 60; do
+    sleep "$pause"
+    git push -q origin "$commit:refs/heads/$BRANCH" && { echo "$commit" >"$WORK/head"; return 0; }
+  done
+  echo "could not push to $BRANCH"
+  return 1
+) 7>>"$WORK/lock"
+
+# What run $1 (exit status $2) left, into $WORK/out/$1: read before anything applies it here.
+take_down() {
+  local id="$1" rec="$RUNS/$1" out="$WORK/out/$1" p
+  rm -rf "$out" && mkdir -p "$out/rows" || return 1
+  echo "$2" >"$out/rc"
+  tail -c 200000 "$rec.log" >"$out/log"
+  worker_sid "$rec.sid" >"$out/sid"
+  echo "$WORKER_MODEL" >"$out/model"
+  echo "$WORKER_EFFORT" >"$out/effort"
+  git rev-parse HEAD >"$out/base"
+  [ ! -s "$rec.fill" ] || cp "$rec.fill" "$out/fill.json"
+  if [ -s "tools/_ann_$id.json" ]; then
+    cp "tools/_ann_$id.json" "$out/ann.json"
+    python3 -c 'import sys; sys.path.insert(0, "tools"); import apply_annotations; print(apply_annotations.session_model(*sys.argv[1:]) or "")' \
+      "$(<"$out/sid")" "$id" >"$out/by"
+    [ -s "$out/by" ] && [ -n "$(<"$out/by")" ] || rm -f "$out/by"
+  fi
+  for p in txt grant; do
+    [ ! -e "tools/_withdrawn_$id.$p" ] || cp "tools/_withdrawn_$id.$p" "$out/withdrawn.$p"
+  done
+  python3 tools/own_rows.py files | while IFS= read -r p; do
+    [ -f "$p" ] && mkdir -p "$out/rows/$(dirname "$p")" && cp "$p" "$out/rows/$p"
+  done
+  python3 tools/cloud_burn.py pack "$id" "$out"
+}
+
+# One puzzle: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
+# result pushed. The apply here only decides on that resume; home applies the fill again and judges.
+one() {
+  local id="$1" rec="$RUNS/$1" prompt rc
+  prompt="${ANNOTATE_PROMPT//@/$id}"
+  worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt" "" "$rec.fill"
+  rc=$?
+  # Its time was up, which is no verdict on the puzzle (failed_inputs.TRANSIENT reads this).
+  [ "$rc" -ne 124 ] || echo "run timed out" >>"$rec.log"
+  take_down "$id" "$rc"
+  if [ "$rc" -eq 0 ]; then
+    worker_apply "$id" "$rec.fill" "$rec.log" "$rec.verdict" "$rec.sid" "$rec.note"
+    if [ $? -eq 3 ]; then
+      worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt" "$(<"$rec.note")" "$rec.fill"
+      take_down "$id" "$?"
+    fi
+  fi
+  if [ "$rc" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; sys.exit(not f.TRANSIENT.search(open(sys.argv[1], errors="replace").read()))' "$rec.log"; then
+    echo "$id" >>"$WORK/cut-off"
+  else
+    rm -f "$WORK/cut-off"
+  fi
+  mkdir -p "$WORK/tree/results" && mv "$WORK/out/$id" "$WORK/tree/results/$id"
+  publish "Hint batch $batch: $id" && echo "$id finished (exit $rc)"
+  echo "$id" >>"$WORK/finished"
+}
+
+drive() {
+  . tools/claude_session.sh
+  # Not told to anyone here: home judges the same run again and says it there.
+  alert() { echo "$*"; }
+  . tools/puzzle_worker.sh
+  worker_commit() { echo "a batch commits nothing here"; return 1; }
+  read -r _ WORKER_MODEL WORKER_EFFORT <"$WORK/args"
+  WORKER_JOB="the cloud batch" WORKER_WRAP="timeout 60m"
+  RUNS="$(worker_runs cloud)" || exit 1
+  # Home sends no puzzle that has a page image, and grids are searched on this VM.
+  export CT_NO_PAGE_IMAGE=1 OCR_REMOTE=
+  eval "$(grep '^ANNOTATE_PROMPT=' tools/prereset_backfill.sh)"
+  python3 tools/build_annotate_prompt.py
+  local id
+  while IFS= read -r id; do
+    while [ "$(jobs -pr | wc -l)" -ge "$WIDTH" ]; do wait -n; done
+    if [ "$(cat "$WORK/cut-off" 2>/dev/null | wc -l)" -ge "$CUT_OFF_MAX" ]; then
+      echo "$CUT_OFF_MAX runs in a row were cut off: the rest are left for home"
+      break
+    fi
+    one "$id" &
+  done <"$WORK/ids"
+  wait
+  : >"$WORK/done"
+}
+
+case "$cmd" in
+  start)
+    [ $# -ge 4 ] || usage
+    mkdir "$WORK" 2>/dev/null || { echo "batch $batch is already started: wait for it"; exit 0; }
+    echo "$1 $2 $3" >"$WORK/args"
+    shift 3
+    printf '%s\n' "$@" >"$WORK/ids"
+    setsid nohup tools/cloud_run.sh drive "$batch" >"$WORK/log" 2>&1 </dev/null &
+    echo $! >"$WORK/pid"
+    echo "started $# puzzles, $WIDTH at a time" ;;
+  drive) drive ;;
+  wait)
+    [ -d "$WORK" ] || { echo "batch $batch is not started" >&2; exit 1; }
+    for _ in $(seq 54); do
+      [ ! -e "$WORK/done" ] && kill -0 "$(<"$WORK/pid")" 2>/dev/null || break
+      sleep "${CT_CLOUD_WAIT:-10}"
+    done
+    tail -n 5 "$WORK/log"
+    echo "$(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") finished"
+    if [ -e "$WORK/done" ] || ! kill -0 "$(<"$WORK/pid")" 2>/dev/null; then echo "all done"; else echo "still running: wait again"; fi ;;
+  report)
+    read -r run _ <"$WORK/args" || exit 1
+    publish "Hint batch $batch: $(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") puzzles ran
+
+$(tail -n 5 "$WORK/log")
+
+$(grep '^Cloud-Usage: ' "${1:-/dev/null}" 2>/dev/null)
+Cloud-Run: $run
+Cloud-Report: $run" && echo "reported" ;;
+  *) usage ;;
+esac

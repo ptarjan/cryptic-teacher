@@ -631,6 +631,12 @@ unit_annotate() {  # id [solve]
       echo "  no timeout(1) here, so this run has no wall-clock cap"
     fi
     for num in $pending; do
+      # Lent to a cloud session by the burn (tools/cloud_burn.py): its hints are already bought. Asked with this
+      # unit's lock held, which is what the lender looks at once its lease stands.
+      if [ -e "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud/lease/$num" ]; then
+        python3 tools/cloud_burn.py leased "$num"
+        [ $? -eq 3 ] || { echo "$num is being hinted in the cloud; leaving it"; continue; }
+      fi
       # The conversation's record, where a unit killed mid-run (its time limit,
       # a restart) leaves it for the next unit given this puzzle, in whichever
       # tree: that one resumes it (worker_put_back), its edits put back.

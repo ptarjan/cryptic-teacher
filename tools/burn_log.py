@@ -210,6 +210,7 @@ class Log:
         self.backlog_file = None  # ((inode, size, mtime), parsed) of the backlog file last read
         self.snap = {}            # field -> its counts when its backlog started
         self.width = None
+        self.cloud = (0.0, "")    # when the cloud lane last spoke (tools/cloud_lane.sh), and what, for the sidecar
         self.limit = None
         self.why_said = ""        # the last "  why:" line, for the pressure and overnight notes
         self.width_rest, self.width_rush = "", False   # the latest width line's tail and rush flag
@@ -572,6 +573,8 @@ class Log:
             parts.append(week)
         if self.reset_plan:
             parts.append(self.reset_plan)
+        if now - self.cloud[0] < SHORT_S:
+            parts.append(f"cloud {self.cloud[1]}")
         self.width_lines.append(self.out(now, "──", " · ".join(parts)))
         said = []
         if done:
@@ -652,6 +655,10 @@ class Log:
         m = re.match(r"^(?:weekly window at|  why: weekly) (\d+)(?:% now, ([\d.]+)h to its reset|%, resets in ([\d.]+)h)", line)
         if m and not self.week:   # before the first width line says it
             self.week = (float(m.group(1)), float(m.group(2) or m.group(3)))
+        m = re.match(r"^--- cloud: (.+) ---$", line)
+        if m:
+            self.cloud = (now, m.group(1))
+            return []
         m = re.match(r"^\s+(\d+) (?:puzzles lack answers and wait for their solution|unhinted puzzles wait on their solution reread)", line)
         if m:  # the planner's two figures of puzzles left out until a solution lands (both lines, each its own key)
             self.wait_solution["cold" if "lack answers" in line else "reread"] = int(m.group(1))

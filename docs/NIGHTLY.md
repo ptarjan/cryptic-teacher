@@ -142,7 +142,8 @@ The two annotating jobs are `cryptic-daily` (`*/10 * * * *`, the tick of
 `tools/daily_update.sh`) and `cryptic-prereset` (`5 * * * *`,
 `tools/prereset_backfill.sh`). While the burn runs, the daily units leave the
 backlog to it and annotate only new arrivals, so the two never buy the same
-puzzle. `cryptic-books` (`*/10 * * * *`, `tools/acquire_books.sh`) is the same
+puzzle, and both leave one the burn has lent to a cloud session
+(`docs/cloud-workers.md`, off unless its setting says otherwise). `cryptic-books` (`*/10 * * * *`, `tools/acquire_books.sh`) is the same
 shape: one book's read a unit (`tools/book_units.py`).
 
 The frequent ticks check for work before their worktree setup (a fetch, the

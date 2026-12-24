@@ -392,6 +392,14 @@ for i in range(8):
     lines += log.feed(f"committed Backfill wordplay.anaStandIn for azed-{100 + i}", T + i)
 check([x for x in lines if "tokens per clue" in x], [], "12k tokens a clue (a bag) is fine")
 
+# The cloud lane's line (tools/cloud_lane.sh) is said in the sidecar beside the width, and not in the log itself.
+log = B.Log()
+log.feed(WIDTH, T)
+check(log.feed("--- cloud: 1 of 2 batches out, 40 puzzles there, 12 back/h, 9 landed/h ---", T + 1), [], "the cloud line is not a log line")
+log.feed("sync: tree at x", T + 400)
+check(any("cloud 1 of 2 batches out" in x and "9 landed/h" in x for x in log.width_lines), True,
+      "the sidecar status line carries the cloud's runs and landings")
+
 # A blog re-check, kept-only or changed, counts its tokens too: the sidecar's status line shows tok/clue during it.
 log = B.Log()
 log.tokens_of = lambda pid: 8_000
