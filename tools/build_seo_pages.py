@@ -2101,8 +2101,8 @@ READING_DAYS = 3
 # The three stages whose net count is masked by what joins them are paced by
 # their outflow, the gain a day of a chain link in progress.nested() (the index
 # into nested_totals()): "Need answers" empties as puzzles get answers (the
-# solved link's gain; answers come only from found printed solutions, cold
-# solving being held: tools/solutions_wanted.py); "Found, to retry" as puzzles
+# solved link's gain; answers come from found printed solutions, and cold
+# solves where none is found: tools/solutions_wanted.py); "Found, to retry" as puzzles
 # are filed or become scans to read (the downloaded link's gain: the retry
 # fetches, tools/ocr_retry.py and the rereads); "Still to find" as sources are
 # found (the reachable link's gain: tools/gale_fetch.py,
@@ -2114,7 +2114,7 @@ WAITING = "waiting: no pace this week"
 # What drains each stage, in plain words: the page's "Work on it" column.
 WORK = {"hinted": "",
         "solved": "The hint burn writes the hints",
-        "filed": "Finding printed solutions; cold solving is held until one is known missing",
+        "filed": "Finding printed solutions; where none is found, solving from the clues",
         "queued": "The scan reader reads the downloaded pages",
         "reread": "Re-fetching and re-reading from the source already found",
         "known": "Searching for free sources to download"}
