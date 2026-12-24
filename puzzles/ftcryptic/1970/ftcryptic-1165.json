@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
   "printed": {
    "6-down": "HOSTAGE",
    "7-down": "RIGHTHAND",
@@ -35,8 +35,33 @@
    "24-across": "TIMELAG",
    "25-across": "TODDLE",
    "26-across": "CHASTE"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "ONTHESPOT",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SCOOP",
+    "sure": 80,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SMELLARAT",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "FLAG",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -49,6 +74,35 @@
    "clue": {
     "text": "Beast can be a bore",
     "enumeration": "6"
+   },
+   "solution": "DRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DRAG ON",
+     "parts": [
+      {
+       "words": "can be a bore",
+       "at": 6,
+       "note": "to be a bore is to go on tediously, a two-word phrase for lasting far too long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal turns out to be tiresome company.",
+     "definitionFit": "It is a mythical fire-breathing beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -62,6 +116,42 @@
    "clue": {
     "text": "Old sailor got Penny some teeth for gardening",
     "enumeration": "5"
+   },
+   "solution": "DRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 15,
+       "gives": "D",
+       "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+      },
+      {
+       "words": "some teeth for gardening",
+       "at": 21,
+       "gives": "RAKE",
+       "note": "a garden tool with a row of teeth, used for gathering leaves or levelling soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired seaman buys Penny dentures to wear among the flower beds.",
+     "walkthrough": "'Penny' looks like a woman's name, but she is the pre-decimal British coin. The teeth belong to a tool.",
+     "definitionFit": "Sir Francis was the Elizabethan seafarer who sailed round the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "teeth"
+    }
    }
   },
   {
@@ -75,6 +165,58 @@
    "clue": {
     "text": "A girl gives one a ring in Italy",
     "enumeration": "7"
+   },
+   "solution": "ALASSIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gives",
+       "at": 7,
+       "note": "gives hands one piece on to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "girl",
+       "at": 2,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a ring",
+       "at": 17,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman proposes to someone on an Italian holiday.",
+     "walkthrough": "The definition says only where the place is; it is a seaside resort on the Riviera, west of Genoa.",
+     "definitionFit": "This is a resort town on the Ligurian coast, so it is found in Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -98,6 +240,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready to be bumped off",
+      "at": 0,
+      "meaning": "in American gangster slang, marked down for murder"
+     },
+     {
+      "text": "straightaway",
+      "at": 23,
+      "meaning": "at once, there and then"
+     }
+    ],
+    "explanation": {
+     "surface": "A gangster's victim is prepared for immediate murder.",
+     "walkthrough": "The first half is old gangland slang: to put a man in this position was to mark him for killing.",
+     "definitionFit": "Gangsters used the phrase of a man marked for murder; in everyday use it means immediately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bumped"
+    }
    }
   },
   {
@@ -111,6 +277,47 @@
    "clue": {
     "text": "Girl follows deserter from choice",
     "enumeration": "6"
+   },
+   "solution": "RATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from choice",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 5,
+       "note": "follows means one piece comes after the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deserter",
+       "at": 13,
+       "gives": "RAT",
+       "note": "a rat is someone who abandons their side, as rats are said to leave a sinking ship"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "HER",
+       "note": "her is a pronoun standing for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman willingly goes after a runaway soldier.",
+     "definitionFit": "Doing one thing sooner than another is doing it by preference."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -124,6 +331,48 @@
    "clue": {
     "text": "Stop an immense get-together",
     "enumeration": "5"
+   },
+   "solution": "AVAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get-together",
+       "at": 16,
+       "note": "get-together tells you to join the pieces into a single word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 5,
+       "gives": "A",
+       "note": "an is the indefinite article, written here in its other form, A"
+      },
+      {
+       "words": "immense",
+       "at": 8,
+       "gives": "VAST",
+       "note": "vast means immense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to break up a huge party.",
+     "walkthrough": "'Get-together' looks like a party, but it is an instruction to close the gap between two words.",
+     "definitionFit": "It is a sailor's order to cease what you are doing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get-together"
+    }
    }
   },
   {
@@ -138,7 +387,41 @@
     "text": "Call for attention to theatre security",
     "enumeration": "7"
    },
-   "solution": "HOSTAGE"
+   "solution": "HOSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "security",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call for attention",
+       "at": 0,
+       "gives": "HO",
+       "note": "ho is a cry used to attract notice, as in 'Land ho!'"
+      },
+      {
+       "words": "theatre",
+       "at": 22,
+       "gives": "STAGE",
+       "note": "the stage is a name for the theatre as a profession"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants people to notice how well a playhouse is guarded.",
+     "walkthrough": "'Security' looks like guards on the door; here it is a pledge, something held until a promise is kept.",
+     "definitionFit": "A person held captive as a pledge that terms will be met serves as security."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "security"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +441,47 @@
      }
     ]
    },
-   "solution": "RIGHTHAND"
+   "solution": "RIGHTHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you can rely on",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 7,
+       "note": "for ties one piece to the other, as a worker belongs to an employer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tories",
+       "at": 11,
+       "gives": "RIGHT",
+       "note": "Tories are British Conservatives, who make up the right in politics"
+      },
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farmhand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Conservative party employee is thoroughly dependable.",
+     "definitionFit": "Your most trusted helper is described this way, as the one you depend on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tories"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,6 +494,47 @@
    "clue": {
     "text": "Is a good man able to have a game?",
     "enumeration": "7"
+   },
+   "solution": "CANASTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 22,
+       "note": "have means the first piece takes the next one on to its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is a good man able to",
+       "at": 0,
+       "gives": "CANAST",
+       "note": "is able to is can, and a good man is a saint, shortened to St: the question becomes 'can a St'"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the virtuous are allowed to play.",
+     "walkthrough": "The question is reworded as a whole, keeping its own 'a' in the middle.",
+     "definitionFit": "It is a card game of the rummy family, played with two packs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -184,6 +548,40 @@
    "clue": {
     "text": "Meat prepared according to S. African custom",
     "enumeration": "7"
+   },
+   "solution": "SAUSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat prepared",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "S. African",
+       "at": 27,
+       "gives": "SA",
+       "note": "SA is the abbreviation for South African"
+      },
+      {
+       "words": "custom",
+       "at": 38,
+       "gives": "USAGE",
+       "note": "usage is customary practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joint is cooked in the Cape's traditional way.",
+     "definitionFit": "It is minced and seasoned pork or beef, packed into a skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
    }
   },
   {
@@ -204,7 +602,31 @@
      }
     ]
    },
-   "solution": "TOPSECRET"
+   "solution": "TOPSECRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Art of spinning",
+      "at": 2,
+      "meaning": "a child's spinning toy might have a knack of its own, known to few"
+     },
+     {
+      "text": "not for publication",
+      "at": 22,
+      "meaning": "classified, so it must be kept from the public"
+     }
+    ],
+    "explanation": {
+     "surface": "A book on making yarn will never be printed.",
+     "walkthrough": "The spinning is not done with wool: think of the child's toy, and the knack that makes it work.",
+     "definitionFit": "The first reads the phrase literally, as the hidden knack of a spinning toy; the second is the official label for classified papers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spinning"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,6 +645,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEWSREPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 22,
+       "note": "or sets the second piece beside the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seen in a flash",
+       "at": 6,
+       "gives": "NEWS",
+       "note": "a flash is an urgent bulletin on air, and news is what you see in one"
+      },
+      {
+       "words": "a bang apparently",
+       "at": 25,
+       "gives": "REPORT",
+       "note": "a report is the sound of a gun or an explosion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tale is glimpsed amid an explosion.",
+     "walkthrough": "'Flash' and 'bang' suggest a firework, but the flash is the kind that interrupts a broadcast.",
+     "definitionFit": "A journalist's story is an account of current events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flash"
+    }
    }
   },
   {
@@ -237,7 +702,30 @@
     "text": "Things done after St. John",
     "enumeration": "4"
    },
-   "solution": "ACTS"
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things done",
+      "at": 0,
+      "meaning": "deeds"
+     },
+     {
+      "text": "after St. John",
+      "at": 12,
+      "meaning": "the book of the New Testament that comes next after John's Gospel"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody carries out jobs once the saint has left.",
+     "walkthrough": "St. John stands for his Gospel, the fourth; the answer is the fifth book of the New Testament.",
+     "definitionFit": "Deeds are things done, and the same word names the Bible book placed straight after John's Gospel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "John"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,6 +738,31 @@
    "clue": {
     "text": "First 11 could make a big profit",
     "enumeration": "5"
+   },
+   "solution": "SCOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First 11",
+      "at": 0,
+      "meaning": "11 points to the answer at 11 across, and the first paper to print one has beaten its rivals"
+     },
+     {
+      "text": "make a big profit",
+      "at": 15,
+      "meaning": "to gather in a large sum at one go"
+     }
+    ],
+    "explanation": {
+     "surface": "A club's best cricket team might earn a fortune.",
+     "walkthrough": "'First 11' looks like a school or club's top cricket team, but the number is a cross-reference to 11 across.",
+     "definitionFit": "A journalist's exclusive is the first account of an event; as a verb the word means to win a large sum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "11"
+    }
    }
   },
   {
@@ -273,6 +786,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SMELLARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notice Mole's friend in a sense",
+      "at": 0,
+      "meaning": "Mole's friend in The Wind in the Willows is Ratty, and the sense that notices him is the nose's"
+     },
+     {
+      "text": "become suspicious",
+      "at": 32,
+      "meaning": "begin to think something is wrong"
+     }
+    ],
+    "explanation": {
+     "surface": "A spy's associate is spotted and distrust sets in.",
+     "walkthrough": "Mole is no spy but the animal in Kenneth Grahame's children's book The Wind in the Willows, whose friend is Ratty.",
+     "definitionFit": "Detecting Ratty by nose is the literal reading; the idiom means to sense that something is wrong."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
@@ -287,7 +825,31 @@
     "text": "Advertising agent who rocketed to fame",
     "enumeration": "8"
    },
-   "solution": "SPACEMAN"
+   "solution": "SPACEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advertising agent",
+      "at": 0,
+      "meaning": "someone who sells room for advertisements in a newspaper"
+     },
+     {
+      "text": "who rocketed to fame",
+      "at": 18,
+      "meaning": "an astronaut, made famous by a journey in a rocket"
+     }
+    ],
+    "explanation": {
+     "surface": "A publicity executive became a celebrity very quickly.",
+     "walkthrough": "'Rocketed' is literal: this celebrity travelled by rocket. Newspapers sell room on the page to advertisers.",
+     "definitionFit": "One sells room on a page to advertisers; the other is an astronaut, launched by rocket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rocketed"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +869,49 @@
      }
     ]
    },
-   "solution": "ADAMSMITH"
+   "solution": "ADAMSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Economist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 10,
+       "note": "meets means one piece comes up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first male",
+       "at": 16,
+       "gives": "ADAM",
+       "note": "Adam is the first man in the Bible"
+      },
+      {
+       "words": "forger",
+       "at": 27,
+       "gives": "SMITH",
+       "note": "a smith forges metal at an anvil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial expert is introduced to a pioneering counterfeiter.",
+     "walkthrough": "The forger is honest: this one shapes hot metal.",
+     "definitionFit": "He was the Scottish author of The Wealth of Nations, a founder of modern economics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "forger"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +925,39 @@
     "text": "Counter I somehow unbalanced",
     "enumeration": "8"
    },
-   "solution": "NEUROTIC"
+   "solution": "NEUROTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbalanced",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 10,
+       "note": "somehow means in some unspecified way, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Counter I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop's serving surface wobbles for no clear reason.",
+     "definitionFit": "Both are loose words for someone mentally unstable or obsessively anxious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Counter"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +971,41 @@
     "text": "Entertained like King Edward",
     "enumeration": "7"
    },
-   "solution": "REGALED"
+   "solution": "REGALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like King",
+       "at": 12,
+       "gives": "REGAL",
+       "note": "regal means like a king"
+      },
+      {
+       "words": "Edward",
+       "at": 22,
+       "gives": "ED",
+       "note": "Ed is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone played host as lavishly as a British monarch.",
+     "walkthrough": "'King Edward' looks like one monarch, but the title and the name do separate jobs.",
+     "definitionFit": "To keep a company amused with stories or lavish food is to entertain it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "King"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +1019,56 @@
     "text": "Drawback following a prize",
     "enumeration": "5"
    },
-   "solution": "AWARD"
+   "solution": "AWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prize",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 9,
+       "note": "following means the other piece comes behind this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means the letters it is attached to are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Draw",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Winning a trophy brings an unwelcome consequence.",
+     "walkthrough": "'Drawback' looks like a disadvantage; split it in two and it becomes an instruction.",
+     "definitionFit": "A medal or a cup given for merit is either one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drawback"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +1082,40 @@
     "text": "Miss Lea perhaps has no ambition",
     "enumeration": "7"
    },
-   "solution": "AIMLESS"
+   "solution": "AIMLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has no ambition",
+      "at": 17,
+      "note": "the clue uses a verb phrase where the answer is an adjective, 'without ambition'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 9,
+       "note": "perhaps suggests another possibility, so the letters can fall in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miss Lea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain unmarried woman may lack drive.",
+     "definitionFit": "Someone without a goal in life drifts with no purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Miss"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,6 +1128,30 @@
    "clue": {
     "text": "Get tired of Iris",
     "enumeration": "4"
+   },
+   "solution": "FLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get tired",
+      "at": 0,
+      "meaning": "to lose energy or enthusiasm"
+     },
+     {
+      "text": "Iris",
+      "at": 13,
+      "meaning": "a common name for the wild yellow iris and its relatives"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone grows bored with a woman's company.",
+     "walkthrough": "The capital suggests a woman's name, but Iris only has it as disguise: this is the plant.",
+     "definitionFit": "To droop with weariness is one sense; the other is a waterside plant with sword-shaped leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Iris"
+    }
    }
   },
   {
@@ -396,7 +1172,40 @@
      }
     ]
    },
-   "solution": "FREESAMPLE"
+   "solution": "FREESAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advertising material",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Releases",
+       "at": 0,
+       "gives": "FREES",
+       "note": "frees means releases"
+      },
+      {
+       "words": "a lot of",
+       "at": 9,
+       "gives": "AMPLE",
+       "note": "ample means plentiful, a lot of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publicity firm sends out piles of leaflets.",
+     "definitionFit": "A small giveaway of a product is handed out to promote it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Releases"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,6 +1218,53 @@
    "clue": {
     "text": "Last flapper takes on a beginner",
     "enumeration": "5"
+   },
+   "solution": "FINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes on",
+       "at": 13,
+       "note": "takes on means one piece gains what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flapper",
+       "at": 5,
+       "gives": "FIN",
+       "note": "a fin is what a fish flaps to swim"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "beginner",
+       "at": 24,
+       "gives": "L",
+       "note": "L is the letter on a British learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The only remaining Jazz Age girl hires a novice.",
+     "walkthrough": "'Flapper' suggests a fashionable 1920s girl; it belongs to a fish.",
+     "definitionFit": "Both describe whatever comes at the end, with nothing after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flapper"
+    }
    }
   },
   {
@@ -423,7 +1279,40 @@
     "text": "Holiday the French welcome",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 8,
+       "gives": "LE",
+       "note": "le is French for 'the'"
+      },
+      {
+       "words": "welcome",
+       "at": 19,
+       "gives": "AVE",
+       "note": "ave is a Latin word of greeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France are glad of a vacation.",
+     "definitionFit": "Time off work is known by either name, especially in the armed forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1326,40 @@
     "text": "Continue for ages",
     "enumeration": "7"
    },
-   "solution": "PROLONG"
+   "solution": "PROLONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 9,
+       "gives": "PRO",
+       "note": "pro means for, as in pros and cons"
+      },
+      {
+       "words": "ages",
+       "at": 13,
+       "gives": "LONG",
+       "note": "ages is an informal way to say a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes on and on.",
+     "definitionFit": "To continue something is to extend it in time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1379,48 @@
      }
     ]
    },
-   "solution": "TIMELAG"
+   "solution": "TIMELAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on fixes one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "passing sentence",
+       "at": 6,
+       "gives": "TIME",
+       "note": "time is what a prisoner serves as a sentence, and it passes"
+      },
+      {
+       "words": "recidivist",
+       "at": 26,
+       "gives": "LAG",
+       "note": "a lag is British slang for a convict who keeps going back to prison"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge puts off punishing a habitual criminal.",
+     "walkthrough": "'Delay passing sentence' reads as an order to a judge, but the definition stops after its first word.",
+     "definitionFit": "It is the interval between one event and the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passing"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1434,44 @@
     "text": "Baby loses right to walk",
     "enumeration": "6"
    },
-   "solution": "TODDLE"
+   "solution": "TODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walk",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 5,
+       "note": "loses means something is dropped from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Baby",
+       "at": 0,
+       "gives": "TODDLER",
+       "note": "a toddler is a very young child"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infant is forbidden to go about on foot.",
+     "definitionFit": "It is to go on foot with short unsteady steps, as an infant does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 26,
@@ -485,7 +1485,47 @@
     "text": "Caught by rush to be virtuous",
     "enumeration": "6"
    },
-   "solution": "CHASTE"
+   "solution": "CHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "virtuous",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 7,
+       "note": "by means one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "rush",
+       "at": 10,
+       "gives": "HASTE",
+       "note": "haste is hurry, or rush"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is swept up in a sudden craze for good behaviour.",
+     "definitionFit": "Both describe someone morally pure, especially in sexual matters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
+   }
   }
  ]
 }
