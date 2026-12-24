@@ -81,6 +81,8 @@ stray["clues"]["down"].insert(1, {"clue": {"text": "hotels"}})
 assert clues_only.stray_light(stray) == ("down", 1)
 assert clues_only.stray_light(record()) is None
 assert clues_only.stray_light(record(across=(3, None))) is None, "a clue that lost its count is a clue"
+stray["clues"]["down"][1]["clue"]["text"] = "Small falcon that did wonders for Arthur"
+assert clues_only.stray_light(stray) is None, "a clue that lost its count"
 stray["clues"]["down"][1]["clue"]["text"] = "See 4"
 assert clues_only.stray_light(stray) is None
 

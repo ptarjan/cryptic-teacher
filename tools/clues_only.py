@@ -213,7 +213,10 @@ def stray_light(record):
     """(direction, index) of the one light that is no clue, or None: a page's footer or a caption read into
     the list ("oi dee", "hotels"). It prints no count, no known grid has the list's lengths, and exactly one
     has them without it. is_scrap judges the words alone and only a list's end, so it leaves these in, and
-    the solve then answers one clue fewer than the list holds (book-26049)."""
+    the solve then answers one clue fewer than the list holds (book-26049). A light with three words of four
+    letters may be a clue that lost its count, and is kept: with their own grid off file, 6 of 9,362 clues of
+    filed books would otherwise have gone."""
+    import ocr_clues
     clues = record.get("clues") or {}
     if "across" not in clues or "down" not in clues:
         return None
@@ -226,6 +229,8 @@ def stray_light(record):
         for i, light in enumerate(clues[d]):
             clue = light.get("clue") or {}
             if light.get("length") or clue.get("enumeration") or re.match(r"\s*see\b", clue.get("text") or "", re.I):
+                continue
+            if sum(len(w) >= 4 and ocr_clues.is_word(w) for w in re.findall(r"[A-Za-z']+", clue.get("text") or "")) > 2:
                 continue
             rest = {**lengths, d: lengths[d][:i] + lengths[d][i + 1:]}
             if len(known_grids.matches(rest["across"], rest["down"], dims["cols"], dims["rows"])) == 1:
