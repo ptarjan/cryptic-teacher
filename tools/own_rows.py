@@ -10,7 +10,8 @@ The pre-reset backfill runs several puzzles at once in one tree, and every run
 files its source corrections as rows of shared files: SOURCE_CLUE_WRONG and
 SOURCE_ANSWER_WRONG in tools/data/source_clue_wrong/ and
 tools/data/source_answer_wrong/, a setter's slips in
-tools/data/setter_error.json (each keyed "puzzle id/entry id"), the other
+tools/data/setter_error.json (each keyed "puzzle id/entry id"), a wrong grid's
+answers in tools/data/wrong_grids.json (keyed by puzzle id), the other
 SOURCE_* tables (SOURCE_LIGHT_WRONG, ...) in tools/fetch_puzzle.py. So a
 puzzle's commit never stages those files from the tree: `stage` writes HEAD's
 version with only ID's rows changed straight into the index, and the rows the
@@ -40,7 +41,7 @@ import sharded_table
 TOOLS = Path(__file__).resolve().parent
 FETCHER = TOOLS / "fetch_puzzle.py"
 REL = "tools/fetch_puzzle.py"
-TABLES = ("setter_error", "source_answer_wrong", "source_clue_wrong", "blog_disagree")
+TABLES = ("setter_error", "source_answer_wrong", "source_clue_wrong", "blog_disagree", "wrong_grids")
 #: The pathspecs of those tables, for git: a file, or the folder of a sharded one
 #: (tools/sharded_table.py).
 DATA_PATHS = tuple(f"tools/data/{n}" if sharded_table.sharded(n) else f"tools/data/{n}.json"

@@ -22,7 +22,9 @@ CAN be verified is self-consistency, mechanically and completely:
     that definition (hint_proves)
   * every crossing cell agreeing between its across and its down
   * every answer the paper printed, where it printed some: a scan that kept
-    half its answer grid is filled around them, never over them
+    half its answer grid is filled around them, never over them. Excepted: a
+    scan's held set the whole fill shows to be another puzzle's grid
+    (foreign_grid), which is blanked, pinned and filed over as unsolved
   * every answer a blog we hold for the puzzle names (tools/corroborate.py's
     sources), where it names one: a cell no down word crosses is checked by
     nothing else, and a blog that wrote the puzzle up is the answer key we
@@ -366,6 +368,66 @@ def answer_typos(puzzle, raw, fill, sources=None):
         if not found:
             accepted[eid] = (served, fixed, claims[eid][1])
     return accepted, problems
+
+
+#: A held set of fewer answers is never judged another puzzle's (check_rewrite's own floor).
+GRID_HELD = 4
+#: ... and at most one in this many of it may be the fill's (to a slip of answer_typo.TYPO_LETTERS).
+GRID_OWN = 8
+
+
+def foreign_grid(puzzle, raw):
+    """{entry id: held answer} of the printed answers of `puzzle` that the fill `raw` (entry id ->
+    {"answer", "definition", "answerTypo"}) shows to be another puzzle's solution grid, and replaces;
+    {} otherwise. A scan can read the neighbouring puzzle's grid over this one's clues
+    (ftcryptic-10413 held 12 answers of 10414's), and no answerTypo can mend that. All of:
+
+      * a scan's puzzle (provenance.OCR_CHANNELS) whose GRID_HELD or more answers are the
+        paper's as served: no model, blog or hand-read record of them
+      * the fill answers every light, at its length, with every crossing agreeing
+      * at most one held answer in GRID_OWN is the fill's, or a slip from it (TYPO_LETTERS
+        letters): near that is a misread, which answerTypo corrects light by light
+      * the fill claims every held answer it changes, with an `answerTypo` giving its answer
+      * no hint on file for a changed light
+    """
+    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+        return {}
+    if provenance.solution_detail(puzzle) or provenance.hand_lights(puzzle):
+        return {}
+    held = provenance.printed_answers(puzzle)
+    if len(held) < GRID_HELD:
+        return {}
+    fill = split_fill(raw)[0]
+    if check_fill(puzzle, fill)[2] or check_off_grid(puzzle, fill):
+        return {}
+    given = {eid: as_held(puzzle, fill[eid]) for eid in held}
+    own = [eid for eid, was in held.items() if len(was) == len(given[eid])
+           and sum(a != b for a, b in zip(was, given[eid])) <= answer_typo.TYPO_LETTERS]
+    if len(own) * GRID_OWN > len(held):
+        return {}
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    replaced = {eid: was for eid, was in held.items() if given[eid] != was}
+    for eid in replaced:
+        claim = raw[eid].get("answerTypo") if isinstance(raw[eid], dict) else None
+        if not (isinstance(claim, list) and claim and isinstance(claim[0], str)
+                and answer_typo.letters(claim[0]) == given[eid]) or by_id[eid].get("annotation"):
+            return {}
+    return replaced
+
+
+def foreign_reason(puzzle, replaced):
+    """The pin's reason for `replaced` (foreign_grid's), naming the puzzle that holds them when
+    one of the series does (puzzle_integrity.foreign_answers)."""
+    import puzzle_integrity  # lazy: it imports this module
+
+    def load(pid):
+        path = puzzle_paths.find(pid)
+        return json.loads(Path(path).read_text(encoding="utf-8")) if path else None
+    held = len(provenance.printed_answers(puzzle))
+    owner = puzzle_integrity.foreign_answers(puzzle, load)
+    return (f"Another puzzle's solution grid: the complete fill, every crossing agreeing, replaces "
+            f"{len(replaced)} of its {held} held answers"
+            + (f" ({owner[0]} holds {len(owner[1])} of them at the same lights)" if owner else ""))
 
 
 def file_typos(puzzle, typos):
@@ -1118,7 +1180,15 @@ def main():
     # "from", as promote_clues_only reads it.
     froms = {eid: normalise(v["from"]) for eid, v in fill.items()
              if isinstance(v, dict) and v.get("from")}
-    typos, typo_problems = ({}, []) if waiting is not None else answer_typos(
+    # A held set that is another puzzle's grid comes off before anything is judged against it: it is
+    # no misprint to file, and the fill is then a model's solve of an unsolved puzzle.
+    foreign = {} if waiting is not None else foreign_grid(puzzle, fill)
+    if foreign:
+        import blank_wrong_grid
+        reason = foreign_reason(puzzle, foreign)
+        blank_wrong_grid.blank_puzzle(puzzle)
+        print(f"{args.number}: {reason}")
+    typos, typo_problems = ({}, []) if waiting is not None or foreign else answer_typos(
         puzzle, fill, split_fill(fill)[0])
     rejects = {eid: v["notHidden"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notHidden")}
     unswapped = {eid: v["notSwap"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSwap")}
@@ -1147,7 +1217,8 @@ def main():
         rest += check_replaced(puzzle, fill, defs, cells, unswapped, known)
         rest += check_anagram(puzzle, fill, defs, cells, uncompounded, known)
     retry = bool(provenance.model_partial(puzzle))
-    left_out = [] if retry else partial_plan(puzzle, rest, refused, middle)
+    # Another puzzle's answers are given up only for a whole fill: never a partial one.
+    left_out = [] if retry or foreign else partial_plan(puzzle, rest, refused, middle)
     problems = rest + refused
     if left_out:
         problems = []
@@ -1257,9 +1328,16 @@ def main():
     # stamping its own name would erase which fetcher that was. What this tool
     # did is recorded in the solutions detail, above.
     puzzle = provenance.with_solution_detail(puzzle, detail)
+    # The pin goes down first: it is what tells the write gate (check_rewrite) the held answers are
+    # not this puzzle's, and it keeps every filer from restoring them. A refused write takes it back.
+    was_pinned = None
+    if foreign:
+        was_pinned = blank_wrong_grid.pin(puzzle["id"], reason, foreign)
     try:
         path = write_puzzle_file(path, puzzle, generator=generator)
     except ValueError as e:     # puzzle_integrity.RefusedWrite (it imports this module)
+        if foreign:
+            blank_wrong_grid.unpin(puzzle["id"], was_pinned)
         if type(e).__name__ != "RefusedWrite" or "retrieved from a blog" not in str(e):
             raise
         # Not a failure and not a crash: a blog's write-up is the answer key, so

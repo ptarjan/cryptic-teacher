@@ -31,7 +31,7 @@ DATA = ROOT / "tools" / "data"
 #: (json_merge.dump_lines) and merged per key (.gitattributes json-keys).
 ENTRY_TABLES = ("source_clue_wrong", "source_answer_wrong", "setter_error", "blog_disagree")
 #: Keyed "<id>".
-PUZZLE_TABLES = ("ninas", "blind_misses", "diagnosed_misses", "book_twins")
+PUZZLE_TABLES = ("ninas", "blind_misses", "diagnosed_misses", "book_twins", "wrong_grids")
 TABLES = ENTRY_TABLES + PUZZLE_TABLES
 LIGHT_TABLE = "tools/fetch_puzzle.py"
 PUZZLE_FILE = re.compile(r"^puzzles/(?:.*/)?([a-z][a-z0-9]*-\d+)\.json$")

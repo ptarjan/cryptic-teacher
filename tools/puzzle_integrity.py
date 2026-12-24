@@ -260,6 +260,7 @@ from fetch_puzzle import (
     held_book_yields,
     prints_own_count,
     read_puzzle_file,  # the tests read raw fixtures through this module
+    SOURCE_ANSWER_WRONG,
     read_puzzle_view,
     source_clue,
 )
@@ -2115,6 +2116,17 @@ def misplaced_key(puzzle):
     return None
 
 
+def accounted_for(new, eid, was):
+    """Whether the held answer `was` at `eid`, which `new` no longer has, is on record as wrong
+    rather than lost: an accepted answerTypo (its source_answer_wrong row names this very change,
+    was -> new's answer), or a wrong grid's pinned answer (tools/data/wrong_grids.json)."""
+    import clue_answer_fit
+    now = next((e.get("solution") for e in new.get("entries") or [] if entry_id(e) == eid), None)
+    row = SOURCE_ANSWER_WRONG.get((new.get("id"), eid))
+    pinned = (clue_answer_fit.pins().get(new.get("id")) or {}).get("answers") or {}
+    return bool(row and list(row[:2]) == [was, now]) or (pinned.get(eid) == was and now != was)
+
+
 def check_rewrite(old, new, flags):
     """What writing `new` over the file's `old` may not lose: a clue's words,
     and the puzzle itself (most of its answers gone is another puzzle).
@@ -2159,10 +2171,10 @@ def check_rewrite(old, new, flags):
     # A light the new file still has but leaves blank is an answer withdrawn
     # (a model's fill over a blog write-up taken back), not another puzzle's.
     blank = {entry_id(e) for e in new.get("entries") or [] if not e.get("solution")}
-    held = [e.get("solution") for e in old.get("entries") or []
+    held = [(entry_id(e), e["solution"]) for e in old.get("entries") or []
             if e.get("solution") and entry_id(e) not in blank]
     now = {e.get("solution") for e in new.get("entries") or [] if e.get("solution")}
-    kept = sum(a in now for a in held)
+    kept = sum(a in now or accounted_for(new, eid, a) for eid, a in held)
     if len(held) >= 4 and len(now) >= 4 and kept * 2 < len(held):
         flags.append(("FILED", new["id"], f"would replace the held puzzle with another: "
                       f"{kept} of its {len(held)} answers kept; a source under a misprinted "

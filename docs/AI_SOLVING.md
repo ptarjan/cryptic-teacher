@@ -205,6 +205,13 @@ answers were not yet published. On 08-29 the annotation rules moved from
   HYDROGENBOMBS): `apply_solution.answer_typos` judges it as any other (at
   most two letters, crossings agree, 40 characters of evidence) and files the
   row with the write-up's letters as the answer served.
+  A scan can also hold another puzzle's whole solution grid over this one's
+  clues, which is no misprint: when a complete fill with every crossing
+  agreeing keeps at most one in eight of four or more held answers (a slip
+  counts as kept) and claims each changed one with `answerTypo`,
+  `apply_solution.foreign_grid` blanks them, pins them in
+  `tools/data/wrong_grids.json` so no filer restores them, and files the fill
+  as a model solve.
 - **Scans read by a vote (10-01 to 10-02).** Archive editions are read by
   several OCR engines and a vision-language model, and a clue is filed only
   when the readings agree or the VLM picks among them.
