@@ -62,6 +62,14 @@ class IndexStore(unittest.TestCase):
         self.assertEqual(index_store.rows_of(self.index, ids), {"quiptic-1": row(1, annotated=True)})
         self.assertEqual(len(self.parsed), 2)
 
+    def test_a_picker_gets_every_listed_row_less_the_bulk(self):
+        with self.assertRaises(FileNotFoundError), mock.patch("sys.stderr"):
+            index_store.listed_rows(self.index)
+        self.write([row(2, difficulty={"score": 3}, style="quick"), row(1)], [row(3)])
+        self.assertEqual(index_store.listed_rows(self.index), [row(2, style="quick"), row(1)])
+        self.assertEqual(index_store.rows_of(self.index, ["quiptic-2"])["quiptic-2"]["difficulty"], {"score": 3})
+        self.assertEqual(len(self.parsed), 1)
+
     def test_many_at_once_parse_it_once(self):
         self.write([row(n) for n in range(50)])
         got = []
@@ -127,6 +135,18 @@ class IndexStore(unittest.TestCase):
             git("add", "puzzles/quiptic")
             git("commit", "-q", "-m", "three")
             self.assertEqual(both()["quiptic-6"]["text"], '{"b": 1}')
+
+    def test_a_record_in_its_cooldown_is_held_without_reading_the_code(self):
+        rec = {"puzzle": "h", "code": "old", "reason": "x"}
+        ages = {"a-1": 0.5, "a-2": 2}
+        with mock.patch.object(failed_inputs, "input_hash", lambda pid: "h"), \
+             mock.patch.object(failed_inputs, "code_version", lambda kind, pid, reason: self.asked.append(pid) or self.code), \
+             mock.patch.object(failed_inputs, "code_age_days", lambda r: ages[r["id"]]):
+            for self.code, held in (("old", ["a-1", "a-2"]), ("new", ["a-1"])):
+                self.asked = []
+                data = {"solve": {i: {**rec, "id": i} for i in ages}}
+                self.assertEqual(failed_inputs.skipped(data, "solve"), held)
+                self.assertEqual(self.asked, ["a-2"])
 
     def test_only_the_ids_asked_about_are_judged(self):
         judged = []

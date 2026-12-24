@@ -4580,13 +4580,15 @@ def refresh_release(rows, now=None):
     """Re-evaluate the held rows' release (solutions_wanted.refresh) when the last evaluation is older than
     RELEASE_EVERY or was made under other rules (solutions_wanted.rules_sig: a changed solutions_wanted.py or
     tools/data/cold_hold.tsv, or a new day, so a hold's end date is crossed at the next start, not up to 6 hours on);
-    the burn's run start and the nightly call it. A failure leaves the last state standing."""
+    the burn's run start and the nightly call it. A failure leaves the last state standing. `rows` may be a function
+    giving them, called only when there is an evaluation to make."""
     import solutions_wanted
     now = time.time() if now is None else now
     last = solutions_wanted._load()
     if now - (last.get("at") or 0) < RELEASE_EVERY and last.get("sig") == solutions_wanted.rules_sig():
         return
     try:
+        rows = rows() if callable(rows) else rows
         asked = set(requested(rows))
         held = [r for r in rows if cold_start_row(r) and r["id"] not in asked]
         if not held:  # nothing to judge: never write an empty state over the last one

@@ -1213,11 +1213,12 @@ annotate_blocked=$(python3 tools/failed_inputs.py skipped annotate)
 # The keys CI's solutions job landed since the last tick (daily_units.py keyed --scan).
 python3 tools/daily_units.py keyed --scan || echo "keyed --scan failed; CI-landed keys wait for the next tick"
 { read -r fresh; read -r pending; } < <(python3 - "$ANNOTATE_MAX" "$annotate_blocked" "$(python3 tools/daily_units.py keyed --recent)" <<'EOF'
-import json, sys
+import sys
 sys.path.insert(0, "tools")
 import datetime
+import index_store
 from series import puzzle_day, is_first_issue
-idx = json.load(open("puzzles/index.json"))
+idx = {"puzzles": index_store.listed_rows("puzzles/index.json")}
 blocked = set(sys.argv[2].split())
 cutoff = datetime.date.today() - datetime.timedelta(days=2)
 
@@ -1282,12 +1283,13 @@ SOLVE_MAX="${SOLVE_MAX:-5}"
 # either changes the hash, so the puzzle comes back by itself.
 solve_blocked=$(python3 tools/failed_inputs.py skipped solve)
 unsolved=$(python3 - "$SOLVE_MAX" "$solve_blocked" <<'EOF'
-import json, sys
+import sys
 sys.path.insert(0, "tools")
 import datetime
+import index_store
 from series import puzzle_day, is_first_issue
 limit, tried = int(sys.argv[1]), set(sys.argv[2].split())
-idx = json.load(open("puzzles/index.json"))
+idx = {"puzzles": index_store.listed_rows("puzzles/index.json")}
 unsolved_ids = {p["id"] for p in idx["puzzles"] if not p.get("hasSolutions")}
 
 # A grid a model cannot READ is not a solve it can fail; it is a puzzle we hold
@@ -1324,7 +1326,7 @@ if readable:
 # reprints, so they go last within their series' place.
 import clues_only
 from pathlib import Path
-from prereset_plan import small_series, requested, cold_hold, refresh_release
+from prereset_plan import small_series, requested, cold_hold, refresh_release, held_rows_cached
 from fetch_puzzle import clue_index
 small = small_series()
 # Cold solves are held (owner 12-10, prereset_plan.cold_hold, the burn's own gate): the nightly offers only the hand
@@ -1332,25 +1334,36 @@ small = small_series()
 # exists, its page was read or its fetch tried for a bounded time, a recent prize puzzle whose key is not out);
 # every other answerless puzzle waits for its solution.
 _by_id = {p["id"]: p for p in idx["puzzles"]}
-_clues_only = [{"id": r["id"], "hasSolutions": False, **{k: r[k] for k in ("date", "year") if k in r}}
-               for r in clues_only.solvable(Path("clues_only"), index=clue_index())]
-_waiting = [_by_id[i] for i in unsolved_ids] + _clues_only
-refresh_release([r for r in _waiting if r["id"] not in set(requested([]))])  # re-evaluates the release when the last evaluation is 6 hours old
-tried = set(tried) | cold_hold(_waiting, requested([]))
+_clues_only = held_rows_cached(Path("clues_only"))
+def is_copy(pid):
+    # Clues that are a held puzzle's: its solve would be refused at filing. The question reads the clue index of the
+    # whole corpus off the disk, so it is asked of the few the order below reaches, not of every record held.
+    return clues_only.copy_of(clues_only.read(pid, Path("clues_only")), clue_index()) is not None
+_unsolved = [_by_id[i] for i in unsolved_ids]
+_asked = set(requested([]))
+# re-evaluates the release when the last evaluation is 6 hours old
+refresh_release(lambda: [r for r in _unsolved + [c for c in _clues_only if not is_copy(c["id"])] if r["id"] not in _asked])
+tried = set(tried) | cold_hold(_unsolved + _clues_only, _asked)
 cutoff = datetime.date.today() - datetime.timedelta(days=2)
 # A puzzle that is not a cryptic (`style`, tools/puzzle_style.py) goes last.
 straight = {p["id"] for p in idx["puzzles"] if p.get("style")}
 def key(series, day, pid):
     return (pid not in straight, day >= cutoff, -(small.index(series) if series in small else len(small)),
             is_first_issue(pid), day, pid)
-todo = sorted([key(p.get("series"), puzzle_day(p) or datetime.date.min, p["id"])
+todo = sorted([(key(p.get("series"), puzzle_day(p) or datetime.date.min, p["id"]), False)
                for p in idx["puzzles"]
                if p["id"] in unsolved_ids and p["id"] not in unsolvable
                and not p.get("awaitsPreamble")
                and p["id"] not in tried]
-              + [key(r.get("series"), datetime.date.min, r["id"]) for r in clues_only.solvable(Path("clues_only"), index=clue_index())
+              + [(key(r.get("series"), datetime.date.min, r["id"]), True) for r in _clues_only
                  if r["id"] not in tried], reverse=True)
-print(" ".join(t[-1] for t in todo[:limit]))
+chosen = []
+for (*_, pid), clues_alone in todo:
+    if len(chosen) == limit:
+        break
+    if not (clues_alone and is_copy(pid)):
+        chosen.append(pid)
+print(" ".join(chosen))
 EOF
 )
 # How many of both queues are held out on a recorded failure, so the log says

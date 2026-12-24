@@ -230,6 +230,15 @@ def committed(pid):
     return None
 
 
+@functools.lru_cache(maxsize=1)
+def _setter_errors(mtime_ns, size):
+    """{puzzle id: its rows of SETTER_ERROR}, parsed again when the file moves (its stat): every record judged asks."""
+    out = {}
+    for k, v in json.loads(SETTER_ERROR.read_text(encoding="utf-8")).items():
+        out.setdefault(k.split("/", 1)[0], {})[k] = v
+    return out
+
+
 def puzzle_inputs(pid, held=None):
     """The clues, answers and grid of puzzle <pid>'s file, or None if missing.
     `held` is committed(pid)'s answer, read in place of the tree's copy.
@@ -278,8 +287,7 @@ def puzzle_inputs(pid, held=None):
         inputs["preambleGrants"] = puzzle["preambleGrants"]
     # A setter's slip filed since the failure is what lets its clue validate,
     # so the row is an input; absent, the hash is what it always was.
-    slips = {k: v for k, v in json.loads(SETTER_ERROR.read_text(encoding="utf-8")).items()
-             if k.split("/", 1)[0] == pid}
+    slips = _setter_errors(*_stat(SETTER_ERROR)).get(pid)
     if slips:
         inputs["setterErrors"] = slips
     return inputs
@@ -390,15 +398,17 @@ def due(kind, pid, rec):
     if "code" not in rec:
         return any((TOOLS / f"{m}.py").exists()
                    for m in NAMED_MODULE.findall(rec.get("reason") or ""))
-    if rec["code"] == code_version(kind, pid, rec.get("reason")):
-        return False
-    # The code moved, the puzzle did not. A named module such as
+    # The puzzle did not move. A named module such as
     # puzzle_integrity is edited many times a day, and each edit made every
     # row naming it due: tls-1133 and nation-3490 were bought 3-4 times in
     # three days for the same refusal (10-16 audit). So a code-only release
     # waits out a cooldown that doubles each time the run was bought and
     # failed again with the puzzle unchanged (1, 2, 4... days, at most 16).
-    return code_age_days(rec) >= code_cooldown_days(rec)
+    # The clock is asked first: the code's version reads every other puzzle the
+    # reason names out of git, and most of the ledger is still in its cooldown.
+    if code_age_days(rec) < code_cooldown_days(rec):
+        return False
+    return rec["code"] != code_version(kind, pid, rec.get("reason"))
 
 
 def code_cooldown_days(rec):
