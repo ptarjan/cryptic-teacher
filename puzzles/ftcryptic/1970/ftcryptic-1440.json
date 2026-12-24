@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -830,11 +831,32 @@
     "enumeration": "8"
    },
    "solution": "MAFEKING",
-   "annotationWithheld": {
-    "why": "There is fake Ming in town (8): the answer is an anagram of 'fake Ming', but the only word that could signal the anagram is 'fake', which is also needed as fodder, so it does two jobs",
-    "clue": "There is fake Ming in town",
-    "answer": "MAFEKING",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "fake Ming",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is passing off counterfeit Chinese porcelain locally.",
+     "walkthrough": "'fake' looks like a signal, but its own letters are needed. The town is in South Africa, famous for a long siege in the Boer War.",
+     "definitionFit": "It is a South African town, besieged by the Boers in 1899-1900."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ming"
+    }
    }
   },
   {
