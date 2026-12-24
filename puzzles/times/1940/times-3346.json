@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1163,10 +1164,32 @@
     "enumeration": "4"
    },
    "solution": "OWLS",
-   "annotationWithheld": {
-    "why": "'Slow birds': OWLS is an anagram of 'slow' defined by 'birds', but the clue prints no anagram indicator",
-    "clue": "Slow birds",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Slow",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feathered creatures are in no hurry.",
+     "walkthrough": "'Slow' looks like a description of the birds, but it is there only for its letters.",
+     "definitionFit": "They are nocturnal hunters with feathers, such as the barn and tawny kinds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slow"
+    }
    }
   },
   {

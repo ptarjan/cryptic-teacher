@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -344,11 +345,39 @@
     "enumeration": "6"
    },
    "solution": "SCAMPS",
-   "annotationWithheld": {
-    "why": "Tents shipped for rascals: the only parse is CAMP (Tents) inside SS, where the one word shipped is both the ship SS and the container indicator",
-    "clue": "Tents shipped for rascals",
-    "answer": "SCAMPS",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rascals",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "shipped",
+       "at": 6,
+       "gives": "SS",
+       "note": "shipped means in an SS, the abbreviation for a steamship, so the other piece goes on board"
+      },
+      {
+       "words": "Tents",
+       "at": 0,
+       "gives": "CAMP",
+       "note": "a group of tents makes a camp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Canvas shelters are sent by sea to some rogues.",
+     "walkthrough": "'Shipped' suggests goods sent off by sea; here it means put on board a ship.",
+     "definitionFit": "Both are affectionate words for mischievous children or rogues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shipped"
+    }
    }
   },
   {

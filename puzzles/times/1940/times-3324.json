@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -73,8 +74,9 @@
    },
    "solution": "MOSSROSE",
    "annotationWithheld": {
-    "why": "The Morse S.O.S. makes one gloomy about a steamship: built twice (anagram of MORSE SOS; MOROSE about SS) with no defining word, and the format holds no double wordplay without a definition.",
-    "clue": "The Morse S.O.S. makes one gloomy about a steamship"
+    "why": "The Morse S.O.S. makes one gloomy about a steamship: no single parse gives every clue word a job. An anagram of MORSE SOS leaves 'one gloomy about a steamship' with no job, and MOROSE about SS leaves 'The Morse S.O.S. makes' with none; the check refused the two readings filed together.",
+    "clue": "The Morse S.O.S. makes one gloomy about a steamship",
+    "answer": "MOSSROSE"
    }
   },
   {
@@ -257,10 +259,33 @@
     "enumeration": "8"
    },
    "solution": "SPITHEAD",
-   "annotationWithheld": {
-    "why": "Where to find the date ship: SPITHEAD is an anagram of DATE SHIP, but no word of the clue signals an anagram, and 'ship' would be needed in both fodder and definition.",
-    "clue": "Where to find the date ship",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find the date ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "date ship",
+       "at": 18,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks where a vessel laden with dried fruit is berthed.",
+     "walkthrough": "The whole clue points to the place, and its last two words also supply the letters.",
+     "definitionFit": "It is the anchorage off Portsmouth, on England's south coast, where vessels lie and navies are reviewed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
    }
   },
   {

@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -524,59 +525,10 @@
     "enumeration": "6"
    },
    "solution": "ANGELO",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "him",
-      "at": 21
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 16,
-       "note": "made from suggests the raw material is worked into something new"
-      }
-     ],
-     "parts": [
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "Nearly",
-         "at": 0,
-         "note": "not quite the whole, so a final letter is dropped"
-        }
-       ],
-       "parts": [
-        {
-         "words": "all",
-         "at": 7,
-         "note": "taken as written before it is shortened"
-        },
-        {
-         "gives": "L"
-        }
-       ]
-      },
-      {
-       "words": "gone",
-       "at": 11,
-       "note": "taken as written"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A man has lost almost everything he had.",
-     "walkthrough": "'Nearly' trims ALL to AL, and 'from' marks the anagram of AL GONE. 'Him' is all the definition: a man's name, as of the deputy in Measure for Measure.",
-     "definitionFit": "Angelo is a man's name, borne by the harsh deputy in Shakespeare's Measure for Measure, so a male pronoun fits."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "from"
-    }
+   "annotationWithheld": {
+    "why": "'Nearly all gone from him': ANGELO is an anagram of AL (nearly all) + GONE defined by 'him', but no word signals the anagram ('gone' is needed as fodder, 'from' is only a link), and the fodder is a deletion's leftover, not the clue's words as printed.",
+    "clue": "Nearly all gone from him",
+    "answer": "ANGELO"
    }
   },
   {
@@ -1318,10 +1270,33 @@
     "enumeration": "8"
    },
    "solution": "SPANDREL",
-   "annotationWithheld": {
-    "why": "'Plans red to fill a space': the letters of 'Plans red' rearrange to the answer, but the clue prints no anagram indicator; 'to fill a space' is all needed as the definition.",
-    "clue": "Plans red to fill a space",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to fill a space",
+      "at": 10,
+      "note": "the phrase gives the purpose of the thing wanted, standing for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Plans red",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to use a bold colour to cover a gap.",
+     "walkthrough": "'Plans' looks like a verb with someone intending to paint; it is there only for its letters.",
+     "definitionFit": "In architecture it is the roughly triangular area filling the gap between an arch's curve and its rectangular frame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plans"
+    }
    }
   }
  ]

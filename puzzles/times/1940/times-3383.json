@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -327,10 +328,33 @@
     "enumeration": "8"
    },
    "solution": "MEALTIME",
-   "annotationWithheld": {
-    "why": "'Me. I'm late here, though I certainly should not be': the answer is an anagram of 'Me I'm late' but no clue word signals an anagram; the rest is the definition",
-    "clue": "Me. I'm late here, though I certainly should not be",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here, though I certainly should not be",
+      "at": 13,
+      "note": "'here' points to an occasion, and 'should not be' refers back to being late for it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Me. I'm late",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpunctual person admits to turning up late when they ought not to.",
+     "walkthrough": "The definition leans on the rest of the clue: what the speaker should not be is late.",
+     "definitionFit": "Lunch or dinner is an occasion for which nobody ought to be late."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {

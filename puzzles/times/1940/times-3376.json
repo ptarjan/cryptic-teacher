@@ -76,7 +76,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -984,9 +985,44 @@
     "enumeration": "7"
    },
    "solution": "RESTAMP",
-   "annotationWithheld": {
-    "why": "'The beginning and the end of a rest-camp though not its object': REST and AMP are the two ends of REST-CAMP, but nothing in the clue as held defines RESTAMP or accounts for 'though not its object'.",
-    "clue": "The beginning and the end of a rest-camp though not its object"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not its object",
+      "at": 48,
+      "note": "'its' is the camp's: this is something such a camp is not meant for"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The beginning and the end of a",
+       "at": 0,
+       "note": "keeping only the opening and closing stretches means that the very centre is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rest-camp",
+       "at": 31,
+       "note": "the word is used as printed, for its own letters"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A camp for tired soldiers is described from start to finish, without its purpose.",
+     "walkthrough": "The object of a rest-camp is to give marching feet a break, so pounding the ground again is just what it is not for.",
+     "definitionFit": "Troops go there to rest their feet, not to bring them down heavily once more."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -1248,10 +1284,33 @@
     "enumeration": "7"
    },
    "solution": "PATELLA",
-   "annotationWithheld": {
-    "why": "'Late pal in a cap': PATELLA is an anagram of LATE PAL with 'a cap' (kneecap) as definition, but no word of the clue indicates the anagram.",
-    "clue": "Late pal in a cap",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cap",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Late pal",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead friend is remembered wearing his headgear.",
+     "walkthrough": "'Cap' looks like headgear; it is the one on the knee.",
+     "definitionFit": "It is the anatomical name for the kneecap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cap"
+    }
    }
   },
   {
