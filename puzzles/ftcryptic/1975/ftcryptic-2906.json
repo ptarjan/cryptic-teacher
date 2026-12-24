@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 62 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
   "printed": {
    "1-across": "WHETSTONE",
    "5-down": "ETHER",
@@ -35,8 +35,23 @@
    "23-across": "STRAININGAPOINT",
    "24-across": "PLUG",
    "25-across": "POLARISER"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "ARCHANGEL",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CAROL",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +65,43 @@
     "text": "Audibly damps sound but it really makes things sharper",
     "enumeration": "9"
    },
-   "solution": "WHETSTONE"
+   "solution": "WHETSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it really makes things sharper",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WHETSTONE",
+     "indicators": [
+      {
+       "text": "Audibly",
+       "at": 0,
+       "note": "audibly means in a way the ear picks up, so what follows is taken by sound and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "damps sound",
+       "at": 8,
+       "gives": "WETSTONE",
+       "note": "damps means wets, and a sound can be a tone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muffling the noise unexpectedly brings everything into clearer focus.",
+     "walkthrough": "'Damps sound' looks like one act of muffling noise; here damping is moistening, and what gets sharper is a blade.",
+     "definitionFit": "Knives and tools are rubbed on this kind of block to restore their edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "damps"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,6 +124,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WILDGOOSECHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a profitless pursuit",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Natural",
+       "at": 0,
+       "gives": "WILD",
+       "note": "a natural, uncultivated state is a wild one"
+      },
+      {
+       "words": "iron",
+       "at": 8,
+       "gives": "GOOSE",
+       "note": "a goose is a tailor's smoothing iron, named after its curved handle"
+      },
+      {
+       "words": "to engrave",
+       "at": 13,
+       "gives": "CHASE",
+       "note": "to chase metal is to decorate it by engraving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engraving on pure iron is work that never earns any money.",
+     "walkthrough": "'Iron' looks like the metal, but it is the tailor's pressing tool.",
+     "definitionFit": "The idiom describes a hopeless search that gets the searcher nowhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
    }
   },
   {
@@ -87,7 +179,40 @@
     "text": "To embrace this way, rub with lotion",
     "enumeration": "9"
    },
-   "solution": "EMBROCATE"
+   "solution": "EMBROCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rub with lotion",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "this way",
+       "at": 11,
+       "note": "this way suggests in the manner now shown, so the letters are to be put in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To embrace",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A masseur suggests applying cream as a method of hugging.",
+     "walkthrough": "The comma marks the break: everything before it is wordplay, and everything after it is the definition.",
+     "definitionFit": "The verb means to massage a sore part of the body with a liniment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embrace"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,6 +225,52 @@
    "clue": {
     "text": "Squeeze your head, it's sopping",
     "enumeration": "7"
+   },
+   "solution": "SQUASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sopping",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Squeeze",
+       "at": 0,
+       "gives": "SQUASH",
+       "note": "to squeeze is to squash"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 13,
+         "note": "the head of a word is its front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with drenched hair is told to wring it out.",
+     "walkthrough": "'Your head' is not a part of the body here but a part of the word 'your'.",
+     "definitionFit": "Ground that is sopping is soft with water and squelches underfoot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -113,6 +284,51 @@
    "clue": {
     "text": "Half obey menial taking notice",
     "enumeration": "9"
+   },
+   "solution": "OBSERVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taking notice",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half means only one of two equal parts of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "obey",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "menial",
+       "at": 10,
+       "gives": "SERVANT",
+       "note": "a menial, as a noun, is a domestic worker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff do some of what they are told by a lowly worker who is paying attention.",
+     "walkthrough": "'Menial' looks like an adjective, but here it is a noun for a person in domestic service.",
+     "definitionFit": "Someone who takes notice is alert and quick to see things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "menial"
+    }
    }
   },
   {
@@ -127,7 +343,45 @@
     "text": "A medium could be there when last comes first",
     "enumeration": "5"
    },
-   "solution": "ETHER"
+   "solution": "ETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A medium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 9,
+       "note": "could be says that one thing may turn into another"
+      },
+      {
+       "text": "when last comes first",
+       "at": 24,
+       "note": "the letter at the end moves to the front, and the others keep their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiritualist may turn up once the final guest arrives ahead of everyone.",
+     "walkthrough": "'Medium' suggests someone who holds seances. In physics it is a substance that waves travel through.",
+     "definitionFit": "Physicists once supposed that light waves travelled through this invisible substance filling space."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "medium"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +395,46 @@
     "text": "Listen to her accepting one",
     "enumeration": "4"
    },
-   "solution": "HEAR"
+   "solution": "HEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Listen to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 14,
+       "note": "accepting means taking in, so one piece is received inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 10
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "A",
+       "note": "the article 'a' stands for a single thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pay attention to a woman as she agrees to something.",
+     "walkthrough": "'Listen to her' wants to be read as one phrase; the break comes after 'to', and 'her' is used as plain letters.",
+     "definitionFit": "To listen to someone, or give them an audience, is to take in what they say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accepting"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +454,48 @@
      }
     ]
    },
-   "solution": "HIPBATH"
+   "solution": "HIPBATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where people washed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 26,
+       "note": "going to brings one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 20,
+       "gives": "HIP",
+       "note": "a hip is the fruit of a rose"
+      },
+      {
+       "words": "West Country city",
+       "at": 35,
+       "gives": "BATH",
+       "note": "Bath is a city in Somerset, in the part of south-west England called the West Country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People cleaned produce that was being sent to a city in south-west England.",
+     "walkthrough": "'Washed fruit' looks like one phrase, but the definition stops at 'washed'.",
+     "definitionFit": "People sat in this small portable tub to clean themselves before houses had plumbing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fruit"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +509,40 @@
     "text": "An excuse in local I bicker",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An excuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that what is wanted lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "local I bicker",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains away a quarrel they are having at the pub.",
+     "walkthrough": "'Local' suggests the British word for a neighbourhood pub, but it is there only for its letters.",
+     "definitionFit": "A claim to have been elsewhere is offered as an excuse by someone under suspicion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "local"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,6 +561,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STAMPCOLLECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who has a common hobby",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 8,
+       "note": "with joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Impress",
+       "at": 0,
+       "gives": "STAMP",
+       "note": "to impress a mark on something is to stamp it"
+      },
+      {
+       "words": "prayer",
+       "at": 13,
+       "gives": "COLLECT",
+       "note": "a collect is a short prayer read in church services"
+      },
+      {
+       "words": "or",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Win people over by being devout, or by sharing an ordinary pastime.",
+     "walkthrough": "'Impress' suggests winning admiration, but it is pressing a mark on something. The prayer is the short one said in Anglican and Catholic services.",
+     "definitionFit": "Philately is a popular pastime, and this is the person who pursues it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Impress"
+    }
    }
   },
   {
@@ -218,7 +631,44 @@
      }
     ]
    },
-   "solution": "LABOURSTHEPOINT"
+   "solution": "LABOURSTHEPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "over-elaborates",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Works",
+       "at": 0,
+       "gives": "LABOURS",
+       "note": "works, as a verb, means toils"
+      },
+      {
+       "words": "the",
+       "at": 9
+      },
+      {
+       "words": "dot",
+       "at": 13,
+       "gives": "POINT",
+       "note": "a dot is a small mark such as a full stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meticulous employee is exact in everything and adds far too much detail.",
+     "definitionFit": "Someone who goes on explaining what is already clear is flogging an argument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dot"
+    }
+   }
   },
   {
    "number": 10,
@@ -232,7 +682,43 @@
     "text": "Fatter shopkeeper or so it's said",
     "enumeration": "7"
    },
-   "solution": "GROSSER"
+   "solution": "GROSSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fatter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GROSSER",
+     "indicators": [
+      {
+       "text": "or so it's said",
+       "at": 18,
+       "note": "what is said is spoken, so the word is taken by sound and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shopkeeper",
+       "at": 7,
+       "gives": "GROCER",
+       "note": "a grocer keeps a food shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the local shopkeeper has put on weight.",
+     "walkthrough": "'Fatter shopkeeper' looks like one person; the adjective stands alone as the definition.",
+     "definitionFit": "Gross can describe a person who is very overweight, and this is its comparative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +732,46 @@
     "text": "Practical-mindedness concerning boxer and sergeant major",
     "enumeration": "7"
    },
-   "solution": "REALISM"
+   "solution": "REALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practical-mindedness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 21,
+       "gives": "RE",
+       "note": "re means about or on the subject of, as at the head of a business letter"
+      },
+      {
+       "words": "boxer",
+       "at": 32,
+       "gives": "ALI",
+       "note": "Muhammad Ali was the world heavyweight boxing champion"
+      },
+      {
+       "words": "sergeant major",
+       "at": 42,
+       "gives": "SM",
+       "note": "SM is the abbreviation for the army rank of sergeant major"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighter and an army disciplinarian are both treated in a down-to-earth way.",
+     "definitionFit": "Seeing things as they are, without illusions, is the attitude of a practical mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boxer"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,6 +784,42 @@
    "clue": {
     "text": "Egg making nothing change",
     "enumeration": "5"
+   },
+   "solution": "OVARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egg making",
+      "at": 0,
+      "note": "read this as a label for the body part whose work is producing eggs"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 11,
+       "gives": "O",
+       "note": "O looks like the figure zero"
+      },
+      {
+       "words": "change",
+       "at": 19,
+       "gives": "VARY",
+       "note": "to change is to vary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Preparing eggs for breakfast alters nothing at all.",
+     "walkthrough": "'Making nothing change' runs together on the surface; the break falls after 'making', and the eggs are not in a kitchen.",
+     "definitionFit": "The female reproductive organ produces the eggs, so egg making is its function."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Egg"
+    }
    }
   },
   {
@@ -272,6 +833,41 @@
    "clue": {
     "text": "Indifferent to making one grievous",
     "enumeration": "9"
+   },
+   "solution": "APATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indifferent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "A",
+       "note": "the article 'a' stands for a single thing"
+      },
+      {
+       "words": "grievous",
+       "at": 26,
+       "gives": "PATHETIC",
+       "note": "grievous can mean causing sorrow or pity, which is an older sense of pathetic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does not care that they are causing another person grief.",
+     "walkthrough": "'Grievous' is matched with 'pathetic' in its older sense, moving one to sorrow, not the modern 'feeble'.",
+     "definitionFit": "An indifferent person shows no interest or feeling about a matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -285,6 +881,31 @@
    "clue": {
     "text": "The highest order of spirit or port",
     "enumeration": "9"
+   },
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The highest order of spirit",
+      "at": 0,
+      "meaning": "a being of high rank in heaven, such as Gabriel or Michael"
+     },
+     {
+      "text": "port",
+      "at": 31,
+      "meaning": "a harbour city in northern Russia, on the White Sea"
+     }
+    ],
+    "explanation": {
+     "surface": "A drinker weighs up the finest liquor against a glass of fortified wine.",
+     "walkthrough": "'Spirit' and 'port' suggest the drinks cabinet, but one is a heavenly being and the other a harbour.",
+     "definitionFit": "Gabriel is a heavenly spirit of high rank, and a Russian harbour city shares the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -298,6 +919,47 @@
    "clue": {
     "text": "Reptiles with earth on legs",
     "enumeration": "9"
+   },
+   "solution": "TERRAPINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reptiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down answer, on means one piece stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earth",
+       "at": 14,
+       "gives": "TERRA",
+       "note": "terra is Latin for earth, as in terra firma"
+      },
+      {
+       "words": "legs",
+       "at": 23,
+       "gives": "PINS",
+       "note": "pins is an informal British word for legs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lizards have got their limbs muddy.",
+     "definitionFit": "These freshwater turtles belong to the reptile class."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -311,6 +973,40 @@
    "clue": {
     "text": "Cite Green as being vigorous",
     "enumeration": "9"
+   },
+   "solution": "ENERGETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vigorous",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as being",
+       "at": 11,
+       "note": "as being presents one thing in the guise of another, so the same letters appear in a different form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cite Green",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Green is quoted as an example of a lively person.",
+     "walkthrough": "The capital in 'Green' suggests a surname, but it is only letters. 'As being' is a faint signal for rearranging; the nine-letter count confirms it.",
+     "definitionFit": "A vigorous person is full of life and activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
@@ -324,6 +1020,42 @@
    "clue": {
     "text": "Gun got ancient fish",
     "enumeration": "7"
+   },
+   "solution": "GATLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "got ancient",
+       "at": 4,
+       "gives": "GAT",
+       "note": "gat is an old past tense of get, found in the Bible"
+      },
+      {
+       "words": "fish",
+       "at": 16,
+       "gives": "LING",
+       "note": "a ling is a long, slender sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firearm somehow landed a very old sea creature.",
+     "walkthrough": "'Ancient' describes the verb 'got', not the fish: it asks for the form used in old English writing.",
+     "definitionFit": "This early machine gun with revolving barrels is named after its American inventor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ancient"
+    }
    }
   },
   {
@@ -337,6 +1069,29 @@
    "clue": {
     "text": "A hymn to sing for a girl",
     "enumeration": "5"
+   },
+   "solution": "CAROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hymn to sing",
+      "at": 0,
+      "meaning": "a joyful religious song, especially one heard at Christmas"
+     },
+     {
+      "text": "a girl",
+      "at": 19,
+      "meaning": "a female first name"
+     }
+    ],
+    "explanation": {
+     "surface": "A song of praise is dedicated to a young woman.",
+     "definitionFit": "Singers perform this kind of festive song at Christmas, and the same word is a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
    }
   },
   {
@@ -350,6 +1105,49 @@
    "clue": {
     "text": "Unpleasant person going to East Riding could be Virginia",
     "enumeration": "7"
+   },
+   "solution": "CREEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be Virginia",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 18,
+       "note": "going to brings one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unpleasant person",
+       "at": 0,
+       "gives": "CREEP",
+       "note": "a creep is someone whose manner is repellent"
+      },
+      {
+       "words": "East Riding",
+       "at": 27,
+       "gives": "ER",
+       "note": "ER abbreviates East Riding, a historic division of the English county of Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty individual on the way to Yorkshire may be a woman named Virginia.",
+     "walkthrough": "'Virginia' reads as a woman's name, but it points to a climbing plant.",
+     "definitionFit": "The Virginia kind is a climbing plant that covers walls and turns red in autumn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Virginia"
+    }
    }
   },
   {
@@ -364,7 +1162,58 @@
     "text": "Apostate takes her name back",
     "enumeration": "7"
    },
-   "solution": "HERETIC"
+   "solution": "HERETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apostate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "to take something is to gain it, so the first piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 15
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 24,
+         "note": "back means towards the rear, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 19,
+         "gives": "CITE",
+         "note": "to name, as an authority or example, is to cite"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who abandoned her faith goes back to her former surname.",
+     "walkthrough": "'Name' looks like a noun, her surname; the wordplay needs the verb, to mention or quote.",
+     "definitionFit": "An apostate abandons the faith, so the church regards such a person as holding false beliefs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1227,46 @@
     "text": "It's right to go to the mountains in the country",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the country",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go to",
+       "at": 11,
+       "note": "to go to brings one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 5,
+       "gives": "R"
+      },
+      {
+       "words": "the mountains",
+       "at": 20,
+       "gives": "URAL",
+       "note": "the Ural range in Russia is the traditional border between Europe and Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One ought to visit the hills when staying outside the city.",
+     "definitionFit": "Life away from towns, among fields and farms, is life in the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1280,53 @@
     "text": "Wave and give credit to the devil",
     "enumeration": "5"
    },
-   "solution": "CRIMP"
+   "solution": "CRIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "give",
+       "at": 9,
+       "note": "to give is to hand over, so one piece is passed across to join another"
+      },
+      {
+       "text": "to",
+       "at": 21,
+       "note": "to shows where a piece is heading, so it is placed against the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 14,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "the devil",
+       "at": 24,
+       "gives": "IMP",
+       "note": "an imp is a small devil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greet Satan with a gesture and acknowledge what he has done well.",
+     "walkthrough": "'Wave' looks like a greeting with the hand, but it is something done to hair.",
+     "definitionFit": "Hair that is pressed into small ridges is given a wave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wave"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1340,47 @@
     "text": "Rayon one in front of gallery",
     "enumeration": "7"
    },
-   "solution": "ACETATE"
+   "solution": "ACETATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rayon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 10,
+       "note": "in front of gives the order, with one piece standing ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "ACE",
+       "note": "an ace is the one in a pack of cards"
+      },
+      {
+       "words": "gallery",
+       "at": 22,
+       "gives": "TATE",
+       "note": "the Tate is a British art gallery with branches in London, Liverpool and St Ives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dressed in artificial silk stands outside an art gallery.",
+     "definitionFit": "Rayon is a fabric made from cellulose, and one form of it takes this chemical name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1404,45 @@
      }
     ]
    },
-   "solution": "STRAININGAPOINT"
+   "solution": "STRAININGAPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waiving a scruple",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Refinement",
+       "at": 0,
+       "gives": "STRAINING",
+       "note": "refinement can be the removal of impurities, as by passing a liquid through a sieve"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "degree",
+       "at": 16,
+       "gives": "POINT",
+       "note": "a degree is a stage or mark on a scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fairly cultured is nevertheless letting a moral objection go.",
+     "walkthrough": "'Refinement' suggests good manners, but the wordplay wants the purifying kind, done with a sieve.",
+     "definitionFit": "The idiom means going further than one's rules strictly allow, setting a small objection aside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refinement"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1456,48 @@
     "text": "Stopper left in dog",
     "enumeration": "4"
    },
-   "solution": "PLUG"
+   "solution": "PLUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog",
+       "at": 16,
+       "gives": "PUG",
+       "note": "a pug is a small dog with a flat face"
+      },
+      {
+       "words": "left",
+       "at": 8,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle cork has been abandoned inside an unlucky pet.",
+     "walkthrough": "'Left' reads as 'abandoned', but it is the direction.",
+     "definitionFit": "Both words name the thing that closes the hole in a sink or barrel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1511,48 @@
     "text": "Star appearing before Her Majesty in light changing device",
     "enumeration": "9"
    },
-   "solution": "POLARISER"
+   "solution": "POLARISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light changing device",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appearing before",
+       "at": 5,
+       "note": "appearing before gives the order, with one piece coming ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Star",
+       "at": 0,
+       "gives": "POLARIS",
+       "note": "Polaris is the North Star"
+      },
+      {
+       "words": "Her Majesty",
+       "at": 22,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle was printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity performs for the Queen using a gadget that alters the lighting.",
+     "walkthrough": "'Star' suggests an entertainer at a royal show; it is one in the night sky.",
+     "definitionFit": "This filter alters light so that its waves vibrate in a single plane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   }
  ]
 }

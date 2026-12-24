@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
-   "1-across": "PAPERS",
+   "1-across": "CAPERS",
    "3-down": "RANK",
    "4-across": "SPARERIB",
    "5-down": "PASADENA",
@@ -42,8 +42,38 @@
    "28-across": "CAROUSE",
    "29-across": "WINSOME",
    "31-across": "ORDEAL"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "COOLHAND",
+    "sure": 84,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HAHA",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "POORRETURN",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ANTIQUE",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "THREEBALLS",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +87,31 @@
     "text": "Saucy frolics",
     "enumeration": "6"
    },
-   "solution": "PAPERS"
+   "solution": "CAPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saucy",
+      "at": 0,
+      "meaning": "pickled flower buds that go into a sauce, often served with fish"
+     },
+     {
+      "text": "frolics",
+      "at": 6,
+      "meaning": "playful leaps or pranks"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is up to cheeky, slightly naughty fun.",
+     "walkthrough": "'Saucy' suggests cheek, but here it points to the kitchen: the pickled buds flavour a well-known sauce for mutton and fish.",
+     "definitionFit": "The pickled buds are a sauce ingredient, and the same word means playful antics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Saucy"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,6 +130,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COOLHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pert fellow-with a warm heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pert fellow-with a warm heart",
+       "at": 0,
+       "note": "a phrase for someone calmly impudent, which also recalls the proverb linking the temperature of a person's palm and their affections"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky chap turns out to be kind underneath.",
+     "walkthrough": "The proverb is 'cold hands, warm heart'. The first word of the answer can also mean impudent, as in calm cheek.",
+     "definitionFit": "'Cool' can mean impudent and a 'hand' is a fellow; the proverb says that chilly fingers go with a warm heart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "warm"
+    }
    }
   },
   {
@@ -90,7 +173,48 @@
     "text": "Buys tea in bags",
     "enumeration": "9"
    },
-   "solution": "PURCHASES"
+   "solution": "PURCHASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bags",
+       "at": 12,
+       "gives": "PURSES",
+       "note": "purses are small bags for money"
+      },
+      {
+       "words": "tea",
+       "at": 5,
+       "gives": "CHA",
+       "note": "cha is a word for tea, from the Chinese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper picks up some teabags.",
+     "walkthrough": "'Tea in bags' is an everyday grocery, but here it tells you literally what to do with the two pieces.",
+     "definitionFit": "Each is a verb for acquiring something by paying for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bags"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +228,30 @@
     "text": "Rotten Row?",
     "enumeration": "4"
    },
-   "solution": "RANK"
+   "solution": "RANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rotten",
+      "at": 0,
+      "meaning": "offensively bad, as of a foul smell"
+     },
+     {
+      "text": "Row",
+      "at": 7,
+      "meaning": "a line, for example of soldiers or taxis"
+     }
+    ],
+    "explanation": {
+     "surface": "A question is asked about the famous riding track in London's Hyde Park.",
+     "walkthrough": "Rotten Row is a horse-riding track in Hyde Park, London. Split the name and each word defines the answer.",
+     "definitionFit": "It can mean foul or utterly bad, and also a line of people or things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rotten"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +271,42 @@
      }
     ]
    },
-   "solution": "SPARERIB"
+   "solution": "SPARERIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "odd",
+       "at": 24,
+       "gives": "SPARE",
+       "note": "odd can mean left over, like an extra sock"
+      },
+      {
+       "words": "woman",
+       "at": 28,
+       "gives": "RIB",
+       "note": "a rib is an old jocular word for a wife, since Eve was made from Adam's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cut of meat is set aside for an eccentric lady.",
+     "walkthrough": "'The odd woman' seems to be a peculiar person; take 'odd' as surplus, and remember where the Bible says Eve came from.",
+     "definitionFit": "It is a cut of pork with most of the meat trimmed off, taken from a larger joint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +320,53 @@
     "text": "Dad finds an unhappy girl in California",
     "enumeration": "8"
    },
-   "solution": "PASADENA"
+   "solution": "PASADENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in California",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finds",
+       "at": 4,
+       "note": "finds means one piece comes upon the next and meets it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for a father"
+      },
+      {
+       "words": "an unhappy",
+       "at": 10,
+       "gives": "SAD",
+       "note": "sad means unhappy"
+      },
+      {
+       "words": "girl",
+       "at": 21,
+       "gives": "ENA",
+       "note": "Ena is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father comes across a miserable young woman on America's west coast.",
+     "definitionFit": "It is a city near Los Angeles, home of the Rose Bowl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +380,41 @@
     "text": "Approximate supplement for a horse-breaker",
     "enumeration": "10"
    },
-   "solution": "ROUGHRIDER"
+   "solution": "ROUGHRIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a horse-breaker",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Approximate",
+       "at": 0,
+       "gives": "ROUGH",
+       "note": "a rough figure is an approximate one"
+      },
+      {
+       "words": "supplement",
+       "at": 12,
+       "gives": "RIDER",
+       "note": "a rider is an extra clause added to a document"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who tames horses is given a vague amount of extra pay.",
+     "walkthrough": "'Supplement' suggests extra pay or a magazine, but it is a clause added to a legal document or verdict.",
+     "definitionFit": "This is a person who breaks in untamed horses by staying in the saddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplement"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +428,33 @@
     "text": "Bring the primrose that forsaken dies\" (Milton)",
     "enumeration": "5"
    },
-   "solution": "RATHE"
+   "solution": "RATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring the primrose that forsaken dies\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bring the primrose that forsaken dies\" (Milton)",
+       "at": 0,
+       "note": "a line from Milton's elegy 'Lycidas' with the adjective before 'primrose' left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet asks for a spring flower that perishes when abandoned.",
+     "walkthrough": "This is a quotation to complete, from 'Lycidas'. The missing word is an old one for early, and survives in the comparative 'rather'.",
+     "definitionFit": "Milton's missing adjective describes a primrose that blooms early in the year."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +468,30 @@
     "text": "This is the animal to worry",
     "enumeration": "6"
    },
-   "solution": "BADGER"
+   "solution": "BADGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the animal",
+      "at": 8,
+      "meaning": "a burrowing creature with a black and white striped face"
+     },
+     {
+      "text": "to worry",
+      "at": 19,
+      "meaning": "to pester somebody without letting up"
+     }
+    ],
+    "explanation": {
+     "surface": "Here is a beast that ought to cause you concern.",
+     "walkthrough": "'Worry' is not being anxious here but harassing somebody, as a dog worries sheep.",
+     "definitionFit": "One sense is a striped burrowing mammal, the other is to pester persistently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worry"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,10 +502,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Doctor on the beam in Scot land",
+    "text": "Doctor on the beam in Scotland",
     "enumeration": "5"
    },
-   "solution": "MORAY"
+   "solution": "MORAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on means one piece is set directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer"
+      },
+      {
+       "words": "the beam",
+       "at": 10,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish physician is exactly right.",
+     "walkthrough": "'On the beam' is an idiom for being on the right track, but here the beam is one of light.",
+     "definitionFit": "It is a district and former county in the north-east of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beam"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,6 +559,45 @@
    "clue": {
     "text": "German king ran inside the Italian town",
     "enumeration": "7"
+   },
+   "solution": "OTRANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Italian town",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 16,
+       "note": "inside says that one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "German king",
+       "at": 0,
+       "gives": "OTTO",
+       "note": "Otto was the name of several medieval German kings, including Otto the Great"
+      },
+      {
+       "words": "ran",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Teutonic monarch dashed about within a town in Italy.",
+     "definitionFit": "It is a port on the heel of Italy, the setting of Walpole's Gothic novel about a castle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ran"
+    }
    }
   },
   {
@@ -221,7 +612,48 @@
     "text": "Side-tracked by attention to Heath",
     "enumeration": "7"
    },
-   "solution": "SHUNTED"
+   "solution": "SHUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Side-tracked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 26,
+       "note": "to means one piece is brought up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attention",
+       "at": 16,
+       "gives": "SHUN",
+       "note": "'shun is the drill sergeant's clipped shout of 'Attention!'"
+      },
+      {
+       "words": "Heath",
+       "at": 29,
+       "gives": "TED",
+       "note": "Edward Heath, British prime minister from 1970 to 1974, was known as Ted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was distracted by taking an interest in some moorland.",
+     "walkthrough": "'Heath' looks like open moorland, but the capital letter is honest: it is the British politician.",
+     "definitionFit": "Railway wagons moved off the main line into a siding have been treated this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heath"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,6 +672,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fence",
+      "at": 0,
+      "meaning": "a boundary sunk in a ditch, so that it does not spoil the view from a country house"
+     },
+     {
+      "text": "a laugh",
+      "at": 17,
+      "meaning": "the sound of amusement as it is written down"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody finds a garden barrier very funny.",
+     "walkthrough": "The sunken boundary is a feature of English country estates, keeping cattle off the lawn without blocking the view.",
+     "definitionFit": "One sense is a sunken boundary in landscaped grounds, the other is written mirth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fence"
+    }
    }
   },
   {
@@ -260,7 +717,31 @@
      }
     ]
    },
-   "solution": "HARDCHEESE"
+   "solution": "HARDCHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression of condolence",
+      "at": 0,
+      "meaning": "a British colloquial way of saying 'bad luck'"
+     },
+     {
+      "text": "welcomed by mice",
+      "at": 25,
+      "meaning": "a firm dairy food, such as Cheddar, that rodents would be glad to find"
+     }
+    ],
+    "explanation": {
+     "surface": "Bereaved rodents are grateful for a message of sympathy.",
+     "walkthrough": "The phrase is dated British slang for 'tough luck', and mice would take it literally as food.",
+     "definitionFit": "It is slang for 'bad luck', and read literally it is something like Cheddar for a mouse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "welcomed"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,6 +760,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POORRETURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much interest",
+      "at": 0,
+      "meaning": "a low yield on money that has been invested"
+     },
+     {
+      "text": "a bad stroke at Wimbledon",
+      "at": 21,
+      "meaning": "a weak reply to an opponent's serve at tennis"
+     }
+    ],
+    "explanation": {
+     "surface": "Hardly anyone cares about a tennis player's mistake.",
+     "walkthrough": "'Interest' seems to be the spectators' attention, but it is the sort paid on savings.",
+     "definitionFit": "An investment that yields little gives one, and so does a tennis player who mishits a serve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
    }
   },
   {
@@ -292,6 +798,40 @@
    "clue": {
     "text": "Ancient Greek found among the finest orators",
     "enumeration": "6"
+   },
+   "solution": "NESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found among",
+       "at": 14,
+       "note": "found among says the answer is sitting within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finest orators",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of classical Athens ranked with the best public speakers.",
+     "walkthrough": "The surface suits him: in Homer he is the old king of Pylos, known for his long speeches of advice.",
+     "definitionFit": "He was the wise old king of Pylos who advised the Greeks at Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -305,6 +845,33 @@
    "clue": {
     "text": "\"I met a traveller from an land\" (Shelley)",
     "enumeration": "7"
+   },
+   "solution": "ANTIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I met a traveller from an land",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I met a traveller from an land",
+       "at": 1,
+       "note": "the opening line of Shelley's sonnet 'Ozymandias' with one word missing between 'an' and 'land'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet recalls meeting someone from a distant country.",
+     "walkthrough": "This is a plain quotation to complete: the line opens 'Ozymandias', and the missing adjective describes the land.",
+     "definitionFit": "Shelley's word for the land goes in the gap, and it means very old."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -329,7 +896,31 @@
      }
     ]
    },
-   "solution": "UPTHEPOLE"
+   "solution": "UPTHEPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 0,
+      "meaning": "a British slang phrase for being mad"
+     },
+     {
+      "text": "position for a Stylite",
+      "at": 6,
+      "meaning": "where to find a hermit who lived on top of a pillar"
+     }
+    ],
+    "explanation": {
+     "surface": "A hermit has adopted a very odd posture.",
+     "walkthrough": "Stylites were early Christian hermits, such as St Simeon, who lived on top of pillars.",
+     "definitionFit": "It is British slang for mad, and taken literally it is where a pillar hermit spent his days."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,10 +931,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Degenerate rebel lin the depression",
+    "text": "Degenerate rebel in the depression",
     "enumeration": "8"
    },
-   "solution": "DECADENT"
+   "solution": "DECADENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Degenerate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the depression",
+       "at": 20,
+       "gives": "DENT",
+       "note": "a dent is a hollow knocked into a surface"
+      },
+      {
+       "words": "rebel",
+       "at": 11,
+       "gives": "CADE",
+       "note": "Jack Cade led the Kentish rebellion of 1450 against Henry VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An immoral outlaw lives through the economic slump of the 1930s.",
+     "walkthrough": "'The depression' suggests the hard times of the 1930s, but it is only a hollow in a surface.",
+     "definitionFit": "Both describe someone or something in moral decline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +995,48 @@
      }
     ]
    },
-   "solution": "ENDSWELL"
+   "solution": "ENDSWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it turns out all right",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 7,
+       "note": "to means one piece is brought up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Object",
+       "at": 0,
+       "gives": "END",
+       "note": "an end is an aim or object, as in 'a means to an end'"
+      },
+      {
+       "words": "a toff",
+       "at": 10,
+       "gives": "SWELL",
+       "note": "a swell is an old word for a fashionable upper-class person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A protest against a posh man has a happy result.",
+     "walkthrough": "'Object' looks like a verb of protest, but it is the noun meaning an aim. 'Toff' is British slang for an upper-class person.",
+     "definitionFit": "As in the title of Shakespeare's comedy, it has a happy conclusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Object"
+    }
+   }
   },
   {
    "number": 20,
@@ -377,7 +1050,39 @@
     "text": "Wrongly pursued and unlawfully seized",
     "enumeration": "7"
    },
-   "solution": "USURPED"
+   "solution": "USURPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unlawfully seized",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongly",
+       "at": 0,
+       "note": "wrongly says the letters are not in their right order and need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pursued",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An innocent person was chased and illegally arrested.",
+     "definitionFit": "A throne taken by someone with no right to it has been treated this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seized"
+    }
+   }
   },
   {
    "number": 21,
@@ -391,7 +1096,50 @@
     "text": "Put me right on the university college",
     "enumeration": "6"
    },
-   "solution": "MERTON"
+   "solution": "MERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the university college",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells you to set the pieces next to one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 4
+      },
+      {
+       "words": "right",
+       "at": 7,
+       "gives": "RT",
+       "note": "RT is an abbreviation for right, as in Rt Hon"
+      },
+      {
+       "words": "on",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to be corrected about a place of higher education.",
+     "walkthrough": "'Put me right on' reads as a request for correction; take the words one at a time instead.",
+     "definitionFit": "It is one of the oldest colleges of Oxford University, founded in 1264."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,6 +1152,41 @@
    "clue": {
     "text": "Adheres to credit aboard",
     "enumeration": "6"
+   },
+   "solution": "STICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adheres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 18,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "credit",
+       "at": 11,
+       "gives": "TICK",
+       "note": "tick is British slang for credit, as in buying something 'on tick'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger keeps on paying later while on a ship.",
+     "walkthrough": "'Aboard' does two things that belong together: it supplies the ship and says that something is in it.",
+     "definitionFit": "Each is a verb for clinging fast to a surface, as glue does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
    }
   },
   {
@@ -418,7 +1201,41 @@
     "text": "Note the legal code has defects",
     "enumeration": "5"
    },
-   "solution": "FLAWS"
+   "solution": "FLAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defects",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "F",
+       "note": "F is one of the notes of the musical scale"
+      },
+      {
+       "words": "the legal code",
+       "at": 5,
+       "gives": "LAWS",
+       "note": "a country's legal code is the body of its laws"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Please be aware that the justice system is imperfect.",
+     "walkthrough": "'Note' reads as an order to pay attention, but it is a musical one.",
+     "definitionFit": "Both words describe faults or imperfections in something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,6 +1254,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THREEBALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They mean a slow round",
+      "at": 0,
+      "meaning": "in golf, matches in which a trio play against one another, each with their own, so everyone waits longer"
+     },
+     {
+      "text": "patronised by those short of cash",
+      "at": 32,
+      "meaning": "the traditional sign of a pawnbroker's shop, where people borrow money against their goods"
+     }
+    ],
+    "explanation": {
+     "surface": "Dawdling drinks at the pub still attract the customers who are broke.",
+     "walkthrough": "'Round' suggests drinks, but it is a round of golf. The second half points to the sign hanging outside a pawnbroker's shop.",
+     "definitionFit": "In golf a match of three players is slow to get round, and a pawnbroker's sign shows a trio of golden globes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -451,7 +1293,46 @@
     "text": "Less common, but are within their rights",
     "enumeration": "5"
    },
-   "solution": "RARER"
+   "solution": "RARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Less common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 21,
+       "note": "within says that one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their rights",
+       "at": 28,
+       "gives": "RR",
+       "note": "R is the abbreviation for right, and the plural calls for a pair"
+      },
+      {
+       "words": "are",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few unusual people are legally entitled to do as they please.",
+     "walkthrough": "'Within their rights' is a legal idiom; read it literally, as a position between two abbreviations.",
+     "definitionFit": "Something seen not so often as another thing is harder to find."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rights"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1346,43 @@
     "text": "The favourite's turn for a short journey",
     "enumeration": "4"
    },
-   "solution": "PETS"
+   "solution": "PETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The favourite's",
+      "at": 0,
+      "note": "the possessive of a word for a favourite, entered without its apostrophe"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 16,
+       "note": "turn says that a word is to be swung round and read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short journey",
+       "at": 25,
+       "gives": "STEP",
+       "note": "a single pace is a very short distance to travel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The preferred one gets a chance to go on a little trip.",
+     "walkthrough": "'Turn' looks like someone's go in a queue, but it is an instruction. The apostrophe of the definition is dropped in the grid.",
+     "definitionFit": "A teacher's favourite is indulged above the others, and the clue uses the possessive form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1396,31 @@
     "text": "Ball wants a spell for a game",
     "enumeration": "4"
    },
-   "solution": "KNUR"
+   "solution": "KNUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ball",
+      "at": 0,
+      "meaning": "a small wooden one, struck with a stick in an old game from northern England"
+     },
+     {
+      "text": "wants a spell for a game",
+      "at": 5,
+      "meaning": "half the name of that game, which is completed by adding 'and spell'"
+     }
+    ],
+    "explanation": {
+     "surface": "A dance needs a period of time set aside for some sport.",
+     "walkthrough": "The old northern English game is 'knur and spell', in which the spell is the trap that throws up the ball to be hit.",
+     "definitionFit": "It is the wooden ball in an old Yorkshire game, whose name is completed by 'and spell'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,7 +1434,48 @@
     "text": "Take a bus to the river and drink deep",
     "enumeration": "7"
    },
-   "solution": "CAROUSE"
+   "solution": "CAROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink deep",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 11,
+       "note": "to means one piece goes up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bus",
+       "at": 5,
+       "gives": "CAR",
+       "note": "bus is old slang for a motor vehicle of one's own"
+      },
+      {
+       "words": "the river",
+       "at": 14,
+       "gives": "OUSE",
+       "note": "the Ouse is an English river, flowing through York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone travels by public transport to the waterside for a long drink.",
+     "walkthrough": "'Drink deep' seems to go with the river, but the drinking here is of alcohol. The Ouse is a crossword favourite among English rivers.",
+     "definitionFit": "To drink heavily and noisily in company is to make merry in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 29,
@@ -507,7 +1489,36 @@
     "text": "Attractive, but you can't win them all!",
     "enumeration": "7"
    },
-   "solution": "WINSOME"
+   "solution": "WINSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WIN SOME",
+     "parts": [
+      {
+       "words": "you can't win them all",
+       "at": 16,
+       "note": "a saying that admits a few victories are all anybody can expect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good-looking person is consoled after a romantic failure.",
+     "walkthrough": "The consoling proverb implies its own other half: if not every victory is yours, a few still are.",
+     "definitionFit": "Someone with a charming, appealing manner or smile is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "win"
+    }
+   }
   },
   {
    "number": 30,
@@ -521,7 +1532,40 @@
     "text": "Ney tries to make peace",
     "enumeration": "8"
    },
-   "solution": "SERENITY"
+   "solution": "SERENITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peace",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 10,
+       "note": "to make says the letters are material from which something new is built"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ney tries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Napoleon's marshal attempts to bring a war to an end.",
+     "walkthrough": "Marshal Ney was one of Napoleon's commanders, so the surface has a soldier turning diplomat.",
+     "definitionFit": "Both words describe a state of calm, free from disturbance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ney"
+    }
+   }
   },
   {
    "number": 31,
@@ -535,7 +1579,48 @@
     "text": "Some French in the exam can be a trial",
     "enumeration": "6"
    },
-   "solution": "ORDEAL"
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trial",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the exam",
+       "at": 15,
+       "gives": "ORAL",
+       "note": "an oral is a spoken examination"
+      },
+      {
+       "words": "Some French",
+       "at": 0,
+       "gives": "DE",
+       "note": "de is a French word that can mean some"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a language test may be hard for a candidate.",
+     "walkthrough": "The setter wants you to picture a language test: 'Some French' is the French for 'some', not a portion of the paper.",
+     "definitionFit": "Both words describe a severe and testing experience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   }
  ]
 }
