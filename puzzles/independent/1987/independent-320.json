@@ -16,8 +16,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "HUNDRED",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "PRIOR",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "REHEARSAL",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "BEANBAG",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BIRETTA",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "NEOLITH",
+    "sure": 90,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ASPIRIN",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SHINGUARD",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "RINGLET",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "FIELDER",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "INSURED",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "NATURAL",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +98,40 @@
    "clue": {
     "text": "Fresh incentive for a footballer",
     "enumeration": "7"
+   },
+   "solution": "HOTSPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a footballer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "gives": "HOT",
+       "note": "fresh can mean newly made, like news or bread straight from the oven"
+      },
+      {
+       "words": "incentive",
+       "at": 6,
+       "gives": "SPUR",
+       "note": "a spur is something that urges a person on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player is offered a better contract to stay at the club.",
+     "definitionFit": "Tottenham Hotspur is a North London football club, so one of its players can be called by the club's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
    }
   },
   {
@@ -43,6 +145,30 @@
    "clue": {
     "text": "County division of the century",
     "enumeration": "7"
+   },
+   "solution": "HUNDRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County division",
+      "at": 0,
+      "meaning": "an old district of an English shire, with its own court"
+     },
+     {
+      "text": "the century",
+      "at": 19,
+      "meaning": "a score of 100, or that many years"
+     }
+    ],
+    "explanation": {
+     "surface": "It is the finest split in a shire for a hundred years.",
+     "walkthrough": "English counties were once split into these districts, a unit that survives in the phrase 'Chiltern Hundreds'.",
+     "definitionFit": "Old English shires were split into districts of this name, and a century is ten tens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
    }
   },
   {
@@ -56,6 +182,70 @@
    "clue": {
     "text": "Soldier puts rumour about-there's nothing in it",
     "enumeration": "7"
+   },
+   "solution": "TROOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there's",
+       "at": 26,
+       "note": "there's says that something is present, and the words that follow say where"
+      },
+      {
+       "text": "in it",
+       "at": 42,
+       "note": "in it says that one piece is contained by the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "puts",
+         "at": 8,
+         "note": "puts belongs with about: to put about is to turn round, as a ship does"
+        },
+        {
+         "text": "about",
+         "at": 20,
+         "note": "about can mean facing the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rumour",
+         "at": 13,
+         "gives": "REPORT",
+         "note": "a report can be an unconfirmed story that is going round"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 34,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squaddie spreads gossip that turns out to be untrue.",
+     "walkthrough": "'Puts about' means spreads on the surface; as a nautical term it means changes direction.",
+     "definitionFit": "It is a private in a cavalry or armoured regiment, so a kind of soldier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -69,6 +259,30 @@
    "clue": {
     "text": "Coming before a superior",
     "enumeration": "5"
+   },
+   "solution": "PRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming before",
+      "at": 0,
+      "meaning": "earlier in time or order"
+     },
+     {
+      "text": "a superior",
+      "at": 14,
+      "meaning": "the head of a religious house"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has to appear in front of the boss.",
+     "walkthrough": "The 'superior' is a monastic one, a monk in charge of others.",
+     "definitionFit": "As an adjective it means earlier, and as a noun it is a monk who heads a religious house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
    }
   },
   {
@@ -82,6 +296,35 @@
    "clue": {
     "text": "In which people prepare for the night?",
     "enumeration": "9"
+   },
+   "solution": "REHEARSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which people prepare for the night?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which people prepare for the night?",
+       "at": 0,
+       "note": "the night can be the opening night of a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are getting ready to go to bed.",
+     "walkthrough": "'Prepare for the night' suggests pyjamas and toothbrushes; actors mean the first performance by it.",
+     "definitionFit": "It is a practice session, where a cast gets ready for the opening performance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "night"
+    }
    }
   },
   {
@@ -95,6 +338,35 @@
    "clue": {
     "text": "It takes pulses in the nursery",
     "enumeration": "7"
+   },
+   "solution": "BEANBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes pulses in the nursery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes pulses in the nursery",
+       "at": 0,
+       "note": "pulses are also dried seeds such as peas and lentils, and here they fill a child's toy or seat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse or a monitor checks the heartbeats of small children.",
+     "walkthrough": "'Takes pulses' sounds medical, with 'nursery' suggesting a nurse; the pulses are the edible kind, used as stuffing.",
+     "definitionFit": "It is a small cloth sack stuffed with dried seeds, thrown as a toy or sat on by children."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pulses"
+    }
    }
   },
   {
@@ -108,6 +380,41 @@
    "clue": {
     "text": "Contract bridge champion pair",
     "enumeration": "5"
+   },
+   "solution": "BRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pair",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Contract bridge",
+       "at": 0,
+       "gives": "BR",
+       "note": "contract tells you to shorten the word bridge, giving its map abbreviation BR"
+      },
+      {
+       "words": "champion",
+       "at": 16,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two partners have won the title at the card table.",
+     "walkthrough": "'Contract bridge' is a card game, but here 'contract' is a verb meaning to shorten.",
+     "definitionFit": "It is a word for two of a kind, as with pheasants or pistols."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contract"
+    }
    }
   },
   {
@@ -121,7 +428,8 @@
    "clue": {
     "enumeration": "9",
     "missing": true
-   }
+   },
+   "solution": "ASPARAGUS"
   },
   {
    "number": 7,
@@ -134,6 +442,35 @@
    "clue": {
     "text": "Capital investment for father",
     "enumeration": "7"
+   },
+   "solution": "BIRETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital investment for father",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital investment for father",
+       "at": 0,
+       "note": "capital can mean to do with the head, investment can mean clothing, and father can be a priest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is putting his money into a business.",
+     "walkthrough": "'Investment' has an old sense of dressing or robing someone, especially in the garments of an office.",
+     "definitionFit": "It is the square cap worn by Roman Catholic clergy, so headgear for a Father."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
    }
   },
   {
@@ -147,6 +484,40 @@
    "clue": {
     "text": "Chap showed the way to tamed",
     "enumeration": "7"
+   },
+   "solution": "GENTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tamed",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "GENT",
+       "note": "gent is an informal word for a man"
+      },
+      {
+       "words": "showed the way",
+       "at": 5,
+       "gives": "LED",
+       "note": "led means went in front as a guide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man guides a wild creature towards obedience.",
+     "definitionFit": "To gentle a horse is to make it calm and docile, so the past tense matches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chap"
+    }
    }
   },
   {
@@ -160,6 +531,35 @@
    "clue": {
     "text": "Early implement found in Flint, we hear",
     "enumeration": "7"
+   },
+   "solution": "NEOLITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early implement found in Flint, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early implement found in Flint, we hear",
+       "at": 0,
+       "note": "said aloud, the Welsh town of Flint and the stone sound the same, so think of what the implement is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archaeologists are reported to have dug up an old tool in a Welsh town.",
+     "walkthrough": "Flint is a town in north-east Wales, but the capital letter is a disguise: 'we hear' lets it be the ordinary stone.",
+     "definitionFit": "It is a polished stone tool from the later Stone Age, when flint was a usual material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flint"
+    }
    }
   },
   {
@@ -173,6 +573,31 @@
    "clue": {
     "text": "Here's hopin' for an analgesic",
     "enumeration": "7"
+   },
+   "solution": "ASPIRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hopin'",
+      "at": 7,
+      "meaning": "a casual way of saying yearning, with the final g dropped"
+     },
+     {
+      "text": "an analgesic",
+      "at": 18,
+      "meaning": "a common drug that relieves pain"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone with a headache longs for a painkiller.",
+     "walkthrough": "The dropped g in 'hopin'' matters: the matching word for longing must lose its g too, leaving the name of the tablet.",
+     "definitionFit": "Aspiring without its g is a casual way to say longing, and the tablet is a familiar painkiller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hopin'"
+    }
    }
   },
   {
@@ -186,6 +611,48 @@
    "clue": {
     "text": "Bang-on-time journalism",
     "enumeration": "9"
+   },
+   "solution": "REPORTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "journalism",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on places one piece next to another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bang",
+       "at": 0,
+       "gives": "REPORT",
+       "note": "a report is the loud noise of a gun or an explosion"
+      },
+      {
+       "words": "time",
+       "at": 8,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper gets its stories out exactly when they are due.",
+     "walkthrough": "'Bang-on-time' reads as one phrase meaning perfectly punctual; ignore the hyphens and take it word by word.",
+     "definitionFit": "It is the gathering and writing up of news for the press or broadcasting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bang"
+    }
    }
   },
   {
@@ -199,6 +666,39 @@
    "clue": {
     "text": "Later variety of honey badger",
     "enumeration": "5"
+   },
+   "solution": "RATEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honey badger",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 6,
+       "note": "a variety of something is a different form of it, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Later",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A more recent breed of honey badger has come along.",
+     "definitionFit": "It is another name for the fierce, thick-skinned animal of Africa and Asia that raids bees' nests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
    }
   },
   {
@@ -212,6 +712,42 @@
    "clue": {
     "text": "Something played with violin backing",
     "enumeration": "5"
+   },
+   "solution": "DARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something played",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 29,
+       "note": "backing means going backwards, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "violin",
+       "at": 22,
+       "gives": "STRAD",
+       "note": "a Strad is a violin made by Antonio Stradivari"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune is performed with a violin accompaniment.",
+     "walkthrough": "'Played' and 'violin' suggest music, but the thing played is a pub game.",
+     "definitionFit": "It is a game, played by throwing small arrows at a round board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -225,6 +761,40 @@
    "clue": {
     "text": "Enthusiast to drink stout",
     "enumeration": "9"
+   },
+   "solution": "SUPPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enthusiast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 14,
+       "gives": "SUP",
+       "note": "to sup is to take liquid in sips"
+      },
+      {
+       "words": "stout",
+       "at": 20,
+       "gives": "PORTER",
+       "note": "porter is a dark beer closely related to stout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen fan is about to down a dark beer.",
+     "definitionFit": "It is a fan, someone keen on a team or a cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stout"
+    }
    }
   },
   {
@@ -244,6 +814,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHINGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some protection for Barking people?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some protection for Barking people?",
+       "at": 0,
+       "note": "to bark can mean to scrape the skin, most often on the front of the lower leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents of an east London district are being given security.",
+     "walkthrough": "Barking is a district of east London, and the capital letter points there; the people meant are those liable to scrape their legs.",
+     "definitionFit": "People often bark, or graze, the front of the leg, and this pad worn there prevents it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barking"
+    }
    }
   },
   {
@@ -257,6 +856,41 @@
    "clue": {
     "text": "He cannot get off in masonic circles",
     "enumeration": "9"
+   },
+   "solution": "INSOMNIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He cannot get off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "circles",
+       "at": 29,
+       "note": "circles suggests going round and round, so the letters are whirled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in masonic",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is unable to leave a secret brotherhood.",
+     "walkthrough": "'Get off' suggests escaping or being acquitted; here it is short for getting off to sleep.",
+     "definitionFit": "He is a person who lies awake, unable to drop off to sleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -270,6 +904,61 @@
    "clue": {
     "text": "A harvest on poor soil in the citadel",
     "enumeration": "9"
+   },
+   "solution": "ACROPOLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the citadel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "on places one piece next to another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "harvest",
+       "at": 2,
+       "gives": "CROP",
+       "note": "a crop is what is gathered at harvest time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 13,
+         "note": "poor suggests something in bad shape, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soil",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manages to grow food on bad ground inside a fortress.",
+     "definitionFit": "It is the fortified upper part of an ancient Greek city, the most famous being in Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -283,6 +972,52 @@
    "clue": {
     "text": "Can be bad sign for the corporation",
     "enumeration": "7"
+   },
+   "solution": "ABDOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the corporation",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Can be",
+         "at": 0,
+         "note": "can be says that the letters may turn into something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "sign",
+       "at": 11,
+       "gives": "OMEN",
+       "note": "an omen is a sign of what is to come"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may bode ill for a big company.",
+     "walkthrough": "'Corporation' is an old humorous word for a large belly, and crosswords rely on it often.",
+     "definitionFit": "A corporation can be a paunch, so it stands for the belly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corporation"
+    }
    }
   },
   {
@@ -296,6 +1031,35 @@
    "clue": {
     "text": "Spring-lock?",
     "enumeration": "7"
+   },
+   "solution": "RINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring-lock?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spring-lock?",
+       "at": 0,
+       "note": "a lock can be a piece of hair, and a spring is a coil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A door has a catch that snaps shut by itself.",
+     "walkthrough": "A spring-lock is a real door fastening, but the question mark warns that both halves have other meanings.",
+     "definitionFit": "It is a curl of hair, a lock coiled like a spring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -309,6 +1073,58 @@
    "clue": {
     "text": "Muffler for vehicle in Southern France",
     "enumeration": "5"
+   },
+   "solution": "SCARF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muffler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece sits inside the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Southern",
+         "at": 23,
+         "gives": "S"
+        },
+        {
+         "words": "France",
+         "at": 32,
+         "gives": "F",
+         "note": "F is the abbreviation for France, as used in international codes"
+        }
+       ]
+      },
+      {
+       "words": "vehicle",
+       "at": 12,
+       "gives": "CAR",
+       "note": "a car is a common road vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist near the Mediterranean needs a part for the exhaust.",
+     "walkthrough": "'Muffler' beside 'vehicle' suggests the American word for a car's silencer; here it is something to wear.",
+     "definitionFit": "A muffler is a thick band of cloth worn round the neck for warmth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Muffler"
+    }
    }
   },
   {
@@ -328,6 +1144,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ALSORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One not in frame, finals or anything",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that the letters are found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "frame, finals or anything",
+       "at": 11
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A hopeless competitor never gets near a prize or a last round.",
+     "walkthrough": "The whole clue describes the loser while part of it conceals the word. In British betting, 'in the frame' means finishing in the places.",
+     "definitionFit": "It is a runner who finishes out of the places, so a loser who gets nowhere."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "frame"
+    }
    }
   },
   {
@@ -341,6 +1192,35 @@
    "clue": {
     "text": "Slip, for example, on the grass",
     "enumeration": "7"
+   },
+   "solution": "FIELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slip, for example, on the grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Slip, for example, on the grass",
+       "at": 0,
+       "note": "slip is also a position in cricket, close to the wicketkeeper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loses their footing on a wet lawn.",
+     "walkthrough": "In cricket, slip is the player who stands near the wicketkeeper to catch the ball off the edge of the bat.",
+     "definitionFit": "Slip is one position among several for a cricketer who stops or catches the ball on the pitch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Slip"
+    }
    }
   },
   {
@@ -354,6 +1234,35 @@
    "clue": {
     "text": "Barker concerned with noise abatement?",
     "enumeration": "5"
+   },
+   "solution": "DINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DIN GO",
+     "parts": [
+      {
+       "words": "concerned with noise abatement?",
+       "at": 7,
+       "note": "someone who wants a racket to stop might say these two short words, one for the racket and one for leaving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy dog, or a fairground tout, worries about keeping the volume down.",
+     "definitionFit": "It is the wild dog of Australia, and a dog is an animal that barks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
    }
   },
   {
@@ -367,6 +1276,40 @@
    "clue": {
     "text": "This coffee is steamed to order",
     "enumeration": "9"
+   },
+   "solution": "DEMITASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This coffee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to order",
+       "at": 23,
+       "note": "to order here means to be put in order, so the letters must be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is steamed",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cafe prepares each hot drink when a customer asks for it.",
+     "walkthrough": "'Steamed to order' is natural cafe language, but 'steamed' supplies letters and 'to order' is an instruction to the solver.",
+     "definitionFit": "It is a small cup of strong black coffee, from the French for half a cup."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -380,6 +1323,52 @@
    "clue": {
     "text": "Novice nobleman returned-how funny!",
     "enumeration": "5"
+   },
+   "solution": "DROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how funny!",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 16,
+       "note": "returned means gone back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Novice",
+         "at": 0,
+         "gives": "L",
+         "note": "L is the letter on a British learner driver's plate"
+        },
+        {
+         "words": "nobleman",
+         "at": 7,
+         "gives": "LORD",
+         "note": "a lord is a member of the peerage"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inexperienced aristocrat comes home, to general amusement.",
+     "definitionFit": "It means amusing in an odd way, and can be said as a dry comment on a joke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
    }
   },
   {
@@ -393,6 +1382,63 @@
    "clue": {
     "text": "Smack end of truant's seat perhaps",
     "enumeration": "5"
+   },
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 6,
+         "note": "end of points to the closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "truant's",
+         "at": 13,
+         "gives": "TRUANT",
+         "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil who skipped school gets a spanking on the bottom.",
+     "walkthrough": "The surface makes 'Smack' a spanking and 'end' the pupil's bottom; the smack needed is one for the tongue.",
+     "definitionFit": "A smack of something is a slight flavour or trace of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smack"
+    }
    }
   },
   {
@@ -406,6 +1452,51 @@
    "clue": {
     "text": "Half-caste musicians' total involvement",
     "enumeration": "7"
+   },
+   "solution": "MULATTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half-caste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "musicians'",
+       "at": 11,
+       "gives": "MU",
+       "note": "MU is the abbreviation for the Musicians' Union, a British trade union"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involvement",
+         "at": 28,
+         "note": "involvement can mean entanglement, so the letters are tangled up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "total",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every player in the band takes part.",
+     "walkthrough": "Both the definition and the answer are dated terms, now considered offensive.",
+     "definitionFit": "Both are old words, now offensive, for a person with one Black and one white parent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involvement"
+    }
    }
   },
   {
@@ -419,6 +1510,35 @@
    "clue": {
     "text": "Party under cover in the market",
     "enumeration": "7"
+   },
+   "solution": "INSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party under cover in the market",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Party under cover in the market",
+       "at": 0,
+       "note": "party can be a legal word for a person in a contract, and cover can be protection against loss bought from a company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebration is held beneath an awning among the stalls.",
+     "walkthrough": "The market is the insurance market, such as Lloyd's of London, and no stalls or festivities are involved.",
+     "definitionFit": "In a policy this is the person or party who has cover against loss."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Party"
+    }
    }
   },
   {
@@ -432,6 +1552,31 @@
    "clue": {
     "text": "Idiot, a tone-lowering character sometimes",
     "enumeration": "7"
+   },
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idiot",
+      "at": 0,
+      "meaning": "an old word for a person thought simple from birth"
+     },
+     {
+      "text": "a tone-lowering character sometimes",
+      "at": 7,
+      "meaning": "a printed sign in music that cancels a sharp or a flat"
+     }
+    ],
+    "explanation": {
+     "surface": "A foolish person now and then drags down the level of the conversation.",
+     "walkthrough": "The 'character' is a symbol on a musical stave. 'Sometimes' is exact: cancelling a sharp lowers the note, while cancelling a flat raises it.",
+     "definitionFit": "An old noun for a simpleton, and the music sign that lowers a note when it cancels a sharp."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -445,6 +1590,51 @@
    "clue": {
     "text": "Cheer-leader getting more slim daily",
     "enumeration": "7"
+   },
+   "solution": "CLEANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daily",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 6,
+         "note": "the leader is the one in front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cheer",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "getting more slim",
+       "at": 13,
+       "gives": "LEANER",
+       "note": "leaner means thinner than before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who rouses the crowd at matches is losing weight every day.",
+     "walkthrough": "A 'daily' is a British term for someone who comes in each day to do the housework.",
+     "definitionFit": "A daily is a domestic help who comes to the house to dust and scrub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
    }
   }
  ]

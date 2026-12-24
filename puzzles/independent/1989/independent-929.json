@@ -16,8 +16,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CASUAL",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "CARRIAGE",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SNAFFLE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "OPENAIRTHEATRE",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TWIST",
+    "sure": 90,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "OUTOFTHISWORLD",
+    "sure": 99,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "GREEN",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "TURNDOWN",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "GUNSMITH",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "RURITANIA",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +88,30 @@
    "clue": {
     "text": "Labourer is negligent",
     "enumeration": "6"
+   },
+   "solution": "CASUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labourer",
+      "at": 0,
+      "meaning": "a worker taken on by the day or as needed, with no permanent job"
+     },
+     {
+      "text": "negligent",
+      "at": 12,
+      "meaning": "offhand, not taking proper care"
+     }
+    ],
+    "explanation": {
+     "surface": "A workman is being careless on the job.",
+     "walkthrough": "It reads as a complaint about a workman; split at 'is', each side gives the same word.",
+     "definitionFit": "One sense is a temporary worker, the other describes an offhand, careless attitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Labourer"
+    }
    }
   },
   {
@@ -43,6 +125,31 @@
    "clue": {
     "text": "Sulky demeanour",
     "enumeration": "8"
+   },
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sulky",
+      "at": 0,
+      "meaning": "a light two-wheeled horse-drawn vehicle for one person, used in trotting races"
+     },
+     {
+      "text": "demeanour",
+      "at": 6,
+      "meaning": "the way someone holds or conducts themselves"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is going about with a moody, resentful air.",
+     "walkthrough": "'Sulky' looks like an adjective for a bad mood, but it is a noun: a light two-wheeled vehicle pulled by a horse.",
+     "definitionFit": "A sulky is a horse-drawn vehicle, and a person's bearing or deportment is the other sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sulky"
+    }
    }
   },
   {
@@ -56,6 +163,30 @@
    "clue": {
     "text": "Pinch a bit",
     "enumeration": "7"
+   },
+   "solution": "SNAFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinch",
+      "at": 0,
+      "meaning": "to steal, in informal British use"
+     },
+     {
+      "text": "a bit",
+      "at": 6,
+      "meaning": "a mouthpiece for a horse, here a simple jointed one"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to give a small nip.",
+     "walkthrough": "'Pinch' is British slang for steal, and the 'bit' is not a small amount but the metal piece in a horse's mouth.",
+     "definitionFit": "Informally it is to steal something; in the stable it is a jointed mouthpiece on a bridle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -69,6 +200,41 @@
    "clue": {
     "text": "Heads rent review which they support",
     "enumeration": "9"
+   },
+   "solution": "ADHERENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which they support",
+      "at": 18,
+      "note": "the phrase points to the people who do the backing, so it stands for a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "review",
+       "at": 11,
+       "note": "to review is to look at something again and revise it, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heads rent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "School heads are in favour of having their rents looked at again.",
+     "walkthrough": "'Rent review' is a stock phrase for reassessing what a tenant pays, so the eye keeps the two words together; split them.",
+     "definitionFit": "These are followers, the people who back a cause or party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "review"
+    }
    }
   },
   {
@@ -82,6 +248,42 @@
    "clue": {
     "text": "Drink has the power to move",
     "enumeration": "8"
+   },
+   "solution": "PORTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to move",
+      "at": 20,
+      "note": "loosely put: read it as 'to be moved', describing a thing that can be carried about"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "words": "has the power",
+       "at": 6,
+       "gives": "ABLE",
+       "note": "someone who has the power to do a thing is able to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol can stir the emotions.",
+     "walkthrough": "'To move' suggests stirring the feelings, but here it means shifting an object. The definition is loose, since the answer is an adjective.",
+     "definitionFit": "Something light enough to be carried is easy to move from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "move"
+    }
    }
   },
   {
@@ -105,6 +307,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENAIRTHEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is no room inside here for players",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is no room inside here for players",
+       "at": 0,
+       "note": "the players are actors, and there is no 'inside' because the venue has no roof or walls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A venue is so full that the players cannot get in.",
+     "walkthrough": "'No room inside' sounds like a full house; it is literal, as the place has no indoors. London's Regent's Park has a famous one.",
+     "definitionFit": "Actors perform outside at such a venue, so it has no indoor room for them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "room"
+    }
    }
   },
   {
@@ -118,6 +349,30 @@
    "clue": {
     "text": "Revelation misquote",
     "enumeration": "5"
+   },
+   "solution": "TWIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revelation",
+      "at": 0,
+      "meaning": "a surprise development in a story, such as learning who the killer is"
+     },
+     {
+      "text": "misquote",
+      "at": 11,
+      "meaning": "to distort what somebody said"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has got a line from the last book of the Bible wrong.",
+     "walkthrough": "'Revelation' looks like the book of the Bible, but it is the surprise in a plot.",
+     "definitionFit": "A surprise turn in a plot is one sense; to distort someone's words is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revelation"
+    }
    }
   },
   {
@@ -131,6 +386,51 @@
    "clue": {
     "text": "Money spent on a women's tool",
     "enumeration": "7"
+   },
+   "solution": "BUCKSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tool",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down clue, one piece written on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money spent",
+       "at": 0,
+       "gives": "BUCKS",
+       "note": "bucks are dollars, the money one spends"
+      },
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "women's",
+       "at": 17,
+       "gives": "W",
+       "note": "W is the abbreviation for women or women's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has paid for a piece of equipment designed for female users.",
+     "definitionFit": "It is a saw set in an upright frame, used with both hands for cutting firewood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -144,6 +444,49 @@
    "clue": {
     "text": "Knight to carry on after hesitation",
     "enumeration": "6"
+   },
+   "solution": "ERRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight",
+      "at": 0,
+      "note": "the word is an adjective that follows this noun in a set phrase for a medieval wanderer"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after says that one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hesitation",
+       "at": 25,
+       "gives": "ER",
+       "note": "er is a sound made by someone pausing in speech"
+      },
+      {
+       "words": "to carry on",
+       "at": 7,
+       "gives": "RANT",
+       "note": "to carry on can mean to talk loudly and angrily at length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior in armour pauses for a moment, then continues.",
+     "walkthrough": "'Carry on' looks like 'continue', but it is the sense of making an angry fuss. The definition gives only the noun the answer goes with.",
+     "definitionFit": "It describes the kind of chivalrous wanderer who rode about seeking adventures, as Don Quixote imagined himself doing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carry"
+    }
    }
   },
   {
@@ -171,6 +514,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OUTOFTHISWORLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful",
+      "at": 0,
+      "meaning": "marvellous, too good to seem real"
+     },
+     {
+      "text": "experience for astronauts?",
+      "at": 10,
+      "meaning": "taken literally, what happens to people who leave Earth behind"
+     }
+    ],
+    "explanation": {
+     "surface": "Space travellers have a marvellous time.",
+     "walkthrough": "The whole clue reads as one phrase about space travel; cut it after 'Wonderful' and the second part takes the same idiom literally.",
+     "definitionFit": "The idiom means marvellous, and taken literally it describes being in space, away from Earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wonderful"
+    }
    }
   },
   {
@@ -184,6 +552,41 @@
    "clue": {
     "text": "Local route to Windsor?",
     "enumeration": "9"
+   },
+   "solution": "ROADHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "route",
+       "at": 6,
+       "gives": "ROAD",
+       "note": "a road is a route from one place to another"
+      },
+      {
+       "words": "to Windsor?",
+       "at": 12,
+       "gives": "HOUSE",
+       "note": "Windsor is an example of a royal house, the family name of the British monarchy, and the question mark flags the example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether this is the way residents go to the castle town.",
+     "walkthrough": "'Local' looks like an adjective for the route, but in Britain your 'local' is your nearby pub. Windsor is the royal family, not the town.",
+     "definitionFit": "A local is a pub, and this is a pub or inn beside a main route."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Local"
+    }
    }
   },
   {
@@ -197,6 +600,53 @@
    "clue": {
     "text": "Indiana police force returns to suffer",
     "enumeration": "5"
+   },
+   "solution": "INCUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffer",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Indiana",
+       "at": 0,
+       "gives": "IN",
+       "note": "IN is the postal abbreviation for the US state of Indiana"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 21,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "police force",
+         "at": 8,
+         "gives": "RUC",
+         "note": "the RUC was the Royal Ulster Constabulary, the police of Northern Ireland until 2001"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American officers come back to a bad time.",
+     "walkthrough": "The force has nothing to do with Indiana: split the two, and the police are those of Northern Ireland when the puzzle appeared.",
+     "definitionFit": "To suffer a loss or penalty is to bring it on yourself and have to bear it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "police"
+    }
    }
   },
   {
@@ -210,6 +660,41 @@
    "clue": {
     "text": "Take it-absolutely not. It's a hell-hole",
     "enumeration": "7"
+   },
+   "solution": "INFERNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hell-hole",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take it",
+       "at": 0,
+       "gives": "INFER",
+       "note": "'I take it you are coming' means I infer or conclude that you are"
+      },
+      {
+       "words": "absolutely not",
+       "at": 8,
+       "gives": "NO",
+       "note": "a flat no is an absolute refusal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone firmly turns down an offer of a dreadful place.",
+     "walkthrough": "'Take it' sounds like an order to accept something; it is the sense in 'I take it you agree'. The answer is also Dante's name for hell.",
+     "definitionFit": "It is the Italian word for hell, used in English for any place of fire and torment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -223,6 +708,46 @@
    "clue": {
     "text": "Penniless freedom fighter might be a mason",
     "enumeration": "7"
+   },
+   "solution": "ARTISAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might be a mason",
+      "at": 26,
+      "note": "a mason is one example of the answer, which 'might be' signals"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Penniless",
+       "at": 0,
+       "note": "penniless is being without a penny, and P is the abbreviation for penny"
+      }
+     ],
+     "parts": [
+      {
+       "words": "freedom fighter",
+       "at": 10,
+       "gives": "PARTISAN",
+       "note": "a partisan is a member of a resistance force fighting an occupier"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guerrilla without any cash could be working as a stonecutter.",
+     "walkthrough": "'Penniless' looks like a description of a poor man, but it asks for one penny to be taken away.",
+     "definitionFit": "A skilled craftsman may work in stone, so a mason is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Penniless"
+    }
    }
   },
   {
@@ -236,6 +761,30 @@
    "clue": {
     "text": "Party links",
     "enumeration": "5"
+   },
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party",
+      "at": 0,
+      "meaning": "a political party that campaigns on the environment"
+     },
+     {
+      "text": "links",
+      "at": 6,
+      "meaning": "a golf course by the sea, used here for the closely mown part of it where players putt"
+     }
+    ],
+    "explanation": {
+     "surface": "There are connections between members of a political group.",
+     "walkthrough": "'Links' looks like connections, but it is a golf course. The second definition is loose, naming the course for a part of it.",
+     "definitionFit": "One sense is an environmental political party, the other the putting surface found on a golf course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "links"
+    }
    }
   },
   {
@@ -255,6 +804,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0,
+      "meaning": "to say no to an offer or request"
+     },
+     {
+      "text": "reduce volume",
+      "at": 10,
+      "meaning": "to make a radio or television quieter"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone will not make the music quieter.",
+     "walkthrough": "The clue reads as one stubborn act; cut it at 'to' and each part gives the same phrase.",
+     "definitionFit": "You can do this to an offer by rejecting it, or to a radio by making it quieter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
    }
   },
   {
@@ -268,6 +841,40 @@
    "clue": {
     "text": "Mind, slate is askew -take it down",
     "enumeration": "9"
+   },
+   "solution": "DISMANTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take it down",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is askew",
+       "at": 12,
+       "note": "askew means crooked or out of line, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mind, slate",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone warns that a roof tile is crooked and should be removed.",
+     "walkthrough": "'Mind' reads as a warning to beware, with a loose roof slate about to fall.",
+     "definitionFit": "To take a structure down is to pull it apart piece by piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mind"
+    }
    }
   },
   {
@@ -281,6 +888,52 @@
    "clue": {
     "text": "Jump over a railway barrier",
     "enumeration": "8"
+   },
+   "solution": "BOUNDARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barrier",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 5,
+       "note": "in a down clue, a piece that is over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jump",
+       "at": 0,
+       "gives": "BOUND",
+       "note": "to bound is to leap"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "railway",
+       "at": 12,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway, as on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaps across a gate at a level crossing.",
+     "walkthrough": "'Railway barrier' looks like one thing, a crossing gate; separate the two words.",
+     "definitionFit": "A fence or wall marking the edge of a piece of land acts as a barrier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -294,6 +947,35 @@
    "clue": {
     "text": "Automatic generator?",
     "enumeration": "8"
+   },
+   "solution": "GUNSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Automatic generator?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Automatic generator?",
+       "at": 0,
+       "note": "an automatic is a pistol here, and a generator is a person who produces something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A machine makes electricity without anyone running it.",
+     "walkthrough": "'Automatic' looks like an adjective for a power machine; it is a noun, a kind of pistol, and the 'generator' is whoever makes it.",
+     "definitionFit": "This craftsman makes firearms, and an automatic is one of those."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Automatic"
+    }
    }
   },
   {
@@ -307,6 +989,73 @@
    "clue": {
     "text": "Posh drink includes a new Italian element",
     "enumeration": "7"
+   },
+   "solution": "URANIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "element",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Posh",
+       "at": 0,
+       "gives": "U",
+       "note": "U means upper-class, from Nancy Mitford's U and non-U"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 11,
+         "note": "includes means one piece holds others within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 5,
+         "gives": "RUM",
+         "note": "rum is a spirit made from sugar cane"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 20
+          },
+          {
+           "words": "new",
+           "at": 22,
+           "gives": "N"
+          },
+          {
+           "words": "Italian",
+           "at": 26,
+           "gives": "I",
+           "note": "I is the abbreviation for Italian, and the country code for Italy on cars"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A classy cocktail has a fresh ingredient from Italy.",
+     "walkthrough": "'Element' looks like an ingredient of a cocktail, but it is a chemical one.",
+     "definitionFit": "It is the radioactive metal with atomic number 92."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "element"
+    }
    }
   },
   {
@@ -320,6 +1069,51 @@
    "clue": {
     "text": "Has designed knock-out hat",
     "enumeration": "5"
+   },
+   "solution": "SHAKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "designed",
+         "at": 4,
+         "note": "designed means given a planned shape, so the letters are arranged into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Has",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "knock-out",
+       "at": 13,
+       "gives": "KO",
+       "note": "KO is the boxing abbreviation for a knock-out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A milliner has created a stunning piece of headgear.",
+     "walkthrough": "'Knock-out' looks like praise for a stunning hat, but it is the boxing term.",
+     "definitionFit": "It is a tall military cap with a peak and a plume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knock-out"
+    }
    }
   },
   {
@@ -333,6 +1127,47 @@
    "clue": {
     "text": "Sum up aim of key supplements",
     "enumeration": "7"
+   },
+   "solution": "ADDENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplements",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sum up",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to sum up figures is to add them"
+      },
+      {
+       "words": "aim",
+       "at": 7,
+       "gives": "END",
+       "note": "the end of an action is its aim or purpose"
+      },
+      {
+       "words": "key",
+       "at": 14,
+       "gives": "A",
+       "note": "A is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to outline the purpose of the most important extra payments.",
+     "walkthrough": "'Sum up' looks like 'summarise', but it is arithmetic; 'key' looks like 'important', but it is musical.",
+     "definitionFit": "These are extra items attached at the back of a book or document."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -346,6 +1181,46 @@
    "clue": {
     "text": "Rear a second wild bird",
     "enumeration": "6"
+   },
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rear",
+      "at": 0,
+      "note": "take it as a position, towards the back, and not as a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "second",
+       "at": 7,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "wild bird",
+       "at": 14,
+       "gives": "TERN",
+       "note": "a tern is a seabird related to the gulls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to bring up another untamed fledgling.",
+     "walkthrough": "'Rear' looks like a verb meaning bring up, but it is the back end, and of a ship in particular.",
+     "definitionFit": "On a ship, this is the position at or towards the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rear"
+    }
    }
   },
   {
@@ -359,6 +1234,41 @@
    "clue": {
     "text": "Flier to fight with much noise",
     "enumeration": "7"
+   },
+   "solution": "SPARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to fight",
+       "at": 6,
+       "gives": "SPAR",
+       "note": "to spar is to box, especially in practice"
+      },
+      {
+       "words": "much noise",
+       "at": 20,
+       "gives": "ROW",
+       "note": "a row is a loud din, in British use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot is about to go into a very loud battle.",
+     "walkthrough": "'Flier' suggests a military pilot, but it is a creature with wings.",
+     "definitionFit": "It is a small brown bird, so it flies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flier"
+    }
    }
   },
   {
@@ -372,6 +1282,41 @@
    "clue": {
     "text": "Respond to touching part of the drama",
     "enumeration": "5"
+   },
+   "solution": "REACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "touching",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means concerning, as touching does in older use"
+      },
+      {
+       "words": "part of the drama",
+       "at": 20,
+       "gives": "ACT",
+       "note": "an act is one main division of a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatregoer is moved by an emotional scene.",
+     "walkthrough": "'Touching' looks like 'moving', describing the scene, but it means 'on the subject of'.",
+     "definitionFit": "Both mean to behave in a certain way because of something that has happened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "touching"
+    }
    }
   },
   {
@@ -385,6 +1330,44 @@
    "clue": {
     "text": "A troop on leave",
     "enumeration": "7"
+   },
+   "solution": "ABANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leave",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "troop",
+       "at": 2,
+       "gives": "BAND",
+       "note": "a band is a group of people, such as soldiers"
+      },
+      {
+       "words": "on",
+       "at": 8,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of soldiers is having a holiday.",
+     "walkthrough": "'On leave' is a soldier's holiday, so the words want to stay together; split them, and 'leave' is a verb.",
+     "definitionFit": "To leave someone or something for good is to desert them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -398,6 +1381,45 @@
    "clue": {
     "text": "Gardener I can get plant from",
     "enumeration": "5"
+   },
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 15,
+       "note": "get tells the solver to obtain something, here a run of letters already printed"
+      },
+      {
+       "text": "from",
+       "at": 25,
+       "note": "from says the source of the letters, which are taken out of the words as they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gardener I can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone knows a grower who will supply them with a shrub.",
+     "walkthrough": "'Get' and 'from' stand apart in the clue but work together, with 'plant' between them.",
+     "definitionFit": "It is the botanical name for a genus of heathers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -411,6 +1433,35 @@
    "clue": {
     "text": "Hopes country is idyllic?",
     "enumeration": "9"
+   },
+   "solution": "RURITANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hopes country is idyllic?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hopes country is idyllic?",
+       "at": 0,
+       "note": "read the first word as the possessive of Anthony Hope, author of The Prisoner of Zenda, and the country as the one he invented"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trusts that the countryside will be perfect.",
+     "walkthrough": "'Hopes' looks like a verb, but with an apostrophe it is the novelist Anthony Hope. His invented kingdom became a byword for a quaint, romantic land.",
+     "definitionFit": "It is the fictional kingdom in The Prisoner of Zenda, and by extension any quaint, romantic place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hopes"
+    }
    }
   },
   {
@@ -424,6 +1475,45 @@
    "clue": {
     "text": "Round-worm comes out of meat done badly",
     "enumeration": "8"
+   },
+   "solution": "NEMATODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round-worm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes out of",
+       "at": 11,
+       "note": "comes out of says that one thing is produced from another, so the letters are the raw material"
+      },
+      {
+       "text": "badly",
+       "at": 34,
+       "note": "badly means in a faulty way, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat done",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parasite emerges from undercooked food.",
+     "walkthrough": "'Done badly' suggests poor cooking, but 'done' supplies letters and only 'badly' is an instruction.",
+     "definitionFit": "It is the zoological term for a worm with a smooth, unsegmented, cylindrical body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "done"
+    }
    }
   },
   {
@@ -437,6 +1527,71 @@
    "clue": {
     "text": "What's left of prison twisted in heartless Lowry",
     "enumeration": "6"
+   },
+   "solution": "LEGACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 33,
+         "note": "heartless means without its heart, so the middle letters go and the edges stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lowry",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 22,
+         "note": "twisted means turned round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prison",
+         "at": 15,
+         "gives": "CAGE",
+         "note": "a cage is a place of confinement, and an informal word for a prison"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Little remains of a jail bent out of shape in a cruel picture by an artist.",
+     "walkthrough": "L. S. Lowry was an English painter of industrial scenes. 'What's left' looks like ruins, but it is something left in a will.",
+     "definitionFit": "It is money or property left to someone in a will."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   }
  ]
