@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "CONVERSE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "BORING",
+    "sure": 99,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MADEABIGSPLASH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,54 @@
    "clue": {
     "text": "Damage part of the cafe deliberately, after rejection",
     "enumeration": "6"
+   },
+   "solution": "DEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "after rejection",
+       "at": 38,
+       "note": "something rejected is sent back, so the letters found are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 7,
+         "note": "only a portion of the words that come next is wanted, a run of letters inside them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the cafe deliberately",
+         "at": 15,
+         "gives": "ECAFED",
+         "note": "the run starts at the end of one word and stops at the start of another"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turned away from a cafe takes revenge by vandalising it on purpose.",
+     "walkthrough": "'Damage part' reads as one instruction, but 'part of' belongs to the wordplay, so the definition is 'Damage' alone.",
+     "definitionFit": "To spoil the surface or look of something, as a vandal does, is to damage it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -43,6 +114,53 @@
    "clue": {
     "text": "Bones I'd set up with the surgeon",
     "enumeration": "4"
+   },
+   "solution": "DIBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 10,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 6,
+         "gives": "ID",
+         "note": "the letters are used without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "the surgeon",
+       "at": 22,
+       "gives": "BS",
+       "note": "BS is the abbreviation for Bachelor of Surgery, a surgeon's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has arranged for a doctor to deal with a skeleton problem.",
+     "walkthrough": "'Bones' and 'surgeon' suggest a hospital, but the bones are playthings: sheep's knucklebones, tossed and caught in an old children's game.",
+     "definitionFit": "The old children's game of jacks was played with small knucklebones that went by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bones"
+    }
    }
   },
   {
@@ -56,6 +174,57 @@
    "clue": {
     "text": "The Queen's soldiers in the fort showing agitation",
     "enumeration": "7"
+   },
+   "solution": "FERMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agitation",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so some pieces go within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fort",
+       "at": 24,
+       "gives": "FT",
+       "note": "Ft is the abbreviation for fort, as in Ft Worth"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The Queen's",
+         "at": 0,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+        },
+        {
+         "words": "soldiers",
+         "at": 12,
+         "gives": "MEN",
+         "note": "men are the ordinary soldiers under an officer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Royal troops in their garrison are growing restless.",
+     "definitionFit": "Political or social unrest and excitement can be called by either noun."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +238,31 @@
    "clue": {
     "text": "Talk familiarly — or the opposite",
     "enumeration": "8"
+   },
+   "solution": "CONVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk familiarly",
+      "at": 0,
+      "meaning": "to chat with someone"
+     },
+     {
+      "text": "the opposite",
+      "at": 21,
+      "meaning": "a statement or fact turned the other way about"
+     }
+    ],
+    "explanation": {
+     "surface": "Chat in a friendly way, or else do quite the reverse.",
+     "walkthrough": "'The opposite' seems to mean talking stiffly, but it stands alone as a second meaning. The stress moves: on the second syllable for the verb, on the first for the noun.",
+     "definitionFit": "As a verb it means to chat; as a noun it means the reverse of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
    }
   },
   {
@@ -82,6 +276,41 @@
    "clue": {
     "text": "Dull staple food's' presented in moulds",
     "enumeration": "8"
+   },
+   "solution": "MATRICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moulds",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dull",
+       "at": 0,
+       "gives": "MAT",
+       "note": "mat is a spelling of matt, meaning without shine"
+      },
+      {
+       "words": "staple food's",
+       "at": 5,
+       "gives": "RICES",
+       "note": "rice is the staple food of much of the world, and the possessive adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boring everyday foodstuff is served up in fancy shapes.",
+     "walkthrough": "'Dull' suggests bland food, but here it describes a paint finish.",
+     "definitionFit": "Moulds in which type or metal is cast are known by this technical plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dull"
+    }
    }
   },
   {
@@ -95,6 +324,40 @@
    "clue": {
     "text": "A revolutionary set can't need forebears",
     "enumeration": "11"
+   },
+   "solution": "ANTECEDENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forebears",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A revolutionary",
+       "at": 0,
+       "note": "a revolutionary overturns the existing order, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set can't need",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of rebels has no use for its ancestors.",
+     "walkthrough": "'Set' looks like a group of rebels, but it is simply three of the letters to be used.",
+     "definitionFit": "Those who went before us in the family line are our ancestors, or forebears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -114,6 +377,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROLLUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assemble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "register",
+       "at": 13,
+       "gives": "ROLL",
+       "note": "a roll is a list of names, such as a school register"
+      },
+      {
+       "words": "at college",
+       "at": 22,
+       "gives": "UP",
+       "note": "up is used in Britain of being in residence at university, especially Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New students gather and sign on for their courses.",
+     "walkthrough": "'Register' looks like a verb, signing on, but it is a noun here: the list of names.",
+     "definitionFit": "To gather in a crowd is to assemble, as in the showman's shout to passers-by."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "register"
+    }
    }
   },
   {
@@ -127,6 +425,43 @@
    "clue": {
     "text": "Comparatively rough hunting horse, we hear",
     "enumeration": "7"
+   },
+   "solution": "COARSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively rough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COARSER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 35,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hunting horse",
+       "at": 20,
+       "gives": "COURSER",
+       "note": "a courser is a swift horse, once ridden in war and the chase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a mount used for the chase gives a bumpy ride.",
+     "walkthrough": "'Comparatively' is an exact instruction: it asks for the comparative form of an adjective.",
+     "definitionFit": "It is the comparative of a word for rough, as in cloth or sandpaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comparatively"
+    }
    }
   },
   {
@@ -146,6 +481,38 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STEELWOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polishing material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "haphazardly",
+       "at": 31,
+       "note": "haphazardly means in a random way, so the letters fall in a random order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we sell too",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shopkeepers also stock cleaning supplies in a disorganised fashion.",
+     "definitionFit": "A pad of fine metal strands is used for scouring and polishing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,6 +526,31 @@
    "clue": {
     "text": "Drilling is tedious",
     "enumeration": "6"
+   },
+   "solution": "BORING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drilling",
+      "at": 0,
+      "meaning": "making a hole with a rotating tool"
+     },
+     {
+      "text": "tedious",
+      "at": 12,
+      "meaning": "dull and wearisome"
+     }
+    ],
+    "explanation": {
+     "surface": "Repetitive practice or parade-ground work is dull.",
+     "walkthrough": "'Drilling' brings soldiers or lessons to mind; think of a hole in the ground or a tooth.",
+     "definitionFit": "One sense is making a hole with a tool; the other is being dull enough to make you yawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Drilling"
+    }
    }
   },
   {
@@ -172,6 +564,40 @@
    "clue": {
     "text": "Frame for keeping things off the floor, motionless, a long time",
     "enumeration": "8"
+   },
+   "solution": "STILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame for keeping things off the floor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motionless",
+       "at": 40,
+       "gives": "STILL",
+       "note": "still means not moving"
+      },
+      {
+       "words": "a long time",
+       "at": 52,
+       "gives": "AGE",
+       "note": "an age is a long period"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A storage rack has stood in the same place for years.",
+     "walkthrough": "The word is a real one from warehouses and breweries, though few solvers will have met it.",
+     "definitionFit": "Such a low stand or pallet supports goods, such as casks, clear of the ground."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,6 +617,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEFENCECOUNSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barrister is called for",
+      "at": 29,
+      "note": "the clue describes a lawyer whom somebody needs, where the answer names the lawyer"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a panic",
+       "at": 17,
+       "note": "people in a panic rush about in disorder, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Once dunce flees",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When a fool runs off in terror, he needs a lawyer.",
+     "walkthrough": "A barrister is a lawyer who argues cases in the higher courts of England and Australia. 'Is called for' rounds off the story: an accused person sends for one.",
+     "definitionFit": "An accused person in court calls for a lawyer to argue the case against the prosecution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Once"
+    }
    }
   },
   {
@@ -214,6 +675,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLAPINIRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put handcuffs on",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To applaud performers",
+       "at": 0,
+       "gives": "CLAP",
+       "note": "to clap is to show approval of a show with one's hands"
+      },
+      {
+       "words": "in",
+       "at": 22
+      },
+      {
+       "words": "clubs",
+       "at": 25,
+       "gives": "IRONS",
+       "note": "irons are golf clubs with metal heads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nightclub audiences are told to shackle the acts they enjoy.",
+     "walkthrough": "The clubs look like nightclubs, but they come from a golfer's bag.",
+     "definitionFit": "Irons are shackles, and to fasten someone in them is to handcuff them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
    }
   },
   {
@@ -227,6 +728,65 @@
    "clue": {
     "text": "Opposes joker leading workmen round the street",
     "enumeration": "10"
+   },
+   "solution": "WITHSTANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 14,
+       "note": "leading means going in front, so what comes before it in the clue goes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "joker",
+       "at": 8,
+       "gives": "WIT",
+       "note": "a wit is a person who makes clever jokes"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 30,
+         "note": "round means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "workmen",
+         "at": 22,
+         "gives": "HANDS",
+         "note": "hands are manual workers, as in 'factory hands'"
+        },
+        {
+         "words": "the street",
+         "at": 36,
+         "gives": "ST",
+         "note": "St is the abbreviation for street"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody resists a prankster who is taking labourers on a tour of the road.",
+     "definitionFit": "To hold out against a force or an attack is to oppose it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
    }
   },
   {
@@ -240,6 +800,60 @@
    "clue": {
     "text": "What, some say, confronted 'er? A power indicator",
     "enumeration": "9"
+   },
+   "solution": "WATTMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A power indicator",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "WATT",
+       "indicators": [
+        {
+         "text": "some say",
+         "at": 6,
+         "note": "some say means a word is taken as it is spoken, and some speakers drop the breath in it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What",
+         "at": 0,
+         "gives": "WHAT",
+         "note": "in many accents the H is silent, so the word sounds like the name of a unit"
+        }
+       ]
+      },
+      {
+       "words": "confronted",
+       "at": 16,
+       "gives": "MET",
+       "note": "met can mean came face to face with"
+      },
+      {
+       "words": "'er",
+       "at": 27,
+       "gives": "ER",
+       "note": "the clue prints 'her' with its H already dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks what it was that a woman came up against: a sign of authority.",
+     "walkthrough": "'Power' suggests authority, but here it is electrical. 'Some say' is fair, since speakers who do sound the H would not agree.",
+     "definitionFit": "This instrument measures and shows electrical power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
    }
   },
   {
@@ -253,6 +867,44 @@
    "clue": {
     "text": "A king's journey in a famous ship",
     "enumeration": "4"
+   },
+   "solution": "ARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a famous ship",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "king's",
+       "at": 2,
+       "gives": "R",
+       "note": "R stands for rex, the Latin for king"
+      },
+      {
+       "words": "journey",
+       "at": 9,
+       "gives": "GO",
+       "note": "to go is to travel or journey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch takes a voyage aboard a celebrated vessel.",
+     "walkthrough": "The ship is from Greek myth: Jason sailed in it to find the Golden Fleece.",
+     "definitionFit": "Jason and his crew sailed in this vessel in Greek myth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -272,6 +924,45 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WALLGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unusual kind of football",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Women",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "words": "completely",
+       "at": 6,
+       "gives": "ALL",
+       "note": "all can mean entirely, as in 'all alone'"
+      },
+      {
+       "words": "willing to try",
+       "at": 17,
+       "gives": "GAME",
+       "note": "game means ready to have a go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Female players are eager to have a go at an odd version of soccer.",
+     "walkthrough": "This form of football is played at Eton College, an English private school, on a long narrow strip beside a brick wall.",
+     "definitionFit": "It is a peculiar form of football played at Eton College beside a brick wall."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -285,6 +976,42 @@
    "clue": {
     "text": "Kind of jazz that makes one rush back",
     "enumeration": "4"
+   },
+   "solution": "TRAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of jazz",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 33,
+       "note": "back tells you to read a word from its end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one rush",
+       "at": 24,
+       "gives": "DART",
+       "note": "a dart is a sudden quick run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some music is so dreadful, or so good, that a listener hurries to return.",
+     "walkthrough": "The answer is short for 'traditional', the New Orleans style revived in Britain in the 1950s.",
+     "definitionFit": "This is the short name for the traditional New Orleans style of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -298,6 +1025,65 @@
    "clue": {
     "text": "An act upset a bishop in a Franco-Spanish principality",
     "enumeration": "7"
+   },
+   "solution": "ANDORRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Franco-Spanish principality",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "words": "act",
+       "at": 3,
+       "gives": "DO",
+       "note": "to do is to act"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "upset means turned over, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 13
+          },
+          {
+           "words": "bishop",
+           "at": 15,
+           "gives": "RR",
+           "note": "RR stands for Right Reverend, a bishop's title"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something done in a tiny European state annoyed a churchman.",
+     "definitionFit": "This tiny state lies in the Pyrenees between France and Spain, whose co-princes are the French president and a Spanish bishop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -317,6 +1103,73 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIANNAFAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish party",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to embrace",
+       "at": 5,
+       "note": "to embrace is to put one's arms round, so one word goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Omit",
+       "at": 0,
+       "gives": "FAIL",
+       "note": "to fail to do something is to omit to do it"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "at",
+         "at": 30,
+         "note": "at means next to, so one piece sits beside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a single",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "girl",
+         "at": 25,
+         "gives": "ANNA",
+         "note": "Anna is a girl's name"
+        },
+        {
+         "words": "noisy",
+         "at": 33,
+         "gives": "F",
+         "note": "F is the musical abbreviation for forte, meaning loud"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest at a rowdy Dublin bash forgets to hug an unattached young woman.",
+     "walkthrough": "'Party' looks like a social event, but it is a political one: a major party in the Republic of Ireland, founded by Eamon de Valera in 1926.",
+     "definitionFit": "It is one of the main political parties in the Republic of Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -330,6 +1183,38 @@
    "clue": {
     "text": "Misdirected at Urals, southern",
     "enumeration": "7"
+   },
+   "solution": "AUSTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "southern",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Misdirected",
+       "at": 0,
+       "note": "misdirected means sent the wrong way, so the letters end up in the wrong places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at Urals",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers are sent the wrong way at a Russian mountain range and end up in the south.",
+     "definitionFit": "The adjective comes from the Latin for the south wind, as in the name Australia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -349,6 +1234,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CALLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdrawn from circulation",
+      "at": 0,
+      "note": "the clue uses a past participle where the answer is the plain verb, so the match is loose"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just about",
+       "at": 28,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, meaning approximately"
+      },
+      {
+       "words": "exhausted",
+       "at": 39,
+       "gives": "ALLIN",
+       "note": "all in is an informal phrase for tired out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nearly worn out has retired from social life.",
+     "walkthrough": "The definition is loose: 'Withdraw from circulation' would match the answer exactly, but the clue has 'Withdrawn'.",
+     "definitionFit": "Banks do this to old notes and coins when they ask for their return."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circulation"
+    }
    }
   },
   {
@@ -376,6 +1297,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MADEABIGSPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did a clumsy high-dive",
+      "at": 0,
+      "meaning": "hit the water badly from a height and sent it flying everywhere"
+     },
+     {
+      "text": "became headline news",
+      "at": 27,
+      "meaning": "attracted a great deal of public attention"
+     }
+    ],
+    "explanation": {
+     "surface": "A diver's bungled plunge from the top board gets into the papers.",
+     "walkthrough": "The first half is the literal picture, water flying everywhere; the second is the figurative idiom.",
+     "definitionFit": "A bad dive sends water flying literally, and figuratively the phrase means attracting great public attention."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -389,6 +1334,60 @@
    "clue": {
     "text": "Wave when climbing around the North, showing distress",
     "enumeration": "4"
+   },
+   "solution": "GNAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distress",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 19,
+       "note": "around means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "when climbing",
+         "at": 5,
+         "note": "climbing means going up, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wave",
+         "at": 0,
+         "gives": "WAG",
+         "note": "to wag is to move to and fro, as a finger or tail does"
+        }
+       ]
+      },
+      {
+       "words": "the North",
+       "at": 26,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer in the northern hills signals for help.",
+     "walkthrough": "'Distress' looks like a noun, a climber's trouble, but it is a verb here.",
+     "definitionFit": "A worry that eats away at someone distresses them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wave"
+    }
    }
   },
   {
@@ -402,6 +1401,62 @@
    "clue": {
     "text": "Thomas holds proclamation-reader (not English) in bondage",
     "enumeration": "8"
+   },
+   "solution": "THRALDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bondage",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 7,
+       "note": "holds means has in its grip, so one name goes round another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thomas",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom is the short form of Thomas"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 34,
+         "note": "not means something is absent, so an abbreviation is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "proclamation-reader",
+         "at": 13,
+         "gives": "HERALD",
+         "note": "a herald was an officer who read out royal announcements"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thomas keeps a foreign town crier as a captive.",
+     "definitionFit": "Both words mean the state of being a slave or in another's power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -415,6 +1470,60 @@
    "clue": {
     "text": "Lose one's way returning in ghastly maze of passages",
     "enumeration": "6"
+   },
+   "solution": "WARREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "maze of passages",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ghastly",
+       "at": 28,
+       "gives": "WAN",
+       "note": "wan means pale, and ghastly can mean deathly pale"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 15,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lose one's way",
+         "at": 0,
+         "gives": "ERR",
+         "note": "to err is to stray from the right path"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone heading back gets lost in a horrible labyrinth.",
+     "walkthrough": "'Ghastly' looks like part of the description of the maze, but it is wordplay, in its sense of deathly pale.",
+     "definitionFit": "Rabbits dig such a network of tunnels, and the word is used of any building full of confusing corridors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ghastly"
+    }
    }
   },
   {
@@ -428,6 +1537,48 @@
    "clue": {
     "text": "Sort of estate alongside loch showing true quality",
     "enumeration": "8"
+   },
+   "solution": "REALNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "true quality",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "alongside",
+       "at": 15,
+       "note": "alongside means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sort of estate",
+       "at": 0,
+       "gives": "REAL",
+       "note": "real estate is property in land and buildings"
+      },
+      {
+       "words": "loch",
+       "at": 25,
+       "gives": "NESS",
+       "note": "Ness is the Scottish loch said to hold a monster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property on the shore of a Scottish lake proves to be first-rate.",
+     "walkthrough": "'True quality' sounds like praise for the property; read it as 'the quality of being true'.",
+     "definitionFit": "The quality of being true or genuine is what this noun names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quality"
+    }
    }
   },
   {
@@ -441,6 +1592,39 @@
    "clue": {
     "text": "Chap collapsed with a cry of pain",
     "enumeration": "6"
+   },
+   "solution": "FELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "collapsed",
+       "at": 5,
+       "gives": "FELL",
+       "note": "fell means dropped to the ground"
+      },
+      {
+       "words": "a cry of pain",
+       "at": 20,
+       "gives": "OW",
+       "note": "ow is what someone shouts when hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man drops to the ground, yelping in agony.",
+     "definitionFit": "Both are informal words for a man."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
