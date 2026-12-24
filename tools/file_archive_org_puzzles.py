@@ -33821,6 +33821,9 @@ _SOLUTION_KEY = []
 _SOLUTION_PINS = {# read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
                 # letter of a grid's moves.
                 "36450ebc30bf36b0": "432a5818529a9b11",
+                # read_solution reads the whole grid a window cut off first and leaves its best picture, not its last: solved() reads a
+                # kept reading refused for its cut or blocks again (whole_cut_stale), every other stands, and no row is due for it.
+                "e93f958e6fd5dd85": "432a5818529a9b11",
                 # read_stretched_or_raw names its stretched crop by process: a file name only, the same readings (rows that crashed on it are
                 # due once as stretched_twin).
                 "66e5ab87c9128463": "432a5818529a9b11",
