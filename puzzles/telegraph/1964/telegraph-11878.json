@@ -15,8 +15,82 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
+  "printed": {
+   "1-across": "DISTRAUGHT",
+   "1-down": "DASH",
+   "3-down": "RIDER",
+   "4-down": "UNTAMED",
+   "10-across": "SOUND",
+   "14-down": "BETTERHALF",
+   "15-across": "EVICTED",
+   "19-across": "TODDLER",
+   "20-down": "REVENGE",
+   "22-across": "ROAST",
+   "23-down": "AMBER",
+   "25-down": "AMASS",
+   "28-across": "AORTA",
+   "29-across": "FARO"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "SOUTHWIND",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HOMONYM",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "HABIT",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "STAMPOUT",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "THIRDMAN",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "MITRE",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "TELLTALE",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "MOONLIT",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "VAGRANCY",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "AMBULANCE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +104,58 @@
     "text": "Sit agitated in the draught. Very agitated, in fact",
     "enumeration": "10"
    },
-   "solution": "DISTRAUGHT"
+   "solution": "DISTRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very agitated, in fact",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 13,
+       "note": "one thing in another sits between its letters, so the outer word is split open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "draught",
+       "at": 20,
+       "gives": "DRAUGHT",
+       "note": "the word is used exactly as printed, a current of cold air"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "agitated",
+         "at": 4,
+         "note": "agitated means shaken up, so the letters beside it are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sit",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sits shivering in a cold current of air and ends up in a terrible state.",
+     "walkthrough": "The clue has 'agitated' twice: the first is an instruction to the solver, the second a plain description of the state of mind.",
+     "definitionFit": "Someone in this state is beside themselves with worry or grief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agitated"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +169,40 @@
     "text": "The District Attorney? Don't make a sound; just run for it!",
     "enumeration": "4"
    },
-   "solution": "DASH"
+   "solution": "DASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just run for it",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The District Attorney",
+       "at": 0,
+       "gives": "DA",
+       "note": "DA is the abbreviation for the American public prosecutor"
+      },
+      {
+       "words": "Don't make a sound",
+       "at": 23,
+       "gives": "SH",
+       "note": "sh is what you say to ask for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooks spot the prosecutor and decide to slip away quietly and fast.",
+     "walkthrough": "The clue is a little scene of panic, but each sentence of it is a separate part.",
+     "definitionFit": "To sprint off in a hurry is to do exactly that."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -63,6 +221,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOUTHWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a blow in the back for those heading North",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a blow in the back for those heading North",
+       "at": 0,
+       "note": "the blow sounds like a punch or a betrayal, but think of the weather and of what would push northbound travellers along"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers to the North are treacherously struck from behind.",
+     "walkthrough": "The 'blow' is moving air. Winds are named for where they come from, so this one is behind anyone travelling north.",
+     "definitionFit": "Moving air from that quarter blows on the backs of people travelling the opposite way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -77,7 +264,31 @@
     "text": "Condition under which a horse races",
     "enumeration": "5"
    },
-   "solution": "RUDER"
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition",
+      "at": 0,
+      "meaning": "an extra clause or proviso added to a document or statement"
+     },
+     {
+      "text": "under which a horse races",
+      "at": 10,
+      "meaning": "the horse is underneath, so this is the jockey on its back"
+     }
+    ],
+    "explanation": {
+     "surface": "The rules lay down what terms apply before a horse may run.",
+     "walkthrough": "The whole clue reads as one phrase about racing regulations; cut it after 'Condition', and 'under' becomes literal. The published solution prints RUDER, a misprint.",
+     "definitionFit": "A clause added to a contract has this name, and so does the jockey whom a racehorse carries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 4,
@@ -91,7 +302,40 @@
     "text": "Wild nut made wild",
     "enumeration": "7"
    },
-   "solution": "UNTAMED"
+   "solution": "UNTAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 14,
+       "note": "wild means out of control, so the letters run into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nut made",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncultivated nut has been driven to fury.",
+     "walkthrough": "The clue has 'wild' twice, once at each end: one is the definition and the other tells you what to do with the letters.",
+     "definitionFit": "An animal that has never been domesticated is still in its natural state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nut"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,6 +348,35 @@
    "clue": {
     "text": "Could be mostly moony, the namesake, but not with the same sense",
     "enumeration": "7"
+   },
+   "solution": "HOMONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be mostly moony, the namesake, but not with the same sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could be mostly moony, the namesake, but not with the same sense",
+       "at": 0,
+       "note": "it seems to describe a dreamy person, but it is about a word which shares its name with another and differs in meaning; most of its letters can be found in 'moony'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people share a name, but one of them is a dreamer with less sense.",
+     "walkthrough": "'Sense' is meaning, not intelligence. The letters of 'moony' supply five of the seven, which is why the clue says 'mostly'; the other two are not indicated.",
+     "definitionFit": "Words spelt or pronounced alike with different meanings, such as 'bank' of a river and 'bank' for money, are namesakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
@@ -117,6 +390,41 @@
    "clue": {
     "text": "Parliamentarian the West start to cheer",
     "enumeration": "4"
+   },
+   "solution": "WHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parliamentarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the West",
+       "at": 16,
+       "gives": "W",
+       "note": "W is the compass abbreviation for west"
+      },
+      {
+       "words": "start to cheer",
+       "at": 25,
+       "gives": "HIP",
+       "note": "a British cheer goes 'Hip, hip, hooray!', so this is how it begins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of parliament prompts the western world to begin applauding.",
+     "walkthrough": "'Start to cheer' looks like a request for the first letter, C, but it is the first word of a traditional three cheers.",
+     "definitionFit": "An MP who is in charge of party discipline and gets members to vote holds this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -130,6 +438,31 @@
    "clue": {
     "text": "Clothing that is difficult to shake off",
     "enumeration": "5"
+   },
+   "solution": "HABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing",
+      "at": 0,
+      "meaning": "the dress of a monk or nun, or a riding outfit"
+     },
+     {
+      "text": "that is difficult to shake off",
+      "at": 9,
+      "meaning": "something done so regularly that it is hard to give up"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone struggles to get out of a tight garment.",
+     "walkthrough": "The clue reads as one stubborn garment; cut it after the first word, and what is shaken off is a way of behaving.",
+     "definitionFit": "A nun wears one, and a smoker finds it hard to break one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shake"
+    }
    }
   },
   {
@@ -143,6 +476,52 @@
    "clue": {
     "text": "They issued some high notes before American or English coin",
     "enumeration": "10"
+   },
+   "solution": "PRECENTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They issued some high notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 28,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before"
+      },
+      {
+       "words": "American",
+       "at": 35,
+       "gives": "CENT",
+       "note": "'coin' is shared by both nationalities, and the American one is a cent"
+      },
+      {
+       "words": "or",
+       "at": 44
+      },
+      {
+       "words": "English coin",
+       "at": 47,
+       "gives": "S",
+       "note": "s is the abbreviation for shilling, a British coin used until 1971"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people printed large banknotes before either country had coins.",
+     "walkthrough": "'High notes' looks like large banknotes beside the coins, but these notes are sung.",
+     "definitionFit": "People who lead the singing in a church or cathedral produce musical notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -162,6 +541,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STAMPOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suppress something",
+      "at": 0,
+      "meaning": "to put an end to a thing by force, as with a rebellion or a disease"
+     },
+     {
+      "text": "depart in a rage apparently",
+      "at": 23,
+      "meaning": "to leave the room with angry, heavy footsteps"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone holds back a remark but walks off furious.",
+     "walkthrough": "It reads as one quarrel, with 'but' joining its two halves; each half gives the same phrase.",
+     "definitionFit": "To crush a practice is to do this to it, and an angry person leaving with heavy feet does it literally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Suppress"
+    }
    }
   },
   {
@@ -176,7 +580,30 @@
     "text": "Safe sea-passage?",
     "enumeration": "5"
    },
-   "solution": "SOUND"
+   "solution": "SOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Safe",
+      "at": 0,
+      "meaning": "secure or in good condition, as in 'safe and well' or a reliable investment"
+     },
+     {
+      "text": "sea-passage",
+      "at": 5,
+      "meaning": "a stretch of water joining two seas or lying between an island and the mainland"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship's crew hopes for an untroubled voyage.",
+     "walkthrough": "It reads as one phrase, a voyage without danger; split it after the first word.",
+     "definitionFit": "Something secure and solid is described this way, and a strait such as Plymouth's shares the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Safe"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,6 +622,70 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TIMETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving running information",
+      "at": 0,
+      "note": "the clue describes what the thing does, though the answer is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 63,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is returned",
+         "at": 31,
+         "note": "something returned is sent back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 46
+      },
+      {
+       "words": "a ticket",
+       "at": 54,
+       "gives": "TAB",
+       "note": "a tab is a small label or ticket attached to something"
+      },
+      {
+       "words": "the French",
+       "at": 66,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French official hands somebody back their ticket while keeping them up to date.",
+     "walkthrough": "'Running' suggests a live commentary, but it concerns the running of trains and buses.",
+     "definitionFit": "The schedule tells passengers when the trains and buses run."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -214,6 +705,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THIRDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spy",
+      "at": 0,
+      "meaning": "the nickname given to Kim Philby, the British double agent suspected of tipping off Burgess and Maclean"
+     },
+     {
+      "text": "who was backward to a point, but sporting",
+      "at": 8,
+      "meaning": "a cricket fielder who stands deep behind the batsman, further back than the fielder called point"
+     }
+    ],
+    "explanation": {
+     "surface": "A secret agent was rather shy, up to a certain limit, but a good loser.",
+     "walkthrough": "'Point' is a cricket fielding position, square of the batsman on the off side; this fielder stands well behind it, near the boundary.",
+     "definitionFit": "Philby was publicly called this in the 1950s, and in cricket it names a fielder near the boundary behind the slips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -227,6 +743,31 @@
    "clue": {
     "text": "The angle for a high-hat",
     "enumeration": "5"
+   },
+   "solution": "MITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The angle",
+      "at": 0,
+      "meaning": "the slanting cut, usually 45 degrees, used to join two pieces of wood at a corner"
+     },
+     {
+      "text": "high-hat",
+      "at": 16,
+      "meaning": "the tall pointed headdress worn by a bishop"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wonders at what tilt a top hat should be worn.",
+     "walkthrough": "'High-hat' suggests a topper or a snob, but it is literal: a tall hat that belongs to the church.",
+     "definitionFit": "Carpenters cut this at a corner joint, and bishops wear one as ceremonial headgear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high-hat"
+    }
    }
   },
   {
@@ -247,7 +788,48 @@
      }
     ]
    },
-   "solution": "BETTERHALF"
+   "solution": "BETTERHALF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his wife",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 12,
+       "note": "takes means picks up, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The gambler",
+       "at": 0,
+       "gives": "BETTER",
+       "note": "one who bets, spelt here with an E"
+      },
+      {
+       "words": "50 per cent",
+       "at": 18,
+       "gives": "HALF",
+       "note": "fifty per cent is one part of two equal parts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting man pockets a fifty per cent share for his spouse.",
+     "walkthrough": "'Takes 50 per cent' sounds like a cut of the winnings, but it just adds the second word.",
+     "definitionFit": "It is a humorous phrase for a man's spouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +843,55 @@
     "text": "I've turned back a number Ted turned out",
     "enumeration": "7"
    },
-   "solution": "EVICTED"
+   "solution": "EVICTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turned out",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned back",
+         "at": 5,
+         "note": "to turn back is to go the other way, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I've",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a number",
+       "at": 17,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "Ted",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doorman refused entry to several people whom Ted had thrown out.",
+     "walkthrough": "'A number' suggests an unspecified crowd, but it is one particular Roman numeral.",
+     "definitionFit": "Tenants forced to leave their homes have been thrown out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,6 +910,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TELLTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Betraying",
+      "at": 0,
+      "meaning": "giving away a secret, as a blush or a stain may do"
+     },
+     {
+      "text": "a gossip",
+      "at": 10,
+      "meaning": "a person who spreads other people's secrets"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being disloyal to a chatterbox.",
+     "walkthrough": "It reads as one act of treachery; split it, and the first word is an adjective and the rest a noun.",
+     "definitionFit": "A revealing sign is described this way, and a person who spreads secrets is called one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Betraying"
+    }
    }
   },
   {
@@ -293,6 +947,33 @@
    "clue": {
     "text": "Hark! From that cedar what a burst!\" (Matthew Arnold)",
     "enumeration": "7"
+   },
+   "solution": "MOONLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hark! From that cedar what a burst!\" (Matthew Arnold)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hark! From that cedar what a burst!\" (Matthew Arnold)",
+       "at": 0,
+       "note": "a line of verse quoted with one word left out, the adjective before 'cedar'; supply the missing word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener is thrilled by a sudden outpouring from a tree.",
+     "walkthrough": "The line is from Arnold's poem 'Philomela', where a nightingale sings at night. The clue does not mark the gap, which comes just before 'cedar'.",
+     "definitionFit": "Arnold's nightingale sings after dark, and this is the adjective he gives to the tree."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -312,6 +993,77 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LILACTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the garden",
+      "at": 34,
+      "note": "the phrase says where the thing is found, while the answer names the thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with means accompanied by, so another piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 10,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 5,
+           "note": "back tells you to read letters from the far end to the near one"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Call",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "Beerbohm",
+       "at": 25,
+       "gives": "TREE",
+       "note": "Sir Herbert Beerbohm Tree was a famous English actor-manager of the late Victorian and Edwardian stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ring again at about one o'clock, when the famous wit will be sitting outdoors.",
+     "walkthrough": "'Beerbohm' suggests Max, the writer and caricaturist, but it is his half-brother Herbert, the actor, whose stage surname is needed.",
+     "definitionFit": "It grows there, with scented purple or white blossom in spring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beerbohm"
+    }
    }
   },
   {
@@ -326,7 +1078,40 @@
     "text": "Child told Red trouble",
     "enumeration": "7"
    },
-   "solution": "TODDLER"
+   "solution": "TODDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 15,
+       "note": "to trouble something is to disturb it, so the letters are stirred into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "told Red",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster warns a Communist that there is trouble ahead.",
+     "walkthrough": "The capital in 'Red' suggests a Communist or a nickname, but only its letters matter.",
+     "definitionFit": "A youngster who has just learned to walk is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +1125,35 @@
     "text": "It will be taken by those who won't forget",
     "enumeration": "7"
    },
-   "solution": "REVENGE"
+   "solution": "REVENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will be taken by those who won't forget",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It will be taken by those who won't forget",
+       "at": 0,
+       "note": "this sounds like something people remember to bring along, but think of what is 'taken' by those who hold a grudge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People with good memories will remember to bring something with them.",
+     "walkthrough": "'Won't forget' suggests a good memory, but these people refuse to forget an injury.",
+     "definitionFit": "People nursing a grudge take this on whoever wronged them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,6 +1166,49 @@
    "clue": {
     "text": "Expatriate dog about fifty!",
     "enumeration": "7"
+   },
+   "solution": "SETTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expatriate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog",
+       "at": 11,
+       "gives": "SETTER",
+       "note": "a setter is a breed of gun dog"
+      },
+      {
+       "words": "fifty",
+       "at": 21,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal living abroad has reached the age of about fifty.",
+     "walkthrough": "'About fifty' looks like an estimate of age, but the two words do separate jobs.",
+     "definitionFit": "Someone who has left home to live permanently in another country, such as a colonist, fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -366,6 +1222,43 @@
    "clue": {
     "text": "Sounding like fathers who express weariness?",
     "enumeration": "7"
+   },
+   "solution": "SIGHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who express weariness",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SIGHERS",
+     "indicators": [
+      {
+       "text": "Sounding like",
+       "at": 0,
+       "note": "this asks for a word that matches another to the ear, not in spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fathers",
+       "at": 14,
+       "gives": "SIRES",
+       "note": "sires are fathers, especially of horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tired dads groan at the end of a long day.",
+     "walkthrough": "The fathers and the weary people are two different groups: one gives the sound, the other the meaning.",
+     "definitionFit": "People who let out long, tired breaths are showing that they are weary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fathers"
+    }
    }
   },
   {
@@ -380,7 +1273,49 @@
     "text": "Rebel organisation in the right joint",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "joint",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in signals that one piece is placed between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the right",
+       "at": 22,
+       "gives": "RT",
+       "note": "Rt is the abbreviation for right, as in 'Rt Hon'"
+      },
+      {
+       "words": "Rebel organisation",
+       "at": 0,
+       "gives": "OAS",
+       "note": "the OAS (Organisation armée secrète) was the French group that fought Algerian independence in the early 1960s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underground movement has chosen the correct place to meet.",
+     "walkthrough": "'Right joint' looks like a suitable hang-out, but the joint is one of meat. The OAS was in the news when this puzzle appeared in the 1960s.",
+     "definitionFit": "A large piece of meat cooked in the oven, as for a British Sunday lunch, has either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1329,64 @@
     "text": "Under a doctor an engineer turns yellow",
     "enumeration": "5"
    },
-   "solution": "AMEER"
+   "solution": "AMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yellow",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Under",
+       "at": 0,
+       "note": "in a down clue, what is under comes lower, so later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "doctor",
+       "at": 8,
+       "gives": "MB",
+       "note": "MB is a medical degree, Bachelor of Medicine, so it stands for a doctor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 27,
+         "note": "turns means goes round the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an engineer",
+         "at": 15,
+         "gives": "RE",
+         "note": "RE stands for the Royal Engineers, a corps of the British Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient being treated by a doctor develops jaundice.",
+     "walkthrough": "'Turns yellow' looks like one phrase about jaundice or cowardice, but it divides between wordplay and definition. The published solution prints AMEER, a misprint.",
+     "definitionFit": "It is the colour of fossil resin, and of the middle light at a British traffic signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,6 +1399,35 @@
    "clue": {
     "text": "A beggarly charge",
     "enumeration": "8"
+   },
+   "solution": "VAGRANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A beggarly charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A beggarly charge",
+       "at": 0,
+       "note": "'beggarly' suggests a tiny price, but take it as 'to do with beggars' and take the charge as one brought by the police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to pay a miserably small fee.",
+     "walkthrough": "Both words change sense together: the cost becomes a criminal accusation, and 'beggarly' describes the person accused.",
+     "definitionFit": "Homeless people found begging could be accused of this offence in court."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -421,7 +1442,39 @@
     "text": "Gather it's a service",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "service",
+       "at": 14,
+       "gives": "MASS",
+       "note": "Mass is the Roman Catholic church service of the Eucharist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody supposes that a favour is being provided.",
+     "walkthrough": "'Gather' looks like 'understand', as in 'I gather it's true', but it means collect.",
+     "definitionFit": "To collect a fortune or a pile of evidence is to bring it together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gather"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,6 +1487,47 @@
    "clue": {
     "text": "The opposite of fast behind us?",
     "enumeration": "4"
+   },
+   "solution": "PAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "behind us",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "The opposite of",
+       "at": 0,
+       "note": "in music F is loud and P is soft, so one of these letters is swapped for its opposite"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast",
+       "at": 16,
+       "note": "the word is used as printed, and just one of its letters changes"
+      },
+      {
+       "gives": "F"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something slow is trailing along at our backs.",
+     "walkthrough": "'The opposite of fast' suggests 'slow', which does not fit. The opposites are musical: F for forte, loud, and P for piano, soft.",
+     "definitionFit": "Time that has already gone by is said to lie at our backs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -447,6 +1541,35 @@
    "clue": {
     "text": "Ill-equipped vehicle",
     "enumeration": "9"
+   },
+   "solution": "AMBULANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-equipped vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ill-equipped vehicle",
+       "at": 0,
+       "note": "it seems to be a car lacking proper gear, but read the first word as 'equipped for the ill'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car sets off without the tools or spares it needs.",
+     "walkthrough": "The hyphenated word normally means badly supplied; here 'ill' means sick people, and the vehicle is very well supplied for them.",
+     "definitionFit": "It carries medical gear for taking sick people to hospital."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ill-equipped"
+    }
    }
   },
   {
@@ -461,7 +1584,41 @@
     "text": "A hearty opening in the B A O R. talks",
     "enumeration": "5"
    },
-   "solution": "AORTA"
+   "solution": "AORTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hearty opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in tells you to look inside the words that come after it, where the letters run in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the B A O R. talks",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Discussions with the British Army of the Rhine begin in a warm and friendly way.",
+     "walkthrough": "'Hearty' suggests cheerful, but it means 'of the heart'. The B.A.O.R. was the British Army of the Rhine, stationed in Germany after the war.",
+     "definitionFit": "The body's main artery opens out of the left ventricle, so it is an opening belonging to the heart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hearty"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,7 +1632,41 @@
     "text": "Game with a distant ring to it",
     "enumeration": "4"
    },
-   "solution": "FARO"
+   "solution": "FARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a distant",
+       "at": 10,
+       "gives": "FAR",
+       "note": "far means distant, as in 'the far shore'"
+      },
+      {
+       "words": "ring to it",
+       "at": 20,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The name of a sport sounds faintly familiar.",
+     "walkthrough": "'Ring' suggests a sound or an echo, but it is a shape.",
+     "definitionFit": "It is an old gambling card game in which players bet against the dealer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 30,
@@ -488,6 +1679,40 @@
    "clue": {
     "text": "Its present disposition is importunate",
     "enumeration": "10"
+   },
+   "solution": "PERSISTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "importunate",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposition",
+       "at": 12,
+       "note": "disposition can mean arrangement, so the letters are arranged in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Its present",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is in a demanding and pestering mood at the moment.",
+     "walkthrough": "'Disposition' suggests temperament, but it is used in the older sense of how things are set out.",
+     "definitionFit": "Someone who keeps on asking and will not take no for an answer is both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposition"
+    }
    }
   }
  ]

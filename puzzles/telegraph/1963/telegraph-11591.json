@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-down": "COUSIN",
+   "4-down": "BELATED",
+   "5-down": "GRAVES",
+   "8-across": "CONCRETE",
+   "9-across": "ROOTED",
+   "10-across": "ASHORE",
+   "11-across": "ADVOCATE",
+   "12-across": "INTACT",
+   "13-across": "EASTWARD",
+   "14-down": "ASPS",
+   "15-across": "ENDS",
+   "16-down": "NEWT",
+   "17-across": "PRESIDE",
+   "18-down": "ROCKSALT",
+   "19-across": "PRELUDE",
+   "21-down": "LONGHAND",
+   "22-across": "WASH",
+   "25-down": "UNEASY",
+   "26-down": "APIARY",
+   "27-across": "ORNATE",
+   "29-across": "ESPECIAL",
+   "30-across": "EXHORT",
+   "31-across": "CLOSER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ACROBATS",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "AEOLIAN",
+    "sure": 96,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "THRUSH",
+    "sure": 98,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "ALIENIST",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +83,48 @@
     "text": "Money surrounds us, relatively speaking",
     "enumeration": "6"
    },
-   "solution": "COUSIN"
+   "solution": "COUSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relatively speaking",
+      "at": 20,
+      "note": "read it as 'in terms of relatives': the answer is a noun, a member of the family"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounds",
+       "at": 6,
+       "note": "surrounds means goes all round, so one piece has the other in its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "COIN",
+       "note": "coin is money in metal form, or cash in general"
+      },
+      {
+       "words": "us",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Compared with other people, we are rolling in cash.",
+     "walkthrough": "'Relatively speaking' looks like a mild qualification; take 'relatively' as 'to do with relatives'.",
+     "definitionFit": "The child of an uncle or aunt is one of the family, a relative."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +137,35 @@
    "clue": {
     "text": "Their high-jinks give spectators quite a turn",
     "enumeration": "8"
+   },
+   "solution": "ACROBATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their high-jinks give spectators quite a turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their high-jinks give spectators quite a turn",
+       "at": 0,
+       "note": "the jinks are literally high, up in the air, and a turn is both a fright and an act on a variety bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people's rowdy pranks give onlookers a nasty shock.",
+     "walkthrough": "A 'turn' is British for an act in a variety show, as well as a sudden fright; the performers also turn in the air.",
+     "definitionFit": "Tumblers and trapeze artists perform a circus turn high above the audience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -56,6 +179,57 @@
    "clue": {
     "text": "Too fed up to have a meal, Ed?",
     "enumeration": "8"
+   },
+   "solution": "DEFEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too fed up to have a meal, Ed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down clue up means towards the top, so what it governs is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fed",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "have a meal",
+       "at": 14,
+       "gives": "EAT",
+       "note": "to have a meal is to eat"
+      },
+      {
+       "words": "Ed",
+       "at": 27
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks whether Ed is too miserable to manage his dinner.",
+     "walkthrough": "The whole clue serves twice: it spells out the pieces and also pictures Ed's state. 'Fed up' must be split, since only 'up' is an instruction.",
+     "definitionFit": "Someone too low in spirits even to face food has been beaten by life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -70,7 +244,35 @@
     "text": "Not in time for an early rise apparently",
     "enumeration": "7"
    },
-   "solution": "BELATED"
+   "solution": "BELATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in time for an early rise apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not in time for an early rise apparently",
+       "at": 0,
+       "note": "the opening words give the plain meaning, overdue; the rest pictures a word for tardy lying between the sheets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has overslept and missed the chance to get up at dawn.",
+     "walkthrough": "'Not in time' would define the answer by itself. The rest is a picture in the letters: LATE lies inside 'bed', which is no way to manage an early rise.",
+     "definitionFit": "Something that arrives after its proper time is overdue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 5,
@@ -84,7 +286,31 @@
     "text": "Wine for those who took one too many for the road?",
     "enumeration": "6"
    },
-   "solution": "GRAVES"
+   "solution": "GRAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a Bordeaux named after the gravelly soil of its district"
+     },
+     {
+      "text": "for those who took one too many for the road",
+      "at": 5,
+      "meaning": "the burial places awaiting people killed by drinking and driving"
+     }
+    ],
+    "explanation": {
+     "surface": "A bottle is set aside for guests who like a last drink before driving home.",
+     "walkthrough": "'One for the road' is a last drink before a journey. Here one too many proves fatal, so the drivers need somewhere to be buried.",
+     "definitionFit": "The first is a wine from the Bordeaux region; the second is where fatal drink-drivers end up, in the churchyard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 6,
@@ -97,6 +323,41 @@
    "clue": {
     "text": "A doctor's source of milk in Russia",
     "enumeration": "6"
+   },
+   "solution": "MOSCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Russia",
+      "at": 26,
+      "note": "the definition only places the answer: it is somewhere to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A doctor's",
+       "at": 0,
+       "gives": "MOS",
+       "note": "MO is a medical officer, an army doctor, and the 's supplies the S"
+      },
+      {
+       "words": "source of milk",
+       "at": 11,
+       "gives": "COW",
+       "note": "a cow is the farm animal that gives milk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician gets the milk for his tea from a Russian supplier.",
+     "definitionFit": "The capital city is the best-known place in that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -110,6 +371,48 @@
    "clue": {
     "text": "Took a gamble about an engineer being improved",
     "enumeration": "8"
+   },
+   "solution": "BETTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improved",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Took a gamble",
+       "at": 0,
+       "gives": "BETTED",
+       "note": "betted is a past tense of bet, less common than 'bet' itself"
+      },
+      {
+       "words": "an engineer",
+       "at": 20,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, the engineering corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took a chance on a technician who was getting better at the job.",
+     "walkthrough": "'About' looks like 'concerning', the subject of the gamble; here it means 'around'.",
+     "definitionFit": "To better something is to make it superior to what it was."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -124,7 +427,41 @@
     "text": "Anything but abstract study to a Mediterranean island",
     "enumeration": "8"
    },
-   "solution": "CONCRETE"
+   "solution": "CONCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anything but abstract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 22,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "to a Mediterranean island",
+       "at": 28,
+       "gives": "CRETE",
+       "note": "Crete is the largest of the Greek islands in the Mediterranean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings a thoroughly practical piece of research to a Greek holiday spot.",
+     "walkthrough": "'Abstract study' reads as one phrase, but the definition stops between the two words.",
+     "definitionFit": "Something solid and tangible is the opposite of a purely theoretical idea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 9,
@@ -138,7 +475,58 @@
     "text": "Revolutionary too upset at heart to be firmly grounded",
     "enumeration": "6"
    },
-   "solution": "ROOTED"
+   "solution": "ROOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firmly grounded",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 24,
+       "note": "at heart means in the middle, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist or left-wing revolutionary"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 18,
+         "note": "upset means overturned, so what it governs is read the other way round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "too",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel is emotionally too shaken to keep his feet on the ground.",
+     "walkthrough": "'Too upset at heart' reads as one emotional phrase, but 'upset' and 'at heart' are separate instructions.",
+     "definitionFit": "A plant held fast in the earth is firmly fixed there, and so is a settled person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 10,
@@ -152,7 +540,40 @@
     "text": "A prop where a ship's propeller would be useless",
     "enumeration": "6"
    },
-   "solution": "ASHORE"
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where a ship's propeller would be useless",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "prop",
+       "at": 2,
+       "gives": "SHORE",
+       "note": "a shore is a beam set against a wall or a ship's side to support it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders where a vessel's screw would do no good.",
+     "walkthrough": "'Prop' next to 'propeller' suggests the short form of that word, but here it is a supporting beam.",
+     "definitionFit": "On dry land there is no water for a propeller to push against."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prop"
+    }
+   }
   },
   {
    "number": 11,
@@ -166,7 +587,46 @@
     "text": "Vacated ring to become a barrister",
     "enumeration": "8"
    },
-   "solution": "ADVOCATE"
+   "solution": "ADVOCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a barrister",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 13,
+       "note": "to become means to turn into something else, so these letters are made into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vacated",
+       "at": 0
+      },
+      {
+       "words": "ring",
+       "at": 8,
+       "gives": "O",
+       "note": "the letter O is a ring in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer has left the ring for a career in the law courts.",
+     "walkthrough": "'Vacated ring' suggests taking the middle out of a word, or an empty circle; in fact 'Vacated' supplies its own letters.",
+     "definitionFit": "A lawyer who pleads cases in court is a barrister, notably in Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vacated"
+    }
+   }
   },
   {
    "number": 12,
@@ -180,7 +640,36 @@
     "text": "Whole secret of where diplomacy lies",
     "enumeration": "6"
    },
-   "solution": "INTACT"
+   "solution": "INTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TACT",
+     "parts": [
+      {
+       "words": "secret of where diplomacy lies",
+       "at": 6,
+       "note": "the art of diplomacy rests on sensitive handling of people, and the clue asks where it is found"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The entire secret of successful international relations is being revealed.",
+     "walkthrough": "'Whole' looks like an adjective describing 'secret', but it stands alone as the definition. The rest describes what the answer says when it is split in two.",
+     "definitionFit": "Something undamaged and complete, with no part missing, is whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Whole"
+    }
+   }
   },
   {
    "number": 13,
@@ -194,7 +683,39 @@
     "text": "A steward misconstrued the direction",
     "enumeration": "8"
    },
-   "solution": "EASTWARD"
+   "solution": "EASTWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the direction",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misconstrued",
+       "at": 10,
+       "note": "misconstrued means wrongly put together, so the letters are built into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A steward",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cabin attendant misunderstood which way he had been told to go.",
+     "definitionFit": "It is one of the compass directions, towards the sunrise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 14,
@@ -208,7 +729,43 @@
     "text": "Maybe they were part of Cleopatra's psyche",
     "enumeration": "4"
    },
-   "solution": "ASPS"
+   "solution": "ASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe they were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 16,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cleopatra's psyche",
+       "at": 24,
+       "gives": "ASPS",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things may have belonged to the Egyptian queen's inner mind.",
+     "walkthrough": "'They' is vague until you recall Cleopatra's death: she is said to have died by a snake's bite, so the whole clue points at the snakes.",
+     "definitionFit": "'They' are the small venomous snakes linked with the Egyptian queen's suicide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "psyche"
+    }
+   }
   },
   {
    "number": 15,
@@ -222,7 +779,35 @@
     "text": "Conclusive aims",
     "enumeration": "4"
    },
-   "solution": "ENDS"
+   "solution": "ENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conclusive aims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conclusive aims",
+       "at": 0,
+       "note": "one word does for both: aims are what people work towards, and things that conclude are also finishes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has goals that settle the matter once and for all.",
+     "walkthrough": "The clue combines two senses of one word: purposes, as in 'the means' justified by them, and finishes, which are conclusive.",
+     "definitionFit": "They are purposes or goals, and also the points at which things finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Conclusive"
+    }
+   }
   },
   {
    "number": 16,
@@ -236,7 +821,42 @@
     "text": "Went wild in the pond, it did!",
     "enumeration": "4"
    },
-   "solution": "NEWT"
+   "solution": "NEWT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went wild in the pond, it did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 5,
+       "note": "wild means out of control, so the letters run loose into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Went",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some creature ran riot in the water.",
+     "walkthrough": "The whole clue describes the animal, while its first two words alone supply the letters and the instruction.",
+     "definitionFit": "The small amphibian lives wild in ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Went"
+    }
+   }
   },
   {
    "number": 17,
@@ -250,7 +870,42 @@
     "text": "Take the chair-if there is no piano, then take the whole house!",
     "enumeration": "7"
    },
-   "solution": "PRESIDE"
+   "solution": "PRESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take the chair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piano",
+       "at": 30,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "take the whole house",
+       "at": 42,
+       "gives": "RESIDE",
+       "note": "to occupy a house is to live there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A removal man may grab a seat, or the entire contents, if he finds no keyboard.",
+     "walkthrough": "'If there is no piano' tells you what happens when P is missing: what is left means to live in the house. 'Take the chair' is what a chairman does.",
+     "definitionFit": "To take the chair is to be in charge of a meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chair"
+    }
+   }
   },
   {
    "number": 18,
@@ -270,7 +925,31 @@
      }
     ]
    },
-   "solution": "ROCKSALT"
+   "solution": "ROCKSALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mine produces it",
+      "at": 0,
+      "meaning": "a mineral dug from underground, used on food and icy roads"
+     },
+     {
+      "text": "a way to send a sailor off",
+      "at": 21,
+      "meaning": "send off means send to sleep: lull him as you would a baby in a cradle, 'salt' being slang for a sailor"
+     }
+    ],
+    "explanation": {
+     "surface": "My own method provides the means of dispatching a seaman.",
+     "walkthrough": "'Mine' is the pit, not 'belonging to me'. 'Send off' here means send to sleep, and a sailor is an old 'salt'.",
+     "definitionFit": "The first is a mineral dug from mines; the second is an instruction to lull a seaman to sleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mine"
+    }
+   }
   },
   {
    "number": 19,
@@ -284,7 +963,41 @@
     "text": "Diminutive pair avoid an introduction",
     "enumeration": "7"
    },
-   "solution": "PRELUDE"
+   "solution": "PRELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an introduction",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diminutive pair",
+       "at": 0,
+       "gives": "PR",
+       "note": "PR is the abbreviation for pair, diminutive here meaning shortened"
+      },
+      {
+       "words": "avoid",
+       "at": 16,
+       "gives": "ELUDE",
+       "note": "to elude is to avoid or escape from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two very small people take care not to be introduced to anyone.",
+     "walkthrough": "'Diminutive' describes the word 'pair', cut short, and not the size of two people.",
+     "definitionFit": "An opening piece of music or an event leading up to another serves as an introduction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diminutive"
+    }
+   }
   },
   {
    "number": 20,
@@ -297,6 +1010,40 @@
    "clue": {
     "text": "A horde is upsetting part of Africa",
     "enumeration": "8"
+   },
+   "solution": "RHODESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Africa",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsetting",
+       "at": 11,
+       "note": "upsetting means disturbing, so the letters are thrown out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A horde is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invading mob is causing trouble in some African region.",
+     "walkthrough": "The puzzle appeared in 1963, when the name was on the map; the southern territory is now Zimbabwe and the northern one Zambia.",
+     "definitionFit": "It was the colonial name for a territory in southern Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsetting"
+    }
    }
   },
   {
@@ -311,7 +1058,42 @@
     "text": "Mode of writing that requires extended fingers, maybe",
     "enumeration": "8"
    },
-   "solution": "LONGHAND"
+   "solution": "LONGHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mode of writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "extended",
+       "at": 30,
+       "gives": "LONG",
+       "note": "something extended is long, stretched beyond the usual"
+      },
+      {
+       "words": "fingers, maybe",
+       "at": 39,
+       "gives": "HAND",
+       "note": "fingers are part of the hand, and 'maybe' marks the loose match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A style of penmanship may call for stretched-out digits.",
+     "walkthrough": "'That requires' only joins the definition to its pieces. The comma before 'maybe' is no break: the word softens 'fingers'.",
+     "definitionFit": "Ordinary handwriting with the words in full, unlike the abbreviated kind secretaries learn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "extended"
+    }
+   }
   },
   {
    "number": 22,
@@ -325,7 +1107,30 @@
     "text": "Wake on the East coast",
     "enumeration": "4"
    },
-   "solution": "WASM"
+   "solution": "WASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wake",
+      "at": 0,
+      "meaning": "the disturbed water left behind a moving ship"
+     },
+     {
+      "text": "on the East coast",
+      "at": 5,
+      "meaning": "a large shallow bay between Norfolk and Lincolnshire, on the east side of England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stirs from sleep in a seaside town.",
+     "walkthrough": "'Wake' is a noun here, the trail behind a ship. The other half is a bay on England's east coast, always named with 'the'.",
+     "definitionFit": "One is the churned water behind a vessel; the other is the bay between Norfolk and Lincolnshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wake"
+    }
+   }
   },
   {
    "number": 23,
@@ -338,6 +1143,31 @@
    "clue": {
     "text": "Windy old Greek colonist?",
     "enumeration": "7"
+   },
+   "solution": "AEOLIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Windy",
+      "at": 0,
+      "meaning": "relating to the wind, from the Greek god who ruled it"
+     },
+     {
+      "text": "old Greek colonist",
+      "at": 6,
+      "meaning": "a member of an ancient Greek people who settled on the coast of Asia Minor"
+     }
+    ],
+    "explanation": {
+     "surface": "An elderly settler from Greece suffers from flatulence.",
+     "walkthrough": "The wind sense comes from Aeolus, Greek god of the winds, whose name is also given to a harp played by the breeze.",
+     "definitionFit": "One sense means produced by the wind; the other is an ancient Greek whose people settled in Asia Minor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Windy"
+    }
    }
   },
   {
@@ -351,6 +1181,41 @@
    "clue": {
     "text": "An airman in holy orders to be precise",
     "enumeration": "8"
+   },
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precise",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An airman",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in the Royal Air Force"
+      },
+      {
+       "words": "in holy orders",
+       "at": 10,
+       "gives": "CURATE",
+       "note": "a curate is a member of the clergy, an assistant to a parish priest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flyer has, strictly speaking, become a clergyman.",
+     "walkthrough": "'To be precise' reads as an aside meaning 'strictly speaking', but its last word is the definition.",
+     "definitionFit": "Something exactly right in every detail is precise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "precise"
+    }
    }
   },
   {
@@ -365,7 +1230,41 @@
     "text": "Any use being troubled?",
     "enumeration": "6"
    },
-   "solution": "UNEASY"
+   "solution": "UNEASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any use being troubled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being troubled",
+       "at": 8,
+       "note": "being troubled means being disturbed, so the letters are stirred into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any use",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks whether there is any point in worrying.",
+     "walkthrough": "'Being troubled' instructs you to disturb the letters, and the whole question also describes the anxious state, so nothing is left over.",
+     "definitionFit": "A person who is troubled feels anxious and cannot settle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "troubled"
+    }
+   }
   },
   {
    "number": 26,
@@ -379,7 +1278,35 @@
     "text": "In which one may find hives of industry",
     "enumeration": "6"
    },
-   "solution": "APIARY"
+   "solution": "APIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which one may find hives of industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which one may find hives of industry",
+       "at": 0,
+       "note": "a hive of industry is usually a busy workplace; here the hives are real ones, with insects at work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is a district full of busy factories.",
+     "walkthrough": "'Hive of industry' is a stock phrase for any busy place; take 'hives' literally.",
+     "definitionFit": "It is a place where bees are kept, and they are proverbially busy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hives"
+    }
+   }
   },
   {
    "number": 27,
@@ -393,7 +1320,60 @@
     "text": "Elaborate mineral turning brown inside",
     "enumeration": "6"
    },
-   "solution": "ORNATE"
+   "solution": "ORNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elaborate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 32,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mineral",
+       "at": 10,
+       "gives": "ORE",
+       "note": "ore is mineral-bearing rock from which metal is extracted"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 18,
+         "note": "turning means going round to face the other way, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brown",
+         "at": 26,
+         "gives": "TAN",
+         "note": "tan is a light brown colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complex crystal is discolouring at its core.",
+     "walkthrough": "'Turning brown' looks like a change of colour, but each word does its own job.",
+     "definitionFit": "Something richly decorated is elaborate in style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 28,
@@ -406,6 +1386,31 @@
    "clue": {
     "text": "Mavis with a sore throat!",
     "enumeration": "6"
+   },
+   "solution": "THRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mavis",
+      "at": 0,
+      "meaning": "an old and poetic name for a common songbird"
+     },
+     {
+      "text": "a sore throat",
+      "at": 11,
+      "meaning": "a fungal infection that makes the mouth and throat sore"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman called Mavis has a cold coming on.",
+     "walkthrough": "Mavis is not a woman here: the word is an old name for a songbird.",
+     "definitionFit": "One is the speckled songbird; the other is an infection of the mouth and throat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mavis"
+    }
    }
   },
   {
@@ -420,7 +1425,35 @@
     "text": "It could be just as particular without a head",
     "enumeration": "8"
    },
-   "solution": "ESPECIAL"
+   "solution": "ESPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be just as particular without a head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could be just as particular without a head",
+       "at": 0,
+       "note": "'it' is the word itself: take off its head, the first letter, and what is left still means particular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fussy creature would be no less choosy after being beheaded.",
+     "walkthrough": "The 'head' is a first letter. With or without it, the word means 'particular'.",
+     "definitionFit": "It means particular or exceptional, and beheaded it leaves another word with the same sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 30,
@@ -434,7 +1467,57 @@
     "text": "Urge out of or into high tension",
     "enumeration": "6"
    },
-   "solution": "EXHORT"
+   "solution": "EXHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out of",
+       "at": 5,
+       "gives": "EX",
+       "note": "ex is Latin for out of, also used in commerce, as in goods sold ex warehouse"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 15,
+         "note": "into says that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "high tension",
+         "at": 20,
+         "gives": "HT",
+         "note": "HT is the electrical abbreviation for high tension, meaning high voltage"
+        },
+        {
+         "words": "or",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong impulse arises from stress, or leads to it.",
+     "walkthrough": "'Out of or into' reads as a pair of alternatives, but all three parts work separately, and 'or' supplies its own letters.",
+     "definitionFit": "To urge someone strongly is to press them earnestly to act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 31,
@@ -448,7 +1531,49 @@
     "text": "A hundred in front of the one behind? Not so far!",
     "enumeration": "6"
    },
-   "solution": "CLOSER"
+   "solution": "CLOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so far",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 10,
+       "note": "in front of says that one piece stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "the one behind",
+       "at": 22,
+       "gives": "LOSER",
+       "note": "whoever is behind at the finish has lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks a runner leads the last man by a hundred yards, but is told it is less.",
+     "walkthrough": "'Not so far!' sounds like a protest at the distance claimed, but it is the definition.",
+     "definitionFit": "Something at a shorter distance is nearer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "far"
+    }
+   }
   },
   {
    "number": 32,
@@ -461,6 +1586,35 @@
    "clue": {
     "text": "Foreign psychologist?",
     "enumeration": "8"
+   },
+   "solution": "ALIENIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign psychologist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foreign psychologist",
+       "at": 0,
+       "note": "an old word for a doctor of the mind, which happens to open with a word for a foreigner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specialist in the mind comes from abroad.",
+     "walkthrough": "'Foreign' is a nudge at the first five letters, which mean a foreigner. The last three have no clue words of their own.",
+     "definitionFit": "It is an old term for a doctor who treats mental illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Foreign"
+    }
    }
   }
  ]
