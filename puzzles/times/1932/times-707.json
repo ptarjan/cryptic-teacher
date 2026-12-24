@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -465,9 +466,9 @@
    },
    "solution": "MANDOLINE",
    "annotationWithheld": {
-    "why": "Held as 'One may see this instrument when painted.': MANDOLINE is an instrument, but nothing found explains 'One may see ... when painted' as wordplay or as a pun; possibly misread from the print.",
+    "why": "Held as 'One may see this instrument when painted.': MANDOLINE is an instrument, but nothing found explains 'One may see' or 'when painted' as wordplay or as a pun, and no scan exists to test for a misprint.",
     "clue": "One may see this instrument when painted.",
-    "recheck": "the page scan is now shown"
+    "answer": "MANDOLINE"
    }
   },
   {
@@ -755,10 +756,33 @@
     "countFrom": "grid"
    },
    "solution": "ATHLONE",
-   "annotationWithheld": {
-    "why": "Held as 'An hotel in the Irish Free State.': AN HOTEL is an anagram of ATHLONE, but no word signals the anagram; a printed '(anag.)' has probably been lost.",
-    "clue": "An hotel in the Irish Free State.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Irish Free State",
+      "at": 9,
+      "note": "a place described by where it lies; the Free State was the name of independent Ireland from 1922 to 1937"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "An hotel",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's lodging is to be found somewhere in Ireland.",
+     "walkthrough": "'An hotel' was normal usage at the time, and the N is needed. The definition gives only the location, so the crossings must help.",
+     "definitionFit": "It is a town on the River Shannon, near the centre of Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hotel"
+    }
    }
   },
   {
@@ -774,7 +798,64 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ASSISTANT"
+   "solution": "ASSISTANT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 25,
+       "note": "between says that something stands in the middle, with a neighbour on each side"
+      },
+      {
+       "text": "and",
+       "at": 45,
+       "note": "and joins on the last neighbour, completing the row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a blockhead",
+       "at": 33,
+       "gives": "ASS",
+       "note": "a blockhead is a fool, as is this animal in everyday insult"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in obvious confusion",
+         "at": 4,
+         "note": "things in confusion are out of their proper order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sit",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a busybody",
+       "at": 49,
+       "gives": "ANT",
+       "note": "read literally as a busy creature: this insect is a byword for industry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take a muddled seat between a fool and a meddler.",
+     "walkthrough": "No word of the clue defines the answer; the wordplay is all there is. 'Busybody' is not a meddler but a body that is busy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "busybody"
+    }
+   }
   },
   {
    "number": 17,
@@ -891,9 +972,9 @@
    },
    "solution": "SEALION",
    "annotationWithheld": {
-    "why": "Held as 'Suitable mascot for': the clue is cut short after 'for', so whoever the mascot suits is missing.",
+    "why": "Held as 'Suitable mascot for': the clue is cut short after 'for', so whoever the mascot suits is missing, and no scan exists to read it from.",
     "clue": "Suitable mascot for",
-    "recheck": "the page scan is now shown"
+    "answer": "SEALION"
    }
   },
   {

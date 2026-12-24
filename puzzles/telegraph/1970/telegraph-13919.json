@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -367,10 +368,40 @@
     "enumeration": "4"
    },
    "solution": "BRED",
-   "annotationWithheld": {
-    "why": "Clue 'Raised a retired king': the only parse is R (king) in BED, where 'retired' would both give BED and signal the insertion (in bed); no other word is an indicator.",
-    "clue": "Raised a retired king",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 9,
+       "gives": "BED",
+       "note": "retired means in a BED, having turned in for the night, so this word holds what comes next"
+      },
+      {
+       "words": "king",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody brought up a monarch who had given up the throne.",
+     "walkthrough": "'Retired' suggests a king who has abdicated or stopped work, but he has only gone to sleep for the night.",
+     "definitionFit": "Animals or children that have been reared have been brought up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

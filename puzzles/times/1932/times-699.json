@@ -66,7 +66,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1182,11 +1183,33 @@
     "countFrom": "grid"
    },
    "solution": "REAGENT",
-   "annotationWithheld": {
-    "why": "'Get near for a chemical test.': GET NEAR is an anagram of the answer and 'for a chemical test' defines it, but the clue prints no anagram indicator",
-    "clue": "Get near for a chemical test:",
-    "answer": "REAGENT",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a chemical test",
+      "at": 9,
+      "note": "a description by purpose, standing for the substance used"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Get near",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to come up close to watch an experiment.",
+     "walkthrough": "'Get near' sounds like an instruction to a laboratory pupil, but it is only a supply of letters.",
+     "definitionFit": "It is a substance added to a sample to cause a reaction and so detect or measure something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near"
+    }
    }
   },
   {
