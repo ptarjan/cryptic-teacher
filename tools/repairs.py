@@ -18,10 +18,20 @@ of them answer which rule, and is the only place a caller gets fixers from:
 A new mechanical fixer is one entry here: a RULES entry runs on every fresh annotation
 with no other edit. Each driver declines a repair that raises wordplay.WordplayError
 (a fix that breaks its own tree); any other exception is a bug and surfaces.
+
+  MENDERS        the mends of a whole annotation (notes, flags, offsets), not of one tree node.
+                 annotate_check runs each on fresh annotations, and
+
+                     python3 tools/repairs.py NAME [--write] [--report FILE] [ID|PATH ...]
+
+                 sweeps it over the stored corpus (a dry run without --write).
 """
 import copy
+import importlib
 import re
+import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable, Optional
 
 import clue_shapes as cs
@@ -682,3 +692,131 @@ def mend_wp(a, clue, answer, only=None):
     if isinstance(a, dict) and (only is None or IN_NOTE in only) and _in_notes(a, clue):
         done.append(IN_NOTE)
     return done
+
+
+# ---------- annotation menders ----------
+
+@dataclass(frozen=True)
+class Mender:
+    """One annotation mender. Its module holds only what it detects and changes:
+
+      stored(puzzle, path) -> (done, left[, after_write])   mend a puzzle's stored annotations in place;
+                                                            `after_write` is called once the file is written
+      fresh(a, entry, entries, puzzle) -> bool              mend one clue `a` of a run's _ann file in place
+                                                            (`entry` None: a key naming no clue)
+
+    The walk, dry run, write and report are sweep()'s, and annotate_check's fresh_mends()/applied_mends()."""
+    name: str          # the sweep's argument
+    stage: str         # where annotate_check runs it (STAGES)
+    module: str        # imported when it runs: the menders import modules that import this one
+    said: str          # annotate_check's line on what it changed
+    left_said: str = ""    # "applied" stage: the line over what it left
+    issue: str = ""        # "applied" stage: what keeps the check open while something is left ({} clues)
+    stored: str = "stored"
+    fresh: str = "fresh"
+    ids: str = ""          # the function giving the puzzles a bare sweep walks ("": every one)
+
+
+#: annotate_check's places for a mender, in the order it reaches them: three in its mends of the _ann file
+#: (`fresh`), then the puzzle file as applied (`stored`).
+STAGES = ("blocks", "signals", "labels", "applied")
+
+# In the order annotate_check runs them.
+MENDERS = (
+    Mender("cryptic_definition", "blocks", "mend_cryptic_definition",
+           "cryptic definition blocks that gave letters or named the answer, mended"),
+    Mender("cryptic_definition_notes", "blocks", "mend_cryptic_definition",
+           "cryptic definition notes holding the answer's letters inside a longer word, blanked to ...",
+           stored="stored_notes", fresh="fresh_notes"),
+    Mender("bare_signal", "signals", "mend_bare_signal",
+           "link words filed as anagram indicators, the anagram filed unsignalled with the standard note",
+           ids="queued"),
+    Mender("fit_labels", "labels", "mend_fit_labels", "definitionFit relation labels dropped"),
+    Mender("crossref_words", "applied", "mend_crossref_words",
+           "blocks with no clue words that stand for a cross-reference number, given it as their `words`",
+           left_said="blocks with no clue words, and the clue's bare numbers do not pair with them one to one "
+                     "(give each such block its number as `words`, with its `at`)"),
+    Mender("stale_offsets", "applied", "repairs",
+           "definition `at` offsets that did not point at their text, set to the one place it occurs",
+           left_said="definition `at` offsets that do not point at their text, and the text does not occur "
+                     "exactly once, so none is chosen (set `at` to the right offset)",
+           issue="{} definition offset(s) not at their text", stored="stale_offsets"),
+)
+
+
+def stale_offsets(puzzle, path):
+    """The "stale_offsets" mender (definitions.mend_stale_offsets)."""
+    import definitions
+    return definitions.mend_stale_offsets(puzzle)
+
+
+def mender_fn(mender, half):
+    """The function `mender` names as `half` ("stored", "fresh", "ids")."""
+    return getattr(importlib.import_module(mender.module), getattr(mender, half))
+
+
+def load_menders():
+    """Import every mender's module now (tools/check_chain.py loads what it will run before it forks)."""
+    for m in MENDERS:
+        importlib.import_module(m.module)
+
+
+def sweep(mender, targets=(), write=False):
+    """`mender`'s stored half over the puzzles `targets` (ids or files; none named: those its `ids` gives, else every
+    published file), written only when `write`. mend_common's report: {path: {"done": {entry id: {"old", "new"}},
+    "left": [why]}}."""
+    import fetch_puzzle
+    import mend_common
+    import puzzle_paths
+    from groups import entry_id
+    stored = mender_fn(mender, "stored")
+
+    def mend_file(path):
+        path = Path(path)
+        puzzle = fetch_puzzle.read_puzzle_file(path)
+        before = copy.deepcopy(puzzle.get("entries") or [])
+        _, left, *after_write = stored(puzzle, path)
+        done = {entry_id(e): {"old": old, "new": e} for old, e in zip(before, puzzle.get("entries") or []) if old != e}
+        if write and done:
+            mend_common.save(path, puzzle)
+            for settle in after_write:
+                settle()
+        return done, left
+
+    with puzzle_paths.listed_once():
+        if targets:
+            paths = [fetch_puzzle.resolve_puzzle(t) for t in targets]
+        elif mender.ids:
+            paths = [p for p in map(puzzle_paths.find_listed, mender_fn(mender, "ids")()) if p]
+        else:
+            paths = puzzle_paths.puzzle_files()
+        return mend_common.mend_paths(map(str, paths), mend_file)
+
+
+def main(argv):
+    import argparse
+    import mend_common
+    ap = argparse.ArgumentParser(description="Sweep one annotation mender over stored puzzles; a dry run without "
+                                             "--write.")
+    ap.add_argument("name", choices=[m.name for m in MENDERS])
+    ap.add_argument("targets", nargs="*", help="puzzle ids or files (default: every puzzle the mender walks)")
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--report", help="write {path: {done: {entry: {old, new}}, left: [why]}} here")
+    args = ap.parse_intermixed_args(argv)
+    report = sweep(next(m for m in MENDERS if m.name == args.name), args.targets, args.write)
+    if args.report:
+        mend_common.write_report(args.report, report)
+    verb = "mended" if args.write else "mendable"
+    for path, r in report.items():
+        if r["done"]:
+            print(Path(path).stem, ", ".join(r["done"]), verb)
+        for line in r["left"]:
+            print("LEFT", Path(path).stem, line)
+    clues = sum(len(r["done"]) for r in report.values())
+    print(f"{clues} clues in {sum(bool(r['done']) for r in report.values())} puzzles {verb}; "
+          f"{sum(len(r['left']) for r in report.values())} left")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

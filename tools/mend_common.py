@@ -1,6 +1,7 @@
-"""What the clue menders (mend_garbled_clues, mend_relaid_clues, mend_run_on_clues, mend_label_words) do with a mend once made: write
-the puzzle, queue the hints the new words leave behind, run the deploy's drift step on them, and report. A label cut (mend_label_words)
-is written only: every write of a puzzle makes it, and validate_committed reads the cut clue as the same clue.
+"""What the menders (mend_garbled_clues, mend_relaid_clues, mend_run_on_clues, mend_label_words, and the annotation
+menders of tools/repairs.py MENDERS) share: write the puzzle, queue the hints new clue words leave behind, run the deploy's
+drift step on them, report, and read a run's clue as the checks do. A label cut (mend_label_words) is written only: every
+write of a puzzle makes it, and validate_committed reads the cut clue as the same clue.
 
 A report is {puzzle path: {"done": {light: mend}, <refused key>: {light: why}}}.
 """
@@ -14,6 +15,18 @@ def save(path, puzzle):
     import json_merge
     json_merge.save_puzzle(path, puzzle)
     fetch_puzzle.write_shim(path, puzzle)
+
+
+def seen_as(a, entry, entries):
+    """The model-shape clue `a` as the checks read it: translated
+    (apply_annotations.normalize) and viewed (annotation.view)."""
+    import annotation
+    from apply_annotations import normalize
+    stored = normalize(a, entry, entries)
+    entry = annotation.as_read(entry, {"entries": entries}, stored)
+    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource", "definitionSource") if k in stored
+                          and not (k != "alteration" and annotation.whole_source(stored))}}
+    return annotation.view(stored, here, {"entries": entries})
 
 
 def mend_paths(paths, mend_file):

@@ -99,12 +99,11 @@ import fetch_puzzle
 import clue_types
 import definitions
 import groups
-import mend_cryptic_definition
-import mend_bare_signal
-import mend_crossref_words
 import mend_misprinted_clue
 import mend_run_on_clues
 import repairs
+repairs.load_menders()  # tools/check_chain.py loads this module, and what it will run, before it forks
+from mend_common import seen_as
 import provenance
 import puzzle_schema
 import shape_queue
@@ -114,7 +113,6 @@ import style_profile
 import validate_annotations
 import web_clue_proof
 import validate_committed
-import validate_definition
 import validate_features
 from validate_walkthrough import walkthrough_hedges
 import wordplay
@@ -1343,27 +1341,45 @@ def take_into_scope(path, puzzle, ann, corrected):
         apply_annotations.view_path(path).write_text(json.dumps(view, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def mend_stale_definition_offsets(path):
-    """([mended], [refused]) stale definition offsets in the puzzle file at `path`:
-    definitions.mend_stale_offsets, with the file rewritten when any was mended.
-    The nightly smoke test fails a clue whose `at` points elsewhere; this fails it
-    at the check."""
-    puzzle = read_puzzle_file(path)
-    mended, refused = definitions.mend_stale_offsets(puzzle)
-    if mended:
-        fetch_puzzle.write_puzzle_file(path, puzzle)
-    return mended, refused
+def fresh_mends(stage, path, pending):
+    """Run each repairs.MENDERS of `stage` on the clues of the _ann file, saying what each changed."""
+    for m in repairs.MENDERS:
+        if m.stage != stage:
+            continue
+        try:
+            ann = json.loads(pending.read_text(encoding="utf-8"))
+            puzzle = corrected_puzzle(path, ann)
+            entries = puzzle["entries"]
+        except (ValueError, OSError, KeyError):
+            continue
+        by_id = read_by_id(entries, ann)
+        fresh = repairs.mender_fn(m, "fresh")
+        changed = [eid for eid, a in (ann.items() if isinstance(ann, dict) else ())
+                   if fresh(a, by_id.get(eid), entries, puzzle)]
+        if changed:
+            write_pending(pending, ann)
+            print(f"{m.said} in {pending.name}: {', '.join(changed)}\n")
 
 
-def quote_crossref_words(path):
-    """([mended], [ambiguous]) words-less `gives` blocks of the puzzle file at `path` that stand for a
-    cross-reference number of the clue ("about 6": the OO of 6 down): `words` and `at` set to the number
-    (mend_crossref_words), with the file rewritten when any was mended. Several candidates are listed, not chosen."""
-    puzzle = read_puzzle_file(path)
-    done, left = mend_crossref_words.mend_puzzle(puzzle)
-    if done:
-        fetch_puzzle.write_puzzle_file(path, puzzle)
-    return done, left
+def applied_mends(path, shown):
+    """Run each repairs.MENDERS of the "applied" stage on the puzzle file at `path`, rewritten when one mended it,
+    saying what each changed and left; the issues that keep the check open."""
+    issues = []
+    for m in repairs.MENDERS:
+        if m.stage != "applied":
+            continue
+        puzzle = read_puzzle_file(path)
+        done, left = repairs.mender_fn(m, "stored")(puzzle, path)
+        if done:
+            fetch_puzzle.write_puzzle_file(path, puzzle)
+            print(f"\n{m.said} in {shown}: {', '.join(done)}")
+        if left:
+            print(f"\n{m.left_said}:")
+            for line in left:
+                print(f"  {line}")
+            if m.issue:
+                issues.append(m.issue.format(len(left)))
+    return issues
 
 
 def cut_run_on_clues(path):
@@ -1575,16 +1591,6 @@ def respell_answers(pending):
     return changed
 
 
-def seen_as(a, entry, entries):
-    """The model-shape clue `a` as the checks read it: translated
-    (apply_annotations.normalize) and viewed (annotation.view)."""
-    stored = normalize(a, entry, entries)
-    entry = annotation.as_read(entry, {"entries": entries}, stored)
-    here = {**entry, **{k: stored[k] for k in ("alteration", "wordplaySource", "definitionSource") if k in stored
-                          and not (k != "alteration" and annotation.whole_source(stored))}}
-    return annotation.view(stored, here, {"entries": entries})
-
-
 def drop_derived_keys(pending):
     """Remove the keys view() derives (`assembly`, `type`, `blocks`, `indicators`,
     `linkWords`, and `definitions` beside a `def`) from each clue written in the
@@ -1713,60 +1719,6 @@ def mend_model_shapes(path, pending):
     return changed
 
 
-def mend_cryptic_definitions(path, pending):
-    """Drop `gives` from, and strip bare "= ANSWER" notes out of, the blocks of each
-    pure cryptic definition written in the stored shape (mend_cryptic_definition);
-    the entry ids changed. check_cryptic_definition_blocks sends these back at a turn each."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    solutions = {entry_id(e): e.get("solution") for e in entries}
-    changed = [eid for eid, a in (ann.items() if isinstance(ann, dict) else ())
-               if mend_cryptic_definition.mend(a, solutions.get(eid))]
-    if changed:
-        write_pending(pending, ann)
-    return changed
-
-
-def mend_cryptic_definition_notes(path, pending):
-    """Blank, in each pure cryptic definition written in the model's shape (`wp` is `cd(...)`),
-    the note words that hold the answer's letters (mend_cryptic_definition.blank_note_words);
-    the entry ids changed. check_cryptic_definition_blocks reads letters, so "Lancelot" in a
-    note for LANCE sends the run back at a turn each (28 of 51 sessions it failed, 11-12/13).
-    A clue that hides its own answer is left: that one is retyped as a hidden word."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (annotation.is_model(a) and isinstance(a.get("notes"), dict) and eid in by_id
-                and str(a.get("wp") or "").lstrip().startswith("cd(")):
-            continue
-        try:
-            seen = seen_as(a, by_id[eid], entries)
-        except (ValueError, KeyError, TypeError):
-            continue
-        if seen.get("type") != ["cryptic_definition"]:
-            continue
-        ans = seen.get("answer")
-        if mend_cryptic_definition._bare(ans) in mend_cryptic_definition._bare(
-                " / ".join(definitions.texts(seen))):
-            continue
-        for key, note in list(a["notes"].items()):
-            new = mend_cryptic_definition.blank_note_words(note, ans, before=key)
-            if new:
-                a["notes"][key] = new
-                changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return sorted(set(changed), key=changed.index)
-
-
 def mend_jokingly(path, pending):
     """Drop the word "jokingly" from each walkthrough written in the model's shape that uses it in
     its own voice; the entry ids changed. It is pure filler ("the pawnbroker is jokingly called
@@ -1852,24 +1804,6 @@ def mend_assembly_walkthroughs(path, pending):
         if new:
             a["walkthrough"] = new
             changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
-
-
-def mend_bare_signals(path, pending):
-    """Free, in each clue written in the model's shape, a link word filed as the anagram indicator where the
-    anagram may go unsignalled and the clue reads one way (mend_bare_signal.mend_model): the bare anagram
-    with the standard note; the entry ids changed. Any other is left to the check's refusal."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = corrected_puzzle(path, ann)
-        entries = puzzle["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    by_id = read_by_id(entries, ann)
-    changed = [eid for eid, a in (ann.items() if isinstance(ann, dict) else ())
-               if eid in by_id and mend_bare_signal.mend_model(a, by_id[eid], entries, puzzle)]
     if changed:
         write_pending(pending, ann)
     return changed
@@ -2088,35 +2022,6 @@ def mend_refused_flag(path, pending):
             write_pending(pending, ann)
         else:
             changed.append(eid)
-    return changed
-
-
-def mend_fit_labels(path, pending):
-    """Drop the relation label ("A plain synonym:", "Example:") a clue's definitionFit opens with,
-    where what is left still passes check_definition_fit; the entry ids changed. Noise for the
-    solver, and the prompt no longer asks for it (validate_definition.DEFINITION_FIT_HOW)."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (isinstance(a, dict) and eid in by_id):
-            continue
-        holder = a if isinstance(a.get("definitionFit"), str) else (a.get("explanation") or {})
-        if not (isinstance(holder, dict) and validate_definition.fit_label_dropped(holder.get("definitionFit"))):
-            continue
-        try:
-            seen = seen_as(a, by_id[eid], entries)
-        except (ValueError, KeyError, TypeError, AttributeError):
-            continue
-        if validate_definition.drop_fit_label(eid, seen):
-            holder["definitionFit"] = seen["explanation"]["definitionFit"]
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
     return changed
 
 
@@ -2722,14 +2627,7 @@ def check(argv):
         if prc:
             print(f"a `phrase` reading cut where the enumeration cuts, written as the double definition "
                   f"it is (two `def`s with the notes given, no `wp`) in {pending.name}: {', '.join(prc)}\n")
-        cdm = mend_cryptic_definitions(path, pending)
-        if cdm:
-            print(f"cryptic definition blocks that gave letters or named the answer, mended "
-                  f"in {pending.name}: {', '.join(cdm)}\n")
-        cdn = mend_cryptic_definition_notes(path, pending)
-        if cdn:
-            print(f"cryptic definition notes holding the answer's letters inside a longer "
-                  f"word, blanked to ... in {pending.name}: {', '.join(cdn)}\n")
+        fresh_mends("blocks", path, pending)
         jk = mend_jokingly(path, pending)
         if jk:
             print(f"walkthroughs using the hedge 'jokingly', the word dropped in {pending.name}: "
@@ -2745,11 +2643,8 @@ def check(argv):
         if asm:
             print(f"walkthrough clauses that only placed the blocks' pieces (the app draws them), "
                   f"dropped in {pending.name}: {', '.join(asm)}\n")
-        bare = mend_bare_signals(path, pending)
-        if bare:
-            print(f"link words filed as anagram indicators, the anagram filed unsignalled with the standard "
-                  f"note in {pending.name}: {', '.join(bare)}\n")
-        thin = mend_thin_definition_notes(path, pending)
+        fresh_mends("signals", path, pending)
+        thin =mend_thin_definition_notes(path, pending)
         if thin:
             print(f"definition notes too thin to say anything, dropped in {pending.name}: "
                   f"{', '.join(thin)}\n")
@@ -2769,9 +2664,7 @@ def check(argv):
         if rf:
             print(f"clues with a `def` and a flag this source's style profile refuses, the flag "
                   f"dropped in {pending.name}: {', '.join(rf)}\n")
-        fl = mend_fit_labels(path, pending)
-        if fl:
-            print(f"definitionFit relation labels dropped in {pending.name}: {', '.join(fl)}\n")
+        fresh_mends("labels", path, pending)
         flipped = fix_directions(path, pending)
         if flipped:
             print(f"keys naming no clue of this puzzle, mended in {pending.name}: "
@@ -2822,26 +2715,7 @@ def check(argv):
         print(f"no {pending.name}, so nothing to apply — checking "
               f"{shown} as it stands")
 
-    quoted, unsure = quote_crossref_words(path)
-    if quoted:
-        print(f"\nblocks with no clue words that stand for a cross-reference number, given it as their "
-              f"`words` in {shown}: {', '.join(quoted)}")
-    if unsure:
-        print("\nblocks with no clue words, and the clue's bare numbers do not pair with them one to one "
-              "(give each such block its number as `words`, with its `at`):")
-        for line in unsure:
-            print(f"  {line}")
-
-    stale, stuck = mend_stale_definition_offsets(path)
-    if stale:
-        print(f"\ndefinition `at` offsets that did not point at their text, set to the one "
-              f"place it occurs in {shown}: {', '.join(stale)}")
-    if stuck:
-        print("\ndefinition `at` offsets that do not point at their text, and the text does "
-              "not occur exactly once, so none is chosen (set `at` to the right offset):")
-        for line in stuck:
-            print(f"  {line}")
-        issues.append(f"{len(stuck)} definition offset(s) not at their text")
+    issues += applied_mends(path, shown)
 
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

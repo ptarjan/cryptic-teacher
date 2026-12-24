@@ -11,7 +11,10 @@ into a sentence) is the model's to retype or reword.
 The check reads letters, not words, so a note that merely carries the answer inside a longer
 word ("Lancelot" for LANCE, "typewriter" for TYPE, "distilling" for STILL) fails it as much as
 one that names it ("an ell" for ELLA too: the words either side of a join are blanked). `blank_note_words` writes "..." over each such word, the corpus's way of
-quoting a phrase without its missing word."""
+quoting a phrase without its missing word.
+
+Registered in tools/repairs.py MENDERS as cryptic_definition and cryptic_definition_notes: annotate_check runs the
+`fresh` halves, `python3 tools/repairs.py <name>` the `stored` ones."""
 import re
 
 
@@ -94,3 +97,77 @@ def blank_note_words(note, answer, before=""):
     if len(_bare(new)) < 0.4 * len(_bare(note)) or sum(w != "..." for w in out) < 4:
         return None
     return new
+
+
+def fresh(a, entry, entries, puzzle):
+    """mend() for a clue of an _ann file written in the stored shape."""
+    return mend(a, (entry or {}).get("solution"))
+
+
+def _hides_answer(seen):
+    """Whether the definition of the viewed cryptic definition `seen` spells its answer: a clue that hides its own
+    answer is retyped as a hidden word, not blanked."""
+    import definitions
+    return _bare(seen.get("answer")) in _bare(" / ".join(definitions.texts(seen)))
+
+
+def fresh_notes(a, entry, entries, puzzle):
+    """blank_note_words over the notes of a model-shape `cd(...)` clue. check_cryptic_definition_blocks reads
+    letters, so "Lancelot" in a note for LANCE sends the run back at a turn each (28 of 51 sessions it failed,
+    11-12/13)."""
+    import annotation
+    from mend_common import seen_as
+    if not (entry is not None and annotation.is_model(a) and isinstance(a.get("notes"), dict)
+            and str(a.get("wp") or "").lstrip().startswith("cd(")):
+        return False
+    try:
+        seen = seen_as(a, entry, entries)
+    except (ValueError, KeyError, TypeError):
+        return False
+    if seen.get("type") != ["cryptic_definition"] or _hides_answer(seen):
+        return False
+    changed = False
+    for key, note in list(a["notes"].items()):
+        new = blank_note_words(note, seen.get("answer"), before=key)
+        if new:
+            a["notes"][key] = new
+            changed = True
+    return changed
+
+
+def _stored_definitions(puzzle):
+    """(entry id, the viewed annotation, leaf) of each stored tree that is a pure cryptic definition."""
+    import annotation
+    import wordplay
+    from groups import entry_id
+    for e in puzzle.get("entries") or []:
+        ann = e.get("annotation")
+        tree = ann.get("wordplay") if isinstance(ann, dict) else None
+        if not (isinstance(tree, dict) and tree.get("op") == "cryptic"):
+            continue
+        try:
+            seen = annotation.view(ann, e, puzzle)
+        except (wordplay.WordplayError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if seen.get("type") != ["cryptic_definition"]:
+            continue
+        for leaf in tree.get("parts") or []:
+            if isinstance(leaf, dict):
+                yield entry_id(e), seen, leaf
+
+
+def stored(puzzle, path):
+    """mend_block over the leaf of each stored cryptic definition."""
+    return [eid for eid, seen, leaf in _stored_definitions(puzzle) if mend_block(leaf, _bare(seen.get("answer")))], []
+
+
+def stored_notes(puzzle, path):
+    """blank_note_words over the leaf note of each stored cryptic definition."""
+    done = []
+    for eid, seen, leaf in _stored_definitions(puzzle):
+        if not _hides_answer(seen):
+            new = blank_note_words(leaf.get("note"), seen.get("answer"), before=leaf.get("words") or "")
+            if new:
+                leaf["note"] = new
+                done.append(eid)
+    return done, []

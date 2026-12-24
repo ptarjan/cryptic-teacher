@@ -306,7 +306,7 @@ Where a band allows the bare form, an anagram whose indicators are only link wor
 "as", "use"; validate_shape_ops.BARE_SIGNAL_WORDS) is refused: runs had named one to pass the old
 refusal. "make", "may be", "might", "into" and "used" are not refused. Stored cases wait in the
 redo list as `bareAnagramSignal`. Where the clue reads one way, code mends it (tools/mend_bare_signal.py,
-on fresh annotations too). A walkthrough sentence that only explains the word as the signal is replaced by one standard sentence, or dropped where the text already says the letters are rearranged; one that carries another fact is left to the model.
+on fresh annotations too; `python3 tools/repairs.py bare_signal` sweeps the queued ones). A walkthrough sentence that only explains the word as the signal is replaced by one standard sentence, or dropped where the text already says the letters are rearranged; one that carries another fact is left to the model.
 
 ## 3. Profile design
 

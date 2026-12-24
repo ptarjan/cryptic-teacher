@@ -3,7 +3,9 @@
 # clue, and refuses (naming the clue) when it occurs more than once.
 #
 #     python3 tests/test_stale_definition_offsets.py
+import contextlib
 import copy
+import io
 from unittest import mock
 
 import _path  # puts tools/ on sys.path
@@ -24,26 +26,27 @@ def puzzle(clue, text, at):
 
 
 def run(p):
-    written = []
+    written, out = [], io.StringIO()
     with mock.patch.object(C, "read_puzzle_file", return_value=p), \
-            mock.patch.object(C.fetch_puzzle, "write_puzzle_file", side_effect=lambda *a: written.append(a)):
-        out = C.mend_stale_definition_offsets("x")
-    return out, written
+            mock.patch.object(C.fetch_puzzle, "write_puzzle_file", side_effect=lambda *a: written.append(a)), \
+            contextlib.redirect_stdout(out):
+        issues = C.applied_mends("x", "x")
+    return issues, out.getvalue(), written
 
 
 p = puzzle("Cat in Kingston duty-free? (4)", "in Kingston duty-free?", 33)
-(mended, refused), written = run(p)
-check("once: mended", len(mended) == 1 and not refused and written)
+issues, said, written = run(p)
+check("once: mended", "set to the one place it occurs in x: 1-across" in said and not issues and written)
 check("once: at now points at the text", p["entries"][0]["annotation"]["definitions"][0]["at"] == 4)
 
 p = puzzle("Cat in Kingston duty-free? (4)", "in Kingston duty-free?", 4)
-(mended, refused), written = run(p)
-check("correct at: nothing done, nothing written", not mended and not refused and not written)
+issues, said, written = run(p)
+check("correct at: nothing done, nothing written", not said and not issues and not written)
 
 p = puzzle("Big cat and little cat (4)", "cat", 0)
 before = copy.deepcopy(p)
-(mended, refused), written = run(p)
-check("twice: refused, naming the clue", not mended and len(refused) == 1 and "1-across" in refused[0])
+issues, said, written = run(p)
+check("twice: refused, naming the clue", issues == ["1 definition offset(s) not at their text"] and "1-across" in said)
 check("twice: file untouched", p == before and not written)
 
 raise SystemExit(1 if fails else 0)

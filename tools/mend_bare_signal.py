@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """A link word filed as an anagram indicator (validate_shape_ops.bare_word_anagram_signals: "A dance
 from Burma", ana<from>(Burma)), where the profile lets the anagram go unsignalled: file the bare
 anagram with the standard note, and the freed word falls out as a link word.
@@ -12,18 +11,11 @@ Only the clue code can read one way is mended (refusal() says what is left to th
   * no note explains the freed words as the signal (prose_refusal()). A walkthrough or surface sentence
     that does is reworded where it says nothing else (reword()), else the clue is left.
 
-apply to a model-shape annotation (annotate_check) is mend_model(); to stored ones is main():
-
-    python3 tools/mend_bare_signal.py [--write] [--report FILE] ID...   # ids of queued puzzles
-    python3 tools/mend_bare_signal.py [--write] [--report FILE]         # every queued bareAnagramSignal row
+Registered in tools/repairs.py MENDERS as bare_signal: annotate_check runs fresh() (mend_model, on a model-shape
+annotation); `python3 tools/repairs.py bare_signal` runs stored() over the puzzles with a queued bareAnagramSignal row.
 """
 import copy
-import json
 import re
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import annotation
 import style_profile
@@ -470,23 +462,44 @@ def _only_bare_signal(reason):
     return bool(names) and set(names) == {RULE}
 
 
-def _sweep_puzzle(path, rows, allowed, write, report):
-    """Mend the queued clues `rows` ({clue key: row}) of the puzzle at `path`: each mend the validator passes
-    with its queue row gone. The ids mended."""
-    import fetch_puzzle
+def _queued_rows():
+    """{puzzle id: {clue key: row}} of the queue's rows for this finding."""
+    import shape_queue as Q
+    by_pid = {}
+    for r in Q.load_all():
+        pid, _, clue = r["id"].partition("#")
+        if RULE in str(r.get("reason")):
+            by_pid.setdefault(pid, {})[clue] = r
+    return by_pid
+
+
+def queued():
+    """The puzzles a sweep that names none walks."""
+    return sorted(_queued_rows())
+
+
+def fresh(a, entry, entries, puzzle):
+    """mend_model, for a clue of an _ann file."""
+    return entry is not None and mend_model(a, entry, entries, puzzle)
+
+
+def stored(puzzle, path):
+    """Mend the puzzle's queued clues, each mend the validator passes with its queue row gone: (ids mended, [left,
+    with why], the queue rows' removal once the file is written)."""
     import fix_shape_suspects
     import shape_queue as Q
-    puzzle = fetch_puzzle.read_puzzle_file(path)
-    pid = puzzle["id"]
+    rows = _queued_rows().get(puzzle["id"])
+    if not rows:
+        return [], []
     profile = style_profile.of(puzzle).level("anagram.unsignalled")
-    fixes = []
+    fixes, left = [], []
     for k, e in enumerate(puzzle["entries"]):
         row = rows.get(Q.clue_key(e))
         ann = e.get("annotation")
         if not row:
             continue
         if not ann:
-            report.append({"id": row["id"], "left": "no hint"})
+            left.append(f"{row['id']}: no hint")
             continue
         clue = e["clue"].get("text", "")
         if not _only_bare_signal(row.get("reason", "")):
@@ -499,11 +512,12 @@ def _sweep_puzzle(path, rows, allowed, write, report):
         else:
             why = refusal(ann, clue, e.get("solution") or "")
         if why:
-            report.append({"id": row["id"], "left": why})
+            left.append(f"{row['id']}: {why}")
             continue
         fixes.append((k, row, mend(ann, clue, e.get("solution") or "")))
     if not fixes:
-        return []
+        return [], left
+    allowed = V.load_backlog()
     base = fix_shape_suspects.puzzle_errors(puzzle, path, allowed)
 
     def judge(chosen):
@@ -535,55 +549,15 @@ def _sweep_puzzle(path, rows, allowed, write, report):
         for f in fixes:
             added, hidden = judge(kept + [f])
             if added or hidden:
-                report.append({"id": f[1]["id"], "left": "the validator refuses the mend", "errors": added})
+                left.append(f"{f[1]['id']}: the validator refuses the mend: {added}")
             else:
                 kept.append(f)
-    for k, row, new in kept:
-        e = puzzle["entries"][k]
-        report.append({"id": row["id"], "clue": e["clue"].get("text"), "solution": e.get("solution"),
-                       "old": e["annotation"], "new": new})
-    if write and kept:
-        for k, _, new in kept:
-            puzzle["entries"][k]["annotation"] = new
-        gone = {row["id"] for _, row, _ in kept}
-        fetch_puzzle.write_puzzle_file(path, puzzle)
+    for k, _, new in kept:
+        puzzle["entries"][k]["annotation"] = new
+    gone = {row["id"] for _, row, _ in kept}
+
+    def drop_rows():
         with Q.locked():
             Q.save_all([r for r in Q.load_all() if r["id"] not in gone])
-    return [row["id"] for _, row, _ in kept]
 
-
-def main(argv):
-    import argparse
-    import puzzle_paths
-    import shape_queue as Q
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("ids", nargs="*", help="puzzle ids (default: every puzzle with a queued row)")
-    ap.add_argument("--write", action="store_true")
-    ap.add_argument("--report", help="write what was mended (old and new) and what was left, as JSON")
-    a = ap.parse_args(argv)
-    by_pid = {}
-    for r in Q.load_all():
-        pid, _, clue = r["id"].partition("#")
-        if RULE in str(r.get("reason")):
-            by_pid.setdefault(pid, {})[clue] = r
-    allowed = V.load_backlog()
-    report, mended = [], []
-    with puzzle_paths.listed_once():
-        for pid in a.ids or sorted(by_pid):
-            path = puzzle_paths.find_listed(pid) if pid in by_pid else None
-            if path:
-                mended += _sweep_puzzle(path, by_pid[pid], allowed, a.write, report)
-    if a.report:
-        Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    left = {}
-    for r in report:
-        if "left" in r:
-            left[r["left"].split(" (")[0]] = left.get(r["left"].split(" (")[0], 0) + 1
-    print(f"{'mended' if a.write else 'would mend'} {len(mended)} clues; left {sum(left.values())}")
-    for why, n in sorted(left.items(), key=lambda x: -x[1]):
-        print(f"{n:6}  {why}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    return [entry_id(puzzle["entries"][k]) for k, _, _ in kept], left, drop_rows

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Quote the cross-reference number a words-less `gives` leaf stands for.
 
 A clue like "Fall-guy gets worried about 6" parses the 6 (another light's answer, here OO) as a leaf
@@ -8,15 +7,9 @@ exactly one bare number no other span quotes and the puzzle's annotation has exa
 is that number: set `words` to its text and `at` to its offset. More than one candidate on either side is
 listed, never decided.
 
-    python3 tools/mend_crossref_words.py [--write] [--root=DIR] [PATH ...]
-
-With no PATH, streams every puzzle file under --root (default: this tree's puzzles/) once.
+Registered in tools/repairs.py MENDERS as crossref_words (`python3 tools/repairs.py crossref_words` sweeps it).
 """
-import json
-import os
 import re
-import sys
-from pathlib import Path
 
 import annotation
 
@@ -124,63 +117,6 @@ def mend_puzzle(puzzle):
     return done, left
 
 
-def off_by_one(puzzle):
-    """["7D 'words' at N"] leaves whose `at` misses their words by exactly one place."""
-    out = []
-    for e in puzzle.get("entries") or []:
-        ann, clue = e.get("annotation"), (e.get("clue") or {}).get("text")
-        if not isinstance(ann, dict) or not isinstance(clue, str):
-            continue
-        for t in annotation.trees(ann):
-            for n in _nodes(t):
-                w, at = n.get("words"), n.get("at")
-                if isinstance(w, str) and w and isinstance(at, int) and clue[at:at + len(w)] != w \
-                        and any(clue[at + d:at + d + len(w)] == w for d in (-1, 1)):
-                    out.append(f"{e.get('number')}{e.get('direction', '?')[0].upper()} {w!r} at {at}")
-    return out
-
-
-def main(argv):
-    import fetch_puzzle
-    import json_merge
-    write = "--write" in argv
-    root_arg = next((a.split("=", 1)[1] for a in argv if a.startswith("--root=")), None)
-    paths = [a for a in argv if not a.startswith("--")]
-    if not paths:
-        root = Path(root_arg) if root_arg else fetch_puzzle.ROOT / "puzzles"
-        paths = (os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs
-                 if f.endswith(".json") and not f.endswith("_ann.json"))
-    n = files = amb = off = 0
-    by_series = {}
-    for p in paths:
-        path = Path(p)
-        try:
-            puzzle = json.loads(path.read_text(encoding="utf-8"))
-            if not isinstance(puzzle, dict) or "entries" not in puzzle:
-                continue
-            done, left = mend_puzzle(puzzle)
-            ob = off_by_one(puzzle)
-        except (ValueError, KeyError, AttributeError, TypeError, OSError):
-            continue
-        series = path.stem.rsplit("-", 1)[0]
-        off += len(ob)
-        for l in left:
-            amb += 1
-            print("AMBIGUOUS", path.stem, l)
-        if ob:
-            print("OFFBYONE", path.stem, "; ".join(ob))
-        if not done:
-            continue
-        files += 1
-        n += len(done)
-        by_series[series] = by_series.get(series, 0) + len(done)
-        print(path.stem, ", ".join(done), "mended" if write else "mendable")
-        if write:
-            json_merge.save_puzzle(path, puzzle)
-            fetch_puzzle.write_shim(path, puzzle)
-    print(f"{n} clues in {files} puzzles {'mended' if write else 'mendable'}; by series {by_series}; "
-          f"{amb} ambiguous; {off} leaves with `at` off by one")
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+def stored(puzzle, path):
+    """mend_puzzle: annotate_check runs it on the file as applied, tools/repairs.py sweeps with it."""
+    return mend_puzzle(puzzle)
