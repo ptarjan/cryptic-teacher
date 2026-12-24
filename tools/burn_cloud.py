@@ -99,7 +99,7 @@ def classified(all_batches, start, end):
 
 
 def landed(all_batches, since):
-    """[(pid, sent, landed at, clues)] of the puzzles the cloud landed after `since`, for the home run that
-    repeats one."""
-    return [(pid, b["sent"], p["at"], p["clues"]) for b in all_batches.values() for pid, p in b["puzzles"].items()
+    """[(pid, sent, landed at)] of the puzzles the cloud landed after `since`, for the home run that repeats
+    one."""
+    return [(pid, b["sent"], p["at"]) for b in all_batches.values() for pid, p in b["puzzles"].items()
             if p["outcome"] == "landed" and p["at"] >= since]

@@ -80,9 +80,10 @@ CLOCK_SLACK = 60            # a commit's time is in whole seconds, a transcript'
 
 
 def read(path):
-    """One transcript's facts: {start, end, usd, first_user, wrote, checked, last_check_failed, ended}, or None."""
+    """One transcript's facts: {start, end, usd, first_user, wrote, clues, checked, last_check_failed, ended}, or
+    None. `clues` counts the entries of the annotation files it Wrote."""
     first_user, start, end = None, None, None
-    turns, calls, checks = {}, {}, {}
+    turns, calls, checks, writes = {}, {}, {}, {}
     wrote = exited = False
     billed = None
     last_type = last_stop = None
@@ -131,6 +132,8 @@ def read(path):
                     cmd = inp.get("command") or ""
                     if b.get("name") in ("Write", "Edit", "MultiEdit") and audit.WRITE_ANN.search(target):
                         wrote = True
+                        if b.get("name") == "Write":
+                            writes[target] = len(audit.ENTRY_KEY.findall(inp.get("content") or ""))
                     if b.get("name") == "Bash" and ("annotate_check" in cmd or "annotate_bag.py check" in cmd):
                         checks[b.get("id")] = True
                 last_type, last_stop = "assistant", msg.get("stop_reason")
@@ -141,6 +144,7 @@ def read(path):
     if isinstance(billed, (int, float)) and billed > 0:
         usd = float(billed)
     return {"start": start, "end": end, "usd": usd, "first_user": first_user.strip(), "wrote": wrote,
+            "clues": audit.clues_written(writes),
             "checked": last_check is not None, "last_check_failed": bool(last_check and CHECK_ERRORS.search(last_check)),
             "ended": exited}
 
@@ -189,19 +193,19 @@ def follows_reopen(commits, start):
 
 def classify(sessions, landings, cloud=(), repeats=None):
     """[(class, usd)] for the sessions [{start, end, usd, first_user, ...}] in start order; `landings` as
-    parse_landings gives them, `cloud` as burn_cloud.landed does. Into `repeats` goes the clue count of each home
-    run of a puzzle the cloud had landed."""
-    done, landed, claimed, had = set(), set(), set(), {}
+    parse_landings gives them, `cloud` as burn_cloud.landed does. Into `repeats` goes, for each home run of a
+    puzzle the cloud had landed, the clues that run wrote."""
+    done, landed, claimed, had = set(), set(), set(), set()
     out = []
     cloud = sorted(cloud, key=lambda c: c[2])
 
     def cloud_until(t):
         # What the cloud landed by now: it holds the puzzle's first hints, and the commit that landed it is its own.
         while cloud and cloud[0][2] <= t:
-            pid, sent, at, clues = cloud.pop(0)
+            pid, sent, at = cloud.pop(0)
             done.add(pid)
             landed.add(pid)
-            had[pid] = clues
+            had.add(pid)
             own = max((i for i, (when, _) in enumerate(landings.get(pid, []))
                        if (pid, i) not in claimed and sent - CLOCK_SLACK <= when <= at + CLOCK_SLACK), default=None)
             if own is not None:
@@ -211,7 +215,7 @@ def classify(sessions, landings, cloud=(), repeats=None):
         cloud_until(s["start"].timestamp())
         job, pid = kind_of(s["first_user"])
         if job == "annotate" and pid in had and repeats is not None:
-            repeats.append(had[pid])
+            repeats.append(s.get("clues", 0))
         if job == "other":
             out.append(("other", s["usd"]))
             continue

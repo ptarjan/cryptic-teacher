@@ -67,17 +67,17 @@ def at(seconds):
 
 def run(seconds):
     return {"start": at(seconds), "end": at(seconds + 60), "usd": 1.0, "wrote": True, "checked": True,
-            "last_check_failed": False, "ended": True,
+            "last_check_failed": False, "ended": True, "clues": 3,
             "first_user": "Annotate the crossword x-1 in this repo. Its view holds the clues."}
 
 
 cloud = C.landed(got, T)
-check(cloud, [("x-1", T, T + 120, 30)], "what the cloud landed")
+check(cloud, [("x-1", T, T + 120)], "what the cloud landed")
 repeats = []
 # The one commit is the cloud's landing: the home run after it landed nothing of its own.
 check(N.classify([run(200)], {"x-1": [(T + 115, "Annotate x-1")]}, cloud, repeats), [("repeat", 1.0)],
       "a home run of a puzzle the cloud landed is a repeat")
-check(repeats, [30], "and is told of, with the clues it did again")
+check(repeats, [3], "and is told of, with the clues it did again")
 repeats = []
 check(N.classify([run(10)], {}, cloud, repeats), [("first_hints", 1.0)], "a run before the cloud landed it is not")
 check(repeats, [], "nor told of")
