@@ -730,7 +730,7 @@ check "one that lost a clue: each is asked for its own loss line" "$(got valid)"
 out=$(bagcheck "Backfill features for" none)
 check "a features bag, written to before its check, is asked nothing here" "$(got calls)$(got valid)" " whole="
 check "_worker_finish skips its check only for a puzzle the bag's answered for" \
-  "$(grep -c '\[ -z "\${WORKER_BAG_VALID\[\$id\]:-}" \] && ! python3 tools/validate_annotations.py "\$id"' tools/puzzle_worker.sh)" "1"
+  "$(grep -c '\[ -z "\${WORKER_BAG_VALID\[\$id\]:-}" \] && ! worker_check validate tools/validate_annotations.py "\$id"' tools/puzzle_worker.sh)" "1"
 
 echo "landings side by side commit one at a time"
 # shellcheck disable=SC2329,SC2030,SC2031  # its functions are called through worker_in_turn
