@@ -18,7 +18,9 @@ CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches a
 CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time to the next pick after one that sent nothing
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
 CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~30 s and ~400 MB a puzzle, no model
-CLOUD_HOLD_MAX="${CLOUD_HOLD_MAX:-24}"       # results the pool holds in all: applied, at their second look, waiting for a lane
+CLOUD_HOLD_MAX="${CLOUD_HOLD_MAX:-24}"       # results the pool holds in all: applied, or waiting for a lane
+CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call that can wait minutes for its start; past
+                                             # them only results that bring its reply are taken (cloud_run.sh)
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0
 CLOUD_POLL_PID=""
 CLOUD_PICKING=""              # the batch whose pick runs beside the pool
@@ -112,6 +114,8 @@ cloud_land() {   # the id the result came under
     rm -f "$rec.$part"
     [ ! -s "$in/$part" ] || cp "$in/$part" "$rec.$part"
   done
+  # The second look's calls the cloud session made itself: pool_ask_looks makes only what is not among them.
+  [ ! -s "$in/asked" ] || cp "$in/asked" "$run.asked"
   if [ -e "$in/log" ]; then cp "$in/log" "$run.txt"; else : >"$run.txt"; fi
   if [ "$kind" = solve ]; then
     if [ -s "$in/fill.json" ]; then cp "$in/fill.json" "$rec.fill"; fi
@@ -217,17 +221,18 @@ cloud_picked() {
 
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
 cloud_tick() {   # stop
-  local now=${EPOCHREALTIME/[.,]/} want=0 busy=0 held=0 dir line out run
+  local now=${EPOCHREALTIME/[.,]/} want=0 busy=0 held=0 looks=0 dir line out run
   local -a home
   [ -d "$CLOUD_DIR" ] && [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
   for dir in "$CLOUD_DIR"/in/*/; do
     dir="${dir%/}"
     cloud_landed "${dir##*/}" && continue
-    held=$((held + 1))
     # Past its apply once it is at its second look, has ended, or is being landed.
     read -r _ run <"$dir/landing"
     run="/tmp/ct-prereset-$run"
-    [ -e "$run.look" ] || [ -e "$run.rc" ] || [ -e "$run.land.base" ] || busy=$((busy + 1))
+    [ ! -e "$run.look" ] || { looks=$((looks + 1)); continue; }
+    held=$((held + 1))
+    [ -e "$run.rc" ] || [ -e "$run.land.base" ] || busy=$((busy + 1))
   done
   [ "${1:-0}" = 0 ] || return 0
   cloud_requeue
@@ -235,6 +240,7 @@ cloud_tick() {   # stop
   for dir in "${home[@]%/base}"; do
     [ "$busy" -lt "$CLOUD_LAND_MAX" ] && [ "$held" -lt "$CLOUD_HOLD_MAX" ] || break
     [ -s "$dir/base" ] && [ ! -e "$dir/landing" ] || continue
+    [ "$looks" -lt "$CLOUD_LOOK_MAX" ] || [ -e "$dir/asked" ] || continue
     cloud_land "${dir##*/}"
     busy=$((busy + 1)) held=$((held + 1))
   done

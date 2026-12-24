@@ -213,7 +213,7 @@ for n in 21 22 23; do echo '{}' >"puzzles/$P/2000/$P-$n.json"; done
 git add -A && git commit -qm "three more"
 for n in 21 22 23; do result "$P-$n" 0; done
 touch -d "-3 min" "$CLOUD_DIR/in/$P-22/base"; touch -d "-2 min" "$CLOUD_DIR/in/$P-23/base"
-CLOUD_LAND_MAX=1 CLOUD_HOLD_MAX=2
+CLOUD_LAND_MAX=1 CLOUD_HOLD_MAX=2 CLOUD_LOOK_MAX=2
 pool_apply_fill() { until [ -e "$d/go" ]; do sleep 0.05; done; }
 cloud_tick 0 >/dev/null; cloud_tick 0 >/dev/null
 check "one is applied at a time, the longest home first" "$P-22" "${POOL_RUNS[*]}"
@@ -222,7 +222,10 @@ cloud_tick 0 >/dev/null
 check "one at its second look leaves its place to the next" "$P-22 $P-23" "$(printf '%s\n' "${POOL_RUNS[@]}" | sort | xargs)"
 : >"/tmp/ct-prereset-$P-23.look"
 cloud_tick 0 >/dev/null
-check "but the pool holds only so many in all" 2 "${#POOL_RUNS[@]}"
+check "but only so many wait for its call" 2 "${#POOL_RUNS[@]}"
+echo '[]' >"$CLOUD_DIR/in/$P-21/asked"; : >"/tmp/ct-prereset-$P-21.asked"
+cloud_tick 0 >/dev/null
+check "one that brings its reply goes past them, the reply with it" "3 []" "${#POOL_RUNS[@]} $(cat "/tmp/ct-prereset-$P-21.asked")"
 : >"$d/go"; wait "${!POOL_RUNS[@]}"; POOL_RUNS=(); CLOUD_LAND_MAX=0
 rm -f "/tmp/ct-prereset-$P-22.look" "/tmp/ct-prereset-$P-23.look"; cloud_tick 0 >/dev/null
 

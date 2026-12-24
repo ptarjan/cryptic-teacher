@@ -324,6 +324,7 @@ class Intake(Case):
         bag, plain = hints("times-1", "times-2"), ("100644", b"{}")
         files = {**result(fill__json=None, ann__json=None), "ann/times-1.json": plain, "ann/times-2.json": plain,
                  "withdrawn/times-2.txt": plain, max(cb.own_shards("times-2")): plain}
+        files["asked"] = ("100644", b"[]")
         self.assertEqual(set(cb.read_result(bag, files)), set(files))
         self.assertIn("ann/times-3.json is not a file", self.refused({**files, "ann/times-3.json": plain}, bag))
         # Its answers are held: a run on it has no fill to bring.

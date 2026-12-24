@@ -24,7 +24,8 @@ due on each of several puzzles, in one run).
 - If `start` fails, say what it printed in your last message and stop.
 
 **What a batch pushes.** One commit a job, on a branch that shares no history with `master`: `results/<id>/`,
-a bag's under its first id, with the run's exit status, log, fill, annotations and its rows of the shared tables. The last
+a bag's under its first id, with the run's exit status, log, fill, annotations, the replies to its second look's calls (`asked`, which home
+judges) and its rows of the shared tables. The last
 commit is the report, with the trailers `Cloud-Usage`, `Cloud-Run` and `Cloud-Report`.
 
 **What happens to it.** The branch is data, never merged. `tools/cloud_burn.py` checks that each result

@@ -35,10 +35,12 @@ the same catches and false alarms as a puzzle a call, a third cheaper (measured
 2026-12-06, 41 a call). The replies are split back by puzzle and each puzzle is
 written and logged as if it had its own call. A reply missing for a light leaves
 only that light unlooked; a failed call leaves every puzzle in the bag unlooked.
-The live hook on a new solve stays one puzzle a call.
 
 The burn makes the live call before the puzzle's turn to land (--ask): a call can
-wait minutes for its start, and a landing that waited held its lane. The look itself
+wait minutes for its start, and a landing that waited held its lane. The puzzles
+that wait at the same time share one call, a bag as the sweep's (together()): a call
+each let at most ~240 puzzles an hour land (12-24). A cloud session makes its own
+puzzles' calls and sends the replies with them (tools/cloud_run.sh). The look itself
 is still the landing's (--asked): it works out its text from the puzzle as it stands
 then, and only a call about that very text counts as made (asked()).
 
@@ -56,6 +58,8 @@ answers stay. tools/resolve_flagged.py then solves the flagged lights again
 with the answers in place (the sweep's last step, worker_resolve_flagged): a new
 answer is taken only where it fits every crossing and its hint validates.
 """
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -64,7 +68,6 @@ import sys
 import tempfile
 import time
 import uuid
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import claude_call
@@ -78,7 +81,7 @@ SURE_MAX = 70          # flagged at this much surety or less
 TIMEOUT = int(os.environ.get("CT_SECOND_LOOK_TIMEOUT") or 420)   # a call of up to TIMEOUT_LIGHTS lights
 TIMEOUT_LIGHTS = 10    # past this many lights a call gets TIMEOUT_EXTRA seconds more for each
 TIMEOUT_EXTRA = 10
-ASK_AT_ONCE = 3       # calls of one ask_ahead side by side
+ASK_AT_ONCE = 3       # calls made ahead side by side, of every process here (together)
 BAG_LIGHTS = 41        # the lights a sweep's bag is filled up to (prereset_plan.second_look_bags)
 
 # Verbatim from the trial (/tmp/defcheck.2/run.py SYS_BLIND).
@@ -197,11 +200,142 @@ def call_claude(text):
     return claude_call.json_reply(r)
 
 
+def spool():
+    """Where the calls wanted by the --ask processes of this machine wait for one another (together())."""
+    return Path(os.environ.get("CT_SECOND_LOOK_SPOOL") or Path(tempfile.gettempdir()) / "ct-second-look")
+
+
+def _try_lock(f):
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return False
+    return True
+
+
+def renumber(text, start):
+    """prompt_text's lines numbered from `start` on, or None when they are not one line a light."""
+    out = []
+    for n, line in enumerate(text.split("\n")):
+        head, bar, rest = line.partition(" | ")
+        if not bar or head != str(n):
+            return None
+        out.append(f"{start + n} | {rest}")
+    return out
+
+
+def call_texts(texts, ask):
+    """One call for `texts` (prompt_text's, a puzzle each), as {text: {"text", "reply", "cost"} or {"text", "failed"}}:
+    the bag look_bag asks, each reply numbered back to its own text's lines."""
+    parts, start = [], 0
+    for text in texts:
+        parts.append((text, start, renumber(text, start)))
+        start += len(parts[-1][2] or [0])
+    try:
+        reply, cost = ask(texts[0] if len(texts) == 1 else "\n".join(line for _, _, lines in parts for line in lines))
+    except Exception as x:   # a failed, slow or garbled call never holds a puzzle
+        return {t: {"text": t, "failed": f"{type(x).__name__}: {str(x)[:200]}"} for t in texts}
+    if len(texts) == 1:
+        return {texts[0]: {"text": texts[0], "reply": reply, "cost": cost}}
+    said, out = parse_replies(reply), {}
+    for text, at, lines in parts:
+        own = [{**r, "id": r["id"] - at} for r in said if isinstance(r.get("id"), int) and at <= r["id"] < at + len(lines)]
+        out[text] = {"text": text, "reply": json.dumps(own, ensure_ascii=False),
+                     "cost": None if cost is None else round(cost * len(lines) / start, 6)}
+    return out
+
+
+def together(texts, ask, poll=1.0):
+    """The calls `texts` want, one dict each (call_texts), shared with every other process here wanting some. A call can
+    wait minutes for its start, and there are ASK_AT_ONCE at a time: what comes up meanwhile is one bag of up to
+    BAG_LIGHTS lights for the next, the oldest first. A text is a file its asker keeps locked, so one whose asker is
+    gone is dropped; a call whose maker is gone leaves its slot unlocked, and its texts are asked again."""
+    folder = spool()
+    folder.mkdir(parents=True, exist_ok=True)
+    mine, done = {}, {}
+    for n, text in enumerate(texts):
+        name = f"{time.time_ns():020d}-{os.getpid()}-{n}"
+        f = open(folder / f"{name}.new", "w", encoding="utf-8")   # open, and so locked, until it is answered
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.write(text)
+        f.flush()
+        os.rename(folder / f"{name}.new", folder / f"{name}.want")
+        mine[name] = (text, f)
+    try:
+        while True:
+            for name in [n for n in mine if n not in done and (folder / f"{n}.said").exists()]:
+                done[name] = json.loads((folder / f"{name}.said").read_text(encoding="utf-8"))
+            if len(done) == len(mine):
+                return [done[n] for n in mine]
+            for slot in range(ASK_AT_ONCE):
+                with open(folder / f"slot-{slot}", "a") as held:
+                    if not _try_lock(held):
+                        continue
+                    for left in folder.glob(f"*.taken-{slot}"):   # its caller is gone
+                        with contextlib.suppress(FileNotFoundError):
+                            left.rename(left.with_suffix(".want"))
+                    if any((folder / f"{n}.want").exists() for n in mine):
+                        _call_waiting(folder, slot, ask)
+                    break
+            else:
+                time.sleep(poll)
+                continue
+            if not any((folder / f"{n}.want").exists() or (folder / f"{n}.said").exists() for n in mine if n not in done):
+                time.sleep(poll)   # another's call has them
+    finally:
+        for name, (_, f) in mine.items():
+            for path in folder.glob(f"{name}.*"):
+                path.unlink(missing_ok=True)
+            f.close()
+
+
+def _call_waiting(folder, slot, ask):
+    """One call, in the locked `slot`, for the texts that have waited longest."""
+    bag, lights = {}, 0
+    for path in sorted(folder.glob("*.want")):
+        try:
+            with open(path, encoding="utf-8") as f:
+                if _try_lock(f):   # nobody waits for it
+                    path.unlink(missing_ok=True)
+                    continue
+                text = f.read()
+            size = text.count("\n") + 1
+            if bag and (lights + size > BAG_LIGHTS or renumber(text, 0) is None or renumber(bag[next(iter(bag))], 0) is None):
+                continue
+            path.rename(path.with_suffix(f".taken-{slot}"))
+        except FileNotFoundError:   # answered, given up or taken by another call since the listing
+            continue
+        bag[path.stem] = text
+        lights += size
+    if not bag:
+        return
+    said = call_texts(list(dict.fromkeys(bag.values())), ask)
+    for name, text in bag.items():
+        with open(folder / f"{name}.taken-{slot}", encoding="utf-8") as f:
+            gone = _try_lock(f)
+        if gone:
+            (folder / f"{name}.taken-{slot}").unlink(missing_ok=True)
+            continue
+        part = folder / f"{name}.part"
+        part.write_text(json.dumps(said[text], ensure_ascii=False), encoding="utf-8")
+        part.rename(folder / f"{name}.said")
+        (folder / f"{name}.taken-{slot}").unlink(missing_ok=True)
+
+
+def made_calls(path):
+    """The calls kept in `path` as {text: call}; none when it does not read."""
+    try:
+        return {c["text"]: c for c in json.loads(Path(path).read_text(encoding="utf-8"))}
+    except (OSError, ValueError, LookupError, TypeError):
+        return {}
+
+
 def ask_ahead(pids, path, ask=call_claude):
-    """Make the calls the looks at `pids` will want, one a puzzle, and leave each one's text and reply (or why it
-    failed) in `path`. No puzzle's file is touched. One that cannot be read, or has no light to look at, has none."""
+    """Make the calls the looks at `pids` will want (together()), and leave each puzzle's text and reply (or why it
+    failed) in `path`. One `path` already holds a reply to, from the cloud session that solved the puzzle, is not
+    made again. No puzzle's file is touched. One that cannot be read, or has no light to look at, has none."""
     from fetch_puzzle import read_puzzle_file, resolve_puzzle
-    texts = []
+    made, texts = {t: c for t, c in made_calls(path).items() if isinstance(c.get("reply"), str)}, []
     for pid in pids:
         try:
             puzzle = settle(read_puzzle_file(resolve_puzzle(pid)))[0]
@@ -211,27 +345,16 @@ def ask_ahead(pids, path, ask=call_claude):
             continue
         if entries:
             texts.append(prompt_text(puzzle, entries))
-
-    def call(text):
-        try:
-            reply, cost = ask(text)
-        except Exception as x:
-            return {"text": text, "failed": f"{type(x).__name__}: {str(x)[:200]}"}
-        return {"text": text, "reply": reply, "cost": cost}
-
+    texts = [t for t in dict.fromkeys(texts) if t not in made]
     if texts:
-        with ThreadPoolExecutor(ASK_AT_ONCE) as pool:
-            calls = list(pool.map(call, texts))
-        Path(f"{path}.tmp").write_text(json.dumps(calls))
+        calls = [*made.values(), *together(texts, ask)]
+        Path(f"{path}.tmp").write_text(json.dumps(calls), encoding="utf-8")
         os.replace(f"{path}.tmp", path)
 
 
 def asked(path, ask=call_claude):
     """`ask`, but a call ask_ahead made about the same text is answered, or fails, as it did then."""
-    try:
-        made = {c["text"]: c for c in json.loads(Path(path).read_text())}
-    except (OSError, ValueError, LookupError, TypeError):
-        made = {}
+    made = made_calls(path)
 
     def answer(text):
         call = made.get(text)

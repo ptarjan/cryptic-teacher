@@ -506,7 +506,8 @@ class Refused(Exception):
 SMALL = {"rc": r"\d{1,3}", "sid": r"[0-9a-f-]{36}", "by": r"claude-[a-z]+(-\d+)+", "model": r"[a-z][a-z0-9.-]{0,60}",
          "effort": r"[a-z]{1,10}", "base": r"[0-9a-f]{40}"}
 #: Taken as they are: worker_apply reads a fill or annotations that do not parse as it reads a local run's.
-PLAIN = ("log", "fill.json", "ann.json", "withdrawn.txt", "withdrawn.grant")
+#: `asked` is the replies to its second look's calls (second_look.py --ask), judged at home as home's own are.
+PLAIN = ("log", "asked", "fill.json", "ann.json", "withdrawn.txt", "withdrawn.grant")
 
 
 def own_shards(*pids):
@@ -519,7 +520,7 @@ def plain_files(job):
     """The files a run of `job` leaves besides the one-line ones and the tables. One on held answers has no fill."""
     if job["solve"]:
         return set(PLAIN)
-    return {"log"} | {f"{d}/{pid}.{ext}" for pid in job["ids"]
+    return {"log", "asked"} | {f"{d}/{pid}.{ext}" for pid in job["ids"]
                       for d, ext in (("ann", "json"), ("withdrawn", "txt"), ("withdrawn", "grant"))}
 
 

@@ -104,6 +104,7 @@ fetch_puzzle.resolve_puzzle = lambda pid: pid if pid in _files else (_ for _ in 
 fetch_puzzle.read_puzzle_file = lambda path: copy.deepcopy(_files[path])
 with tempfile.TemporaryDirectory() as tmp:
     kept = os.path.join(tmp, "asked")
+    os.environ["CT_SECOND_LOOK_SPOOL"] = os.path.join(tmp, "spool")
     ahead, late = asker(("PARENTAL", 60), ("JUMP", 90)), asker(("LEAP", 99), ("LEAP", 99))
     S.ask_ahead(["t-2", "gone"], kept, ahead)
     check("nothing to ask, or no puzzle: no call and no file", not ahead.calls and not os.path.exists(kept))
@@ -118,11 +119,51 @@ with tempfile.TemporaryDirectory() as tmp:
     check("a clue changed since is asked about afresh", len(late.calls) == 1 and "mended since" in late.calls[0])
     S.look(copy.deepcopy(base), S.asked(os.path.join(tmp, "none"), late))
     check("with no such file the look makes its own call", len(late.calls) == 2)
+    S.ask_ahead(["t-1"], kept, late)
+    check("a reply already there (the cloud's) is not asked for again", len(late.calls) == 2)
+    os.unlink(kept)
     S.ask_ahead(["t-1"], kept, boom)
     shipped, rep = S.look(copy.deepcopy(base), S.asked(kept, late))
     check("a call that failed ahead is a failed call: the puzzle ships as it was, not asked twice",
           shipped == base and "TimeoutError" in rep["failed"] and len(late.calls) == 2)
 fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _was
+
+# Askers that wait at the same time share a call: while the first is out, the rest gather for the next.
+import threading
+import time
+with tempfile.TemporaryDirectory() as tmp:
+    os.environ["CT_SECOND_LOOK_SPOOL"] = tmp
+    S.ASK_AT_ONCE, asks, out_now, go = 1, [], threading.Event(), threading.Event()
+    def slow(t):
+        asks.append(t)
+        out_now.set()
+        go.wait(60)
+        return json.dumps([{"id": n, "answer": line.split(" | ")[1].split()[0], "sure": 90}
+                           for n, line in enumerate(t.split("\n"))]), 0.03 * (t.count("\n") + 1)
+    said = {}
+    def one(name, text):
+        said[name] = S.together([text], slow, poll=0.01)[0]
+    threads = [threading.Thread(target=one, args=("a", "0 | A0 x | ?"))]
+    threads[0].start()
+    out_now.wait(60)
+    with open(os.path.join(tmp, "0-dead-0.want"), "w") as f:   # its asker is gone: nobody holds it
+        f.write("0 | DEAD x | ?")
+    for name, text in (("b", "0 | B0 x | ?\n1 | B1 x | ?"), ("c", "0 | C0 x | ?"), ("odd", "a clue\nof two lines")):
+        threads.append(threading.Thread(target=one, args=(name, text)))
+        threads[-1].start()
+        while len([n for n in os.listdir(tmp) if n.endswith(".want")]) < len(threads):
+            time.sleep(0.01)
+    go.set()
+    for t in threads:
+        t.join(60)
+    check("one call for all that waited, numbered on, none for an asker that is gone",
+          asks[:2] == ["0 | A0 x | ?", "0 | B0 x | ?\n1 | B1 x | ?\n2 | C0 x | ?"])
+    check("each gets its own lights' replies, numbered as it asked, and its share of the cost",
+          [[(r["id"], r["answer"]) for r in S.parse_replies(said[n]["reply"])] for n in "abc"]
+          == [[(0, "A0")], [(0, "B0"), (1, "B1")], [(0, "C0")]] and [said[n]["cost"] for n in "abc"] == [0.03, 0.06, 0.03])
+    check("a text that is not a line a light has a call to itself", said["odd"]["text"] == "a clue\nof two lines")
+    check("nothing is left behind", [n for n in os.listdir(tmp) if not n.startswith("slot-")] == [])
+    S.ASK_AT_ONCE = 3
 
 # A bag: the lights of several puzzles in ONE call, the lines numbered on across them,
 # the replies split back by puzzle.
