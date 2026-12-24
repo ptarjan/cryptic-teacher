@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "BANDIT",
    "1-down": "BADLIGHT",
@@ -37,8 +37,38 @@
    "24-down": "CHILLI",
    "26-across": "TRACHOMA",
    "30-across": "DIRTIEST"
+  },
+  "looked": {
+   "12-down": {
+    "answer": "DILEMMA",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "RAG",
+    "sure": 78,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "EMU",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "NAPOLEON",
+    "sure": 98,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "ADVERT",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +82,46 @@
     "text": "The musicians bring it to the outlaw",
     "enumeration": "6"
    },
-   "solution": "BANDIT"
+   "solution": "BANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the outlaw",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bring",
+       "at": 14,
+       "note": "to bring something is to have it come along with you, so the next piece travels alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The musicians",
+       "at": 0,
+       "gives": "BAND",
+       "note": "a group of musicians who play together is a band"
+      },
+      {
+       "words": "it",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some players deliver an unnamed object to a criminal on the run.",
+     "walkthrough": "'It' reads as a parcel being delivered, but the two letters themselves are what the musicians bring.",
+     "definitionFit": "An outlaw lives by robbery outside the law, as a brigand or highwayman does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +141,34 @@
      }
     ]
    },
-   "solution": "BADLIGHT"
+   "solution": "BADLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped play disadvantageously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stopped play disadvantageously",
+       "at": 0,
+       "note": "think of cricket, where a match is halted when the umpires decide the batsmen can no longer see the ball safely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A game was brought to a halt in a way that harmed somebody's chances.",
+     "walkthrough": "'Stopped play' is the stock phrase of cricket reports, as in 'rain stopped play'; here the culprit is the gloom.",
+     "definitionFit": "Poor visibility is a common reason for umpires to suspend a cricket match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disadvantageously"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +182,34 @@
     "text": "Descriptive of rate of fall",
     "enumeration": "8"
    },
-   "solution": "NINEPINS"
+   "solution": "NINEPINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of rate of fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of rate of fall",
+       "at": 0,
+       "note": "think of a stock comparison for people or things toppling quickly, one after another, taken from a skittles alley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technical term tells us how quickly something drops.",
+     "walkthrough": "'Rate of fall' sounds like physics or rainfall, but the clue wants the skittles that things are said to go down like.",
+     "definitionFit": "People who collapse in quick succession are said to go down like these skittles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +229,57 @@
      }
     ]
    },
-   "solution": "IDEALMAN"
+   "solution": "IDEALMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there's none better",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 20,
+       "note": "in a down answer, a piece that is over another is written above it"
+      },
+      {
+       "text": "head",
+       "at": 38,
+       "note": "being over someone's head means standing higher up, so this confirms which piece is on top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "transact business",
+       "at": 2,
+       "gives": "DEAL",
+       "note": "to do business is to deal"
+      },
+      {
+       "words": "the fellow's",
+       "at": 25,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes behind a very capable colleague's back to strike bargains.",
+     "walkthrough": "'Over the fellow's head' suggests bypassing a boss; in a down answer it is a literal position.",
+     "definitionFit": "A perfect male partner could not be improved upon, so nobody surpasses him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +299,41 @@
      }
     ]
    },
-   "solution": "BREAKSIN"
+   "solution": "BREAKSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enters illegally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is able to foil",
+       "at": 21,
+       "gives": "BREAK",
+       "note": "to foil something, such as a plot or a strike, is to break it"
+      },
+      {
+       "words": "evil",
+       "at": 37,
+       "gives": "SIN",
+       "note": "evil conduct is sin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trespasser turns out to be capable of thwarting wickedness.",
+     "walkthrough": "The wordplay divides the letters one place earlier than the finished phrase does, so the S belongs to the evil.",
+     "definitionFit": "A burglar who forces a way into a building gains entry unlawfully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foil"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +347,30 @@
     "text": "Rather less judicious slice",
     "enumeration": "6"
    },
-   "solution": "RASHER"
+   "solution": "RASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather less judicious",
+      "at": 0,
+      "meaning": "a comparative: showing more haste and less careful thought"
+     },
+     {
+      "text": "slice",
+      "at": 22,
+      "meaning": "a thin cut of bacon"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody cuts a portion with a little less wisdom than before.",
+     "walkthrough": "'Slice' seems to be what the injudicious person does; split the clue before it and each part is a definition.",
+     "definitionFit": "Someone less judicious is more reckless, and a slice of bacon goes by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slice"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +384,41 @@
     "text": "Morning examination without the usual standards",
     "enumeration": "6"
    },
-   "solution": "AMORAL"
+   "solution": "AMORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without the usual standards",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. marks the hours of the morning"
+      },
+      {
+       "words": "examination",
+       "at": 8,
+       "gives": "ORAL",
+       "note": "an oral is a spoken examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A test held before noon is marked more loosely than normal.",
+     "walkthrough": "The 'standards' look like exam pass marks, but they are standards of right and wrong.",
+     "definitionFit": "Someone with no sense of right and wrong lacks the principles most people hold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standards"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +432,48 @@
     "text": "Figure it. The law excludes tea",
     "enumeration": "6"
    },
-   "solution": "STATUE"
+   "solution": "STATUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "excludes",
+       "at": 19,
+       "note": "to exclude something is to shut it out, so letters are removed here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The law",
+       "at": 11,
+       "gives": "STATUTE",
+       "note": "a statute is a written law passed by a parliament"
+      },
+      {
+       "words": "tea",
+       "at": 28,
+       "gives": "T",
+       "note": "tea is how the letter T is pronounced"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work it out: there is a legal ban on a hot drink.",
+     "walkthrough": "'Figure it' reads as an order to work something out, but 'Figure' is a noun, a carved one.",
+     "definitionFit": "A carved or cast likeness of a person is a figure in stone or bronze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,6 +486,46 @@
    "clue": {
     "text": "Caught the race in need",
     "enumeration": "6"
+   },
+   "solution": "NETTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caught",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "need",
+       "at": 19
+      },
+      {
+       "words": "the race",
+       "at": 7,
+       "gives": "TT",
+       "note": "the TT, or Tourist Trophy, is a motorcycle race held on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in trouble only just managed to see a sporting contest.",
+     "walkthrough": "'Caught the race' sounds like seeing it on television, and 'in need' like being hard up; 'need' is simply four letters to use.",
+     "definitionFit": "Fish or butterflies taken in a mesh have been captured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
    }
   },
   {
@@ -195,7 +540,41 @@
     "text": "Part of the Bible is indeed marked",
     "enumeration": "6"
    },
-   "solution": "DENTED"
+   "solution": "DENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marked",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 21,
+       "gives": "DEED",
+       "note": "indeed is to be cut in two: 'in deed', so something goes inside the word deed"
+      },
+      {
+       "words": "Part of the Bible",
+       "at": 0,
+       "gives": "NT",
+       "note": "NT is short for New Testament, the second part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of scripture has certainly been written on.",
+     "walkthrough": "'Indeed' looks like mere emphasis, but split into two words it tells you where the scripture goes.",
+     "definitionFit": "A car door with a small hollow knocked into it is marked by the blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +588,47 @@
     "text": "Harmonious chump over the workers",
     "enumeration": "8"
    },
-   "solution": "ASSONANT"
+   "solution": "ASSONANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmonious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chump",
+       "at": 11,
+       "gives": "ASS",
+       "note": "a chump is a fool, or ass"
+      },
+      {
+       "words": "over",
+       "at": 17,
+       "gives": "ON",
+       "note": "over can mean on, as a cloth is over a table"
+      },
+      {
+       "words": "the workers",
+       "at": 22,
+       "gives": "ANT",
+       "note": "an ant is the crossword's usual worker, from the worker caste in a colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An easy-going fool has been put in charge of the staff.",
+     "walkthrough": "The workers are plural in the clue but supply a single insect, which is a loose touch.",
+     "definitionFit": "Words whose vowel sounds agree with each other chime together, so they are in harmony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,6 +641,45 @@
    "clue": {
     "text": "Forces in a simple way",
     "enumeration": "6"
+   },
+   "solution": "IMPELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 7,
+       "note": "in a begins the phrase 'in a way', meaning after some fashion, so the letters take another form"
+      },
+      {
+       "text": "way",
+       "at": 19,
+       "note": "way here means a manner or fashion, so the letters are to be arranged in some other manner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "simple",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops go about things without any fuss.",
+     "walkthrough": "The signal 'in a ... way' is wrapped round the word it acts on. 'Forces' is a verb, not an army.",
+     "definitionFit": "To drive or compel someone to act is to force them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forces"
+    }
    }
   },
   {
@@ -233,8 +691,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Get your teeth round the article and change is state",
+    "text": "Get your teeth round the article and change its state",
     "enumeration": "8"
+   },
+   "solution": "DENATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change its state",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get, read with the later word 'round', tells you to make one piece surround another"
+      },
+      {
+       "text": "round",
+       "at": 15,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your teeth",
+       "at": 4,
+       "gives": "DENTURE",
+       "note": "a denture is a set of false teeth"
+      },
+      {
+       "words": "the article",
+       "at": 21,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to bite on an object and so transform it.",
+     "walkthrough": "The teeth are false ones, and the article is a word of grammar, not an object to chew.",
+     "definitionFit": "To alter the natural properties of something, such as a protein by heating it, is to change its condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -248,6 +753,35 @@
    "clue": {
     "text": "Shaw's medical problem",
     "enumeration": "7"
+   },
+   "solution": "DILEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaw's medical problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shaw's medical problem",
+       "at": 0,
+       "note": "think of George Bernard Shaw's 1906 play about a physician who must choose which patient to save"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Shaw is unwell and needs treatment.",
+     "walkthrough": "Shaw is not the patient but the playwright: his play is The Doctor's ..., and the missing word is wanted.",
+     "definitionFit": "Shaw's stage physician faces a hard choice between two courses, which is the problem in the play's title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medical"
+    }
    }
   },
   {
@@ -261,6 +795,53 @@
    "clue": {
     "text": "A thousand leave the company and also leave a tree",
     "enumeration": "3"
+   },
+   "solution": "FIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tree",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 11,
+       "note": "to leave is to go away, so something departs from the longer word"
+      },
+      {
+       "text": "also leave",
+       "at": 33,
+       "note": "this second leave has the sense of leaving something behind, so what remains is the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the company",
+       "at": 17,
+       "gives": "FIRM",
+       "note": "a company is a firm"
+      },
+      {
+       "words": "A thousand",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mass of employees quit a business and abandon a piece of greenery too.",
+     "walkthrough": "The thousand look like departing staff, but only one Roman numeral goes. The second 'leave' means leave behind.",
+     "definitionFit": "This evergreen conifer is one kind of tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -275,7 +856,40 @@
     "text": "Palindromic woman",
     "enumeration": "6"
    },
-   "solution": "HANNAH"
+   "solution": "HANNAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woman",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Palindromic",
+       "at": 0,
+       "note": "palindromic means reading the same backwards as forwards, which describes the whole name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 12,
+       "gives": "HANNAH",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue narrows down nothing but the pattern, so the crossing letters have to choose between this and names like Anna or Eve.",
+     "definitionFit": "It is a female first name, borne by the mother of Samuel in the Bible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +903,32 @@
     "text": "Sound of doubt",
     "enumeration": "3"
    },
-   "solution": "HUM"
+   "solution": "HUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound of doubt",
+       "at": 0,
+       "note": "think of the noise a hesitating speaker makes with closed lips"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is familiar from the phrase in which a waverer does this 'and haw'.",
+     "definitionFit": "A person who hesitates before answering may murmur in this way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -302,6 +941,35 @@
    "clue": {
     "text": "Worn on such a day?",
     "enumeration": "3"
+   },
+   "solution": "RAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn on such a day?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Worn on such a day?",
+       "at": 0,
+       "note": "one word serves twice: for tattered clothing, and before 'day' for the date of a student charity carnival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders what to put on for a particular occasion.",
+     "walkthrough": "At British universities the day in question is when students dress up and collect money for charity.",
+     "definitionFit": "A tattered garment is something worn, and the same word names the day of student fund-raising stunts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "such"
+    }
    }
   },
   {
@@ -316,7 +984,40 @@
     "text": "Run lame but make up the number",
     "enumeration": "7"
    },
-   "solution": "NUMERAL"
+   "solution": "NUMERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the number",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but make up",
+       "at": 9,
+       "note": "to make up is to put together or compose, so the letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run lame",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A limping runner still takes part so that the team is complete.",
+     "walkthrough": "'Make up the number' looks like one phrase about filling a team, but it splits after 'up'.",
+     "definitionFit": "A figure such as 7 or VII is a written sign standing for a number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,6 +1030,40 @@
    "clue": {
     "text": "Don't bother Ned-he's been modified",
     "enumeration": "8"
+   },
+   "solution": "LEAVENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's been modified",
+      "at": 17,
+      "note": "the definition is really 'modified'; 'he's been' is there to carry on the story about the man"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Don't bother",
+       "at": 0,
+       "gives": "LEAVE",
+       "note": "if you don't bother with something, you leave it"
+      },
+      {
+       "words": "Ned",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Let the poor man alone, as he has undergone some alteration.",
+     "walkthrough": "'Modified' looks like an instruction to rearrange letters, but it is the definition and Ned stays as he is.",
+     "definitionFit": "Something tempered or altered by an added influence, as dough is by yeast, has been modified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "modified"
+    }
    }
   },
   {
@@ -342,6 +1077,40 @@
    "clue": {
     "text": "Meet dean and become correct",
     "enumeration": "8"
+   },
+   "solution": "EMENDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correct",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 14,
+       "note": "to become is to turn into something else, so the letters turn into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meet dean",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An encounter with a college official puts a person right.",
+     "walkthrough": "The answer is a rare longer form of a more familiar verb used by editors of texts.",
+     "definitionFit": "To remove errors from a text is to correct it, and this is a scholar's verb for doing so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
    }
   },
   {
@@ -355,6 +1124,69 @@
    "clue": {
     "text": "It's quite natural to be here in the inn and have tea",
     "enumeration": "8"
+   },
+   "solution": "INHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite natural",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and have",
+       "at": 41,
+       "note": "and have means something further is taken, so another piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to be",
+         "at": 19,
+         "note": "to be, read with the later word 'in', says that one piece is situated inside another"
+        },
+        {
+         "text": "in",
+         "at": 30,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the inn",
+         "at": 33,
+         "gives": "INN",
+         "note": "the inn supplies its own three letters"
+        },
+        {
+         "words": "here",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "tea",
+       "at": 50,
+       "gives": "T",
+       "note": "tea is how the letter T is pronounced"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stopping at a pub for an afternoon cuppa seems perfectly normal.",
+     "walkthrough": "The scene at the pub is nearly all spelling: 'here' and 'inn' are used just as they are printed.",
+     "definitionFit": "A quality that belongs to something by its very nature is built in, so quite natural to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -368,6 +1200,53 @@
    "clue": {
     "text": "This European, if he had a point, would be relevant",
     "enumeration": "6"
+   },
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if he had",
+       "at": 15,
+       "note": "if he had something, he does not have it now, so it must be missing from the longer word"
+      },
+      {
+       "text": "would be",
+       "at": 34,
+       "note": "would be tells what the result turns into once the missing piece is restored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relevant",
+       "at": 43,
+       "gives": "GERMANE",
+       "note": "germane means relevant or to the point"
+      },
+      {
+       "words": "a point",
+       "at": 25,
+       "gives": "E",
+       "note": "E is short for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the Continent rambles on without saying anything to the purpose.",
+     "walkthrough": "The clue runs the sum the other way: it says what the man becomes with a point added, so you start from the longer word.",
+     "definitionFit": "A citizen of Berlin or Munich comes from a country in Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -379,10 +1258,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "A weight lies on Edward bu he has made amends",
+    "text": "A weight lies on Edward but he has made amends",
     "enumeration": "6"
    },
-   "solution": "ATONED"
+   "solution": "ATONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he has made amends",
+      "at": 28,
+      "note": "the definition is really 'made amends'; 'he has' keeps the story about Edward going"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lies on",
+       "at": 9,
+       "note": "in a down answer, a piece that lies on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "weight",
+       "at": 2,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      },
+      {
+       "words": "Edward",
+       "at": 17,
+       "gives": "ED",
+       "note": "Ed is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guilty man is burdened, though he has tried to put things right.",
+     "walkthrough": "The weight on Edward sounds like guilt, but it is a real unit of weight sitting on top of him.",
+     "definitionFit": "Someone who paid for a wrong or a sin has given satisfaction for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1321,35 @@
     "text": "Regulator of moisture?",
     "enumeration": "6"
    },
-   "solution": "DAMPER"
+   "solution": "DAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regulator of moisture?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Regulator of moisture?",
+       "at": 0,
+       "note": "think of the metal plate that controls the draught in a chimney, whose name sounds as if it had to do with wetness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device keeps the humidity of a room under control.",
+     "walkthrough": "The real device regulates air to a fire, not water; the question mark admits that its name is being taken at face value.",
+     "definitionFit": "The plate in a flue is a regulator, and its name suggests something that makes things moist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moisture"
+    }
+   }
   },
   {
    "number": 24,
@@ -410,7 +1363,47 @@
     "text": "I have succumbed to a cold but this should help",
     "enumeration": "6"
    },
-   "solution": "CHILLI"
+   "solution": "CHILLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this should help",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have succumbed to",
+       "at": 2,
+       "note": "to succumb is to sink beneath something, so in a down answer the next piece is written below"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cold",
+       "at": 20,
+       "gives": "CHILL",
+       "note": "a chill is a feverish cold"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "the speaker's own single letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sniffling patient hopes that a remedy will do some good.",
+     "walkthrough": "The definition leans on the rest of the clue: 'this' is something hot to eat when you are bunged up.",
+     "definitionFit": "A hot pepper is a popular home remedy for clearing a blocked nose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "succumbed"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,6 +1416,32 @@
    "clue": {
     "text": "Australian bird",
     "enumeration": "3"
+   },
+   "solution": "EMU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Australian bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Australian bird",
+       "at": 0,
+       "note": "a plain description: think of the tall flightless one that shares the national coat of arms with a kangaroo"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: it is a straight definition, helped by the three-letter length.",
+     "definitionFit": "This large flightless runner is native to Australia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -436,6 +1455,51 @@
    "clue": {
     "text": "Impress me returning to master",
     "enumeration": "6"
+   },
+   "solution": "EMBOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 11,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "master",
+       "at": 24,
+       "gives": "BOSS",
+       "note": "a master is a boss, the person in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant wants to make a good showing on going back to an employer.",
+     "walkthrough": "'Impress me' reads as a challenge to show off, but the verb is physical: pressing a pattern into a surface.",
+     "definitionFit": "To stamp a raised design on leather or paper is to impress a pattern on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Impress"
+    }
    }
   },
   {
@@ -450,7 +1514,40 @@
     "text": "March to a changed ailment",
     "enumeration": "8"
    },
-   "solution": "TRACHOMA"
+   "solution": "TRACHOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ailment",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 11,
+       "note": "changed means altered, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "March to a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers on the move head towards an illness that is no longer the same.",
+     "walkthrough": "'Changed' seems to describe the ailment that follows it, but it acts on the words before it.",
+     "definitionFit": "This contagious infection of the eye, which can cause blindness, is a disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "March"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,6 +1560,12 @@
    "clue": {
     "text": "Correct place for a meeting?",
     "enumeration": "6"
+   },
+   "solution": "AVENUE",
+   "annotationWithheld": {
+    "why": "Correct place for a meeting? (6), AVENUE: 'place for a meeting' gives A VENUE, but no word defines the answer: 'Correct' does not mean AVENUE and may be a misprint, with no scan to check it.",
+    "clue": "Correct place for a meeting?",
+    "answer": "AVENUE"
    }
   },
   {
@@ -476,6 +1579,30 @@
    "clue": {
     "text": "Coin used in game",
     "enumeration": "8"
+   },
+   "solution": "NAPOLEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coin used",
+      "at": 0,
+      "meaning": "a French gold piece worth twenty francs, named after an emperor"
+     },
+     {
+      "text": "game",
+      "at": 13,
+      "meaning": "a card game in which players bid for tricks, usually known by its first three letters"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody tosses or stakes a piece of money while playing.",
+     "walkthrough": "The coin is not a stake in the game: money and card game simply share the name of the same French emperor.",
+     "definitionFit": "The French emperor gave his name both to a twenty-franc gold piece and to a trick-taking card game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -489,6 +1616,45 @@
    "clue": {
     "text": "Attack in state of the French",
     "enumeration": "6"
+   },
+   "solution": "INVADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 7
+      },
+      {
+       "words": "state",
+       "at": 10,
+       "gives": "VA",
+       "note": "VA is the abbreviation for the American state of Virginia"
+      },
+      {
+       "words": "of the French",
+       "at": 16,
+       "gives": "DE",
+       "note": "de is the French word for 'of'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An assault takes place on territory belonging to France.",
+     "walkthrough": "The state is an American one, not France, and 'of the French' means the word a French speaker uses for 'of'.",
+     "definitionFit": "To enter another country with an army is to attack it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -503,7 +1669,53 @@
     "text": "The worst of having bonds in the soil!",
     "enumeration": "8"
    },
-   "solution": "DIRTIEST"
+   "solution": "DIRTIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The worst",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 13,
+       "note": "having can mean holding, so one piece holds another"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the soil",
+       "at": 29,
+       "gives": "DIRT",
+       "note": "soil is dirt or earth"
+      },
+      {
+       "words": "bonds",
+       "at": 20,
+       "gives": "TIES",
+       "note": "bonds are ties, things that bind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Investment certificates buried in the garden bring nothing but trouble.",
+     "walkthrough": "The bonds sound like buried investments, but they are things that bind.",
+     "definitionFit": "The most foul or mean trick, for example, is the worst of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bonds"
+    }
+   }
   },
   {
    "number": 31,
@@ -516,6 +1728,30 @@
    "clue": {
     "text": "Refer to the notice",
     "enumeration": "6"
+   },
+   "solution": "ADVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refer",
+      "at": 0,
+      "meaning": "a formal verb, used with 'to', for turning attention to something"
+     },
+     {
+      "text": "the notice",
+      "at": 9,
+      "meaning": "a short informal word for a commercial announcement"
+     }
+    ],
+    "explanation": {
+     "surface": "Readers are told to consult a sign on the wall.",
+     "walkthrough": "It reads as a single instruction, but each end defines the answer: a formal verb and a clipped noun, stressed differently.",
+     "definitionFit": "To allude to a subject is to refer to it, and a promotional announcement is a public notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
    }
   }
  ]
