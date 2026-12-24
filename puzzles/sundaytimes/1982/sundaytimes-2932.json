@@ -21,10 +21,38 @@
   "check": "30 entries, 62 crossings, 0 conflicts, 1-down left blank (its definition is mid-clue)",
   "partial": [
    "1-down"
-  ]
+  ],
+  "looked": {
+   "1-across": {
+    "answer": "BACKERS",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "CHEDDAR",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "STRIPS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "LUMBERED",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "LUCIFER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -588,7 +616,7 @@
       {
        "text": "accepted by",
        "at": 45,
-       "note": "what is accepted by something is taken alongside it, so the pieces sit next to each other"
+       "note": "what is accepted by something is taken in alongside it, so the pieces sit next to each other"
       }
      ],
      "parts": [
@@ -596,18 +624,15 @@
        "words": "and not",
        "at": 31,
        "gives": "OR",
-       "note": "a choice between two things is joined by 'or', and not by 'and'"
+       "note": "the joining word that is not 'and' but offers a choice instead, as in 'tea ... coffee'"
       },
       {
-       "words": "a bit",
-       "at": 39,
-       "gives": "BIT",
-       "note": "a bit is taken as it stands, a small piece"
+       "words": "bit",
+       "at": 41
       },
       {
        "words": "a",
-       "at": 57,
-       "gives": "A"
+       "at": 39
       },
       {
        "words": "novice",
@@ -619,10 +644,12 @@
     },
     "explanation": {
      "surface": "A beginner refuses to have anything to do with a curving track.",
+     "walkthrough": "'and not' reads as a plain refusal, but it points at the word 'and' itself: not that conjunction, but the other common one. The 'a' before 'bit' gives no letters.",
      "definitionFit": "A planet or satellite travels round in a curve, and this adjective describes things to do with that route."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "not"
     }
    }
   },
