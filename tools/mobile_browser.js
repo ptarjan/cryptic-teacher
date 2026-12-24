@@ -118,7 +118,7 @@ async function withPhone(body) {
       if (!d.id) { heard(d.method, d.params); return; }
       const cb = pend.get(d.id);
       pend.delete(d.id);
-      if (cb) cb(d);
+      if (typeof cb === "function") cb(d);
     };
     // A Chromium that dies leaves no question waiting for ever.
     ws.onclose = () => { for (const cb of pend.values()) cb({ error: { message: "Chromium closed the connection" } }); pend.clear(); };
