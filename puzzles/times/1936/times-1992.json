@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -424,10 +425,32 @@
     "enumeration": "7"
    },
    "solution": "ROEDEAN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Dare one in Sussex?': 'Dare one' rearranges to the answer, a school in Sussex, but there is no anagram indicator.",
-    "clue": "Dare one in Sussex?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Sussex",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dare one",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to risk it in an English county.",
+     "walkthrough": "Nothing tells you to rearrange, as was common in early Times puzzles. Sussex is a county on the south coast of England.",
+     "definitionFit": "It is a famous girls' boarding school near Brighton, so it is found in that county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dare"
+    }
    }
   },
   {
@@ -644,10 +667,39 @@
     "enumeration": "5"
    },
    "solution": "PIVOT",
-   "annotationWithheld": {
-    "why": "'Four canned in turn': IV inside POT, definition 'turn', but 'canned' has to be both the container indicator and the only word giving POT",
-    "clue": "Four canned in turn",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turn",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 5,
+       "gives": "POT",
+       "note": "canned means in a POT"
+      },
+      {
+       "words": "Four",
+       "at": 0,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quartet of things are put into tins one after another.",
+     "walkthrough": "'In turn' reads as one phrase meaning one after another; split it, and 'in' only joins the wordplay to the definition.",
+     "definitionFit": "Both mean to swing round on a fixed point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
