@@ -244,7 +244,10 @@ check "given back means next, once, and not when still queued" "$P-3 $P-4 $P-1" 
 # --- a pick that was killed ----------------------------------------------------------
 sleep 0 & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k; wait "$CLOUD_PICK_PID"
 cloud_picked; check "is not waited for" "" "$CLOUD_PICKING"
-sleep 60 & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k
+# Killed only once it is a program of its own: before that it is a copy of this shell, and runs its EXIT trap.
+mkfifo "$d/up"
+bash -c 'echo up >"$1"; exec sleep 60' _ "$d/up" & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k
+read -r _ <"$d/up"
 cloud_picked; check "one at work is" batch-k "$CLOUD_PICKING"
 kill "$CLOUD_PICK_PID"; wait "$CLOUD_PICK_PID" 2>/dev/null; CLOUD_PICKING=""
 
