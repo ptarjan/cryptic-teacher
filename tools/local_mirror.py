@@ -339,7 +339,8 @@ def _read_at(ledger):
 
 
 def saved_plan(plan_file):
-    """(scans, reads, fetches) of the saved plan, without the reads a ledger row shows done since it was made.
+    """(scans, reads, fetches) of the saved plan, without the reads a ledger row shows done since it was made,
+    or since the unit's own reread cutoff ("again") where a fix landed later than the plan.
     Read directly: its key holds the cache's folder, which moved; its units name editions only."""
     try:
         with io.open(plan_file) as f:
@@ -351,5 +352,6 @@ def saved_plan(plan_file):
     top = os.path.join(os.environ["CT_DOWNLOADS"], EDITIONS)
     done = {name: _read_at(os.path.join(top, name)) for name in ("filed.jsonl", "filed-gale.jsonl")}
     left = [u for u in reads
-            if done["filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"].get(u["rel"], "") <= since]
+            if done["filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"].get(u["rel"], "")
+            <= max(since, u.get("again") or "")]
     return scans, left, fetches
