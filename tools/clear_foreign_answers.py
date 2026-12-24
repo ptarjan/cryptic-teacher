@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Blank the answers a puzzle holds that are another puzzle's of its series at the same lights.
 
+Run by hand, when puzzle_integrity.foreign_answers names lights to blank.
+
     python3 tools/clear_foreign_answers.py PLAN.json            # count only
     python3 tools/clear_foreign_answers.py PLAN.json --apply    # write
 

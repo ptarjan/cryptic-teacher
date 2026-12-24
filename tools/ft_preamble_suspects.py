@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """List FT cryptics filed with no preamble that probably printed one.
 
+Run by hand, as an audit after a batch of FT scans is filed; nothing schedules it.
+
     python3 tools/ft_preamble_suspects.py [--series ftcryptic] > suspects.txt
 
 A themed FT puzzle whose instruction was lost at filing cannot be annotated: the

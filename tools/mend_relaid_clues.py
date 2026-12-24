@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Put back the words a filed newspaper clue lost at its line ends, laid whole by the filer's RELAY from the page's cached line readings.
 
+Run by hand, on clues a later reread has cut short again.
+
     python3 tools/mend_relaid_clues.py [--write] [--report FILE] PATH [PATH ...]
 
 file_archive_org_puzzles.relaid_clues lays each clue again from the lines both RapidOCR readers (ch, en5) print alike. A clue is mended here only

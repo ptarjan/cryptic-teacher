@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Shortlist real clues to teach each clue type with, for /learn/ (tools/tutorial.html).
 
+Run by hand, when a lesson needs a new example.
+
     python3 tools/learn_examples.py                 # puzzles/ on disk
     python3 tools/learn_examples.py --rev HEAD      # puzzle files read out of git
     python3 tools/learn_examples.py --type anagram --top 40

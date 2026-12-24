@@ -3,6 +3,8 @@
 # "Update N puzzles"/"File <id>" commits, tools/push_puzzle_commit.sh replaying each onto origin/master by a 3-way
 # merge; one that conflicts is set aside and its source asked for again, scan_queue.py conflicted).
 #
+# Run by hand after `laptop_ocr.py collect`; nothing schedules it.
+#
 #     tools/laptop_publish.sh <tree>       # <tree>: the worktree laptop_ocr.py collect files into
 #
 # refs/laptop-published (shared git dir) marks the last commit of <tree> already settled, so a tree far behind origin

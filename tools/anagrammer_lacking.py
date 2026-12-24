@@ -2,6 +2,8 @@
 """List the dates anagrammer.com may hold that the corpus lacks, in the order tools/fetch_anagrammer.py
 should fetch them.
 
+Run by hand, to make the --list file before a fetch_anagrammer.py run.
+
 Usage:
   python3 tools/anagrammer_lacking.py --out <downloads.ANAGRAMMER>/lists/lacking.txt
 
