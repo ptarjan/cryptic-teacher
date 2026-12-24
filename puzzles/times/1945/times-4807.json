@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -553,10 +554,33 @@
     "enumeration": "7"
    },
    "solution": "BESTIAL",
-   "annotationWithheld": {
-    "why": "'Table is like a 22' (7): BESTIAL is an anagram of TABLE IS defined by 'like a 22', but no clue word signals the anagram, so the parse has no indicator.",
-    "clue": "Table is like a 22",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a 22",
+      "at": 9,
+      "note": "the number stands for the answer to 22 down, so the sense is 'resembling' that"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Table is",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of furniture is compared with a number.",
+     "walkthrough": "'Table' suggests furniture; the number is a cross-reference to 22 down.",
+     "definitionFit": "Brutish, behaving as an animal does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Table"
+    }
    }
   },
   {

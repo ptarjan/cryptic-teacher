@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -94,10 +95,40 @@
     "enumeration": "6"
    },
    "solution": "BAKING",
-   "annotationWithheld": {
-    "why": "Relatives bagged for kitchen work: KIN inside BAG gives BAKING, but 'bagged' is the only word for both the letters BAG and the container indicator, so it does two jobs.",
-    "clue": "Relatives bagged for kitchen work",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kitchen work",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bagged",
+       "at": 10,
+       "gives": "BAG",
+       "note": "bagged means in a bag"
+      },
+      {
+       "words": "Relatives",
+       "at": 0,
+       "gives": "KIN",
+       "note": "kin are the members of one's family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the family are captured and made to do the cooking.",
+     "walkthrough": "'Bagged' does its job as a phrase: anything bagged is inside a bag.",
+     "definitionFit": "Making bread and cakes in the oven is a cook's job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bagged"
+    }
    }
   },
   {

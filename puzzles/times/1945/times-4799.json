@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -456,10 +457,33 @@
     "enumeration": "7"
    },
    "solution": "AERATED",
-   "annotationWithheld": {
-    "why": "'Dear tea when gassy': DEAR TEA is an anagram of AERATED and 'gassy' is the definition, but no word signals the anagram unless 'gassy' does two jobs.",
-    "clue": "Dear tea when gassy",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gassy",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dear tea",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive cuppa turns out to be full of bubbles.",
+     "walkthrough": "'Dear' suggests a high price; it is only letters.",
+     "definitionFit": "Charged with gas, as fizzy drinks are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Dear"
+    }
    }
   },
   {
@@ -722,24 +746,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 40,
-       "note": "in this means within the word wanted, where the given letters all appear in another order"
-      }
-     ],
      "parts": [
       {
        "words": "near a pole",
-       "at": 28
+       "at": 28,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "andLit": true,
     "explanation": {
      "surface": "Some form of transport makes polar exploration simple.",
-     "walkthrough": "'In this' says the letters of 'near a pole' are all to be found in the wanted word, and the whole clue also describes it.",
+     "walkthrough": "The whole clue describes the answer, and three of its words also supply the letters.",
      "definitionFit": "Flying is the simple way to reach the Arctic or Antarctic."
     },
     "features": {
@@ -799,40 +817,10 @@
     "enumeration": "4"
    },
    "solution": "GROT",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "a cave",
-      "at": 6
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 3,
-       "note": "in here means put into another shape, so letters are rearranged"
-      }
-     ],
-     "parts": [
-      {
-       "words": "23",
-       "at": 0,
-       "gives": "GORT",
-       "note": "the number stands for the answer to 23 across"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Twenty-three people are gathered in a cavern.",
-     "walkthrough": "The number points to another clue's answer. 'In' is a thin signal for the rearrangement; 23 across says openly that the two words are anagrams.",
-     "definitionFit": "A poetic short form of grotto, an underground hollow."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "23"
-    }
+   "annotationWithheld": {
+    "why": "23 in a cave (4): GROT means a cave and is an anagram of GORT, the answer to 23 across, but those letters are not printed in this clue and 'in' cannot signal an anagram, so the clue has no indicator.",
+    "clue": "23 in a cave",
+    "answer": "GROT"
    }
   },
   {
@@ -1180,10 +1168,33 @@
     "enumeration": "5"
    },
    "solution": "NASAL",
-   "annotationWithheld": {
-    "why": "'Alan's an American accent': ALAN'S is an anagram of NASAL and the rest describes the accent, but no word of the clue signals the anagram.",
-    "clue": "Alan's an American accent",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an American accent",
+      "at": 7,
+      "note": "the noun phrase stands for the quality of sound such speech is known for"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Alan's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Alan speaks like a New Yorker.",
+     "walkthrough": "'Alan's' reads as 'Alan has' or 'Alan is'; it is only letters.",
+     "definitionFit": "Sounded through the nose, as British listeners traditionally describe transatlantic speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alan's"
+    }
    }
   },
   {
