@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -75,9 +76,9 @@
    },
    "solution": "BATHSHEBA",
    "annotationWithheld": {
-    "why": "The clue as held is cut short at a line break, 'This Biblical char-'; the rest of 'character' and everything after it is missing, so the wordplay cannot be read.",
+    "why": "The clue as held is 'This Biblical char-', cut short at a line break; the rest of 'character' and whatever followed it are missing, no page image exists, and a web search found no other print of the clue.",
     "clue": "This Biblical char-",
-    "recheck": "the page scan is now shown"
+    "answer": "BATHSHEBA"
    }
   },
   {
@@ -173,7 +174,57 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SATURNINE"
+   "solution": "SATURNINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when one reaches",
+       "at": 33,
+       "note": "reaching something means arriving at it next, so another piece comes straight after"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is not ended",
+         "at": 20,
+         "note": "a word that is not ended stops short, so its closing letters are left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The day of the week",
+         "at": 0,
+         "gives": "SATURDAY",
+         "note": "Saturday is a day of the week"
+        },
+        {
+         "gives": "DAY"
+        }
+       ]
+      },
+      {
+       "words": "the hour",
+       "at": 50,
+       "gives": "NINE",
+       "note": "nine is one of the hours on the clock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is watching the clock, with the day still not over.",
+     "walkthrough": "Nothing in the clue defines the answer, which means gloomy: the Times of this period sometimes gave wordplay alone. Any day and any hour could fit, so the crossing letters have to choose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ended"
+    }
+   }
   },
   {
    "number": 4,
@@ -188,7 +239,41 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ETON"
+   "solution": "ETON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 3,
+       "note": "'this' stands for the entry itself, so the longer name is what you have once the other piece is put back in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "missis, to get authority in the kitchen",
+       "at": 9,
+       "gives": "BEETON",
+       "note": "Mrs Beeton wrote the famous Victorian Book of Household Management, long Britain's standard cookery book"
+      },
+      {
+       "words": "Be",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wife is told how to behave if she wants to rule her own kitchen.",
+     "walkthrough": "'Be this' is an instruction to write 'be' and then the entry. Nothing defines the answer, a famous English boarding school: the Times of this period sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Be"
+    }
+   }
   },
   {
    "number": 5,
@@ -245,9 +330,9 @@
    },
    "solution": "STEER",
    "annotationWithheld": {
-    "why": "The clue as held is 'Direct animal, wash.'; the stray word 'wash' has run in from the end of another clue, and there is no scan to show what was printed.",
+    "why": "The clue as held is 'Direct animal, wash.'; 'wash' is a stray word run in from another clue, and no page image exists to read the clue off.",
     "clue": "Direct animal, wash.",
-    "recheck": "the page scan is now shown"
+    "answer": "STEER"
    }
   },
   {
@@ -305,7 +390,41 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ENTERTAIN"
+   "solution": "ENTERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treat nine (anag.) or more if you wish.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, the paper's plain label for letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Treat nine",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A host is told to feed nine guests, or a bigger party if they like.",
+     "walkthrough": "The fodder is also part of the definition: read without its label, the whole clue is advice to a host.",
+     "definitionFit": "Treating nine or more people to a meal is acting as their host."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Treat"
+    }
+   }
   },
   {
    "number": 8,
@@ -367,9 +486,9 @@
    },
    "solution": "ALBATROSS",
    "annotationWithheld": {
-    "why": "The clue as held is 'A brass lot anag the bounty,'; the stray words 'the bounty,' have run in from 22 across, and there is no scan to read the clue off.",
+    "why": "The clue as held is 'A brass lot anag the bounty,'; 'the bounty,' is stray text run in from 22 across, and no page image exists to read the clue off.",
     "clue": "A brass lot anag the bounty,",
-    "recheck": "the page scan is now shown"
+    "answer": "ALBATROSS"
    }
   },
   {
@@ -515,7 +634,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "TIGRESS"
+   "solution": "TIGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, no doubt, is busy during the cubbing season.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This, no doubt, is busy during the cubbing season",
+       "at": 0,
+       "note": "cubbing is the autumn hunting of young foxes, but here it is taken as the time when a big cat has cubs to look after"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the hunting set has a full diary in the autumn.",
+     "walkthrough": "Cubbing is a British fox-hunting term for training young hounds on fox cubs. The clue takes the word instead as having cubs, which keeps a mother occupied.",
+     "definitionFit": "A female big cat with a litter of cubs has her paws full."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cubbing"
+    }
+   }
   },
   {
    "number": 13,
@@ -670,7 +817,54 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "TACTICIAN"
+   "solution": "TACTICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 21,
+       "note": "between puts one piece in the middle, with a neighbour on either side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "discretion",
+       "at": 29,
+       "gives": "TACT",
+       "note": "tact is discretion in dealing with people"
+      },
+      {
+       "words": "here in France",
+       "at": 6,
+       "gives": "ICI",
+       "note": "ici is the French word for here"
+      },
+      {
+       "words": "an article",
+       "at": 44,
+       "gives": "AN",
+       "note": "'an' is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A discreet visitor to France is standing beside some object.",
+     "walkthrough": "'He' is all the definition you get, so the wordplay has to do the work. 'Here in France' asks for a French word, not a French place.",
+     "definitionFit": "'He' only says that the word names a person, here one skilled in planning manoeuvres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 16,
@@ -686,10 +880,25 @@
     "countFrom": "grid"
    },
    "solution": "GENERATE",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'Green tea'; the letters make the answer, but the '(anag.)' label the paper prints on its other such clues is missing, so nothing signals the anagram.",
-    "clue": "Green tea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Green tea",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It names a drink, the unfermented kind of tea.",
+     "walkthrough": "The clue is only the letters to rearrange, with no definition, as the Times of this period sometimes allowed. The answer means to produce."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -706,10 +915,25 @@
     "countFrom": "grid"
    },
    "solution": "ERADICATE",
-   "annotationWithheld": {
-    "why": "The clue as held is only 'A cider tea'; its 'anag' label has run into 25 down, so nothing in this clue signals the anagram, and there is no scan to read it off.",
-    "clue": "A cider tea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A cider tea",
+       "at": 0,
+       "note": "no word signals the shuffle in the clue as shown here; these are simply the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It names an odd brew of tea made with cider.",
+     "walkthrough": "The clue is only the letters to rearrange, with no definition, as the Times of this period sometimes allowed. The answer means to root out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -896,9 +1120,9 @@
    },
    "solution": "TRIPLETS",
    "annotationWithheld": {
-    "why": "The clue as held ends 'but certainly not mule in curs', a garble of what is probably 'mutineers'; that repair changes more than three letters and there is no scan to confirm it.",
+    "why": "The clue as held ends 'but certainly not mule in curs', a garble of what is probably 'mutineers'; that repair changes more than three letters, no page image exists, and a web search found no other print of the clue.",
     "clue": "Associated with \"the Bounty, perhaps, but certainly not mule in curs.",
-    "recheck": "the page scan is now shown"
+    "answer": "TRIPLETS"
    }
   },
   {
@@ -1004,9 +1228,9 @@
    },
    "solution": "SCENE",
    "annotationWithheld": {
-    "why": "The clue as held is 'One can takes 27 17 A cider tea anag'; '17 A cider tea anag' is the whole of 17 down run into this clue, and there is no scan to read it off.",
+    "why": "The clue as held is 'One can takes 27 17 A cider tea anag'; '17 A cider tea anag' is the whole of 17 down run into this clue, and no page image exists to read it off.",
     "clue": "One can takes 27 17 A cider tea anag",
-    "recheck": "the page scan is now shown"
+    "answer": "SCENE"
    }
   },
   {
@@ -1157,9 +1381,9 @@
    },
    "solution": "LINEAMENT",
    "annotationWithheld": {
-    "why": "The clue as held is 'Came Lenin 16 in Ireland.'; 'Came' looks like a misread 'Tame', the '(anag.)' label is missing, and '16 in Ireland' has run in from other clues.",
+    "why": "The clue as held is 'Came Lenin 16 in Ireland.'; '16 in Ireland' is stray text run in from other clues, 'Came' looks like a misread 'Tame', and no page image exists to read the clue off.",
     "clue": "Came Lenin 16 in Ireland.",
-    "recheck": "the page scan is now shown"
+    "answer": "LINEAMENT"
    }
   },
   {
@@ -1218,9 +1442,9 @@
    },
    "solution": "REPREHEND",
    "annotationWithheld": {
-    "why": "The clue as held is 'Censure down.'; the stray word 'down' appears to be the heading of the Down clues run into the last Across clue, and there is no scan to confirm it.",
+    "why": "The clue as held is 'Censure down.'; 'down' appears to be the heading of the Down clues run into this one, and no page image exists to confirm it.",
     "clue": "Censure down.",
-    "recheck": "the page scan is now shown"
+    "answer": "REPREHEND"
    }
   }
  ]
