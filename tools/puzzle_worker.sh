@@ -47,6 +47,31 @@ declare -gA WORKER_BATCH_POST=()
 # id -> the reprint partners worker_carry gave answers to, committed with it.
 declare -gA WORKER_CARRIED=()
 
+# Checks of one puzzle that run back to back are run ahead in one Python start (tools/check_chain.py), their
+# results left in the folder WORKER_CHAIN names. worker_check is each one's call site: the same command, with
+# the status and output the chain has for exactly it, else run now.
+WORKER_CHAIN=""
+worker_chain() {   # fill|finish args...
+  worker_chain_end
+  [ -f tools/check_chain.py ] || return 0
+  WORKER_CHAIN=$(mktemp -d "${TMPDIR:-/tmp}/cryptic-chain.XXXXXX") || { WORKER_CHAIN=""; return 0; }
+  python3 tools/check_chain.py "$1" "$WORKER_CHAIN" "${@:2}" || true
+}
+worker_chain_end() { [ -z "$WORKER_CHAIN" ] || rm -rf "$WORKER_CHAIN"; WORKER_CHAIN=""; }
+worker_check() {   # step tools/x.py args...
+  local r="$WORKER_CHAIN/$1" rc
+  shift
+  if [ -z "$WORKER_CHAIN" ] || [ ! -f "$r.rc" ] || [ "$(<"$r.argv")" != "$*" ]; then
+    python3 "$@"
+    return
+  fi
+  [ ! -s "$r.out" ] || cat "$r.out"
+  [ ! -s "$r.err" ] || cat "$r.err" >&2
+  rc=$(<"$r.rc")
+  rm -f "$r".{rc,argv,out,err}
+  return "$rc"
+}
+
 worker_sid() { local sid _; [ -s "$1" ] && read -r sid _ <"$1" && printf '%s\n' "$sid"; }
 worker_kind() { local _ kind=""; [ -s "$1" ] && read -r _ kind _ <"$1"; printf '%s\n' "$kind"; }
 
@@ -524,8 +549,10 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   restore_puzzle "$id"
   if [ -s "$fill" ]; then
     # --no-reindex: the index is the caller's to rebuild when its run ends.
-    python3 tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1
+    worker_chain fill "$id" "$fill" "$WORKER_MODEL" "${WORKER_EFFORT:-}" "$log" "$(worker_sid "$sidfile")" ${WORKER_BY:+--by "$WORKER_BY"}
+    worker_check apply tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1
     rc=$?
+    [ "$rc" -eq 0 ] || worker_chain_end
     # The media disk is away (downloads.py: "deferred: media disk not mounted", 75):
     # the applier never judged the fill, so it is no verdict on the puzzle. The fill
     # (and its .model/.effort), the conversation and the annotation file are kept,
@@ -541,11 +568,12 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       rm -f "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
       # The solver's own account outlives the run, for the miss diagnosis to
       # read when the paper's key grades it.
-      python3 tools/solve_misses.py keep-log "$id" "$log"
+      worker_check keep-log tools/solve_misses.py keep-log "$id" "$log"
       # A clues-only fill that left definitions blank for a preamble no one has read (the applier's
       # UNREAD_NOTE line): the hints cannot be judged without the grants, so the preamble is read and
       # filed with the fill, and the hints are the next run's, as for a run that withdrew over it.
       if grep -q "^left to the preamble's reading:" "$verdict"; then
+        worker_chain_end
         worker_read_filed "$id" "$verdict" "its fill left definitions for the preamble to supply" && return 5
         worker_withdraw "$id" "its fill left definitions blank for a preamble that could not be read" "$fill"
         echo "withdrawn: its preamble could not be read" >"$verdict"
@@ -556,8 +584,9 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
       # worker_finish's to act on; hints that did not land at all (2) leave
       # the fill without them, and the rows they filed without their clues.
       # WORKER_BY: the author's exact model id, for a run whose session is on another machine (tools/cloud_lane.sh).
-      CLAUDE_CODE_SESSION_ID="$(worker_sid "$sidfile")" python3 tools/annotate_check.py "$id" ${WORKER_BY:+--by "$WORKER_BY"} >>"$verdict" 2>&1
+      CLAUDE_CODE_SESSION_ID="$(worker_sid "$sidfile")" worker_check by tools/annotate_check.py "$id" ${WORKER_BY:+--by "$WORKER_BY"} >>"$verdict" 2>&1
       rc=$?
+      worker_chain_end
       [ "$rc" -ne 2 ] && return 0
       discard_puzzle "$id"
       if worker_mend_hints "$id" "$fill" "$verdict" "$sidfile" "$notefile"; then
@@ -1502,6 +1531,7 @@ worker_finish() {   # id what sidfile log
   WORKER_BAG_VALID=() WORKER_BAG_WHOLE=()   # an earlier bag's answers are about its own puzzles
   _worker_finish "$@"
   local rc=$?
+  worker_chain_end
   # 3 (only with WORKER_KEEP_CUTOFF_FIX set): the fix run was cut off (a limit, a crash) and the file still fails, so
   # the conversation and its scratch are kept for the caller to resume.
   [ "$rc" -eq 3 ] && return 3
@@ -1685,7 +1715,14 @@ _worker_finish() {
   [ "$what" != "Backfill features for" ] || [ -n "${WORKER_TURN_LIMIT:-}" ] ||
     python3 tools/empty_features.py "$id" >/dev/null 2>&1 || true
   vlog="$(mktemp "${TMPDIR:-/tmp}/cryptic-validate.XXXXXX")"
-  if [ -z "${WORKER_BAG_VALID[$id]:-}" ] && ! python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
+  # A puzzle that validates goes straight on to the checks below, so they are run in one start (tools/check_chain.py);
+  # a bag's member whose bag already passed the two of them it would share has the second look alone left.
+  if [ -z "${WORKER_BATCH_ON:-}" ] || [ -z "${WORKER_BAG_WHOLE[$id]:-}" ]; then
+    worker_chain finish "$id" ${WORKER_ASKED:+--asked "$WORKER_ASKED"} \
+      ${WORKER_BAG_VALID[$id]:+--no-validate} ${WORKER_BAG_WHOLE[$id]:+--no-loss} ${WORKER_BATCH_ON:+--no-reread}
+  fi
+  if [ -z "${WORKER_BAG_VALID[$id]:-}" ] && ! worker_check validate tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
+    worker_chain_end
     file=$(python3 tools/puzzle_paths.py "$id")
     # Only a preamble the puzzle lacks is wrong: no fix run can mend it (the run was told
     # to stop), so the puzzle is held now instead of buying a second session (audit 10-30).
@@ -1855,7 +1892,7 @@ _worker_finish() {
   # holds the puzzle: it ships as it was. Each light is looked at once
   # (solutions.looked, in the file); the log is .second_look.jsonl.
   local flagged=""
-  flagged=$(python3 tools/second_look.py "$id" ${WORKER_ASKED:+--asked "$WORKER_ASKED"} 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
+  flagged=$(worker_check look tools/second_look.py "$id" ${WORKER_ASKED:+--asked "$WORKER_ASKED"} 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
   if [ -n "$flagged" ]; then
     # shellcheck disable=SC2086 # $flagged is a list of entry ids
     worker_look_reopen "$id" $flagged && return 2
@@ -1863,14 +1900,15 @@ _worker_finish() {
   # Solved-but-short is not a failure: the nulled clues ship as "answers only".
   # Say so, once, per puzzle.
   if [ -z "${WORKER_BAG_WHOLE[$id]:-}" ]; then
-    loss=$(python3 tools/check_annotation_loss.py "$id" 2>&1) || [ -n "$partial" ] ||
+    loss=$(worker_check loss tools/check_annotation_loss.py "$id" 2>&1) || [ -n "$partial" ] ||
       alert "$WORKER_JOB left clues blank — $loss. They ship with no teaching ladder."
     echo "$loss"
   fi
   # A printedClue this run filed on an OCR'd puzzle asks its scan to be read
   # again, so the OCR learns what the annotator mended.
   if [ -n "${WORKER_BATCH_ON:-}" ]; then WORKER_REREAD+=("$id")   # with the rest of its bag (worker_reread_bag)
-  else python3 tools/annotate_check.py --reread "$id" || true; fi
+  else worker_check reread tools/annotate_check.py --reread "$id" || true; fi
+  worker_chain_end
   if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ]; then
     # A blog re-check that filed "ours stands" (blog_compare.py --keep) wrote tools/data/blog_disagree/ (a shard)
     # and left the puzzle's file alone: that is the work, not a wasted run (11-03 12:25: 8 of 12 runs

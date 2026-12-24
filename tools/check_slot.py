@@ -125,6 +125,11 @@ def enter(script, args):
     leave_if_orphaned()
 
 
-_script = os.path.basename(sys.argv[0]) if sys.argv else ""
-if _script in ("annotate_check.py", "annotate_bag.py"):
-    enter(_script, sys.argv[1:])
+def as_program():
+    """enter() for the check sys.argv says is running as the program (tools/check_chain.py sets it in a fork)."""
+    script = os.path.basename(sys.argv[0]) if sys.argv else ""
+    if script in ("annotate_check.py", "annotate_bag.py"):
+        enter(script, sys.argv[1:])
+
+
+as_program()
