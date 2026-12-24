@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -572,11 +573,33 @@
     "enumeration": "9"
    },
    "solution": "UNADORNED",
-   "annotationWithheld": {
-    "why": "The scan confirms 'Get around Ned, though he isn't dressed up': the answer is an anagram of AROUND NED, but 'around' would be both fodder and indicator, and no other clue word signals an anagram.",
-    "clue": "Get around Ned, though he isn't dressed up",
-    "answer": "UNADORNED",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "isn't dressed up",
+      "at": 26,
+      "note": "the clue uses a verb phrase, while the answer is the adjective for someone in that state"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "around Ned",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Invite Ned over, even if he is not in his best clothes.",
+     "walkthrough": "'Around' would make a good anagram signal, but its letters are needed in the mix.",
+     "definitionFit": "Both describe being plain, without decoration or finery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -592,10 +615,33 @@
     "enumeration": "10"
    },
    "solution": "UNDERMINED",
-   "annotationWithheld": {
-    "why": "'Destroyed by drum in dene': the answer is an anagram of DRUM IN DENE, but 'Destroyed' is the only definition and also the only anagram indicator, so one word does two jobs.",
-    "clue": "Destroyed by drum in dene",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "drum in dene",
+       "at": 13,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is wrecked by loud percussion in a wooded valley.",
+     "walkthrough": "'Destroyed' would make a good anagram signal, but it is needed as the definition.",
+     "definitionFit": "Walls dug away from below collapse, so the word can mean ruined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "drum"
+    }
    }
   },
   {
