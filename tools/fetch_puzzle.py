@@ -1268,6 +1268,11 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = definitions.carry_changed_texts(old, puzzle)
     # Writers name a definition's words; its offset in the clue is computed.
     puzzle = definitions.place_puzzle(puzzle)
+    # `asymmetric` stays with the grid it was confirmed for, whatever writer rewrites the file, and comes
+    # over from the clues-only record of a puzzle filed with its grid (tools/grid_halfturn.py carry).
+    import clues_only  # lazy: it imports this module
+    import grid_halfturn
+    grid_halfturn.carry(prior, puzzle, clues_only.read(puzzle["id"]) if corpus and prior is None else None)
     # Every object's keys in the schema's order, so no writer's order survives.
     puzzle = puzzle_schema.order(puzzle)
     puzzle = kept_held_clues(old, puzzle, kept)

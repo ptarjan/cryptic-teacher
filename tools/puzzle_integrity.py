@@ -208,6 +208,7 @@ import dashes
 import definitions
 import enumeration
 import errata
+import grid_halfturn
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
@@ -1517,6 +1518,18 @@ def check_digits(puzzle, flags):
         flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
 
 
+def check_asymmetric(puzzle, flags):
+    """`asymmetric: true` says the printed grid is lopsided, confirmed from the
+    page. It is a bool, and stale when the grid is half-turn symmetric."""
+    if "asymmetric" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    if puzzle["asymmetric"] is not True:
+        flags.append(("SHAPE", pid, f"asymmetric is true or absent, never {puzzle['asymmetric']!r}"))
+    elif grid_halfturn.symmetric(puzzle):
+        flags.append(("SHAPE", pid, "asymmetric: true but the grid is half-turn symmetric: drop the flag"))
+
+
 def check_symbols(puzzle, flags):
     """check_digits for `symbols: true`, the waiver for printed keyboard symbols."""
     if "symbols" not in puzzle:
@@ -1594,6 +1607,7 @@ def check_puzzle(puzzle, today, flags):
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
     check_symbols(puzzle, flags)
+    check_asymmetric(puzzle, flags)
     check_theme_clue(puzzle, flags)
     check_duplicated_clues(puzzle, flags)
     check_annotation_quotes(puzzle, flags)

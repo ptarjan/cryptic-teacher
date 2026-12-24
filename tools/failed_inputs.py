@@ -414,8 +414,9 @@ def due(kind, pid, rec):
         grid = known_grid(pid)
         return bool(grid) and grid != rec.get("grid")
     if "grid_halfturn" in (rec.get("reason") or ""):
-        import grid_halfturn
-        if grid_halfturn.as_printed(pid):   # a lopsided grid confirmed from the scan: listed ids only, no cooldown
+        path = puzzle_paths.find_listed(pid)
+        # a lopsided grid confirmed from the page (`asymmetric`): released at once, no cooldown
+        if path and json.loads(Path(path).read_text(encoding="utf-8")).get("asymmetric") is True:
             return True
     if "code" not in rec:
         return any((TOOLS / f"{m}.py").exists()

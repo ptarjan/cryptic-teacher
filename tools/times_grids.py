@@ -270,19 +270,25 @@ def mirrored(grid):
                for f in flips)
 
 
-#: The puzzle-id series of each blog series whose puzzles may be listed in
-#: tools/data/asymmetric_as_printed.json: only these are looked up there.
+#: The puzzle-id series of each blog series whose puzzles may say `asymmetric`:
+#: only these are looked up.
 PRINTED_ID_SERIES = {"FT": "ftcryptic"}
 
 
 def printed_asymmetric(rec):
-    """Is this puzzle listed in tools/data/asymmetric_as_printed.json, the one
-    list of ids whose lopsided grid was confirmed from the printed picture?
-    Only a listed puzzle may take a grid with no symmetry at all, and then
-    only the one unique grid its answers allow."""
+    """Does this puzzle's file, or the clues-only record held while it has no
+    grid, say `asymmetric: true` (its printed picture shows the lopsided
+    grid)? Only such a puzzle may take a grid with no symmetry at all, and
+    then only the one unique grid its answers allow."""
     series = PRINTED_ID_SERIES.get(rec.get("series"))
-    return bool(series and rec.get("number")
-                and grid_halfturn.as_printed(f"{series}-{rec['number']}"))
+    if not series or not rec.get("number"):
+        return False
+    import clues_only  # late, as puzzle_paths in held_grids
+    import puzzle_paths
+    pid = f"{series}-{rec['number']}"
+    path = puzzle_paths.find(pid)
+    held = json.loads(Path(path).read_text(encoding="utf-8")) if path else clues_only.read(pid)
+    return bool(held) and held.get("asymmetric") is True
 
 
 #: The search budget for each light one_light_wrong lets go of. Every other
@@ -1181,8 +1187,8 @@ def solve(rec, limit=50, max_nodes=DEFAULT_MAX_NODES, thorough=True, budget=None
     about a diagonal or a centre line instead of a half turn, and one light
     freed. A grid with no symmetry at all is never taken: every one this
     module rebuilt was built round a light the parser had not read; the one
-    exception is a puzzle listed in tools/data/asymmetric_as_printed.json (its
-    printed picture shows the lopsided grid), and then only the unique grid.
+    exception is a puzzle that says `asymmetric: true` (its printed picture
+    shows the lopsided grid), and then only the unique grid.
     Not
     `thorough`, the enumeration's lengths are the only second try: the two
     unsymmetric searches and the freed lights are each a whole budget, which

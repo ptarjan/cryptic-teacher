@@ -63,6 +63,12 @@ so an OCR l/1 slip is still refused (`fetch_puzzle.digits_waived`, `puzzle_integ
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only.
 
+A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page, files
+`asymmetric: true`: `tools/grid_halfturn.py` does not hold it, `tools/failed_inputs.py` releases a record held on
+that rule at once, and the grid solver may take its one unique grid with no symmetry (`tools/times_grids.py`; a
+clues-only record may say it too). A rewrite of the same grid keeps it (`grid_halfturn.carry`); it is refused on a
+half-turn symmetric grid (`puzzle_integrity.check_asymmetric`).
+
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
 and annotation files name entries by it. A puzzle file that stores an entry

@@ -19,8 +19,9 @@ held(): the burn's gate (tools/prereset_backfill.sh pool_launch -> worker_gridcu
 grid is not symmetric, under a reason naming #cryptic-desktop's scan fix. The reason names this module, so a change
 here releases it, and the correction of the grid (the puzzle's hash moves) releases it with no clear. Only series
 measured to print asymmetric grids from their own source are exempt (ASYMMETRIC_SERIES); a barred grid is not held.
-A puzzle listed in tools/data/asymmetric_as_printed.json (ids whose lopsided grid was confirmed from the scan) is
-not held either, and failed_inputs.due releases the held record of a listed id (and no other) at once.
+A puzzle whose file says `asymmetric: true` (its printed grid is itself lopsided, confirmed from the page) is not
+held either, and failed_inputs.due releases its held record at once. fetch_puzzle.write_puzzle_file keeps the
+attribute across a rewrite of the same grid (carry()).
 """
 import json
 import re
@@ -39,21 +40,6 @@ LIGHT_KEYS = frozenset({"number", "direction", "position", "length", "clue"})
 HELD = ("grid_halfturn.py: the stored grid is not half-turn symmetric ({n} white cell(s) with a black partner, "
         "e.g. x={x} y={y}): a scan-read cell lost at the edge, so a light is short. Held for #cryptic-desktop's scan "
         "fix; it is released by itself once the grid is corrected")
-
-
-#: A plain JSON list of puzzle ids whose lopsided grid was confirmed from the scan itself (#cryptic-desktop commits it):
-#: they are not held. An absent file is an empty list. failed_inputs.due releases the held records of the listed ids,
-#: and only theirs, the moment one is listed.
-AS_PRINTED_FILE = Path(__file__).resolve().parent / "data" / "asymmetric_as_printed.json"
-
-
-def as_printed(pid=None):
-    """The set of ids in AS_PRINTED_FILE ({} when absent), or whether `pid` is one."""
-    try:
-        ids = frozenset(str(i) for i in json.loads(AS_PRINTED_FILE.read_text(encoding="utf-8")))
-    except FileNotFoundError:
-        ids = frozenset()
-    return ids if pid is None else pid in ids
 
 
 def series_of(puzzle):
@@ -76,9 +62,41 @@ def in_scope(puzzle):
     """Whether the half-turn rule is one this puzzle's grid is held to."""
     if puzzle.get("bars") or puzzle.get("unclued") or not puzzle.get("entries") or not puzzle.get("dimensions"):
         return False
-    if series_of(puzzle) in ASYMMETRIC_SERIES or as_printed(puzzle.get("id")):
+    if series_of(puzzle) in ASYMMETRIC_SERIES or puzzle.get("asymmetric") is True:
         return False
     return (puzzle.get("source") or {}).get("acquiredBy") in SCAN_READERS
+
+
+def grid_of(puzzle):
+    """(cols, rows, white cells), the unclued lights' squares among them; None without a grid."""
+    size = puzzle.get("dimensions")
+    if not size or not puzzle.get("entries"):
+        return None
+    cols, rows = size["cols"], size["rows"]
+    white = white_of(puzzle["entries"], cols, rows)
+    white.update((c["x"], c["y"]) for light in puzzle.get("unclued") or () for c in light["cells"])
+    return cols, rows, white
+
+
+def symmetric(puzzle):
+    """Whether this is a blocked grid that is in fact half-turn symmetric."""
+    grid = grid_of(puzzle)
+    return bool(grid) and not puzzle.get("bars") and not orphans(grid[2], grid[0], grid[1])
+
+
+def carry(old, puzzle, record=None):
+    """Keep `asymmetric` right on `puzzle`, about to be written over the file `old` (None for a new one, then
+    `record` is its clues-only record, if any). The confirmation is of one grid: a rewrite of that grid keeps it,
+    a changed or a symmetric grid loses it."""
+    if old is not None and old.get("asymmetric") is True:
+        if grid_of(old) == grid_of(puzzle):
+            puzzle["asymmetric"] = True
+        else:
+            puzzle.pop("asymmetric", None)
+    elif old is None and record and record.get("asymmetric") is True:
+        puzzle["asymmetric"] = True
+    if puzzle.get("asymmetric") is True and symmetric(puzzle):
+        del puzzle["asymmetric"]
 
 
 def broken(puzzle):

@@ -325,6 +325,8 @@ def write(record, root=None):
     if old:
         first = min(old["source"]["acquiredOn"], record["source"]["acquiredOn"])
         record = {**record, "source": {**record["source"], "acquiredOn": first}}
+        if old.get("asymmetric") and old.get("dimensions") == record.get("dimensions"):
+            record["asymmetric"] = True   # confirmed from the page; a re-read does not state it
     record = puzzle_schema.order(puzzle_schema.prune(record), puzzle_schema.CLUES_ONLY)
     puzzle_integrity.refuse_bad_clues_only(record)
     path = path_for(record["id"], root)

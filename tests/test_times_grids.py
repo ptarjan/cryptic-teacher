@@ -247,22 +247,30 @@ NONE = (".....", ".#...", "...#.", ".#...", "..#..")
 r, (g, how) = solved(DIAG)
 print("DIAGONAL", how, g == [DIAG], rg.reconstruct(rg.lights_from_grid(DIAG), 5, 5)[0])
 print("NO_SYMMETRY", T.solve(solved(NONE)[0])[1].startswith("unique"))
-# ... unless its id is in tools/data/asymmetric_as_printed.json (the printed
-# picture shows it lopsided): then the one unique grid is taken, and only for
-# the listed id.
-import grid_halfturn
-_listed = pathlib.Path(tempfile.mkdtemp()) / "asymmetric_as_printed.json"
-_listed.write_text(json.dumps(["testsr-7"]))
-_real_listed, grid_halfturn.AS_PRINTED_FILE = grid_halfturn.AS_PRINTED_FILE, _listed
-T.PRINTED_ID_SERIES["Test"] = "testsr"
+# ... unless its file, or its clues-only record, says `asymmetric: true` (the
+# printed picture shows it lopsided): then the one unique grid is taken, and
+# only for that puzzle.
+import clues_only
+import puzzle_paths
+_tmp = pathlib.Path(tempfile.mkdtemp())
+for _dir, _pid, _held in (("puzzles/ftcryptic/2020", "ftcryptic-7", {"asymmetric": True}),
+                          ("clues_only/ftcryptic", "ftcryptic-9", {"asymmetric": True}),
+                          ("puzzles/ftcryptic/2020", "ftcryptic-8", {})):
+    (_tmp / _dir).mkdir(parents=True, exist_ok=True)
+    (_tmp / _dir / f"{_pid}.json").write_text(json.dumps(_held))
+_real_dirs = puzzle_paths.PUZZLE_DIR, clues_only.DIR
+puzzle_paths.PUZZLE_DIR, clues_only.DIR = _tmp / "puzzles", _tmp / "clues_only"
+T.PRINTED_ID_SERIES["Test"] = "ftcryptic"
 try:
     _none = solved(NONE)[0]
     _g7, _how7 = T.solve(dict(_none, number=7))
     _g8, _how8 = T.solve(dict(_none, number=8))
+    _g9, _how9 = T.solve(dict(_none, number=9))
     print("AS_PRINTED_LISTED", _how7, _g7 == [NONE])
     print("AS_PRINTED_UNLISTED", _how8.startswith("unique"), _g8)
+    print("AS_PRINTED_RECORD", _how9, _g9 == [NONE])
 finally:
-    grid_halfturn.AS_PRINTED_FILE = _real_listed
+    puzzle_paths.PUZZLE_DIR, clues_only.DIR = _real_dirs
     del T.PRINTED_ID_SERIES["Test"]
 
 # An answer blogged at the wrong length under an enumeration that has it right
@@ -610,8 +618,9 @@ check('a list that skips a number has the light put back by the tolerant search'
 check('a line of blocks past the cap is refused, one at the cap is not', 'True [] True', field('CAP'))
 check('a diagonal-symmetric grid is rebuilt, and no half-turn one fits it', 'unique, mirror symmetry True []', field('DIAGONAL'))
 check('a grid with no symmetry at all is not taken', 'False', field('NO_SYMMETRY'))
-check('a listed id takes its unique asymmetric grid', 'unique, mirror symmetry, asymmetric as printed True', field('AS_PRINTED_LISTED'))
-check('the same puzzle unlisted is refused', 'False []', field('AS_PRINTED_UNLISTED'))
+check('a puzzle saying asymmetric takes its unique asymmetric grid', 'unique, mirror symmetry, asymmetric as printed True', field('AS_PRINTED_LISTED'))
+check('the same puzzle without it is refused', 'False []', field('AS_PRINTED_UNLISTED'))
+check('a clues-only record saying it does too', 'unique, mirror symmetry, asymmetric as printed True', field('AS_PRINTED_RECORD'))
 check("an answer at the wrong length is rebuilt at its enumeration's", 'unique, enumeration length True', field('ENUM_LENGTH'))
 check('an answer cut off inside a phrase keeps its letters; a short one-word answer does not', "([(1, 'across', 17), (2, 'down', 6), (3, 'down', 3)], ['WORST', None, 'CAT'])", field('ENUM_CUT'))
 check('one wrong light with no enumeration is found by freeing it', 'unique, tolerant: one light wrong at 1 across True', field('ONE_WRONG'))

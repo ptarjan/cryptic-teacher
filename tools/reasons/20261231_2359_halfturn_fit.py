@@ -1,7 +1,7 @@
 """HALFTURN_FIT (independent-2201): a scanned blocked grid one cell pair off half-turn symmetry, with a clue list that lay on no
 grid as read, is completed by the one half-turn completion the clue numbers and counts lie on (tools/grid_halfturn_fit.py). The
 1993-11-08 Independent's picture read the cell under a smudged "13" as a block: its clues were laid loose on lights numbered
-otherwise and the page was filed (and listed in asymmetric_as_printed.json on counts that fitted those loose lights).
+otherwise and the page was filed (and accepted as printed lopsided on counts that fitted those loose lights).
 Due: the 68 editions whose filed puzzle holds one such pair today (tools_local class scan 12-06), read before REREAD. A page
 whose list lies on its grid as read, or on no single completion, is read as before."""
 from fix_reasons import Reason

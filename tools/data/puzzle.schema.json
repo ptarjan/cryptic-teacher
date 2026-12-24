@@ -351,6 +351,10 @@
    "description": "The preamble waiver for printed keyboard symbols: a themed puzzle whose preamble (kept verbatim) says squares hold them. Solutions may then hold the characters of fetch_puzzle.SYMBOL_NAMES beside A-Z; app.js takes them into the squares. Needs the preamble and a solution with a symbol (puzzle_integrity.check_symbols).",
    "const": true
   },
+  "asymmetric": {
+   "description": "The printed grid itself is lopsided (not half-turn symmetric), confirmed from the page. Such a puzzle is not held by tools/grid_halfturn.py, and the grid solver may take its one unique grid with no symmetry (tools/times_grids.py). Kept across a rewrite of the same grid (grid_halfturn.carry); stale on a symmetric one (puzzle_integrity.check_asymmetric).",
+   "const": true
+  },
   "entries": {
    "type": "array",
    "minItems": 1,
@@ -1860,6 +1864,10 @@
     },
     "year": {
      "$ref": "#/properties/year"
+    },
+    "asymmetric": {
+     "description": "As for a grid puzzle: the printed grid is lopsided, so the one unique grid with no symmetry may be taken. The puzzle filed from this record keeps it.",
+     "$ref": "#/properties/asymmetric"
     },
     "preamble": {
      "description": "The instruction printed above the clues, as for a grid puzzle: a jigsaw's \"Method:\" line, without the label.",

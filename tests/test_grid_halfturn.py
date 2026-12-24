@@ -65,31 +65,62 @@ bare = [entry(1, "across", 0, 0, 5), entry(4, "across", 0, 2, 5), entry(5, "acro
         entry(1, "down", 0, 0, 4), entry(2, "down", 2, 0, 5), entry(3, "down", 4, 0, 5)]
 check("no counts: 3-down would lose its first cell", None, g.mend(puzzle(bare))[1])
 
-# tools/data/asymmetric_as_printed.json: ids whose lopsided grid the scan confirms are not held; absent = empty list.
+# `asymmetric: true` in the puzzle's own file (its printed grid is lopsided): not held.
 import json
 import tempfile
 
 import failed_inputs
+import puzzle_integrity
+import puzzle_paths
 
-tmp = Path(tempfile.mkdtemp())
-real = g.AS_PRINTED_FILE
+check("a puzzle saying asymmetric is not held", None, g.held(puzzle(CUT, pid="telegraph-7", asymmetric=True)))
+check("one that does not is still held", True, bool(g.held(puzzle(CUT, pid="telegraph-8"))))
+
+# The held record of a puzzle whose file says so is due at once, another's is not (same reason, same puzzle hash).
+real_dir = puzzle_paths.PUZZLE_DIR
 try:
-    g.AS_PRINTED_FILE = tmp / "absent.json"
-    check("absent file is an empty list", frozenset(), g.as_printed())
-    check("absent file: still held", True, bool(g.held(puzzle(CUT, pid="telegraph-7"))))
-    listed = tmp / "asymmetric_as_printed.json"
-    listed.write_text(json.dumps(["telegraph-7"]))
-    g.AS_PRINTED_FILE = listed
-    check("a listed id is not held", None, g.held(puzzle(CUT, pid="telegraph-7")))
-    check("an unlisted id is still held", True, bool(g.held(puzzle(CUT, pid="telegraph-8"))))
-    # the held record of a listed id is due at once, an unlisted one's is not (same reason, same puzzle hash)
-    held_rec = {"puzzle": failed_inputs.input_hash("telegraph-7"), "reason": g.HELD.format(n=1, x=0, y=4), "judged": True,
-                "date": "2999-01-01T00:00:00+00:00", "retries": 0, "code": "x"}
-    check("listed id's record is released", True, failed_inputs.due("annotate", "telegraph-7", held_rec))
-    held_rec["puzzle"] = failed_inputs.input_hash("telegraph-8")
-    check("another id's record stays held", False, failed_inputs.due("annotate", "telegraph-8", held_rec))
+    puzzle_paths.PUZZLE_DIR = Path(tempfile.mkdtemp())
+    for pid, more in (("telegraph-7", {"asymmetric": True}), ("telegraph-8", {})):
+        folder = puzzle_paths.PUZZLE_DIR / "telegraph" / "1950"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{pid}.json").write_text(json.dumps(puzzle(CUT, pid=pid, **more)))
+    held_rec = {"reason": g.HELD.format(n=1, x=0, y=4), "judged": True, "date": "2999-01-01T00:00:00+00:00",
+                "retries": 0, "code": "x"}
+    for pid, want in (("telegraph-7", True), ("telegraph-8", False)):
+        rec = dict(held_rec, puzzle=failed_inputs.input_hash(pid))
+        check(f"{pid}: held record due", want, failed_inputs.due("annotate", pid, rec))
 finally:
-    g.AS_PRINTED_FILE = real
+    puzzle_paths.PUZZLE_DIR = real_dir
+
+
+# The stale check.
+def stale(p):
+    flags = []
+    puzzle_integrity.check_asymmetric(p, flags)
+    return [f[2] for f in flags]
+
+
+check("lopsided and saying so", [], stale(puzzle(CUT, asymmetric=True)))
+check("absent", [], stale(puzzle(FULL)))
+check("symmetric grid: stale", True, "half-turn symmetric" in "".join(stale(puzzle(FULL, asymmetric=True))))
+check("never false", True, bool(stale(puzzle(CUT, asymmetric=False))))
+
+
+# A rewrite (write_puzzle_file asks carry): kept on the same grid, gone with a changed or a symmetric one.
+def carried(old, new, record=None):
+    g.carry(old, new, record)
+    return new.get("asymmetric")
+
+
+was = puzzle(CUT, asymmetric=True)
+check("refile of the same grid keeps it", True, carried(was, puzzle(CUT)))
+check("a mend to a symmetric grid drops it", None, carried(was, puzzle(FULL, asymmetric=True)))
+other = [dict(e) for e in CUT]
+other[2] = entry(5, "across", 2, 4, 3)   # (1,4) goes black as well
+check("another lopsided grid is not the confirmed one", None, carried(was, puzzle(other, asymmetric=True)))
+check("filed from a clues-only record that says so", True, carried(None, puzzle(CUT), {"asymmetric": True}))
+check("filed symmetric from such a record", None, carried(None, puzzle(FULL), {"asymmetric": True}))
+check("a new puzzle without one", None, carried(None, puzzle(CUT)))
 
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)
