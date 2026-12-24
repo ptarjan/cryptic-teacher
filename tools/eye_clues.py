@@ -5,7 +5,7 @@ A page is cut by where the filer's own cached line boxes (CROPS/rapid/<date>_<nu
 (CROPS/unfiled/<id>.json) holds: two columns, from the ACROSS heading to the rule of the grid under them. The pictures
 carry no OCR text. tools/file_held_copies.py --typed files what comes back.
 
-    python3 tools/eye_clues.py --work DIR [--per-list 15] [--lists N]     # DIR/lists/cN.txt, DIR/lists/cN/<id>.png
+    CT_DOWNLOADS=<the local copy of the scans> python3 tools/eye_clues.py --work DIR [--per-list 15] [--lists N]     # DIR/lists/cN.txt, DIR/lists/cN/<id>.png
 
 Lists are written as they fill, in order of how likely a page is to file whole (fewest blank lights of the held copy), so
 readers can start on c0 while the rest are cut. A page whose last column runs into the scan's edge, or with no usable
@@ -20,10 +20,8 @@ import sys
 import types
 from pathlib import Path
 
-os.environ.setdefault("CT_DOWNLOADS", "/data/home/media_local/cryptic-setter-data")  # this machine's copy, never the share
-
-import downloads  # noqa: E402
-import file_held_copies as held_copies  # noqa: E402
+import downloads
+import file_held_copies as held_copies
 
 CROPS = Path(os.path.expanduser("~/.cache/archive_org_crops"))
 ROOT = Path(__file__).resolve().parent.parent
@@ -258,6 +256,8 @@ def main(argv=None):
     ap.add_argument("--per-list", type=int, default=15)
     ap.add_argument("--lists", type=int, help="stop once this many lists are written")
     args = ap.parse_args(argv)
+    if not os.environ.get("CT_DOWNLOADS"):
+        ap.error("set CT_DOWNLOADS to this machine's copy of the scans: cutting reads whole pages, too much for the share")
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
     out = args.work / "lists"
