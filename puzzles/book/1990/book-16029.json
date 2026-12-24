@@ -25,14 +25,29 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "32 entries, 56 crossings, 0 conflicts, 13-across left blank (its definition is mid-clue)",
+  "check": "32 entries, 56 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "13-across"
-  ]
+  "looked": {
+   "2-down": {
+    "answer": "QUARTER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "NOTE",
+    "sure": 90,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "LIMB",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -725,10 +740,50 @@
     "text": "Men given credit here you'll have in mind",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "Clue as held: 'Men given credit here you'll have in mind'. The likely answer TALLY (MEN + TALLY = MENTALLY, 'in mind') has its definition 'credit' mid-clue, so the solve check refused it and the light is blank until a key is published.",
-    "clue": "Men given credit here you'll have in mind",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "TALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "credit",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 4,
+       "note": "given says one thing is supplied with another, so the result is the longer word and the added part must come off"
+      },
+      {
+       "text": "here you'll have",
+       "at": 17,
+       "note": "here you'll have announces what results once the two parts are joined, so work back from that longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in mind",
+       "at": 34,
+       "gives": "MENTALLY",
+       "note": "something done in mind is done mentally, inside the head"
+      },
+      {
+       "words": "Men",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You will remember some men who are given credit in this place.",
+     "walkthrough": "The clue runs as a sum: 'Men' put in front of the answer makes a word for 'in mind'. That leaves the definition in the middle of the clue, not at either end.",
+     "definitionFit": "Goods sold by a British tallyman were paid for in instalments, and the running account of what was owed gave its name to the arrangement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
    }
   },
   {
