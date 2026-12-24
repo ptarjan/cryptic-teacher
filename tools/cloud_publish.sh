@@ -24,7 +24,7 @@ WORK="${CT_PUBLISH_DIR:-${RUNNER_TEMP:-/tmp}/ct-publish}"
 export CT_CLOUD_DIR="$WORK/cloud"
 #: Puzzles a turn claims, and how many results are checked at once: python, about 400 MB each.
 MOST="${CT_PUBLISH_MOST:-80}"
-WIDTH="${CT_PUBLISH_WIDTH:-$(nproc)}"
+WIDTH="${CT_PUBLISH_WIDTH:-$(nproc --all)}"   # --all: a plain nproc says 1 where OMP_NUM_THREADS is 1
 #: Seconds from one push to the next: every push starts CI runs and a site build.
 GAP="${CT_PUBLISH_GAP:-240}"
 #: Seconds between looks while nothing waits, and how long nothing may be out before the run ends.
