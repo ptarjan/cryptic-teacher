@@ -15,8 +15,101 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SWAGGER",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "LORDS",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "DRAWNGAME",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PURGE",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ENDEAVOUR",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NOENTRY",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "REDWINE",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "RANCH",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "GOBETWEEN",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "BUSYBEE",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "RELIC",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CHEATED",
+    "sure": 88,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "LISLE",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ARBITER",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OPENOUT",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "THEATRE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SALUTED",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +122,59 @@
    "clue": {
     "text": "Sordid result of peculiar fish swallowing half a seal",
     "enumeration": "7"
+   },
+   "solution": "SQUALID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sordid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 31,
+       "note": "to swallow is to take inside, so one piece ends up within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peculiar fish",
+       "at": 17,
+       "gives": "SQUID",
+       "note": "a squid is an odd-looking sea creature sold as fish"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 42,
+         "note": "only two of the four letters are wanted, and here it is the later two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seal",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd sea creature makes a nasty mess by gulping down part of a seal.",
+     "walkthrough": "'Peculiar' looks like an anagram signal, but it only describes the odd ten-armed creature. The clue does not say which half to take; the crossing letters settle it.",
+     "definitionFit": "Both words describe something dirty, mean and degraded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "peculiar"
+    }
    }
   },
   {
@@ -40,11 +186,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Is your dog at this boastfulne beheaded?",
-    "enumeration": "7",
-    "asPrinted": [
-     "boastfulne"
-    ]
+    "text": "Is your dog at this boastfulness beheaded?",
+    "enumeration": "7"
+   },
+   "solution": "SWAGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is your dog at this boastfulness beheaded?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is your dog at this boastfulness beheaded?",
+       "at": 0,
+       "note": "take a word for boastfulness; without its first letter it describes a dog with a busy tail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Beheaded' has nothing to do with the dog's fate: it removes the first letter of the answer, leaving 'wagger', a dog with a happy tail.",
+     "definitionFit": "Strutting, bragging behaviour is boastfulness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -58,6 +229,12 @@
    "clue": {
     "text": "Still well cover but the tail's the wrong plat surely",
     "enumeration": "7"
+   },
+   "solution": "UNSHORN",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Still well cover but the tail's the wrong plat surely\". The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"Still well covered but the tail's the wrong place surely\" (OCR misread: the feed reads 'cover' and 'plat' where the sense needs 'covered' and 'place', line ends being lost), which is more than a misread and has no scan behind it.",
+    "clue": "Still well cover but the tail's the wrong plat surely",
+    "answer": "UNSHORN"
    }
   },
   {
@@ -71,6 +248,35 @@
    "clue": {
     "text": "Where they do what is cricket",
     "enumeration": "5"
+   },
+   "solution": "LORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where they do what is cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where they do what is cricket",
+       "at": 0,
+       "note": "take the last word literally, as the game, and think of its most famous ground"
+      }
+     ]
+    },
+    "spelling": "LORD'S",
+    "explanation": {
+     "walkthrough": "'What is cricket' usually means what is fair and proper; here it is the game itself. The answer is a famous London cricket ground.",
+     "definitionFit": "It is the London ground regarded as the home of the game."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
    }
   },
   {
@@ -82,12 +288,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Inconclusive future at 3 dow (two words-5,",
+    "text": "Inconclusive fixture at 3 down (two words-5,",
     "enumeration": "9",
     "asPrinted": [
      "(two"
     ],
     "countFrom": "grid"
+   },
+   "solution": "DRAWNGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inconclusive fixture at 3 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inconclusive fixture at 3 down",
+       "at": 0,
+       "note": "3 down is a sports ground, so think of a match there that nobody wins"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket, a match unfinished when time runs out has no winner, however far ahead one side may be.",
+     "definitionFit": "A match that ends without a winner is inconclusive."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -101,6 +333,44 @@
    "clue": {
     "text": "They didn't hesitate in this English town by the sound of it",
     "enumeration": "7"
+   },
+   "solution": "PRESTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this English town",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PRESTON",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 42,
+       "note": "this phrase asks for something to be heard rather than read as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They didn't hesitate",
+       "at": 0,
+       "gives": "PRESSEDON",
+       "note": "people who did not hesitate pressed on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of a certain town in England seem to have been decisive.",
+     "walkthrough": "The town is in Lancashire, in north-west England.",
+     "definitionFit": "It is a real place in Lancashire, now a city but still a town when the clue appeared in 1941."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -112,11 +382,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dictators' \"rec ganisation means a dead en for many",
-    "enumeration": "5",
-    "asPrinted": [
-     "ganisation"
-    ]
+    "text": "Dictators' \"reorganisation\" means a dead end for many",
+    "enumeration": "5"
+   },
+   "solution": "PURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dictators' \"reorganisation\" means a dead end for many",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dictators' \"reorganisation\" means a dead end for many",
+       "at": 0,
+       "note": "think of the violent removal of rivals and suspects from a party or state"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation marks show that 'reorganisation' is a euphemism, and 'dead end' is grimly literal. In 1941 the killings ordered by Stalin and Hitler were recent memory.",
+     "definitionFit": "Tyrants remove opponents this way, often by having them killed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dead"
+    }
    }
   },
   {
@@ -128,8 +423,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Try to start wi the finish",
+    "text": "Try to start with the finish",
     "enumeration": "9"
+   },
+   "solution": "ENDEAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try to start with the finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Try to start with the finish",
+       "at": 0,
+       "note": "a word meaning try, whose first three letters mean finish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like advice to work backwards. 'Start with the finish' describes the spelling: the answer opens with 'end'. The remaining letters are not clued.",
+     "definitionFit": "Each means to make an effort to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
@@ -143,6 +466,12 @@
    "clue": {
     "text": "Cavell has made a first pa to it, yet",
     "enumeration": "7"
+   },
+   "solution": "TRIPOLI",
+   "annotationWithheld": {
+    "why": "Held as 'Cavell has made a first pa to it, yet': 'Cavell' is probably Wavell, but the word cut to 'pa' is lost (pass, part, payment) and a 'not' may be missing, so the clue cannot be restored or explained; no scan exists.",
+    "clue": "Cavell has made a first pa to it, yet",
+    "answer": "TRIPOLI"
    }
   },
   {
@@ -162,6 +491,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notice of one way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notice of one way",
+       "at": 0,
+       "note": "think of the road sign seen by a driver at the wrong end of a one-way street"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Notice' is a noun here, a sign on a post. It stands at the end of a one-way street where traffic only comes out.",
+     "definitionFit": "This road sign warns drivers not to go into a one-way street from the wrong end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notice"
+    }
    }
   },
   {
@@ -175,6 +531,51 @@
    "clue": {
     "text": "Country where they put us in Roman rooms",
     "enumeration": "7"
+   },
+   "solution": "AUSTRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "they put",
+       "at": 14,
+       "note": "putting something somewhere means placing one piece within another"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in shows that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman rooms",
+       "at": 29,
+       "gives": "ATRIA",
+       "note": "atria were the central halls of Roman houses"
+      },
+      {
+       "words": "us",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors to a foreign land are given ancient quarters to stay in.",
+     "walkthrough": "'Us' is simply the two letters printed, not a hint at Britain or America.",
+     "definitionFit": "It is a state in central Europe, with Vienna as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "us"
+    }
    }
   },
   {
@@ -194,6 +595,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink with meat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink with meat?",
+       "at": 0,
+       "note": "think of the traditional rule about which bottle to open with beef or lamb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue relies on the old dining rule that beef and lamb call for one colour of bottle and fish for the other.",
+     "definitionFit": "Claret or burgundy is the customary partner for beef or lamb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -213,6 +640,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODSENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in bad meaning",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuffing in",
+       "at": 11,
+       "note": "stuffing goes inside a roast, so one piece is packed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 23,
+       "gives": "GOOSE",
+       "note": "a goose is a large farmyard bird"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 5,
+         "note": "mixed means stirred up, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Send",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is asked to send some blended stuffing for the roast.",
+     "walkthrough": "'Mixed stuffing' sounds like sage and onion; split it, since each word is a separate instruction.",
+     "definitionFit": "Sense can be another word for meaning, and what is not bad is the opposite, favourable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuffing"
+    }
    }
   },
   {
@@ -226,6 +705,40 @@
    "clue": {
     "text": "Float otherwise higher up",
     "enumeration": "5"
+   },
+   "solution": "ALOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "higher up",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 6,
+       "note": "otherwise means in another way, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Float",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something drifts, or else it is further up.",
+     "walkthrough": "'Float' tempts you to look for a word meaning drift, but it only supplies letters.",
+     "definitionFit": "Both describe something overhead, such as a kite in the sky or a sailor in the rigging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Float"
+    }
    }
   },
   {
@@ -239,6 +752,34 @@
    "clue": {
     "text": "Steers' home?",
     "enumeration": "5"
+   },
+   "solution": "RANCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steers' home?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Steers' home?",
+       "at": 0,
+       "note": "steers are young bullocks here, so think of where cattle are raised"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Steers' could suggest someone driving home; the apostrophe shows it is a noun, meaning cattle.",
+     "definitionFit": "Cattle are reared and kept on such a farm, especially in the American West."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Steers'"
+    }
    }
   },
   {
@@ -250,11 +791,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "He likes a war drink about te this darkie",
+    "text": "He likes a warm drink about ten this darkie",
     "enumeration": "9",
     "asPrinted": [
      "darkie"
     ]
+   },
+   "solution": "HOTTENTOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this darkie",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He likes a warm drink",
+       "at": 0,
+       "gives": "HOTTOT",
+       "note": "what he likes is a hot tot, a small warming drink of spirits"
+      },
+      {
+       "words": "ten",
+       "at": 28,
+       "gives": "TEN",
+       "note": "the number is written out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man enjoys a warming drink at around ten o'clock.",
+     "walkthrough": "The definition is a racist term printed in 1941, and the answer, an old colonial name for the Khoekhoe people of southern Africa, is also now considered offensive.",
+     "definitionFit": "Colonial writers used this name for the Khoekhoe, a people of southern Africa; both terms are offensive today."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -268,6 +851,40 @@
    "clue": {
     "text": "\"Is no amity\" (anag.)",
     "enumeration": "9"
+   },
+   "solution": "ANIMOSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Is no amity\" (anag.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "this is the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is no amity",
+       "at": 1
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A blunt remark says that friendship is lacking.",
+     "walkthrough": "The phrase to be rearranged also describes the answer, so the same words serve as wordplay and definition.",
+     "definitionFit": "Amity is friendship, and where there is none you may find hostility or ill will."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -281,6 +898,12 @@
    "clue": {
     "text": "Not but in no way ginning",
     "enumeration": "9"
+   },
+   "solution": "INNOCUOUS",
+   "annotationWithheld": {
+    "why": "Held as 'Not but in no way ginning': at least one word is missing after 'Not' and 'ginning' is the end of a cut or misread word (winning, beginning), so neither definition nor wordplay can be read; no scan exists.",
+    "clue": "Not but in no way ginning",
+    "answer": "INNOCUOUS"
    }
   },
   {
@@ -294,6 +917,31 @@
    "clue": {
     "text": "Intermediary advice to those walking among trees",
     "enumeration": "9"
+   },
+   "solution": "GOBETWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intermediary",
+      "at": 0,
+      "meaning": "a person who carries messages or terms from one side to another"
+     },
+     {
+      "text": "advice to those walking among trees",
+      "at": 13,
+      "meaning": "an instruction to walkers in a wood: pass through the gaps, not into the trunks"
+     }
+    ],
+    "explanation": {
+     "surface": "A third party gives some guidance to people strolling in a wood.",
+     "walkthrough": "'Intermediary' looks like an adjective describing the advice, but it is a noun and a definition by itself.",
+     "definitionFit": "One sense is a messenger linking two parties; the other tells ramblers to pass through the gaps in a wood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Intermediary"
+    }
    }
   },
   {
@@ -307,6 +955,12 @@
    "clue": {
     "text": "To annoy an sect is courted",
     "enumeration": "7"
+   },
+   "solution": "GALLANT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'To annoy an sect is courted'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'To annoy an insect is courtly' (OCR misread: the feed reads 'an sect' and 'courted' where the wordplay needs 'an insect' and the definition 'courtly'), which is more than a misread and has no scan behind it.",
+    "clue": "To annoy an sect is courted",
+    "answer": "GALLANT"
    }
   },
   {
@@ -318,7 +972,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not dree evidently",
+    "text": "Not drone evidently",
     "enumeration": "4,3",
     "separators": [
      {
@@ -326,6 +980,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUSYBEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not drone evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not drone evidently",
+       "at": 0,
+       "note": "a drone is a male in the hive that does no work, so think of the opposite type"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'drone' is the male that gathers no honey, and so also an idle person. The answer names an industrious insect or an industrious person.",
+     "definitionFit": "Drones do no work, so an industrious member of the hive is clearly not one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drone"
+    }
    }
   },
   {
@@ -339,6 +1021,32 @@
    "clue": {
     "text": "A museum piece, probably",
     "enumeration": "5"
+   },
+   "solution": "RELIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A museum piece, probably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A museum piece, probably",
+       "at": 0,
+       "note": "think of an old object that has survived from the past and might be put on show"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Probably' admits that such objects are not always in museums; some are kept in churches.",
+     "definitionFit": "A surviving object from an earlier age is the kind of thing shown in a museum."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -350,7 +1058,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Arranged fo help in oaf",
+    "text": "Arranged for help in oaf",
     "enumeration": "4,3",
     "separators": [
      {
@@ -358,6 +1066,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAIDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arranged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in shows that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oaf",
+       "at": 21,
+       "gives": "LOUT",
+       "note": "a lout is a clumsy, ill-mannered man"
+      },
+      {
+       "words": "help",
+       "at": 13,
+       "gives": "AID",
+       "note": "aid means help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has organised assistance through a clumsy fellow.",
+     "walkthrough": "'Arranged' could signal an anagram, but here it is the definition.",
+     "definitionFit": "Things set in order, such as goods on a stall or a garden, have been arranged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arranged"
+    }
    }
   },
   {
@@ -369,8 +1119,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "One rogue has this ca make man angry",
+    "text": "One rogue has this can make man angry",
     "enumeration": "7"
+   },
+   "solution": "CHEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One rogue has this can make man angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One rogue has this can make man angry",
+       "at": 0,
+       "note": "think of what a swindler has done to his victim, who is furious about it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is compressed: 'has' goes with the answer, as in what a rogue has done to somebody.",
+     "definitionFit": "A rogue has swindled his victim, and being swindled makes people angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
    }
   },
   {
@@ -384,6 +1161,32 @@
    "clue": {
     "text": "A thread",
     "enumeration": "5"
+   },
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thread",
+       "at": 0,
+       "note": "think of the fine, smooth cotton used for stockings and gloves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The cotton takes its name from the old spelling of the French city now called Lille.",
+     "definitionFit": "It is a strong, smooth cotton yarn once widely used for stockings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -397,6 +1200,40 @@
    "clue": {
     "text": "Is film ace disguised as double",
     "enumeration": "9"
+   },
+   "solution": "FACSIMILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "double",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguised",
+       "at": 12,
+       "note": "a disguise changes how something looks, so the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is film ace",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a top screen performer is made up as a stand-in.",
+     "walkthrough": "After 'film', 'double' suggests a stand-in for an actor; the answer is a double of a document or object.",
+     "definitionFit": "Each means an exact copy of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
    }
   },
   {
@@ -410,6 +1247,12 @@
    "clue": {
     "text": "A compels body?",
     "enumeration": "5"
+   },
+   "solution": "FORCE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A compels body?'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'A compelling body?' (OCR misread: the feed reads 'compels' where the grammar needs 'compelling' before 'body'), which is more than a misread and has no scan behind it.",
+    "clue": "A compels body?",
+    "answer": "FORCE"
    }
   },
   {
@@ -421,8 +1264,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Perfect neti on number",
+    "text": "Perfect notion number",
     "enumeration": "5"
+   },
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "notion",
+       "at": 8,
+       "gives": "IDEA",
+       "note": "a notion is a thought or idea"
+      },
+      {
+       "words": "number",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faultless thought is followed by a figure.",
+     "walkthrough": "'Number' often gives N or NO, but here it is a Roman numeral.",
+     "definitionFit": "Something that could not be better, such as ideal conditions, is perfect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -436,6 +1314,34 @@
    "clue": {
     "text": "Umpire with centre-bit",
     "enumeration": "7"
+   },
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Umpire with centre-bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Umpire with centre-bit",
+       "at": 0,
+       "note": "someone who judges a dispute, and the word for that person has 'bit' as its three central letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A centre-bit is a carpenter's drilling tool, but the hyphenated word is really a remark about the middle letters. The letters on either side are not clued.",
+     "definitionFit": "Both are people appointed to settle a dispute between two sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "centre-bit"
+    }
    }
   },
   {
@@ -455,6 +1361,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expand like a flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expand like a flower",
+       "at": 0,
+       "note": "think of what a bud does as its petals spread"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate wordplay: 'like a flower' illustrates the kind of expansion meant.",
+     "definitionFit": "A bud unfolds and spreads its petals as it blooms."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -468,6 +1400,34 @@
    "clue": {
     "text": "This building is never without warmth",
     "enumeration": "7"
+   },
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This building is never without warmth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This building is never without warmth",
+       "at": 0,
+       "note": "a place of entertainment whose name has a word for warmth among its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The warmth is in the name, not the radiators: letters two to five spell 'heat'. The other letters are not clued.",
+     "definitionFit": "A playhouse is a building, and its name always contains a word meaning warmth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "warmth"
+    }
    }
   },
   {
@@ -479,8 +1439,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "What the fellow who hadn't got his commis si did at general meeting",
+    "text": "What the fellow who hadn't got his commission did at general meeting",
     "enumeration": "7"
+   },
+   "solution": "SALUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the fellow who hadn't got his commission did at general meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the fellow who hadn't got his commission did at general meeting",
+       "at": 0,
+       "note": "a commission makes a soldier an officer; the man without one meets a general"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an unpaid salesman at a company meeting. The commission is an officer's, and the 'general meeting' is an encounter with a general.",
+     "definitionFit": "A private soldier raises his hand to his cap when he meets a senior officer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "general"
+    }
    }
   }
  ]
