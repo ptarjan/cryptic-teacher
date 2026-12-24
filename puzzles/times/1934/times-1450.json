@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -43,10 +44,29 @@
     ]
    },
    "solution": "DRYTOAST",
-   "annotationWithheld": {
-    "why": "Clue 'Invalid fare for a contradictory sort of \"health\" (two words)' describes DRY TOAST (a toast with no drink, invalid's food), not the held DRYROAST; the held answer and its crossings are unreliable OCR.",
-    "clue": "Invalid fare for a contradictory sort of \"health\" (two words)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invalid fare",
+      "at": 0,
+      "meaning": "read 'invalid' as a sick person: plain, unbuttered food for someone with a weak stomach"
+     },
+     {
+      "text": "a contradictory sort of \"health\"",
+      "at": 17,
+      "meaning": "a 'health' is drunk to somebody in alcohol, so one taken without any would contradict itself"
+     }
+    ],
+    "explanation": {
+     "surface": "A meal that breaks the rules is offered as a strange kind of wellbeing.",
+     "walkthrough": "'Invalid' is the noun, a patient, not the adjective meaning void; 'health' is what you drink to at a dinner.",
+     "definitionFit": "Browned bread without butter was the classic sickroom food; pledging someone's health without alcohol is the same phrase taken another way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Invalid"
+    }
    }
   },
   {
@@ -62,10 +82,33 @@
     "enumeration": "5"
    },
    "solution": "DOMED",
-   "annotationWithheld": {
-    "why": "Clue 'Rounded off, as one might say' gives no clear parse for DOMED as held: 'off, as one might say' has no sound-alike that fits, so the OCR text looks damaged.",
-    "clue": "Rounded off, as one might say",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rounded off, as one might say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rounded off, as one might say",
+       "at": 0,
+       "note": "take 'rounded off' literally: a building finished at the top with a curved roof, not a task completed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has neatly brought a piece of work to its close.",
+     "walkthrough": "'Rounded off' usually means completed; here the thing really is round where it ends, as St Paul's Cathedral is.",
+     "definitionFit": "A building topped with a hemispherical roof, like a cathedral or a mosque, ends in a curve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rounded"
+    }
    }
   },
   {
@@ -81,10 +124,33 @@
     "enumeration": "9"
    },
    "solution": "YODELLING",
-   "annotationWithheld": {
-    "why": "Held as 'Calling of the Swiss season': the last word 'season' looks like a stray from 7 down ('The sea — serpent might say', SILLY), so the clue is probably the cryptic definition 'Calling of the Swiss', but there is no scan, reprint or search result to confirm the printed text.",
-    "clue": "Calling of the Swiss season",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calling of the Swiss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Calling of the Swiss",
+       "at": 0,
+       "note": "read 'calling' as shouting, not as a vocation: the cry that carries from one Alpine mountainside to another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks what profession the people of Switzerland follow.",
+     "walkthrough": "'Calling' looks like a trade, so banking or watchmaking comes to mind; it is a noise made with the voice.",
+     "definitionFit": "Alpine herdsmen sent this wavering, high-and-low song across the valleys to one another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Calling"
+    }
    }
   },
   {
@@ -99,7 +165,58 @@
     "text": "A friend and I in one are iridescent",
     "enumeration": "7"
    },
-   "solution": "OPALINE"
+   "solution": "OPALINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "iridescent",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places what comes before it within what comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "ONE",
+       "note": "one is simply the number, spelt out"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A friend",
+         "at": 0,
+         "gives": "PAL",
+         "note": "a pal is an informal word for a friend"
+        },
+        {
+         "words": "I",
+         "at": 13,
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two companions, joined as one, shimmer with changing colours.",
+     "walkthrough": "'In one' reads as 'united', but 'one' is itself a piece of the answer, split open by the others.",
+     "definitionFit": "Something with the milky, shifting rainbow colours of an opal shimmers in the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 4,
@@ -240,7 +357,35 @@
     "text": "The sea-serpent often appears at this season",
     "enumeration": "5"
    },
-   "solution": "SILLY"
+   "solution": "SILLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sea-serpent often appears at this season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sea-serpent often appears at this season",
+       "at": 0,
+       "note": "the reports turn up in newspapers short of real news in late summer; the missing word goes before 'season' in the name for that time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monster of the deep surfaces at a regular time of year.",
+     "walkthrough": "In Britain the weeks of August and September, when Parliament and the courts are away, are known for frivolous newspaper stories such as monster sightings.",
+     "definitionFit": "The word describes the late-summer news drought, when papers fill up with trivial and foolish stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 8,
@@ -255,10 +400,62 @@
     "enumeration": "9"
    },
    "solution": "CAPARISON",
-   "annotationWithheld": {
-    "why": "Clue 'I am discovered in crime with a cap on' builds CAP + A + R(I)SON for CAPARISON, but has no definition word (a horse's ornamental cloth); the definition was lost in the OCR.",
-    "clue": "I am discovered in crime with a cap on",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with joins one piece to another, side by side"
+      },
+      {
+       "text": "on",
+       "at": 36,
+       "note": "on means on top, and in a down light the top is the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cap",
+       "at": 30,
+       "gives": "CAP",
+       "note": "the headgear is used as the word itself"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "am discovered in",
+         "at": 2,
+         "note": "being discovered in something means being found inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crime",
+         "at": 19,
+         "gives": "ARSON",
+         "note": "arson, deliberate fire-raising, is an example of a crime"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A culprit is caught in the act while wearing a hat.",
+     "walkthrough": "Every word is wordplay and none defines the answer, which is an ornamental covering for a horse; some old Times clues did this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cap"
+    }
    }
   },
   {
@@ -274,10 +471,34 @@
     "enumeration": "7"
    },
    "solution": "REDSKIN",
-   "annotationWithheld": {
-    "why": "Clue 'Rash-looking (9). man, spirit, come but brave (7)' is OCR garble mixing several clues; nothing in it defines or builds REDSKIN.",
-    "clue": "Rash-looking (9). man, spirit, come but brave",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brave",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RED SKIN",
+     "parts": [
+      {
+       "words": "Rash-looking man",
+       "at": 0,
+       "note": "read 'rash' as the medical complaint: a man with a rash has an inflamed complexion, said in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow seems reckless, yet he has courage.",
+     "walkthrough": "'Brave' is a noun here, a Native American warrior, not an adjective. The answer is an old term now regarded as offensive.",
+     "definitionFit": "A brave was a Native American warrior, and this is a dated, now offensive, name for a Native American."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brave"
+    }
    }
   },
   {
@@ -293,9 +514,27 @@
     "enumeration": "7"
    },
    "solution": "MADCAPS",
-   "annotationWithheld": {
-    "why": "Clue 'Stock-in-trade of the supporter hatter Alice met?' has 'supporter' spilled from the 23-across clue; the rest points to the Mad Hatter but the held words cannot all be given a job.",
-    "clue": "Stock-in-trade of the supporter hatter Alice met?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAD CAPS",
+     "parts": [
+      {
+       "words": "Stock-in-trade of the hatter Alice met",
+       "at": 0,
+       "note": "the Hatter at the tea party in Alice's Adventures in Wonderland is famously crazy, so his goods are described by his temper and his trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks what the tea-party guest in Lewis Carroll's story had for sale.",
+     "walkthrough": "Nothing in the clue defines the answer, which means reckless, impulsive people; the whole clue describes it cut into two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -432,10 +671,33 @@
     "enumeration": "6"
    },
    "solution": "WRITER",
-   "annotationWithheld": {
-    "why": "Clue 'Penelope, for instance, when she uses her head' gives no checkable parse for WRITER: Penelope is famous as a weaver, and the clue's working is lost; 'uses her head' also appears garbled into 30-across.",
-    "clue": "Penelope, for instance, when she uses her head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penelope, for instance, when she uses her head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Penelope, for instance, when she uses her head",
+       "at": 0,
+       "note": "the 'head' is the front of the name: its first three letters, PEN, name a tool for putting words on paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible woman, perhaps the wife of Ulysses, thinks things through.",
+     "walkthrough": "Penelope of Greek myth is known for weaving, which is the false trail; look at how her name begins, not at what she did.",
+     "definitionFit": "Somebody using a pen is an author, or anyone else setting words down on paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -667,10 +929,30 @@
     "enumeration": "7"
    },
    "solution": "TINTING",
-   "annotationWithheld": {
-    "why": "Clue 'Colouring' is a single definition with no wordplay or cryptic reading for TINTING; the rest of the clue appears lost in the OCR.",
-    "clue": "Colouring",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colouring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colouring",
+       "at": 0,
+       "note": "a plain definition with no wordplay: giving something a light shade, as with hair or glass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old Times puzzles sometimes printed; the crossing letters do the rest.",
+     "definitionFit": "Adding a slight shade or dye to hair, glass or paper changes its hue."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -758,10 +1040,30 @@
     "enumeration": "6"
    },
    "solution": "KIRSCH",
-   "annotationWithheld": {
-    "why": "Clue 'Cherry drink' is a plain definition with no wordplay or cryptic reading for KIRSCH; the rest of the clue appears lost in the OCR.",
-    "clue": "Cherry drink",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cherry drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cherry drink",
+       "at": 0,
+       "note": "a plain definition with no wordplay: a clear spirit distilled from the fruit, with a German name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old Times puzzles sometimes printed; the drink is a brandy, not a juice.",
+     "definitionFit": "This colourless brandy is distilled from fermented fruit, traditionally in Germany's Black Forest and Switzerland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -777,10 +1079,33 @@
     "enumeration": "5"
    },
    "solution": "PYLON",
-   "annotationWithheld": {
-    "why": "Clue 'Supporter of live hatter alice met?' is OCR garble mixing this clue with 10-across; only 'Supporter' fits PYLON and the rest has no job.",
-    "clue": "Supporter of live hatter alice met?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter of live wires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supporter of live wires",
+       "at": 0,
+       "note": "take 'live wires' literally, as cables carrying electric current, and 'supporter' as something that physically holds them up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is a keen backer of lively, energetic people.",
+     "walkthrough": "A 'live wire' is usually an energetic person and a 'supporter' a fan; here both are taken literally, out in the countryside.",
+     "definitionFit": "The tall steel tower carries high-voltage electricity cables across the country."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Supporter"
+    }
    }
   },
   {
@@ -868,10 +1193,30 @@
     "enumeration": "5"
    },
    "solution": "ENACT",
-   "annotationWithheld": {
-    "why": "Clue 'Decree' is a single definition with no wordplay or cryptic reading for ENACT; the rest of the clue appears lost in the OCR.",
-    "clue": "Decree",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decree",
+       "at": 0,
+       "note": "a plain definition with no wordplay, read as a verb: to order something by law"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, as old Times puzzles sometimes printed; the only choice is whether 'Decree' is noun or verb.",
+     "definitionFit": "Both verbs mean to establish something by legal authority, as a parliament does when passing a law."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -926,7 +1271,39 @@
     "text": "Is a pear become a flowering plant",
     "enumeration": "7"
    },
-   "solution": "SPIRAEA"
+   "solution": "SPIRAEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flowering plant",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 10,
+       "note": "to become is to turn into something else, so the letters change into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is a pear",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener wonders whether a fruit has turned into a blossoming shrub.",
+     "definitionFit": "A genus of garden shrubs in the rose family, grown for clusters of small white or pink blossom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 29,
@@ -981,10 +1358,32 @@
     "enumeration": "8"
    },
    "solution": "THICKSET",
-   "annotationWithheld": {
-    "why": "Clue 'The ticks aren't uses her head' is OCR garble mixing this clue with 14-across; nothing in it defines THICKSET.",
-    "clue": "The ticks aren't uses her head",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aren't sparse",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "The ticks",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are plenty of small bloodsucking pests, or of correct marks, about.",
+     "walkthrough": "No word tells you to rearrange anything: the rest of the clue is needed for the definition.",
+     "definitionFit": "Things that are not thinly scattered are dense, set close together, like the trees of a crowded wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ticks"
+    }
    }
   }
  ]
