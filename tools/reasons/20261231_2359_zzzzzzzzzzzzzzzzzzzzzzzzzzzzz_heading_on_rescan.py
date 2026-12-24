@@ -7,7 +7,7 @@ Due: one of those editions, read before the stamp, its scan still without that n
 from fix_reasons import Reason
 
 TEXT = "a page whose solution heading a plain rescan links, unlinked in its ledger row"
-REREAD = "2026-12-24T18:00:00+00:00"  # the lander stamps the push minute (UTC)
+REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 #: {edition: the number whose solution heading a rescan of it linked (12-24)}.
 LINKS = {

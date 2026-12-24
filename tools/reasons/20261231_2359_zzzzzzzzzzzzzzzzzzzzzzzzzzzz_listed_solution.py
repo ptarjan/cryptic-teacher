@@ -10,7 +10,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "a page that may print the day before's answers as a word list under its grid, an unanswered puzzle's, read for one since"
-REREAD = "2026-12-24T16:30:00+00:00"  # the lander stamps the push minute (UTC)
+REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 
 def follows(edition, scan, held):
