@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1058,10 +1059,32 @@
     "enumeration": "5"
    },
    "solution": "LYDIA",
-   "annotationWithheld": {
-    "why": "'The daily woman': LYDIA is an anagram of DAILY, defined by 'woman', but the clue has no anagram indicator",
-    "clue": "The daily woman",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woman",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "daily",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The domestic cleaner who comes in every day is mentioned.",
+     "walkthrough": "In Britain a 'daily woman' is a cleaner who comes in each day; split the phrase, and only 'woman' defines.",
+     "definitionFit": "It is a female first name, borne by a character in the New Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
    }
   },
   {

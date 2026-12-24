@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -779,10 +780,34 @@
     "enumeration": "9"
    },
    "solution": "AGREEMENT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Green meat doesn't cause discord'. The answer is an anagram of GREEN MEAT, but no clue word signals an anagram: 'doesn't cause discord' is all definition.",
-    "clue": "Green meat doesn't cause discord",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doesn't cause discord",
+      "at": 11,
+      "note": "the clue describes the thing by an effect it does not have"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Green meat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Food of a doubtful colour fails to start a quarrel at the table.",
+     "walkthrough": "The definition works by denial, saying what the answer does not lead to.",
+     "definitionFit": "When people are in harmony over something, no quarrel arises from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
