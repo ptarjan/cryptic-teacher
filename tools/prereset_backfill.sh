@@ -989,9 +989,10 @@ pool_cold_held() {
 # A run that ends has changed its puzzle's answers (a cold solve filed them, a hand fill landed): the kept "held"
 # answer for $1 is stale. Left in place it made the launch skip "no answers yet" a puzzle the run itself had
 # solved and annotated (12-16 times-2950, times-2856), when its later reread made the withheld record stale and
-# the planner rightly queued it again. The next launch asks again.
+# the planner rightly queued it again. The next launch asks again. So with whether it is a tail: no whole puzzle is,
+# and one solved whole whose one doubted answer is sent back is one now, for a bag.
 pool_cold_forget() {
-  unset "COLD_HELD[$1]" "COLD_HELD_AT[$1]"
+  unset "COLD_HELD[$1]" "COLD_HELD_AT[$1]" "TAIL_OF[$1]"
 }
 
 # The commit prefix for $1: the pool's own, except in the shape sweep (shape_widen),
@@ -1148,7 +1149,9 @@ pool_launch() {
   pool_mark
   # A conversation that began with a cold solve keeps its fill, and has it
   # checked, however much of the grid its edits filled in.
-  if [ "$WAVE_WHAT" = Annotate ] &&
+  # A bag's hints give the answers its puzzles lack (clue_bag.py takes only a light sent back to be solved
+  # again); such a puzzle on its own is solved like any other.
+  if [ "$WAVE_WHAT" = Annotate ] && [ ! -s "$RUNS/$id.bag" ] &&
      { [ "$(worker_kind "$RUNS/$id.sid")" = solve ] || needs_solve "$id"; }; then
     again="$again, solving it first"
     fill="$RUNS/$id.fill"

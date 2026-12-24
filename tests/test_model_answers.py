@@ -383,6 +383,66 @@ try:
     check("a key that agrees with the model needs no miss", flags == [])
 finally:
     V.blind_misses = real_misses
+# --- a light sent back to be solved again is answered by a bag's hint, if a solve's own checks pass it ---
+import apply_solution as S
+import clue_bag
+sent = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/sent-back-ftcryptic-353.json"))   # 20-across, "Ruler of sporting body"
+UEFA = {"answer": "UEFA", "def": "Ruler of sporting body", "wp": "cd([Ruler of sporting body])",
+        "notes": {"Ruler of sporting body": "the body that rules football across Europe"},
+        "definitionFit": "It governs the continental game, so it rules a sport.", "joke": "none", "aptDefinition": False}
+
+
+def bagged(hint, held=None, again=()):
+    """(20-across as apply() writes it for a bag's `hint`, what it says)"""
+    import contextlib, io
+    wrote, said = {}, io.StringIO()
+    was = A.write_puzzle_file, A.read_puzzle_file, A.sent_back
+    A.write_puzzle_file = lambda p, pz: wrote.setdefault("puzzle", pz)
+    A.read_puzzle_file = lambda p: copy.deepcopy(held or sent)
+    A.sent_back = lambda p: list(again)
+    try:
+        with contextlib.redirect_stdout(said):
+            A.apply(Path("ftcryptic-353.json"), {"20-across": hint}, by="human", only=["20-across"], partial=True)
+    finally:
+        A.write_puzzle_file, A.read_puzzle_file, A.sent_back = was
+    return next(e for e in wrote["puzzle"]["entries"] if entry_id(e) == "20-across"), said.getvalue(), wrote["puzzle"]
+
+
+blank = lambda e: not e.get("solution") and "annotation" not in e
+check("the light is a bag's to answer", S.reopened_lights(sent) == ["20-across"] and clue_bag.due_clues(sent) == 1)
+got, said, full = bagged(UEFA)
+check("an answer that passes every check is filed with its hint",
+      got.get("solution") == "UEFA" and "annotation" in got and "answered again" in said)
+check("and the grid it makes passes provenance", not provenance.check(full))
+got, said, _ = bagged({**UEFA, "answer": "UEFB"})
+check("one that breaks a crossing leaves the light blank", blank(got) and "crossing letters disagree" in said)
+got, said, _ = bagged({**UEFA, "def": "of sporting"})
+check("so does a definition from the middle of the clue", blank(got) and "sits in the middle" in said)
+got, said, _ = bagged({k: v for k, v in UEFA.items() if k != "answer"})
+check("and a hint with no answer", blank(got) and "no answer given" in said)
+got, said, _ = bagged({**UEFA, "wp": "[Ruler]AB", "notes": {"Ruler": "no"}})
+check("an answer whose hint is refused is not kept without it", blank(got))
+answered = bagged(UEFA)[2]
+got, _, _ = bagged({**UEFA, "answer": "UEFB"}, held=answered, again=["20-across"])
+check("a later check of the same run judges its answer afresh", blank(got))
+got, _, _ = bagged(None, held=answered, again=["20-across"])
+check("and a clue it then gives up is blank again", blank(got))
+seen, real = [], {n: getattr(S, n) for n in ("check_writeup", "check_geometry", "check_fill", "check_off_grid",
+                  "check_definitions", "check_printed", "check_filed", "check_hidden", "check_replaced",
+                  "check_anagram", "check_sources")}
+try:
+    for n, f in real.items():
+        setattr(S, n, lambda *a, _n=n, _f=f, **k: seen.append(_n) or _f(*a, **k))
+    bagged(UEFA)
+finally:
+    for n, f in real.items():
+        setattr(S, n, f)
+check("each check of a solve's fill is made of a bag's answer", set(seen) == set(real))
+solved = copy.deepcopy(sent)
+next(e for e in solved["entries"] if entry_id(e) == "19-down")["annotationWithheld"] = {"why": "x", "clue": "y"}
+check("the other lights' notes do not matter", S.reopened_lights(solved) == ["20-across"])
+R.leave_alone(solved)
+check("a light the bag left is a solve's", S.reopened_lights(solved) == [] and clue_bag.due_clues(solved) is None)
 # --- a jigsaw run's answers go back in printed order (genius-234, 10-12) ---
 import puzzle_paths
 jig = fetch_puzzle.read_puzzle_file(puzzle_paths.find("genius-250"))

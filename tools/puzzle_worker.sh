@@ -1527,6 +1527,14 @@ worker_finish_bag() {   # leader what sidfile log
   WORKER_BATCH_ON=1
   local total=0
   total=$(worker_bag_ids "$sidfile" | wc -w)
+  # The members whose light sent back the bag did not answer: marked for a solve of their own, which is next.
+  # Before the checks, so that a puzzle with nothing but the mark is a changed one and is committed. Not of a
+  # bag cut short by its turn limit: those were not looked at, and stay a bag's.
+  local alone=""
+  if [ "$what" = Annotate ] && [ -z "${WORKER_TURN_LIMIT:-}" ]; then
+    # shellcheck disable=SC2046 # a list of ids
+    alone=$(worker_solve_alone $(for id in $(worker_bag_ids "$sidfile"); do worker_withdrawn "$id" "$log" >/dev/null || echo "$id"; done))
+  fi
   worker_check_bag "$what" "$sidfile" "$log"
   for m in $(worker_bag_ids "$sidfile"); do
     cp "$log" "$log.$m" 2>/dev/null || : >"$log.$m"
@@ -1535,6 +1543,14 @@ worker_finish_bag() {   # leader what sidfile log
     _worker_finish "$m" "$what" "$sidfile" "$log.$m"
     rc=$?
     [ "$rc" -eq 1 ] && [ -n "$WORKER_RETURNED" ] && WORKER_BAG_REQUEUE="${WORKER_BAG_REQUEUE:+$WORKER_BAG_REQUEUE }$m"
+    # Its file was put back, and the mark with it: made again, or the next bag would take it. The mark also
+    # changes the inputs a failure is on record for, so the record does not keep it from its solve.
+    if [ "$rc" -eq 1 ] && [ -z "$WORKER_RETURNED" ] && [ "$what" = Annotate ] && [ -n "$(worker_solve_alone "$m")" ]; then
+      alone="$alone $m"
+      WORKER_BATCH_IDS+=("$m")
+      WORKER_BATCH_POST[$m]="||"
+    fi
+    [ "$rc" -eq 2 ] || [[ " $alone " != *" $m "* ]] || WORKER_BAG_AGAIN="${WORKER_BAG_AGAIN:+$WORKER_BAG_AGAIN }$m"
     rm -f "$log.$m"
     if [ "$rc" -eq 3 ]; then
       for m in "${seen[@]}"; do [ "$m" = "$1" ] || worker_clean "$m"; done
@@ -1571,6 +1587,10 @@ worker_finish_bag() {   # leader what sidfile log
   fi
   echo "  [$1] bag of ${#seen[@]}: $changed changed$([ "$kept" -gt 0 ] && echo ", $kept kept ours"), $same produced no change, $lost not shipped, $again to solve again"
   return 0
+}
+# Mark each of the puzzles $@ that has a light a bag was to answer and did not, and name those (--alone).
+worker_solve_alone() {
+  [ $# -eq 0 ] || python3 tools/reopen_answers.py --alone "$@" 2>/dev/null || true
 }
 # The two checks a sound bag passes whole, asked of all its puzzles in one process each: every python start
 # reads the corpus tables again, and a bag of 20 paid it 20 times a check (12-23: 1 s and more a puzzle).

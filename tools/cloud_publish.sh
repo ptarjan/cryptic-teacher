@@ -77,6 +77,10 @@ land() {   # the id the result came under
   alert() { leave "at home this is said out loud: $*"; }
   worker_annotate() { leave "it does not pass as it is, and the model is asked to mend it"; }
   worker_reopen() { leave "answers are to be solved again"; }
+  worker_solve_alone() {
+    [ $# -eq 0 ] || [ -z "$(python3 tools/reopen_answers.py --alone "$@" 2>/dev/null)" ] ||
+      leave "an answer sent back is still to be solved"
+  }
   worker_look_reopen() { leave "the second look doubts an answer"; }
   worker_withdraw() { leave "withdrawn: $2"; }
   worker_file_unread() { leave "its preamble is to be read"; }

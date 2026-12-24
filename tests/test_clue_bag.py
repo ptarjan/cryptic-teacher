@@ -116,6 +116,20 @@ blank["annotationWithheld"] = {"why": "mid-clue", "clue": blank["clue"]["text"],
 p["solutions"] = {"origin": "model", "model": "opus", "partial": [groups.entry_id(blank)]}
 check("a blank light hinted round (withheld, then reopened) is due like any clue", clue_bag.due_clues(p) == 2)
 
+blank.pop("annotationWithheld")
+p["solutions"] = {"origin": "model", "model": "opus", "reopened": {groups.entry_id(blank): "WORD"}}
+blank.pop("group", None)
+blank["clue"] = {**blank["clue"], "text": "A clue with words of its own"}
+check("a light sent back to be solved again is a bag's: its hint gives the answer", clue_bag.due_clues(p) == 2)
+import reopen_answers
+marked = copy.deepcopy(p)
+check("--alone marks the light the bag did not answer", reopen_answers.leave_alone(marked) == [groups.entry_id(blank)])
+check("and no bag takes the puzzle again, though the light is still due", clue_bag.due_clues(marked) is None
+      and groups.entry_id(blank) in {cid for cid, _ in F.unannotated(marked)})
+check("a second pass marks nothing more", reopen_answers.leave_alone(marked) == [])
+p["entries"][1]["solution"] = ""
+check("nor one with another light blank that was not sent back", clue_bag.due_clues(p) is None)
+
 print("a hinted puzzle with a few clues on the shape redo list is a tail; code-fixed reasons do not count")
 import json
 sl = Path(tempfile.mkdtemp()) / "shape.json"
@@ -143,11 +157,11 @@ check("not one with redo clues, awaiting a preamble, numerical, or unfinished",
       not any(clue_bag.row_outdated(r) for r in ({**old, "id": "r1"}, {**old, "awaitsPreamble": True},
                                                  {**old, "numeric": True}, {**old, "annotated": False}, None)))
 import prereset_plan
-was = clue_bag.file_due, prereset_plan.index_rows
+was = clue_bag.file_due, prereset_plan.fresh_rows_of
 clue_bag.file_due = {"s1": 1}.get
-prereset_plan.index_rows = lambda *a: [old, {**old, "id": "s2"}]
+prereset_plan.fresh_rows_of = lambda ids: {"s1": old, "s2": {**old, "id": "s2"}}
 check("--tails keeps the one whose file has a clue due, not the one with none", clue_bag.tail_ids(["s1", "s2"]) == ["s1"])
-clue_bag.file_due, prereset_plan.index_rows = was
+clue_bag.file_due, prereset_plan.fresh_rows_of = was
 import annotate_bag
 block = annotate_bag.puzzle_block("s1", {"entries": [], "recheck": {"5-down": "Open the scan first"}})
 check("a bagged recheck clue is told to open the scan first", "5-down: Open the scan first" in block)
@@ -208,6 +222,9 @@ check("released once MIN_BAG clues have gathered",
       not clue_bag.held_back(["h1", "h2", "h3", "h4"], dict.fromkeys(hrows, 4), ["w1"], hrows))
 check("released when only tails remain", not clue_bag.held_back(["h1", "h2"], two, ["h2", "h3", "h4"], hrows))
 check("released when nothing remains", not clue_bag.held_back(["h1"], two, [], hrows))
+check("8 clues are enough when a puzzle of it lacks an answer", not clue_bag.held_back(
+    ["h1", "h2"], two, ["w1", "h2"], hrows, blank={"h2"}.__contains__))
+check("4 are not", clue_bag.held_back(["h1"], two, ["w1", "h2"], hrows, blank={"h1"}.__contains__))
 check("a hand request never waits", not clue_bag.held_back(["h1", "h2"], two, ["w1"], hrows, {"h2"}))
 check("a leader that is no tail is not held", not clue_bag.held_back(["w1"], {}, ["w1"], hrows))
 
@@ -217,7 +234,10 @@ F.resolve_puzzle = lambda pid: pid
 F.read_puzzle_file = lambda path: path
 clue_bag.due_clues = {"h1": 4, "h2": 4}.get
 clue_bag.ledger_skipped = set
-prereset_plan.index_rows = lambda *a: list(hrows.values())
+clue_bag.lacks_answer = lambda pid: False
+prereset_plan.fresh_rows_of = lambda ids: {i: hrows[i] for i in ids if i in hrows}
+# As the burn built it at its start, before h1 and h2 were solved and hinted: never what says they are no tails.
+prereset_plan.index_rows = lambda *a: [{"id": i, "hasSolutions": False, "annotated": False} for i in hrows]
 
 
 def run_main(queue, *flags, asked=()):

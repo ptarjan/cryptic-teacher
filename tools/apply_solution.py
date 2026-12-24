@@ -63,7 +63,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from fetch_puzzle import (SYMBOL_NAMES, WITHHELD, withheld_note, digits_stated, digits_waived, read_puzzle_file,
-                          reindex, resolve_puzzle, symbols_stated, symbols_waived, write_puzzle_file)
+                          reindex, resolve_puzzle, symbols_stated, symbols_waived, withheld_recorded, write_puzzle_file)
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import clues_only
@@ -673,7 +673,7 @@ def file_proven(puzzle):
     return filed
 
 
-def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None):
+def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -696,7 +696,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     prints a preamble no one has read, a blank definition is then not refused but collected in it: the
     preamble may supply it, and the file keeps no definition from a fill, so the hints' own check
     refuses it once the reading is filed if the grants do not cover it. A read preamble, or none, refuses
-    the blank as ever."""
+    the blank as ever.
+
+    `asked`: the entry ids whose definitions are judged, all of them when None (fill_problems)."""
     problems = []
     waits = deferred is not None and preamble_grants.unread(puzzle)
     # A preamble that misplaces each clue (its definition of its own entry is one word
@@ -716,7 +718,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         clue = LINKED_PREFIX.sub("", entry["clue"].get("text", ""))
-        if not clue.strip() or SEE_CLUE.match(clue):
+        if (asked is not None and eid not in asked) or not clue.strip() or SEE_CLUE.match(clue):
             continue
         d = _fold(definitions.get(eid) or "")
         undefined = preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, eid)
@@ -923,6 +925,91 @@ def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
                 f"fits every crossing too. Reparse it: enter the one that is a real word for the definition; if that "
                 f'is {answer}, keep it and add "notCompound": "{",".join(rivals)}" to the entry')
     return problems
+
+
+def fill_problems(puzzle, fill, defs, asked=None, typos=(), froms=(), deferred=None, kept=None):
+    """The checks an answer passes before it is filed, whoever gives it (a solve's fill, or a hint that answers a
+    light sent back: file_reopened): (cells, crossings, the problems of the grid and the answers, the refusals of
+    check_definitions, the entry ids refused for a mid-clue definition). check_sources is the caller's, asked
+    once none of these is left, as it reads the blogs.
+
+    `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
+    read one clue against its own answer pass over the others, whose answers passed them when they were filed.
+    `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound":
+    {entry id: words}}."""
+    cells, crossings, problems = check_fill(puzzle, fill)
+    # The grid before the fill: a fill that agrees with an incoherent grid has
+    # agreed with nothing, so nothing may be written into one.
+    rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
+    middle = []
+    refused = check_definitions(puzzle, defs, middle, deferred, fill, asked)
+    rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill)
+    if not misplaced_definitions(puzzle):
+        # A wrongly numbered clue's answer is not tested against the words printed at its own number.
+        known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle)}
+        if asked is not None:
+            known |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
+        kept = kept or {}
+        rest += check_hidden(puzzle, fill, defs, cells, kept.get("notHidden"), known)
+        rest += check_replaced(puzzle, fill, defs, cells, kept.get("notSwap"), known)
+        rest += check_anagram(puzzle, fill, defs, cells, kept.get("notCompound"), known)
+    return cells, crossings, rest, refused, middle
+
+
+#: Why a light sent back is left to a solve of its own: a bag's hints did not answer it (reopen_answers.py --alone).
+ALONE_WHY = "a bag of clues did not answer this light, so it is solved by itself"
+
+
+def reopened_lights(puzzle):
+    """The blank lights of a model's grid that a hint may answer (file_reopened), so that a bag may take the puzzle
+    (clue_bag.due_clues): every one was sent back to be solved again (solutions.reopened) and stands alone. [] when
+    any blank light is another kind, is linked or altered, or is marked for a solve of its own (ALONE_WHY)."""
+    if (provenance.solution_origin_from_file(puzzle) != "model" or provenance.model_partial(puzzle)
+            or puzzle.get("awaitsPreamble")):
+        return []
+    sent = provenance.solution_detail(puzzle).get("reopened") or {}
+    blank = [e for e in puzzle["entries"] if not e.get("solution")]
+    if any(entry_id(e) not in sent or e.get("alteration") or len(e.get("group") or []) > 1 or withheld_recorded(e)
+           or SEE_CLUE.match(e["clue"].get("text", "")) for e in blank):
+        return []
+    return [entry_id(e) for e in blank]
+
+
+def file_reopened(puzzle, hints, again=()):
+    """Answer, in place, the blank lights of reopened_lights(puzzle) from the hints of a run (`hints`, entry id ->
+    the model's shape, its `answer` the light's): (the entry ids answered, why none was). An answer is filed only
+    if a solve giving it would be (fill_problems, check_sources), all the blank lights together or none.
+    `again`: lights an earlier check of the same run answered. They are blanked and judged as if it had not."""
+    for entry in puzzle["entries"]:
+        if entry_id(entry) in again:
+            entry.pop("solution", None)
+            entry.pop("annotation", None)
+    lights = reopened_lights(puzzle)
+    given = {eid: hints[eid] for eid in lights if isinstance(hints.get(eid), dict)}
+    if not given:
+        return [], []
+    said = {}
+    for eid, hint in given.items():
+        raw = hint.get("def")
+        said[eid] = [re.sub(r"#\d+$", "", str(d.get("text") if isinstance(d, dict) else d))
+                     for d in (raw if isinstance(raw, list) else [raw]) if d]
+        if any(hint.get(k) for k in ("alteration", "wordplaySource", "definitionSource")):
+            return [], [f"{eid}: a light sent back is answered here only from its own clue, unaltered"]
+    fill = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
+    fill.update({cid: item.get("solution") for cid, item in groups.off_grid(puzzle)})
+    fill.update({eid: as_held(puzzle, hint.get("answer") or "") for eid, hint in given.items()})
+    _, _, rest, refused, _ = fill_problems(puzzle, fill, {eid: d[0] for eid, d in said.items() if d}, asked=lights)
+    problems = rest + refused
+    for eid, defs in said.items():      # a double definition's others
+        for d in defs[1:]:
+            problems += check_definitions(puzzle, {eid: d}, answers=fill, asked=[eid])
+    problems = problems or check_sources(puzzle, fill)
+    if problems:
+        return [], problems
+    for entry in puzzle["entries"]:
+        if entry_id(entry) in given:
+            entry["solution"] = fill[entry_id(entry)]
+    return lights, []
 
 
 #: The line the applier prints when it filed a clues-only fill with definitions left blank for an unread
@@ -1202,20 +1289,11 @@ def main():
     if symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v)):
         puzzle["symbols"] = True
 
-    cells, crossings, problems = check_fill(puzzle, fill)
-    # The grid before the fill: a fill that agrees with an incoherent grid has
-    # agreed with nothing, so nothing may be written into one.
-    rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
-    middle = []
     deferred = [] if waiting is not None else None
-    refused = check_definitions(puzzle, defs, middle, deferred, fill)
-    rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill) + typo_problems
-    if not misplaced_definitions(puzzle):
-        # A wrongly numbered clue's answer is not tested against the words printed at its own number.
-        known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle)}
-        rest += check_hidden(puzzle, fill, defs, cells, rejects, known)
-        rest += check_replaced(puzzle, fill, defs, cells, unswapped, known)
-        rest += check_anagram(puzzle, fill, defs, cells, uncompounded, known)
+    cells, crossings, rest, refused, middle = fill_problems(
+        puzzle, fill, defs, typos=typos, froms=froms, deferred=deferred,
+        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded})
+    rest += typo_problems
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
     left_out = [] if retry or foreign else partial_plan(puzzle, rest, refused, middle)
@@ -1264,7 +1342,7 @@ def main():
             entry.pop("annotation", None)
             entry[WITHHELD] = withheld_note(PARTIAL_WHY, entry)
             continue
-        if (entry.get(WITHHELD) or {}).get("why") == PARTIAL_WHY:
+        if (entry.get(WITHHELD) or {}).get("why") in (PARTIAL_WHY, ALONE_WHY):
             entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
         # Read as check_fill read it: a numerical's digits passed there and were stripped here (listener-1996).
         new = as_held(puzzle, fill[entry_id(entry)])

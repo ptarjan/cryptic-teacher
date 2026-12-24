@@ -4,6 +4,7 @@
     python3 tools/reopen_answers.py <ID> --which    # the ids to reopen, one line
     python3 tools/reopen_answers.py <ID> <id> ...   # blank them in the file
     python3 tools/reopen_answers.py <ID> --ran <run's file> <id> ...
+    python3 tools/reopen_answers.py --alone <ID>... # the puzzles a bag left unanswered, one line
 
 A cold solve's answer can satisfy every crossing and still be wrong, and the
 annotator that cannot parse it leaves the clue null, or writes a hint that
@@ -37,6 +38,10 @@ on key order alone and drop every hint (nation-3405, nation-3419, 10-12). A clue
 that run promoted has no grid file once discarded: its grid is built again
 from the copy's answers (clues_only.promote), and writing it retires the
 clues-only file.
+
+A light sent back may be answered by a bag of clues (apply_solution.file_reopened), once. --alone marks each
+light a bag has not answered (annotationWithheld, apply_solution.ALONE_WHY, with `recheck`, so it stays due):
+its puzzle goes in no bag then (reopened_lights) and is solved by itself. The solve takes the mark off.
 """
 import copy
 import re
@@ -44,6 +49,7 @@ import sys
 from pathlib import Path
 
 import annotate_check
+import apply_solution
 import await_preamble
 import clues_only
 import fetch_puzzle
@@ -263,7 +269,30 @@ def reopen(puzzle, ids, ran=None, force=False):
     return provenance.with_solution_detail(puzzle, detail)
 
 
+def leave_alone(puzzle):
+    """Mark, in place, each light of `puzzle` that a bag was to answer and did not; their ids."""
+    lights = apply_solution.reopened_lights(puzzle)
+    for entry in puzzle["entries"]:
+        if entry_id(entry) in lights:
+            entry[fetch_puzzle.WITHHELD] = {**fetch_puzzle.withheld_note(apply_solution.ALONE_WHY, entry),
+                                            fetch_puzzle.RECHECK: "its solve is still to come"}
+    return lights
+
+
 def main(argv):
+    if argv[:1] == ["--alone"]:
+        marked = []
+        for pid in argv[1:]:
+            try:
+                path = resolve_puzzle(pid)
+                puzzle = read_puzzle_file(path)
+                if leave_alone(puzzle):
+                    write_puzzle_file(path, puzzle)
+                    marked.append(pid)
+            except (SystemExit, OSError, ValueError, KeyError) as err:   # one that does not read costs only itself
+                print(f"reopen_answers: {pid}: {err}", file=sys.stderr)
+        print(" ".join(marked))
+        return 0
     if len(argv) < 2 or argv[0] in ("-h", "--help"):
         print(__doc__.strip())
         return 0 if argv[:1] in (["-h"], ["--help"]) else 2

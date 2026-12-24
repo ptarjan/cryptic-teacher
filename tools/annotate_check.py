@@ -501,6 +501,22 @@ def recheck_view(puzzle, only):
     return out
 
 
+def sent_back_view(puzzle, only):
+    """{clue id: what to do} for each blank light the run may answer with its hint
+    (apply_solution.reopened_lights): what was sent back, and the letters its crossings give."""
+    import apply_solution
+    import solve_packet
+    lights = apply_solution.reopened_lights(puzzle)
+    if not lights:
+        return {}
+    held = {cell: ch for e in puzzle["entries"] if e.get("solution") for cell, ch in zip(groups.cells(e), e["solution"])}
+    sent = provenance.solution_detail(puzzle)["reopened"]
+    return {entry_id(e): f"no answer on file ({''.join(held.get(c, '-') for c in groups.cells(e))} from its crossings): "
+                         f"{solve_packet.sent_back_line(puzzle, e, sent[entry_id(e)])}. Solve it, and give the word as "
+                         f"`answer` beside its `def` and `wp`. If you cannot, give the clue null: it is then solved by itself"
+            for e in puzzle["entries"] if entry_id(e) in lights and (only is None or entry_id(e) in only)}
+
+
 def hidden_drafts(puzzle, only):
     """{entry id: `def`/`wp`/`notes`} for each clue the run writes that
     tools/prefill_hidden.py reads as a hidden word and whose draft validates:
@@ -592,7 +608,12 @@ def write_view(path):
         keep = keep_words(puzzle, only)
         if keep:
             view["keepWords"] = keep
-    again = recheck_view(puzzle, only)
+    sent = sent_back_view(puzzle, only)
+    if sent:
+        view["sentBack"] = sorted(sent)
+    elif (started or {}).get("sentBack"):       # answered since by this run's own check: still its own
+        view["sentBack"] = started["sentBack"]
+    again = {**recheck_view(puzzle, only), **sent}
     if again:
         view["recheck"] = again
     drafts = hidden_drafts(puzzle, only)
@@ -977,6 +998,9 @@ def corrected_puzzle(path, ann, data=DATA):
             clue["text"] = row[0]
         else:
             clue["text"] = clue_to_mend(clue_rows.get(f"{puzzle.get('id')}/{eid}"), clue.get("text") or "")
+    if isinstance(ann, dict):   # a light sent back holds the answer the apply will file for it
+        import apply_solution
+        apply_solution.file_reopened(puzzle, ann, apply_annotations.sent_back(path))
     return puzzle
 
 

@@ -67,7 +67,7 @@ def looked_line(puzzle, entry, was):
     looked = ((puzzle.get("solutions") or {}).get("looked") or {}).get(entry_id(entry))
     if not (looked or {}).get("flag"):
         return None
-    return (f"    an earlier solve's {was} was checked by a second solver, who was unsure or "
+    return (f"an earlier solve's {was} was checked by a second solver, who was unsure or "
             f"differed. Decide afresh from the clue and its crossings; keeping {was} is fine")
 
 
@@ -120,9 +120,7 @@ def packet(puzzle):
         elif entry_id(e) in explained:
             lines.append(f"    solved and explained: {explained[entry_id(e)]}")
         elif reopened.get(entry_id(e)):
-            lines.append(looked_line(puzzle, e, reopened[entry_id(e)]) or
-                         f"    an earlier solve's {reopened[entry_id(e)]} was sent back: no parse "
-                         f"of this clue was found for it. Keep it only if you can derive it")
+            lines.append("    " + sent_back_line(puzzle, e, reopened[entry_id(e)]))
         if notes.get(entry_id(e)):
             lines.append(f"    the setters' own note on it: {notes[entry_id(e)]}")
         pairs = sorted(cross.get(entry_id(e), []))
@@ -130,6 +128,13 @@ def packet(puzzle):
             lines.append("    crossings: " + "; ".join(
                 f"pos{i}={label(by_id[other])}pos{j}" for i, other, j in pairs))
     return "\n".join(lines)
+
+
+def sent_back_line(puzzle, entry, was):
+    """What a run that works out a light again is told of the answer `was` that was sent back."""
+    return (looked_line(puzzle, entry, was)
+            or f"an earlier solve's {was} was sent back: no parse "
+               f"of this clue was found for it. Keep it only if you can derive it")
 
 
 def main():

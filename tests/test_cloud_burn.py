@@ -69,8 +69,9 @@ class Case(unittest.TestCase):
         self.said = out.__enter__()
         self.addCleanup(out.__exit__, None, None, None)
 
-    def pick(self, batch, size, queue, home=(), refused=(), now=None, tails=None, cold=(), looks=None, ahead=()):
-        """A pick with the puzzles' files stubbed. `tails`, {id: clues due}, are hinted puzzles short of a few."""
+    def pick(self, batch, size, queue, home=(), refused=(), now=None, tails=None, cold=(), looks=None, ahead=(), blank=()):
+        """A pick with the puzzles' files stubbed. `tails`, {id: clues due}, are hinted puzzles short of a few,
+        those of `blank` of an answer too."""
         tails = tails or {}
 
         def home_only(pid):
@@ -78,14 +79,15 @@ class Case(unittest.TestCase):
                 looks.append(pid)
             return "home" if pid in home else None
         with mock.patch.object(cb, "home_only", home_only), \
-             mock.patch.object(cb, "solves", lambda pid: pid not in tails), \
+             mock.patch.object(cb, "solves", lambda pid: pid not in tails or pid in blank), \
              mock.patch.object(cb, "cold_held", lambda ids: set(cold) & set(ids)), \
              mock.patch.object(cb, "refused_at_home", lambda ids: set(refused) & set(ids)), \
              mock.patch.object(cb, "unpushed", lambda: set(ahead)), \
-             mock.patch.object(prereset_plan, "index_rows_of", lambda ids: {p: {"id": p} for p in ids if p in tails}), \
+             mock.patch.object(clue_bag, "rows_now", lambda ids: {p: {"id": p} for p in ids if p in tails}), \
              mock.patch.object(clue_bag, "ledger_skipped", lambda only: set()), \
              mock.patch.object(clue_bag, "row_is_tail", lambda row: bool(row) and tails[row["id"]] <= clue_bag.MAX_DUE), \
              mock.patch.object(clue_bag, "row_outdated", lambda row: False), \
+             mock.patch.object(clue_bag, "lacks_answer", lambda pid: pid in blank), \
              mock.patch.object(clue_bag, "tail_due", lambda pid, row, runs, resume: tails[pid]):
             return cb.pick(batch, size, queue, now=now)
 
@@ -265,6 +267,15 @@ class Choice(Case):
         self.assertEqual(self.pick("batch-b", 1, queue, tails=tails), ["times-90"])
         self.assertEqual(self.pick("batch-c", 1, ["times-8", "times-7"], tails=tails), ["times-8"])
         self.assertEqual(cb.batches()["batch-c"]["jobs"], [hints("times-8")])
+
+    def test_a_puzzle_whose_answer_was_sent_back_is_hinted_in_a_bag_and_solved_alone(self):
+        tails = {"times-2": 1, "times-3": 9}
+        self.assertEqual(self.pick("batch-a", 2, ["times-2", "times-3"], tails=tails, blank=["times-2"]),
+                         ["times-2", "times-3"])
+        self.assertEqual(cb.batches()["batch-a"]["jobs"], [hints("times-2", "times-3")])
+        with mock.patch.object(cb, "LEAST", 1):
+            self.assertEqual(self.pick("batch-b", 1, ["times-4"], tails={"times-4": 1}, blank=["times-4"]), ["times-4"])
+        self.assertEqual(cb.batches()["batch-b"]["jobs"], [solve("times-4")])
 
     def test_a_bag_keeps_the_rest_when_one_is_refused_or_held(self):
         tails = {f"times-{n}": 5 for n in range(1, 5)}

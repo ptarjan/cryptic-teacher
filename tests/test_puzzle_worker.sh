@@ -652,7 +652,14 @@ batchflow() (   # mode: finish | cutoff
   worker_commit_batch() { echo "commit $1 ${WORKER_BATCH_IDS[*]}"; WORKER_BATCH_IDS=(); }
   MODE="$1"
   [ "$MODE" = turnlimit ] && WORKER_TURN_LIMIT=1
-  worker_finish_bag pw-a Annotate "$sid" "$runs/log"; echo "rc=$?"
+  worker_solve_alone() {   # alone: the bag answered neither pw-b nor pw-d
+    [ "$MODE" != turnlimit ] || echo "asked $*" >&2
+    [ "$MODE" = alone ] || return 0
+    for m in "$@"; do case "$m" in pw-b|pw-d) echo "$m" ;; esac; done | paste -sd' ' -
+  }
+  worker_finish_bag pw-a Annotate "$sid" "$runs/log" 2>"$runs/err"; echo "rc=$?"
+  echo "again=$WORKER_BAG_AGAIN"
+  echo "asked=$(grep '^asked' "$runs/err")"
   echo "left=$(cat "$runs/pw-a.bag" 2>/dev/null | tr '\n' ' ')"
   echo "requeue=$WORKER_BAG_REQUEUE"
 )
@@ -662,6 +669,10 @@ check "the puzzles that validated are committed once, together; the failed one i
 check "and all leave the bag" "$(got left)" ""
 check "every member is counted in the bag's closing line" \
   "$(grep '^  \[pw-a\] bag of' <<<"$out")" "  [pw-a] bag of 4: 3 changed, 0 produced no change, 1 not shipped, 0 to solve again"
+out=$(batchflow alone)
+check "a member whose light sent back the bag did not answer is committed with its mark, a failed one too" \
+  "$(grep '^commit' <<<"$out")" "commit Annotate pw-a pw-b pw-c pw-d"
+check "and both go to a solve of their own next" "$(got again)" "pw-b pw-d"
 out=$(batchflow nochange)
 check "a member that changed nothing is counted, not silently dropped" \
   "$(grep '^commit' <<<"$out")|$(grep '^  \[pw-a\] bag of' <<<"$out")" \
@@ -669,6 +680,7 @@ check "a member that changed nothing is counted, not silently dropped" \
 out=$(batchflow turnlimit)
 check "a bag that hit its turn limit ships what it finished and hands back the untouched and the mid-edit one" \
   "$(grep '^commit' <<<"$out")|$(got requeue)" "commit Annotate pw-a|pw-b pw-c"
+check "none of its lights is called unanswered but those of a puzzle that failed" "$(got asked)" "asked pw-d"
 check "and says so in one line, not one per puzzle" \
   "$(grep -c 'turn limit' <<<"$out")|$(grep '^  \[pw-a\] bag hit' <<<"$out")" \
   "1|  [pw-a] bag hit its turn limit after 2 of 4 puzzles; 2 untouched go back in the queue (1 changed, 0 kept ours, 2 not shipped)"

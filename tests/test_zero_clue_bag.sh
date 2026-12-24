@@ -53,6 +53,10 @@ check "and the log says what waits" "  [lead] skipped: 2 clues on 2 tails wait f
 at=1; pool_release_tails >/dev/null; rc=$?
 check "none is queued again while whole puzzles are" "1 lead whole1 whole2" "$rc ${queue[*]}"
 
+eval "$(sed -n '/^pool_cold_forget() {/,/^}/p' "$SCRIPT")"
+TAIL_OF[solved-1]=0; pool_cold_forget solved-1
+check "a run that ends forgets that its puzzle was no tail: an answer sent back makes it one" "" "${TAIL_OF[solved-1]-}"
+
 # The next tail leader is asked with the waiting ones first; a full bag takes them.
 TAIL_OF[late]=1 queue=(lead late whole2) at=1 STATUS=0 ANSWER=$'late 9\nlead 5\nnext 5'
 pool_bag late >/dev/null; rc=$?

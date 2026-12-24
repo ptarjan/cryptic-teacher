@@ -345,8 +345,7 @@ def bagger(runs, queue):
     that bag waits for more tails, clue_bag.held_back). `fit` says of an id whether it may be lent. `queue` is
     every id it is asked about."""
     import clue_bag
-    import prereset_plan
-    rows = prereset_plan.index_rows_of([*queue, *prereset_plan.requested([])])
+    rows = clue_bag.rows_now(queue)
     skipped = clue_bag.ledger_skipped(queue) | clue_bag.held_in_bags(runs)
     asked = clue_bag.asked_for(rows)
 
@@ -455,7 +454,7 @@ def pick(batch, size, queue, now=None):
             at += 1
             if pid in waiting or not fit(pid):
                 continue
-            solve = solves(pid)
+            solve = solves(pid)   # but not one a bag takes, its answer sent back and asked of the hint
             if solve:
                 if pid not in judged:
                     ask = [p for p in queue[at - 1:] if p not in judged
@@ -465,9 +464,9 @@ def pick(batch, size, queue, now=None):
                 if pid in cold:
                     whose.note([pid], "no cold solve of it is started now", REFUSED_S)
                     continue
-            elif bag is None:
+            if bag is None:
                 bag = bagger(whose.runs, queue)
-            ids, waits = ([pid], False) if solve else bag(pid, queue[at:], fit)
+            ids, waits = bag(pid, queue[at:], fit)
             if waits:
                 waiting.update(ids)
                 continue
@@ -475,7 +474,7 @@ def pick(batch, size, queue, now=None):
                 ids = [p for p in ids if _take(p, batch, until, now)]   # a bag's all under the one lock
                 mine.update(ids)
                 if ids:
-                    jobs.append({"ids": ids, "solve": solve})
+                    jobs.append({"ids": ids, "solve": len(ids) == 1 and solves(ids[0])})
                     new += ids
                     save()
         if not new:
@@ -488,7 +487,9 @@ def pick(batch, size, queue, now=None):
             # Still in the burn's queue, so not named in freed: cloud_lane.sh takes out only what is printed here.
             for p in bad:
                 _drop(p, batch)
-            jobs = [{**j, "ids": left} for j in jobs if (left := [p for p in j["ids"] if p not in bad])]
+            jobs = [{**j, "ids": left, "solve": j["solve"] or (len(left) < len(j["ids"]) and len(left) == 1
+                                                               and solves(left[0]))}
+                    for j in jobs if (left := [p for p in j["ids"] if p not in bad])]
             save()
         if not bad:
             break

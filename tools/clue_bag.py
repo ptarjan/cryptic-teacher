@@ -54,7 +54,8 @@ due clues are what annotate_check.to_write lists, groups whole.
 
 A puzzle is bagged only when it is partly hinted (or hinted with a few clues on the shape redo list) with at most MAX_DUE clues due,
 every clue readable, no cold solve owed (every answer present, or its blank lights
-hinted round: prereset_plan.solve_owed), and carries no preamble or
+hinted round: prereset_plan.solve_owed; or the blank ones were sent back to be solved
+again, which the bag's hints do, each once: apply_solution.reopened_lights), and carries no preamble or
 theme clue: a preamble describes a device that runs across the clues (misprints,
 extra letters, unclued entries), which a session must see whole. A plain barred
 grid or a jumbo has none and may be bagged. Not by setter or series. One a
@@ -70,7 +71,7 @@ MAX_DUE = 10
 MIN_BAG = 15  # --hold: fewer clues than this wait for more tails while whole puzzles are queued
 HELD = 3      # main()'s exit status for a bag that waits
 TOOLS = Path(__file__).resolve().parent
-MIN_TARGET = 6  # --spread never shrinks a bag below this many clues
+MIN_TARGET = 6  # --spread never shrinks a bag below this many clues; --hold: enough for one with an answer missing
 SCAN = 3000  # queue entries looked at past the leader; tails sit at its head
 
 
@@ -83,9 +84,11 @@ def due_clues(puzzle):
         return None
     if not puzzle_is_solved(puzzle):
         # A blank light that no solve will be asked for again (its clue was withheld, then
-        # reopened) is hinted round, answer and all, by the same run a bag is.
+        # reopened) is hinted round, answer and all, by the same run a bag is. So is one whose
+        # answer was sent back: its hint gives the answer (apply_solution.file_reopened).
+        import apply_solution
         import prereset_plan
-        if prereset_plan.solve_owed(puzzle):
+        if prereset_plan.solve_owed(puzzle) and not apply_solution.reopened_lights(puzzle):
             return None
     due = annotate_check.to_write(puzzle, None)
     if not due or len(due) > MAX_DUE:
@@ -221,13 +224,34 @@ def bag_of(leader, queue, rows, runs, resume_dir, target=BAG_TARGET, due=tail_du
     return bag
 
 
-def held_back(bag, counts, queue, rows, asked=frozenset()):
+def lacks_answer(pid):
+    """Whether puzzle pid has a light sent back to be solved again that a bag may answer."""
+    import apply_solution
+    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    try:
+        return bool(apply_solution.reopened_lights(read_puzzle_file(resolve_puzzle(pid))))
+    except (SystemExit, OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def held_back(bag, counts, queue, rows, asked=frozenset(), blank=None):
     """Whether `bag` (bag_of's, `counts` its clues due) waits for more tails: its leader is a
     tail, it has under MIN_BAG clues, none of it is in `asked` (hand requests), and `queue`
-    still holds a puzzle that is no tail by the index."""
+    still holds a puzzle that is no tail by the index. MIN_TARGET clues are enough for a bag with
+    a puzzle that lacks an answer (`blank`, lacks_answer): its page shows a hole, not only a missing hint."""
     if bag[0] not in counts or sum(counts[p] for p in bag) >= MIN_BAG or not asked.isdisjoint(bag):
         return False
+    if sum(counts[p] for p in bag) >= MIN_TARGET and any(map(blank or lacks_answer, bag)):
+        return False
     return any(p not in bag and not (row_is_tail(rows.get(p)) or row_outdated(rows.get(p))) for p in queue)
+
+
+def rows_now(ids):
+    """The index rows of `ids` and of the hand requests, those of files written since the index was built read
+    again. The burn builds its index once, as it starts: by that one alone a puzzle solved and hinted since, with one
+    answer sent back, has no answers and no hints, so it is no tail and was never bagged (12-24, ftcryptic-353)."""
+    import prereset_plan
+    return prereset_plan.fresh_rows_of([*ids, *prereset_plan.requested([])])
 
 
 def asked_for(rows):
@@ -338,7 +362,7 @@ def tail_ids(ids):
     the lot. The burn's launcher asks this per window of its queue, so a leader that is no tail
     (bag_of would return just [leader]) costs no clue_bag start of its own."""
     import prereset_plan
-    rows = {r["id"]: r for r in prereset_plan.index_rows()}
+    rows = prereset_plan.fresh_rows_of(ids)
     return [pid for pid in ids if row_is_tail(rows.get(pid))
             or (row_outdated(rows.get(pid)) and file_due(pid) is not None)]
 
@@ -384,9 +408,11 @@ def main(argv):
         print("\n".join(f"{pid} {counts.get(pid, 0)}" if with_due else pid for pid in bag))
         return 0
     import prereset_plan
-    rows = {r["id"]: r for r in prereset_plan.index_rows()}
     if any_listed:
+        rows = {r["id"]: r for r in prereset_plan.index_rows()}
         queue = with_listed(queue, pickable_ids(rows), held_in_bags(argv[0]))
+    else:
+        rows = rows_now([argv[1], *queue[:SCAN]])
     resume_dir = Path(argv[2] if len(argv) == 3 else "/tmp")
     counts = {}
     target = spread_target(argv[1], queue, rows, slots)

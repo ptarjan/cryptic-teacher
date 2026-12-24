@@ -814,6 +814,12 @@ def keep_on_null(entry, was, relisted, withheld):
     return True
 
 
+def sent_back(path):
+    """The lights that were blank when this run's view was written and are its to answer (`sentBack`,
+    annotate_check.write_view), so that each check of the run judges them afresh."""
+    return (current_view(path) or {}).get("sentBack") or []
+
+
 def apply(path, annotations, by=None, only=None, partial=False):
     """Write `annotations` into the puzzle at `path`. `only` (entry ids) is the
     annotateOnly list a caller passes directly, in place of the run's view file
@@ -906,6 +912,16 @@ def apply(path, annotations, by=None, only=None, partial=False):
             why.append("the paper printed no words for " + ", ".join(wordless) +
                        ", so there is no wordplay to explain — give them null")
         raise SystemExit(f"apply_annotations: {path.name}: " + "; ".join(why))
+    # A light sent back to be solved again takes its hint's own `answer`, first of all: the hints are
+    # read against the grid it leaves. One that is refused stays blank, its hint with it.
+    import apply_solution
+    answered, unanswered = apply_solution.file_reopened(puzzle, annotations, sent_back(path))
+    errors = []
+    if unanswered:
+        tried = [i for i in apply_solution.reopened_lights(puzzle) if isinstance(annotations.get(i), dict)]
+        errors = [f"{i}: its `answer` {annotations[i].get('answer')!r} is not filed, so it stays blank: "
+                  f"{'; '.join(unanswered[:4])}" for i in tried]
+        annotations = {k: v for k, v in annotations.items() if k not in tried}
     by_id_all = {entry_id(e): e for e in puzzle["entries"]}
     # The model's shape names a corrected answer as `answer` itself, and is
     # translated only once the grid holds it.
@@ -944,8 +960,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # The detectors are its gate: a tree they still flag is refused, so the
     # old tree re-filed with new prose does not pass for a re-annotation.
     relisted = shape_queue.listed_for_run(puzzle)
-    # Wordplay that does not check refuses the write.
-    errors = []
+    # Wordplay that does not check refuses the write (`errors`).
     mended = {}      # {repairs.RULES name: [entry ids]} the rule repaired on a fresh annotation
     for entry in puzzle["entries"]:
         if entry_id(entry) in continuations or entry_id(entry) not in annotations:
@@ -1012,6 +1027,16 @@ def apply(path, annotations, by=None, only=None, partial=False):
     for entry in puzzle["entries"]:
         if entry_id(entry) in refused and entry_id(entry) in displaced:
             entry["clue"], entry["annotation"] = displaced[entry_id(entry)]
+    # A light answered above rests on its hint: with one refused the lights sent back are blank again, all of
+    # them, as they were judged in one grid.
+    if set(answered) & set(refused):
+        for entry in puzzle["entries"]:
+            if entry_id(entry) in answered:
+                entry.pop("solution", None)
+                entry.pop("annotation", None)
+                if entry_id(entry) not in refused:
+                    errors.append(f"{entry_id(entry)}: left blank with {', '.join(sorted(set(answered) & set(refused)))}")
+        answered = []
     apply_also(puzzle, annotations, errors, withheld)
     log_refusals(puzzle.get("id") or path.stem, errors, annotations)
     if errors:      # a refused parse is no kept hint (shape_queue.kept)
@@ -1057,7 +1082,6 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # the stamp as it keeps a committed hint, and a hint whose only definition is the pointer is replaced.
     stamped = see_clue.stamp(puzzle)
     # A light the cold solve left blank for a mid-clue definition is answered once its hint proves the answer.
-    import apply_solution
     proven = apply_solution.file_proven(puzzle)
     try:
         write_puzzle_file(path, puzzle)
@@ -1081,6 +1105,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
     for eid, new in fixes.items():
         print(f"apply_annotations: {eid} corrected to {new} — it agrees with every "
               f"crossing and printed answer (solutions.corrected)")
+    for eid in answered:
+        print(f"apply_annotations: {eid} answered again: it passes every check of a solve's answer")
     for eid, answer in proven.items():
         print(f"apply_annotations: {eid} answered {answer}: its hint proves it and every crossing agrees "
               f"(left blank by the solve, solutions.partial)")
@@ -1096,7 +1122,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     if unchanged:
         print(f"apply_annotations: {', '.join(unchanged)} redone as the same tree and letters "
               f"as the hint on file — the old hint stays as it was")
-    solved = sum(1 for k in required if annotations[k] is not None or k in held)
+    solved = sum(1 for k in required if annotations.get(k) is not None or k in held)
     return solved, len(required)
 
 
