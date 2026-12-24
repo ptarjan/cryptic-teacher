@@ -15,8 +15,65 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-down": "POLICECONSTABLE",
+   "2-down": "SWALLOW",
+   "3-down": "STAGE",
+   "4-down": "BAKER",
+   "8-across": "PILLAGE",
+   "12-across": "MELON",
+   "13-down": "NEGUS",
+   "14-down": "HINDI",
+   "17-down": "REFLECT",
+   "19-across": "HIDE",
+   "20-down": "ENTENTE",
+   "21-across": "ASHES",
+   "22-across": "INCUR",
+   "23-down": "HURRY",
+   "24-down": "TRACK",
+   "25-across": "BAILOUT",
+   "27-across": "ELECTRIFICATION"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "UNDERPRODUCTION",
+    "sure": 96,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "EAST",
+    "sure": 92,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "REST",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "RUSH",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "HUNT",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "HAUNT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +93,42 @@
      }
     ]
    },
-   "solution": "POLICECONSTABLE"
+   "solution": "POLICECONSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beat job",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Representatives of law",
+       "at": 0,
+       "gives": "POLICE",
+       "note": "the force that upholds the law"
+      },
+      {
+       "words": "art",
+       "at": 27,
+       "gives": "CONSTABLE",
+       "note": "a representative of art: John, the English landscape painter of The Hay Wain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers and artists are being recruited to do some drumming.",
+     "walkthrough": "'Representatives of' is felt twice, once for law and once for art, where the representative is a painter. The 'beat' is the round an officer walks, not a rhythm.",
+     "definitionFit": "The lowest-ranked British officer traditionally patrols a regular round on foot, called the beat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beat"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +142,31 @@
     "text": "Take food as it will to its nestlings",
     "enumeration": "7"
    },
-   "solution": "SWALLOW"
+   "solution": "SWALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take food",
+      "at": 0,
+      "meaning": "to pass something edible down the throat"
+     },
+     {
+      "text": "as it will to its nestlings",
+      "at": 10,
+      "meaning": "a bird that carries insects back to the young in its nest"
+     }
+    ],
+    "explanation": {
+     "surface": "A parent bird is busy feeding its hungry chicks.",
+     "walkthrough": "'Take' does two jobs: taking food in, and taking food to the nest.",
+     "definitionFit": "To eat something is to pass it down the throat, and the fork-tailed summer bird carries insects to its chicks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Take"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +180,40 @@
     "text": "Platform gates broken",
     "enumeration": "5"
    },
-   "solution": "STAGE"
+   "solution": "STAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Platform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 15,
+       "note": "broken things are in pieces, so the letters can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gates",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The barriers at a railway station have been damaged.",
+     "walkthrough": "'Platform' and 'gates' suggest a railway station; the platform wanted is the kind actors stand on.",
+     "definitionFit": "A raised floor for performers or speakers is a platform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Platform"
+    }
+   }
   },
   {
    "number": 4,
@@ -75,10 +224,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "A London 'street famous for a loafer?",
+    "text": "A London street famous for a loafer?",
     "enumeration": "5"
    },
-   "solution": "BAKER"
+   "solution": "BAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A London street famous",
+      "at": 0,
+      "meaning": "the London road where Sherlock Holmes lodged, at number 221B"
+     },
+     {
+      "text": "a loafer",
+      "at": 27,
+      "meaning": "someone who makes loaves, read as loaf plus -er"
+     }
+    ],
+    "explanation": {
+     "surface": "A road in London is known for one particular idler.",
+     "walkthrough": "A loafer is normally an idler; here the word is taken as 'one who deals in loaves'.",
+     "definitionFit": "Sherlock Holmes's address was in the street of this name, and a person who produces loaves has this trade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loafer"
+    }
+   }
   },
   {
    "number": 5,
@@ -91,6 +264,39 @@
    "clue": {
     "text": "The sailor I'd alarm otherwise",
     "enumeration": "7"
+   },
+   "solution": "ADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sailor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 21,
+       "note": "otherwise means in another way, so the letters are to be set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd alarm",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman admits he would frighten people in other circumstances.",
+     "definitionFit": "A naval officer of the highest rank is a seafarer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "otherwise"
+    }
    }
   },
   {
@@ -110,6 +316,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "UNDERPRODUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whatever is being manufactured, it's not enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whatever is being manufactured, it's not enough",
+       "at": 0,
+       "note": "goods being made are in the process of manufacture, but here the output also falls short of what is needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles that no factory product ever satisfies.",
+     "walkthrough": "'Not enough' sounds like a complaint about quality; it is about quantity, whatever the goods may be.",
+     "definitionFit": "When a factory turns out fewer goods than are needed, its output is insufficient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enough"
+    }
    }
   },
   {
@@ -121,8 +355,38 @@
    },
    "length": 15,
    "clue": {
-    "text": "Nevertheless lacking ti on?",
+    "text": "Nevertheless lacking station?",
     "enumeration": "15"
+   },
+   "solution": "NOTWITHSTANDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nevertheless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT WITH STANDING",
+     "parts": [
+      {
+       "words": "lacking station",
+       "at": 13,
+       "note": "station is social position or rank, and to lack a thing is to be without it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All the same, the place has no railway stop.",
+     "walkthrough": "'Station' is status in life, not a railway stop. The feed has lost the start of that word, and 'station' is the reading that fits what is left.",
+     "definitionFit": "Both words mean 'in spite of that' or 'all the same'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "station"
+    }
    }
   },
   {
@@ -137,7 +401,49 @@
     "text": "Time of life when one takes to medicaments? It's sheer plunder!",
     "enumeration": "7"
    },
-   "solution": "PILLAGE"
+   "solution": "PILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheer plunder",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when one takes to",
+       "at": 13,
+       "note": "the period is named after the thing one takes up, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medicaments",
+       "at": 31,
+       "gives": "PILL",
+       "note": "a tablet, the usual form in which medicines are swallowed"
+      },
+      {
+       "words": "Time of life",
+       "at": 0,
+       "gives": "AGE",
+       "note": "a period of someone's life, as in middle or old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Growing old means spending a fortune on medicines, and it is daylight robbery.",
+     "walkthrough": "The plural 'medicaments' gives a singular, because the word describes the period, as 'stone' does in Stone Age.",
+     "definitionFit": "Both words mean robbery with violence, or the goods seized, especially in war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plunder"
+    }
+   }
   },
   {
    "number": 9,
@@ -150,6 +456,35 @@
    "clue": {
     "text": "Orient your ideas about it by reference to 15 across",
     "enumeration": "4"
+   },
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orient your ideas about it by reference to 15 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orient your ideas about it by reference to 15 across",
+       "at": 0,
+       "note": "Orient is also a noun for one side of the world, and the answer at 15 across is the point of the compass facing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to get your thoughts in order with the help of another clue.",
+     "walkthrough": "'Orient' looks like a verb, 'to get your bearings'. As a noun it names the answer directly, and 15 across is its opposite.",
+     "definitionFit": "The Orient is the part of the world where the sun rises, opposite the direction at 15 across."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Orient"
+    }
    }
   },
   {
@@ -163,6 +498,41 @@
    "clue": {
     "text": "Rescue in return for being abused",
     "enumeration": "7"
+   },
+   "solution": "REVILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abused",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in return",
+       "at": 7,
+       "note": "return means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rescue",
+       "at": 0,
+       "gives": "DELIVER",
+       "note": "to set free from danger, as in the Lord's Prayer: 'from evil'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has been badly treated is saved as compensation.",
+     "definitionFit": "Someone abused in words is insulted or bitterly criticised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -176,6 +546,35 @@
    "clue": {
     "text": "What the tired billiard player requires before playing a long shot?",
     "enumeration": "4"
+   },
+   "solution": "REST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the tired billiard player requires before playing a long shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the tired billiard player requires before playing a long shot",
+       "at": 0,
+       "note": "a tired person needs a break, and a player who cannot reach the ball needs a support for the cue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary man at the billiard table faces a difficult stroke.",
+     "walkthrough": "In billiards and snooker the support is a long stick with a crosspiece at its end, on which the cue is laid for balls out of reach.",
+     "definitionFit": "It is both a pause for a weary person and the cue support used for distant balls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -190,6 +589,40 @@
     "text": "Agree to make it keen",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "EAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keen",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make it",
+       "at": 6,
+       "note": "to make something of the letters is to build a new word from them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agree",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two parties settle on sharpening something.",
+     "walkthrough": "'Keen' suggests sharpening a blade; it is the enthusiastic sense that is wanted.",
+     "definitionFit": "Someone keen is enthusiastic and impatient to begin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keen"
+    }
    }
   },
   {
@@ -204,7 +637,40 @@
     "text": "Crushed lemon becomes less acidulous fruit",
     "enumeration": "5"
    },
-   "solution": "MELON"
+   "solution": "MELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less acidulous fruit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Crushed",
+       "at": 0,
+       "note": "crushing breaks a thing up, so the letters lose their original order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lemon",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squashed citrus fruit turns sweeter.",
+     "walkthrough": "'Less acidulous' compares the answer with the fruit it is made from.",
+     "definitionFit": "This large juicy fruit is sweet, so it is less sharp than a lemon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "becomes"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +684,31 @@
     "text": "A ruler of some punch!",
     "enumeration": "5"
    },
-   "solution": "NEGUS"
+   "solution": "NEGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ruler",
+      "at": 0,
+      "meaning": "the title of the emperor of Ethiopia, as held by Haile Selassie"
+     },
+     {
+      "text": "some punch",
+      "at": 11,
+      "meaning": "a hot drink of port or sherry with sugar, lemon and spice"
+     }
+    ],
+    "explanation": {
+     "surface": "A monarch can hit very hard.",
+     "walkthrough": "'Punch' is a drink, not a blow. The drink is named after a Colonel Francis, who is said to have invented it.",
+     "definitionFit": "It was the Ethiopian emperor's title, and it is also a hot sweetened wine drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "punch"
+    }
+   }
   },
   {
    "number": 14,
@@ -231,6 +721,47 @@
    "clue": {
     "text": "Very soft in the dry grass and contented",
     "enumeration": "5"
+   },
+   "solution": "HAPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contented",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dry grass",
+       "at": 13,
+       "gives": "HAY",
+       "note": "grass cut and dried for animals to eat"
+      },
+      {
+       "words": "Very soft",
+       "at": 0,
+       "gives": "PP",
+       "note": "PP is the musical abbreviation for pianissimo, very soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lies comfortably and at ease in a meadow.",
+     "definitionFit": "Someone contented is pleased with how things are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -245,7 +776,47 @@
     "text": "A language in North India, literally and actually",
     "enumeration": "5"
    },
-   "solution": "HINDI"
+   "solution": "HINDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A language in North India, literally and actually",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you to look within the printed words"
+      },
+      {
+       "text": "literally",
+       "at": 27,
+       "note": "literally can mean by the letters, so the letters themselves are what to look at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "North India",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A particular tongue really is spoken in the north of the subcontinent.",
+     "walkthrough": "The clue is true twice: 'actually', because people there speak it, and 'literally', because the place name contains its letters.",
+     "definitionFit": "It is the most widely spoken tongue of Delhi and the northern Indian states."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
+   }
   },
   {
    "number": 15,
@@ -258,6 +829,12 @@
    "clue": {
     "text": "We take the down",
     "enumeration": "4"
+   },
+   "solution": "WEST",
+   "annotationWithheld": {
+    "why": "Held as 'We take the down (4)': a word is missing after 'the' (probably one giving ST, such as street or saint), there is no scan, and the missing word cannot be confirmed.",
+    "clue": "We take the down",
+    "answer": "WEST"
    }
   },
   {
@@ -271,6 +848,41 @@
    "clue": {
     "text": "Work until 1.50!",
     "enumeration": "4"
+   },
+   "solution": "TOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "until",
+       "at": 5,
+       "gives": "TO",
+       "note": "as in 'from nine ... five', up to a certain time"
+      },
+      {
+       "words": "1.50",
+       "at": 11,
+       "gives": "IL",
+       "note": "one and fifty in Roman numerals are I and L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody must stay at their job till ten to two.",
+     "walkthrough": "1.50 looks like a time of day; ignore the point and read it as two numbers, 1 and 50.",
+     "definitionFit": "Both words mean labour, especially hard labour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1.50"
+    }
    }
   },
   {
@@ -284,6 +896,30 @@
    "clue": {
     "text": "Make great haste to find one close to the river",
     "enumeration": "4"
+   },
+   "solution": "RUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make great haste",
+      "at": 0,
+      "meaning": "to hurry or dash"
+     },
+     {
+      "text": "one close to the river",
+      "at": 25,
+      "meaning": "a grass-like plant that grows on wet ground and river banks"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone runs to find a house on the waterside.",
+     "walkthrough": "'One close to the river' sounds like a person or a house; it is a waterside plant, once used for floors and candles.",
+     "definitionFit": "To go at top speed is to hurry, and the marsh plant with this name grows on river banks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -298,7 +934,35 @@
     "text": "What polished thinkers do?",
     "enumeration": "7"
    },
-   "solution": "REFLECT"
+   "solution": "REFLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What polished thinkers do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What polished thinkers do",
+       "at": 0,
+       "note": "a polished surface throws back light, while a thinker ponders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Refined intellectuals have some characteristic habit.",
+     "walkthrough": "'Polished' seems to mean refined; take it as shiny, like a mirror, and one verb suits both words.",
+     "definitionFit": "Shiny things throw back an image, and people who think deeply ponder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "polished"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,6 +975,41 @@
    "clue": {
     "text": "Not a cold form of hate",
     "enumeration": "4"
+   },
+   "solution": "HEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a cold",
+      "at": 0,
+      "note": "the clue names the thing by saying what it is not: the opposite of cold"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 11,
+       "note": "a form of something is another shape it can take, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hate",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This loathing is passionate rather than icy.",
+     "walkthrough": "'Cold' seems to describe the hatred, but the definition stops there and 'form' belongs to the wordplay.",
+     "definitionFit": "It is high temperature, the opposite of cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
    }
   },
   {
@@ -325,7 +1024,29 @@
     "text": "Skin area",
     "enumeration": "4"
    },
-   "solution": "HIDE"
+   "solution": "HIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skin",
+      "at": 0,
+      "meaning": "the outer covering of an animal, especially when made into leather"
+     },
+     {
+      "text": "area",
+      "at": 5,
+      "meaning": "an old English measure of land, enough to support one household, often about 120 acres"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The land measure is the hard half: it is found in the Domesday Book and other old English records.",
+     "definitionFit": "An animal's pelt has this name, and so does an old English land measure of around 120 acres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "area"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,8 +1057,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Meet Hoiman, the painter",
+    "text": "Meet Holman, the painter",
     "enumeration": "4"
+   },
+   "solution": "HUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meet",
+      "at": 0,
+      "meaning": "a gathering of riders and hounds to chase foxes"
+     },
+     {
+      "text": "Holman, the painter",
+      "at": 5,
+      "meaning": "the surname of William Holman, the English artist who painted The Light of the World"
+     }
+    ],
+    "explanation": {
+     "surface": "You are being introduced to an artist called Holman.",
+     "walkthrough": "'Meet' looks like an introduction, but it is a noun from fox hunting. William Holman was a founder of the Pre-Raphaelite Brotherhood.",
+     "definitionFit": "Riders and hounds gathered for the chase go by this name, and it completes the name of the Pre-Raphaelite artist William Holman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Meet"
+    }
    }
   },
   {
@@ -349,10 +1095,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Temporary habitation in the East- North-East produces international agreement",
+    "text": "Temporary habitation in the East-North-East produces international agreement",
     "enumeration": "7"
    },
-   "solution": "ENTENTE"
+   "solution": "ENTENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "international agreement",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the East-North-East",
+       "at": 24,
+       "gives": "ENE",
+       "note": "ENE is the abbreviation for this compass point"
+      },
+      {
+       "words": "Temporary habitation",
+       "at": 0,
+       "gives": "TENT",
+       "note": "a canvas shelter used by campers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats sign a treaty while camping somewhere towards the east.",
+     "definitionFit": "A friendly understanding between states has this name, as in the 1904 one between Britain and France called 'Cordiale'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "habitation"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1152,35 @@
     "text": "The outcome of playing with five matches?",
     "enumeration": "5"
    },
-   "solution": "ASHES"
+   "solution": "ASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The outcome of playing with five matches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The outcome of playing with five matches",
+       "at": 0,
+       "note": "matches can be struck to start a fire, or played as a series of cricket Tests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child has been fooling about with a handful of matches.",
+     "walkthrough": "England and Australia usually play five Test matches for this cricket trophy, named after a mock obituary of 1882 which said English cricket had been cremated.",
+     "definitionFit": "Fire leaves this residue, and it is the prize when England and Australia play a five-Test cricket series."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matches"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1195,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "INCUR"
+   "solution": "INCUR",
+   "annotationWithheld": {
+    "why": "Held as 'Bring on in a (5)': the last word is missing (IN plus CUR suggests a dog), there is no scan, and the missing word cannot be confirmed.",
+    "clue": "Bring on in a",
+    "answer": "INCUR"
+   }
   },
   {
    "number": 23,
@@ -394,6 +1213,31 @@
    "clue": {
     "text": "Frequent but unnecessary advice to ghosts",
     "enumeration": "5"
+   },
+   "solution": "HAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frequent",
+      "at": 0,
+      "meaning": "a verb here, to visit a place often"
+     },
+     {
+      "text": "unnecessary advice to ghosts",
+      "at": 13,
+      "meaning": "telling a spirit to do what it does by nature"
+     }
+    ],
+    "explanation": {
+     "surface": "Spirits are constantly being told things they do not need to know.",
+     "walkthrough": "'Frequent' looks like an adjective describing the advice; stress its second syllable and it is a verb.",
+     "definitionFit": "To visit a place often is one sense, and spirits need no telling to disturb old houses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Frequent"
+    }
    }
   },
   {
@@ -408,7 +1252,34 @@
     "text": "Those who 17 across are presumably in it",
     "enumeration": "5"
    },
-   "solution": "HURRY"
+   "solution": "HURRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who 17 across are presumably in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who 17 across are presumably in it",
+       "at": 0,
+       "note": "17 across is a verb of moving fast, and people who do that are said to be 'in a' state of haste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people at another clue are thought to be mixed up in something.",
+     "walkthrough": "'In it' suggests being involved in some affair; it is the everyday phrase for people who are short of time.",
+     "definitionFit": "People who dash about are described as being in this state of haste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1293,30 @@
     "text": "A rough path to follow",
     "enumeration": "5"
    },
-   "solution": "TRACK"
+   "solution": "TRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rough path",
+      "at": 0,
+      "meaning": "an unmade way worn by feet or wheels"
+     },
+     {
+      "text": "to follow",
+      "at": 13,
+      "meaning": "to trail an animal or person by the marks they leave"
+     }
+    ],
+    "explanation": {
+     "surface": "Walkers are offered a bumpy route.",
+     "walkthrough": "It reads as one phrase; cut it before 'to' and the second half is a verb of pursuit.",
+     "definitionFit": "An unpaved way across country has this name, and a hunter does this to an animal by its footprints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1336,12 @@
      }
     ]
    },
-   "solution": "BAILOUT"
+   "solution": "BAILOUT",
+   "annotationWithheld": {
+    "why": "Held as 'Make an requiring some umpire (4,3)': a word is missing after 'an' (perhaps exit or escape) and the end looks misread, there is no scan, and the missing word cannot be confirmed.",
+    "clue": "Make an requiring some umpire",
+    "answer": "BAILOUT"
+   }
   },
   {
    "number": 26,
@@ -455,6 +1354,41 @@
    "clue": {
     "text": "Tie rest in knots on the Adriatic",
     "enumeration": "7"
+   },
+   "solution": "TRIESTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Adriatic",
+      "at": 18,
+      "note": "the clue gives only the location, and the answer is a place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in knots",
+       "at": 9,
+       "note": "something in knots is tangled, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tie rest",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors fasten everything else with rope while cruising off Italy.",
+     "walkthrough": "'Tie' and 'knots' belong together in the picture, but only the knots give an instruction.",
+     "definitionFit": "It is an Italian port at the northern end of the Adriatic Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knots"
+    }
    }
   },
   {
@@ -470,7 +1404,35 @@
     "enumeration": "15",
     "countFrom": "grid"
    },
-   "solution": "ELECTRIFICATION"
+   "solution": "ELECTRIFICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current railways policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Current railways policy",
+       "at": 0,
+       "note": "current can mean present-day, or the flow of power along a wire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government has a plan for the trains at the moment.",
+     "walkthrough": "When this clue appeared in 1960, British Railways was replacing steam engines, so the policy was 'current' in both senses.",
+     "definitionFit": "Converting train lines to run on power from a wire or live rail puts current into them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Current"
+    }
+   }
   }
  ]
 }

@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "TORPID",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "TOUCHANDGO",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "BALTIC",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CONCERTO",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "TWILIGHT",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FACADE",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "ENGAGEMENT",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "UPBRINGING",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "NODDLE",
+    "sure": 88,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "HEARTS",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "KIDGLOVE",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "FLOUNDER",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,41 @@
    "clue": {
     "text": "The rumpled coat I get when meditation is indicated?",
     "enumeration": "8"
+   },
+   "solution": "COGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when meditation is indicated",
+      "at": 23,
+      "note": "names the occasion for the act, where the grid wants the verb itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The rumpled",
+       "at": 0,
+       "note": "rumpled means creased and disordered, so letters are to be put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coat I get",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts on a creased old coat whenever it is time to sit and think.",
+     "walkthrough": "The definition is loose: it gives the occasion, and the solver supplies what one does then.",
+     "definitionFit": "When meditation is called for, one is being asked to think deeply, which is what this verb means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
    }
   },
   {
@@ -40,8 +143,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "A small number in York, for in stance, show a break in solidity",
+    "text": "A small number in York, for instance, show a break in solidity",
     "enumeration": "6"
+   },
+   "solution": "CAVITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a break in solidity",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "York, for instance",
+       "at": 18,
+       "gives": "CITY",
+       "note": "York, in the north of England, is an example of a city"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "small number",
+         "at": 2,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people in a northern English town break ranks.",
+     "walkthrough": "York is only an example, as 'for instance' says; the wordplay wants the kind of place it is.",
+     "definitionFit": "A hollow place interrupts something otherwise solid, as in a decayed tooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solidity"
+    }
    }
   },
   {
@@ -55,6 +209,12 @@
    "clue": {
     "text": "Foreign, and hardly to one's taste at first",
     "enumeration": "6"
+   },
+   "solution": "GALLIC",
+   "annotationWithheld": {
+    "why": "Foreign, and hardly to one's taste at first (6): GALLIC fits every crossing and 'Foreign', and GALL (something bitter) is 'hardly to one's taste at first', but no clue words give the closing IC, so the parse is incomplete.",
+    "clue": "Foreign, and hardly to one's taste at first",
+    "answer": "GALLIC"
    }
   },
   {
@@ -68,6 +228,30 @@
    "clue": {
     "text": "Sluggish boat in the Oxford races",
     "enumeration": "6"
+   },
+   "solution": "TORPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sluggish",
+      "at": 0,
+      "meaning": "slow and lacking energy"
+     },
+     {
+      "text": "boat in the Oxford races",
+      "at": 9,
+      "meaning": "an eight rowed in the university's early spring college races"
+     }
+    ],
+    "explanation": {
+     "surface": "One crew is rowing slowly at a university regatta.",
+     "walkthrough": "At Oxford University the Torpids are college rowing races held in early spring, and the name is also used for a crew's boat.",
+     "definitionFit": "It means lethargic, and is also the name of a boat rowed in Oxford's spring college races."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sluggish"
+    }
    }
   },
   {
@@ -79,7 +263,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Such advice to a swimmer in 4 close race might do him a good turn",
+    "text": "Such advice to a swimmer in a close race might do him a good turn",
     "enumeration": "5,3,2",
     "separators": [
      {
@@ -91,6 +275,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOUCHANDGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such advice to a swimmer in a close race might do him a good turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such advice to a swimmer in a close race might do him a good turn",
+       "at": 0,
+       "note": "a racer in a pool must reach the wall and set off again at each end; the words of that instruction also describe a very close thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful word to a competitor in the pool would be a kindness.",
+     "walkthrough": "The good turn is the one made at the end of the bath. The same three words are an idiom for a result that could fall either way.",
+     "definitionFit": "At the wall a racer makes contact and sets off again, and the phrase describes an uncertain outcome."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -104,6 +317,34 @@
    "clue": {
     "text": "Exchange for shipping?",
     "enumeration": "6"
+   },
+   "solution": "BALTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exchange for shipping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exchange for shipping",
+       "at": 0,
+       "note": "an exchange can be a trading institution, and one in the City of London deals in cargo space"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is being swapped for a consignment sent by sea.",
+     "walkthrough": "The London market for hiring merchant ships is known by the name of a northern European sea.",
+     "definitionFit": "The Baltic Exchange in London is the market where merchant ships and cargoes are matched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exchange"
+    }
    }
   },
   {
@@ -117,6 +358,55 @@
    "clue": {
     "text": "I conclude a game and set about it most lively",
     "enumeration": "8"
+   },
+   "solution": "ANIMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most lively",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set about it",
+       "at": 22,
+       "note": "set about means placed around, so one piece surrounds what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and",
+       "at": 18
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "conclude a game",
+         "at": 2,
+         "gives": "MATE",
+         "note": "to mate is to end a game of chess by trapping the king"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I finish one match and throw myself into the next with great energy.",
+     "walkthrough": "'Set about it' sounds like starting a task with vigour, but it is about position. The game is chess.",
+     "definitionFit": "Someone very lively is full of spirit and movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -136,6 +426,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unreliable",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 10,
+       "note": "to become is to turn into something else, so the letters change into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cow fated",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal is destined to stop giving milk dependably.",
+     "walkthrough": "'Fated to become' reads as one phrase about destiny, but the first word of it is raw material.",
+     "definitionFit": "A hypocrite who says different things to different people cannot be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fated"
+    }
    }
   },
   {
@@ -149,6 +474,34 @@
    "clue": {
     "text": "Harmonious work, once inside",
     "enumeration": "8"
+   },
+   "solution": "CONCERTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmonious work, once inside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harmonious work, once inside",
+       "at": 0,
+       "note": "the work is a musical one for soloist and orchestra, and the letters of 'once' can be seen within its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone gets on well at their job after they have come indoors.",
+     "walkthrough": "Only the four letters of 'once' are accounted for, standing inside the answer; the musical sense of 'harmonious work' supplies the rest.",
+     "definitionFit": "A composition for soloist and orchestra is a musical work, built on harmony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Harmonious"
+    }
    }
   },
   {
@@ -162,6 +515,45 @@
    "clue": {
     "text": "Our salvo made a brave showing",
     "enumeration": "8"
+   },
+   "solution": "VALOROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brave",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made a",
+       "at": 10,
+       "note": "made means constructed, so something new is built from the letters supplied"
+      },
+      {
+       "text": "showing",
+       "at": 23,
+       "note": "showing means presenting, so the letters appear in a fresh display"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Our salvo",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our side's burst of gunfire was an impressive display.",
+     "walkthrough": "'Brave showing' reads as one phrase, but only 'brave' defines; the words on either side tell you to build something new.",
+     "definitionFit": "Someone brave shows courage, especially in battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "showing"
+    }
    }
   },
   {
@@ -175,6 +567,48 @@
    "clue": {
     "text": "Have nothing to do with the clamour about an animal",
     "enumeration": "6"
+   },
+   "solution": "DISOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have nothing to do with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the clamour",
+       "at": 24,
+       "gives": "DIN",
+       "note": "a din is a loud, continued noise"
+      },
+      {
+       "words": "an animal",
+       "at": 42,
+       "gives": "SOW",
+       "note": "a sow is a female pig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep well clear of all the fuss over some creature.",
+     "walkthrough": "'Clamour about an animal' sounds like a public row concerning it, but 'about' is a matter of position.",
+     "definitionFit": "To have nothing to do with a relative or a statement is to deny any connection with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -188,6 +622,35 @@
    "clue": {
     "text": "With its coming great numbers of bulbs start to make things bright",
     "enumeration": "8"
+   },
+   "solution": "TWILIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With its coming great numbers of bulbs start to make things bright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With its coming great numbers of bulbs start to make things bright",
+       "at": 0,
+       "note": "the bulbs are electric ones, switched on as the day fades"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spring arrives, and masses of daffodils and tulips begin to cheer up the garden.",
+     "walkthrough": "Spring wants to be the answer, with its flowering bulbs; these bulbs are in lamps, so the time is the end of the day.",
+     "definitionFit": "As dusk falls, people switch on their electric lamps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bulbs"
+    }
    }
   },
   {
@@ -201,6 +664,34 @@
    "clue": {
     "text": "There's a bounder in it, but what's behind it?",
     "enumeration": "6"
+   },
+   "solution": "FACADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a bounder in it, but what's behind it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a bounder in it, but what's behind it",
+       "at": 0,
+       "note": "a bounder is a cad, and those three letters stand together in the word; the question is what a front conceals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel is lurking inside, and one wonders what lies at the back.",
+     "walkthrough": "Only the three letters of 'bounder' are accounted for; the rest comes from the closing question, asked of a front.",
+     "definitionFit": "A building's front, or a person's outward show, makes you wonder what it conceals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bounder"
+    }
    }
   },
   {
@@ -212,7 +703,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Some drug I link somehow in 4 more wan case",
+    "text": "Some drug I link somehow in a more wan case",
     "enumeration": "4-6",
     "separators": [
      {
@@ -220,6 +711,63 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PAINKILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece sits within another"
+      },
+      {
+       "text": "case",
+       "at": 39,
+       "note": "a case is a container, so the piece it describes holds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a more wan",
+       "at": 28,
+       "gives": "PALER",
+       "note": "wan means pale, so more wan is paler"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 17,
+         "note": "somehow means in some way or other, so the letters may take any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I link",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I suspect a certain medicine is connected with a patient who looks sicklier.",
+     "walkthrough": "The 'case' looks like a patient, but it is a container.",
+     "definitionFit": "Aspirin is an example of a drug that relieves aches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -233,6 +781,31 @@
    "clue": {
     "text": "Marriage may come later, of course. but this caused conflict",
     "enumeration": "10"
+   },
+   "solution": "ENGAGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marriage may come later, of course",
+      "at": 0,
+      "meaning": "a formal promise between a couple comes before the wedding"
+     },
+     {
+      "text": "this caused conflict",
+      "at": 40,
+      "meaning": "a military encounter is a clash between opposing forces"
+     }
+    ],
+    "explanation": {
+     "surface": "A couple may well wed in the end, but something has made them quarrel.",
+     "walkthrough": "The couple's quarrel is a false trail: the conflict is between armies.",
+     "definitionFit": "A betrothal normally precedes a wedding, and a battle is a clash of forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "conflict"
+    }
    }
   },
   {
@@ -246,6 +819,46 @@
    "clue": {
     "text": "It gives support all right, but a lock would help",
     "enumeration": "8"
+   },
+   "solution": "BUTTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives support all right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "would help",
+       "at": 39,
+       "note": "helping means adding something, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but",
+       "at": 28
+      },
+      {
+       "words": "a lock",
+       "at": 32,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prop holds the door well enough, though it would be more secure with a bolt.",
+     "walkthrough": "The lock is of hair, not on a door, and 'but' is used letter for letter.",
+     "definitionFit": "A projecting mass of masonry props up a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -259,6 +872,40 @@
    "clue": {
     "text": "A hygienic necessity, built on a fresh organisation",
     "enumeration": "8"
+   },
+   "solution": "ABLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hygienic necessity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh organisation",
+       "at": 33,
+       "note": "a fresh organisation is a new arrangement, so the letters are set in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "built on a",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new company has been founded on an essential of cleanliness.",
+     "walkthrough": "'Organisation' looks like a company or institution, but it means the act of arranging.",
+     "definitionFit": "Washing oneself is essential to personal cleanliness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organisation"
+    }
    }
   },
   {
@@ -272,6 +919,41 @@
    "clue": {
     "text": "Garment made to fasten in front, of course",
     "enumeration": "8"
+   },
+   "solution": "PINAFORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "made to fasten",
+       "at": 8,
+       "gives": "PIN",
+       "note": "to pin is to fasten with a small pointed piece of metal"
+      },
+      {
+       "words": "in front, of course",
+       "at": 23,
+       "gives": "AFORE",
+       "note": "afore is an old or dialect word for before, or in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of clothing naturally does up down the front.",
+     "walkthrough": "The clue also gives the word's history: this apron was once fastened to the front of a dress in just this way.",
+     "definitionFit": "It is an apron-like item of clothing worn over a dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -285,6 +967,33 @@
    "clue": {
     "text": "A matter of great importance for those aiming to raise a family",
     "enumeration": "10"
+   },
+   "solution": "UPBRINGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matter of great importance for those aiming to raise a family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A matter of great importance for those aiming to raise a family",
+       "at": 0,
+       "note": "to raise children is to rear them, and the wanted word is made of the same two ideas, height and carrying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would-be parents have something serious to consider.",
+     "definitionFit": "Rearing children well, with care and training, is what parents must attend to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raise"
+    }
    }
   },
   {
@@ -298,6 +1007,48 @@
    "clue": {
     "text": "Creature with a painful foot, but quite sound outside that",
     "enumeration": "6"
+   },
+   "solution": "AGOUTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside that",
+       "at": 46,
+       "note": "outside means surrounding, so this piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quite sound",
+       "at": 34,
+       "gives": "AI",
+       "note": "A1 means first-class, and the figure one is written as I"
+      },
+      {
+       "words": "a painful foot",
+       "at": 14,
+       "gives": "GOUT",
+       "note": "gout is a disease that causes a painful swelling, often in the big toe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal limps on a sore paw but is otherwise healthy.",
+     "walkthrough": "'Outside that' reads as 'apart from that', but it is a literal instruction about position.",
+     "definitionFit": "It is a South American rodent, rather like a large guinea pig."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -311,6 +1062,34 @@
    "clue": {
     "text": "An unconventional head, a bit odd too",
     "enumeration": "6"
+   },
+   "solution": "NODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unconventional head, a bit odd too",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An unconventional head, a bit odd too",
+       "at": 0,
+       "note": "an informal, old-fashioned word for the head is wanted, and a bit of it is the word 'odd'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric person is in charge, and is rather peculiar as well.",
+     "walkthrough": "Only the three letters of 'odd' are accounted for, as a bit of the answer; 'unconventional' points to a slang word.",
+     "definitionFit": "It is an informal British word for the head or brain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -325,6 +1104,35 @@
     "text": "The best suit for spring fancies?",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "HEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best suit for spring fancies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The best suit for spring fancies",
+       "at": 0,
+       "note": "the suit is one of the four in a pack of cards, and its symbol stands for love"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks out their smartest outfit to wear in fine spring weather.",
+     "walkthrough": "Tennyson wrote that 'in the Spring a young man's fancy lightly turns to thoughts of love', so the card suit is the one that stands for love.",
+     "definitionFit": "This suit of playing cards bears the symbol of love, the traditional subject of springtime fancy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -338,6 +1146,58 @@
    "clue": {
     "text": "Is able to follow out somehow, but what a beak!",
     "enumeration": "6"
+   },
+   "solution": "TOUCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a beak",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 8,
+       "note": "following means coming after, so this piece is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 22,
+         "note": "somehow means in some way or other, so the letters may take any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Is able",
+       "at": 0,
+       "gives": "CAN",
+       "note": "is able to means can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manages to trail after another, though their nose is quite a sight.",
+     "walkthrough": "The definition is an exclamation at the owner's most striking feature, not a word for a beak.",
+     "definitionFit": "The tropical American bird is famous for its huge, brightly coloured bill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -357,6 +1217,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KIDGLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of thing nanny might put on for her charges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of thing nanny might put on for her charges",
+       "at": 0,
+       "note": "nanny is also a female goat, whose young give a soft leather worn on the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A children's nurse dresses up, or stages a little show, for the youngsters in her care.",
+     "walkthrough": "The nurse is also a nanny goat, so her charges are kids. Gentle handling of children is described by the same phrase.",
+     "definitionFit": "Soft goatskin handwear can be put on, and the phrase also describes delicate treatment, as of children."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nanny"
+    }
    }
   },
   {
@@ -370,6 +1259,52 @@
    "clue": {
     "text": "The sea ebbs or reveals this man of the Press",
     "enumeration": "6"
+   },
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this man of the Press",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "ebbs",
+         "at": 8,
+         "note": "to ebb is to flow back, so what it governs runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The sea",
+         "at": 0,
+         "gives": "TIDE",
+         "note": "the tide is the sea in its regular rise and fall"
+        }
+       ]
+      },
+      {
+       "words": "or",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The water goes out and uncovers a journalist on the beach.",
+     "walkthrough": "'Or' looks like a stray joining word, but it is needed letter for letter.",
+     "definitionFit": "The person in charge of a newspaper is a leading member of the Press."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -383,6 +1318,30 @@
    "clue": {
     "text": "Fish to flap around",
     "enumeration": "8"
+   },
+   "solution": "FLOUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "an edible flatfish of the sea bed"
+     },
+     {
+      "text": "to flap around",
+      "at": 5,
+      "meaning": "to struggle or move about clumsily"
+     }
+    ],
+    "explanation": {
+     "surface": "A freshly caught catch thrashes about on the deck.",
+     "walkthrough": "The two halves describe one scene, yet each defines the same word: a flatfish, and a verb for clumsy struggling.",
+     "definitionFit": "One sense is an edible flatfish; the other is to thrash about helplessly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {
@@ -396,6 +1355,49 @@
    "clue": {
     "text": "Boy has a net, making use of many lines as well",
     "enumeration": "6"
+   },
+   "solution": "SONNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making use of many lines as well",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 4,
+       "note": "has means possesses, so the first piece takes the next one alongside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "SON",
+       "note": "a son is a male child"
+      },
+      {
+       "words": "a net",
+       "at": 8,
+       "gives": "NET",
+       "note": "a net is itself, with the article only introducing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad goes fishing with a net and plenty of rods and lines.",
+     "walkthrough": "The lines are not for fishing but of verse, and there are always fourteen of them.",
+     "definitionFit": "A poem of this kind is written in fourteen lines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -409,6 +1411,59 @@
    "clue": {
     "text": "They use horse-sense when there's wet weather in arranging the rest",
     "enumeration": "8"
+   },
+   "solution": "TRAINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They use horse-sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 46,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranging the",
+         "at": 49,
+         "note": "arranging means putting into a new order, so the letters are re-sorted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 63
+        }
+       ]
+      },
+      {
+       "words": "when there's wet weather",
+       "at": 21,
+       "gives": "RAIN",
+       "note": "wet weather is rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sensible people organise the remaining party when it pours.",
+     "walkthrough": "'Horse-sense' means plain common sense, but here it is an understanding of horses.",
+     "definitionFit": "People who prepare racehorses need a good understanding of horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse-sense"
+    }
    }
   }
  ]
