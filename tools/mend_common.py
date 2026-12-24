@@ -1,4 +1,4 @@
-"""What the menders (mend_garbled_clues, mend_relaid_clues, mend_run_on_clues, and the annotation menders of
+"""What the menders (mend_garbled_clues, mend_run_on_clues, and the annotation menders of
 tools/repairs.py MENDERS) share: write the puzzle, queue the hints new clue words leave behind, run the deploy's drift step
 on them, report, and read a run's clue as the checks do.
 
