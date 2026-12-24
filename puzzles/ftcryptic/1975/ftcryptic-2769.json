@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 11 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 11 answers the paper printed",
   "printed": {
    "2-down": "DISMEMBER",
    "3-down": "CARED",
@@ -31,8 +31,38 @@
    "26-across": "EXIST",
    "27-across": "STRANGE",
    "28-across": "LEARNER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "RADICAL",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "LIBRARIAN",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "POSER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SANTA",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "TABLE",
+    "sure": 90,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,6 +75,30 @@
    "clue": {
     "text": "Root for a reformer",
     "enumeration": "7"
+   },
+   "solution": "RADICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Root",
+      "at": 0,
+      "meaning": "in chemistry, mathematics and botany this word is a technical term tied to a basic source"
+     },
+     {
+      "text": "a reformer",
+      "at": 9,
+      "meaning": "someone who wants sweeping political change"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being urged to cheer on a campaigner for change.",
+     "walkthrough": "'Root for' looks like the phrase meaning cheer on; cut it after 'Root', and 'for' merely joins two separate senses.",
+     "definitionFit": "In mathematics the sign for a root bears this name, and in politics it is a person seeking fundamental change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Root"
+    }
    }
   },
   {
@@ -58,6 +112,41 @@
    "clue": {
     "text": "Understanding how to knock wine",
     "enumeration": "7"
+   },
+   "solution": "RAPPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "how to knock",
+       "at": 14,
+       "gives": "RAP",
+       "note": "to rap is to knock sharply, as on a door"
+      },
+      {
+       "words": "wine",
+       "at": 27,
+       "gives": "PORT",
+       "note": "port is a sweet fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic has learned the way to run down a bottle of plonk.",
+     "walkthrough": "'Understanding' looks like a verb with 'how to knock wine' as its object, but it is a noun.",
+     "definitionFit": "It is a harmonious understanding between people who get on well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Understanding"
+    }
    }
   },
   {
@@ -72,7 +161,52 @@
     "text": "Cut up when daughter is taking on MP",
     "enumeration": "9"
    },
-   "solution": "DISMEMBER"
+   "solution": "DISMEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking on",
+       "at": 24,
+       "note": "taking on means acquiring, so a further piece is added at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "daughter",
+       "at": 12,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      },
+      {
+       "words": "is",
+       "at": 21
+      },
+      {
+       "words": "MP",
+       "at": 34,
+       "gives": "MEMBER",
+       "note": "an MP is a member of parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is upset because their girl is challenging a politician.",
+     "walkthrough": "'Cut up' is British slang for upset, which suits the story; the answer takes it literally.",
+     "definitionFit": "To cut up a body is to sever it limb from limb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +220,52 @@
     "text": "Was anxious to be caught by a cardinal",
     "enumeration": "5"
    },
-   "solution": "CARED"
+   "solution": "CARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was anxious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 25,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be caught",
+       "at": 12,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "cardinal",
+       "at": 30,
+       "gives": "RED",
+       "note": "cardinal is a deep scarlet, a shade of red, named after the robes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was worried that a senior churchman would catch them.",
+     "walkthrough": "The cardinal looks like a churchman, but it is the colour of the robes that counts.",
+     "definitionFit": "To be anxious about something is to mind or worry about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cardinal"
+    }
+   }
   },
   {
    "number": 4,
@@ -99,6 +278,35 @@
    "clue": {
     "text": "Book keeper influenced by heavenly balance",
     "enumeration": "9"
+   },
+   "solution": "LIBRARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book keeper influenced by heavenly balance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Book keeper influenced by heavenly balance",
+       "at": 0,
+       "note": "the heavenly balance is the zodiac sign of the scales, whose name opens the job title; the keeper looks after volumes, not accounts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant takes guidance from a divine set of figures.",
+     "walkthrough": "'Book keeper' and 'balance' suggest accounts. The scales are Libra, and the job title sounds as if it meant a person born under that sign.",
+     "definitionFit": "Someone in charge of a collection of books keeps them, and the job title starts with the sign of the scales."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "balance"
+    }
    }
   },
   {
@@ -112,6 +320,42 @@
    "clue": {
     "text": "Fabric obtained from a beastly couple",
     "enumeration": "7"
+   },
+   "solution": "BUCKRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a beastly couple",
+       "at": 21,
+       "gives": "BUCK",
+       "note": "a buck, the male deer, is the first of the two animals"
+      },
+      {
+       "words": "a beastly couple",
+       "at": 21,
+       "gives": "RAM",
+       "note": "a ram, the male sheep, is the second of the two animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two thoroughly unpleasant people have supplied some cloth.",
+     "walkthrough": "'Beastly' suggests nastiness, but it is literal here: the couple are two beasts, both of them male.",
+     "definitionFit": "It is a coarse cotton or linen cloth stiffened with paste, used in bookbinding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
    }
   },
   {
@@ -125,6 +369,58 @@
    "clue": {
     "text": "Blockhead has destruction to bear",
     "enumeration": "5"
+   },
+   "solution": "BRUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bear",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 10,
+       "note": "has means possesses, so the next piece is attached to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 5,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Block",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "destruction",
+       "at": 14,
+       "gives": "RUIN",
+       "note": "ruin is destruction or complete collapse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot must put up with devastation.",
+     "walkthrough": "'Blockhead' has to be cut in two, and 'to bear' looks like a verb meaning endure when an animal is wanted.",
+     "definitionFit": "It is the traditional name for a bear in folk tales, from the Dutch for brown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -138,6 +434,36 @@
    "clue": {
     "text": "Grass on which a bird stands in the main",
     "enumeration": "9"
+   },
+   "solution": "COCKSFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COCKS FOOT",
+     "parts": [
+      {
+       "words": "on which a bird stands in the main",
+       "at": 6,
+       "note": "a main is an old word for a contest between fighting birds, and the phrase names what such a bird stands on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seabird has found some greenery to perch on in the ocean.",
+     "walkthrough": "'The main' suggests the sea. It is also an old term for a cockfight, which tells you which bird is meant.",
+     "definitionFit": "It is a tall pasture grass, whose flower head is thought to look like a bird's claw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -151,6 +477,40 @@
    "clue": {
     "text": "The Niger can be diverted as a rule",
     "enumeration": "5"
+   },
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rule",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be diverted",
+       "at": 10,
+       "note": "can be diverted means able to be sent another way, so the letters take a new course"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Niger",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An African river is usually able to be sent along another course.",
+     "walkthrough": "'As a rule' looks like 'usually'; the rule is a monarch's.",
+     "definitionFit": "To rule as a king or queen does is to hold the throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -165,7 +525,49 @@
     "text": "Time for service there's the rub",
     "enumeration": "7"
    },
-   "solution": "MASSAGE"
+   "solution": "MASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rub",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 5,
+       "note": "Time for service means a period belonging to it, so the service is named first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "service",
+       "at": 9,
+       "gives": "MASS",
+       "note": "a mass is a church service"
+      },
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The difficulty lies in finding a moment to serve.",
+     "walkthrough": "'There's the rub', from Hamlet's 'To be, or not to be' speech, means 'that is the difficulty'; here the rubbing is physical.",
+     "definitionFit": "It is a rubbing and kneading of the body to ease the muscles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rub"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,6 +580,31 @@
    "clue": {
     "text": "Difficult one turns out to be a sitter",
     "enumeration": "5"
+   },
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficult one",
+      "at": 0,
+      "meaning": "a question or problem that is hard to answer"
+     },
+     {
+      "text": "a sitter",
+      "at": 30,
+      "meaning": "someone who keeps still for an artist or photographer"
+     }
+    ],
+    "explanation": {
+     "surface": "Something that looked hard proves to be a very easy chance.",
+     "walkthrough": "In British sport a 'sitter' is an easy chance, so the clue seems to contradict itself; an artist's sitter is the one wanted.",
+     "definitionFit": "A baffling question is one sense, and an artist's model holding still is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sitter"
+    }
    }
   },
   {
@@ -197,6 +624,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLUECHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first-rate securities",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Depressed",
+       "at": 0,
+       "gives": "BLUE",
+       "note": "blue is an informal word for feeling low"
+      },
+      {
+       "words": "carpenter",
+       "at": 10,
+       "gives": "CHIPS",
+       "note": "Chips is the traditional nickname for a carpenter, especially on board ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy woodworker is looking for safe investments.",
+     "definitionFit": "Shares in large, reliable companies take this name from the high-value counters used in poker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Depressed"
+    }
    }
   },
   {
@@ -210,6 +671,40 @@
    "clue": {
     "text": "Finished pale and wan when in difficulties at the bank",
     "enumeration": "9"
+   },
+   "solution": "OVERDRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in difficulties at the bank",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "OVER",
+       "note": "over means done with, as when a match has ended"
+      },
+      {
+       "words": "pale and wan",
+       "at": 9,
+       "gives": "DRAWN",
+       "note": "drawn describes a face that looks strained and tired"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ends up looking ghastly because of money troubles.",
+     "definitionFit": "Someone in this state has taken out more money than the account held, so owes the bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Finished"
+    }
    }
   },
   {
@@ -223,6 +718,35 @@
    "clue": {
     "text": "Children's favourite at the present time",
     "enumeration": "5"
+   },
+   "solution": "SANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children's favourite at the present time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Children's favourite at the present time",
+       "at": 0,
+       "note": "'the present time' can be the season when gifts are handed out, not just the current moment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters have a hero who is popular nowadays.",
+     "walkthrough": "'At the present time' looks like a long way to say 'now', but the present is one that comes wrapped.",
+     "definitionFit": "Father Christmas is adored by the young at the season when presents are given."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -236,6 +760,30 @@
    "clue": {
     "text": "Board arrives to schedule",
     "enumeration": "5"
+   },
+   "solution": "TABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board",
+      "at": 0,
+      "meaning": "a flat piece of furniture where meals are served, as in 'bed and board'"
+     },
+     {
+      "text": "to schedule",
+      "at": 14,
+      "meaning": "to put an item forward for discussion at a meeting"
+     }
+    ],
+    "explanation": {
+     "surface": "The company's directors turn up exactly on time.",
+     "walkthrough": "'Arrives to schedule' reads as 'turns up on time', but 'to schedule' is a verb in its own right.",
+     "definitionFit": "Board is an old word for the furniture where one eats, and to schedule a motion is to put it on the agenda."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
    }
   },
   {
@@ -249,6 +797,69 @@
    "clue": {
     "text": "What comes out of early start on mother going 'to country",
     "enumeration": "9"
+   },
+   "solution": "EMANATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What comes out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on puts one piece directly above the next in a down answer"
+      },
+      {
+       "text": "going 'to",
+       "at": 40,
+       "note": "going to means travelling up to, so the last piece is reached at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 24,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "early",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "mother",
+       "at": 33,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "country",
+       "at": 50,
+       "gives": "NATION",
+       "note": "a nation is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Setting off at dawn has results for Mum's trip to the countryside.",
+     "walkthrough": "'Country' suggests fields and lanes here, but it is a state.",
+     "definitionFit": "It is something that issues from a source, such as a gas or a smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -262,6 +873,46 @@
    "clue": {
     "text": "Make up is to get better outside",
     "enumeration": "9"
+   },
+   "solution": "IMPROVISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 25,
+       "note": "outside says that one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to get better",
+       "at": 11,
+       "gives": "IMPROVE",
+       "note": "to improve is to get better"
+      },
+      {
+       "words": "is",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cosmetics are said to look nicer in the open air.",
+     "walkthrough": "'Make up' looks like cosmetics, but it is a verb: to invent.",
+     "definitionFit": "To invent something on the spot, as an actor without a script does, is to make it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
    }
   },
   {
@@ -275,6 +926,70 @@
    "clue": {
     "text": "Description of shaft of light coming in door by a 28",
     "enumeration": "9"
+   },
+   "solution": "PORTRAYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 30,
+       "note": "coming in means entering, so one piece goes within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 45,
+         "note": "by means next to, so the pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 40,
+         "gives": "PORT",
+         "note": "a port can be a gateway or an entrance, as in a ship's side"
+        },
+        {
+         "words": "a",
+         "at": 48
+        },
+        {
+         "words": "28",
+         "at": 50,
+         "gives": "L",
+         "note": "28 across is a novice, shown by L as on the plates of a new driver's car"
+        }
+       ]
+      },
+      {
+       "words": "shaft of light",
+       "at": 15,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells how a sunbeam enters through a doorway.",
+     "walkthrough": "The number points to 28 across, whose usual crossword abbreviation comes from the L-plates on a British beginner's car.",
+     "definitionFit": "To describe a person in words is to paint a picture of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "28"
+    }
    }
   },
   {
@@ -288,6 +1003,58 @@
    "clue": {
     "text": "Tiebreak takes share of repetition",
     "enumeration": "9"
+   },
+   "solution": "ITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repetition",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "takes means acquires, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 3,
+         "note": "break means smash or disrupt, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "share",
+       "at": 15,
+       "gives": "RATION",
+       "note": "a ration is a fixed share, as of food in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The deciding game of a tennis set brings more of the same.",
+     "walkthrough": "'Tiebreak' has to be cut in two: the second half is an instruction about the first.",
+     "definitionFit": "It is the act of doing or saying something again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tiebreak"
+    }
    }
   },
   {
@@ -302,7 +1069,48 @@
     "text": "Contractor making a profit'.. from pub",
     "enumeration": "9"
    },
-   "solution": "BARGAINER"
+   "solution": "BARGAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contractor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 30,
+       "note": "from says that the piece it introduces is where the word starts, with the rest coming out of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pub",
+       "at": 35,
+       "gives": "BAR",
+       "note": "a bar is a place that serves drinks"
+      },
+      {
+       "words": "making a profit",
+       "at": 11,
+       "gives": "GAINER",
+       "note": "a person making a profit is a gainer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder is doing nicely out of a drinking establishment.",
+     "walkthrough": "A 'contractor' sounds like a builder, but here it is anyone who makes a contract.",
+     "definitionFit": "Someone who strikes a deal is making a contract with the other side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Contractor"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,6 +1123,39 @@
    "clue": {
     "text": "Either be early or be ages",
     "enumeration": "7"
+   },
+   "solution": "BETIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Either be early",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "be",
+       "at": 19
+      },
+      {
+       "words": "ages",
+       "at": 22,
+       "gives": "TIMES",
+       "note": "times can be ages, as in 'medieval times'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can turn up ahead of schedule or take for ever.",
+     "walkthrough": "'Be ages' reads as 'take a long while'; copy 'be' and find another word for 'ages'. The other half gives the meaning, 'early'.",
+     "definitionFit": "It is an old word for in good time, so to arrive like this is to be early."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ages"
+    }
    }
   },
   {
@@ -328,6 +1169,40 @@
    "clue": {
     "text": "Lot of gas discovered in oven mother moans about",
     "enumeration": "5"
+   },
+   "solution": "THERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lot of gas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 11,
+       "note": "discovered in means found within, so look inside a run of the clue's own words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oven mother moans about",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum complains that the cooker is full of leaking fuel.",
+     "walkthrough": "The unit is the one on which British gas bills were traditionally based.",
+     "definitionFit": "It is a unit of heat, 100,000 British thermal units, by which gas is sold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lot"
+    }
    }
   },
   {
@@ -342,7 +1217,47 @@
     "text": "One leaves parson to find church",
     "enumeration": "7"
    },
-   "solution": "MINSTER"
+   "solution": "MINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 4,
+       "note": "leaves means goes away, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parson",
+       "at": 11,
+       "gives": "MINISTER",
+       "note": "a minister is a member of the clergy"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody says goodbye to a clergyman and goes looking for a place of worship.",
+     "definitionFit": "It is a large or important church, such as the ones at York and Beverley in England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,6 +1270,53 @@
    "clue": {
     "text": "First-class portion back bone",
     "enumeration": "5"
+   },
+   "solution": "TIBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bone",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 20,
+       "note": "back tells you to read what you have in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "First-class",
+         "at": 0,
+         "gives": "AI",
+         "note": "A1 means top quality, and the figure 1 is written as the letter I"
+        },
+        {
+         "words": "portion",
+         "at": 12,
+         "gives": "BIT",
+         "note": "a bit is a portion or small piece"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner enjoys an excellent helping of a cut from the spine.",
+     "walkthrough": "'Back bone' looks like the spine; the two words have separate jobs, and the bone is lower down.",
+     "definitionFit": "It is the shin, the larger of the two bones between knee and ankle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -368,6 +1330,47 @@
    "clue": {
     "text": "Pub next to the Queen Elizabeth is not as' well furnished",
     "enumeration": "5"
+   },
+   "solution": "BARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not as' well furnished",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next to",
+       "at": 4,
+       "note": "next to means adjoining, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pub",
+       "at": 0,
+       "gives": "BAR",
+       "note": "a bar is a place that serves drinks"
+      },
+      {
+       "words": "the Queen Elizabeth",
+       "at": 12,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Latin form of the queen's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tavern beside a grand liner or hotel is shabby by comparison.",
+     "definitionFit": "A room with less furniture than another is emptier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
@@ -388,7 +1391,48 @@
      }
     ]
    },
-   "solution": "MARKTWAIN"
+   "solution": "MARKTWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 38,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "starting line",
+       "at": 24,
+       "gives": "MARK",
+       "note": "the mark is the line from which runners start, as in 'on your marks'"
+      },
+      {
+       "words": "two",
+       "at": 41,
+       "gives": "TWAIN",
+       "note": "twain is an old word for two, as in 'never the twain shall meet'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer from the United States gets to the start of a race at two o'clock.",
+     "walkthrough": "The writer, born Samuel Clemens, took this pen name from a Mississippi boatman's call for a depth of two fathoms.",
+     "definitionFit": "He was the American who wrote Tom Sawyer and Huckleberry Finn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1446,48 @@
     "text": "First person to shelter In scrum",
     "enumeration": "5"
    },
-   "solution": "MELEE"
+   "solution": "MELEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scrum",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to means up against, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First person",
+       "at": 0,
+       "gives": "ME",
+       "note": "me is a first-person pronoun in grammar"
+      },
+      {
+       "words": "shelter",
+       "at": 16,
+       "gives": "LEE",
+       "note": "lee is the side sheltered from the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One rugby player takes cover before anyone else in the pack.",
+     "walkthrough": "'First person' suggests whoever got there earliest, but it is the grammatical first person.",
+     "definitionFit": "A scrum can be any disorderly struggle in a crowd, not just the rugby formation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1501,40 @@
     "text": "The thanks one gets for a letter from abroad",
     "enumeration": "5"
    },
-   "solution": "THETA"
+   "solution": "THETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a letter from abroad",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "words": "thanks one gets",
+       "at": 4,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is shown gratitude after writing home from overseas.",
+     "walkthrough": "The letter looks like something put in the post, but it is a character of the alphabet.",
+     "definitionFit": "It is the eighth letter of the Greek alphabet, so it is foreign to English."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1548,54 @@
     "text": "Trading place with one friend In a bellicose way",
     "enumeration": "9"
    },
-   "solution": "MARTIALLY"
+   "solution": "MARTIALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a bellicose way",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "with puts the next piece alongside the one before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trading place",
+       "at": 0,
+       "gives": "MART",
+       "note": "a mart is a market"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "friend",
+       "at": 23,
+       "gives": "ALLY",
+       "note": "an ally is a friend, especially in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swaps positions with a pal, and does it aggressively.",
+     "walkthrough": "'Trading place with' suggests swapping positions, but the place is one where goods are traded.",
+     "definitionFit": "Bellicose means warlike, and the adverb describes acting in a warlike manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trading"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1609,47 @@
     "text": "Late but surviving with one way to live",
     "enumeration": "5"
    },
-   "solution": "EXIST"
+   "solution": "EXIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to live",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Late but surviving",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a former partner, belonging to the past yet still around"
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "way",
+       "at": 28,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who might have died carries on with a single means of survival.",
+     "walkthrough": "'Late' often means dead; 'but surviving' warns you that here it only means former.",
+     "definitionFit": "To live is to be, to have life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Late"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1663,43 @@
     "text": "Reg and Stan together may be unusual",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unusual",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "together may be",
+       "at": 13,
+       "note": "together may be says that the letters, once pooled, might turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reg",
+       "at": 0
+      },
+      {
+       "words": "Stan",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men called Reg and Stan make an odd pair.",
+     "definitionFit": "Both words describe something odd or out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "together"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1713,40 @@
     "text": "Student at fifty getting a salary",
     "enumeration": "7"
    },
-   "solution": "LEARNER"
+   "solution": "LEARNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fifty",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "getting a salary",
+       "at": 17,
+       "gives": "EARNER",
+       "note": "someone getting a salary is an earner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A middle-aged person at college is being paid.",
+     "definitionFit": "A student is someone who is acquiring knowledge or a skill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifty"
+    }
+   }
   }
  ]
 }
