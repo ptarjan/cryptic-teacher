@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "MASTEROFARTS",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "EQUIVOCAL",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ROTTENNESS",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "KNOT",
+    "sure": 95,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "SPEAKVOLUMES",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "VILLA",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +68,61 @@
    "clue": {
     "text": "BBC broadcast on issue is of interest to the physicist",
     "enumeration": "10"
+   },
+   "solution": "ANTIMATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of interest to the physicist",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on tells you that one piece is set against the next to join up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "ANTI",
+       "indicators": [
+        {
+         "text": "broadcast",
+         "at": 4,
+         "note": "something broadcast goes out over the air to be heard, so take the sound rather than the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "BBC",
+         "at": 0,
+         "gives": "AUNTIE",
+         "note": "Auntie is the old British nickname for the BBC, the national broadcaster"
+        }
+       ]
+      },
+      {
+       "words": "issue",
+       "at": 17,
+       "gives": "MATTER",
+       "note": "an issue is a matter, a subject under discussion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist tunes in to a programme about a topic in their field.",
+     "walkthrough": "'BBC broadcast' looks like a single programme; the corporation is the nickname and 'broadcast' tells you to listen to it.",
+     "definitionFit": "Particles with opposite charge to ordinary ones are studied in physics laboratories such as CERN."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -43,6 +136,41 @@
    "clue": {
     "text": "Assistant produces very good notes consecutively",
     "enumeration": "4"
+   },
+   "solution": "AIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very good",
+       "at": 19,
+       "gives": "AI",
+       "note": "A1, meaning first class, is written with the figure one as the letter I"
+      },
+      {
+       "words": "notes consecutively",
+       "at": 29,
+       "gives": "DE",
+       "note": "D and E are neighbouring notes in the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helper turns out a run of excellent memos.",
+     "walkthrough": "'notes' suggests memos written by a secretary, but they are musical.",
+     "definitionFit": "Someone who assists an important person, such as a politician or general, has this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -56,6 +184,39 @@
    "clue": {
     "text": "Time to demand some work",
     "enumeration": "4"
+   },
+   "solution": "TASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some work",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "T"
+      },
+      {
+       "words": "to demand",
+       "at": 5,
+       "gives": "ASK",
+       "note": "to ask for something can be to demand it, as a seller asks a price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The moment has come to insist on being given a job.",
+     "definitionFit": "A piece of work that has to be done is a job or chore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
    }
   },
   {
@@ -67,7 +228,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Graduate's not a science teach- er?",
+    "text": "Graduate's not a science teacher?",
     "enumeration": "6,2,4",
     "separators": [
      {
@@ -79,6 +240,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MASTEROFARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graduate",
+      "at": 0,
+      "meaning": "a person holding the higher degree abbreviated to MA"
+     },
+     {
+      "text": "not a science teacher?",
+      "at": 11,
+      "meaning": "a schoolteacher whose subjects are on the humanities side"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone with a degree has not gone into teaching physics or chemistry.",
+     "walkthrough": "'Master' is a British word for a male schoolteacher, so a teacher of the humanities is the second reading.",
+     "definitionFit": "It is a university degree and its holder; taken literally, it is a schoolteacher of subjects other than the sciences."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Graduate"
+    }
    }
   },
   {
@@ -92,6 +278,40 @@
    "clue": {
     "text": "Short winter season but not limited",
     "enumeration": "5"
+   },
+   "solution": "TERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "but not limited",
+       "at": 20,
+       "note": "not limited means without its limits, so the outer letters go and an inner run is left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter season",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cold months are brief but come without restrictions.",
+     "walkthrough": "'Short winter season' reads as one phrase; split it after the first word. The indicator is loose, as more than one letter goes at each end.",
+     "definitionFit": "A short reply is brief and to the point, often to the point of rudeness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limited"
+    }
    }
   },
   {
@@ -105,6 +325,31 @@
    "clue": {
     "text": "Misleading in two similar tones, might one suppose?",
     "enumeration": "9"
+   },
+   "solution": "EQUIVOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misleading",
+      "at": 0,
+      "meaning": "having more than one possible meaning, often on purpose"
+     },
+     {
+      "text": "in two similar tones, might one suppose?",
+      "at": 11,
+      "meaning": "a fanciful reading of the word's parts: equi- means equal, and the rest concerns the voice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether two nearly matching sounds or shades might deceive.",
+     "walkthrough": "The question mark warns that the second half is a fanciful reading of the word's two parts, not a dictionary sense.",
+     "definitionFit": "Ambiguous language can mislead; the Latin roots, 'equal' and 'voice', suggest speaking in two matching tones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tones"
+    }
    }
   },
   {
@@ -118,6 +363,53 @@
    "clue": {
     "text": "Service unit returning from a distance",
     "enumeration": "4"
+   },
+   "solution": "AFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from a distance",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 13,
+       "note": "returning means coming back, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Service",
+         "at": 0,
+         "gives": "RAF",
+         "note": "the RAF is the Royal Air Force, one of Britain's armed services"
+        },
+        {
+         "words": "unit",
+         "at": 8,
+         "gives": "A",
+         "note": "a unit is one, and one can be written as the article A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military detachment comes home after a posting overseas.",
+     "walkthrough": "'Service unit' reads as one body of troops, but it is two pieces, and a single 'returning' turns both.",
+     "definitionFit": "Something seen from a distance is seen from far away, a slightly literary adverb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
    }
   },
   {
@@ -131,6 +423,41 @@
    "clue": {
     "text": "Cud failing to be digested could be particularly fatal?",
     "enumeration": "10"
+   },
+   "solution": "FUNGICIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "particularly fatal?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be digested",
+       "at": 12,
+       "note": "digested food is broken down, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cud failing",
+       "at": 0,
+       "note": "the two words are used as printed, as letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cow that cannot process its food may be in mortal danger.",
+     "walkthrough": "'particularly' means to one particular kind of thing; the question mark hints that the victims are not cattle.",
+     "definitionFit": "It describes a substance that kills one particular class of organism, moulds and mildews."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "particularly"
+    }
    }
   },
   {
@@ -144,6 +471,34 @@
    "clue": {
     "text": "State of Denmark?",
     "enumeration": "10"
+   },
+   "solution": "ROTTENNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of Denmark?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of Denmark?",
+       "at": 0,
+       "note": "recalls the line in Hamlet that something is wrong there; 'state' is a condition as well as a country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Shakespeare's Hamlet, Marcellus says 'Something is rotten in the state of Denmark'. The country is a decoy for the condition.",
+     "definitionFit": "The word names the decayed condition that Marcellus, a guard in Hamlet, finds in the kingdom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
    }
   },
   {
@@ -157,6 +512,58 @@
    "clue": {
     "text": "A tour's disrupted in Norfolk place -could be so",
     "enumeration": "10"
+   },
+   "solution": "DISASTROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be so",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in means inside, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Norfolk place",
+       "at": 22,
+       "gives": "DISS",
+       "note": "Diss is a market town in Norfolk, in the east of England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disrupted",
+         "at": 9,
+         "note": "disrupted means thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A tour's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach trip goes badly wrong in an East Anglian town.",
+     "walkthrough": "The 'so' of the definition points back to the rest of the clue: it describes what a tour thrown into chaos might turn out to be.",
+     "definitionFit": "'So' stands for the state of the wrecked trip just described, which might well be calamitous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
    }
   },
   {
@@ -170,6 +577,30 @@
    "clue": {
     "text": "Difficulty obtaining speed at sea",
     "enumeration": "4"
+   },
+   "solution": "KNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficulty",
+      "at": 0,
+      "meaning": "a tangled, hard problem, as in the Gordian one that Alexander cut"
+     },
+     {
+      "text": "speed at sea",
+      "at": 21,
+      "meaning": "a unit of one nautical mile an hour, used for ships"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship struggles to get up any pace on the water.",
+     "walkthrough": "It reads as one sailor's problem; the two halves are separate meanings, with 'obtaining' joining them.",
+     "definitionFit": "A tricky problem is something tangled to be undone, and a ship's rate is measured in nautical miles per hour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obtaining"
+    }
    }
   },
   {
@@ -189,6 +620,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPEAKVOLUMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record talking books",
+      "at": 0,
+      "meaning": "taken literally, to read whole tomes aloud for listeners"
+     },
+     {
+      "text": "give a lot away",
+      "at": 25,
+      "meaning": "to reveal a great deal, as a look or a gesture can"
+     }
+    ],
+    "explanation": {
+     "surface": "A charity tapes audio books and donates plenty of them.",
+     "walkthrough": "'give a lot away' suggests generous donations, but what is given away is information.",
+     "definitionFit": "A reader making audio books says whole tomes aloud; a telling glance reveals a great deal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "give"
+    }
    }
   },
   {
@@ -208,6 +664,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RESERVEPRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minimum cost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "spoonerism",
+     "indicators": [
+      {
+       "text": "for Spooner",
+       "at": 27,
+       "note": "the Reverend Spooner was famous for swapping the opening sounds of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to keep",
+       "at": 13,
+       "gives": "PRESERVE",
+       "note": "to keep food or anything else from decay is to preserve it"
+      },
+      {
+       "words": "grain",
+       "at": 21,
+       "gives": "RICE",
+       "note": "rice is a cereal grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Storing cereal cheaply is a concern for a man named Spooner.",
+     "walkthrough": "The swap moves P from the first word to the second and leaves the shared R sound in both.",
+     "definitionFit": "At an auction it is the lowest figure a seller will accept, so the least a buyer must pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
    }
   },
   {
@@ -227,6 +725,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ABOVEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over",
+       "at": 7,
+       "gives": "ABOVE",
+       "note": "over means above, higher than"
+      },
+      {
+       "words": "the supply of food",
+       "at": 12,
+       "gives": "BOARD",
+       "note": "board is the provision of meals, as in bed and board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is truthful about how the provisions are handed out.",
+     "walkthrough": "'over' looks like 'concerning', but it is a position.",
+     "definitionFit": "Honest dealings are open and hide nothing; the phrase comes from card players keeping their hands in view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -240,6 +773,48 @@
    "clue": {
     "text": "Instruments helping one putting seasoning into pastries",
     "enumeration": "10"
+   },
+   "solution": "PSALTERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 42,
+       "note": "into means going inside, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pastries",
+       "at": 47,
+       "gives": "PIES",
+       "note": "pies are dishes baked in pastry"
+      },
+      {
+       "words": "one putting seasoning",
+       "at": 20,
+       "gives": "SALTER",
+       "note": "a salter is a person who adds salt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kitchen utensils help a cook to flavour some baked goods.",
+     "walkthrough": "'Instruments' suggests kitchen tools, but these are musical.",
+     "definitionFit": "They are ancient stringed instruments, like zithers, plucked and mentioned in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Instruments"
+    }
    }
   },
   {
@@ -253,6 +828,62 @@
    "clue": {
     "text": "See oblique mover getting endlessly rich",
     "enumeration": "9"
+   },
+   "solution": "BISHOPRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 18,
+       "note": "getting means acquiring, so one piece gains the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oblique mover",
+       "at": 4,
+       "gives": "BISHOP",
+       "note": "a bishop in chess moves only along diagonals"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 26,
+         "note": "endlessly means without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rich",
+         "at": 36,
+         "note": "the word is used as printed before it is trimmed"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a shifty operator making unlimited money.",
+     "walkthrough": "'See' looks like an instruction to look; here it is a noun from the Church.",
+     "definitionFit": "A see is the diocese or office of a senior churchman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -266,6 +897,41 @@
    "clue": {
     "text": "Such of the peasants as might rile noble",
     "enumeration": "9"
+   },
+   "solution": "REBELLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such of the peasants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as might",
+       "at": 21,
+       "note": "as might suggests a possible form, so the letters are to be tried in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rile noble",
+       "at": 30,
+       "note": "the two words are used as printed, as letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain country folk might annoy an aristocrat.",
+     "walkthrough": "The whole clue also hints at the answer: in the Peasants' Revolt of 1381, English labourers rose against their lords.",
+     "definitionFit": "Peasants have risen in armed revolt against their rulers, as in England in 1381."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Such"
+    }
    }
   },
   {
@@ -279,6 +945,38 @@
    "clue": {
     "text": "A legal right which is foreign to us",
     "enumeration": "5"
+   },
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign to us",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "legal right",
+       "at": 2,
+       "gives": "LIEN",
+       "note": "a lien is a right to hold someone's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court entitlement exists abroad but not at home.",
+     "definitionFit": "Something foreign to us comes from another country or is strange to our nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -292,6 +990,30 @@
    "clue": {
     "text": "House a football team",
     "enumeration": "5"
+   },
+   "solution": "VILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 0,
+      "meaning": "a detached or holiday home, or a Roman country residence"
+     },
+     {
+      "text": "a football team",
+      "at": 6,
+      "meaning": "the short name of Aston's club, from Birmingham in England"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has to provide accommodation for eleven players.",
+     "walkthrough": "'House' looks like a verb, to give the players lodging, but it is a noun.",
+     "definitionFit": "It is a type of residence, and fans use the word for the Aston club in Birmingham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "House"
+    }
    }
   },
   {
@@ -305,6 +1027,69 @@
    "clue": {
     "text": "Particular South Americans are entranced by British violins playing",
     "enumeration": "9"
+   },
+   "solution": "BOLIVIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particular South Americans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 44,
+       "gives": "B"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entranced by",
+         "at": 31,
+         "note": "read as en-tranced, put into something, this signals that one piece has gone inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "playing",
+           "at": 60,
+           "note": "playing suggests moving about freely, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "violins",
+           "at": 52,
+           "note": "the word is used as printed, as letters to rearrange"
+          }
+         ]
+        },
+        {
+         "words": "are",
+         "at": 27,
+         "gives": "A",
+         "note": "an are is a metric unit of area, 100 square metres, abbreviated to A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Latin American listeners are captivated by string players from Britain.",
+     "walkthrough": "'are' looks like the verb of the sentence, but it is a unit of land area.",
+     "definitionFit": "People of one specific country in South America, the one whose seat of government is La Paz."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
    }
   },
   {
@@ -318,6 +1103,55 @@
    "clue": {
     "text": "Almost dead cunning in an exciting way",
     "enumeration": "12"
+   },
+   "solution": "BREATHLESSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an exciting way",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "Almost means not quite all of it, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dead",
+         "at": 7,
+         "gives": "BREATHLESS",
+         "note": "someone dead no longer breathes, so is breathless"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "cunning",
+       "at": 12,
+       "gives": "SLY",
+       "note": "sly means cunning or crafty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone near the end of life still has a thrillingly crafty streak.",
+     "definitionFit": "Something told with gasping excitement leaves the speaker short of air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dead"
+    }
    }
   },
   {
@@ -331,6 +1165,40 @@
    "clue": {
     "text": "Wall covering suitable for kind of wine firm",
     "enumeration": "5"
+   },
+   "solution": "SECCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wall covering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suitable for kind of wine",
+       "at": 14,
+       "gives": "SEC",
+       "note": "sec is the French for dry, a word used of wine"
+      },
+      {
+       "words": "firm",
+       "at": 40,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company, a firm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vintner looks for the right paper to decorate the office.",
+     "definitionFit": "It is painting done on dry plaster, as opposed to fresco, which is done on wet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -344,6 +1212,48 @@
    "clue": {
     "text": "Request for certain reduction in amusement",
     "enumeration": "4"
+   },
+   "solution": "PLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Request",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "reduction in",
+       "at": 20,
+       "note": "a reduction in something makes it smaller, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amusement",
+       "at": 33,
+       "gives": "PLEASURE",
+       "note": "amusement is pleasure or enjoyment"
+      },
+      {
+       "words": "certain",
+       "at": 12,
+       "gives": "SURE",
+       "note": "certain means sure, free of doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a definite cut in the amount of fun.",
+     "walkthrough": "'certain reduction' reads as one phrase, but 'certain' supplies the letters that are taken away.",
+     "definitionFit": "An earnest request or appeal, such as one for mercy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -357,6 +1267,42 @@
    "clue": {
     "text": "Formerly drink described as \"way out\"",
     "enumeration": "4"
+   },
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Formerly",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former or formerly, as in ex-president"
+      },
+      {
+       "words": "drink",
+       "at": 9,
+       "gives": "IT",
+       "note": "It is short for Italian vermouth, as in gin and it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beverage was once thought wildly unconventional.",
+     "walkthrough": "'way out' in quotation marks suggests 1960s slang for unconventional, but it is meant literally.",
+     "definitionFit": "It is the sign over a door by which people leave a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -368,8 +1314,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "4A boundary round the base line",
+    "text": "A boundary round the base line",
     "enumeration": "4"
+   },
+   "solution": "AXIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the base line",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 11,
+         "note": "round means turned about, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boundary",
+         "at": 2,
+         "gives": "SIX",
+         "note": "in cricket a six is a hit that clears the boundary without bouncing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something marks the edge of a court near the back line.",
+     "walkthrough": "In cricket, a ball hit over the boundary scores six runs, so 'boundary' can stand for the number.",
+     "definitionFit": "On a graph it is the fixed reference line from which values are measured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boundary"
+    }
    }
   },
   {
@@ -383,6 +1374,41 @@
    "clue": {
     "text": "Special kind of mark around electrical lead",
     "enumeration": "10"
+   },
+   "solution": "CIRCUMFLEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Special kind of mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "around",
+       "at": 21,
+       "gives": "CIRCUM",
+       "note": "circum is the Latin for around, used as a prefix in circumnavigate"
+      },
+      {
+       "words": "electrical lead",
+       "at": 28,
+       "gives": "FLEX",
+       "note": "flex is the British word for the flexible cable of an appliance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put a distinctive sign on a power cable.",
+     "walkthrough": "'around' looks like a sign that one piece surrounds another, but it supplies letters itself.",
+     "definitionFit": "It is the accent shaped like a small hat, as on the first E of the French word 'fête'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -396,6 +1422,40 @@
    "clue": {
     "text": "Some pride's kept in one's workplace",
     "enumeration": "4"
+   },
+   "solution": "DESK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one's workplace",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some means only a part is wanted, so look for a run of letters within the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pride's kept",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker holds on to a little self-respect at the office.",
+     "walkthrough": "'in' only joins the two halves, so it is left out of the definition: the workplace is a noun.",
+     "definitionFit": "An office worker sits at this piece of furniture to do the job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
    }
   },
   {
@@ -409,6 +1469,56 @@
    "clue": {
     "text": "In swindle on street worker is unsettled",
     "enumeration": "10"
+   },
+   "solution": "INCONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unsettled",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on tells you that one piece is set against the next to join up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "words": "swindle",
+       "at": 3,
+       "gives": "CON",
+       "note": "a con is a swindle or confidence trick"
+      },
+      {
+       "words": "street",
+       "at": 14,
+       "gives": "ST"
+      },
+      {
+       "words": "worker",
+       "at": 21,
+       "gives": "ANT",
+       "note": "an ant is a worker, as most members of the colony are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer caught up in a pavement scam feels uneasy.",
+     "definitionFit": "Something unsettled keeps changing and cannot be relied on to stay the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   }
  ]
