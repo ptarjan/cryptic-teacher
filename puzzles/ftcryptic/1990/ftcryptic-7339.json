@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
+  "printed": {
+   "1-down": "CANNABIS",
+   "9-down": "PROUD",
+   "10-across": "NUCLEAR",
+   "18-down": "CAROUSEL",
+   "19-down": "ANNOUNCE",
+   "20-across": "OTTOMAN",
+   "21-across": "TOUCAN",
+   "26-across": "ALTO"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "GLEE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "POCKETS",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "AXES",
+    "sure": 94,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "PATENT",
+    "sure": 98,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "WREN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +73,52 @@
    "clue": {
     "text": "Duty on tea for example is overturned",
     "enumeration": "6"
+   },
+   "solution": "CHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tea",
+       "at": 8,
+       "gives": "CHAR",
+       "note": "char is British slang for tea, as in 'a cup of char'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is overturned",
+         "at": 24,
+         "note": "something overturned has been flipped, so its letters read from back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 12,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tax, such as the one on imported tea, has been struck down.",
+     "walkthrough": "'Overturned' suggests a court ruling, and 'duty on tea' brings to mind the Boston Tea Party, but the tea is only a piece of the word.",
+     "definitionFit": "Both words name a task or responsibility someone is given, or a sum levied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overturned"
+    }
    }
   },
   {
@@ -44,7 +133,67 @@
     "text": "Drug ban is lifted: container Is outside",
     "enumeration": "8"
    },
-   "solution": "CANNABIS"
+   "solution": "CANNABIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 33,
+       "note": "outside means the other pieces are placed on either side of this one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "container",
+         "at": 20,
+         "gives": "CAN",
+         "note": "a can is a metal container"
+        },
+        {
+         "words": "Is",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is lifted",
+         "at": 9,
+         "note": "in a down clue, lifted means raised, so the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ban",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A substance is legal again, and a crate of it is waiting out of doors.",
+     "walkthrough": "'Drug ban' reads as one phrase, but the definition stops after its first word. The capital on 'Is' has no meaning.",
+     "definitionFit": "This is the drug from the hemp plant, also called marijuana."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lifted"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +206,40 @@
    "clue": {
     "text": "Old would-be gold producer claims the original",
     "enumeration": "9"
+   },
+   "solution": "ALCHEMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old would-be gold producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "original",
+       "at": 38,
+       "note": "original can mean novel or fresh, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "claims the",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man who hoped to run a gold mine says the first one is his.",
+     "walkthrough": "'Gold producer' suggests a mine owner; this one belonged to the Middle Ages and worked with furnaces and base metals.",
+     "definitionFit": "Medieval experimenters tried, and failed, to turn lead into gold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -70,6 +253,30 @@
    "clue": {
     "text": "Sort of song to produce considerable merriment",
     "enumeration": "4"
+   },
+   "solution": "GLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of song",
+      "at": 0,
+      "meaning": "a part-song for unaccompanied voices, popular in eighteenth-century England"
+     },
+     {
+      "text": "considerable merriment",
+      "at": 24,
+      "meaning": "great delight or high spirits"
+     }
+    ],
+    "explanation": {
+     "surface": "A comic number is meant to make the audience laugh a lot.",
+     "walkthrough": "The first sense is the musical one that gave American school choirs their 'club' name.",
+     "definitionFit": "It is an unaccompanied part-song, and also a word for great delight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "produce"
+    }
    }
   },
   {
@@ -83,6 +290,58 @@
    "clue": {
     "text": "Old Italian survey follows true version",
     "enumeration": "8"
+   },
+   "solution": "ETRUSCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Italian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 19,
+       "note": "one thing following another comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "version",
+         "at": 32,
+         "note": "a version is a different form of something, so the letters take another form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "survey",
+       "at": 12,
+       "gives": "SCAN",
+       "note": "to survey something is to look it over, or scan it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aged man from Italy surveys something once he has the real story.",
+     "walkthrough": "'Old Italian' looks like an elderly man; it means someone from ancient Italy, before Rome dominated.",
+     "definitionFit": "Etruria was a civilisation of ancient Italy, so one of its people was an Italian of old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
@@ -96,6 +355,41 @@
    "clue": {
     "text": "Records attempt to reproduce wall-hanging fabric",
     "enumeration": "8"
+   },
+   "solution": "TAPESTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wall-hanging fabric",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Records",
+       "at": 0,
+       "gives": "TAPES",
+       "note": "as a verb, to tape something is to record it"
+      },
+      {
+       "words": "attempt",
+       "at": 8,
+       "gives": "TRY",
+       "note": "a try is an attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps notes on an effort to copy an old woven decoration.",
+     "walkthrough": "'Records' reads as a verb or as a set of documents; think of sound or video.",
+     "definitionFit": "This is a heavy woven textile with pictures, made to be hung on a wall, like those at medieval castles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Records"
+    }
    }
   },
   {
@@ -109,6 +403,51 @@
    "clue": {
     "text": "New clue helping with intestinal problem",
     "enumeration": "10"
+   },
+   "solution": "ULCERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intestinal problem",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "new means fresh or changed, so the letters take a changed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "helping",
+       "at": 9,
+       "gives": "RATION",
+       "note": "a helping is a portion, like a fixed ration of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doctors find fresh evidence that assists with a patient's bowel trouble.",
+     "walkthrough": "'Helping' looks like a verb meaning assisting, but it is a noun, as in a helping of food.",
+     "definitionFit": "Open sores forming in the lining of the gut are a medical complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "helping"
+    }
    }
   },
   {
@@ -122,6 +461,58 @@
    "clue": {
     "text": "The best stuff is round the end",
     "enumeration": "5"
+   },
+   "solution": "CREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is round",
+       "at": 15,
+       "note": "to be round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stuff",
+       "at": 9,
+       "gives": "CRAM",
+       "note": "as a verb, to stuff is to cram"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 28,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finest goods are to be found at the far side of the building.",
+     "walkthrough": "'The best stuff' reads as one phrase, but 'stuff' is a verb and belongs to the wordplay.",
+     "definitionFit": "The pick of a group is called this, from the richest part of the milk that rises to the top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -135,6 +526,48 @@
    "clue": {
     "text": "Japanese play on grass, moving forward with care",
     "enumeration": "6"
+   },
+   "solution": "NOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moving forward with care",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down clue, a piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Japanese play",
+       "at": 0,
+       "gives": "NO",
+       "note": "No (or Noh) is a traditional form of Japanese drama"
+      },
+      {
+       "words": "grass",
+       "at": 17,
+       "gives": "SING",
+       "note": "to grass on someone is British slang for informing on them to the police, as to sing also is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Children in Japan step carefully as they enjoy themselves on the lawn.",
+     "walkthrough": "'Play' and 'grass' suggest a garden or a sports field; one is a drama and the other is a British slang verb for informing.",
+     "definitionFit": "A car edging slowly out of a side road, front first, is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    }
    }
   },
   {
@@ -149,7 +582,31 @@
     "text": "Sticking up and stuck-up",
     "enumeration": "5"
    },
-   "solution": "PROUD"
+   "solution": "PROUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticking up",
+      "at": 0,
+      "meaning": "projecting slightly above the surrounding surface, as a badly set nail does"
+     },
+     {
+      "text": "stuck-up",
+      "at": 16,
+      "meaning": "haughty, having too high an opinion of oneself"
+     }
+    ],
+    "explanation": {
+     "surface": "A snob is jutting out above everyone else.",
+     "walkthrough": "The two phrases look like forms of the same verb, but one is about position and the other about character.",
+     "definitionFit": "A nail projecting from a board is described this way, and so is a haughty person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sticking"
+    }
+   }
   },
   {
    "number": 10,
@@ -163,7 +620,51 @@
     "text": "Unreturned patent relating to atomic centre",
     "enumeration": "7"
    },
-   "solution": "NUCLEAR"
+   "solution": "NUCLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relating to atomic centre",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 2,
+         "note": "returned means sent back, so the letters it applies to run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Un",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "patent",
+       "at": 11,
+       "gives": "CLEAR",
+       "note": "as an adjective, patent means obvious or evident"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inventor's papers about the middle of the atom have not been sent back.",
+     "walkthrough": "'Unreturned' has to be split into two words, 'un' and 'returned', before it gives its instruction.",
+     "definitionFit": "The adjective describes the core of an atom, where protons and neutrons sit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unreturned"
+    }
+   }
   },
   {
    "number": 11,
@@ -176,6 +677,31 @@
    "clue": {
     "text": "Small isolated areas where pots are collected",
     "enumeration": "7"
+   },
+   "solution": "POCKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small isolated areas",
+      "at": 0,
+      "meaning": "as in small patches of resistance or of poverty"
+     },
+     {
+      "text": "where pots are collected",
+      "at": 21,
+      "meaning": "in snooker and billiards a pot is a ball sent off the table, and these nets catch it"
+     }
+    ],
+    "explanation": {
+     "surface": "Crockery is gathered up from a few remote little places.",
+     "walkthrough": "The pots are not crockery: in snooker, a table game popular in Britain, a pot is a shot that sinks a ball.",
+     "definitionFit": "Small cut-off patches of something go by this name, as do the nets that catch sunk snooker balls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pots"
+    }
    }
   },
   {
@@ -189,6 +715,30 @@
    "clue": {
     "text": "Terminates alliances for foreign policy reasons",
     "enumeration": "4"
+   },
+   "solution": "AXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terminates",
+      "at": 0,
+      "meaning": "a verb: cuts or abolishes, as with jobs or budgets"
+     },
+     {
+      "text": "alliances for foreign policy reasons",
+      "at": 11,
+      "meaning": "a plural noun: groupings of states, like that of Germany, Italy and Japan in the Second World War"
+     }
+    ],
+    "explanation": {
+     "surface": "A government ends its treaties because of its foreign policy.",
+     "walkthrough": "The sentence reads as one diplomatic act; cut it after the first word and each part means the same thing.",
+     "definitionFit": "Cutting a project ends it, and the plural of 'axis' names international partnerships such as Berlin and Rome's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Terminates"
+    }
    }
   },
   {
@@ -202,6 +752,46 @@
    "clue": {
     "text": "Market gardener has to look after railway staff",
     "enumeration": "10"
+   },
+   "solution": "NURSERYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Market gardener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "look after",
+       "at": 23,
+       "gives": "NURSE",
+       "note": "to nurse a patient is to look after them"
+      },
+      {
+       "words": "railway",
+       "at": 34,
+       "gives": "RY"
+      },
+      {
+       "words": "staff",
+       "at": 42,
+       "gives": "MAN",
+       "note": "as a verb, to staff a post is to man it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vegetable grower is made responsible for the welfare of train workers.",
+     "walkthrough": "'Railway staff' looks like a group of workers, but the two words do separate jobs, and 'staff' is a verb.",
+     "definitionFit": "Someone who raises plants commercially for sale can be called by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -215,6 +805,46 @@
    "clue": {
     "text": "Support English workman in advance",
     "enumeration": "10"
+   },
+   "solution": "BEFOREHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in advance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "BEFOR",
+       "note": "to support a proposal is to be for it"
+      },
+      {
+       "words": "English",
+       "at": 8,
+       "gives": "E"
+      },
+      {
+       "words": "workman",
+       "at": 16,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in 'farm hand'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Back a labourer from England before the job starts.",
+     "walkthrough": "'Support' gives two short words run together, the opposite of being against something.",
+     "definitionFit": "Doing something ahead of time is doing it earlier than the event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
    }
   },
   {
@@ -228,6 +858,46 @@
    "clue": {
     "text": "I'm about to stay in the same place",
     "enumeration": "6"
+   },
+   "solution": "IBIDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the same place",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0
+      },
+      {
+       "words": "to stay",
+       "at": 10,
+       "gives": "BIDE",
+       "note": "to bide is to stay or wait, as in 'bide a while'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that they are not going to move.",
+     "walkthrough": "'In the same place' seems to follow on from 'stay', but it is the definition: this Latin word is seen in footnotes, often shortened to 'ibid.'",
+     "definitionFit": "It is Latin for 'in the same place', used in footnotes to cite a source just mentioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -241,6 +911,53 @@
    "clue": {
     "text": "Argue in favour of taking examination later",
     "enumeration": "7"
+   },
+   "solution": "PROTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 19,
+       "note": "taking means acquiring, so one piece picks up another beside it"
+      },
+      {
+       "text": "later",
+       "at": 38,
+       "note": "later means coming afterwards, so the piece goes further along the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in favour of",
+       "at": 6,
+       "gives": "PRO",
+       "note": "pro means in favour of, as in 'pros and cons'"
+      },
+      {
+       "words": "examination",
+       "at": 26,
+       "gives": "TEST",
+       "note": "a test is an examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student pleads for an exam to be postponed.",
+     "walkthrough": "'Argue in favour of' reads as one phrase, but the definition stops after its first word.",
+     "definitionFit": "To argue against a decision is to object to it or speak out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
    }
   },
   {
@@ -260,6 +977,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SICKLEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time off for illness",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 13,
+       "note": "gets means acquires, so one piece takes on the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grass-cutter",
+       "at": 0,
+       "gives": "SICKLE",
+       "note": "a sickle is a curved blade on a short handle, used for cutting grass or corn"
+      },
+      {
+       "words": "welcome",
+       "at": 18,
+       "gives": "AVE",
+       "note": "ave is a Latin greeting, as in 'Ave Maria'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person who mows the lawn is glad of a few days' rest while unwell.",
+     "walkthrough": "The grass-cutter is a tool, not a gardener, and the break between the two words of the answer hides it.",
+     "definitionFit": "This is the period an employee may be absent from work because of being unwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "welcome"
+    }
    }
   },
   {
@@ -274,7 +1033,48 @@
     "text": "Bird follows vehicle to roundabout",
     "enumeration": "8"
    },
-   "solution": "CAROUSEL"
+   "solution": "CAROUSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roundabout",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 5,
+       "note": "one thing following another comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 13,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "OUSEL",
+       "note": "an ousel (or ouzel) is an old name for the blackbird, and also a mountain thrush"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gull or a crow flies behind a van as far as a traffic junction.",
+     "walkthrough": "'Roundabout' suggests the British word for a traffic circle; it is also the British word for a merry-go-round.",
+     "definitionFit": "In Britain a fairground merry-go-round has both names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 19,
@@ -288,7 +1088,44 @@
     "text": "Broadcast sound made by a snow leopard",
     "enumeration": "8"
    },
-   "solution": "ANNOUNCE"
+   "solution": "ANNOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANNOUNCE",
+     "indicators": [
+      {
+       "text": "sound made by",
+       "at": 10,
+       "note": "the sound of the words is what counts here, not their spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a snow leopard",
+       "at": 24,
+       "gives": "ANOUNCE",
+       "note": "ounce is another name for the snow leopard, here with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wildlife programme plays the call of a big cat from the Himalayas.",
+     "walkthrough": "'Broadcast sound' suggests a recorded growl, but the sound is that of the animal's name. The definition is a verb.",
+     "definitionFit": "To make news publicly known is to declare it to everybody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 20,
@@ -302,7 +1139,52 @@
     "text": "Books given to fellow Turk",
     "enumeration": "7"
    },
-   "solution": "OTTOMAN"
+   "solution": "OTTOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turk",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 6,
+       "note": "given means handed over, so one piece is passed on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Books",
+       "at": 0,
+       "gives": "OT",
+       "note": "OT is the Old Testament, a collection of books of the Bible"
+      },
+      {
+       "words": "to",
+       "at": 12
+      },
+      {
+       "words": "fellow",
+       "at": 15,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Istanbul receives some volumes from a compatriot.",
+     "walkthrough": "'Fellow Turk' suggests a compatriot; separate the two words, and only the second is the definition.",
+     "definitionFit": "The Turkish dynasty that ruled an empire from Istanbul until 1922 gave its name to its people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 21,
@@ -316,7 +1198,62 @@
     "text": "Also reported on jailbird",
     "enumeration": "6"
    },
-   "solution": "TOUCAN"
+   "solution": "TOUCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on means attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "TOU",
+       "indicators": [
+        {
+         "text": "reported",
+         "at": 5,
+         "note": "reported means spoken of, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Also",
+         "at": 0,
+         "gives": "TOO",
+         "note": "too means also, as in 'me too'"
+        }
+       ]
+      },
+      {
+       "words": "jail",
+       "at": 17,
+       "gives": "CAN",
+       "note": "can is American slang for a jail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist wrote about a prisoner as well.",
+     "walkthrough": "'Jailbird' has to be cut in two: its first half is wordplay and its second half is the definition.",
+     "definitionFit": "This is a tropical American species with a huge, colourful bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jailbird"
+    }
+   }
   },
   {
    "number": 22,
@@ -329,6 +1266,30 @@
    "clue": {
     "text": "It gives obvious protection for inventor",
     "enumeration": "6"
+   },
+   "solution": "PATENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obvious",
+      "at": 9,
+      "meaning": "plain to see, as in a blatant lie"
+     },
+     {
+      "text": "protection for inventor",
+      "at": 17,
+      "meaning": "a legal right that stops others copying a new device"
+     }
+    ],
+    "explanation": {
+     "surface": "A device clearly keeps its creator safe.",
+     "walkthrough": "'Obvious protection' runs together, but the definitions meet between those two words.",
+     "definitionFit": "A blatant lie can be described this way, and an official grant of rights shields a new device from copying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "protection"
+    }
    }
   },
   {
@@ -342,6 +1303,48 @@
    "clue": {
     "text": "Survive without motoring organisation's support",
     "enumeration": "5"
+   },
+   "solution": "BRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without can mean outside, the opposite of within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Survive",
+       "at": 0,
+       "gives": "BE",
+       "note": "to be is to exist or live"
+      },
+      {
+       "words": "motoring organisation's",
+       "at": 16,
+       "gives": "RAC",
+       "note": "the RAC is the Royal Automobile Club, a British breakdown service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver manages with no help from the breakdown service.",
+     "walkthrough": "'Without' looks like 'lacking', and invites you to take letters away; it has its old sense of 'outside'.",
+     "definitionFit": "A strut or strap that holds something steady gives it strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -361,6 +1364,56 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABOVEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honestly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 10,
+       "gives": "AB",
+       "note": "AB stands for able-bodied seaman, a rank of sailor"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 21,
+         "note": "almost means not quite all of it, so a letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fallen in the water",
+         "at": 28,
+         "gives": "OVERBOARD",
+         "note": "someone who has fallen off a ship into the water has gone overboard"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Truly, a seaman came very close to tumbling off the ship.",
+     "walkthrough": "'Almost' normally drops the last letter of a word; here the missing letter is the R in the middle, which is a loose use.",
+     "definitionFit": "Dealing openly, with no tricks, is acting in a straight and truthful way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Honestly"
+    }
    }
   },
   {
@@ -374,6 +1427,42 @@
    "clue": {
     "text": "Old-fashioned about being seen as kinky",
     "enumeration": "5"
+   },
+   "solution": "OUTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being seen as kinky",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old-fashioned",
+       "at": 0,
+       "gives": "OUT",
+       "note": "something no longer in fashion is out"
+      },
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a memo"
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "Someone has dated ideas on what it means to look a little perverse.",
+     "walkthrough": "'About' looks as though it joins the phrases, but it supplies letters.",
+     "definitionFit": "This French borrowing describes things thought bizarre or beyond what is proper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -388,7 +1477,46 @@
     "text": "Jolson to marry female singer",
     "enumeration": "4"
    },
-   "solution": "ALTO"
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "female singer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "marry",
+       "at": 10,
+       "note": "to marry is to unite, so the two pieces are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jolson",
+       "at": 0,
+       "gives": "AL",
+       "note": "Al Jolson was the American singer who starred in The Jazz Singer (1927)"
+      },
+      {
+       "words": "to",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The star of The Jazz Singer is about to wed a woman vocalist.",
+     "walkthrough": "The wedding is only an instruction to join up, and the little word 'to' supplies letters of its own.",
+     "definitionFit": "The name is used for a woman with a low voice, who sings below the sopranos in a choir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marry"
+    }
+   }
   },
   {
    "number": 27,
@@ -401,6 +1529,31 @@
    "clue": {
     "text": "Troglodyte in the navy",
     "enumeration": "4"
+   },
+   "solution": "WREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Troglodyte",
+      "at": 0,
+      "meaning": "Troglodytes is the Latin name of a genus of tiny birds, given for their habit of entering small holes"
+     },
+     {
+      "text": "in the navy",
+      "at": 11,
+      "meaning": "a member of the Women's Royal Naval Service, the former women's branch of the British navy"
+     }
+    ],
+    "explanation": {
+     "surface": "A cave dweller has joined the fleet.",
+     "walkthrough": "'Troglodyte' suggests a cave dweller, but here it points to a small bird with a cocked tail, Troglodytes troglodytes.",
+     "definitionFit": "The small bird's scientific name is Troglodytes, and a woman who served in Britain's naval service had the same nickname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Troglodyte"
+    }
    }
   },
   {
@@ -414,6 +1567,40 @@
    "clue": {
     "text": "Catches parents on the hop",
     "enumeration": "7"
+   },
+   "solution": "ENTRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on the hop",
+       "at": 16,
+       "note": "on the hop means bustling about, so the letters are jumping around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parents",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone surprises Mum and Dad when they are unprepared.",
+     "walkthrough": "'Catch on the hop' is a British idiom for catching someone unprepared, which hides the break after 'Catches'.",
+     "definitionFit": "To catch someone in a snare or by a trick is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hop"
+    }
    }
   },
   {
@@ -427,6 +1614,48 @@
    "clue": {
     "text": "Stage people say drop hanging: short article inside",
     "enumeration": "7"
+   },
+   "solution": "CURTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage people say drop hanging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "short",
+       "at": 31,
+       "gives": "CURT",
+       "note": "curt means short in manner, rudely brief"
+      },
+      {
+       "words": "article",
+       "at": 37,
+       "gives": "A",
+       "note": "'a' is the indefinite article in grammar"
+      },
+      {
+       "words": "inside",
+       "at": 45,
+       "gives": "IN",
+       "note": "in means inside, as in 'is anyone in?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre folk want to abolish the death penalty, as a brief newspaper piece explains.",
+     "walkthrough": "'Drop hanging' sounds like a call to abolish the death penalty; in the theatre a 'drop' is a cloth lowered onto the stage. 'Inside' supplies letters rather than putting one piece in another.",
+     "definitionFit": "Theatre people may call the cloth that hangs at the front of the stage a 'drop'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hanging"
+    }
    }
   },
   {
@@ -440,6 +1669,40 @@
    "clue": {
     "text": "Let in dry spell differently, in a fashion that's stylish",
     "enumeration": "8"
+   },
+   "solution": "TRENDILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a fashion that's stylish",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spell differently",
+       "at": 11,
+       "note": "to spell something differently is to set its letters out in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let in dry",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Allow rainless weather in, and do it with chic.",
+     "walkthrough": "'Dry spell' looks like a stretch of rainless weather; break it, and 'spell' becomes an instruction.",
+     "definitionFit": "Doing something in a chic, up-to-the-minute way is doing it stylishly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
    }
   },
   {
@@ -453,6 +1716,35 @@
    "clue": {
     "text": "Be an inseparable part of where you are now",
     "enumeration": "6"
+   },
+   "solution": "INHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be an inseparable part of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN HERE",
+     "parts": [
+      {
+       "words": "where you are now",
+       "at": 26,
+       "note": "a person inside a room could describe their present position with these two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are urged to belong completely to the place you find yourself in.",
+     "walkthrough": "The wordplay is what you might call out from a room if asked where you were.",
+     "definitionFit": "A quality that is a permanent, essential feature of something is said to do this in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "where"
+    }
    }
   }
  ]

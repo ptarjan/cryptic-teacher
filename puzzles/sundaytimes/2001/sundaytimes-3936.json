@@ -18,14 +18,28 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 56 crossings, 0 conflicts, 11-down, 14-across left blank (its definition is mid-clue)",
-  "partial": [
-   "11-down",
-   "14-across"
-  ]
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "WICKED",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NUDENESS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "BEANPOLE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -613,10 +627,75 @@
      }
     ]
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Getting bird, grizzled old convict goes sadly round inside",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "GREYLAGGOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "grizzled",
+       "at": 14,
+       "gives": "GREY",
+       "note": "grizzled describes hair that has turned grey with age"
+      },
+      {
+       "words": "old convict",
+       "at": 23,
+       "gives": "LAG",
+       "note": "an old lag is British slang for someone who has been in prison many times"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 52,
+         "note": "inside means one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "sadly",
+           "at": 40,
+           "note": "sadly suggests things are in a sorry state, so the letters are disordered"
+          }
+         ],
+         "parts": [
+          {
+           "words": "goes",
+           "at": 35
+          }
+         ]
+        },
+        {
+         "words": "round",
+         "at": 46,
+         "gives": "O",
+         "note": "round describes the shape of the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grey-haired old jailbird is serving more time and pacing miserably round his cell.",
+     "walkthrough": "'Getting bird' sounds like receiving a prison sentence, since 'bird' is British slang for time in jail; here it is a real feathered creature, and 'getting' only leads into it.",
+     "definitionFit": "This is a large grey-brown wildfowl of Europe and Asia, ancestor of most farmyard breeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -752,10 +831,39 @@
     "text": "In a scary demo flight technology faulty",
     "enumeration": "12"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "In a scary demo flight technology faulty",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "AERODYNAMICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight technology",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "faulty",
+       "at": 34,
+       "note": "faulty means not working as it should, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In a scary demo",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Equipment goes wrong during a terrifying display at an air show.",
+     "walkthrough": "The definition sits in the middle of the clue, with the fodder before it and the signal after it; 'scary demo flight' tempts you to read straight across the join.",
+     "definitionFit": "The study of how air moves round a body is the science that keeps aircraft up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faulty"
+    }
    }
   },
   {
