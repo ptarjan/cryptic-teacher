@@ -1916,7 +1916,50 @@ _worker_finish() {
     WORKER_BATCH_POST[$id]="${partial:+p}|$verdict|$pending"
     return 0
   fi
-  worker_in_turn worker_commit_one "$id" "$what" "${partial:+p}" "$verdict" "$pending"
+  worker_commit_soon "$id" "$what" "${partial:+p}" "$verdict" "$pending"
+}
+
+# worker_commit_one's outcome for a puzzle, in one commit with the others that wait for the turn at the same time: a
+# commit and its push are ten python and git starts whether they carry one puzzle or eight, ~15 s in turn, so one by
+# one at most ~240 puzzles an hour landed (12-24). Whoever has the turn commits all that wait (worker_commit_batch, as
+# a bag's); each finds its own done when its turn comes. A commit that is refused is each one's own again.
+WORKER_COMMIT_MOST=12
+worker_commit_soon() {   # id what partial verdict pending
+  local dir
+  dir=$(git rev-parse --git-path ct-commit-waiting 2>/dev/null) && [ -n "$dir" ] && mkdir -p "$dir" 2>/dev/null ||
+    { worker_in_turn worker_commit_one "$@"; return; }
+  rm -f "$dir/$1.done"
+  printf '%s\n%s\n%s\n' "$BASHPID" "$2" "$3|$4|${5//$'\n'/ }" >"$dir/$1.tmp"
+  mv "$dir/$1.tmp" "$dir/$1.wait"
+  worker_in_turn worker_commit_waiting "$dir" "$@"
+}
+worker_commit_waiting() {   # dir id what partial verdict pending
+  local dir="$1" id="$2" f o pid what post
+  local -a ids=("$2")
+  shift
+  [ ! -e "$dir/$id.done" ] || { rm -f "$dir/$id.done"; return 0; }
+  rm -f "$dir/$id.wait"
+  WORKER_BATCH_POST[$id]="$3|$4|${5//$'\n'/ }"
+  while IFS= read -r f; do
+    [ ${#ids[@]} -lt "$WORKER_COMMIT_MOST" ] || break
+    { read -r pid && read -r what && read -r post; } <"$f" 2>/dev/null || continue
+    # One whose landing was killed is landed again by its caller (worker_land_rest).
+    kill -0 "$pid" 2>/dev/null || { rm -f "$f"; continue; }
+    [ "$what" = "$2" ] || continue
+    o="${f##*/}" o="${o%.wait}"
+    ids+=("$o")
+    WORKER_BATCH_POST[$o]="$post"
+  done < <(ls -tr "$dir"/*.wait 2>/dev/null)
+  # In a subshell: refused as a whole is no alert, as each is then tried by itself.
+  if [ ${#ids[@]} -gt 1 ] && (
+    alert() { echo "$*"; }
+    WORKER_BATCH_IDS=("${ids[@]}")
+    worker_commit_batch "$2" || exit
+    for o in "${ids[@]:1}"; do : >"$dir/$o.done"; rm -f "$dir/$o.wait"; done
+  ); then
+    return 0
+  fi
+  worker_commit_one "$@"
 }
 
 # Commit, push and settle the one puzzle _worker_finish passed, with the reprint partners it gives answers to.

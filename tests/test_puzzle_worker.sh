@@ -732,6 +732,33 @@ in_turn() (
 )
 check "in turn, each with its own status, and a killed one's turn passes on" "$(in_turn 2>/dev/null | xargs)" "in turn 1 2 3 free"
 
+echo "those that wait for the turn at the same time go in one commit"
+# shellcheck disable=SC2329,SC2030,SC2031  # its functions are called through worker_commit_soon
+soon() (   # yes when the shared commit is refused
+  repo=$(mktemp -d); trap 'rm -rf "$repo"' EXIT
+  . "$PWD/tools/puzzle_worker.sh"
+  cd "$repo" && git init -q . || exit 1
+  refused="$1"
+  alert() { echo "alert" >>log; }
+  worker_commit_batch() { local i; [ -z "$refused" ] || { alert no; return 1; }
+    for i in "${WORKER_BATCH_IDS[@]}"; do echo "$i ${WORKER_BATCH_POST[$i]}"; done | LC_ALL=C sort | tr '\n' ',' | sed "s/^/batch $1: /; s/,$/;/" >>log; }
+  worker_commit_one() { echo "one $1 $2 ($3 $4 $5);" >>log.one; [ "$1" != bad ]; }
+  turn() { : >held; until [ -e go ]; do sleep 0.05; done; }
+  worker_in_turn turn & until [ -e held ]; do sleep 0.05; done
+  w=.git/ct-commit-waiting; mkdir "$w"; printf '99999999\nAnnotate\n||\n' >"$w/dead.wait"
+  ( worker_commit_soon a Annotate "" "" ""; echo "a $?" >>rcs ) >/dev/null &
+  ( worker_commit_soon b Annotate p parked "its reason"; echo "b $?" >>rcs ) >/dev/null &
+  ( worker_commit_soon bad Annotate "" "" ""; echo "bad $?" >>rcs ) >/dev/null &
+  ( worker_commit_soon other "Backfill x for" "" "" ""; echo "other $?" >>rcs ) >/dev/null &
+  until [ "$(ls "$w" | grep -c wait)" = 5 ]; do sleep 0.05; done
+  : >go; wait
+  { cat log 2>/dev/null; LC_ALL=C sort log.one; LC_ALL=C sort rcs; ls "$w"; } | xargs
+)
+check "one commit for all of a kind, each with its own note, none for one whose landing is gone" "$(soon "" 2>/dev/null)" \
+  "batch Annotate: a ||,b p|parked|its reason,bad ||;one other Backfill x for ( ); a 0 b 0 bad 0 other 0"
+check "refused, each has its own commit and its own outcome, and nobody is alerted" "$(soon yes 2>/dev/null)" \
+  "one a Annotate ( ); one b Annotate (p parked its reason); one bad Annotate ( ); one other Backfill x for ( ); a 0 b 0 bad 1 other 0"
+
 echo "a landing that was killed is landed again without what it had committed"
 # shellcheck disable=SC2329,SC2030,SC2031  # its stubs are called by the sourced worker
 land_rest() (   # the puzzles committed before the kill...
