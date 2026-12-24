@@ -1,4 +1,5 @@
 """ocr_clues.vote: a word run together, a cited number, a stray "&" and a clue number glued to the first word."""
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -51,4 +52,14 @@ assert voted("A county race", "lA county race", number="1") == "A county race"
 
 # A line-end hyphen read as "=".
 assert ocr_clues.join_split("for improv= ing it", [ocr_clues.marked("for improving it", True)] * 2) == "for improving it"
+# The reread is due where a reading prints a word, or a cited number, between two words a held clue prints side by side.
+spec = importlib.util.spec_from_file_location("vote_words", Path(__file__).resolve().parent.parent
+                                              / "tools/reasons/20261231_2359_zzzzzzzzzzzzzzzzzzzzzzzzz_vote_words.py")
+vote_words = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(vote_words)
+assert vote_words.between({("of", "part")}, "the death of a part with it")
+assert vote_words.between({("to", "across")}, "contribution to 31 across")
+assert not vote_words.between({("of", "part"), ("of", "a")}, "the death of a part with it")
+assert not vote_words.between({("of", "part")}, "the death of l part")
+assert vote_words.MARKED.search("Not the spiv idea& of it") and not vote_words.MARKED.search("Bread & butter, &c.")
 print("ok")
