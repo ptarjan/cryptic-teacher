@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-down": "VAGUE",
+   "3-down": "TANNER",
+   "4-down": "FILLIP",
+   "5-down": "ANSWER",
+   "6-down": "CHILLI",
+   "7-down": "DRAGON",
+   "8-across": "SALUTATION",
+   "9-across": "CHAR",
+   "11-across": "FLOG",
+   "12-across": "REPARATION",
+   "13-down": "EARNS",
+   "14-down": "ANZIO",
+   "15-down": "ALUM",
+   "17-across": "CREEL",
+   "18-down": "RUSE",
+   "19-down": "LOFT",
+   "20-across": "ROAR",
+   "21-across": "ZEUS",
+   "22-down": "SECTIONS",
+   "23-across": "MELEE",
+   "24-across": "BEAUTYSPOT",
+   "25-down": "ABSORB",
+   "26-down": "YORICK",
+   "27-down": "PEBBLE",
+   "28-down": "TOLEDO",
+   "31-across": "REBELLIOUS",
+   "32-across": "LARK",
+   "33-across": "COLDDINNER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "MURDERER",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SUDDENBLOW",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +78,48 @@
     "text": "Indefinite suggestion of sub-numerical shakiness",
     "enumeration": "5"
    },
-   "solution": "VAGUE"
+   "solution": "VAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indefinite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "suggestion of sub",
+       "at": 11,
+       "note": "sub means under, and in a down answer the later piece is written under the earlier one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "numerical",
+       "at": 29,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "shakiness",
+       "at": 39,
+       "gives": "AGUE",
+       "note": "ague is an old word for a fever with fits of shivering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an unclear hint of some wobble too small to be put into numbers.",
+     "walkthrough": "'Sub-numerical' looks like a scientific term; split at the hyphen, it says that something stands under a number.",
+     "definitionFit": "Something indefinite is not clearly stated or outlined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sub-numerical"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +132,35 @@
    "clue": {
     "text": "Obviously one who has taken life seriously",
     "enumeration": "8"
+   },
+   "solution": "MURDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously one who has taken life seriously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously one who has taken life seriously",
+       "at": 0,
+       "note": "to take life seriously is to be solemn, but to take life is also to kill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solemn person has never treated living as a laugh.",
+     "walkthrough": "The phrase 'take life seriously' sounds like a matter of temperament; stop after 'taken life' and it is a crime.",
+     "definitionFit": "A person who has taken a life on purpose is a killer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -57,7 +175,35 @@
     "text": "A skinny fellow who can't help making himself cheap",
     "enumeration": "6"
    },
-   "solution": "TANNER"
+   "solution": "TANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A skinny fellow who can't help making himself cheap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A skinny fellow who can't help making himself cheap",
+       "at": 0,
+       "note": "'skinny' is taken as 'working with skins', and 'cheap' as 'worth only sixpence', the old coin whose slang name is the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin man keeps lowering himself in other people's eyes.",
+     "walkthrough": "The man makes leather from hides. The same word was British slang for a sixpence, a small silver coin worth half a shilling, so his very name is cheap.",
+     "definitionFit": "He turns animal skins into leather, and his name was also slang for a low-value coin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skinny"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +217,12 @@
     "text": "Some medicine if upset Some stimulation of activity right",
     "enumeration": "6"
    },
-   "solution": "FILLIP"
+   "solution": "FILLIP",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Some medicine if upset Some stimulation of activity right'. PILL + IF turned upside down gives the answer and 'Some stimulation of activity' defines it, but the last word 'right' is stray (5-down also ends in 'right') and there is no scan to confirm the printed text.",
+    "clue": "Some medicine if upset Some stimulation of activity right",
+    "answer": "FILLIP"
+   }
   },
   {
    "number": 5,
@@ -85,7 +236,35 @@
     "text": "Write this down and you will be right",
     "enumeration": "6"
    },
-   "solution": "ANSWER"
+   "solution": "ANSWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Write this down and you will be right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Write this down and you will be right",
+       "at": 0,
+       "note": "'down' is also the direction of this light, so the solver is told to enter the very thing a clue asks for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to note a fact so as not to get it wrong.",
+     "walkthrough": "'This' is what every clue wants from the solver, and here it is written down the grid.",
+     "definitionFit": "The response a question or clue asks for, once written in, makes the solver right."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 6,
@@ -99,7 +278,35 @@
     "text": "High within, and hot all over",
     "enumeration": "6"
    },
-   "solution": "CHILLI"
+   "solution": "CHILLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High within, and hot all over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High within, and hot all over",
+       "at": 0,
+       "note": "a pod that burns the tongue; 'High within' also hints at the high ground to be seen inside the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a raging fever, inside and out.",
+     "walkthrough": "'High within' points to the HILL inside the word. The first and last letters have no clue words of their own, so the rest rests on 'hot'.",
+     "definitionFit": "The small pepper pod is fiery to the taste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 7,
@@ -113,7 +320,35 @@
     "text": "Shows accustomed to this monster are boring",
     "enumeration": "6"
    },
-   "solution": "DRAGON"
+   "solution": "DRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shows accustomed to this monster are boring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shows accustomed to this monster are boring",
+       "at": 0,
+       "note": "'this' does two things: whole, it is the fire-breathing monster; cut after four letters, it is what tedious shows are accustomed to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Entertainments that always feature the same beast have become dull.",
+     "walkthrough": "The two readings are interlocked: 'monster' names the beast, while the words round it describe performances that go on too long.",
+     "definitionFit": "The fire-breathing beast of legend; split in two, the word says what a tedious show does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shows"
+    }
+   }
   },
   {
    "number": 8,
@@ -127,7 +362,40 @@
     "text": "No taut sail can possibly denote courteous recognition",
     "enumeration": "10"
    },
-   "solution": "SALUTATION"
+   "solution": "SALUTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "courteous recognition",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can possibly denote",
+       "at": 13,
+       "note": "these words say the letters are only one possible arrangement, so they may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No taut sail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slack sail on a passing boat seems to be a polite greeting.",
+     "walkthrough": "Ships do greet each other by lowering a sail or flag, so the picture is a natural one; 'taut' is there only for its letters.",
+     "definitionFit": "Greeting someone politely, with a bow or a raised hat, acknowledges them courteously."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sail"
+    }
+   }
   },
   {
    "number": 9,
@@ -141,7 +409,31 @@
     "text": "One of the cleaner fish?",
     "enumeration": "4"
    },
-   "solution": "CHAR"
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the cleaner",
+      "at": 0,
+      "meaning": "a woman employed to clean houses or offices, in everyday British speech"
+     },
+     {
+      "text": "fish",
+      "at": 19,
+      "meaning": "a cold-water relative of the trout and salmon"
+     }
+    ],
+    "explanation": {
+     "surface": "A fish seems to be praised for keeping itself clean.",
+     "walkthrough": "'Cleaner' looks like an adjective comparing fish; read it as a noun, the person with the mop.",
+     "definitionFit": "It is short for charwoman, a British domestic cleaner, and also names a trout-like fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cleaner"
+    }
+   }
   },
   {
    "number": 10,
@@ -160,6 +452,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SUDDENBLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lightning strike could be to industry, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lightning strike could be to industry, of course",
+       "at": 0,
+       "note": "a lightning strike is a stoppage of work called without warning, and it does industry unexpected harm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thunderbolt hits a factory.",
+     "walkthrough": "'Lightning' suggests a storm; here it means 'without warning', as in a walkout by workers. A strike is also a hit, so the two words can each be matched separately too.",
+     "definitionFit": "An unannounced walkout harms industry unexpectedly, and a hit that comes like lightning is just as abrupt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lightning"
+    }
    }
   },
   {
@@ -188,7 +509,41 @@
     "text": "Give Peron tiara for something to compensate",
     "enumeration": "10"
    },
-   "solution": "REPARATION"
+   "solution": "REPARATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to compensate",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give can be to yield or buckle under pressure, so the letters shift out of their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peron tiara",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Argentine leader Peron should be handed a jewelled headdress to make up for a loss.",
+     "walkthrough": "Juan Peron was President of Argentina when this puzzle appeared in the 1950s, which makes the gift sound like news.",
+     "definitionFit": "Payment made to put right a wrong or a loss, as a defeated country makes after a war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 13,
@@ -202,7 +557,40 @@
     "text": "Takes apart a snare, and gets paid for it",
     "enumeration": "5"
    },
-   "solution": "EARNS"
+   "solution": "EARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets paid for it",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Takes apart",
+       "at": 0,
+       "note": "something taken apart is in separate pieces, so its letters can be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snare",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody dismantles a trap and receives a wage for the work.",
+     "walkthrough": "The 'a' before 'snare' is not part of the letters to be rearranged: the answer has only five.",
+     "definitionFit": "Someone who is paid for work receives wages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snare"
+    }
+   }
   },
   {
    "number": 14,
@@ -216,7 +604,33 @@
     "text": "A famous beach-head",
     "enumeration": "5"
    },
-   "solution": "ANZIO"
+   "solution": "ANZIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous beach-head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous beach-head",
+       "at": 0,
+       "note": "a beach-head is a position on an enemy shore held by a landing force; this one was in Italy in 1944"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headland by the sea is well known.",
+     "walkthrough": "Allied troops landed on this stretch of coast south of Rome in January 1944 and were pinned there for months; it was recent memory in the 1950s.",
+     "definitionFit": "Allied forces landed at this Italian port in 1944 and held the shore under siege."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -227,10 +641,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Chemical that names an- Isle of Wight bay",
+    "text": "Chemical that names an Isle of Wight bay",
     "enumeration": "4"
    },
-   "solution": "ALUM"
+   "solution": "ALUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemical",
+      "at": 0,
+      "meaning": "a sulphate used in dyeing and to stop small cuts bleeding"
+     },
+     {
+      "text": "that names an Isle of Wight bay",
+      "at": 9,
+      "meaning": "the word before 'Bay' in the name of a resort famous for its coloured sands"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemical has given its name to a bay on an English island.",
+     "walkthrough": "The Isle of Wight lies off the south coast of England; the bay near its western tip is known for cliffs of many colours, and the mineral was once dug there.",
+     "definitionFit": "It is a double sulphate used by dyers, and the Isle of Wight resort is named after it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -243,6 +679,12 @@
    "clue": {
     "text": "Soft bedding for wrecks armed forces",
     "enumeration": "4"
+   },
+   "solution": "OOZE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Soft bedding for wrecks armed forces'. 'Soft bedding for wrecks' is a cryptic definition of the mud on the sea bed, but the words 'armed forces' are stray and there is no scan to confirm the printed text.",
+    "clue": "Soft bedding for wrecks armed forces",
+    "answer": "OOZE"
    }
   },
   {
@@ -257,7 +699,35 @@
     "text": "Use this beheaded in catching this twice beheaded to put in this",
     "enumeration": "5"
    },
-   "solution": "CREEL"
+   "solution": "CREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use this beheaded in catching this twice beheaded to put in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Use this beheaded in catching this twice beheaded to put in this",
+       "at": 0,
+       "note": "each 'this' is the same word: without its first letter it is part of a fishing rod, without its first two it is a long thin fish, and whole it holds the catch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that has lost its head is used to trap something beheaded twice over.",
+     "walkthrough": "The angler uses a REEL to catch an EEL, and drops it in the third 'this'. The beheadings are done to the word, not to any victim.",
+     "definitionFit": "An angler's wicker basket is where a landed fish is put."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 18,
@@ -285,7 +755,31 @@
     "text": "Room suitable for a golf club to have?",
     "enumeration": "4"
    },
-   "solution": "LOFT"
+   "solution": "LOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room",
+      "at": 0,
+      "meaning": "a space under the roof of a house"
+     },
+     {
+      "text": "suitable for a golf club to have",
+      "at": 5,
+      "meaning": "the backward slope of a club's face, which lifts the ball into the air"
+     }
+    ],
+    "explanation": {
+     "surface": "A golfing society is looking for suitable premises.",
+     "walkthrough": "The 'golf club' looks like the members' building; it is the stick, whose angled face sends the ball upwards.",
+     "definitionFit": "It is an attic, and also the slope on the face of an iron or wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 20,
@@ -299,7 +793,35 @@
     "text": "One of the big noises",
     "enumeration": "4"
    },
-   "solution": "ROAR"
+   "solution": "ROAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the big noises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the big noises",
+       "at": 0,
+       "note": "a 'big noise' is slang for an important person, but here the words are taken literally, as a very loud sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is an important person in the organisation.",
+     "walkthrough": "'Big noise' is old British slang for a VIP; ignore the slang and listen for a lion or a crowd.",
+     "definitionFit": "The sound a lion or a football crowd makes is a very loud one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noises"
+    }
+   }
   },
   {
    "number": 21,
@@ -313,7 +835,42 @@
     "text": "God not Egyptian, except in his turn",
     "enumeration": "4"
    },
-   "solution": "ZEUS"
+   "solution": "ZEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "except in his turn",
+       "at": 18,
+       "note": "a turn is a change to the opposite direction, so what is found is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not Egyptian",
+       "at": 4,
+       "gives": "SUEZ",
+       "note": "Suez is an Egyptian port and canal; 'not' is there because the god himself is Greek"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity is a foreigner who becomes Egyptian only when his turn comes round.",
+     "walkthrough": "The god is Greek, so he is 'not Egyptian' as he stands; only when he is turned round does the Egyptian port appear.",
+     "definitionFit": "He was the chief deity of the ancient Greeks, ruler of Olympus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 22,
@@ -327,7 +884,63 @@
     "text": "In the forces they should be disciplined, but there's disorder to notice within",
     "enumeration": "8"
    },
-   "solution": "SECTIONS"
+   "solution": "SECTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they should be disciplined",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece has another placed inside it"
+      },
+      {
+       "text": "within",
+       "at": 73,
+       "note": "within confirms that something is to be found on the inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the forces",
+       "at": 3,
+       "gives": "SS",
+       "note": "the SS was a Nazi armed force"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "there's disorder to",
+         "at": 46,
+         "note": "disorder is a lack of proper arrangement, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "notice",
+         "at": 66
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers ought to behave well, but unruliness can be seen in the ranks.",
+     "walkthrough": "'In the forces' also colours the definition, since small army units are meant. 'Notice' looks like a verb, but it supplies letters.",
+     "definitionFit": "A small army unit, about ten soldiers under a corporal, is expected to keep good order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 23,
@@ -341,7 +954,39 @@
     "text": "Where there's a mix-up, give me the quiet side!",
     "enumeration": "5"
    },
-   "solution": "MELEE"
+   "solution": "MELEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where there's a mix-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 29
+      },
+      {
+       "words": "the quiet side",
+       "at": 32,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who dislikes confusion asks to be kept well away from it.",
+     "walkthrough": "'Mix-up' looks like an anagram signal, but it is the definition: a confused fight.",
+     "definitionFit": "A confused scuffle is a scene where everyone is mixed up together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mix-up"
+    }
+   }
   },
   {
    "number": 24,
@@ -361,7 +1006,35 @@
      }
     ]
    },
-   "solution": "BEAUTYSPOT"
+   "solution": "BEAUTYSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This' description seems euphemistic when the trippers have gone, and the litter remains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This' description seems euphemistic when the trippers have gone, and the litter remains",
+       "at": 0,
+       "note": "the name given to a picturesque place sounds too kind once day visitors have left their rubbish there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Day visitors have gone home and left their rubbish behind.",
+     "walkthrough": "Trippers are people on a day's outing in British usage. The clue asks for the usual name of the scenic place they visit, a name the mess makes untrue.",
+     "definitionFit": "A picturesque place that draws visitors hardly deserves the flattering name when covered in rubbish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "description"
+    }
+   }
   },
   {
    "number": 24,
@@ -372,8 +1045,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "A nursery horse in S trunk may demur",
+    "text": "A nursery horse in a trunk may demur",
     "enumeration": "6"
+   },
+   "solution": "BOGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demur",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a trunk",
+       "at": 19,
+       "gives": "BOLE",
+       "note": "a bole is the trunk of a tree"
+      },
+      {
+       "words": "A nursery horse",
+       "at": 0,
+       "gives": "GG",
+       "note": "a gee-gee is a child's word for a horse, written GG for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toy horse packed away in a travelling case might well object.",
+     "walkthrough": "The 'trunk' looks like luggage for the toys, but it belongs to a tree.",
+     "definitionFit": "To hesitate or raise objections at something is to take fright at the idea of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "trunk"
+    }
    }
   },
   {
@@ -388,7 +1104,41 @@
     "text": "This is for the sailor's eye to take in",
     "enumeration": "6"
    },
-   "solution": "ABSORB"
+   "solution": "ABSORB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take in",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sailor's",
+       "at": 12,
+       "gives": "ABS",
+       "note": "AB is an able-bodied seaman, and the possessive adds an S"
+      },
+      {
+       "words": "eye",
+       "at": 25,
+       "gives": "ORB",
+       "note": "orb is a poetic word for an eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a sight worth a seaman's attention.",
+     "walkthrough": "'Take in' seems to mean what an eye does with a view; it is also what a sponge does with water.",
+     "definitionFit": "To soak up a liquid, or to understand information, is to draw it inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 26,
@@ -402,7 +1152,35 @@
     "text": "He was just a Shakespearean dugout",
     "enumeration": "6"
    },
-   "solution": "YORICK"
+   "solution": "YORICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was just a Shakespearean dugout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was just a Shakespearean dugout",
+       "at": 0,
+       "note": "a dugout is a shelter or a canoe, but here it is someone who has been dug out of the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is likened to a trench shelter or canoe in a Shakespeare play.",
+     "walkthrough": "In Hamlet a gravedigger turns up the skull of the old King's jester, prompting 'Alas, poor ...'. 'Dugout' was also slang for a retired officer recalled to service.",
+     "definitionFit": "The dead jester in Hamlet appears only as a skull dug from a grave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dugout"
+    }
+   }
   },
   {
    "number": 27,
@@ -416,7 +1194,34 @@
     "text": "One of many washed by the tide, including the ebb",
     "enumeration": "6"
    },
-   "solution": "PEBBLE"
+   "solution": "PEBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of many washed by the tide, including the ebb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of many washed by the tide, including the ebb",
+       "at": 0,
+       "note": "a small smooth stone on the shore; 'including the ebb' also hints that the word has those three letters inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something on the shore is wetted as the sea comes in and goes out.",
+     "walkthrough": "'Including the ebb' is also literal: EBB can be seen in the middle of the word. The letters on either side have no clue words of their own.",
+     "definitionFit": "A beach has countless small rounded stones, wetted by every tide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "including"
+    }
+   }
   },
   {
    "number": 28,
@@ -430,7 +1235,43 @@
     "text": "Reverse possible item at a literary sale for a Spanish site",
     "enumeration": "6"
    },
-   "solution": "TOLEDO"
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Spanish site",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reverse",
+       "at": 0,
+       "note": "to reverse something is to turn it back to front, so it is read from the other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "possible item at a literary sale",
+       "at": 8,
+       "gives": "ODELOT",
+       "note": "a lot is an item in an auction, and one made up of a poem might be an ode lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to swap a book-auction purchase for land in Spain.",
+     "walkthrough": "The auction item is an invented phrase of two words, a poem and an auctioneer's unit, not one you will find in a dictionary.",
+     "definitionFit": "It is an ancient city on the Tagus, south of Madrid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Reverse"
+    }
+   }
   },
   {
    "number": 29,
@@ -443,6 +1284,52 @@
    "clue": {
     "text": "Put us in charge of one of the lighter Items",
     "enumeration": "5"
+   },
+   "solution": "FUSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the lighter Items",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put is an instruction to place one piece somewhere"
+      },
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that the piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 10,
+       "gives": "FEE",
+       "note": "a fee is a charge for a service"
+      },
+      {
+       "words": "us",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people ask to be given control of something that does not weigh much.",
+     "walkthrough": "'Lighter' suggests little weight; here it means something that lights. 'In charge' has to be split.",
+     "definitionFit": "It is an old kind of match with a large head, made to light a pipe or cigar in the wind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lighter"
+    }
    }
   },
   {
@@ -456,6 +1343,42 @@
    "clue": {
     "text": "Cut from cut up tobacco",
     "enumeration": "4"
+   },
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cut up",
+       "at": 9,
+       "note": "something cut up is in pieces, so its letters can be put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tobacco",
+       "at": 16,
+       "gives": "SHAG",
+       "note": "shag is a coarse, finely shredded tobacco"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smoker takes a portion from some shredded tobacco.",
+     "walkthrough": "Shag really is sold cut up, so 'cut up tobacco' is a fair description of it as well as an instruction.",
+     "definitionFit": "Both words can mean a deep wound, or to slash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -470,7 +1393,35 @@
     "text": "A young man wishing to take orders could hardly be labelled as this",
     "enumeration": "10"
    },
-   "solution": "REBELLIOUS"
+   "solution": "REBELLIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A young man wishing to take orders could hardly be labelled as this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A young man wishing to take orders could hardly be labelled as this",
+       "at": 0,
+       "note": "to take orders is to become a clergyman, but also to do as one is told; the word wanted is the opposite of the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youth hopes to enter the Church as a clergyman.",
+     "walkthrough": "'Take orders' points to ordination; read it as obeying commands, then look for someone who will not.",
+     "definitionFit": "Someone eager to obey commands is the reverse of defiant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 32,
@@ -484,7 +1435,35 @@
     "text": "A noisy little upstart",
     "enumeration": "4"
    },
-   "solution": "LARK"
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A noisy little upstart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A noisy little upstart",
+       "at": 0,
+       "note": "an upstart is usually an arrogant newcomer, but here it is a small creature that starts up into the air, singing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loud, conceited newcomer is getting above himself.",
+     "walkthrough": "Split 'upstart' into 'up' and 'start': a small songbird is known for rising steeply from the ground in full song, and for being up early.",
+     "definitionFit": "The small songbird soars up from the ground singing loudly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upstart"
+    }
+   }
   },
   {
    "number": 33,
@@ -504,7 +1483,33 @@
      }
     ]
    },
-   "solution": "COLDDINNER"
+   "solution": "COLDDINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those late for meals stand a fair chance of getting this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those late for meals stand a fair chance of getting this",
+       "at": 0,
+       "note": "food served on time is no longer hot when the latecomer sits down to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who turn up late to eat are likely to receive something.",
+     "walkthrough": "A scolding may come to mind first, but the enumeration (4,6) wants what is on the plate.",
+     "definitionFit": "Food left waiting for a latecomer loses its heat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
