@@ -36,8 +36,8 @@
    "15-down": "REALM",
    "17-across": "AYAH",
    "18-across": "IDOL",
-   "19-across": "SELLS",
-   "19-down": "SLUSHED",
+   "19-across": "BELLS",
+   "19-down": "BLUSHED",
    "20-down": "SAUNTER",
    "21-across": "PITFALL",
    "22-across": "MARTIAL",
@@ -66,10 +66,14 @@
    "16-across": {
     "answer": "GAZED",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "GAZED"
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -80,10 +84,51 @@
    },
    "length": 11,
    "clue": {
-    "text": "Through sticking be saucy in town",
+    "text": "Thorough sticking; be saucy in a town",
     "enumeration": "11"
    },
-   "solution": "PERTINACITY"
+   "solution": "PERTINACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thorough sticking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "be saucy",
+       "at": 19,
+       "gives": "PERT",
+       "note": "pert means saucy or cheeky"
+      },
+      {
+       "words": "in",
+       "at": 28
+      },
+      {
+       "words": "a",
+       "at": 31
+      },
+      {
+       "words": "town",
+       "at": 33,
+       "gives": "CITY",
+       "note": "a city is a large town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky manner that never lets up is on show about town.",
+     "definitionFit": "Someone who sticks thoroughly to a course refuses to give it up, which is dogged persistence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sticking"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +142,12 @@
     "text": "They get out of",
     "enumeration": "4"
    },
-   "solution": "EELS"
+   "solution": "EELS",
+   "annotationWithheld": {
+    "why": "Held as 'They get out of (4)': the clue is cut short, the words after 'of' are missing and no scan exists to supply them",
+    "clue": "They get out of",
+    "answer": "EELS"
+   }
   },
   {
    "number": 3,
@@ -111,7 +161,31 @@
     "text": "Sailor's manoeuvre on land when three sheets in the wind?",
     "enumeration": "7"
    },
-   "solution": "TACKING"
+   "solution": "TACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor's manoeuvre",
+      "at": 0,
+      "meaning": "zigzagging a boat so that it makes headway against the wind"
+     },
+     {
+      "text": "on land when three sheets in the wind?",
+      "at": 19,
+      "meaning": "three sheets in the wind is slang for drunk, and a drunk walks ashore in a zigzag"
+     }
+    ],
+    "explanation": {
+     "surface": "A sailor tries out some seamanship ashore with the sails flapping.",
+     "walkthrough": "'Three sheets in the wind' sounds like more seamanship, but it is old slang for being drunk.",
+     "definitionFit": "A boat beating upwind steers a zigzag course, and so does a drunk weaving home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheets"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +199,12 @@
     "text": "They leave them",
     "enumeration": "4"
    },
-   "solution": "NIBS"
+   "solution": "NIBS",
+   "annotationWithheld": {
+    "why": "Held as 'They leave them (4)': words are missing (what pen points leave is not said) and no scan exists to supply them",
+    "clue": "They leave them",
+    "answer": "NIBS"
+   }
   },
   {
    "number": 5,
@@ -140,7 +219,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CARRIED"
+   "solution": "CARRIED",
+   "annotationWithheld": {
+    "why": "Held as 'The anger mixed has to be borne (7)': 'anger mixed' can give RIE from IRE, but the words supplying C, A, R and D are missing from the clue and no scan exists",
+    "clue": "The anger mixed has to be borne",
+    "answer": "CARRIED"
+   }
   },
   {
    "number": 6,
@@ -154,7 +238,34 @@
     "text": "One such can accommodate several people at a show",
     "enumeration": "4"
    },
-   "solution": "TIER"
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One such can accommodate several people at a show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One such can accommodate several people at a show",
+       "at": 0,
+       "note": "think of how theatre seating is arranged, in banks one above another, each holding many spectators"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous host finds room for a party of friends at an exhibition.",
+     "walkthrough": "'Accommodate' suggests lodgings, but the people are only being given seats to watch from.",
+     "definitionFit": "Seats in a theatre or stadium rise in rows, and each level holds many spectators."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodate"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +276,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "A centre of communications has surrendered its office to become 8 party game",
+    "text": "A centre of communications has surrendered its office to become a party game",
     "enumeration": "7,4",
     "separators": [
      {
@@ -174,7 +285,48 @@
      }
     ]
    },
-   "solution": "GENERALPOST"
+   "solution": "GENERALPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "party game",
+      "at": 66
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has surrendered",
+       "at": 27,
+       "note": "surrendering means giving something up, so part of the longer name is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A centre of communications",
+       "at": 0,
+       "gives": "GENERALPOSTOFFICE",
+       "note": "the General Post Office ran Britain's mail and telephones"
+      },
+      {
+       "words": "its office",
+       "at": 43,
+       "gives": "OFFICE",
+       "note": "the last word of the longer name is the one named here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A telephone exchange gives up its premises and is turned over to children's fun.",
+     "walkthrough": "The GPO ran Britain's mail and telephones when this clue appeared. The game is an old parlour one in which players named after towns change places when a 'letter' is sent between them.",
+     "definitionFit": "It is an old parlour amusement in which players swap seats as letters pass between imaginary towns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +346,35 @@
      }
     ]
    },
-   "solution": "BLACKBORDER"
+   "solution": "BLACKBORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this is on edge it might presage news of a loss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When this is on edge it might presage news of a loss",
+       "at": 0,
+       "note": "take 'on edge' literally, as round the rim of an envelope or sheet of notepaper, and the loss as a bereavement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's nerves are jangling before bad news of a defeat or a financial blow.",
+     "walkthrough": "'On edge' suggests nerves, but it is the edge of the stationery. Mourning families once wrote on paper with a dark rim, so the envelope warned of a death before it was opened.",
+     "definitionFit": "Mourning stationery was edged in the colour of grief, so it announced a death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 8,
@@ -208,7 +388,12 @@
     "text": "A contentious party put an end to this deed, which begun",
     "enumeration": "11"
    },
-   "solution": "BENEFACTION"
+   "solution": "BENEFACTION",
+   "annotationWithheld": {
+    "why": "Held as 'A contentious party put an end to this deed, which begun (11)': the end is FACTION, but the word that gives BENE (such as 'well' beside 'begun') is missing from the clue and no scan exists",
+    "clue": "A contentious party put an end to this deed, which begun",
+    "answer": "BENEFACTION"
+   }
   },
   {
    "number": 9,
@@ -228,7 +413,35 @@
      }
     ]
    },
-   "solution": "REARADMIRAL"
+   "solution": "REARADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But Jack would lead, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But Jack would lead, of course",
+       "at": 0,
+       "note": "Jack is a sailor; ask who gives sailors a lead although the first part of the rank suggests a place at the back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In spite of everyone else, a boy called Jack is bound to be out in front.",
+     "walkthrough": "'Jack' is a sailor, not a boy's name. The joke is in the rank: its first word says 'behind', yet its holder is in command at sea.",
+     "definitionFit": "This naval flag officer leads sailors, although the title begins with a word for the back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 10,
@@ -239,7 +452,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "She isn't young.1 not call her old!",
+    "text": "She isn't young. I'd not call her old!",
     "enumeration": "7,4",
     "separators": [
      {
@@ -248,7 +461,35 @@
      }
     ]
    },
-   "solution": "ELDERLYLADY"
+   "solution": "ELDERLYLADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She isn't young. I'd not call her old!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She isn't young. I'd not call her old",
+       "at": 0,
+       "note": "find the polite expression a tactful speaker would use for a woman of advanced years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being tactful about a woman's age.",
+     "walkthrough": "The second sentence looks like a denial that she is old, but it is only a refusal to use the blunt word; a gentler one takes its place.",
+     "definitionFit": "This is the courteous phrase for a woman advanced in years, used to avoid the blunter adjective."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 11,
@@ -262,7 +503,12 @@
     "text": "Being given these general expectation",
     "enumeration": "4"
    },
-   "solution": "EYES"
+   "solution": "EYES",
+   "annotationWithheld": {
+    "why": "Held as 'Being given these general expectation (4)': the sentence has lost its verb and perhaps more words, so its reading cannot be settled, and no scan exists",
+    "clue": "Being given these general expectation",
+    "answer": "EYES"
+   }
   },
   {
    "number": 12,
@@ -276,7 +522,35 @@
     "text": "At the ball one might have this to wind up with",
     "enumeration": "4"
    },
-   "solution": "REEL"
+   "solution": "REEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the ball one might have this to wind up with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the ball one might have this to wind up with",
+       "at": 0,
+       "note": "'wind up' can mean finish an evening or turn thread on to a spool, and one word serves for both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest looks for a way to round off an evening's dancing.",
+     "walkthrough": "'Wind up' means to finish, as with a lively Scottish dance at the end of a ball. It also hints at winding, because the same word names a spool for line or thread.",
+     "definitionFit": "A lively Scottish dance may close a ball, and the same word is a spool for winding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 13,
@@ -290,7 +564,12 @@
     "text": "Once a fashionable dinner-parties",
     "enumeration": "7"
    },
-   "solution": "EPERGNE"
+   "solution": "EPERGNE",
+   "annotationWithheld": {
+    "why": "Held as 'Once a fashionable dinner-parties (7)': the noun after 'fashionable' (the table ornament itself) is missing from the clue and no scan exists",
+    "clue": "Once a fashionable dinner-parties",
+    "answer": "EPERGNE"
+   }
   },
   {
    "number": 14,
@@ -304,7 +583,35 @@
     "text": "A put-up job under canvas often",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A put-up job under canvas often",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A put-up job under canvas often",
+       "at": 0,
+       "note": "the canvas is one for painting on, and the thing beneath it has to be set up on its legs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers in a tent are caught up in a prearranged swindle.",
+     "walkthrough": "'A put-up job' is a prearranged fraud and 'under canvas' means in a tent. Here both are literal: something is put up, and an artist's canvas rests on it.",
+     "definitionFit": "An artist stands this frame up to support a painting, so it is often beneath a canvas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "canvas"
+    }
+   }
   },
   {
    "number": 15,
@@ -318,7 +625,35 @@
     "text": "Road-users make no advance in it",
     "enumeration": "7"
    },
-   "solution": "REVERSE"
+   "solution": "REVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road-users make no advance in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Road-users make no advance in it",
+       "at": 0,
+       "note": "'advance' is meant literally, as moving forwards, and 'in it' refers to a setting of the gear lever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers are stuck in a traffic jam.",
+     "walkthrough": "The picture is a traffic jam, but these drivers are moving. They are 'in' a gear that will not take them forwards.",
+     "definitionFit": "A vehicle in this gear goes backwards, so its driver cannot advance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 15,
@@ -332,7 +667,34 @@
     "text": "Domain that might be under 3 down without animal",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domain that might be under 3 down without animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Domain that might be under 3 down without animal",
+       "at": 0,
+       "note": "take a common pet's letters from the answer at 3 down, and what remains is the kind of ruler a domain might be under"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An estate seems to lie beneath something and has no livestock.",
+     "walkthrough": "Remove the letters of 'cat', which stand backwards at the start of the answer at 3 down, and a king is left. The domain is the land under him.",
+     "definitionFit": "A kingdom is the domain that lies under a monarch's rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 16,
@@ -345,6 +707,34 @@
    "clue": {
     "text": "Put 11 across to their right purpose",
     "enumeration": "5"
+   },
+   "solution": "GAZED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put 11 across to their right purpose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put 11 across to their right purpose",
+       "at": 0,
+       "note": "'Put' is in the past tense here, and the answer at 11 across names things whose proper use is looking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody made sure that eleven things were used as they should be.",
+     "walkthrough": "'Put' looks like an instruction, but it is the past tense. The answer at 11 across names the organs of sight, and their proper purpose is to look.",
+     "definitionFit": "Someone who looked steadily was using the organs of sight for what they are meant to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
    }
   },
   {
@@ -359,7 +749,12 @@
     "text": "She makes a happy",
     "enumeration": "4"
    },
-   "solution": "AYAH"
+   "solution": "AYAH",
+   "annotationWithheld": {
+    "why": "Held as 'She makes a happy (4)': the clue is cut short, the noun after 'happy' is missing and no scan exists to supply it",
+    "clue": "She makes a happy",
+    "answer": "AYAH"
+   }
   },
   {
    "number": 18,
@@ -373,7 +768,12 @@
     "text": "Where the penetrates down",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotationWithheld": {
+    "why": "Held as 'Where the penetrates down (4)': the noun after 'the' is missing, so neither definition nor wordplay can be read, and no scan exists",
+    "clue": "Where the penetrates down",
+    "answer": "IDOL"
+   }
   },
   {
    "number": 19,
@@ -387,7 +787,35 @@
     "text": "At sea they won't admit to having one over the eight",
     "enumeration": "5"
    },
-   "solution": "BELLS"
+   "solution": "BELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At sea they won't admit to having one over the eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At sea they won't admit to having one over the eight",
+       "at": 0,
+       "note": "'one over the eight' is slang for one drink too many; take it literally, and ask what is counted on a ship and stops at eight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors deny that they have had too much to drink.",
+     "walkthrough": "'One over the eight' is British slang for slightly drunk. On a ship the strokes that mark the half-hours of a watch go up to eight and then begin again, so there is never a ninth.",
+     "definitionFit": "A ship's time signals run from one stroke to eight in each watch, and never reach nine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eight"
+    }
+   }
   },
   {
    "number": 19,
@@ -398,10 +826,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Looked verdantly rich in bed, and looked embarrassed, tool",
+    "text": "Looked verdantly rich in bed, and looked embarrassed, too!",
     "enumeration": "7"
    },
-   "solution": "BLUSHED"
+   "solution": "BLUSHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looked embarrassed, too!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 25,
+       "gives": "BED",
+       "note": "the plain word is used as it stands, a plot for flowers or a place to sleep"
+      },
+      {
+       "words": "Looked verdantly rich",
+       "at": 0,
+       "gives": "LUSH",
+       "note": "lush describes growth that is green and luxuriant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flower bed is thick with greenery and seems shy about it.",
+     "walkthrough": "'Verdantly rich' describes a look rather than the act of looking, so an adjective is what is needed. 'Too' only adds the second look to the first.",
+     "definitionFit": "Going red in the face is the visible sign of embarrassment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 20,
@@ -415,7 +885,35 @@
     "text": "Take a walk, but don't leave your relation out",
     "enumeration": "7"
    },
-   "solution": "SAUNTER"
+   "solution": "SAUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a walk, but don't leave your relation out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take a walk, but don't leave your relation out",
+       "at": 0,
+       "note": "the word wanted means to stroll, and a female relative can be seen among its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone going for a stroll is told to bring a member of the family along.",
+     "walkthrough": "The relation who must not be left out is an aunt, found among the letters. The clue says nothing about the letters on either side of her, so 'Take a walk' has to do the rest.",
+     "definitionFit": "To take a walk at an easy, unhurried pace is to stroll."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "relation"
+    }
+   }
   },
   {
    "number": 21,
@@ -429,7 +927,60 @@
     "text": "An oily mixture in medicine could be a hidden danger",
     "enumeration": "7"
    },
-   "solution": "PITFALL"
+   "solution": "PITFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hidden danger",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medicine",
+       "at": 19,
+       "gives": "PILL",
+       "note": "a pill is a dose of medicine"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 8,
+         "note": "a mixture has had its contents stirred up, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oily",
+         "at": 3,
+         "gives": "FAT",
+         "note": "fat can mean greasy or oily"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greasy ingredient in a patient's prescription may do unsuspected harm.",
+     "walkthrough": "'An oily mixture' looks like something from the chemist, but 'oily' needs a synonym before it is mixed.",
+     "definitionFit": "Both are traps that nobody notices until they are caught, as in the snags of a new venture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 22,
@@ -443,7 +994,58 @@
     "text": "The nature of some engagements could be changed to the reason for others by reversing it",
     "enumeration": "7"
    },
-   "solution": "MARTIAL"
+   "solution": "MARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The nature of some engagements",
+      "at": 0,
+      "note": "the phrase is a noun, but the answer is the adjective that describes such engagements"
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "could be changed to",
+       "at": 31,
+       "note": "one word is said to turn into another, so the two differ by a small alteration"
+      },
+      {
+       "text": "by reversing",
+       "at": 73,
+       "note": "reversing means turning round, so a short stretch is written backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the reason for others",
+       "at": 51,
+       "gives": "MARITAL",
+       "note": "other engagements are promises to wed, and their purpose is to do with marriage"
+      },
+      {
+       "words": "it",
+       "at": 86,
+       "gives": "IT",
+       "note": "the word it is meant literally, as two neighbouring letters"
+      },
+      {
+       "gives": "TI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some appointments could be given a different purpose by turning things round.",
+     "walkthrough": "'Engagements' are battles in the definition and betrothals in the wordplay. 'It' looks like a pronoun, but it is the pair of letters to turn round.",
+     "definitionFit": "Some engagements are battles, and their nature is warlike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "engagements"
+    }
+   }
   },
   {
    "number": 23,
@@ -457,7 +1059,34 @@
     "text": "Some study hard to deserve the name",
     "enumeration": "4"
    },
-   "solution": "SWOT"
+   "solution": "SWOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some study hard to deserve the name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some study hard to deserve the name",
+       "at": 0,
+       "note": "the name is a schoolroom nickname, given to pupils who are always at their books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious pupils work long hours to earn a fine reputation.",
+     "walkthrough": "'Deserve the name' suggests an honour, but the name is a mildly mocking British school word for someone who is always studying.",
+     "definitionFit": "British schoolchildren use this word for a classmate who works hard at lessons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 24,
@@ -471,7 +1100,12 @@
     "text": "Changing round 6 certainly make one",
     "enumeration": "4"
    },
-   "solution": "TIRE"
+   "solution": "TIRE",
+   "annotationWithheld": {
+    "why": "Held as 'Changing round 6 certainly make one (4)': the letters of the answer at 6 down can be rearranged, but the verb before 'certainly' and any defining word after 'make one' are missing, and no scan exists",
+    "clue": "Changing round 6 certainly make one",
+    "answer": "TIRE"
+   }
   },
   {
    "number": 25,
@@ -486,7 +1120,35 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "SPIN"
+   "solution": "SPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives the cricketers a break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives the cricketers a break",
+       "at": 0,
+       "note": "in cricket a 'break' is the sideways turn of the ball as it bounces, not only a rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The players are allowed to stop for a rest.",
+     "walkthrough": "'A break' sounds like the tea interval, but in cricket it is also the change of direction when a ball bounces. The bowler's twist of the fingers or wrist causes it.",
+     "definitionFit": "A bowler who makes the ball rotate causes it to break, or turn, when it bounces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 26,
@@ -500,7 +1162,35 @@
     "text": "For a leader to be successful this must be good",
     "enumeration": "4"
    },
-   "solution": "CARD"
+   "solution": "CARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For a leader to be successful this must be good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For a leader to be successful this must be good",
+       "at": 0,
+       "note": "the leader is the player who begins a trick at the table, in a game such as bridge or whist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician needs some fine quality in order to do well.",
+     "walkthrough": "'Leader' suggests a politician or a general, but this one leads to a trick at bridge or whist.",
+     "definitionFit": "The player who leads to a trick at bridge or whist needs a strong one to win it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 26,
@@ -514,7 +1204,62 @@
     "text": "Reversing a car on this animal would not make any real difference",
     "enumeration": "4"
    },
-   "solution": "COON"
+   "solution": "COON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reversing a car on this animal would not make any real difference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on puts one piece in front of the other, so the shorter piece must be taken off to leave what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would not make any real difference",
+       "at": 31,
+       "gives": "RACCOON",
+       "note": "the longer word made this way, raccoon, is the same creature as before, so nothing has really changed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reversing",
+         "at": 0,
+         "note": "reversing means going backwards, so the piece it governs is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a car",
+         "at": 10,
+         "gives": "CAR",
+         "note": "the vehicle is the plain word, and its article adds nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A driver backs over some creature and claims that it did no harm.",
+     "walkthrough": "The clue tells you what happens when a piece is added: a backwards 'car' goes before the short name and makes the full name of the same animal.",
+     "definitionFit": "The short American name and the longer one mean the same ring-tailed animal, so the addition changes nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Reversing"
+    }
+   }
   },
   {
    "number": 27,
@@ -534,7 +1279,35 @@
      }
     ]
    },
-   "solution": "NIGHTPATROL"
+   "solution": "NIGHTPATROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No light part to play in military operations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No light part to play in military operations",
+       "at": 0,
+       "note": "'No light' can mean without any light, so the part is one played by soldiers in the dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier has a demanding role in the campaign.",
+     "walkthrough": "'No light part' reads as a heavy responsibility. Take 'no light' as darkness, and it is a job soldiers do after sunset.",
+     "definitionFit": "Soldiers sent out on this duty reconnoitre or guard in darkness, when there is no light."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 28,
@@ -554,7 +1327,35 @@
      }
     ]
    },
-   "solution": "WEDDINGRING"
+   "solution": "WEDDINGRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one-man band for two in harmony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one-man band for two in harmony",
+       "at": 0,
+       "note": "the 'band' is a strip of metal, 'one-man' means keeping to a single husband, and the harmony is that of a couple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street musician with several instruments accompanies a pair of singers.",
+     "walkthrough": "'Band' and 'harmony' suggest music, but the band is of gold and goes on a finger. It is 'one-man' because its wearer has promised herself to one man.",
+     "definitionFit": "It is a gold band worn to show that two people are married, ideally in harmony."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "band"
+    }
+   }
   }
  ]
 }
