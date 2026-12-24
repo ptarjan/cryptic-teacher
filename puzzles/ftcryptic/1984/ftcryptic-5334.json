@@ -26,7 +26,8 @@
    "4-across": {
     "answer": "DASHED",
     "sure": 62,
-    "flag": true
+    "flag": true,
+    "now": "DASHED"
    },
    "5-down": {
     "answer": "AMICE",
@@ -75,6 +76,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -88,7 +92,50 @@
     "text": "Attempt to take food inside — packed, we hear",
     "enumeration": "6"
    },
-   "solution": "TREATY"
+   "solution": "TREATY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "packed, we hear",
+      "at": 30,
+      "note": "this has to be heard, not read: 'packed' sounds like 'pact', an agreement"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 21,
+       "note": "inside says that one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "an attempt at something is a try"
+      },
+      {
+       "words": "take food",
+       "at": 11,
+       "gives": "EAT",
+       "note": "to take food is to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tries to smuggle a picnic in, but the place is said to be full.",
+     "walkthrough": "'Packed' looks like a crowded room or a packed lunch. The sound signal belongs to the definition, which has its own small disguise before it means anything useful.",
+     "definitionFit": "Said aloud, 'packed' is 'pact', a formal agreement between nations."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "packed"
+    }
+   }
   },
   {
    "number": 1,
@@ -102,7 +149,46 @@
     "text": "Pamphlet: of auto-club in motor-cycle event",
     "enumeration": "5"
    },
-   "solution": "TRACT"
+   "solution": "TRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pamphlet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motor-cycle event",
+       "at": 26,
+       "gives": "TT",
+       "note": "the TT, or Tourist Trophy, is a motorcycle race held on the Isle of Man"
+      },
+      {
+       "words": "auto-club",
+       "at": 13,
+       "gives": "RAC",
+       "note": "the RAC is the Royal Automobile Club, a British motoring organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motoring organisation hands out a leaflet at a bike race.",
+     "definitionFit": "It is a short printed leaflet, often on a religious or political subject."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -115,7 +201,12 @@
    "clue": {
     "text": "English palfrey, going head Morse?"
    },
-   "solution": "EYEFLAP"
+   "solution": "EYEFLAP",
+   "annotationWithheld": {
+    "why": "Clue as held: 'English palfrey, going head Morse?'. The answer uses E and the letters of PALFREY without R, but the words removing R and the definition (a horse's blinker) are garbled in the OCR, and there is no scan to read them from.",
+    "clue": "English palfrey, going head Morse?",
+    "answer": "EYEFLAP"
+   }
   },
   {
    "number": 3,
@@ -126,9 +217,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Great trip, perhaps, to Morse?"
+    "text": "Great help, perhaps, to Morse?"
    },
-   "solution": "TELEGRAPH"
+   "solution": "TELEGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great help, perhaps, to Morse?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps means it might be otherwise, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great help",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody gave valuable assistance to a man called Morse.",
+     "walkthrough": "The whole clue also describes the answer: Samuel Morse's code needed this equipment to carry it.",
+     "definitionFit": "Samuel Morse's code was sent by this wire system, which was indeed of great help to him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Morse"
+    }
+   }
   },
   {
    "number": 4,
@@ -141,6 +266,35 @@
    "clue": {
     "text": "How one rushed, on a Monday morning, for a pressing engagement",
     "enumeration": "6"
+   },
+   "solution": "DASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How one rushed, on a Monday morning, for a pressing engagement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How one rushed, on a Monday morning, for a pressing engagement",
+       "at": 0,
+       "note": "someone hurried off to an urgent appointment, while Monday, the traditional washday, and 'pressing' tease you with thoughts of laundry and ironing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commuter hurries off at the start of the week to an urgent meeting.",
+     "walkthrough": "Monday was the traditional British washday and 'pressing' can be ironing, so a laundry word with one different letter tempts. 'Rushed' is what the answer has to mean.",
+     "definitionFit": "Someone late for an urgent appointment went there at a run."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pressing"
+    }
    }
   },
   {
@@ -155,7 +309,30 @@
     "text": "College-hood of civil engineers",
     "enumeration": "5"
    },
-   "solution": "AMICE"
+   "solution": "AMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College-hood",
+      "at": 0,
+      "meaning": "a fur-lined head covering once worn by clergy and members of colleges"
+     },
+     {
+      "text": "civil engineers",
+      "at": 16,
+      "meaning": "initials once placed after the name by Associate Members of the Institution of Civil Engineers"
+     }
+    ],
+    "explanation": {
+     "surface": "Engineers who studied at university have their own academic dress.",
+     "walkthrough": "The second half is a set of professional initials, now obsolete, of the kind printed after a name.",
+     "definitionFit": "One is a furred head covering of clerics and scholars; the other is the old professional initials of an Associate Member of the Institution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "civil"
+    }
+   }
   },
   {
    "number": 6,
@@ -175,7 +352,41 @@
      }
     ]
    },
-   "solution": "HAIRNET"
+   "solution": "HAIRNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It holds the waves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 28,
+       "note": "turning suggests things being moved about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at Rhine",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrier keeps the water back at a bend in a German river.",
+     "walkthrough": "The river makes the waves look like water, but they are waves in someone's hairstyle.",
+     "definitionFit": "This mesh worn on the head keeps a wavy hairstyle in place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waves"
+    }
+   }
   },
   {
    "number": 7,
@@ -189,7 +400,41 @@
     "text": "What could be dirty room at 18",
     "enumeration": "9"
    },
-   "solution": "DORMITORY"
+   "solution": "DORMITORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What could be dirty room at 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What could be",
+       "at": 0,
+       "note": "what could be asks for something the letters might become once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dirty room",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A teenager's bedroom may well be a mess.",
+     "walkthrough": "'18' looks like an age, but it is the clue at 18 across, a boarding school. The whole clue describes the place where its pupils sleep.",
+     "definitionFit": "Boarding-school pupils sleep in one, and it could easily be untidy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "18"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +448,42 @@
     "text": "Two girls-one giving trouble to housemaid",
     "enumeration": "7"
    },
-   "solution": "PATELLA"
+   "solution": "PATELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one giving trouble to housemaid",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two girls",
+       "at": 0,
+       "gives": "PAT",
+       "note": "Pat is a girl's name, short for Patricia"
+      },
+      {
+       "words": "Two girls",
+       "at": 0,
+       "gives": "ELLA",
+       "note": "Ella is a girl's name, as in the singer Ella Fitzgerald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of girls share a house, and one of them makes life hard for the maid.",
+     "walkthrough": "The housemaid's complaint is 'housemaid's knee', a swelling brought on by long hours of kneeling to scrub floors.",
+     "definitionFit": "It is the kneecap, the spot that swells in the condition called housemaid's knee."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +497,35 @@
     "text": "Nice place for holidays",
     "enumeration": "7"
    },
-   "solution": "RIVIERA"
+   "solution": "RIVIERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice place for holidays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nice place for holidays",
+       "at": 0,
+       "note": "Nice is the French city as well as a word for pleasant, so this is the holiday coast on which that city stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody recommends a pleasant spot for a vacation.",
+     "walkthrough": "The capital at the start of the clue hides the fact that 'Nice' is a proper name, pronounced 'neece'.",
+     "definitionFit": "The French Mediterranean coast, a famous resort area, includes the city of Nice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nice"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +545,12 @@
      }
     ]
    },
-   "solution": "WINDOWBOX"
+   "solution": "WINDOWBOX",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Receptacle for light garden board'. 'Receptacle for light garden' fits (a light is a window), but 'board' has no job and looks like a stray or misread word, and there is no scan to check it.",
+    "clue": "Receptacle for light garden board",
+    "answer": "WINDOWBOX"
+   }
   },
   {
    "number": 11,
@@ -251,7 +564,41 @@
     "text": "POW camp has very little to give — it will take ages to grow",
     "enumeration": "10"
    },
-   "solution": "STALAGMITE"
+   "solution": "STALAGMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it will take ages to grow",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "POW camp",
+       "at": 0,
+       "gives": "STALAG",
+       "note": "a Stalag was a German camp for prisoners of war"
+      },
+      {
+       "words": "very little to give",
+       "at": 13,
+       "gives": "MITE",
+       "note": "a mite is a tiny contribution, like the widow's in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prison camp with almost no food to hand out tries to raise its own slow crop.",
+     "walkthrough": "'Grow' suggests a plant, but this grows from mineral drips on a cave floor.",
+     "definitionFit": "Dripping water builds this cave deposit up over thousands of years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grow"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +612,42 @@
     "text": "Combed wool of animal on its back",
     "enumeration": "4"
    },
-   "solution": "NOIL"
+   "solution": "NOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combed wool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on its back",
+       "at": 22,
+       "note": "something on its back has been turned over, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 15,
+       "gives": "LION",
+       "note": "a lion is a wild animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has groomed the fleece of a creature lying upside down.",
+     "walkthrough": "The word is a textile term: the short fibres taken out when wool is combed.",
+     "definitionFit": "It names the short pieces of fibre that combing separates from the long wool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Combed"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +661,43 @@
     "text": "Constable, painter and dry colonel, they say",
     "enumeration": "5"
    },
-   "solution": "COPRA"
+   "solution": "COPRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dry colonel, they say",
+      "at": 23,
+      "note": "said aloud, 'colonel' is 'kernel', so this is a dried nut kernel"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Constable",
+       "at": 0,
+       "gives": "COP",
+       "note": "a cop is an informal word for a police constable"
+      },
+      {
+       "words": "painter",
+       "at": 11,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The artist John Constable is in company with a humourless army officer.",
+     "walkthrough": "'Constable, painter' looks like John Constable, the English landscape artist, but the two words do separate jobs and the first is in the police.",
+     "definitionFit": "The dried kernel of the coconut, pressed for its oil, matches 'dry colonel' by ear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Constable"
+    }
+   }
   },
   {
    "number": 13,
@@ -290,10 +708,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "British Rail to grate on the car",
+    "text": "British Rail to grate on the ear",
     "enumeration": "9"
    },
-   "solution": "CORNCRAKE"
+   "solution": "CORNCRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British Rail to grate on the ear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "British Rail to grate on the ear",
+       "at": 0,
+       "note": "a rail is also a family of birds, and this one, found in Britain, is known for its harsh rasping call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old state railway makes an unpleasant screeching noise.",
+     "walkthrough": "British Rail was the state railway company, which hides the bird. This rail is famous for its grating cry from the hayfields.",
+     "definitionFit": "This bird of the rail family visits Britain and has a rasping, repeated call."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rail"
+    }
+   }
   },
   {
    "number": 14,
@@ -308,7 +754,41 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "DONATION"
+   "solution": "DONATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bequest of money",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Party",
+       "at": 0,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      },
+      {
+       "words": "race",
+       "at": 6,
+       "gives": "NATION",
+       "note": "a nation is a people, an old sense of race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Political rivals chase after a dead supporter's cash.",
+     "walkthrough": "'Party race' looks like an election contest; the party is a social one and the race is a people.",
+     "definitionFit": "Money left to a cause in a will is a gift to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 15,
@@ -322,7 +802,12 @@
     "text": "ID (surname) wrongly given for Alice: rugby highlights of",
     "enumeration": "9"
    },
-   "solution": "NURSEMAID"
+   "solution": "NURSEMAID",
+   "annotationWithheld": {
+    "why": "Clue as held: 'ID (surname) wrongly given for Alice: rugby highlights of'. The anagram of ID SURNAME is sound, but the stray words 'rugby highlights of' ran in from another column, and there is no scan to show the printed clue.",
+    "clue": "ID (surname) wrongly given for Alice: rugby highlights of",
+    "answer": "NURSEMAID"
+   }
   },
   {
    "number": 16,
@@ -333,10 +818,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rsc commercial wash-out: this time-table is out of date",
+    "text": "BR's commercial wash-out: this time-table is out of date",
     "enumeration": "8"
    },
-   "solution": "BRADSHAW"
+   "solution": "BRADSHAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this time-table is out of date",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "BR's",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR stands for British Rail, the former state railway"
+      },
+      {
+       "words": "commercial",
+       "at": 5,
+       "gives": "AD",
+       "note": "a commercial is an advertisement, or ad"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 21,
+         "note": "out can mean wrong or not in place, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wash",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The state railway's advertising has flopped, and its schedule is obsolete too.",
+     "walkthrough": "This was the standard British railway guide, first issued in 1839 and closed in 1961, which is why the clue calls it out of date.",
+     "definitionFit": "George the publisher's railway guide listed British train times until 1961."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commercial"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +885,36 @@
     "text": "Helping poor relations?",
     "enumeration": "7"
    },
-   "solution": "DETENTE"
+   "solution": "DETENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helping poor relations?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Helping poor relations?",
+       "at": 0,
+       "note": "the relations are those between countries, and poor means strained, so this is what improves them"
+      }
+     ]
+    },
+    "spelling": "DÉTENTE",
+    "explanation": {
+     "surface": "Someone is giving money to hard-up members of the family.",
+     "walkthrough": "The relations are diplomatic, not family. In the 1970s this was the word for the thaw between the United States and the Soviet Union.",
+     "definitionFit": "An easing of tension between hostile countries improves bad diplomatic relations."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relations"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +928,35 @@
     "text": "Brown study in it?",
     "enumeration": "5"
    },
-   "solution": "RUGBY"
+   "solution": "RUGBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown study in it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brown study in it?",
+       "at": 0,
+       "note": "a brown study is a gloomy reverie, but here Brown is Tom Brown, the schoolboy hero of Thomas Hughes's novel, at his lessons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a person is lost in gloomy thought.",
+     "walkthrough": "The capital B is hidden by its place at the start. The novel is 'Tom Brown's School Days', set at a famous English boarding school.",
+     "definitionFit": "The English public school is where Tom Brown was a pupil in Hughes's novel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brown"
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +970,35 @@
     "text": "Moses, when old, was framed",
     "enumeration": "7"
    },
-   "solution": "GRANDMA"
+   "solution": "GRANDMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moses, when old, was framed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moses, when old, was framed",
+       "at": 0,
+       "note": "this is not the prophet but an American folk artist surnamed Moses, who took up painting in her seventies and whose pictures were framed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The biblical prophet was falsely accused in his later years.",
+     "walkthrough": "Anna Mary Robertson Moses, the American folk painter, was known by a family nickname that suits her age.",
+     "definitionFit": "It is the nickname of the elderly American painter Moses, whose works hang in frames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "framed"
+    }
+   }
   },
   {
    "number": 20,
@@ -392,7 +1012,35 @@
     "text": "The last we'll see of Brer Rabbit",
     "enumeration": "4"
    },
-   "solution": "SCUT"
+   "solution": "SCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last we'll see of Brer Rabbit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last we'll see of Brer Rabbit",
+       "at": 0,
+       "note": "as a rabbit runs away, the last part of it in view is its short white tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hero of the Uncle Remus stories is leaving for good.",
+     "walkthrough": "'The last we'll see' sounds like a final farewell, but it is meant physically: which part of the animal vanishes last?",
+     "definitionFit": "It is the short tail of a rabbit, hare or deer, seen as the animal bolts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1054,34 @@
     "text": "Music-lover right at the front?",
     "enumeration": "10"
    },
-   "solution": "PROMENADER"
+   "solution": "PROMENADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music-lover right at the front?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Music-lover right at the front?",
+       "at": 0,
+       "note": "at the BBC Proms, London's summer concerts, the fans with standing tickets fill the floor just before the orchestra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen concert-goer has bagged the best seat in the hall.",
+     "walkthrough": "The Proms are a British summer season of concerts at the Royal Albert Hall. The people nearest the stage have no seats at all.",
+     "definitionFit": "Those who buy standing places at the Proms are the audience closest to the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 21,
@@ -420,7 +1095,49 @@
     "text": "Paying guest takes in Reagan-what's the point?",
     "enumeration": "5"
    },
-   "solution": "PRONG"
+   "solution": "PRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's the point?",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 13,
+       "note": "to take something in is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paying guest",
+       "at": 0,
+       "gives": "PG",
+       "note": "PG is the abbreviation for paying guest, a polite term for a lodger"
+      },
+      {
+       "words": "Reagan",
+       "at": 22,
+       "gives": "RON",
+       "note": "Ron is short for Ronald, the first name of US President Reagan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lodger fools the American president, and nobody can see why.",
+     "walkthrough": "'What's the point?' sounds like a weary complaint, but it asks for an actual point, such as one on a fork.",
+     "definitionFit": "Each tine of a fork is a sharp projection, so it is literally a point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 22,
@@ -434,7 +1151,45 @@
     "text": "Betting-prices at race-meetings short of time",
     "enumeration": "5"
    },
-   "solution": "EVENS"
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Betting-prices",
+      "at": 0,
+      "note": "the plural is loose: the answer is a single price, though it ends in S"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short of",
+       "at": 32,
+       "note": "short of means lacking, so something has to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "race-meetings",
+       "at": 18,
+       "gives": "EVENTS",
+       "note": "race meetings are sporting events"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The odds are offered at the racecourse just before the off.",
+     "definitionFit": "It is the price at which a winning bet earns exactly the amount staked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 23,
@@ -445,10 +1200,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "Twitmore in Somerset",
+    "text": "Twit more in Somerset",
     "enumeration": "7"
    },
-   "solution": "TAUNTON"
+   "solution": "TAUNTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Somerset",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TAUNT ON",
+     "parts": [
+      {
+       "words": "Twit more",
+       "at": 0,
+       "note": "to twit is to tease or jeer at someone, and 'more' says to keep doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The number of fools in an English county is rising.",
+     "walkthrough": "'Twit' looks like a noun, a fool, but it is the older verb meaning to tease. Somerset is a county in south-west England.",
+     "definitionFit": "The county town of Somerset is a place to be found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Twit"
+    }
+   }
   },
   {
    "number": 24,
@@ -468,7 +1252,31 @@
      }
     ]
    },
-   "solution": "HARDSET"
+   "solution": "HARDSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some vigorous tennis?",
+      "at": 0,
+      "meaning": "a group of games in a match, fought with great effort"
+     },
+     {
+      "text": "Surrounded by difficulties!",
+      "at": 22,
+      "meaning": "beset by troubles on every side"
+     }
+    ],
+    "explanation": {
+     "surface": "An energetic match on court is beset by problems.",
+     "walkthrough": "The question mark goes with the literal reading, part of a strenuous match; the second half is the ordinary dictionary sense.",
+     "definitionFit": "A strenuous part of a match fits the first half, and being beset by troubles is the idiom in the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tennis"
+    }
+   }
   },
   {
    "number": 25,
@@ -482,7 +1290,68 @@
     "text": "Green damaged at Turnberry's last? Try drive",
     "enumeration": "6"
    },
-   "solution": "ENERGY"
+   "solution": "ENERGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drive",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "at places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 6,
+         "note": "something damaged is no longer in its proper form, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Green",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 29,
+         "note": "last picks out the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Turnberry's",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The putting surface on a golf course's final hole is ruined, so a golfer reaches for the big club.",
+     "walkthrough": "Turnberry is a Scottish golf course, so 'green' and 'drive' both look like golf. 'Drive' here is a personal quality, not a stroke.",
+     "definitionFit": "A person with drive has plenty of vigour and get-up-and-go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
+   }
   },
   {
    "number": 26,
@@ -496,7 +1365,41 @@
     "text": "These days, service is for the public susceptible to advertising",
     "enumeration": "6"
    },
-   "solution": "ADMASS"
+   "solution": "ADMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the public susceptible to advertising",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "These days",
+       "at": 0,
+       "gives": "AD",
+       "note": "AD, Anno Domini, labels the years of the present era"
+      },
+      {
+       "words": "service",
+       "at": 12,
+       "gives": "MASS",
+       "note": "a Mass is a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Modern customer care is aimed at people who fall for commercials.",
+     "walkthrough": "The word was coined by the writer J. B. Priestley in the 1950s for a society ruled by commercials and consumer goods.",
+     "definitionFit": "It is Priestley's term for the section of society easily swayed by commercials."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   }
  ]
 }

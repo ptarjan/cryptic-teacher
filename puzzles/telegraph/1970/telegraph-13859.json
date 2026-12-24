@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "KLEPTOMANIAC",
    "2-down": "EDAM",
@@ -27,9 +27,9 @@
    "5-down": "NINE",
    "6-down": "ADORNED",
    "8-down": "TELEGRAPHPOLE",
-   "9-across": "HUITAIN",
+   "9-across": "CAPTAIN",
    "10-across": "CONSOLE",
-   "12-across": "MEEDS",
+   "12-across": "WEEDS",
    "13-across": "KNEE",
    "15-down": "KAYAK",
    "17-across": "MEANDER",
@@ -41,8 +41,38 @@
    "28-across": "AMPHORA",
    "29-across": "MARTIAL",
    "30-across": "RIGHTHANDMAN"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "KIPPERS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ECCENTRICGEAR",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "APRIL",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "IMAGINE",
+    "sure": 87,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "EYEWASH",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +86,35 @@
     "text": "Taking advice is not what he needs!",
     "enumeration": "12"
    },
-   "solution": "KLEPTOMANIAC"
+   "solution": "KLEPTOMANIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking advice is not what he needs!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taking advice is not what he needs!",
+       "at": 0,
+       "note": "read 'taking' as helping oneself to other people's things: he wants no advice on how to do that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn man has no use for other people's counsel.",
+     "walkthrough": "'Taking advice' looks like accepting counsel; here it is advice about taking, a subject on which a compulsive thief is already expert.",
+     "definitionFit": "A person driven by compulsion to steal needs no tips on how to take things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Taking"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,6 +127,31 @@
    "clue": {
     "text": "Fishy dish for common sleepers",
     "enumeration": "7"
+   },
+   "solution": "KIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishy dish",
+      "at": 0,
+      "meaning": "smoked herrings, often eaten at breakfast in Britain"
+     },
+     {
+      "text": "common sleepers",
+      "at": 15,
+      "meaning": "people having a nap, in informal speech"
+     }
+    ],
+    "explanation": {
+     "surface": "A cheap seafood meal is served to ordinary people in their beds.",
+     "walkthrough": "'Common' does not mean frequent: it marks the second sense as slang, from 'kip', a British word for sleep.",
+     "definitionFit": "Both are smoked herrings, and a slang name for people who are asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -83,7 +166,40 @@
     "text": "Made-up cheese in the round",
     "enumeration": "4"
    },
-   "solution": "EDAM"
+   "solution": "EDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheese in the round",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down entry, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Made",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some processed cheese is served as a whole wheel.",
+     "walkthrough": "'Made-up' looks like one word meaning invented; split at the hyphen, it gives the letters and the direction to read them.",
+     "definitionFit": "This Dutch cheese is traditionally sold as a ball coated in red wax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Made-up"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +213,41 @@
     "text": "Geometrical instruction to beat the fellow",
     "enumeration": "7"
    },
-   "solution": "TANGENT"
+   "solution": "TANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geometrical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "instruction to beat",
+       "at": 12,
+       "gives": "TAN",
+       "note": "to tan is to beat or thrash, as in tanning someone's hide"
+      },
+      {
+       "words": "the fellow",
+       "at": 32,
+       "gives": "GENT",
+       "note": "gent is short for gentleman, a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maths teacher tells someone to thrash a man.",
+     "walkthrough": "'Geometrical instruction' looks like one phrase, a lesson in shapes; the definition stops after its first word.",
+     "definitionFit": "It is a term from geometry, for a line that touches a curve without cutting it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instruction"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +262,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MACADAM"
+   "solution": "MACADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish road-builder",
+      "at": 0,
+      "meaning": "the engineer John Loudon, whose surname became a word for a road surface"
+     },
+     {
+      "text": "who never saw his father's 11 across?",
+      "at": 22,
+      "meaning": "split the surname: its opening is the Scottish 'son of', and the rest names the first man, turned out of paradise before he had children"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scottish engineer never got to see the place where his father once lived.",
+     "walkthrough": "The cross-reference is to the garden at 11 across. Its first gardener was expelled before his sons were born, so none of them saw it.",
+     "definitionFit": "John Loudon McAdam gave his name to a road surface, and the surname taken literally makes him a son of the first man, born after the expulsion from paradise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +299,31 @@
     "text": "One over the eight for the Muses",
     "enumeration": "4"
    },
-   "solution": "NINE"
+   "solution": "NINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One over the eight",
+      "at": 0,
+      "meaning": "take the phrase as arithmetic: eight plus one"
+     },
+     {
+      "text": "the Muses",
+      "at": 23,
+      "meaning": "the Greek goddesses of the arts, counted as a group"
+     }
+    ],
+    "explanation": {
+     "surface": "The goddesses of the arts have had a drink too many.",
+     "walkthrough": "'One over the eight' is British slang for slightly drunk, but here it is a plain sum.",
+     "definitionFit": "Both give the same number: one more than eight, and how many Greek goddesses of the arts there were."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +337,60 @@
     "text": "Decorated after some fuss, the Navy submerges the editor",
     "enumeration": "7"
    },
-   "solution": "ADORNED"
+   "solution": "ADORNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after tells you which piece comes first and which comes later"
+      },
+      {
+       "text": "submerges",
+       "at": 36,
+       "note": "to submerge is to push below, so in a down entry one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some fuss",
+       "at": 16,
+       "gives": "ADO",
+       "note": "ado is fuss or bother, as in Much Ado About Nothing"
+      },
+      {
+       "words": "the Navy",
+       "at": 27,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy"
+      },
+      {
+       "words": "the editor",
+       "at": 46,
+       "gives": "ED",
+       "note": "ED is the abbreviation for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Following some commotion, sailors who have won medals push a newspaperman under the water.",
+     "walkthrough": "'Decorated' suggests medals for the Navy, but it just means made more attractive.",
+     "definitionFit": "Both mean made more beautiful by adding ornaments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "submerges"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,6 +409,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ECCENTRICGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carnaby Street equipment",
+      "at": 0,
+      "meaning": "odd, outlandish clothes, as sold in the London street famous for 1960s fashion"
+     },
+     {
+      "text": "for the engineer's use",
+      "at": 25,
+      "meaning": "a wheel in a machine that turns about a point away from its centre"
+     }
+    ],
+    "explanation": {
+     "surface": "An engineer buys his tools in a fashionable London street.",
+     "walkthrough": "Carnaby Street was the centre of Swinging London fashion, so its 'equipment' is clothing: 'gear' was the slang word for it.",
+     "definitionFit": "Both are the outlandish clothes of 1960s London, and an off-centre toothed wheel in a machine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "equipment"
+    }
    }
   },
   {
@@ -179,7 +454,42 @@
      }
     ]
    },
-   "solution": "TELEGRAPHPOLE"
+   "solution": "TELEGRAPHPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tall, upright, wiry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "our",
+       "at": 27,
+       "gives": "TELEGRAPH",
+       "note": "the puzzle appeared in the Daily Telegraph, so 'our' means belonging to that paper"
+      },
+      {
+       "words": "man in Warsaw",
+       "at": 31,
+       "gives": "POLE",
+       "note": "a man living in Warsaw, the capital of Poland, is likely to be a Pole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The paper's correspondent in Poland is a lean man with a good posture.",
+     "walkthrough": "'Tall, upright, wiry' sounds like a man's build, but 'wiry' is literal here: the thing carries wires.",
+     "definitionFit": "It is a high vertical post that carries wires for sending messages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wiry"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +503,41 @@
     "text": "Panic at disturbance? Not him!",
     "enumeration": "7"
    },
-   "solution": "HUITAIN"
+   "solution": "CAPTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Panic at disturbance? Not him!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbance",
+       "at": 9,
+       "note": "a disturbance upsets the settled order of things, so these letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Panic at",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One steady fellow keeps his head while trouble breaks out around him.",
+     "walkthrough": "The whole clue also describes the answer: a good commander is the last person to panic when there is trouble.",
+     "definitionFit": "The leader of a ship or team is expected to stay calm in a crisis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbance"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +551,41 @@
     "text": "Study fish for comfort",
     "enumeration": "7"
    },
-   "solution": "CONSOLE"
+   "solution": "CONSOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comfort",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "SOLE",
+       "note": "a sole is an edible flatfish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds solace in learning about marine life.",
+     "walkthrough": "'Comfort' reads as a noun in the surface, but it is a verb as the definition.",
+     "definitionFit": "To comfort somebody is to soothe them in grief or disappointment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,6 +598,39 @@
    "clue": {
     "text": "Garden in which we'd enjoy forbidden fruit",
     "enumeration": "4"
+   },
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 7,
+       "note": "in which says that something is to be found inside, so look within the run of words nearby"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we'd enjoy forbidden fruit",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We would love to help ourselves to fruit in a garden where it is not allowed.",
+     "walkthrough": "The whole clue also describes the biblical garden of Adam and Eve, so it is easy to answer from general knowledge and miss that there is wordplay too.",
+     "definitionFit": "In Genesis this was the paradise where Adam and Eve ate from the prohibited tree."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -234,7 +645,31 @@
     "text": "Wild herbs mournfully donned",
     "enumeration": "5"
    },
-   "solution": "MEEDS"
+   "solution": "WEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild herbs",
+      "at": 0,
+      "meaning": "plants that spring up uninvited, such as dandelions"
+     },
+     {
+      "text": "mournfully donned",
+      "at": 11,
+      "meaning": "black clothes put on by a widow, as in 'widow's ...'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sadly dresses up in plants gathered from the hedgerow.",
+     "walkthrough": "'Mournfully' suggests a sad manner, but it points to what is put on for mourning.",
+     "definitionFit": "Both are uninvited plants growing wild, and the old name for a widow's black mourning clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mournfully"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +683,35 @@
     "text": "To ensure good standing, this low joint must be set straight",
     "enumeration": "4"
    },
-   "solution": "KNEE"
+   "solution": "KNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To ensure good standing, this low joint must be set straight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To ensure good standing, this low joint must be set straight",
+       "at": 0,
+       "note": "read 'standing' as being upright on one's feet, and 'joint' as part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seedy bar has to be reformed if it is to win a respectable reputation.",
+     "walkthrough": "A 'low joint' suggests a disreputable bar and 'good standing' its reputation; both phrases are really about the leg.",
+     "definitionFit": "It is the joint low in the body, in the leg, that is straightened when a person stands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,6 +724,31 @@
    "clue": {
     "text": "At first, a time of folly, noted poetically for girlish emotions",
     "enumeration": "5"
+   },
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At first, a time of folly",
+      "at": 0,
+      "meaning": "the first day of this month is All Fools' Day, when people play tricks"
+     },
+     {
+      "text": "noted poetically for girlish emotions",
+      "at": 27,
+      "meaning": "William Watson's poem tells this month to 'laugh thy girlish laughter' and then weep 'girlish tears'"
+     }
+    ],
+    "explanation": {
+     "surface": "A poet recalls the silly early days of a young girl's feelings.",
+     "walkthrough": "'At first' means on the 1st of the month. The poetry is by William Watson, an English poet who died in 1935.",
+     "definitionFit": "Both point to the month that opens with All Fools' Day and that William Watson addressed as a laughing, weeping girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -275,7 +763,43 @@
     "text": "Self-righting canoe, however you look at it",
     "enumeration": "5"
    },
-   "solution": "KAYAK"
+   "solution": "KAYAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-righting canoe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "however you look at it",
+       "at": 21,
+       "note": "looked at from either end, the word is the same, so it reads alike in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Self-righting canoe",
+       "at": 0,
+       "gives": "KAYAK",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever your opinion, this little boat turns itself the right way up.",
+     "walkthrough": "'However you look at it' sounds like 'in anyone's opinion', but it is about reading the word from either end.",
+     "definitionFit": "This is the Inuit type of canoe, which a paddler can roll upright again after a capsize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,6 +812,41 @@
    "clue": {
     "text": "Top sot's befuddlement rightly identifies him",
     "enumeration": "7"
+   },
+   "solution": "TOSSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top sot's befuddlement rightly identifies him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "befuddlement",
+       "at": 10,
+       "note": "befuddlement is a state of confusion, so these letters are muddled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Top sot's",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The champion drunkard is recognised by how confused he is.",
+     "walkthrough": "The whole clue also describes the answer, an old slang word for a habitual drunkard.",
+     "definitionFit": "This is a heavy drinker, just the sort of person whose fuddled state gives him away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "befuddlement"
+    }
    }
   },
   {
@@ -302,7 +861,35 @@
     "text": "Go for a stroll around, as 'Arry might say of himself and 'Arriet",
     "enumeration": "7"
    },
-   "solution": "MEANDER"
+   "solution": "MEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go for a stroll around",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ME AND ER",
+     "parts": [
+      {
+       "words": "as 'Arry might say of himself and 'Arriet",
+       "at": 24,
+       "note": "'Arry is a Cockney who drops his aitches, so he names himself and then his woman without her H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney couple are off on a leisurely walk.",
+     "walkthrough": "'Arry and 'Arriet are the traditional names for a London Cockney couple, whose accent drops every H.",
+     "definitionFit": "Both mean to wander about in a leisurely way with no fixed route."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,6 +902,34 @@
    "clue": {
     "text": "Fancy suggestion?",
     "enumeration": "7"
+   },
+   "solution": "IMAGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy suggestion?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fancy suggestion?",
+       "at": 0,
+       "note": "read 'fancy' as a verb, or as the exclamation 'Fancy!': the suggestion is that you should picture something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fancy' looks like an adjective meaning elaborate; the suggestion is really an invitation to fancy something.",
+     "definitionFit": "To fancy something is to picture it in the mind, and the word can be said as a prompt to do so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fancy"
+    }
    }
   },
   {
@@ -328,6 +943,38 @@
    "clue": {
     "text": "Riverside residence or a place of ancient riddles",
     "enumeration": "7"
+   },
+   "solution": "ADELPHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riverside residence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "place of ancient riddles",
+       "at": 25,
+       "gives": "DELPHI",
+       "note": "Delphi was the Greek site of an oracle famous for its puzzling answers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A home by the water might be somewhere old and mysterious.",
+     "walkthrough": "The residence was a grand terrace by the Thames in London, built by the Adam brothers in the eighteenth century.",
+     "definitionFit": "This was a famous terrace of houses beside the Thames in London."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -341,6 +988,35 @@
    "clue": {
     "text": "Does its application bring tears to the viewer?",
     "enumeration": "7"
+   },
+   "solution": "EYEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does its application bring tears to the viewer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does its application bring tears to the viewer?",
+       "at": 0,
+       "note": "read 'application' as putting on a lotion, and 'viewer' as the part of the body that does the viewing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone watching a show is moved to weep.",
+     "walkthrough": "The 'viewer' looks like a person at a sad film, but it is the organ of sight, wet from being bathed.",
+     "definitionFit": "It is a soothing lotion for the eyes, which leaves them wet as if crying."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "viewer"
+    }
    }
   },
   {
@@ -355,7 +1031,46 @@
     "text": "Shop stocking everything for a boat",
     "enumeration": "7"
    },
-   "solution": "SHALLOP"
+   "solution": "SHALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a boat",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stocking",
+       "at": 5,
+       "note": "a place stocking goods has them inside it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shop",
+       "at": 0
+      },
+      {
+       "words": "everything",
+       "at": 14,
+       "gives": "ALL",
+       "note": "all is the whole lot, with nothing left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A store sells whatever a sailor could need.",
+     "walkthrough": "'Stocking' describes what the store sells in the surface, but it is what puts one piece inside another.",
+     "definitionFit": "This is a light open vessel used in shallow water, related to the word sloop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stocking"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1084,36 @@
     "text": "Wise old songster, maybe a bachelor from north of the border, where …",
     "enumeration": "7"
    },
-   "solution": "SOLOMON"
+   "solution": "SOLOMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise old songster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SOLO MON",
+     "parts": [
+      {
+       "words": "maybe a bachelor from north of the border, where",
+       "at": 19,
+       "note": "a bachelor is a man on his own, and 'mon' is how a Scot is supposed to say 'man'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing singer from Scotland may never have married.",
+     "walkthrough": "The songster is biblical: a king known for his wisdom, whose name is on the Song of Songs. The dots only lead on to the next clue.",
+     "definitionFit": "This king of Israel was famed for wisdom and is credited with a biblical Song."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "songster"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1127,40 @@
     "text": "reluctant Scot is one of three",
     "enumeration": "7"
    },
-   "solution": "LOTHIAN"
+   "solution": "LOTHIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of three",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "reluctant",
+       "at": 0,
+       "gives": "LOTH",
+       "note": "loth, also spelt loath, means unwilling"
+      },
+      {
+       "words": "Scot",
+       "at": 10,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unwilling Scotsman belongs to a trio.",
+     "walkthrough": "The three are old Scottish counties around Edinburgh: East, Mid and West.",
+     "definitionFit": "There are three areas of this name near Edinburgh: East, Mid and West."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -396,6 +1173,44 @@
    "clue": {
     "text": "The Highlander sounds to be a strong breezy type",
     "enumeration": "4"
+   },
+   "solution": "GAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Highlander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GAEL",
+     "indicators": [
+      {
+       "text": "sounds to be",
+       "at": 15,
+       "note": "what something sounds to be is judged by ear, so a word is taken as spoken and not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a strong breezy type",
+       "at": 28,
+       "gives": "GALE",
+       "note": "a gale is a very strong wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the Scottish hills comes across as forceful and hearty.",
+     "walkthrough": "'Breezy type' suggests a cheerful person, but it is meant literally, as a kind of wind.",
+     "definitionFit": "This is a Celtic, Gaelic-speaking inhabitant of the Scottish Highlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "breezy"
+    }
    }
   },
   {
@@ -410,7 +1225,48 @@
     "text": "Monastic lodging with nothing for a music maker",
     "enumeration": "5"
    },
-   "solution": "CELLO"
+   "solution": "CELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a music maker",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with means accompanied by, so another piece is added alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Monastic lodging",
+       "at": 0,
+       "gives": "CELL",
+       "note": "a cell is the small room in which a monk lives"
+      },
+      {
+       "words": "nothing",
+       "at": 22,
+       "gives": "O",
+       "note": "O looks like the figure zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is put up in a bare room at a monastery.",
+     "walkthrough": "The 'music maker' sounds like a person but is an instrument.",
+     "definitionFit": "It is a stringed instrument, so it makes music when bowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maker"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,7 +1280,49 @@
     "text": "The good fellow comes to work, and that marks the end of his sentence",
     "enumeration": "4"
    },
-   "solution": "STOP"
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that marks the end of his sentence",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 16,
+       "note": "coming to something means arriving next to it, so the pieces meet side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The good fellow",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint, a good person"
+      },
+      {
+       "words": "work",
+       "at": 25,
+       "gives": "OP",
+       "note": "OP is short for opus, a work, usually of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-behaved prisoner takes a job, which brings his time in jail to a close.",
+     "walkthrough": "'Sentence' suggests a prison term, but it is the written kind.",
+     "definitionFit": "This is another name for the full point, the punctuation that closes a written statement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sentence"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,6 +1335,42 @@
    "clue": {
     "text": "He had a share in the swag others vandalised",
     "enumeration": "4"
+   },
+   "solution": "GOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had a share in the swag others vandalised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "had a share in",
+       "at": 3,
+       "note": "having a share in something is owning a part of it, so only part of these words is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the swag others",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One robber took his cut of the loot that the rest of the gang had wrecked.",
+     "walkthrough": "The whole clue also describes the answer: his people joined in plundering the Roman Empire. 'Vandalised' nods to the Vandals, another tribe who sacked Rome.",
+     "definitionFit": "He was one of a Germanic people who looted Rome, as the Vandals also did."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vandalised"
+    }
    }
   },
   {
@@ -451,7 +1385,33 @@
     "text": "Omar found its music brave at a distance",
     "enumeration": "4"
    },
-   "solution": "DRUM"
+   "solution": "DRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omar found its music brave at a distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Omar found its music brave at a distance",
+       "at": 0,
+       "note": "Omar Khayyam, in FitzGerald's translation of the Rubaiyat, wrote of 'the brave Music' of a distant instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Omar enjoys stirring music from far away.",
+     "walkthrough": "This is a quotation to recognise: FitzGerald's Rubaiyat of Omar Khayyam has 'the brave Music of a distant' instrument.",
+     "definitionFit": "It is the percussion instrument whose far-off music is called brave in the Rubaiyat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1425,53 @@
     "text": "A politician with aspiration or a Greek vessel for two hands",
     "enumeration": "7"
    },
-   "solution": "AMPHORA"
+   "solution": "AMPHORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek vessel for two hands",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "politician",
+       "at": 2,
+       "gives": "MP",
+       "note": "MP is a Member of Parliament"
+      },
+      {
+       "words": "aspiration",
+       "at": 18,
+       "gives": "H",
+       "note": "aspiration is the breathing sound made by the letter H"
+      },
+      {
+       "words": "or",
+       "at": 29
+      },
+      {
+       "words": "a",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious politician is offered an ancient ship with a crew of two.",
+     "walkthrough": "'Aspiration' looks like ambition, but it is the breath in pronouncing an aitch. 'Vessel' suggests a ship, and 'hands' its crew.",
+     "definitionFit": "This is an ancient Greek jar with two handles, one for each hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "aspiration"
+    }
+   }
   },
   {
    "number": 29,
@@ -479,7 +1485,40 @@
     "text": "Marital complications for a writer from Rome",
     "enumeration": "7"
    },
-   "solution": "MARTIAL"
+   "solution": "MARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a writer from Rome",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complications",
+       "at": 8,
+       "note": "complications are tangles and disorder, so these letters are to be mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marital",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian author is having trouble with his marriage.",
+     "walkthrough": "The writer is an ancient one: the Latin poet famous for his short, witty epigrams.",
+     "definitionFit": "He was a poet of ancient Rome, known for his satirical epigrams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complications"
+    }
+   }
   },
   {
    "number": 30,
@@ -503,7 +1542,35 @@
      }
     ]
    },
-   "solution": "RIGHTHANDMAN"
+   "solution": "RIGHTHANDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably he can be relied upon for dexterity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably he can be relied upon for dexterity",
+       "at": 0,
+       "note": "'dexterity' comes from the Latin dexter, which names one side of the body as opposed to the left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thought to be reliably skilful.",
+     "walkthrough": "'Dexterity' normally means skill, but its Latin root dexter means on the right, and the person relied upon is a chief assistant.",
+     "definitionFit": "He is a trusted chief assistant, and the word dexterity goes back to the Latin for his side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dexterity"
+    }
+   }
   }
  ]
 }

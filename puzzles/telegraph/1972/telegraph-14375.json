@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-across": "BACKGAMMON",
+   "2-down": "CALLIPERS",
+   "4-down": "MISERLY",
+   "5-down": "OPENSEA",
+   "7-down": "LEAVE",
+   "10-across": "RULER",
+   "11-across": "SEEDPEARL",
+   "12-across": "FINEARTS",
+   "13-across": "THEME",
+   "15-across": "DIETARY",
+   "16-down": "AIRBORNE",
+   "17-across": "ALARMED",
+   "18-down": "MOUNTETNA",
+   "19-across": "NOSTRIL",
+   "20-down": "LATERAN",
+   "21-down": "MIRACLE",
+   "24-across": "TORRENTS",
+   "25-down": "EAGLE",
+   "26-down": "ONCE",
+   "27-across": "EXCENTRIC",
+   "28-across": "GETON",
+   "30-across": "INVETERATE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BIRD",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "GORGE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "CLUB",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TICKS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +82,41 @@
     "text": "Two varieties of bacon, and game",
     "enumeration": "10"
    },
-   "solution": "BACKGAMMON"
+   "solution": "BACKGAMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two varieties of bacon",
+       "at": 0,
+       "gives": "BACK",
+       "note": "one variety is the lean cut from the loin, the usual rasher in Britain"
+      },
+      {
+       "words": "Two varieties of bacon",
+       "at": 0,
+       "gives": "GAMMON",
+       "note": "the other variety is the cured hind leg of a pig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meat counter stocks two sorts of bacon beside some pheasant or venison.",
+     "walkthrough": "After bacon, 'game' looks like meat such as venison; here it is something played on a board.",
+     "definitionFit": "It is played by two people with dice and counters on a board of triangular points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +129,31 @@
    "clue": {
     "text": "Commonly a girl the unpopular performer gets",
     "enumeration": "4"
+   },
+   "solution": "BIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commonly a girl",
+      "at": 0,
+      "meaning": "a British slang word for a young woman"
+     },
+     {
+      "text": "the unpopular performer gets",
+      "at": 16,
+      "meaning": "in theatre slang, an act that is hissed or booed is given this"
+     }
+    ],
+    "explanation": {
+     "surface": "It is usually a young woman who ends up with the actor nobody likes.",
+     "walkthrough": "'Commonly' means in slang, not usually. To 'get the' this is British theatre slang for being booed, from hissing like geese.",
+     "definitionFit": "One sense is slang for a young woman, the other the hissing an audience gives a bad act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Commonly"
+    }
    }
   },
   {
@@ -54,10 +165,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "They measure everything in-eluded in adjusted prices",
+    "text": "They measure everything included in adjusted prices",
     "enumeration": "9"
    },
-   "solution": "CALLIPERS"
+   "solution": "CALLIPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 24,
+       "note": "included in means contained by, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "adjusted",
+         "at": 36,
+         "note": "adjusted means altered, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prices",
+         "at": 45
+        }
+       ]
+      },
+      {
+       "words": "everything",
+       "at": 13,
+       "gives": "ALL",
+       "note": "the whole lot, with nothing left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials take account of every item when working out the revised cost of goods.",
+     "definitionFit": "They are a hinged instrument with two legs, used to gauge the width of an object."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,6 +231,31 @@
    "clue": {
     "text": "Eat like a glutton, even though it is depressed area",
     "enumeration": "5"
+   },
+   "solution": "GORGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eat like a glutton",
+      "at": 0,
+      "meaning": "to stuff oneself greedily with food"
+     },
+     {
+      "text": "even though it is depressed area",
+      "at": 20,
+      "meaning": "a depressed area is taken literally as low ground, here a deep narrow valley"
+     }
+    ],
+    "explanation": {
+     "surface": "People stuff themselves with food although the district is poor and out of work.",
+     "walkthrough": "A 'depressed area' was the British term for a district of high unemployment; here the land itself is sunken.",
+     "definitionFit": "One sense is to eat greedily, the other a steep-sided valley, land that is literally sunken."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depressed"
+    }
    }
   },
   {
@@ -84,7 +270,48 @@
     "text": "Mean the unqualified in great distress?",
     "enumeration": "7"
    },
-   "solution": "MISERLY"
+   "solution": "MISERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great distress",
+       "at": 24,
+       "gives": "MISERY",
+       "note": "a state of deep unhappiness"
+      },
+      {
+       "words": "the unqualified",
+       "at": 5,
+       "gives": "L",
+       "note": "L is the letter on the plates of a British learner driver, who has not yet passed the test"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Are people without diplomas the ones who are suffering badly?",
+     "walkthrough": "'Mean' looks like a verb asking what is intended, but it is an adjective about money.",
+     "definitionFit": "Both describe a person who hates to spend or give away money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +331,31 @@
      }
     ]
    },
-   "solution": "OPENSEA"
+   "solution": "OPENSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ocean",
+      "at": 0,
+      "meaning": "the wide expanse of water far from land"
+     },
+     {
+      "text": "commanded by Moses",
+      "at": 6,
+      "meaning": "what Moses might have said to the waters when he wanted them to part for the Israelites"
+     }
+    ],
+    "explanation": {
+     "surface": "The prophet Moses is in charge of a great stretch of water.",
+     "walkthrough": "In the Bible Moses parts the waters so that the Israelites can escape from Egypt; the second half imagines the order he gave.",
+     "definitionFit": "One sense is the main expanse of water away from land, the other an order for the waves to part."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "commanded"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,6 +368,35 @@
    "clue": {
     "text": "A striking suit?",
     "enumeration": "4"
+   },
+   "solution": "CLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A striking suit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A striking suit?",
+       "at": 0,
+       "note": "one of the four card suits is also the name of a heavy stick for hitting people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has turned up in a very eye-catching outfit.",
+     "walkthrough": "'Striking' suggests handsome tailoring, but it means hitting, and the suit is one in a pack of cards.",
+     "definitionFit": "It is both a playing card of one of the black suits and a heavy stick used as a weapon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
    }
   },
   {
@@ -131,7 +411,30 @@
     "text": "Permission to go",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permission",
+      "at": 0,
+      "meaning": "formal consent, as when a soldier is allowed time off"
+     },
+     {
+      "text": "to go",
+      "at": 11,
+      "meaning": "to depart from a place"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has been told they may be excused.",
+     "walkthrough": "The clue reads as a single phrase; cut it after the first word and each part gives the same word.",
+     "definitionFit": "One sense is formal consent, the other is to depart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,6 +447,49 @@
    "clue": {
     "text": "With less capital cover on verve? Rubbish!",
     "enumeration": "10"
+   },
+   "solution": "BALDERDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in a down answer, one thing on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "With less capital cover",
+       "at": 0,
+       "gives": "BALDER",
+       "note": "capital means of the head, so this is having less hair"
+      },
+      {
+       "words": "verve",
+       "at": 27,
+       "gives": "DASH",
+       "note": "lively style or vigour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor with too little money behind the venture is told that enthusiasm alone will not do.",
+     "walkthrough": "'Capital cover' sounds like finance or insurance, but the capital is the head and its cover is hair.",
+     "definitionFit": "Both are exclamations at something that is nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -163,6 +509,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPOTCASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no credit",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To discover",
+       "at": 0,
+       "gives": "SPOT",
+       "note": "to notice or catch sight of something"
+      },
+      {
+       "words": "money",
+       "at": 12,
+       "gives": "CASH",
+       "note": "coins and banknotes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Finding a hoard of money does not bring a person any honour.",
+     "walkthrough": "'No credit' reads as no honour; it is the shopkeeper's kind of credit, paying later.",
+     "definitionFit": "It is money paid at once on delivery, so the buyer is allowed no time to pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
    }
   },
   {
@@ -177,7 +558,29 @@
     "text": "Drawing equipment for a sovereign",
     "enumeration": "5"
    },
-   "solution": "RULER"
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawing equipment",
+      "at": 0,
+      "meaning": "a straight edge marked in inches or centimetres, for making lines"
+     },
+     {
+      "text": "a sovereign",
+      "at": 22,
+      "meaning": "a monarch, who governs a country"
+     }
+    ],
+    "explanation": {
+     "surface": "A king or queen is being supplied with pencils and paper.",
+     "definitionFit": "One sense is the straight edge used by a draughtsman, the other a king or queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +600,35 @@
      }
     ]
    },
-   "solution": "SEEDPEARL"
+   "solution": "SEEDPEARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gem which should perhaps be planted on someone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The gem which should perhaps be planted on someone",
+       "at": 0,
+       "note": "the first part of this gem's name is something a gardener sows, which is why it might be planted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook wonders whether to slip a stolen jewel into another person's pocket.",
+     "walkthrough": "'Planted on someone' suggests framing a suspect; the planting is really the gardener's kind, a play on the first half of the gem's name.",
+     "definitionFit": "It is a very small gem from an oyster, named for its likeness to a grain that a gardener sows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "planted"
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +648,40 @@
      }
     ]
    },
-   "solution": "FINEARTS"
+   "solution": "FINEARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cultural pursuits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "penalise",
+       "at": 18,
+       "gives": "FINE",
+       "note": "to penalise someone can be to make them pay a sum of money"
+      },
+      {
+       "words": "skills",
+       "at": 27,
+       "gives": "ARTS",
+       "note": "skills are crafts or abilities, as in the skills of a cook or a diplomat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going to galleries and concerts does harm to a person's practical abilities.",
+     "definitionFit": "Painting, sculpture and music are pursuits followed for their beauty and so counted as culture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penalise"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +695,40 @@
     "text": "The main idea is the first singular object",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main idea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 17,
+       "gives": "THE"
+      },
+      {
+       "words": "first singular object",
+       "at": 21,
+       "gives": "ME",
+       "note": "in grammar, the first person singular pronoun used as the object of a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What matters most is the earliest single item in a collection.",
+     "walkthrough": "'First singular object' sounds like an item in a row; it is grammar, with 'person' left out after 'first'.",
+     "definitionFit": "It is the subject that runs through a talk or a piece of writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,6 +747,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ODDNUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which cannot be wholly halved",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strange",
+       "at": 0,
+       "gives": "ODD",
+       "note": "peculiar or out of the ordinary"
+      },
+      {
+       "words": "biblical book",
+       "at": 8,
+       "gives": "NUMBERS",
+       "note": "the fourth book of the Old Testament, which records a census of the Israelites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar volume of scripture refuses to be split down the middle.",
+     "walkthrough": "The definition seems to be about cutting a book in two; it is arithmetic, and 'wholly' means into whole numbers.",
+     "definitionFit": "Dividing three, five or seven by two always leaves a fraction, not a whole result."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "wholly"
+    }
    }
   },
   {
@@ -264,7 +796,48 @@
     "text": "Dated book and French in content, dealing with intake",
     "enumeration": "7"
    },
-   "solution": "DIETARY"
+   "solution": "DIETARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dealing with intake",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in content",
+       "at": 22,
+       "note": "content is what something holds, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dated book",
+       "at": 0,
+       "gives": "DIARY",
+       "note": "a book with a dated space for each day's entries"
+      },
+      {
+       "words": "and French",
+       "at": 11,
+       "gives": "ET",
+       "note": "the French word for 'and' is 'et'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned volume with French subject matter discusses the admission of new recruits.",
+     "walkthrough": "'Dated' looks like old-fashioned, but the book simply has dates printed in it. The 'intake' is food.",
+     "definitionFit": "The intake meant is food and drink, so the adjective describes what a person eats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dated"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +851,39 @@
     "text": "Somehow bear iron aloft",
     "enumeration": "8"
    },
-   "solution": "AIRBORNE"
+   "solution": "AIRBORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aloft",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Somehow",
+       "at": 0,
+       "note": "somehow means in one way or another, so the letters are arranged in some other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bear iron",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By some means a heavy metal load must be carried up high.",
+     "definitionFit": "Both describe something up in the air, such as a plane after take-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +897,40 @@
     "text": "Frightened by famous American gangster fully equipped",
     "enumeration": "7"
    },
-   "solution": "ALARMED"
+   "solution": "ALARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "famous American gangster",
+       "at": 14,
+       "gives": "AL",
+       "note": "Al Capone, the Chicago gangster of the 1920s, is known by his first name"
+      },
+      {
+       "words": "fully equipped",
+       "at": 39,
+       "gives": "ARMED",
+       "note": "equipped with weapons, as a soldier or a gunman is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notorious mobster carrying all his weapons has scared somebody.",
+     "definitionFit": "Both words describe someone who has been given a sudden scare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "equipped"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +950,61 @@
      }
     ]
    },
-   "solution": "MOUNTETNA"
+   "solution": "MOUNTETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may blow its top",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after places one piece later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "28 across",
+       "at": 22,
+       "gives": "MOUNT",
+       "note": "the answer at 28 across can mean to climb on to a horse or a bicycle"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Raise",
+         "at": 0,
+         "note": "to raise is to lift, so in a down answer the piece is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the stake",
+         "at": 6,
+         "gives": "ANTE",
+         "note": "the money a poker player puts in before the cards are dealt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put up the bet once another clue is solved, and something may lose its temper.",
+     "walkthrough": "'Blow its top' suggests a burst of anger, but this top is a real summit, in Sicily.",
+     "definitionFit": "It is the active volcano in Sicily, which can erupt from its summit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +1018,35 @@
     "text": "A breathing space",
     "enumeration": "7"
    },
-   "solution": "NOSTRIL"
+   "solution": "NOSTRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A breathing space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A breathing space",
+       "at": 0,
+       "note": "taken literally, this is an opening in the body through which air passes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is given a short rest before carrying on.",
+     "walkthrough": "The phrase normally means a pause for rest; take it literally, as a gap that air goes through.",
+     "definitionFit": "It is one of the two openings in the nose through which air is drawn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "space"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +1060,40 @@
     "text": "More recently an oecumenical treaty of 1929",
     "enumeration": "7"
    },
-   "solution": "LATERAN"
+   "solution": "LATERAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oecumenical treaty of 1929",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "More recently",
+       "at": 0,
+       "gives": "LATER",
+       "note": "at a time nearer to now"
+      },
+      {
+       "words": "an",
+       "at": 14,
+       "gives": "AN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In newer times the churches signed an agreement with one another in 1929.",
+     "walkthrough": "The 1929 treaty between Italy and the Pope set up Vatican City as an independent state; it takes its name from a palace in Rome.",
+     "definitionFit": "It is the name of the pact of 1929 between Mussolini's Italy and the Pope, signed in a palace in Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oecumenical"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,6 +1106,52 @@
    "clue": {
     "text": "Jumbo riders who, to some degree, shout wildly",
     "enumeration": "7"
+   },
+   "solution": "MAHOUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jumbo riders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to some degree",
+       "at": 18,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts, a university degree"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wildly",
+         "at": 40,
+         "note": "wildly means without order, so the letters are thrown into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shout",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers on a huge airliner are yelling rather a lot.",
+     "walkthrough": "'Jumbo' suggests the airliner, but it is the old nickname for an elephant. 'Some degree' means one particular university degree.",
+     "definitionFit": "They are the people who ride and drive elephants, and Jumbo is a familiar name for an elephant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jumbo"
+    }
    }
   },
   {
@@ -367,7 +1166,47 @@
     "text": "It's a wonder a motoring club enters the mile",
     "enumeration": "7"
    },
-   "solution": "MIRACLE"
+   "solution": "MIRACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wonder",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 30,
+       "note": "enters means goes in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mile",
+       "at": 37,
+       "gives": "MILE",
+       "note": "the distance of 1,760 yards, spelt as it stands"
+      },
+      {
+       "words": "a motoring club",
+       "at": 14,
+       "gives": "RAC",
+       "note": "RAC stands for the Royal Automobile Club, a British motorists' organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is surprising that a group of car owners is taking part in a running race.",
+     "definitionFit": "Both are used of an amazing event that seems beyond explanation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mile"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,6 +1219,48 @@
    "clue": {
     "text": "Sound from the cow carrying safe milk as a rule",
     "enumeration": "5"
+   },
+   "solution": "MOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rule",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 19,
+       "note": "carrying means holding, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sound from the cow",
+       "at": 0,
+       "gives": "MOO",
+       "note": "the noise that cattle make"
+      },
+      {
+       "words": "safe milk",
+       "at": 28,
+       "gives": "TT",
+       "note": "TT stands for tuberculin tested, the label once put on British milk from cows free of tuberculosis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cow lows as she brings in milk that is usually fit to drink.",
+     "walkthrough": "'As a rule' reads as 'usually', but the rule is a principle to live by. TT was a familiar label on British milk bottles.",
+     "definitionFit": "It is a short saying adopted as a principle of conduct, such as 'Be prepared'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -393,6 +1274,31 @@
    "clue": {
     "text": "Right marks for second markers",
     "enumeration": "5"
+   },
+   "solution": "TICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right marks",
+      "at": 0,
+      "meaning": "the marks a teacher puts beside correct answers"
+     },
+     {
+      "text": "second markers",
+      "at": 16,
+      "meaning": "the sounds of a clock, one for each second that passes"
+     }
+    ],
+    "explanation": {
+     "surface": "The proper grades go to the examiners who check the papers after the first ones.",
+     "walkthrough": "In school talk a 'second marker' is another examiner; here the seconds are units of time.",
+     "definitionFit": "One sense is a teacher's sign that an answer is correct, the other a clock's sound as each second goes by."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -407,7 +1313,36 @@
     "text": "What Dartmoor farmers have to pay for heavy falls?",
     "enumeration": "8"
    },
-   "solution": "TORRENTS"
+   "solution": "TORRENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavy falls",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TOR RENTS",
+     "parts": [
+      {
+       "words": "What Dartmoor farmers have to pay",
+       "at": 0,
+       "note": "Dartmoor is a moor in Devon known for its rocky hilltops, and tenant farmers there would owe their landlords money for them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hill farmers in Devon are charged dearly when they tumble or the snow comes down.",
+     "walkthrough": "A tor is a rocky hilltop, the best-known feature of Dartmoor in south-west England. The 'falls' are of rain or water.",
+     "definitionFit": "They are violent downpours of rain, or water rushing down in quantity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "falls"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1356,45 @@
     "text": "High flier the beagle headed off",
     "enumeration": "5"
    },
-   "solution": "EASLE"
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "headed off",
+       "at": 22,
+       "note": "headed off means with the head taken off, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beagle",
+       "at": 15,
+       "gives": "BEAGLE",
+       "note": "a small hound used for hunting hares, spelt as it stands"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious young executive intercepts a runaway hound.",
+     "walkthrough": "'Headed off' looks like 'intercepted', but the hound loses its head. The 'high flier' really does fly.",
+     "definitionFit": "It is a large bird of prey that soars at a great height."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "headed"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1408,39 @@
     "text": "No longer in the concert",
     "enumeration": "4"
    },
-   "solution": "ONCE"
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No longer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that the letters are found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the concert",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician has dropped out of tonight's programme.",
+     "definitionFit": "Both speak of what was true at one time in the past but has stopped being so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concert"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1454,35 @@
     "text": "A sophisticated crank in both a social and mechanical sense",
     "enumeration": "9"
    },
-   "solution": "EXCENTRIC"
+   "solution": "EXCENTRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sophisticated crank in both a social and mechanical sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sophisticated crank in both a social and mechanical sense",
+       "at": 0,
+       "note": "a crank is an odd person in society, and also a device in a machine that turns one kind of motion into another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An educated oddball has unusual views on society and on machinery.",
+     "walkthrough": "The spelling with X is an old variant of the usual one with CC. In engineering the word names an off-centre disc that does the work of a crank.",
+     "definitionFit": "It names both a person of odd habits and an off-centre wheel that drives a rod in an engine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crank"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1502,30 @@
      }
     ]
    },
-   "solution": "SETON"
+   "solution": "GETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparently obtain promotion",
+      "at": 0,
+      "meaning": "to advance or do well in a career"
+     },
+     {
+      "text": "to board",
+      "at": 28,
+      "meaning": "to climb aboard a bus, train or ship"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems that somebody is being raised to a seat among the company's directors.",
+     "walkthrough": "'Board' suggests company directors, but it is a verb here, as with a bus or a train.",
+     "definitionFit": "One sense is to succeed in a career, the other to step aboard a vehicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 29,
@@ -482,6 +1538,41 @@
    "clue": {
     "text": "Pole timber as window frame",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "window frame",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for south, one of the two poles"
+      },
+      {
+       "words": "timber",
+       "at": 5,
+       "gives": "ASH",
+       "note": "a tough pale wood, used for tool handles and oars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wooden post is being used to hold the glass in a house.",
+     "walkthrough": "'Pole timber' looks like wood for posts, but the pole is on the globe.",
+     "definitionFit": "It is the frame that holds the glass, especially the sliding kind in older British houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
    }
   },
   {
@@ -496,7 +1587,39 @@
     "text": "Tie veteran in knots as established",
     "enumeration": "10"
    },
-   "solution": "INVETERATE"
+   "solution": "INVETERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "established",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in knots",
+       "at": 12,
+       "note": "something in knots is tangled, so the letters are twisted into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tie veteran",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old soldier is to be bound with rope in the customary way.",
+     "definitionFit": "Both describe a habit so long settled that it is unlikely to change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tie"
+    }
+   }
   }
  ]
 }

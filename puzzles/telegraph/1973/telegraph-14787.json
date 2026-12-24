@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed; printed-crossing fills: 9-across",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-down": "SPRY",
    "4-down": "COMEDOWNTOEARTH",
@@ -38,8 +38,43 @@
    "22-across": "COTS",
    "23-down": "MALI",
    "26-across": "LEDA"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "STRIKECAMP",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "GOON",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NAMETHEDAY",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "DESIGNINGFEMALE",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SUFFER",
+    "sure": 90,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "REDHERRING",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,6 +93,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STRIKECAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear a settlement accommodating those who withdraw their labour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clear a settlement accommodating those who withdraw their labour",
+       "at": 0,
+       "note": "to clear a settlement of tents is to take it down and move on; the rest imagines a site housing workers who have walked out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A village lodging workers who are in dispute with their employers has to be evacuated.",
+     "walkthrough": "'Settlement' serves both readings: it is the group of tents being taken down, and it is the place where people refusing to work might live.",
+     "definitionFit": "Soldiers or holidaymakers who take down their tents and leave do this, and the first word also suggests an industrial walkout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "settlement"
+    }
    }
   },
   {
@@ -72,7 +136,47 @@
     "text": "Agile agent catches Rex",
     "enumeration": "4"
    },
-   "solution": "SPRY"
+   "solution": "SPRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catches",
+       "at": 12,
+       "note": "catches means takes hold of, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agent",
+       "at": 6,
+       "gives": "SPY",
+       "note": "a secret agent is a spy"
+      },
+      {
+       "words": "Rex",
+       "at": 20,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nimble secret service man captures somebody called Rex.",
+     "definitionFit": "It means nimble and active, and is often said of older people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rex"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,6 +189,43 @@
    "clue": {
     "text": "Counsel sound use of books",
     "enumeration": "4"
+   },
+   "solution": "REDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counsel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REDE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 8,
+       "note": "sound tells you to go by how a word is spoken, not by how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "use of books",
+       "at": 14,
+       "gives": "READ",
+       "note": "what books are used for: a session with one is a read"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer gives a solid opinion after making use of the law library.",
+     "walkthrough": "'Sound' looks like an adjective meaning reliable. The answer is an archaic word, found in Shakespeare and in Burns.",
+     "definitionFit": "It is an old word for advice, as in Ophelia's 'recks not his own' in Hamlet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -98,6 +239,52 @@
    "clue": {
     "text": "Oriental finding point in the Mohammedan Scriptures",
     "enumeration": "6"
+   },
+   "solution": "KOREAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "finding",
+       "at": 9,
+       "note": "finding means coming upon something, here coming upon a piece within another"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Mohammedan Scriptures",
+       "at": 26,
+       "gives": "KORAN",
+       "note": "the Koran is the holy book of Islam; 'Mohammedan' is a dated word for Muslim"
+      },
+      {
+       "words": "point",
+       "at": 17,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from the East discovers a truth in the holy book of Islam.",
+     "definitionFit": "Someone from Seoul or Pyongyang is from East Asia, which older usage called the Orient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -126,7 +313,35 @@
      }
     ]
    },
-   "solution": "COMEDOWNTOEARTH"
+   "solution": "COMEDOWNTOEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Realistic appeal to the absent-minded astronaut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Realistic appeal to the absent-minded astronaut",
+       "at": 0,
+       "note": "a plea to a daydreamer to be realistic, which for someone in space would also be a literal request to return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mission control makes a sensible plea to a forgetful spaceman.",
+     "walkthrough": "The phrase is normally an idiom telling a dreamer to face facts. An astronaut could obey it literally, by flying home.",
+     "definitionFit": "Telling a dreamer to be realistic uses this idiom, and a person in space could follow it literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Realistic"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +355,57 @@
     "text": "Victim with little right in the remodelled Army",
     "enumeration": "6"
    },
-   "solution": "MARTYR"
+   "solution": "MARTYR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "remodelled",
+         "at": 32,
+         "note": "remodelled means given a new shape, so the letters it points at are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Army",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "little right",
+       "at": 12,
+       "gives": "RT",
+       "note": "little asks for a short form, and Rt is the abbreviation for right, as in Rt Hon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A casualty has few entitlements in the reorganised armed forces.",
+     "definitionFit": "This is someone who is killed or made to suffer for a cause, so a victim of persecution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,6 +418,31 @@
    "clue": {
     "text": "Stupid fellow? You don't say!",
     "enumeration": "4"
+   },
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid fellow",
+      "at": 0,
+      "meaning": "an informal word for a silly or foolish person"
+     },
+     {
+      "text": "You don't say!",
+      "at": 15,
+      "meaning": "an exclamation of surprise or disbelief at what one has just been told"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is told, with heavy sarcasm, that a certain man is an idiot.",
+     "walkthrough": "The second half is an interjection, so split the entry into two short words to hear the disbelief.",
+     "definitionFit": "One sense is a silly person; the other, spaced as two words, is a cry of disbelief at surprising news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -177,7 +467,40 @@
      }
     ]
    },
-   "solution": "ONTHECARDS"
+   "solution": "ONTHECARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Likely to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 27,
+       "note": "an arrangement is a particular ordering, so the letters it points at are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short dance",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The music will probably turn out to be a brief piece for dancing.",
+     "walkthrough": "The idiom comes from fortune telling, where a future event is seen in the tarot pack.",
+     "definitionFit": "If an event is probable, this idiom from fortune telling says so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 8,
@@ -200,6 +523,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NAMETHEDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To specify a time suggests there will be a hitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To specify a time suggests there will be a hitch",
+       "at": 0,
+       "note": "a hitch is a snag, but getting hitched is slang for marrying, so the time being specified is the date of a wedding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fixing a time in advance is asking for something to go wrong.",
+     "walkthrough": "'Hitch' looks like a problem, but here it is a marriage.",
+     "definitionFit": "A couple who do this fix the date of their wedding, when they will get hitched."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hitch"
+    }
    }
   },
   {
@@ -220,7 +572,48 @@
      }
     ]
    },
-   "solution": "REICHSMARK"
+   "solution": "RUDEREMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncomplimentary, it might be said, about a foreign monetary unit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Uncomplimentary",
+       "at": 0,
+       "gives": "RUDE",
+       "note": "an uncomplimentary comment is insulting or impolite"
+      },
+      {
+       "words": "about",
+       "at": 35,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "a foreign monetary unit",
+       "at": 41,
+       "gives": "MARK",
+       "note": "the mark was the currency of Germany when this puzzle appeared"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is being less than polite about another country's currency.",
+     "walkthrough": "The whole clue doubles as the definition: 'it might be said' points to something spoken, and what is spoken is unflattering.",
+     "definitionFit": "An insulting comment about somebody's currency would be an example of this, being something impolite that is said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -234,7 +627,31 @@
     "text": "Hold up, it does",
     "enumeration": "4"
    },
-   "solution": "STEM"
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold up",
+      "at": 0,
+      "meaning": "to check or halt the flow of something"
+     },
+     {
+      "text": "it does",
+      "at": 9,
+      "meaning": "this part of a plant does just what the opening words say, supporting the flower"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is assured that a thing really does stay in place.",
+     "walkthrough": "'Hold up' is used twice: first as delaying or checking, then, through 'it does', as supporting a bloom.",
+     "definitionFit": "As a verb it is to check a flow; as a noun it is the stalk that supports a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hold"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +665,30 @@
     "text": "Scholarly in theory",
     "enumeration": "10"
    },
-   "solution": "ACADEMICAL"
+   "solution": "ACADEMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scholarly",
+      "at": 0,
+      "meaning": "to do with learning and universities"
+     },
+     {
+      "text": "in theory",
+      "at": 10,
+      "meaning": "existing as an idea only, with no practical effect"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is supposed to be learned, though perhaps not in practice.",
+     "walkthrough": "'In theory' looks like a doubt cast on the scholar, but it is a second definition: of theoretical interest only.",
+     "definitionFit": "It describes university learning, and also a question that is purely theoretical and has no practical bearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "theory"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +702,39 @@
     "text": "Making our descent without a guide",
     "enumeration": "10"
    },
-   "solution": "UNESCORTED"
+   "solution": "UNESCORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without a guide",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Making",
+       "at": 0,
+       "note": "making means constructing, so the letters it points at are the material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our descent",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of climbers comes down the mountain with nobody to lead them.",
+     "definitionFit": "Tourists with nobody to accompany them are travelling without a guide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Making"
+    }
+   }
   },
   {
    "number": 13,
@@ -282,7 +754,31 @@
      }
     ]
    },
-   "solution": "LAYDAYS"
+   "solution": "LAYDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Periods for ships in port",
+      "at": 0,
+      "meaning": "the time a charter allows for loading and unloading a vessel"
+     },
+     {
+      "text": "when cargoes of eggs are discharged",
+      "at": 26,
+      "meaning": "a fanciful reading: the times at which hens deliver their eggs"
+     }
+    ],
+    "explanation": {
+     "surface": "Vessels wait at the dock while their shipments of eggs are unloaded.",
+     "walkthrough": "The first half is a genuine shipping term. The second takes its opening syllable as what a hen does, so the 'cargoes' come out of the bird.",
+     "definitionFit": "In shipping these are the days allowed for loading and unloading; taken literally, they are when hens produce eggs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "discharged"
+    }
+   }
   },
   {
    "number": 13,
@@ -293,10 +789,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Landing in a relaxed way",
+    "text": "Lauding in a relaxed way",
     "enumeration": "7"
    },
-   "solution": "LANGUID"
+   "solution": "LANGUID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lauding in a relaxed way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a relaxed way",
+       "at": 8,
+       "note": "relaxed means loosened, so the letters it points at are no longer held in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lauding",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Praise is being given in an unhurried, easy-going manner.",
+     "walkthrough": "The whole clue doubles as the definition: 'in a relaxed way' both loosens the letters and conveys the lazy manner.",
+     "definitionFit": "Praise given with little energy, in a slow and easy manner, could be described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relaxed"
+    }
+   }
   },
   {
    "number": 14,
@@ -310,7 +840,30 @@
     "text": "Quite a few divers",
     "enumeration": "7"
    },
-   "solution": "SEVERAL"
+   "solution": "SEVERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a few",
+      "at": 0,
+      "meaning": "more than two or three, but not a great many"
+     },
+     {
+      "text": "divers",
+      "at": 12,
+      "meaning": "an old adjective meaning various or sundry, as in 'divers reasons'"
+     }
+    ],
+    "explanation": {
+     "surface": "A good number of people are plunging into the water.",
+     "walkthrough": "'Divers' looks like swimmers, but it is the old adjective, common in the King James Bible.",
+     "definitionFit": "It means more than two or three, and so does the archaic adjective meaning sundry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divers"
+    }
+   }
   },
   {
    "number": 15,
@@ -324,7 +877,41 @@
     "text": "Is able to repeat a lively dance",
     "enumeration": "6"
    },
-   "solution": "CANCAN"
+   "solution": "CANCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lively dance",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "to repeat",
+       "at": 8,
+       "note": "to repeat something is to give it again, so the piece is used twice over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is able",
+       "at": 0,
+       "gives": "CAN",
+       "note": "is able to do something means can do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dancer has enough energy to perform an energetic number all over again.",
+     "definitionFit": "It is the high-kicking stage number associated with Parisian music halls such as the Moulin Rouge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repeat"
+    }
+   }
   },
   {
    "number": 16,
@@ -335,10 +922,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Soften toward the' Spanish tearabout",
+    "text": "Soften toward the Spanish tear about",
     "enumeration": "6"
    },
-   "solution": "RELENT"
+   "solution": "RELENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soften toward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tear",
+       "at": 26,
+       "gives": "RENT",
+       "note": "a rent is a rip or tear in cloth"
+      },
+      {
+       "words": "the Spanish",
+       "at": 14,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should be gentler with a wild young person from Spain.",
+     "walkthrough": "The feed runs the last two words together as a hooligan; divided, they give a rip and a word for surrounding.",
+     "definitionFit": "To become less severe towards someone, giving way to mercy, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
+   }
   },
   {
    "number": 17,
@@ -357,6 +985,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DESIGNINGFEMALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fashion artist",
+      "at": 0,
+      "meaning": "a woman who draws up new clothes for a living"
+     },
+     {
+      "text": "plotting for a husband",
+      "at": 15,
+      "meaning": "describes a scheming woman who has marriage in mind"
+     }
+    ],
+    "explanation": {
+     "surface": "A couturier is scheming to find someone to marry.",
+     "walkthrough": "The first word of the answer has two senses, creating clothes and scheming. The clue relies on the old stereotype of a woman out to catch a man.",
+     "definitionFit": "She may be a woman who creates clothes, or a schemer with her eye on a bridegroom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plotting"
+    }
    }
   },
   {
@@ -371,7 +1024,62 @@
     "text": "Race in which a thoughtful leader gets a title back",
     "enumeration": "6"
    },
-   "solution": "MAORIS"
+   "solution": "MAORIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race in which",
+      "at": 0,
+      "note": "the plural answer names the members of a people, where the clue has the singular for the people as a whole"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 34,
+       "note": "gets means acquires, so the next piece is added on to what is there already"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thoughtful leader",
+       "at": 14,
+       "gives": "MAO",
+       "note": "Chairman Mao led China, and his 'Thoughts' filled the Little Red Book"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 47,
+         "note": "back means going the other way, so what it points at is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a title",
+         "at": 39,
+         "gives": "SIR",
+         "note": "Sir is the title of a knight"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A considerate front runner wins back the championship in a sporting contest.",
+     "walkthrough": "'Race' looks like a running contest but means a people. 'Thoughtful' hints at the published 'Thoughts' of the Chinese leader.",
+     "definitionFit": "They are the indigenous Polynesian people of New Zealand, a race in the ethnic sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Race"
+    }
+   }
   },
   {
    "number": 19,
@@ -385,7 +1093,59 @@
     "text": "Comfort about a hundred fish",
     "enumeration": "6"
    },
-   "solution": "SOLACE"
+   "solution": "SOLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 24,
+       "gives": "SOLE",
+       "note": "a sole is an edible flatfish"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14,
+         "gives": "A"
+        },
+        {
+         "words": "hundred",
+         "at": 16,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is consoling roughly a hundred fish.",
+     "walkthrough": "'About a hundred' reads as an estimate, but 'about' is doing a different job from 'roughly'.",
+     "definitionFit": "Consolation in a time of grief is a comfort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -399,7 +1159,47 @@
     "text": "Girl with a painter on the beach",
     "enumeration": "6"
    },
-   "solution": "SANDRA"
+   "solution": "SANDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "on means attached to, so one piece is joined to the end of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beach",
+       "at": 23,
+       "gives": "SAND",
+       "note": "sand is what a beach is made of, and the word can stand for the beach itself"
+      },
+      {
+       "words": "a painter",
+       "at": 10,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is at the seaside in the company of an artist.",
+     "definitionFit": "It is a female first name, short for Alessandra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 20,
@@ -412,6 +1212,28 @@
    "clue": {
     "text": "Endure as a 5 down does",
     "enumeration": "6"
+   },
+   "solution": "SUFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Endure",
+      "at": 0,
+      "meaning": "to undergo something painful or put up with it"
+     },
+     {
+      "text": "as a 5 down does",
+      "at": 7,
+      "meaning": "the person at 5 down undergoes pain or death for a belief"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to bear up like the person at another light.",
+     "definitionFit": "To undergo pain or hardship is to endure it, as someone persecuted for a belief must."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -426,7 +1248,31 @@
     "text": "Miserable and fed up with unemployment?",
     "enumeration": "7"
    },
-   "solution": "DOLEFUL"
+   "solution": "DOLEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miserable",
+      "at": 0,
+      "meaning": "sad and gloomy"
+     },
+     {
+      "text": "fed up with unemployment",
+      "at": 14,
+      "meaning": "a punning reading: having had one's fill of life on state benefit"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone out of work is wretched and has had enough of it.",
+     "walkthrough": "The dole is a British name for unemployment benefit, and the pun takes the last syllable as having had one's fill of it.",
+     "definitionFit": "It describes a mournful person, and as a pun someone who has had all they can take of state benefit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fed"
+    }
+   }
   },
   {
    "number": 22,
@@ -440,7 +1286,58 @@
     "text": "Beds of lettuce around the Turkish capital",
     "enumeration": "4"
    },
-   "solution": "COTS"
+   "solution": "COTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 16,
+       "note": "around means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lettuce",
+       "at": 8,
+       "gives": "COS",
+       "note": "cos is a long-leaved variety of lettuce, also called romaine"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 35,
+         "note": "a capital is the large letter that begins a name, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Turkish",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Salad vegetables are being grown in plots on the outskirts of Ankara.",
+     "walkthrough": "'Turkish capital' suggests Ankara, or the currency, but it is just the big letter at the front of the word. The beds are for sleeping in, not planting.",
+     "definitionFit": "These are small beds, for babies in Britain and for campers in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beds"
+    }
+   }
   },
   {
    "number": 23,
@@ -454,7 +1351,51 @@
     "text": "Territory I beat up",
     "enumeration": "4"
    },
-   "solution": "MALI"
+   "solution": "MALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Territory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 17,
+       "note": "in a down entry up means towards the top, so the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 10
+        },
+        {
+         "words": "beat",
+         "at": 12,
+         "gives": "LAM",
+         "note": "to lam someone is to thrash them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of attacking a stretch of land.",
+     "walkthrough": "'Beat up' looks like one phrase for an assault, but the two words do separate jobs.",
+     "definitionFit": "It is a landlocked country in West Africa, formerly the colonial territory of French Sudan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 24,
@@ -467,6 +1408,48 @@
    "clue": {
     "text": "King enters to plead for a moving mountain",
     "enumeration": "4"
+   },
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a moving mountain",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 5,
+       "note": "enters means goes into, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to plead",
+       "at": 12,
+       "gives": "BEG",
+       "note": "to beg is to plead"
+      },
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch comes in to ask for a hill that can shift.",
+     "walkthrough": "'Moving' suggests something emotional or miraculous, but this mountain really travels, drifting on the sea.",
+     "definitionFit": "It is a mountain of ice that drifts across the ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -490,6 +1473,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAIROFFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monday's child is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just",
+       "at": 18,
+       "gives": "FAIR",
+       "note": "just can mean fair, as in a just decision"
+      },
+      {
+       "words": "away",
+       "at": 23,
+       "gives": "OFF",
+       "note": "off can mean away, as in 'they are off tomorrow'"
+      },
+      {
+       "words": "an expert",
+       "at": 33,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster born at the start of the week has recently gone off with a specialist.",
+     "walkthrough": "The definition relies on the nursery rhyme that gives a child's character by the day of its birth. 'Just' looks like 'only a moment ago' but means equitable.",
+     "definitionFit": "The old nursery rhyme that starts with Monday gives that day's child good looks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -504,7 +1528,40 @@
     "text": "Bad deal for Helen's mother pictured by old masters",
     "enumeration": "4"
    },
-   "solution": "LEDA"
+   "solution": "LEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helen's mother pictured by old masters",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bad",
+       "at": 0,
+       "note": "bad can mean spoiled or gone wrong, so the letters it points at are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deal",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Helen's mum gets a poor bargain when famous artists paint her portrait.",
+     "walkthrough": "Helen is Helen of Troy. Her mother was visited by Zeus in the form of a swan, a subject painted by Leonardo and Correggio.",
+     "definitionFit": "In Greek myth she was the queen of Sparta who bore Helen of Troy, and artists painted her with the swan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 27,
@@ -523,6 +1580,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDHERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diversion",
+      "at": 0,
+      "meaning": "something that leads people off the true trail"
+     },
+     {
+      "text": "at the fishmonger's",
+      "at": 10,
+      "meaning": "a smoked and salted fish that might be on sale in such a shop"
+     }
+    ],
+    "explanation": {
+     "surface": "Something entertaining is going on in the fish shop.",
+     "walkthrough": "'Diversion' looks like an amusement but means a false trail. The phrase is also literally a cured fish, coloured by smoking.",
+     "definitionFit": "It is a misleading clue that draws people off the scent, and literally a smoked fish a shop could sell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Diversion"
+    }
    }
   }
  ]

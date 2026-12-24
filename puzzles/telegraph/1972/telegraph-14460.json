@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "1-down": "ACHILLES",
    "2-down": "AIRCRAFT",
@@ -34,8 +34,38 @@
    "28-across": "WARRANTS",
    "30-across": "BACKYARD",
    "31-across": "LEASED"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "HAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LAND",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ORANGE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "MERRY",
+    "sure": 90,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "FLAGS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -49,7 +79,41 @@
     "text": "A cheap combination of brave and tough",
     "enumeration": "6"
    },
-   "solution": "APACHE"
+   "solution": "APACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brave and tough",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "combination of",
+       "at": 8,
+       "note": "a combination is an arrangement of parts, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cheap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers a bargain package of courage and hardiness.",
+     "walkthrough": "'Brave' and 'tough' look like adjectives, but both are nouns: a Native American warrior, and a violent street ruffian of old Paris, who took the same name.",
+     "definitionFit": "The word names a Native American people, whose warrior is a brave, and also a Parisian street ruffian, a tough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brave"
+    }
+   }
   },
   {
    "number": 1,
@@ -63,7 +127,59 @@
     "text": "Paris was the death of him (due to cold caught in rising sea?)",
     "enumeration": "8"
    },
-   "solution": "ACHILLES"
+   "solution": "ACHILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paris was the death of him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 40,
+       "note": "something caught in a thing is held by it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 50,
+         "note": "in a down clue, rising means going up the grid, so the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 57
+        }
+       ]
+      },
+      {
+       "words": "cold",
+       "at": 35,
+       "gives": "CHILL",
+       "note": "chill can mean coldness, or a feverish cold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man died in the French capital after getting a chill while bathing at high tide.",
+     "walkthrough": "'Paris' is not the city but the Trojan prince, whose arrow struck the Greek hero in his one weak spot, the heel.",
+     "definitionFit": "In Greek legend this hero of the Trojan War was killed by an arrow from Paris, the Trojan prince."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Paris"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +193,43 @@
     "text": "Dry skill puts the traveller above us",
     "enumeration": "8"
    },
-   "solution": "AIRCRAFT"
+   "solution": "AIRCRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "puts the traveller above us",
+      "at": 10,
+      "note": "a statement about what the answer does, where the answer itself is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dry",
+       "at": 0,
+       "gives": "AIR",
+       "note": "to air clothes is to dry them"
+      },
+      {
+       "words": "skill",
+       "at": 4,
+       "gives": "CRAFT",
+       "note": "a craft is a skill, such as pottery or carpentry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deadpan wit makes the globetrotter superior to the rest of us.",
+     "walkthrough": "'Above us' suggests superiority, but it is meant literally: the traveller is up in the sky.",
+     "definitionFit": "A plane carries its passengers through the sky, over the heads of those on the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "above"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,6 +243,31 @@
     "text": "Salute the frozen waterfall",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "HAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salute",
+      "at": 0,
+      "meaning": "to greet or call out to someone"
+     },
+     {
+      "text": "the frozen waterfall",
+      "at": 7,
+      "meaning": "water that falls from the sky as pellets of ice"
+     }
+    ],
+    "explanation": {
+     "surface": "Climbers pay their respects to a cascade of ice.",
+     "walkthrough": "'Waterfall' suggests a cascade, but here it is water that falls: ice pellets from a storm cloud.",
+     "definitionFit": "One sense is to greet or acclaim, the other is ice that drops from the clouds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waterfall"
+    }
    }
   },
   {
@@ -110,6 +287,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bravo",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Water supply",
+       "at": 0,
+       "gives": "WELL",
+       "note": "a well is a source of water"
+      },
+      {
+       "words": "finished",
+       "at": 13,
+       "gives": "DONE",
+       "note": "done means completed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cheers on hearing that the water has run out.",
+     "definitionFit": "Both are cries of congratulation to a person who has performed admirably."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supply"
+    }
    }
   },
   {
@@ -123,6 +334,40 @@
    "clue": {
     "text": "Once finished, destroyed",
     "enumeration": "12"
+   },
+   "solution": "EXTERMINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destroyed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Once",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, someone who was once something"
+      },
+      {
+       "words": "finished",
+       "at": 5,
+       "gives": "TERMINATED",
+       "note": "terminated means brought to an end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As soon as the thing was completed, it was wrecked.",
+     "definitionFit": "Both mean wiped out completely, as with pests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Once"
+    }
    }
   },
   {
@@ -136,6 +381,30 @@
    "clue": {
     "text": "Come down to earth!",
     "enumeration": "4"
+   },
+   "solution": "LAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come down",
+      "at": 0,
+      "meaning": "to arrive on the ground after a flight"
+     },
+     {
+      "text": "earth",
+      "at": 13,
+      "meaning": "ground or soil"
+     }
+    ],
+    "explanation": {
+     "surface": "A dreamer is told to be realistic.",
+     "walkthrough": "The familiar phrase about being realistic splits into two separate senses, a verb and a noun.",
+     "definitionFit": "As a verb it means to touch down from the air, and as a noun it means ground or soil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -149,6 +418,30 @@
    "clue": {
     "text": "William's home for fruit",
     "enumeration": "6"
+   },
+   "solution": "ORANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "William's home",
+      "at": 0,
+      "meaning": "the principality from which King William III of England took his title"
+     },
+     {
+      "text": "fruit",
+      "at": 19,
+      "meaning": "a round, juicy citrus"
+     }
+    ],
+    "explanation": {
+     "surface": "William keeps a house where fruit is stored.",
+     "walkthrough": "The William is King William III, the Dutch prince who took the English throne in 1689, known by the name of his family's principality.",
+     "definitionFit": "One is the principality that gave King William III his title, the other a citrus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -162,6 +455,41 @@
    "clue": {
     "text": "The Spanish smooth side",
     "enumeration": "6"
+   },
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "side",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "words": "smooth",
+       "at": 12,
+       "gives": "EVEN",
+       "note": "even means level, without bumps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of Spain have a suave aspect to them.",
+     "walkthrough": "The 'side' is a team: a cricket or football team is often called by its number of players.",
+     "definitionFit": "A cricket or football team, a side, is known by its number of players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -176,7 +504,31 @@
     "text": "Tweedy member of a bookish boating trio",
     "enumeration": "6"
    },
-   "solution": "HARRIS"
+   "solution": "HARRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tweedy",
+      "at": 0,
+      "meaning": "like the woollen cloth woven on a Scottish island in the Outer Hebrides"
+     },
+     {
+      "text": "member of a bookish boating trio",
+      "at": 7,
+      "meaning": "one of the friends on the Thames in Jerome K. Jerome's novel Three Men in a Boat"
+     }
+    ],
+    "explanation": {
+     "surface": "A literary type in country woollens goes rowing with two friends.",
+     "walkthrough": "'Bookish' sounds like a fondness for reading, but the trio is simply found in a book: Jerome K. Jerome's comic novel of 1889.",
+     "definitionFit": "The name is attached to a famous Scottish woollen cloth, and belongs to one of Jerome's three holidaymakers on the Thames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bookish"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,6 +547,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STONEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "our early history",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 11,
+       "note": "possibly suggests one arrangement among several, so the letters may be placed differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stage one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening phase of something may have taken place in our distant past.",
+     "definitionFit": "It is the prehistoric period when humans made tools from flint, long before metalworking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stage"
+    }
    }
   },
   {
@@ -214,6 +599,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BENDSINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By which set bred in sin might show their pedigree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might show",
+       "at": 25,
+       "note": "might show says the letters are able to display something else once put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set bred in sin",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People born out of wedlock may display their ancestry in some manner.",
+     "walkthrough": "In heraldry this diagonal band across a shield, running from the bearer's left, is popularly taken as a mark of illegitimate birth. The whole clue describes it.",
+     "definitionFit": "This heraldic band on a coat of arms is popularly supposed to mark a family line that began out of wedlock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -228,7 +649,30 @@
     "text": "Songster at celestial gate? Such fun!.",
     "enumeration": "4"
    },
-   "solution": "LARK"
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songster at celestial gate",
+      "at": 0,
+      "meaning": "Shakespeare's song in Cymbeline has this bird singing at heaven's gate"
+     },
+     {
+      "text": "Such fun",
+      "at": 28,
+      "meaning": "an informal word for an amusing escapade"
+     }
+    ],
+    "explanation": {
+     "surface": "A singer performs delightfully outside the gates of heaven.",
+     "walkthrough": "The first half recalls a song in Shakespeare's Cymbeline, 'Hark, hark!', in which a bird sings 'at heaven's gate'.",
+     "definitionFit": "One sense is a small bird that sings high in the sky, the other a bit of amusement or a prank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Songster"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,6 +685,30 @@
    "clue": {
     "text": "Cheery black cherry",
     "enumeration": "5"
+   },
+   "solution": "MERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheery",
+      "at": 0,
+      "meaning": "in high spirits, jolly"
+     },
+     {
+      "text": "black cherry",
+      "at": 7,
+      "meaning": "an old name, from French, for a small dark wild cherry"
+     }
+    ],
+    "explanation": {
+     "surface": "The fruit is dark, yet it looks cheerful.",
+     "walkthrough": "The fruit sense is the rarer one: a dialect name for the wild black cherry, related to French 'merise'.",
+     "definitionFit": "One sense is jolly or festive, and the other is a country name for the dark wild fruit, the gean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheery"
+    }
    }
   },
   {
@@ -254,6 +722,36 @@
    "clue": {
     "text": "Curve eliciting transatlantic exclamations",
     "enumeration": "4"
+   },
+   "solution": "OGEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O GEE",
+     "parts": [
+      {
+       "words": "transatlantic exclamations",
+       "at": 16,
+       "note": "two cries of surprise, the second of them typically American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American crowd gasps at a shapely line or a cleverly thrown ball.",
+     "walkthrough": "In baseball a curve is a pitch that bends, which suits the American cries, but this one is an S-shaped line in architecture.",
+     "definitionFit": "In architecture it is an S-shaped line or moulding, partly concave and partly convex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Curve"
+    }
    }
   },
   {
@@ -268,7 +766,41 @@
     "text": "Royal drink coming up!",
     "enumeration": "5"
    },
-   "solution": "REGAL"
+   "solution": "REGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 12,
+       "note": "in a down clue, coming up means rising through the grid, so the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 6,
+       "gives": "LAGER",
+       "note": "lager is a light beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beverage is about to be served to the monarch.",
+     "definitionFit": "Both describe what belongs to or befits a king or queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,6 +813,31 @@
    "clue": {
     "text": "Wavers and droops",
     "enumeration": "5"
+   },
+   "solution": "FLAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wavers",
+      "at": 0,
+      "meaning": "things that are waved, or that wave in the wind"
+     },
+     {
+      "text": "droops",
+      "at": 11,
+      "meaning": "hangs down, or grows tired"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hesitates and then sags.",
+     "walkthrough": "'Wavers' looks like a verb meaning hesitates, but it is a noun here: things that wave.",
+     "definitionFit": "As a noun it means banners that wave in the breeze, and as a verb it means sags or tires."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wavers"
+    }
    }
   },
   {
@@ -300,6 +857,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENFIELDRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with which Lee was associated",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North London",
+       "at": 0,
+       "gives": "ENFIELD",
+       "note": "Enfield is a borough in the north of London"
+      },
+      {
+       "words": "source of damaging reports",
+       "at": 13,
+       "gives": "RIFLE",
+       "note": "a rifle is a gun, and a report is the bang of a shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harmful stories about a person named Lee are coming out of north London.",
+     "walkthrough": "The 'reports' are gunshots. James Paris Lee designed the bolt action of the Lee-Enfield, long the British Army's standard weapon.",
+     "definitionFit": "James Paris Lee's name is joined to this gun in the Lee-Enfield, the British Army's standard weapon in both World Wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reports"
+    }
    }
   },
   {
@@ -314,7 +907,42 @@
     "text": "Breezy girl of a nautical turn",
     "enumeration": "8"
    },
-   "solution": "WINDLASS"
+   "solution": "WINDLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nautical turn",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Breezy",
+       "at": 0,
+       "gives": "WIND",
+       "note": "a breeze is a wind, used here to describe what follows"
+      },
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful young woman is inclined towards seafaring.",
+     "walkthrough": "'Turn' looks like a turn of mind, but it is literal: this machine is cranked round to haul up a ship's anchor.",
+     "definitionFit": "On a ship it is a machine that is turned to wind in the anchor chain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,6 +955,39 @@
    "clue": {
     "text": "Red asset declared reconstituted",
     "enumeration": "8"
+   },
+   "solution": "ASSERTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "declared",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reconstituted",
+       "at": 19,
+       "note": "reconstituted means put together again, so the letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red asset",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist holding has been announced as restructured.",
+     "definitionFit": "Both mean stated firmly as a fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
    }
   },
   {
@@ -346,6 +1007,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAPITALGAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give rise to taxation",
+      "at": 23,
+      "note": "a statement about what the answer does, where the answer itself is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Metropolitan",
+       "at": 0,
+       "gives": "CAPITAL",
+       "note": "metropolitan means belonging to a chief city, a capital"
+      },
+      {
+       "words": "victories",
+       "at": 13,
+       "gives": "GAINS",
+       "note": "victories are wins, or gains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Successes in the big city lead to higher taxes.",
+     "definitionFit": "Profits made on selling assets such as shares or property are liable to a tax of their own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Metropolitan"
+    }
    }
   },
   {
@@ -360,7 +1056,35 @@
     "text": "A midsummer night's network",
     "enumeration": "6"
    },
-   "solution": "COBWEB"
+   "solution": "COBWEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A midsummer night's network",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A midsummer night's network",
+       "at": 0,
+       "note": "a net spun by a spider, whose name is shared by a fairy in Shakespeare's A Midsummer Night's Dream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People keep in touch with one another on a warm June evening.",
+     "walkthrough": "The fairy is one of Titania's attendants in Shakespeare's comedy, along with Peaseblossom, Moth and Mustardseed.",
+     "definitionFit": "A spider's mesh of threads is a network, and one of Titania's fairies in the Shakespeare play bears the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "network"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1098,39 @@
     "text": "Framework section of a brick built structure",
     "enumeration": "6"
    },
-   "solution": "FABRIC"
+   "solution": "FABRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Framework",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "section",
+       "at": 10,
+       "note": "a section is a part cut from something, so only a run of these letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of a brick built structure",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a masonry building is being put up on its skeleton.",
+     "definitionFit": "Both can mean the basic structure of a building, or of society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Framework"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,6 +1143,42 @@
    "clue": {
     "text": "Nothing to prohibit in Scotland",
     "enumeration": "4"
+   },
+   "solution": "OBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland",
+      "at": 20,
+      "note": "a phrase saying where the place is, though the answer is its name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "words": "to prohibit",
+       "at": 8,
+       "gives": "BAN",
+       "note": "to ban is to forbid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "North of the border, everything is permitted.",
+     "walkthrough": "The definition only says where to look: this is a port on the west coast, known for its ferries to the Hebrides.",
+     "definitionFit": "It is a harbour town on the west coast of Argyll, a ferry port for the Hebrides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -401,7 +1193,30 @@
     "text": "Rich fellow takes the plunge",
     "enumeration": "5"
    },
-   "solution": "DIVES"
+   "solution": "DIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rich fellow",
+      "at": 0,
+      "meaning": "the traditional name of the wealthy man in the Bible's parable of Lazarus the beggar"
+     },
+     {
+      "text": "takes the plunge",
+      "at": 12,
+      "meaning": "goes headfirst into water"
+     }
+    ],
+    "explanation": {
+     "surface": "A wealthy man finally commits himself to something bold.",
+     "walkthrough": "The rich man is biblical: he feasts while the beggar Lazarus lies at his gate. His name comes from the Latin for 'rich' and is said with two syllables.",
+     "definitionFit": "One is the wealthy man in the parable of Lazarus, the other a verb for leaping headfirst into water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plunge"
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1230,29 @@
     "text": "Border on which one feels nervous",
     "enumeration": "4"
    },
-   "solution": "EDGE"
+   "solution": "EDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Border",
+      "at": 0,
+      "meaning": "the outer limit or rim of something"
+     },
+     {
+      "text": "on which one feels nervous",
+      "at": 7,
+      "meaning": "someone tense or jittery is said to be on it"
+     }
+    ],
+    "explanation": {
+     "surface": "A traveller grows anxious at the frontier between two countries.",
+     "definitionFit": "It is the rim or boundary of a thing, and a person who is tense is said to be 'on' it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Border"
+    }
+   }
   },
   {
    "number": 26,
@@ -429,7 +1266,35 @@
     "text": "Contrary horticulturist from the nursery",
     "enumeration": "4"
    },
-   "solution": "MARY"
+   "solution": "MARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrary horticulturist from the nursery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contrary horticulturist from the nursery",
+       "at": 0,
+       "note": "the girl in the nursery rhyme who is called quite contrary and asked how her garden grows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward gardener works at a plant centre.",
+     "walkthrough": "The 'nursery' is not a place that sells plants but the home of nursery rhymes: she grows silver bells and cockle shells.",
+     "definitionFit": "The nursery rhyme calls her 'quite contrary' and asks how her garden grows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
+   }
   },
   {
    "number": 27,
@@ -443,7 +1308,29 @@
     "text": "Just a pond",
     "enumeration": "4"
    },
-   "solution": "MERE"
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0,
+      "meaning": "only, nothing more than"
+     },
+     {
+      "text": "a pond",
+      "at": 5,
+      "meaning": "a lake or pool, as in Windermere"
+     }
+    ],
+    "explanation": {
+     "surface": "It is nothing more than a small pool.",
+     "definitionFit": "One sense is only or no more than, and the other is a pool or lake, as in the name Windermere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,7 +1344,30 @@
     "text": "Guarantees written authorities",
     "enumeration": "8"
    },
-   "solution": "WARRANTS"
+   "solution": "WARRANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guarantees",
+      "at": 0,
+      "meaning": "a verb: vouches for or gives assurance of"
+     },
+     {
+      "text": "written authorities",
+      "at": 11,
+      "meaning": "official documents permitting an arrest or a search"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone promises that there will be official experts on paper.",
+     "walkthrough": "'Guarantees' and 'authorities' can both be read as nouns, but the first works as a verb.",
+     "definitionFit": "As a verb it means vouches for something, and as a noun it means documents authorising an arrest or a search."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "authorities"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,6 +1380,40 @@
    "clue": {
     "text": "Confess error in the matter of hypocrisy",
     "enumeration": "6"
+   },
+   "solution": "RECANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confess error",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the matter of",
+       "at": 14,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "hypocrisy",
+       "at": 31,
+       "gives": "CANT",
+       "note": "cant is insincere pious talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owns up to having been two-faced.",
+     "definitionFit": "To withdraw a former belief publicly is to admit that one was wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -490,7 +1434,37 @@
      }
     ]
    },
-   "solution": "BACKYARD"
+   "solution": "BACKYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "behind the house",
+      "at": 5,
+      "note": "a phrase saying where the area lies, though the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "BACK + YARD",
+     "parts": [
+      {
+       "words": "Dray",
+       "at": 0,
+       "note": "the cart's four letters are what comes of turning an enclosed area round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewer's cart is parked out of sight at the rear of a home.",
+     "walkthrough": "The cart is the result of an instruction, not the start of one: do what the answer says and 'Dray' appears.",
+     "definitionFit": "It is the enclosed area at the rear of a home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dray"
+    }
+   }
   },
   {
    "number": 31,
@@ -504,7 +1478,42 @@
     "text": "Rented the smallest, as one might say",
     "enumeration": "6"
    },
-   "solution": "LEASED"
+   "solution": "LEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEASED",
+     "indicators": [
+      {
+       "text": "as one might say",
+       "at": 21,
+       "note": "this points to speech, so a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the smallest",
+       "at": 7,
+       "gives": "LEAST",
+       "note": "least means smallest in amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant took the tiniest property available.",
+     "definitionFit": "Both mean held or let under a contract in return for regular payment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smallest"
+    }
+   }
   }
  ]
 }
