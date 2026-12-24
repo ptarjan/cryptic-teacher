@@ -15,8 +15,96 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SWITCH",
+    "sure": 88,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "SCRABBLE",
+    "sure": 98,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "FERRYMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "RICOCHET",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "STICKSUP",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SCHOOL",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BAILIFF",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "LENT",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "REMEDIAL",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PENTAGON",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "STAFFS",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ATTILA",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "AFFLUENT",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "LEFTBANK",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "TRYING",
+    "sure": 99,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "NESTEGGS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +117,31 @@
    "clue": {
     "text": "Transfer for a striker?",
     "enumeration": "6"
+   },
+   "solution": "SWITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer",
+      "at": 0,
+      "meaning": "to change something over from one place to another"
+     },
+     {
+      "text": "a striker?",
+      "at": 13,
+      "meaning": "something used for striking: a thin, flexible cane or whip"
+     }
+    ],
+    "explanation": {
+     "surface": "A footballer is about to move to another club.",
+     "walkthrough": "Football supplies the false picture; this striker is the thing that does the hitting, not a goalscorer.",
+     "definitionFit": "To change over is to transfer, and a thin cane is used to strike people or animals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striker"
+    }
    }
   },
   {
@@ -42,6 +155,30 @@
    "clue": {
     "text": "Scratch game",
     "enumeration": "8"
+   },
+   "solution": "SCRABBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scratch",
+      "at": 0,
+      "meaning": "to scrape or scrawl about with the fingers or claws"
+     },
+     {
+      "text": "game",
+      "at": 8,
+      "meaning": "the board game in which players form words from lettered tiles"
+     }
+    ],
+    "explanation": {
+     "surface": "A match is called off.",
+     "walkthrough": "To 'scratch' a game would be to cancel it, but the two words are separate definitions.",
+     "definitionFit": "To scrape about with the hands is to scratch, and it is also the name of the word game played with lettered tiles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scratch"
+    }
    }
   },
   {
@@ -55,6 +192,56 @@
    "clue": {
     "text": "Being saucy I am put outside the room",
     "enumeration": "8"
+   },
+   "solution": "IMPUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being saucy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 12,
+       "gives": "IM",
+       "note": "I am is shortened to I'm"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 21,
+         "note": "outside tells you that some letters go around others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 17
+        },
+        {
+         "words": "the room",
+         "at": 29,
+         "gives": "DEN",
+         "note": "a den is a private room, such as a study"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky child is sent out of the classroom.",
+     "definitionFit": "Someone saucy is cheeky and disrespectful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -68,6 +255,40 @@
    "clue": {
     "text": "A coin's tossed in a gambling situation",
     "enumeration": "6"
+   },
+   "solution": "CASINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gambling situation",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tossed",
+       "at": 9,
+       "note": "tossed means thrown about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A coin's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gamblers bet on heads or tails.",
+     "walkthrough": "'Situation' here means a site or location, not a set of circumstances.",
+     "definitionFit": "It is a place where people go to bet, taking situation in its sense of location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "situation"
+    }
    }
   },
   {
@@ -81,6 +302,35 @@
    "clue": {
     "text": "The offer of money may make him cross",
     "enumeration": "8"
+   },
+   "solution": "FERRYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The offer of money may make him cross",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The offer of money may make him cross",
+       "at": 0,
+       "note": "cross can mean travel to the other side of a river, not only angry, and payment is what gets this worker to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touchy man takes offence when somebody tries to pay him.",
+     "walkthrough": "'Cross' looks like a mood, but here it is a journey over water, made for a fare.",
+     "definitionFit": "He carries passengers over a river and back, and a fare persuades him to make the trip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -94,6 +344,54 @@
    "clue": {
     "text": "Creatures having small feet with a point at each end",
     "enumeration": "4"
+   },
+   "solution": "EFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at each end",
+       "at": 41,
+       "note": "at each end tells you that one of these pieces comes first and another comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a point",
+       "at": 33,
+       "gives": "E",
+       "note": "a compass point, here east"
+      },
+      {
+       "words": "small feet",
+       "at": 17,
+       "gives": "FT",
+       "note": "small signals the short form: ft is the abbreviation for feet"
+      },
+      {
+       "words": "a point",
+       "at": 33,
+       "gives": "S",
+       "note": "another compass point, here south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some animals have tiny feet with a claw at the front and back.",
+     "walkthrough": "The feet are a measurement, not part of an animal.",
+     "definitionFit": "These are newts, small amphibians, so they are creatures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -107,6 +405,35 @@
    "clue": {
     "text": "A wounding glance, maybe",
     "enumeration": "8"
+   },
+   "solution": "RICOCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wounding glance, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wounding glance, maybe",
+       "at": 0,
+       "note": "glance can mean a blow that bounces off at an angle, as a bullet may, and so hurt somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gives a cruel look.",
+     "walkthrough": "The 'glance' is not a look but a rebound, like that of a bullet off a wall.",
+     "definitionFit": "A bullet or stone that glances off a surface may go on to injure someone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "glance"
+    }
    }
   },
   {
@@ -120,6 +447,47 @@
    "clue": {
     "text": "It's lucky mother's gone to bed",
     "enumeration": "6"
+   },
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's lucky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gone to",
+       "at": 20,
+       "note": "gone to means one piece moves up to join the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother's",
+       "at": 11,
+       "gives": "MAS",
+       "note": "ma is an informal word for mother, and the possessive adds an S"
+      },
+      {
+       "words": "bed",
+       "at": 28,
+       "gives": "COT",
+       "note": "a cot is a small bed, in Britain usually a baby's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is relieved that Mum has turned in for the night.",
+     "definitionFit": "It is a person, animal or thing supposed to bring good fortune, as a team might have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lucky"
+    }
    }
   },
   {
@@ -133,6 +501,51 @@
    "clue": {
     "text": "Inflammable substance from an upturned tree",
     "enumeration": "6"
+   },
+   "solution": "NAPALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflammable substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upturned",
+         "at": 30,
+         "note": "upturned means turned upside down, which in a down entry reverses the order of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "tree",
+       "at": 39,
+       "gives": "PALM",
+       "note": "a palm is a tropical tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that burns easily oozes out of a tree that has toppled over.",
+     "walkthrough": "'Upturned' seems to describe the tree, but it applies to the little word before it.",
+     "definitionFit": "It is a jellied petrol used in incendiary bombs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upturned"
+    }
    }
   },
   {
@@ -146,6 +559,40 @@
    "clue": {
     "text": "Trap is set for a criminal",
     "enumeration": "6"
+   },
+   "solution": "RAPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a criminal",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 8,
+       "note": "set can mean arranged, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trap is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police lay an ambush to catch a crook.",
+     "walkthrough": "'Set' seems to belong with 'trap', as in laying one; it has a separate job here.",
+     "definitionFit": "This is someone guilty of a serious sexual offence, one example of a criminal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -165,6 +612,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STICKSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obtrusively robs a bank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obtrusively robs a bank",
+       "at": 0,
+       "note": "one phrase covers both ideas: it is slang for robbing at gunpoint, and it also says that something juts out, which is where obtrusively comes in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raider makes no effort to be discreet while holding up the cashiers.",
+     "walkthrough": "'Obtrusively' looks like a description of the raid, but it points to the phrase's other sense, projecting so as to be noticed.",
+     "definitionFit": "In slang, to do this to a bank is to raid it with a gun; literally it means protrudes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Obtrusively"
+    }
    }
   },
   {
@@ -178,6 +654,41 @@
    "clue": {
     "text": "Editing change made light of",
     "enumeration": "7"
+   },
+   "solution": "IGNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made light of",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 8,
+       "note": "change tells you to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Editing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer shrugs off alterations to the text.",
+     "walkthrough": "'Made light of' normally means treated as unimportant; here it is literal, turning something into light.",
+     "definitionFit": "Something set on fire has been made into a source of light."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -191,6 +702,44 @@
    "clue": {
     "text": "Banter becomes hurtful in time",
     "enumeration": "8"
+   },
+   "solution": "BADINAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hurtful",
+       "at": 15,
+       "gives": "BAD",
+       "note": "something hurtful or harmful is bad, as in 'smoking is bad for you'"
+      },
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "time",
+       "at": 26,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friendly teasing eventually turns nasty.",
+     "definitionFit": "Both words mean light, playful teasing in conversation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -204,6 +753,31 @@
    "clue": {
     "text": "Train for Rugby, for example",
     "enumeration": "6"
+   },
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "to teach or drill someone, used as a verb"
+     },
+     {
+      "text": "Rugby, for example",
+      "at": 10,
+      "meaning": "Rugby here is the famous English boys' boarding establishment, where the sport is said to have begun"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gets fit for a sport such as rugby.",
+     "walkthrough": "The sport is a decoy: this Rugby is a famous English place of education in Warwickshire, and the sport took its name from it.",
+     "definitionFit": "To train is to educate or discipline, and Rugby is a well-known English place of education."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rugby"
+    }
    }
   },
   {
@@ -217,6 +791,35 @@
    "clue": {
     "text": "A factor in debt-collection",
     "enumeration": "7"
+   },
+   "solution": "BAILIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A factor in debt-collection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A factor in debt-collection",
+       "at": 0,
+       "note": "a factor can be a person, an agent who acts for somebody else, and this one recovers what is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One consideration affects how successfully debts are recovered.",
+     "walkthrough": "'Factor' looks like a contributing element, but it is an old word for an agent, and in Scotland for the manager of an estate.",
+     "definitionFit": "This officer seizes goods to recover unpaid debts, and the word also means a landlord's agent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "factor"
+    }
    }
   },
   {
@@ -230,6 +833,35 @@
    "clue": {
     "text": "Borrowed time?",
     "enumeration": "4"
+   },
+   "solution": "LENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Borrowed time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Borrowed time?",
+       "at": 0,
+       "note": "the time is a season of the Christian year, whose name is also what a thing must have been if someone has borrowed it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is still going after they were expected to be finished.",
+     "walkthrough": "'Living on borrowed time' is the phrase in mind; the time here is the forty days before Easter.",
+     "definitionFit": "It is a period in the church calendar, and its name also describes anything that a borrower has been given."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Borrowed"
+    }
    }
   },
   {
@@ -243,6 +875,58 @@
    "clue": {
     "text": "Tower encountered round parts of Iran",
     "enumeration": "7"
+   },
+   "solution": "MINARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 18,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "encountered",
+       "at": 6,
+       "gives": "MET",
+       "note": "to have encountered someone is to have met them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "parts of",
+         "at": 24,
+         "note": "parts suggests something broken into bits, so the letters are separated and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iran",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller keeps coming across the same kind of tower in Iran.",
+     "walkthrough": "The surface is apt, since such towers are a familiar sight in Iran, but 'Tower' alone is the definition.",
+     "definitionFit": "It is the slender tower of a mosque, from which Muslims are called to prayer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -256,6 +940,60 @@
    "clue": {
     "text": "All too human story in which evil is overthrown",
     "enumeration": "8"
+   },
+   "solution": "FALLIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All too human",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 20,
+       "note": "in which says that one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "story",
+       "at": 14,
+       "gives": "FABLE",
+       "note": "a fable is a story, usually with a moral"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is overthrown",
+         "at": 34,
+         "note": "overthrown means turned upside down, which in a down entry reverses the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evil",
+         "at": 29,
+         "gives": "ILL",
+         "note": "ill can mean evil or harm, as in 'speak ill of'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moving tale ends with the defeat of the villain.",
+     "walkthrough": "'All too human' seems to describe the story, but it is the definition.",
+     "definitionFit": "To err is human, so someone all too human is liable to make mistakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overthrown"
+    }
    }
   },
   {
@@ -269,6 +1007,34 @@
    "clue": {
     "text": "Intended to put things right again",
     "enumeration": "8"
+   },
+   "solution": "REMEDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended to put things right again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Intended to put things right again",
+       "at": 0,
+       "note": "read it plainly: it describes action or teaching meant to correct a fault"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody meant to repair the damage they had done.",
+     "walkthrough": "'Intended' looks like a past-tense verb, but here it is descriptive: designed to correct.",
+     "definitionFit": "It describes measures or lessons that are designed to cure or correct a problem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Intended"
+    }
    }
   },
   {
@@ -282,6 +1048,35 @@
    "clue": {
     "text": "Figure of importance to American defence",
     "enumeration": "8"
+   },
+   "solution": "PENTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure of importance to American defence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Figure of importance to American defence",
+       "at": 0,
+       "note": "a figure can be a shape in geometry, and one such shape gives its name to a military headquarters near Washington"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior general matters to the security of the United States.",
+     "walkthrough": "The 'figure' is not a person or a number but a shape, that of the building in Virginia which houses the US Department of Defense.",
+     "definitionFit": "It is a five-sided shape and also the name of the US military headquarters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -295,6 +1090,53 @@
    "clue": {
     "text": "Look a short distance back for the animal",
     "enumeration": "7"
+   },
+   "solution": "GAZELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the animal",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "GAZE",
+       "note": "to gaze is to look steadily"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back tells you to read a piece in the backward direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a short distance",
+         "at": 5,
+         "gives": "ELL",
+         "note": "an ell is an old measure of cloth, 45 inches in England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone glances behind to find a creature that has strayed.",
+     "walkthrough": "The ell is an obsolete cloth measure that survives mainly in crosswords and in 'give him an inch and he'll take an ell'.",
+     "definitionFit": "It is a small, graceful antelope of Africa and Asia, one example of an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -308,6 +1150,41 @@
    "clue": {
     "text": "Satisfied with a quarter measure",
     "enumeration": "4"
+   },
+   "solution": "METE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "measure",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Satisfied",
+       "at": 0,
+       "gives": "MET",
+       "note": "a condition that has been satisfied has been met"
+      },
+      {
+       "words": "a quarter",
+       "at": 15,
+       "gives": "E",
+       "note": "a quarter can be a compass direction, here east, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker is content with a small helping.",
+     "walkthrough": "'Quarter measure' reads as one small quantity, but the two words do separate jobs.",
+     "definitionFit": "It is an old verb for measuring, surviving in the sense of dealing out punishment or justice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -321,6 +1198,46 @@
    "clue": {
     "text": "Capacity to get on after bitterness?",
     "enumeration": "6"
+   },
+   "solution": "GALLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capacity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bitterness",
+       "at": 25,
+       "gives": "GALL",
+       "note": "gall is bile, and so bitterness of feeling"
+      },
+      {
+       "words": "on",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is able to be friendly again once a quarrel is over.",
+     "walkthrough": "'Capacity to get on' suggests an ability to be friends, but the capacity is a volume.",
+     "definitionFit": "It is a unit used for volume, eight pints, and so a measure of capacity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capacity"
+    }
    }
   },
   {
@@ -334,6 +1251,30 @@
    "clue": {
     "text": "Supports employees",
     "enumeration": "6"
+   },
+   "solution": "STAFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supports",
+      "at": 0,
+      "meaning": "sticks or poles that a person leans on"
+     },
+     {
+      "text": "employees",
+      "at": 9,
+      "meaning": "the workforces of companies"
+     }
+    ],
+    "explanation": {
+     "surface": "A boss stands up for the workers.",
+     "walkthrough": "'Supports' reads as a verb, but it can be a plural noun.",
+     "definitionFit": "Sticks carried for walking give support, and a company's workers are its employees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supports"
+    }
    }
   },
   {
@@ -347,6 +1288,40 @@
    "clue": {
     "text": "Wine cartel re-organised",
     "enumeration": "6"
+   },
+   "solution": "CLARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "re-organised",
+       "at": 12,
+       "note": "re-organised means arranged differently, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cartel",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of wine producers fixing prices has been restructured.",
+     "walkthrough": "'Wine cartel' reads as one phrase, but the definition stops after the first word.",
+     "definitionFit": "It is the traditional British name for red Bordeaux, a kind of wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cartel"
+    }
    }
   },
   {
@@ -360,6 +1335,34 @@
    "clue": {
     "text": "He savagely attacked Roman civilisation",
     "enumeration": "6"
+   },
+   "solution": "ATTILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He savagely attacked Roman civilisation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He savagely attacked Roman civilisation",
+       "at": 0,
+       "note": "taken literally, this describes a leader of the Huns who invaded the empire in the fifth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic is scathing about the culture of ancient Rome.",
+     "walkthrough": "'Attacked' might suggest a harsh critic, or 'savagely' a VANDAL, which also has six letters; but this is one named leader.",
+     "definitionFit": "He was the fifth-century king of the Huns whose armies ravaged the Roman Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attacked"
+    }
    }
   },
   {
@@ -373,6 +1376,35 @@
    "clue": {
     "text": "Members of this society have a lot in common",
     "enumeration": "8"
+   },
+   "solution": "AFFLUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members of this society have a lot in common",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Members of this society have a lot in common",
+       "at": 0,
+       "note": "read 'have a lot' as own a great deal: that is what the members all share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in a club find that they share many interests.",
+     "walkthrough": "The answer is the word that goes before 'society' in the title of J. K. Galbraith's 1958 book about wealth in post-war America.",
+     "definitionFit": "In a society described this way people are wealthy, so having a lot is what they share."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -386,6 +1418,42 @@
    "clue": {
     "text": "Comfortably placed with arms raised",
     "enumeration": "4"
+   },
+   "solution": "SNUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfortably placed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 29,
+       "note": "raised means lifted up, so in a down entry the letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arms",
+       "at": 24,
+       "gives": "GUNS",
+       "note": "arms are weapons, such as firearms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stretched out in an easy chair with hands above their head.",
+     "walkthrough": "The arms are weapons, not limbs.",
+     "definitionFit": "Someone cosy and warm is comfortably placed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -405,6 +1473,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEFTBANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pushed the boat out",
+      "at": 0,
+      "meaning": "taken literally: set off from the river's edge"
+     },
+     {
+      "text": "in Paris?",
+      "at": 20,
+      "meaning": "a district of the French capital, south of the Seine, known for artists and students"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone spent lavishly on a celebration in the French capital.",
+     "walkthrough": "'Push the boat out' is a British idiom for spending lavishly, but here it is taken literally.",
+     "definitionFit": "Pushing a boat out means departing from the riverside, and the name also belongs to the part of Paris south of the Seine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pushed"
+    }
    }
   },
   {
@@ -418,6 +1511,29 @@
    "clue": {
     "text": "Making an attempt to be difficult",
     "enumeration": "6"
+   },
+   "solution": "TRYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making an attempt",
+      "at": 0,
+      "meaning": "having a go at something"
+     },
+     {
+      "text": "difficult",
+      "at": 24,
+      "meaning": "hard to put up with, as in a tiresome day or person"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is being awkward on purpose.",
+     "definitionFit": "Having a go is making an attempt, and a difficult person or time tests your patience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difficult"
+    }
    }
   },
   {
@@ -437,6 +1553,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NESTEGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do they encourage laying in a little money?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do they encourage laying in a little money?",
+       "at": 0,
+       "note": "laying in means storing up, but it also suggests hens, which are given a dummy to persuade them to lay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether certain people promote thrift.",
+     "walkthrough": "Farmers put a real or china one under a hen to encourage her to lay; that practice gave us the word for savings.",
+     "definitionFit": "These are savings put by for the future, named after the objects left to coax hens into laying."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "laying"
+    }
    }
   },
   {
@@ -450,6 +1595,58 @@
    "clue": {
     "text": "Somehow lost on points-or was robbed?",
     "enumeration": "6"
+   },
+   "solution": "STOLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "robbed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on attaches one piece to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Somehow",
+         "at": 0,
+         "note": "somehow means in some way or other, so the letters may come in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lost",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "points",
+       "at": 16,
+       "gives": "EN",
+       "note": "points of the compass, here east and north, E and N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer was beaten by the judges' decision, or perhaps cheated of victory.",
+     "walkthrough": "Boxing gives the picture: a fighter loses 'on points' when the judges' scores go against him, and his fans cry that he 'was robbed'.",
+     "definitionFit": "Both describe what a thief has taken, though strictly it is the owner who is robbed and the goods that are taken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   }
  ]

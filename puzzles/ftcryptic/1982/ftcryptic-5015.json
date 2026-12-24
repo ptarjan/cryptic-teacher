@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "RICKSHAW",
    "2-down": "CONSTRAIN",
@@ -37,8 +37,33 @@
    "26-across": "TIEPIN",
    "27-across": "STIPITES",
    "1-down": "REDACT"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "ASSAI",
+    "sure": 97,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "SNUB",
+    "sure": 88,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "REAR",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TEASEL",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +77,41 @@
     "text": "Stacks fruit in vehicle",
     "enumeration": "8"
    },
-   "solution": "RICKSHAW"
+   "solution": "RICKSHAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicle",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stacks",
+       "at": 0,
+       "gives": "RICKS",
+       "note": "ricks are stacks of hay or straw"
+      },
+      {
+       "words": "fruit",
+       "at": 7,
+       "gives": "HAW",
+       "note": "a haw is the red berry of the hawthorn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is loading crates of apples and pears into a van.",
+     "walkthrough": "'Stacks' looks like the verb for loading the van; it is a plural noun, the kind found in a hayfield.",
+     "definitionFit": "It is a light two-wheeled passenger cart, pulled by a person on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stacks"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,7 +125,40 @@
     "text": "Edit Soviet decree",
     "enumeration": "6"
    },
-   "solution": "REDACT"
+   "solution": "REDACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soviet",
+       "at": 5,
+       "gives": "RED",
+       "note": "red is a nickname for a communist, and so for anything Soviet"
+      },
+      {
+       "words": "decree",
+       "at": 12,
+       "gives": "ACT",
+       "note": "an act is a law or decree passed by a government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A censor is revising an order issued by the Kremlin.",
+     "definitionFit": "To prepare a text for publication, revising or blacking out parts, is to do an editor's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soviet"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,10 +169,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Directs the steering of a pro procession of vehicles to oblige",
+    "text": "Directs the steering of a procession of vehicles to oblige",
     "enumeration": "9"
    },
-   "solution": "CONSTRAIN"
+   "solution": "CONSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to oblige",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Directs the steering of",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to con a ship is to direct its steering"
+      },
+      {
+       "words": "a procession of vehicles",
+       "at": 24,
+       "gives": "TRAIN",
+       "note": "a train is a line of vehicles or animals travelling together, not only one on rails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful marshal guides a line of cars along its route.",
+     "walkthrough": "'To oblige' suggests doing a favour, but here it means to force. The nautical verb 'con' is also the source of 'conning tower'.",
+     "definitionFit": "Both mean to compel someone, leaving them no choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oblige"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +220,41 @@
     "text": "Note arrival of the sun",
     "enumeration": "5"
    },
-   "solution": "SOLAR"
+   "solution": "SOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the sun",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "SOL",
+       "note": "sol is the fifth note of the sung scale, also written soh"
+      },
+      {
+       "words": "arrival",
+       "at": 5,
+       "gives": "AR",
+       "note": "AR is a timetable abbreviation for arrival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early riser writes down the time of dawn.",
+     "walkthrough": "'Note' reads as an instruction to write something down, and 'arrival of the sun' as daybreak; cut the phrase after 'arrival'.",
+     "definitionFit": "It is the adjective for anything belonging to our star, as in energy or eclipse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,6 +267,46 @@
    "clue": {
     "text": "Nickname given to Adjutant General with no soldiers",
     "enumeration": "7"
+   },
+   "solution": "AGNOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nickname given",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Adjutant General",
+       "at": 18,
+       "gives": "AG",
+       "note": "AG is the abbreviation for Adjutant General, a senior army administrator"
+      },
+      {
+       "words": "no",
+       "at": 40,
+       "gives": "NO"
+      },
+      {
+       "words": "soldiers",
+       "at": 43,
+       "gives": "MEN",
+       "note": "men are the ordinary soldiers under an officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior officer without any troops gets teased about it.",
+     "walkthrough": "The word is Roman: an extra name added to a citizen's others, often for a feat, as Africanus was for Scipio.",
+     "definitionFit": "In ancient Rome it was an additional name bestowed on someone, and it is used loosely for any such tag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "given"
+    }
    }
   },
   {
@@ -121,7 +321,41 @@
     "text": "Father called for a knife",
     "enumeration": "6"
    },
-   "solution": "PARANG"
+   "solution": "PARANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a knife",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "called",
+       "at": 7,
+       "gives": "RANG",
+       "note": "rang means telephoned, a British sense of called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad shouts for someone to bring him a blade.",
+     "walkthrough": "'Called for' looks like one phrase meaning demanded; split it, and the calling is done by telephone.",
+     "definitionFit": "It is a heavy Malay blade used for clearing jungle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +369,29 @@
     "text": "Like the food of the gods and relating to a former bishop of Milan",
     "enumeration": "9"
    },
-   "solution": "AMBROSIAN"
+   "solution": "AMBROSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the food of the gods",
+      "at": 0,
+      "meaning": "in Greek myth the gods ate ambrosia, and this is an adjective from it"
+     },
+     {
+      "text": "relating to a former bishop of Milan",
+      "at": 30,
+      "meaning": "St Ambrose was bishop of Milan in the fourth century, and gives his name to a style of chant"
+     }
+    ],
+    "explanation": {
+     "surface": "A divine dish is linked with an Italian churchman.",
+     "walkthrough": "The saint's name and the heavenly food share one Greek root, meaning immortal.",
+     "definitionFit": "One sense describes something divinely delicious, the other the chant and rite associated with a fourth-century saint."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -148,6 +404,31 @@
    "clue": {
     "text": "Brazilian palm that means very much to a musician",
     "enumeration": "5"
+   },
+   "solution": "ASSAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazilian palm",
+      "at": 0,
+      "meaning": "a South American tree whose purple berries are now sold as a health food, usually spelt with a single S sound"
+     },
+     {
+      "text": "very much to a musician",
+      "at": 26,
+      "meaning": "an Italian word in scores that strengthens a tempo marking, as after 'allegro'"
+     }
+    ],
+    "explanation": {
+     "surface": "A tropical tree is dear to a player's heart.",
+     "walkthrough": "'Means very much to' sounds like affection; it is a translation, giving what an Italian word on a score tells the player.",
+     "definitionFit": "One is a tree with edible berries, the other the Italian for 'very' in a tempo marking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -162,7 +443,52 @@
     "text": "Go in search of pleasure and get on railway — a favourite hobby of Heath Robinson",
     "enumeration": "8"
    },
-   "solution": "GADGETRY"
+   "solution": "GADGETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a favourite hobby of Heath Robinson",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 33,
+       "note": "in a down answer, what is on something else is written directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go in search of pleasure",
+       "at": 0,
+       "gives": "GAD",
+       "note": "to gad is to go about looking for fun, as in gadabout"
+      },
+      {
+       "words": "get",
+       "at": 29,
+       "gives": "GET"
+      },
+      {
+       "words": "railway",
+       "at": 36,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasure-seeker boards a train, as a famous cartoonist loved to do.",
+     "walkthrough": "William Heath Robinson was an English cartoonist known for drawing absurdly elaborate machines for simple tasks.",
+     "definitionFit": "The cartoonist delighted in ingenious contraptions held together with knotted string and pulleys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,6 +501,46 @@
    "clue": {
     "text": "Fondling daughter along with fish",
     "enumeration": "8"
+   },
+   "solution": "DANDLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fondling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "daughter",
+       "at": 9,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, used in family trees"
+      },
+      {
+       "words": "along with",
+       "at": 18,
+       "gives": "AND",
+       "note": "and joins one thing to another, just as along with does"
+      },
+      {
+       "words": "fish",
+       "at": 29,
+       "gives": "LING",
+       "note": "ling is a long food fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent cuddles a girl and her pet fish.",
+     "definitionFit": "Bouncing a baby on the knee is a way of petting it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -189,7 +555,46 @@
     "text": "Belittled active duty outside military camp",
     "enumeration": "6"
    },
-   "solution": "ABASED"
+   "solution": "ABASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belittled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 22,
+       "note": "what is outside something surrounds it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "active duty",
+       "at": 10,
+       "gives": "AD",
+       "note": "AD is a military abbreviation for active duty"
+      },
+      {
+       "words": "military camp",
+       "at": 30,
+       "gives": "BASE",
+       "note": "a base is a place where troops are stationed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers sneer at service beyond the barracks.",
+     "definitionFit": "Someone humbled or lowered in rank and esteem has been made to seem small."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -200,8 +605,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "It Short and blunt insulting remark",
+    "text": "Short and blunt insulting remark",
     "enumeration": "4"
+   },
+   "solution": "SNUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short and blunt",
+      "at": 0,
+      "meaning": "describes a nose that is stubby and turned up"
+     },
+     {
+      "text": "insulting remark",
+      "at": 16,
+      "meaning": "a slight or rebuff, made to put someone down"
+     }
+    ],
+    "explanation": {
+     "surface": "A curt speaker says something rude in very few words.",
+     "walkthrough": "'Short and blunt' seems to describe the remark's manner; it describes the shape of a nose.",
+     "definitionFit": "One sense is the adjective for a stubby nose, the other a noun for a cutting slight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blunt"
+    }
    }
   },
   {
@@ -215,6 +644,38 @@
    "clue": {
     "text": "Provide food for, in broken crate",
     "enumeration": "5"
+   },
+   "solution": "CATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide food for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 21,
+       "note": "something broken is no longer in its proper order, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crate",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone packs a picnic in a smashed box.",
+     "definitionFit": "To supply the meals at a party or wedding is to do this for the guests."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -228,6 +689,59 @@
    "clue": {
     "text": "Instrument required by person taking one note in front of another",
     "enumeration": "9"
+   },
+   "solution": "MANDOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 30,
+       "note": "someone taking a thing has it beside them, so the next piece is joined on"
+      },
+      {
+       "text": "in front of",
+       "at": 46,
+       "note": "one piece stands before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "person",
+       "at": 23,
+       "gives": "MAN",
+       "note": "man can mean any human being, as in 'every man for himself'"
+      },
+      {
+       "words": "one note",
+       "at": 37,
+       "gives": "DO",
+       "note": "do is the first note of the sung scale, also written doh"
+      },
+      {
+       "words": "another",
+       "at": 58,
+       "gives": "LINE",
+       "note": "a second kind of note: a line is a short letter, as in 'drop me a line'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician plays a tune, note by note.",
+     "walkthrough": "The metronome is a tempting instrument here, but it does not come out of the wordplay. The two notes are of different kinds, one sung and one written.",
+     "definitionFit": "It is a variant spelling of the plucked, lute-like member of the strings, and also a kitchen slicer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
    }
   },
   {
@@ -241,6 +755,47 @@
    "clue": {
     "text": "Fruit is appearing in wet weather",
     "enumeration": "6"
+   },
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 9,
+       "note": "what appears in something is found within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wet weather",
+       "at": 22,
+       "gives": "RAIN",
+       "note": "rain is the usual wet weather"
+      },
+      {
+       "words": "is",
+       "at": 6,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Berries are ripening on the bushes during a downpour.",
+     "walkthrough": "'Is appearing' reads as one verb, but 'is' supplies its own two letters.",
+     "definitionFit": "It is a dried grape, familiar from cakes and muesli."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -255,7 +810,35 @@
     "text": "Avoiding the usual customs",
     "enumeration": "9"
    },
-   "solution": "SMUGGLING"
+   "solution": "SMUGGLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoiding the usual customs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Avoiding the usual customs",
+       "at": 0,
+       "note": "customs can be the officials who check goods and collect duty at a border, and these are being dodged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A free spirit refuses to follow tradition.",
+     "walkthrough": "'Customs' suggests habits and traditions; here they are the officers at the port, who are being evaded.",
+     "definitionFit": "Bringing goods in secretly means dodging the border officers and the duty they charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "customs"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,6 +851,48 @@
    "clue": {
     "text": "Born before surgeon who introduced antiseptics, but he may have treated it",
     "enumeration": "7"
+   },
+   "solution": "BLISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he may have treated it",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 5,
+       "note": "one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Born",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the abbreviation for born, used with dates of birth"
+      },
+      {
+       "words": "surgeon who introduced antiseptics",
+       "at": 12,
+       "gives": "LISTER",
+       "note": "Joseph Lister was the British surgeon who pioneered antiseptic surgery in the 1860s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early doctor tended a patient without the benefit of antiseptics.",
+     "walkthrough": "The 'he' is the surgeon already met in the wordplay, and the answer is the 'it', a complaint he might have seen.",
+     "definitionFit": "It is a sore bubble on the skin, the sort of minor injury a doctor could tend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Born"
+    }
    }
   },
   {
@@ -282,7 +907,41 @@
     "text": "Cut down on fat for a period of three months",
     "enumeration": "9"
    },
-   "solution": "TRIMESTER"
+   "solution": "TRIMESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a period of three months",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut down on",
+       "at": 0,
+       "gives": "TRIM",
+       "note": "to trim is to reduce something, as with costs or spending"
+      },
+      {
+       "words": "fat",
+       "at": 12,
+       "gives": "ESTER",
+       "note": "natural fats are esters, compounds of glycerol and fatty acids"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dieter eats less butter for a quarter of the year.",
+     "walkthrough": "The dieting advice hides some chemistry: 'fat' is named by the class of compound it belongs to.",
+     "definitionFit": "Pregnancy is divided into three of these, each about thirteen weeks long."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fat"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,6 +954,48 @@
    "clue": {
     "text": "Frustrated by the answer to a clue found in a plot",
     "enumeration": "8"
+   },
+   "solution": "BLIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frustrated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 35,
+       "note": "what is found in something lies within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a plot",
+       "at": 44,
+       "gives": "BED",
+       "note": "a bed is a plot of ground where flowers or vegetables grow"
+      },
+      {
+       "words": "the answer to a clue",
+       "at": 14,
+       "gives": "LIGHT",
+       "note": "light is the crossword term for an answer as entered in the grid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective is annoyed by a mystery's solution.",
+     "walkthrough": "'Clue' and 'plot' suggest a whodunnit; the clue is a crossword's and the plot is in a garden.",
+     "definitionFit": "Hopes or careers that have been spoiled or ruined have been thwarted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
    }
   },
   {
@@ -309,7 +1010,51 @@
     "text": "Inject oxygen into Old World monkey to produce mental laziness",
     "enumeration": "7"
    },
-   "solution": "LANGUOR"
+   "solution": "LANGUOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mental laziness",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Inject",
+       "at": 0,
+       "note": "to inject is to put something inside, so one piece is pushed within another"
+      },
+      {
+       "text": "into",
+       "at": 14,
+       "note": "into marks which way the insertion goes, from outside to within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old World monkey",
+       "at": 19,
+       "gives": "LANGUR",
+       "note": "a langur is a long-tailed, leaf-eating monkey of Asia"
+      },
+      {
+       "words": "oxygen",
+       "at": 7,
+       "gives": "O",
+       "note": "O is the chemical symbol for oxygen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A laboratory experiment on an animal makes it dozy.",
+     "definitionFit": "It is a dreamy lack of energy, when making any effort of thought seems too much."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -322,6 +1067,30 @@
    "clue": {
     "text": "Raise the back",
     "enumeration": "4"
+   },
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raise",
+      "at": 0,
+      "meaning": "to bring up children or animals"
+     },
+     {
+      "text": "the back",
+      "at": 6,
+      "meaning": "the hind part of something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone lifts the hind end of a heavy object.",
+     "walkthrough": "The clue sounds like one instruction about lifting; it is two separate meanings side by side.",
+     "definitionFit": "One sense is a verb for bringing up young, the other a noun for the hindmost part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Raise"
+    }
    }
   },
   {
@@ -336,7 +1105,41 @@
     "text": "Hills in which people curtsy",
     "enumeration": "6"
    },
-   "solution": "MENDIP"
+   "solution": "MENDIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "people",
+       "at": 15,
+       "gives": "MEN",
+       "note": "men can mean human beings in general"
+      },
+      {
+       "words": "curtsy",
+       "at": 22,
+       "gives": "DIP",
+       "note": "to curtsy is to dip by bending the knees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Polite villagers bob to one another in the uplands.",
+     "walkthrough": "The Mendip Hills are a limestone range in Somerset, in south-west England, that includes Cheddar Gorge.",
+     "definitionFit": "It names a limestone range in Somerset, usually met in the plural or as a label for the area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1153,38 @@
     "text": "Some art arranged for the master of an art",
     "enumeration": "7"
    },
-   "solution": "MAESTRO"
+   "solution": "MAESTRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the master of an art",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 9,
+       "note": "to arrange things is to put them in a new order, so these letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some art",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paintings are hung for a great artist's approval.",
+     "definitionFit": "The title is given to a great conductor, composer or other supreme performer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -363,6 +1197,35 @@
    "clue": {
     "text": "Prickly dried flower head that should make a pile",
     "enumeration": "6"
+   },
+   "solution": "TEASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prickly dried flower head that should make a pile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prickly dried flower head that should make a pile",
+       "at": 0,
+       "note": "pile can be the soft raised surface of cloth, and a bristly plant head was used to brush it up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead thistle ought to earn somebody a fortune.",
+     "walkthrough": "'Make a pile' suggests getting rich; the pile is the nap on woollen cloth, which weavers raised with these bristly heads.",
+     "definitionFit": "Cloth-makers combed wool with this plant's spiny head to raise the nap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pile"
+    }
    }
   },
   {
@@ -382,6 +1245,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOINGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The current price",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to enter",
+       "at": 18,
+       "gives": "GOIN",
+       "note": "to enter is to go in"
+      },
+      {
+       "words": "metal framework",
+       "at": 27,
+       "gives": "GRATE",
+       "note": "a grate is a frame of metal bars, as in a fireplace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor asks today's admission charge for a steel structure.",
+     "walkthrough": "'Price to enter' looks like an admission fee, but the price stops before 'to'. The first piece runs over the break between the answer's two words.",
+     "definitionFit": "It is the amount usually charged for something at the present time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
    }
   },
   {
@@ -396,7 +1294,46 @@
     "text": "Perfect notion left to follow",
     "enumeration": "5"
    },
-   "solution": "IDEAL"
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 20,
+       "note": "what follows comes afterwards, so this piece goes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notion",
+       "at": 8,
+       "gives": "IDEA",
+       "note": "a notion is an idea"
+      },
+      {
+       "words": "left",
+       "at": 15,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flawless political theory remains for others to pursue.",
+     "definitionFit": "Both describe something that could not be bettered, as in 'the perfect spot for a picnic'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 25,
@@ -409,6 +1346,48 @@
    "clue": {
     "text": "Bird embracing soldiers the day before a special event",
     "enumeration": "5"
+   },
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 5,
+       "note": "in an embrace the two sides are pressed close together, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 15,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "the day before a special event",
+       "at": 24,
+       "gives": "EVE",
+       "note": "eve is the day before a festival or occasion, as with Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl hugs the troops on the night before a big parade.",
+     "walkthrough": "'Embracing' suggests that one piece surrounds another, but here the two simply sit side by side.",
+     "definitionFit": "It is the female ruff, a wading relative of the sandpiper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embracing"
+    }
    }
   },
   {
@@ -423,7 +1402,42 @@
     "text": "Transfer to a larger container for one who drinks up",
     "enumeration": "5"
    },
-   "solution": "REPOT"
+   "solution": "REPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer to a larger container",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 50,
+       "note": "in a down answer, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who drinks",
+       "at": 35,
+       "gives": "TOPER",
+       "note": "a toper is a habitual heavy drinker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barman pours a small beer into a bigger glass for a thirsty customer.",
+     "walkthrough": "'Drinks up' looks like one phrase for emptying a glass; 'up' does a separate job. The container belongs to a gardener, not a barman.",
+     "definitionFit": "Gardeners do this to a plant whose roots have outgrown their present home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1457,58 @@
      }
     ]
    },
-   "solution": "TIEPIN"
+   "solution": "TIEPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fastener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 38,
+       "note": "what is inside something is surrounded by it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "metal",
+       "at": 19,
+       "gives": "TIN",
+       "note": "tin is a metal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "that is",
+         "at": 25,
+         "gives": "IE",
+         "note": "IE is the abbreviation of the Latin id est, that is"
+        },
+        {
+         "words": "soft",
+         "at": 33,
+         "gives": "P",
+         "note": "P stands for piano, the musical direction to play softly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clasp has a hard shell and a squashy core.",
+     "definitionFit": "It holds a man's neckwear in place against his shirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1522,46 @@
     "text": "Stemlike structures to dump in areas of land",
     "enumeration": "8"
    },
-   "solution": "STIPITES"
+   "solution": "STIPITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stemlike structures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "areas of land",
+       "at": 31,
+       "gives": "SITES",
+       "note": "sites are plots of land, as for building"
+      },
+      {
+       "words": "dump",
+       "at": 23,
+       "gives": "TIP",
+       "note": "to tip rubbish is to dump it, a British use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tall thin objects are due to be left as rubbish on building plots.",
+     "definitionFit": "The plural of 'stipes', the botanist's word for a stalk such as a mushroom's."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -470,6 +1574,48 @@
    "clue": {
     "text": "Drag with great effort in river flood",
     "enumeration": "6"
+   },
+   "solution": "DELUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flood",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 26,
+       "gives": "DEE",
+       "note": "the Dee is a river name found in Scotland and in Wales"
+      },
+      {
+       "words": "Drag with great effort",
+       "at": 0,
+       "gives": "LUG",
+       "note": "to lug is to haul something heavy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rescuers haul something heavy out of a swollen waterway.",
+     "walkthrough": "'River flood' looks like one thing, but the two words part company: one is a named British river.",
+     "definitionFit": "Both are an overwhelming rush of water, such as the one Noah survived."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "river"
+    }
    }
   },
   {
@@ -484,7 +1630,42 @@
     "text": "Pal tours around in a type of carriage",
     "enumeration": "8"
    },
-   "solution": "POSTURAL"
+   "solution": "POSTURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a type of carriage",
+      "at": 17,
+      "note": "an adjective is wanted: concerned with carriage, in the sense of how the body is held"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 10,
+       "note": "around suggests moving about in all directions, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pal tours",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend goes sightseeing in a horse-drawn vehicle.",
+     "walkthrough": "The carriage has no wheels: it is the way someone stands or holds themselves.",
+     "definitionFit": "It describes anything to do with bearing, the way a person sits or stands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
+   }
   }
  ]
 }
