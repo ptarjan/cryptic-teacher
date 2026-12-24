@@ -683,7 +683,8 @@ check "pool_bag asks pool_bags first" \
   "$(awk '/^pool_bag\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c '^  pool_bags || return 0$')" "1"
 BAG_FIELDS=$(sed -n 's/^BAG_FIELDS=\(.*\)$/\1/p' tools/prereset_backfill.sh | tr -d '"')  # bag_field reads it
 declare -A SHAPE_RULE_OF=()  # pool_what reads it; the script declares it at top level
-bagfns=$(awk '/^(pool_bags|pool_what|bag_rule|bag_field|bag_prompt)\(\) \{/,/^\}/' tools/prereset_backfill.sh)
+bagfns=$(awk '/^(pool_bags|pool_what|bag_rule|bag_field|bag_prompt)\(\) \{/,/^\}/' tools/prereset_backfill.sh
+  awk '/^worker_bag_task\(\) \{/,/^\}/' tools/puzzle_worker.sh)
 # shellcheck disable=SC2034  # read by the eval'd functions
 bags_for() ( eval "$bagfns"; DRY_RUN="${2:-0}" WAVE_WHAT="$1"; pool_bags && echo yes || echo no )
 check "which pools bag: Annotate, a shape rule, a bag field, the blog re-check; not wordplay.unchecked or a dry run" \
