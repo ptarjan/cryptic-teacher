@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -827,9 +828,45 @@
     "text": "You'll find everything in the exhibition."
    },
    "solution": "SHALLOW",
-   "annotationWithheld": {
-    "why": "You'll find everything in the exhibition. ALL inside SHOW gives the letters, but no word defines the answer and 'You'll find' is left as a link, which a wordplay-only clue cannot have.",
-    "clue": "You'll find everything in the exhibition."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You'll find",
+       "at": 0,
+       "note": "you'll find says that one thing is to be discovered within another"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the exhibition",
+       "at": 26,
+       "gives": "SHOW",
+       "note": "an exhibition is a show"
+      },
+      {
+       "words": "everything",
+       "at": 12,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is promised that nothing is missing from the display.",
+     "walkthrough": "No word defines the answer: in old Times puzzles the wordplay could be the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exhibition"
+    }
    }
   },
   {
@@ -1165,25 +1202,17 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 7,
-       "note": "the letters stand for, or turn into, the answer, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "I went",
        "at": 0,
-       "note": "the letters to be rearranged"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone who set off to fetch some string.",
-     "walkthrough": "'Went for' reads as fetched; 'I went' is rearranged to give the answer.",
-     "definitionFit": "Strong cord made of twisted strands is a kind of string."
+     "surface": "Someone popped out to buy a ball of cord.",
+     "definitionFit": "Both are names for thin cord used to tie up parcels."
     },
     "features": {
      "aptDefinition": false,
