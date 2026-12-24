@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -797,10 +798,33 @@
     "enumeration": "8"
    },
    "solution": "HERMIONE",
-   "annotationWithheld": {
-    "why": "'No, I'm here, she says': an anagram of NO I'M HERE, with 'she' as the definition, but no word in the clue signals the anagram",
-    "clue": "No, I'm here, she says",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she says",
+      "at": 14,
+      "note": "it tells you the speaker is a woman, and her name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No, I'm here",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman corrects someone who has been looking for her in the wrong place.",
+     "walkthrough": "The definition says only that the speaker is female; Shakespeare's queen in The Winter's Tale is the best-known bearer of the name.",
+     "definitionFit": "It is a woman's name, borne by the wronged queen in The Winter's Tale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {
