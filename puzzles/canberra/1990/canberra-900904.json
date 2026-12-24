@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-down": "CONVERSE",
+   "2-down": "STUN",
+   "3-down": "CARROT",
+   "5-down": "RESTORED",
+   "6-down": "SCARLATINA",
+   "7-down": "PRESTO",
+   "8-across": "CONTRACT",
+   "9-across": "ESCORT",
+   "10-across": "EVEN",
+   "13-down": "ELECTORATE",
+   "15-across": "REVERED",
+   "16-down": "EXAMINER",
+   "17-across": "ADVISED",
+   "21-down": "OPENER",
+   "22-down": "SIGNET",
+   "23-across": "REFRAINING",
+   "24-down": "MAGE",
+   "25-across": "SETTLE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "STAGING",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "STRIKES",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "MEWS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +74,41 @@
     "text": "Do poetry talk",
     "enumeration": "8"
    },
-   "solution": "CONVERSE"
+   "solution": "CONVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talk",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0,
+       "gives": "CON",
+       "note": "to do someone is slang for to swindle them, which is to con"
+      },
+      {
+       "words": "poetry",
+       "at": 3,
+       "gives": "VERSE",
+       "note": "verse is another word for poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to give a lecture about poems.",
+     "walkthrough": "'Do' looks like an ordinary helping verb, but it is slang for cheating someone.",
+     "definitionFit": "To hold a conversation with someone is to talk with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +122,43 @@
     "text": "Overheads that stupefy?",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupefy",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Over",
+       "at": 0,
+       "note": "over can mean turned upside down, and in a down clue that sends letters up the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heads",
+       "at": 4,
+       "gives": "NUTS",
+       "note": "nuts are heads in slang, as in 'off his nut'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business running costs are high enough to leave someone dazed.",
+     "walkthrough": "'Overheads' looks like the running costs of a business, but it has to be cut into 'over' and 'heads'.",
+     "definitionFit": "To knock someone senseless or daze them is to stupefy them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Overheads"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +172,36 @@
     "text": "Not the motorist's favourite vegetable perhaps",
     "enumeration": "6"
    },
-   "solution": "CARROT"
+   "solution": "CARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetable perhaps",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR ROT",
+     "parts": [
+      {
+       "words": "Not the motorist's favourite",
+       "at": 0,
+       "note": "rust and decay in a vehicle, which no driver wants to find"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver dislikes one particular item on the dinner plate.",
+     "walkthrough": "The phrase seems to say which vegetable drivers dislike, but it describes corrosion in the bodywork.",
+     "definitionFit": "It is an orange root eaten as a vegetable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,6 +214,30 @@
    "clue": {
     "text": "Putting on a show in the greenhouse",
     "enumeration": "7"
+   },
+   "solution": "STAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting on a show",
+      "at": 0,
+      "meaning": "presenting a play or other entertainment to an audience"
+     },
+     {
+      "text": "in the greenhouse",
+      "at": 18,
+      "meaning": "the shelves or benches found there, on which pots of plants stand"
+     }
+    ],
+    "explanation": {
+     "surface": "A performance takes place among the tomato plants.",
+     "walkthrough": "Gardeners use the word for the slatted benches that hold pots and seed trays under glass.",
+     "definitionFit": "A theatre company does this with a play, and gardeners stand their pots on it under glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
    }
   },
   {
@@ -86,7 +252,31 @@
     "text": "Repaired and put back in the warehouse",
     "enumeration": "8"
    },
-   "solution": "RESTORED"
+   "solution": "RESTORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repaired",
+      "at": 0,
+      "meaning": "mended and returned to good condition"
+     },
+     {
+      "text": "put back in the warehouse",
+      "at": 13,
+      "meaning": "placed in storage for a second time, as if the word had a hyphen after its first two letters"
+     }
+    ],
+    "explanation": {
+     "surface": "Damaged goods were fixed and returned to stock.",
+     "walkthrough": "The second reading treats the opening RE as 'again' and the rest as what a warehouse does with goods.",
+     "definitionFit": "Something mended is back in good condition, and goods returned to a depot are in storage again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "warehouse"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +290,47 @@
     "text": "Fever found in southern girls",
     "enumeration": "10"
    },
-   "solution": "SCARLATINA"
+   "solution": "SCARLATINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fever",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the abbreviation for south or southern"
+      },
+      {
+       "words": "girls",
+       "at": 24,
+       "gives": "CARLA",
+       "note": "Carla is a girl's name"
+      },
+      {
+       "words": "girls",
+       "at": 24,
+       "gives": "TINA",
+       "note": "Tina is another girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young women from the south are suffering from an illness.",
+     "walkthrough": "'Southern' does not describe the girls: it supplies its own letter, and two separate names follow.",
+     "definitionFit": "It is the medical name for scarlet fever, an infection that brings a red rash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "southern"
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +344,49 @@
     "text": "All others come into flower quickly",
     "enumeration": "6"
    },
-   "solution": "PRESTO"
+   "solution": "PRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quickly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "come into",
+       "at": 11,
+       "note": "to come into a place is to enter it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flower",
+       "at": 21,
+       "gives": "PO",
+       "note": "a flower can be a thing that flows, a river, here the Po in Italy"
+      },
+      {
+       "words": "All others",
+       "at": 0,
+       "gives": "REST",
+       "note": "the rest means all the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remaining plants bloom in no time.",
+     "walkthrough": "'Come into flower' means to bloom, but this flower is something that flows.",
+     "definitionFit": "It is a musical direction meaning very fast, and is also what a conjuror says as something happens at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +400,30 @@
     "text": "Agreement to draw together",
     "enumeration": "8"
    },
-   "solution": "CONTRACT"
+   "solution": "CONTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreement",
+      "at": 0,
+      "meaning": "a formal deal that binds the people who sign it"
+     },
+     {
+      "text": "to draw together",
+      "at": 10,
+      "meaning": "to shrink or tighten, as a muscle does"
+     }
+    ],
+    "explanation": {
+     "surface": "A treaty is signed so that two sides can become closer.",
+     "walkthrough": "The noun and the verb are stressed differently: the deal on its first syllable, the shrinking on its second.",
+     "definitionFit": "A signed deal binds its parties, and a muscle that tightens pulls itself in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 9,
@@ -142,7 +437,30 @@
     "text": "Prudent protection for car",
     "enumeration": "6"
    },
-   "solution": "ESCORT"
+   "solution": "ESCORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prudent protection",
+      "at": 0,
+      "meaning": "a guard who goes along with someone to keep them safe"
+     },
+     {
+      "text": "car",
+      "at": 23,
+      "meaning": "a long-running model of family hatchback made by Ford"
+     }
+    ],
+    "explanation": {
+     "surface": "A careful owner makes sure the family vehicle is well guarded.",
+     "walkthrough": "'Protection for car' suggests insurance or a garage, but 'car' stands alone as a second definition: a Ford model that was among Britain's best sellers.",
+     "definitionFit": "A bodyguard travelling with someone is a wise safeguard, and Ford sold a popular hatchback under this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "car"
+    }
+   }
   },
   {
    "number": 10,
@@ -156,7 +474,48 @@
     "text": "Straight girl coming to the point",
     "enumeration": "4"
    },
-   "solution": "EVEN"
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "coming to",
+       "at": 14,
+       "note": "coming to something means arriving next to it, so one piece runs up against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 9,
+       "gives": "EVE",
+       "note": "Eve is a girl's name, the first woman in the Bible"
+      },
+      {
+       "words": "the point",
+       "at": 24,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest young woman stops beating about the bush.",
+     "walkthrough": "'Coming to the point' reads as an idiom for being direct, but the point is on a compass.",
+     "definitionFit": "A line or edge that is level, with no bumps or slope, is straight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 11,
@@ -175,6 +534,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RIGHTDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Army manoeuvre",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Correct",
+       "at": 0,
+       "gives": "RIGHT",
+       "note": "right means correct, as in the correct answer"
+      },
+      {
+       "words": "attire",
+       "at": 8,
+       "gives": "DRESS",
+       "note": "dress is a general word for clothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers must wear the proper uniform on exercise.",
+     "walkthrough": "It is a parade-ground order: soldiers turn their heads and shuffle until their line is level.",
+     "definitionFit": "It is a drill command by which a squad lines itself up, so a movement soldiers perform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manoeuvre"
+    }
    }
   },
   {
@@ -188,6 +582,48 @@
    "clue": {
     "text": "Burning study in skill",
     "enumeration": "6"
+   },
+   "solution": "ARDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means enclosed by, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skill",
+       "at": 17,
+       "gives": "ART",
+       "note": "an art is a skill, as in the art of conversation"
+      },
+      {
+       "words": "study",
+       "at": 8,
+       "gives": "DEN",
+       "note": "a den is a private room for work or reading"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is passionately learning how to master a craft.",
+     "walkthrough": "'Burning study' sounds like intense learning, but the study is a room.",
+     "definitionFit": "Someone with a burning passion is fervent, and the word comes from the Latin for being on fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -202,7 +638,40 @@
     "text": "Choose to make a speech to the voters",
     "enumeration": "10"
    },
-   "solution": "ELECTORATE"
+   "solution": "ELECTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the voters",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choose",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to elect is to choose, usually by voting"
+      },
+      {
+       "words": "to make a speech",
+       "at": 7,
+       "gives": "ORATE",
+       "note": "to orate is to speak formally in public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician decides to address the public.",
+     "walkthrough": "The clue suits its answer: choosing and speeches are both part of an election.",
+     "definitionFit": "All the people entitled to vote in an election are its voters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -215,6 +684,62 @@
    "clue": {
     "text": "He tells of turning island over to king",
     "enumeration": "8"
+   },
+   "solution": "NARRATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He tells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 12,
+         "note": "turning a thing means facing it the other way, so letters run backwards"
+        },
+        {
+         "text": "over",
+         "at": 27,
+         "note": "over completes the phrase 'turning over', which flips a word end to end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "island",
+         "at": 20,
+         "gives": "ARRAN",
+         "note": "Arran is a Scottish island in the Firth of Clyde"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 32
+      },
+      {
+       "words": "king",
+       "at": 35,
+       "gives": "R",
+       "note": "R is the abbreviation for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man describes handing an island to a monarch.",
+     "walkthrough": "'He tells of' runs straight on into the story of the island, but the definition stops at 'tells'. 'Turning' and 'over' belong together although the island stands between them.",
+     "definitionFit": "The person who recounts a story is the one who tells it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -229,7 +754,46 @@
     "text": "Highly thought of though perpetually in the red",
     "enumeration": "7"
    },
-   "solution": "REVERED"
+   "solution": "REVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly thought of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 37,
+       "note": "in the puts one thing within another, so one piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red",
+       "at": 44
+      },
+      {
+       "words": "perpetually",
+       "at": 25,
+       "gives": "EVER",
+       "note": "ever can mean always, as in ever hopeful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is much admired despite always being in debt.",
+     "walkthrough": "'In the red' means overdrawn at the bank, but here the colour is simply a word to be filled.",
+     "definitionFit": "To be deeply respected and admired is to be held in high esteem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 16,
@@ -243,7 +807,46 @@
     "text": "Once a collier, now a judge",
     "enumeration": "8"
    },
-   "solution": "EXAMINER"
+   "solution": "EXAMINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "now a judge",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Once",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, so once something"
+      },
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "collier",
+       "at": 7,
+       "gives": "MINER",
+       "note": "a collier is a coal miner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who used to dig coal now sits in court.",
+     "walkthrough": "'Judge' suggests a courtroom, but this one judges candidates' papers.",
+     "definitionFit": "Someone who marks tests judges how well the candidates have done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "judge"
+    }
+   }
   },
   {
    "number": 17,
@@ -257,7 +860,53 @@
     "text": "Recommended advocate to one's editor",
     "enumeration": "7"
    },
-   "solution": "ADVISED"
+   "solution": "ADVISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recommended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 21,
+       "note": "to can mean up against, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advocate",
+       "at": 12,
+       "gives": "ADV",
+       "note": "ADV is an abbreviation for advocate"
+      },
+      {
+       "words": "one's",
+       "at": 24,
+       "gives": "IS",
+       "note": "one is I in Roman numerals, and its 's stays"
+      },
+      {
+       "words": "editor",
+       "at": 30,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer has been suggested to somebody's newspaper boss.",
+     "walkthrough": "'Recommended advocate' looks like a lawyer someone suggested; separate the two words.",
+     "definitionFit": "Someone who counselled a course of action recommended it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advocate"
+    }
+   }
   },
   {
    "number": 18,
@@ -270,6 +919,36 @@
    "clue": {
     "text": "Making a permanent settlement to remain free from debt?",
     "enumeration": "8"
+   },
+   "solution": "ENDOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making a permanent settlement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "END OWING",
+     "parts": [
+      {
+       "words": "to remain free from debt",
+       "at": 30,
+       "note": "to stop being in the position of having bills to pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays off every bill for good.",
+     "walkthrough": "'Settlement' suggests paying a bill, but here it is money settled on a person or institution to give a lasting income.",
+     "definitionFit": "Giving a college or hospital a fund that provides income for ever is a permanent settlement of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "settlement"
+    }
    }
   },
   {
@@ -283,6 +962,30 @@
    "clue": {
     "text": "Hits out at industrial troubles",
     "enumeration": "7"
+   },
+   "solution": "STRIKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hits out",
+      "at": 0,
+      "meaning": "lashes out or attacks with a blow"
+     },
+     {
+      "text": "industrial troubles",
+      "at": 12,
+      "meaning": "stoppages in which workers refuse to work until a dispute is settled"
+     }
+    ],
+    "explanation": {
+     "surface": "A critic attacks the unrest in the factories.",
+     "walkthrough": "The first sense is a verb and the second a plural noun, which the sentence hides by running them together.",
+     "definitionFit": "Someone who attacks hits out, and workers downing tools are trouble for industry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hits"
+    }
    }
   },
   {
@@ -296,6 +999,54 @@
    "clue": {
     "text": "Two rivers with a characteristic likeness",
     "enumeration": "8"
+   },
+   "solution": "PORTRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "likeness",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with means accompanied by, so another piece joins on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two rivers",
+       "at": 0,
+       "gives": "PO",
+       "note": "the Po is the longest river in Italy"
+      },
+      {
+       "words": "Two rivers",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "a characteristic",
+       "at": 16,
+       "gives": "TRAIT",
+       "note": "a trait is a distinguishing feature of someone's character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two waterways resemble each other in a typical way.",
+     "walkthrough": "'Characteristic likeness' reads as one phrase about resemblance; split it. Only one of the rivers has a name.",
+     "definitionFit": "A painting or photograph of a person is called a likeness of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characteristic"
+    }
    }
   },
   {
@@ -310,7 +1061,30 @@
     "text": "Key batsman perhaps",
     "enumeration": "6"
    },
-   "solution": "OPENER"
+   "solution": "OPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key",
+      "at": 0,
+      "meaning": "a thing that unlocks a door"
+     },
+     {
+      "text": "batsman perhaps",
+      "at": 4,
+      "meaning": "in cricket, one of the two players who bat first for their side"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer may be crucial to his team.",
+     "walkthrough": "'Key batsman' reads as a vital player in cricket, but 'key' is a noun by itself.",
+     "definitionFit": "A key unlocks a door, and in cricket the first two players to bat have this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 22,
@@ -323,6 +1097,41 @@
    "clue": {
     "text": "Quiet Scot's drink?",
     "enumeration": "6"
+   },
+   "solution": "SHANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      },
+      {
+       "words": "Scot's",
+       "at": 6,
+       "gives": "ANDY",
+       "note": "Andy is a familiar form of Andrew, the patron saint of Scotland, so it stands for a Scottish man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reserved man from Glasgow has a favourite tipple, probably whisky.",
+     "walkthrough": "Whisky is the first thought for a Scot, but the drink is a mild British mix of beer and lemonade.",
+     "definitionFit": "Beer mixed with lemonade is a pub refreshment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quiet"
+    }
    }
   },
   {
@@ -337,7 +1146,54 @@
     "text": "Soldiers getting round to trap small seal",
     "enumeration": "6"
    },
-   "solution": "SIGNET"
+   "solution": "SIGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small seal",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting round",
+         "at": 9,
+         "note": "getting round suggests turning about, so letters face the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Soldiers",
+         "at": 0,
+         "gives": "GIS",
+         "note": "GIs are American soldiers"
+        }
+       ]
+      },
+      {
+       "words": "to trap",
+       "at": 23,
+       "gives": "NET",
+       "note": "to net something is to catch or trap it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops at last manage to catch a young sea animal.",
+     "walkthrough": "The seal is no animal: it is the kind pressed into wax, often set in a finger ring.",
+     "definitionFit": "It is a little stamp, often on a ring, for marking wax on a document."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seal"
+    }
+   }
   },
   {
    "number": 23,
@@ -351,7 +1207,43 @@
     "text": "Abstaining from chorus in G",
     "enumeration": "10"
    },
-   "solution": "REFRAINING"
+   "solution": "REFRAINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abstaining",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chorus",
+       "at": 16,
+       "gives": "REFRAIN",
+       "note": "a refrain is the chorus of a song, repeated after each verse"
+      },
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "G",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer sits out the repeated part of a song in a certain key.",
+     "walkthrough": "'In G' looks like a musical key, but its three letters are used exactly as printed.",
+     "definitionFit": "Holding back from doing something is abstaining from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "G"
+    }
+   }
   },
   {
    "number": 24,
@@ -364,6 +1256,30 @@
    "clue": {
     "text": "Sea-gulls in the stables",
     "enumeration": "4"
+   },
+   "solution": "MEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea-gulls",
+      "at": 0,
+      "meaning": "an old or poetic name for these coastal birds, heard also in their cry"
+     },
+     {
+      "text": "the stables",
+      "at": 13,
+      "meaning": "horses' quarters built round a yard, now often turned into town houses"
+     }
+    ],
+    "explanation": {
+     "surface": "Coastal birds have got in among the horses.",
+     "walkthrough": "The bird sense is the rarer one; the common gull still has it as a dialect name.",
+     "definitionFit": "It is an old name for gulls, and also the row of buildings where town horses were kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stables"
+    }
    }
   },
   {
@@ -378,7 +1294,40 @@
     "text": "He is wise to claim a generous portion",
     "enumeration": "4"
    },
-   "solution": "RAGE"
+   "solution": "MAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is wise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "portion",
+       "at": 31,
+       "note": "a portion is only a part of something, so just some of the run of letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "claim a generous",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible man asks for a large helping.",
+     "walkthrough": "The paper's printed solution has a different first letter, but the hidden word and the crossing at 24 across both need this one.",
+     "definitionFit": "It is an old word for a magician or a learned man, as in the Magi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
+   }
   },
   {
    "number": 25,
@@ -392,7 +1341,30 @@
     "text": "Decide to compose",
     "enumeration": "6"
    },
-   "solution": "SETTLE"
+   "solution": "SETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decide",
+      "at": 0,
+      "meaning": "to fix on something, or bring an argument to an end"
+     },
+     {
+      "text": "to compose",
+      "at": 7,
+      "meaning": "to calm, as when you steady your nerves"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes up their mind to write a piece of music.",
+     "walkthrough": "'Compose' suggests writing music, but it has the sense found in 'compose yourself'.",
+     "definitionFit": "To resolve a question is to decide it, and to calm someone's nerves is to compose them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compose"
+    }
+   }
   },
   {
    "number": 26,
@@ -405,6 +1377,69 @@
    "clue": {
     "text": "Mere ripple for example over book's coming out",
     "enumeration": "8"
+   },
+   "solution": "EMERGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming out",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ripple",
+         "at": 5,
+         "note": "to ripple is to move about in small waves, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mere",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 24,
+         "note": "over can mean flipped, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 12,
+         "gives": "EG",
+         "note": "e.g. is the abbreviation of the Latin for 'for example'"
+        }
+       ]
+      },
+      {
+       "words": "book's",
+       "at": 29,
+       "gives": "NT",
+       "note": "NT is the New Testament, a part of the Bible, so it stands for a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publication causes barely a stir when it appears.",
+     "walkthrough": "'Book's coming out' suggests publication day, but the book is biblical and 'coming out' stands alone as the definition.",
+     "definitionFit": "Something just appearing or rising into view is coming out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ripple"
+    }
    }
   }
  ]

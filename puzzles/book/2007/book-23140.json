@@ -25,8 +25,53 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 60 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "2-down": {
+    "answer": "ROOK",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "WINCHESTER",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DICTATRESS",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LANCET",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FIDDLER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "FARFETCHED",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "STYE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CUTTER",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +85,12 @@
     "text": "Line taken about French",
     "enumeration": "10"
    },
-   "solution": "CREDITABLE"
+   "solution": "CREDITABLE",
+   "annotationWithheld": {
+    "why": "Held as 'Line taken about French (10)' for CREDITABLE: no words define the answer and only CABLE for 'Line' can be placed, leaving REDIT unexplained; the clue looks cut short or misread, and no scan or web copy gives the rest",
+    "clue": "Line taken about French",
+    "answer": "CREDITABLE"
+   }
   },
   {
    "number": 2,
@@ -54,7 +104,30 @@
     "text": "Overcharge a black flier",
     "enumeration": "4"
    },
-   "solution": "ROOK"
+   "solution": "ROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcharge",
+      "at": 0,
+      "meaning": "to make a customer pay far too much, in slang"
+     },
+     {
+      "text": "a black flier",
+      "at": 11,
+      "meaning": "a large dark bird of the crow family that nests in colonies"
+     }
+    ],
+    "explanation": {
+     "surface": "A pilot in black is made to pay too much.",
+     "walkthrough": "The 'black flier' sounds like a passenger or pilot being fleeced, but it is a second definition.",
+     "definitionFit": "To swindle someone over a price, and a bird related to the crow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 3,
@@ -65,10 +138,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Go back up to be received by old man — touched by it",
+    "text": "Go back up to be received by old man — touched a bit",
     "enumeration": "6"
    },
-   "solution": "DABBED"
+   "solution": "DABBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "touched a bit",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be received by",
+       "at": 11,
+       "note": "being received means being taken in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old man",
+       "at": 29,
+       "gives": "DAD",
+       "note": "old man is an informal way to say father"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down clue up means towards the top of the grid, so the word it follows is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Go back",
+         "at": 0,
+         "gives": "EBB",
+         "note": "to ebb is to flow back, as the tide does"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns to an ageing father who is moved to see them.",
+     "walkthrough": "'Touched' suggests emotion, but here it is physical contact. The book copy reads 'by it' where 'a bit' is needed.",
+     "definitionFit": "To dab is to press something lightly, so the past tense means made slight contact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "touched"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +208,12 @@
     "text": "Minister cutting an artisan",
     "enumeration": "7"
    },
-   "solution": "TIDDLER"
+   "solution": "TIDDLER",
+   "annotationWithheld": {
+    "why": "Held as 'Minister cutting an artisan (7)' for TIDDLER: the words give only the wordplay, DD in TILER, and no word defines a small fish or small child; the definition is missing and no scan or web copy supplies it",
+    "clue": "Minister cutting an artisan",
+    "answer": "TIDDLER"
+   }
   },
   {
    "number": 5,
@@ -96,7 +227,41 @@
     "text": "Transport that is designed for cheese",
     "enumeration": "4"
    },
-   "solution": "BRIE"
+   "solution": "BRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheese",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Transport",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national railway of Britain"
+      },
+      {
+       "words": "that is designed",
+       "at": 10,
+       "gives": "IE",
+       "note": "i.e. is the abbreviation of the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A special vehicle has been built to carry dairy goods.",
+     "walkthrough": "'Transport that is designed' reads as one phrase about a vehicle; 'that is' has to be lifted out as a Latin abbreviation.",
+     "definitionFit": "It is a soft, creamy French variety with a white rind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 6,
@@ -110,7 +275,12 @@
     "text": "And glen",
     "enumeration": "7"
    },
-   "solution": "ENGLAND"
+   "solution": "ENGLAND",
+   "annotationWithheld": {
+    "why": "Held as 'And glen (7)' for ENGLAND: the two words are only the anagram fodder, with no word to define the answer and none to signal the shuffle; no scan or web copy supplies more",
+    "clue": "And glen",
+    "answer": "ENGLAND"
+   }
   },
   {
    "number": 7,
@@ -124,7 +294,31 @@
     "text": "Rifle the city",
     "enumeration": "10"
    },
-   "solution": "WINCHESTER"
+   "solution": "WINCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rifle",
+      "at": 0,
+      "meaning": "a repeating firearm famous in the American West"
+     },
+     {
+      "text": "the city",
+      "at": 6,
+      "meaning": "a cathedral city in Hampshire, in southern England"
+     }
+    ],
+    "explanation": {
+     "surface": "An order is given to ransack a town.",
+     "walkthrough": "'Rifle' reads as a verb meaning to plunder; as a noun it is a gun. The city is an old cathedral city in the south of England.",
+     "definitionFit": "One name serves a make of American repeating gun and a cathedral city in Hampshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rifle"
+    }
+   }
   },
   {
    "number": 8,
@@ -138,7 +332,34 @@
     "text": "The bossy woman",
     "enumeration": "10"
    },
-   "solution": "DICTATRESS"
+   "solution": "DICTATRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bossy woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bossy woman",
+       "at": 0,
+       "note": "bossy is meant at full strength: a female ruler who gives orders with absolute power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domineering female is ordering everyone about.",
+     "walkthrough": "'Bossy' suggests someone who is merely overbearing at home or work; here she rules a state, and the word has an old feminine ending.",
+     "definitionFit": "A female autocrat rules by command, so she is bossy in the extreme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bossy"
+    }
+   }
   },
   {
    "number": 9,
@@ -152,7 +373,53 @@
     "text": "She'll have no more than two halves of mild",
     "enumeration": "4"
    },
-   "solution": "MIMI"
+   "solution": "MIMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "no more than two",
+       "at": 12,
+       "note": "two says that what is picked is written down twice, and no further"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "halves of",
+         "at": 29,
+         "note": "a half of a four-letter word is two of its letters, here the opening pair"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mild",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman at the pub limits herself to a pint of beer in two small glasses.",
+     "walkthrough": "Mild is a dark, weak British beer, and a 'half' is a half-pint. The two halves are the same half twice, not the two different ones.",
+     "definitionFit": "It is a woman's name, best known as the heroine of Puccini's opera La Bohème."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "halves"
+    }
+   }
   },
   {
    "number": 10,
@@ -166,7 +433,41 @@
     "text": "In favour of directing offensive",
     "enumeration": "10"
    },
-   "solution": "FORBIDDING"
+   "solution": "FORBIDDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "FOR",
+       "note": "to be for something is to support it"
+      },
+      {
+       "words": "directing",
+       "at": 13,
+       "gives": "BIDDING",
+       "note": "to bid someone do a thing is to direct or command them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone supports leading a military attack.",
+     "walkthrough": "'Offensive' looks like a noun, a military attack to be directed; it is an adjective here.",
+     "definitionFit": "Both can describe something that repels: a grim, unfriendly manner puts people off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offensive"
+    }
+   }
   },
   {
    "number": 11,
@@ -180,7 +481,31 @@
     "text": "The doctor's paper knife",
     "enumeration": "6"
    },
-   "solution": "LANCET"
+   "solution": "LANCET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The doctor's paper",
+      "at": 0,
+      "meaning": "a weekly British medical journal, founded in 1823"
+     },
+     {
+      "text": "knife",
+      "at": 19,
+      "meaning": "a small, sharp, two-edged surgical blade"
+     }
+    ],
+    "explanation": {
+     "surface": "A physician keeps a blade on the desk for opening letters.",
+     "walkthrough": "'Paper knife' runs together as a letter opener; split it, and the paper is a journal that doctors read.",
+     "definitionFit": "The famous British medical journal shares its name with a surgeon's small blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,7 +519,35 @@
     "text": "A player messing about?",
     "enumeration": "7"
    },
-   "solution": "FIDDLER"
+   "solution": "FIDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A player messing about?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A player messing about?",
+       "at": 0,
+       "note": "the player is a musician with a bow, and the same word describes someone who tinkers or toys with things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of a sports team is not taking the game seriously.",
+     "walkthrough": "'Player' suggests sport, but this one is in the string section; the question mark flags the second sense, a person who tinkers idly.",
+     "definitionFit": "A violinist is a player, and a person who fiddles is one who toys aimlessly with things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +567,35 @@
      }
     ]
    },
-   "solution": "FARFETCHED"
+   "solution": "FARFETCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carried quite a distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carried quite a distance",
+       "at": 0,
+       "note": "taken literally, part by part, the words describe something brought from a long way off; the usual sense is of a story hard to believe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been transported a long way.",
+     "walkthrough": "The clue takes a familiar word for 'unlikely' at its literal value, as though it still described a long haul.",
+     "definitionFit": "Something brought from a long way off is literally this, though we now use it for improbable tales."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Carried"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +609,54 @@
     "text": "Underworld swindle over shelter giving rise to ill-feeling",
     "enumeration": "10"
    },
-   "solution": "DISCONTENT"
+   "solution": "DISCONTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-feeling",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 19,
+       "note": "in a down clue over means that one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Underworld",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the underworld, and for the underworld itself"
+      },
+      {
+       "words": "swindle",
+       "at": 11,
+       "gives": "CON",
+       "note": "a con is a confidence trick"
+      },
+      {
+       "words": "shelter",
+       "at": 24,
+       "gives": "TENT",
+       "note": "a tent is a portable canvas shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gangland housing fraud causes resentment.",
+     "walkthrough": "'Underworld' suggests organised crime, but it is the classical realm of the dead.",
+     "definitionFit": "Both name a state of resentment or dissatisfaction among people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underworld"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +670,54 @@
     "text": "Foreign capitalist's alternative is returning to tax haven?",
     "enumeration": "5"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign capitalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is returning",
+         "at": 33,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alternative",
+         "at": 21,
+         "gives": "OR",
+         "note": "the word or introduces an alternative"
+        }
+       ]
+      },
+      {
+       "words": "tax haven",
+       "at": 49,
+       "gives": "MAN",
+       "note": "the Isle of Man, in the Irish Sea, is known for its low taxes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wealthy overseas financier may move his money offshore again.",
+     "walkthrough": "The 'capitalist' has nothing to do with money: this one lives in a capital city.",
+     "definitionFit": "A person who lives in Italy's capital is, by a play on words, a foreign 'capitalist'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capitalist"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +731,48 @@
     "text": "Check when a crawler takes in little money",
     "enumeration": "7"
    },
-   "solution": "INSPECT"
+   "solution": "INSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 21,
+       "note": "taking something in means having it inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a crawler",
+       "at": 11,
+       "gives": "INSECT",
+       "note": "an insect is a small creature that crawls"
+      },
+      {
+       "words": "little money",
+       "at": 30,
+       "gives": "P",
+       "note": "P is the abbreviation for penny, a coin of small value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look into it when a toady is earning very little.",
+     "walkthrough": "A 'crawler' is British slang for a flatterer, but this one has six legs. The 'check' is a verb, not a bank payment.",
+     "definitionFit": "To check something is to look it over carefully, as an official examiner does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crawler"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +786,48 @@
     "text": "Private lodging will be provided with little hesitation",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Private",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will be provided with",
+       "at": 16,
+       "note": "being provided with something means having it supplied, so one piece is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lodging",
+       "at": 8,
+       "gives": "INN",
+       "note": "an inn is a place offering travellers a bed"
+      },
+      {
+       "words": "little hesitation",
+       "at": 38,
+       "gives": "ER",
+       "note": "er is a short sound made by a speaker who pauses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A room of one's own will be supplied without much delay.",
+     "walkthrough": "'Private lodging' reads as one phrase, but the first word is the definition and stands alone.",
+     "definitionFit": "Private thoughts are those kept within, in the innermost part of a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Private"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +841,48 @@
     "text": "Stick about a Continental roly-poly",
     "enumeration": "5"
    },
-   "solution": "ROUND"
+   "solution": "ROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roly-poly",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean on all sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "ROD",
+       "note": "a rod is a thin straight stick"
+      },
+      {
+       "words": "a Continental",
+       "at": 12,
+       "gives": "UN",
+       "note": "un is the French word for a, so it is what a Frenchman on the Continent would say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hang around near a European jam pudding.",
+     "walkthrough": "'Stick about' sounds like 'stay nearby', and a roly-poly is a British jam pudding; here it is an adjective for a plump person. 'A Continental' means the word 'a' in French.",
+     "definitionFit": "Both describe someone plump and tubby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +896,41 @@
     "text": "The Right remains over-hasty",
     "enumeration": "4"
    },
-   "solution": "RASH"
+   "solution": "RASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "over-hasty",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Right",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      },
+      {
+       "words": "remains",
+       "at": 10,
+       "gives": "ASH",
+       "note": "ash is what remains after a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conservatives are still acting too quickly.",
+     "walkthrough": "'Remains' reads as a verb about a political party; it is a noun, what is left after burning.",
+     "definitionFit": "Both describe acting too quickly, without thinking first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remains"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +944,35 @@
     "text": "A viewer's complaint",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A viewer's complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A viewer's complaint",
+       "at": 0,
+       "note": "the viewer is the organ that does the viewing, and the complaint is a minor medical one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at home objects to a television programme.",
+     "walkthrough": "The picture is of an angry letter to a broadcaster; the complaint is an ailment, and the thing that views is the eye.",
+     "definitionFit": "It is a sore swelling on the eyelid, so an ailment of the part that views."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +986,41 @@
     "text": "Bound to see the accountant through",
     "enumeration": "5"
    },
-   "solution": "CAPER"
+   "solution": "CAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the accountant",
+       "at": 13,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      },
+      {
+       "words": "through",
+       "at": 28,
+       "gives": "PER",
+       "note": "per is Latin for through, or by means of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is determined to help a financial adviser to the end.",
+     "walkthrough": "'Bound to' suggests obligation; here a bound is a leap.",
+     "definitionFit": "To bound is to leap about playfully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +1034,12 @@
     "text": "Sound runner",
     "enumeration": "7"
    },
-   "solution": "COARSER"
+   "solution": "COARSER",
+   "annotationWithheld": {
+    "why": "Held as 'Sound runner (7)' for COARSER: the two words give only the homophone of COURSER, a runner, and no word defines COARSER as rougher; the definition is missing and no scan or web copy supplies it",
+    "clue": "Sound runner",
+    "answer": "COARSER"
+   }
   },
   {
    "number": 20,
@@ -354,7 +1053,12 @@
     "text": "Awful rotters",
     "enumeration": "7"
    },
-   "solution": "RETORTS"
+   "solution": "RETORTS",
+   "annotationWithheld": {
+    "why": "Held as 'Awful rotters (7)' for RETORTS: 'Awful' signals an anagram of 'rotters' and nothing is left to define the answer as replies; the definition is missing and no scan or web copy supplies it",
+    "clue": "Awful rotters",
+    "answer": "RETORTS"
+   }
   },
   {
    "number": 21,
@@ -368,7 +1072,45 @@
     "text": "Ire and so on can be wearing",
     "enumeration": "7"
    },
-   "solution": "EROSION"
+   "solution": "EROSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wearing",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 14,
+       "note": "can be says that these letters are capable of becoming something else, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ire",
+       "at": 0
+      },
+      {
+       "words": "so on",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anger and similar emotions tire people out.",
+     "walkthrough": "'Wearing' suggests something tiring, but it is a noun here: the wearing of rock or soil by wind and water.",
+     "definitionFit": "It is the gradual wearing away of land by wind, water or ice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wearing"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1124,41 @@
     "text": "Withdraws soldiers with flags",
     "enumeration": "7"
    },
-   "solution": "RETIRES"
+   "solution": "RETIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 10,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "flags",
+       "at": 24,
+       "gives": "TIRES",
+       "note": "to flag is to grow weary, so flags means tires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander pulls back troops who are carrying banners.",
+     "walkthrough": "'Flags' looks like banners carried by the soldiers; it is a verb meaning grows weary.",
+     "definitionFit": "Someone who withdraws goes away from company, a battle or a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flags"
+    }
+   }
   },
   {
    "number": 23,
@@ -396,7 +1172,12 @@
     "text": "Give one thousand",
     "enumeration": "6"
    },
-   "solution": "IMPART"
+   "solution": "IMPART",
+   "annotationWithheld": {
+    "why": "Held as 'Give one thousand (6)' for IMPART: 'Give' defines it, 'one' is I and 'thousand' is M, but no word gives PART; the end of the clue is missing and no scan or web copy supplies it",
+    "clue": "Give one thousand",
+    "answer": "IMPART"
+   }
   },
   {
    "number": 24,
@@ -410,7 +1191,31 @@
     "text": "The craft of the guy scoring?",
     "enumeration": "6"
    },
-   "solution": "CUTTER"
+   "solution": "CUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The craft",
+      "at": 0,
+      "meaning": "a small, fast sailing or patrol boat"
+     },
+     {
+      "text": "the guy scoring?",
+      "at": 13,
+      "meaning": "someone who scores a surface marks it with a blade"
+     }
+    ],
+    "explanation": {
+     "surface": "A player shows great skill in putting the ball in the net.",
+     "walkthrough": "'Craft' suggests skill and 'scoring' suggests goals; the craft is a boat, and this scoring is done with a blade.",
+     "definitionFit": "One is a fast boat used by coastguards; the other is a person who scores lines with a blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scoring"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,7 +1229,41 @@
     "text": "Good man — record pace",
     "enumeration": "4"
    },
-   "solution": "STEP"
+   "solution": "STEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pace",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint, a good man"
+      },
+      {
+       "words": "record",
+       "at": 11,
+       "gives": "EP",
+       "note": "an EP is an extended-play record, longer than a single"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner is praised for the fastest time yet.",
+     "walkthrough": "'Record pace' looks like an athlete's best speed, but the two words belong to different parts of the clue.",
+     "definitionFit": "A pace is the distance covered by one movement of the foot in walking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1277,48 @@
     "text": "The old queen acted with love",
     "enumeration": "4"
    },
-   "solution": "DIDO"
+   "solution": "DIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with means accompanied by, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "acted",
+       "at": 14,
+       "gives": "DID",
+       "note": "to act is to do something, so acted means did"
+      },
+      {
+       "words": "love",
+       "at": 25,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch behaved affectionately.",
+     "walkthrough": "The queen is not elderly but ancient: she comes from Virgil's Aeneid.",
+     "definitionFit": "She was the legendary queen of ancient Carthage, who loved Aeneas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,10 +1329,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "27 14merrymaking Australian fashion",
+    "text": "14 merrymaking, Australian fashion",
     "enumeration": "10"
    },
-   "solution": "SATURNALIA"
+   "solution": "SATURNALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "14 merrymaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 27,
+       "note": "to fashion something is to shape or make it, so these letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Australian",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in Australia have their own way of having a party.",
+     "walkthrough": "The 14 stands for the answer at that number. 'Australian fashion' looks like clothing or custom, but 'fashion' is a verb.",
+     "definitionFit": "The ancient festival of Saturn, held in Rome each December, was a time of feasting and licence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,7 +1379,43 @@
     "text": "Some peer needlessly given the bird",
     "enumeration": "4"
    },
-   "solution": "ERNE"
+   "solution": "ERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given the bird",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peer needlessly",
+       "at": 5,
+       "gives": "ERNE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman is jeered off for no good reason.",
+     "walkthrough": "To be 'given the bird' is to be hissed or booed by an audience; here the solver is being given an actual bird, a sea eagle.",
+     "definitionFit": "It is an old name for the sea eagle, so the bird here is a real one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 29,
@@ -480,7 +1429,40 @@
     "text": "Rip one so it maybe gets put in a different place",
     "enumeration": "10"
    },
-   "solution": "REPOSITION"
+   "solution": "REPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in a different place",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 14,
+       "note": "maybe says that this is only one possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rip one so it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests tearing an item so that it will be moved elsewhere.",
+     "walkthrough": "The 'it' seems to be the thing that gets moved, but it is part of the fodder.",
+     "definitionFit": "To shift something to a new location is to put it in a different place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rip"
+    }
+   }
   }
  ]
 }
