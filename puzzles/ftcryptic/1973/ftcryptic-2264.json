@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
+  "printed": {
+   "1-down": "DESPAIR",
+   "5-down": "MINIM",
+   "6-down": "DIETITIAN",
+   "8-down": "DESTROY",
+   "10-across": "TENSENESS",
+   "13-across": "RANCOROUS",
+   "16-across": "IRONY",
+   "17-across": "MEANT",
+   "21-down": "ANNUM",
+   "22-down": "SHARP",
+   "23-across": "IGNORANCE",
+   "24-across": "ALIBI"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "DISACCOMMODATED",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TREADSONTHINICE",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "STONEDEAF",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TWOANDTWO",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "SHIRT",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "FREEDOMOFSPEECH",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +81,31 @@
    "clue": {
     "text": "Put to inconvenience-having sent the bailiffs in?",
     "enumeration": "15"
+   },
+   "solution": "DISACCOMMODATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put to inconvenience",
+      "at": 0,
+      "meaning": "caused trouble or bother to somebody"
+     },
+     {
+      "text": "having sent the bailiffs in?",
+      "at": 21,
+      "meaning": "bailiffs are court officers who can evict people, leaving them with no lodgings"
+     }
+    ],
+    "explanation": {
+     "surface": "A landlord has caused a tenant great trouble by calling in the bailiffs.",
+     "walkthrough": "The second half takes the word literally: people who are evicted have had their lodgings taken away.",
+     "definitionFit": "It is a formal verb for causing someone bother, and its literal sense is to deprive a person of lodgings, as an eviction does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Put"
+    }
    }
   },
   {
@@ -44,7 +121,12 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotationWithheld": {
+    "why": "The clue as held is 'The despondency of the', which is cut short: 'of the' may give DES (French), but the word that would give PAIR (such as 'couple') is missing, and no scan or other print supplies it.",
+    "clue": "The despondency of the",
+    "answer": "DESPAIR"
+   }
   },
   {
    "number": 2,
@@ -67,6 +149,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDINGACHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being in the running",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "still",
+       "at": 25,
+       "gives": "STANDING",
+       "note": "still can mean stationary, not moving along"
+      },
+      {
+       "words": "a",
+       "at": 31
+      },
+      {
+       "words": "risk",
+       "at": 33,
+       "gives": "CHANCE",
+       "note": "to risk something is to take a gamble on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate or racehorse could win, yet remains a dangerous bet.",
+     "walkthrough": "'Still' looks like 'even now', but it means not moving, which is quite the opposite of 'in the running'.",
+     "definitionFit": "A competitor in the running has a realistic prospect of winning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -80,6 +201,41 @@
    "clue": {
     "text": "Detectives hesitate to make alcoholic liquor",
     "enumeration": "5"
+   },
+   "solution": "CIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alcoholic liquor",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Detectives",
+       "at": 0,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the detective branch of British police forces"
+      },
+      {
+       "words": "hesitate",
+       "at": 11,
+       "gives": "ER",
+       "note": "to hesitate in speech is to say 'er'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police officers are reluctant to brew strong drink.",
+     "walkthrough": "The CID is the plain-clothes detective branch of a British police force.",
+     "definitionFit": "It is an alcoholic drink made from fermented apples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hesitate"
+    }
    }
   },
   {
@@ -93,6 +249,40 @@
    "clue": {
     "text": "Furthest away from becoming more stout",
     "enumeration": "9"
+   },
+   "solution": "OUTERMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furthest away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becoming",
+       "at": 19,
+       "note": "becoming means turning into something else, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more stout",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in no danger at all of putting on weight.",
+     "walkthrough": "'Furthest away from becoming' reads as one phrase; cut it after 'away'.",
+     "definitionFit": "The thing furthest away from the centre is the most remote one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "becoming"
+    }
    }
   },
   {
@@ -107,7 +297,76 @@
     "text": "I'm up and down about Northern note",
     "enumeration": "5"
    },
-   "solution": "MINIM"
+   "solution": "MINIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "note",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so what comes before it goes round something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and down",
+         "at": 7,
+         "note": "and down asks for the same thing again, this time in the normal direction of a down entry"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 4,
+           "note": "up in a down clue means written from the bottom to the top, so backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "I'm",
+           "at": 0,
+           "note": "the clue's own word, taken without its apostrophe"
+          }
+         ]
+        },
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "the same word is used a second time, as 'up and down' asks for it both ways"
+        }
+       ]
+      },
+      {
+       "words": "Northern",
+       "at": 22,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's mood keeps changing over a message from the north.",
+     "walkthrough": "'I'm up and down' sounds like a changeable mood, but it asks for the word to be written in both directions. The note is musical.",
+     "definitionFit": "In British musical terms it is a note lasting two crotchets, called a half note in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +380,40 @@
     "text": "I'd eat it in order to become an authority on food",
     "enumeration": "9"
    },
-   "solution": "DIETITIAN"
+   "solution": "DIETITIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an authority on food",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order to become",
+       "at": 14,
+       "note": "an order is an arrangement, so the letters are to be arranged until they become something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd eat it in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would swallow a dish to gain expertise in cookery.",
+     "walkthrough": "'In order to' reads as one phrase, but it has to be cut after 'in'.",
+     "definitionFit": "This is an expert in nutrition, who advises people on what to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,6 +440,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TREADSONTHINICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walks dangerously after a mild frost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Walks dangerously after a mild frost",
+       "at": 0,
+       "note": "a mild frost would barely freeze a pond, and an idiom for taking risks is about walking on such a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a perilous stroll in slightly wintry weather.",
+     "walkthrough": "The clue takes a common idiom for risky behaviour literally: a mild frost freezes a pond only slightly.",
+     "definitionFit": "It is an idiom for behaving riskily, and literally describes crossing a barely frozen pond."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mild"
+    }
    }
   },
   {
@@ -162,7 +483,41 @@
     "text": "Some of oldest Royalists create ruin",
     "enumeration": "7"
    },
-   "solution": "DESTROY"
+   "solution": "DESTROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "create ruin",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of",
+       "at": 0,
+       "note": "Some of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oldest Royalists",
+       "at": 8,
+       "gives": "DESTROY",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few elderly supporters of the king bring about a disaster.",
+     "definitionFit": "To create ruin is to wreck or demolish something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,6 +530,42 @@
    "clue": {
     "text": "The way to help the sober",
     "enumeration": "5"
+   },
+   "solution": "STAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sober",
+      "at": 16,
+      "note": "'the' only introduces the adjective; the answer matches 'sober' itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 4,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated as on maps and addresses"
+      },
+      {
+       "words": "help",
+       "at": 11,
+       "gives": "AID",
+       "note": "to help is to give assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody suggests how best to assist people who have not been drinking.",
+     "walkthrough": "'Sober' suggests someone who has not been drinking, but here it describes a serious, sedate character.",
+     "definitionFit": "A sober person in the sense of sedate and serious is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sober"
+    }
    }
   },
   {
@@ -189,7 +580,30 @@
     "text": "The rigidity of nervous strain",
     "enumeration": "9"
    },
-   "solution": "TENSENESS"
+   "solution": "TENSENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rigidity",
+      "at": 0,
+      "meaning": "physical stiffness, as in a taut muscle or rope"
+     },
+     {
+      "text": "nervous strain",
+      "at": 16,
+      "meaning": "the mental state of being on edge"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody under great stress has gone stiff with nerves.",
+     "walkthrough": "One sense belongs to the body and the other to the mind.",
+     "definitionFit": "The noun covers both tautness in a muscle or cable and the feeling of being on edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,6 +616,49 @@
    "clue": {
     "text": "Totter when top 'of ladder is removed",
     "enumeration": "5"
+   },
+   "solution": "ADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Totter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "top 'of",
+       "at": 12,
+       "note": "top of points to the opening letter of a word, the uppermost one if it were written downwards"
+      },
+      {
+       "text": "is removed",
+       "at": 27,
+       "note": "is removed says that something is taken away from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ladder",
+       "at": 20
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber wobbles as the upper rungs are taken away.",
+     "walkthrough": "'Totter' looks like a verb meaning wobble; read it as a noun, one who tots, which is British for doing sums.",
+     "definitionFit": "Someone who tots up figures is doing sums, so a totter is a person who finds totals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Totter"
+    }
    }
   },
   {
@@ -215,6 +672,44 @@
    "clue": {
     "text": "Reminder about a residue",
     "enumeration": "9"
+   },
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "residue",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reminder",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is prompted not to forget some leftover matter.",
+     "walkthrough": "'About' looks like 'concerning', but it is telling you to put one thing round another.",
+     "definitionFit": "The residue is what is left over once the rest has gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -229,7 +724,40 @@
     "text": "Bitter made from a sour corn",
     "enumeration": "9"
    },
-   "solution": "RANCOROUS"
+   "solution": "RANCOROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made from",
+       "at": 7,
+       "note": "made from says the letters are raw material to be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sour corn",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beer is brewed from grain that has gone off.",
+     "walkthrough": "'Bitter' looks like the British beer of that name, but it is an adjective for a person full of resentment.",
+     "definitionFit": "Someone bitter in feeling is full of deep, lasting resentment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bitter"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,6 +770,39 @@
    "clue": {
     "text": "Spouted out and rained fast",
     "enumeration": "9"
+   },
+   "solution": "OUTPOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spouted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out",
+       "at": 8
+      },
+      {
+       "words": "rained fast",
+       "at": 16,
+       "gives": "POURED",
+       "note": "it rained heavily, in torrents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water gushed from a spout during a heavy downpour.",
+     "walkthrough": "'Spouted out' reads as one phrase, but 'out' belongs to the wordplay.",
+     "definitionFit": "Liquid that spouted came gushing forth in a stream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -261,6 +822,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STONEDEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very hard of hearing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very hard of hearing?",
+       "at": 0,
+       "note": "'very hard' describes a rock as well as the degree of the hearing loss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody can barely catch a word that is said.",
+     "walkthrough": "The question mark points to the pun: 'very hard' describes the first half of the answer literally, as rock is very hard.",
+     "definitionFit": "It is an idiom for being unable to hear anything at all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -275,7 +865,31 @@
     "text": "Metallic satire",
     "enumeration": "5"
    },
-   "solution": "IRONY"
+   "solution": "IRONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metallic",
+      "at": 0,
+      "meaning": "resembling or containing a common metal, the one that rusts"
+     },
+     {
+      "text": "satire",
+      "at": 9,
+      "meaning": "mocking humour that says the opposite of what it means"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of mocking comedy has a hard, tinny edge.",
+     "walkthrough": "The first sense is an adjective made by adding Y to a metal's name, and it is said differently from the second.",
+     "definitionFit": "One sense is an adjective for something like the metal that rusts; the other is the mocking use of words to imply their opposite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Metallic"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +903,39 @@
     "text": "Intended to give me a worker",
     "enumeration": "5"
    },
-   "solution": "MEANT"
+   "solution": "MEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 17
+      },
+      {
+       "words": "a worker",
+       "at": 20,
+       "gives": "ANT",
+       "note": "a worker is one of the labouring insects in a colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody planned to supply the speaker with an employee.",
+     "walkthrough": "The worker is an insect, not an employee.",
+     "definitionFit": "To have intended something is to have had it in mind as a purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,6 +948,41 @@
    "clue": {
     "text": "Mother's pet dog",
     "enumeration": "7"
+   },
+   "solution": "MASTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother's",
+       "at": 0,
+       "gives": "MAS",
+       "note": "ma is an informal word for mother, here with its possessive S"
+      },
+      {
+       "words": "pet",
+       "at": 9,
+       "gives": "TIFF",
+       "note": "a pet can be a fit of sulks or bad temper, much like a petty quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum keeps a canine companion at home.",
+     "walkthrough": "'Pet' looks like an animal, but it is the old word for a fit of the sulks.",
+     "definitionFit": "It is a large, powerful breed of dog, often used as a guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -325,6 +1006,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TWOANDTWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw a conclusion when these are put together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Draw a conclusion when these are put together",
+       "at": 0,
+       "note": "an idiom for working out the obvious from the facts describes joining a pair of equal small numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective assembles the evidence and works out what happened.",
+     "walkthrough": "'These' looks like clues or pieces of evidence, but it means the figures in a proverbial little sum.",
+     "definitionFit": "Putting these together is the common idiom for inferring the obvious, as in the simplest of sums."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "these"
+    }
    }
   },
   {
@@ -338,6 +1047,39 @@
    "clue": {
     "text": "Bird makes East German rich",
     "enumeration": "7"
+   },
+   "solution": "OSTRICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "East German",
+       "at": 11,
+       "gives": "OST",
+       "note": "Ost is the German word for east"
+      },
+      {
+       "words": "rich",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some winged creature brings wealth to a citizen of the old communist state.",
+     "walkthrough": "'East German' looks like a person from the former communist state, but it asks for the German word for 'east'.",
+     "definitionFit": "It is a very large African bird that runs fast but cannot fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -357,6 +1099,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SCHOOLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time for pupils",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Train",
+       "at": 0,
+       "gives": "SCHOOL",
+       "note": "to train someone is to educate them"
+      },
+      {
+       "words": "time",
+       "at": 6,
+       "gives": "AGE",
+       "note": "a time can be a long period of history, such as the Bronze or the Iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The timetable shows which railway service the children must catch.",
+     "walkthrough": "'Train time' suggests a railway timetable, but 'Train' is a verb here.",
+     "definitionFit": "It is the period of life when children must attend lessons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Train"
+    }
    }
   },
   {
@@ -371,7 +1148,40 @@
     "text": "A year in Roman numerals",
     "enumeration": "5"
    },
-   "solution": "ANNUM"
+   "solution": "ANNUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says the answer sits inside the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman numerals",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A date is written out with Ms, Cs and Xs.",
+     "walkthrough": "You expect a date such as MCM, but the letters are printed in the clue. The answer is itself Latin, which suits 'Roman'.",
+     "definitionFit": "It is the Latin word that English uses for a year in 'per' phrases about salaries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numerals"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,6 +1194,34 @@
    "clue": {
     "text": "Garment worn over or under a vest",
     "enumeration": "5"
+   },
+   "solution": "SHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment worn over or under a vest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garment worn over or under a vest",
+       "at": 0,
+       "note": "a vest is underwear in Britain but a waistcoat in America, so the same garment goes over one and under the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone getting dressed cannot decide which layer goes on first.",
+     "walkthrough": "The whole clue turns on the two meanings of 'vest': a British undergarment and an American waistcoat.",
+     "definitionFit": "It goes on top of British underwear, but beneath an American waistcoat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vest"
+    }
    }
   },
   {
@@ -398,7 +1236,39 @@
     "text": "Southern musical instrument is high in pitch",
     "enumeration": "5"
    },
-   "solution": "SHARP"
+   "solution": "SHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high in pitch",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Southern",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "musical instrument",
+       "at": 9,
+       "gives": "HARP",
+       "note": "a large stringed one, plucked with the fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instrument from the south plays shrill notes.",
+     "definitionFit": "A musical note above its true pitch is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Southern"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1282,34 @@
     "text": "What may be pleaded, but is no excuse in law…",
     "enumeration": "9"
    },
-   "solution": "IGNORANCE"
+   "solution": "IGNORANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What may be pleaded, but is no excuse in law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What may be pleaded, but is no excuse in law",
+       "at": 0,
+       "note": "a legal maxim says that not knowing a rule does not excuse someone who breaks it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defendant offers the court an argument that cannot succeed.",
+     "walkthrough": "'Pleaded' suggests guilty or not guilty, but the clue recalls the maxim about not knowing the law. The dots lead on to the next clue.",
+     "definitionFit": "Not knowing the law may be claimed by a defendant, but the maxim says it is no defence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pleaded"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1323,34 @@
     "text": "… but this is",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but this is",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but this is",
+       "at": 2,
+       "note": "it carries on from the clue before, about something that is no excuse in law, and asks for something that is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker contrasts one thing with another.",
+     "walkthrough": "The dots matter: read it straight after the previous clue, so the full sense is 'but this is an excuse in law'.",
+     "definitionFit": "Proof that the accused was elsewhere at the time is a defence in court, and informally any excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,6 +1373,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEDOMOFSPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right to speak-without impediment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right to speak-without impediment?",
+       "at": 0,
+       "note": "an impediment is any obstacle, such as censorship, as well as a stammer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a stammer claims the right to talk fluently.",
+     "walkthrough": "'Impediment' suggests a stammer, but it is also any obstacle, such as a censor, put in the way of saying what you think.",
+     "definitionFit": "It is the civil liberty of voicing opinions with no censorship to hinder you."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impediment"
+    }
    }
   }
  ]

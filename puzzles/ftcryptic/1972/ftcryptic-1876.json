@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 3-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-down": "BLAKE",
    "2-down": "NESTEGG",
@@ -43,8 +43,28 @@
    "21-down": "CHURN",
    "23-across": "SINGOUT",
    "25-across": "EXTANT"
+  },
+  "looked": {
+   "21-across": {
+    "answer": "CHIPPINGIN",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "INDUS",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "STOICS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,6 +77,41 @@
    "clue": {
     "text": "Attempt to proscribe an Irish town",
     "enumeration": "6"
+   },
+   "solution": "BANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Irish town",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "proscribe",
+       "at": 11,
+       "gives": "BAN",
+       "note": "to proscribe something is to forbid it, or ban it"
+      },
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "an attempt at something is a try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is trying to have a whole town in Ireland outlawed.",
+     "walkthrough": "The two verbs go into the grid in the opposite order to the clue: forbid first, attempt second.",
+     "definitionFit": "It is a town in West Cork, at the head of the bay that shares its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Attempt"
+    }
    }
   },
   {
@@ -71,7 +126,47 @@
     "text": "Poet gets fifty in to cook",
     "enumeration": "5"
    },
-   "solution": "BLAKE"
+   "solution": "BLAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in to",
+       "at": 16,
+       "note": "in to says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cook",
+       "at": 22,
+       "gives": "BAKE",
+       "note": "to bake is to cook in an oven"
+      },
+      {
+       "words": "fifty",
+       "at": 10,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse brings in fifty people to make the dinner.",
+     "definitionFit": "William, who wrote 'The Tyger' and 'Jerusalem', is an example of an English poet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cook"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +186,30 @@
      }
     ]
    },
-   "solution": "NESTEGG"
+   "solution": "NESTEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money saved up",
+      "at": 0,
+      "meaning": "a sum put by for the future, such as retirement savings"
+     },
+     {
+      "text": "encourage the bird",
+      "at": 15,
+      "meaning": "a real or china one is left where a hen lays, to persuade her to lay there; the clue gives its purpose rather than a noun"
+     }
+    ],
+    "explanation": {
+     "surface": "Savings are being used to urge on a bird.",
+     "walkthrough": "The money sense grew out of the farmyard one: something put down in the hope that more will be added to it.",
+     "definitionFit": "One sense is a sum put by; the other is the object left with a hen to induce her to lay more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +229,40 @@
      }
     ]
    },
-   "solution": "RIOGRANDE"
+   "solution": "RIOGRANDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn up",
+       "at": 12,
+       "note": "turn up suggests turning things over, so the letters are tumbled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roger and I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends appear in the water together.",
+     "walkthrough": "'Turn up' in a down clue often means reading upwards; here that gives nothing, and the letters have to be rearranged.",
+     "definitionFit": "It is the river that forms much of the border between Texas and Mexico."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +276,48 @@
     "text": "Compels direction in a rich man",
     "enumeration": "6"
    },
-   "solution": "DRIVES"
+   "solution": "DRIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rich man",
+       "at": 21,
+       "gives": "DIVES",
+       "note": "Dives is the traditional name of the rich man in the parable of Lazarus, in Luke's Gospel"
+      },
+      {
+       "words": "direction",
+       "at": 8,
+       "gives": "R",
+       "note": "R is the abbreviation for right, a direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something forces a wealthy man to find a purpose in life.",
+     "walkthrough": "The rich man is a proper name: Dives, from the Latin for 'rich', is the Bible's wealthy man who ignored the beggar at his gate.",
+     "definitionFit": "To compel people is to force or push them into action, as hunger or ambition does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +331,31 @@
     "text": "Four men on the Board are swindlers",
     "enumeration": "5"
    },
-   "solution": "ROOKS"
+   "solution": "ROOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Four men on the Board",
+      "at": 0,
+      "meaning": "chess pieces are called men, and a full set has four of these, one at each corner"
+     },
+     {
+      "text": "swindlers",
+      "at": 26,
+      "meaning": "people who cheat others out of money, in old slang"
+     }
+    ],
+    "explanation": {
+     "surface": "A quarter of a company's directors turn out to be crooks.",
+     "walkthrough": "'The Board' suggests company directors, but it is a chessboard, and the 'men' are pieces.",
+     "definitionFit": "One sense is the four chess pieces also called castles; the other is an old slang word for cheats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Board"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +369,52 @@
     "text": "Girl upsets Daniel in terrace",
     "enumeration": "7"
    },
-   "solution": "VERANDA"
+   "solution": "VERANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "terrace",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "VERA",
+       "note": "Vera is a girl's name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upsets",
+         "at": 5,
+         "note": "upsets means disturbs or throws into disorder, so the letters it acts on are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Daniel",
+         "at": 12,
+         "gives": "DAN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman distresses her boyfriend outside the house.",
+     "walkthrough": "'Upsets' in a down clue suggests reading upwards, but that gives the wrong letters: the short form of 'Daniel' has to be jumbled instead.",
+     "definitionFit": "Both are places to sit outside against the wall of a house, though this one has a roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +434,47 @@
      }
     ]
    },
-   "solution": "STARSHELL"
+   "solution": "STARSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows the opposing forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 39,
+       "note": "with says that one piece keeps company with another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "celebrities",
+       "at": 44,
+       "gives": "STARS",
+       "note": "celebrities are stars, famous people"
+      },
+      {
+       "words": "hell",
+       "at": 34,
+       "gives": "HELL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fed up with the famous is ready to consign them to the flames.",
+     "walkthrough": "The answer is a piece of battlefield equipment, and its two halves break in a different place from the wordplay.",
+     "definitionFit": "It is a projectile that bursts in the air and lights up the enemy's positions at night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shows"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +494,40 @@
      }
     ]
    },
-   "solution": "RAWSPOT"
+   "solution": "RAWSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensitive place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difference",
+       "at": 28,
+       "note": "difference suggests a change, so the letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post-war",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After the fighting ends, a disagreement still touches a nerve.",
+     "walkthrough": "'Post-war difference' sounds like a quarrel between former allies; here 'difference' only asks for the letters to be made different.",
+     "definitionFit": "It is a tender patch of skin, or a subject on which someone is easily hurt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +547,34 @@
      }
     ]
    },
-   "solution": "LOWROAD"
+   "solution": "LOWROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably the slower route to Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably the slower route to Scotland",
+       "at": 0,
+       "note": "think of the song 'Loch Lomond', where two travellers go to Scotland by different ways, one higher than the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller guesses which way north will take longer.",
+     "walkthrough": "In 'The Bonnie Banks o' Loch Lomond' the singer takes this way and still gets to Scotland first, which is why the clue says only 'presumably'.",
+     "definitionFit": "The song contrasts it with the high road, and a high road is a main route, so the other ought to take longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slower"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +598,35 @@
      }
     ]
    },
-   "solution": "STICKTOIT"
+   "solution": "STICKTOIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adhesive encouragement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adhesive encouragement",
+       "at": 0,
+       "note": "think of words of support to someone tempted to give up, which could also be an instruction for using glue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is cheering on a pot of glue.",
+     "walkthrough": "A phrase urging someone to persevere can also be taken literally, as what you do with glue.",
+     "definitionFit": "It is what you say to urge someone to persevere, and its first word is what an adhesive does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Adhesive"
+    }
+   }
   },
   {
    "number": 11,
@@ -251,7 +640,39 @@
     "text": "Pert senate somehow gets through",
     "enumeration": "10"
    },
-   "solution": "PENETRATES"
+   "solution": "PENETRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets through",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 12,
+       "note": "somehow means in one way or another, so the letters may be arranged in some other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pert senate",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky upper house manages to survive.",
+     "definitionFit": "To get through a barrier is to pierce it and come out inside or beyond."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pert"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +686,44 @@
     "text": "The spy sounds knowledgeable",
     "enumeration": "4"
    },
-   "solution": "NOSE"
+   "solution": "NOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NOSE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 8,
+       "note": "sounds tells you to listen to a word instead of trusting its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "knowledgeable",
+       "at": 15,
+       "gives": "KNOWS",
+       "note": "someone who is knowledgeable about a subject knows it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret agent gives the impression of being well informed.",
+     "walkthrough": "'Sounds knowledgeable' reads as 'seems well informed', but 'sounds' is meant literally. The match is a little loose, an adjective standing for a verb.",
+     "definitionFit": "In old underworld slang this was a police informer, someone who sniffs out secrets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +737,48 @@
     "text": "Scottish town gives spirit to the Spanish",
     "enumeration": "5"
    },
-   "solution": "ELGIN"
+   "solution": "ELGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 27,
+       "note": "to says that one piece is added on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 30,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "words": "spirit",
+       "at": 20,
+       "gives": "GIN",
+       "note": "gin is a spirit, a strong alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Scotland lifts the morale of the people of Spain.",
+     "walkthrough": "'The Spanish' looks like a nation, but it is the Spanish word for 'the'.",
+     "definitionFit": "It is a cathedral town in Moray, in the north-east of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 13,
@@ -290,7 +789,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "A langer sentence may get results",
+    "text": "A longer sentence may get results",
     "enumeration": "5,4",
     "separators": [
      {
@@ -299,7 +798,35 @@
      }
     ]
    },
-   "solution": "EXTRATIME"
+   "solution": "EXTRATIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A longer sentence may get results",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A longer sentence may get results",
+       "at": 0,
+       "note": "a prisoner's sentence is slang for a stretch of 'time', and in football an added period can settle a drawn match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge hopes that a stiffer prison term will work.",
+     "walkthrough": "Prisoners 'do time', so a longer sentence is more of it. In football, a further half-hour is played to get a result from a drawn cup tie.",
+     "definitionFit": "It is what a longer prison sentence means for the convict, and what football uses to settle a draw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sentence"
+    }
+   }
   },
   {
    "number": 14,
@@ -313,7 +840,35 @@
     "text": "Part of the Walrus's agenda",
     "enumeration": "8"
    },
-   "solution": "CABBAGES"
+   "solution": "CABBAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the Walrus's agenda",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of the Walrus's agenda",
+       "at": 0,
+       "note": "recall what the Walrus said the time had come to talk of, in Lewis Carroll's poem 'The Walrus and the Carpenter'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walrus has drawn up a list of items for a meeting.",
+     "walkthrough": "In Lewis Carroll's 'Through the Looking-Glass' the Walrus lists his topics: shoes, ships, sealing-wax, these vegetables, and kings.",
+     "definitionFit": "These vegetables are one of the topics the Walrus proposes to discuss with the oysters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "agenda"
+    }
+   }
   },
   {
    "number": 15,
@@ -327,7 +882,48 @@
     "text": "Dance with purpose for writer",
     "enumeration": "9"
    },
-   "solution": "BALLPOINT"
+   "solution": "BALLPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "with says that one piece keeps company with another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dance",
+       "at": 0,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      },
+      {
+       "words": "purpose",
+       "at": 11,
+       "gives": "POINT",
+       "note": "the point of doing something is its purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is offered some choreography that means something.",
+     "walkthrough": "'Writer' suggests an author, but it is the thing that does the writing.",
+     "definitionFit": "It is a pen, an object that writes rather than a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 16,
@@ -341,7 +937,48 @@
     "text": "Noisy jet from the South",
     "enumeration": "8"
    },
-   "solution": "STRIDENT"
+   "solution": "STRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noisy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 10,
+       "note": "from gives the starting point, so what follows it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the South",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      },
+      {
+       "words": "jet",
+       "at": 6,
+       "gives": "TRIDENT",
+       "note": "the Trident was a British jet airliner of the 1960s and 1970s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loud aircraft flies up from southern parts.",
+     "walkthrough": "The Hawker Siddeley Trident was a familiar sight at British airports when this puzzle appeared.",
+     "definitionFit": "A voice or sound of this kind is loud and harsh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jet"
+    }
+   }
   },
   {
    "number": 17,
@@ -355,7 +992,40 @@
     "text": "Perception in a good number",
     "enumeration": "7"
    },
-   "solution": "INSIGHT"
+   "solution": "INSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perception",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 11,
+       "gives": "IN"
+      },
+      {
+       "words": "a good number",
+       "at": 14,
+       "gives": "SIGHT",
+       "note": "a sight is an informal way of saying a great many, as in 'a sight more'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices the quality of a fine song.",
+     "walkthrough": "'In' looks like a container signal, but it simply supplies its own two letters.",
+     "definitionFit": "Both mean the power to see clearly into a person or problem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 18,
@@ -369,7 +1039,48 @@
     "text": "Tag for Abraham in the fifties",
     "enumeration": "5"
    },
-   "solution": "LABEL"
+   "solution": "LABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fifties",
+       "at": 19,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, so more than one fifty gives LL"
+      },
+      {
+       "words": "Abraham",
+       "at": 8,
+       "gives": "ABE",
+       "note": "Abe is the short form of Abraham, as in Abe Lincoln"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Abraham had a nickname during the 1950s.",
+     "walkthrough": "'The fifties' wants to be a decade; it is a pair of Roman numerals.",
+     "definitionFit": "Both are a slip attached to something to say what it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifties"
+    }
+   }
   },
   {
    "number": 19,
@@ -383,7 +1094,33 @@
     "text": "Language of E. Pakistan",
     "enumeration": "7"
    },
-   "solution": "BENGALI"
+   "solution": "BENGALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language of E. Pakistan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Language of E. Pakistan",
+       "at": 0,
+       "note": "this is a straight question of geography: East Pakistan became Bangladesh in 1971"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking what people speak in part of Asia.",
+     "walkthrough": "There is no trick here. The puzzle appeared in 1972, just after East Pakistan had become the independent country of Bangladesh.",
+     "definitionFit": "It is the main tongue of the country now called Bangladesh."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -397,7 +1134,35 @@
     "text": "Cutting maxims",
     "enumeration": "4"
    },
-   "solution": "SAWS"
+   "solution": "SAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting maxims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cutting maxims",
+       "at": 0,
+       "note": "one word covers both wise old sayings and tools with teeth that cut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some proverbs are sharp enough to wound.",
+     "walkthrough": "'Cutting' seems to mean 'hurtful', but it points to the carpenter's tools that share their name with proverbs.",
+     "definitionFit": "Traditional maxims go by this name, and so do the toothed tools used for cutting wood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cutting"
+    }
+   }
   },
   {
    "number": 21,
@@ -416,6 +1181,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHIPPINGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making a contribution",
+      "at": 0,
+      "meaning": "adding your share of money, or joining in a conversation"
+     },
+     {
+      "text": "it's 17 the perfect approach of course",
+      "at": 22,
+      "meaning": "on a golf course, holing a short lofted approach shot from off the green; 17 stands for the answer at that number, here suggesting that the hole is within view"
+     }
+    ],
+    "explanation": {
+     "surface": "Giving something is, naturally, the ideal way to go about things.",
+     "walkthrough": "'Of course' looks like 'naturally', but the course is a golf course, and the 'approach' is a shot played towards the green.",
+     "definitionFit": "One sense is giving a share, as to a collection; the other is the golfer's short shot that drops straight into the hole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -430,7 +1220,43 @@
     "text": "See the airport making butter",
     "enumeration": "5"
    },
-   "solution": "CHURN"
+   "solution": "CHURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making butter",
+      "at": 16,
+      "note": "the answer is the vessel or the action used in butter-making"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "C",
+       "note": "see is the way the letter C is said"
+      },
+      {
+       "words": "the airport",
+       "at": 4,
+       "gives": "HURN",
+       "note": "Hurn is the airport of Bournemouth, on the south coast of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors look round an airport that produces its own dairy goods.",
+     "walkthrough": "The clue does not flag that 'See' is to be taken by ear. Hurn, the village by Bournemouth Airport, was the airport's usual name.",
+     "definitionFit": "To agitate cream until it thickens is how a dairy produces butter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 22,
@@ -441,8 +1267,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "And waft a sigh from to the Pole\" (Pope)",
+    "text": "\"And waft a sigh from — to the Pole\" (Pope)",
     "enumeration": "5"
+   },
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And waft a sigh from — to the Pole\" (Pope)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And waft a sigh from — to the Pole\" (Pope)",
+       "at": 1,
+       "note": "a line from Alexander Pope's poem 'Eloisa to Abelard' with one word left out, the name of a great river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sigh is carried on the wind towards the far north.",
+     "walkthrough": "This is a quotation to complete, not a puzzle of letters. Eloisa says that letters let lovers send a sigh from one end of the earth to the other.",
+     "definitionFit": "It is the Asian river whose name fills the gap in Pope's line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -463,7 +1316,41 @@
      }
     ]
    },
-   "solution": "SINGOUT"
+   "solution": "SINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bawl",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bad",
+       "at": 0,
+       "gives": "SIN",
+       "note": "taken as a noun, bad is wickedness, or sin"
+      },
+      {
+       "words": "inflammation",
+       "at": 4,
+       "gives": "GOUT",
+       "note": "gout is a painful inflammation of the joints, often in the big toe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty swelling hurts so much that it has somebody howling.",
+     "walkthrough": "'Bad' looks like an adjective describing the inflammation, but it is a noun, as in 'to go to the bad'.",
+     "definitionFit": "Both mean to call loudly, at the top of your voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 24,
@@ -476,6 +1363,59 @@
    "clue": {
     "text": "I'm back to the famous golf club with the girl",
     "enumeration": "7"
+   },
+   "solution": "MIRANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the girl",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "to says that one piece is added on to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back says that letters are to be read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM"
+        }
+       ]
+      },
+      {
+       "words": "the famous golf club",
+       "at": 12,
+       "gives": "RANDA",
+       "note": "the R and A is the Royal and Ancient Golf Club of St Andrews, in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer returns to a celebrated clubhouse with a woman on their arm.",
+     "walkthrough": "The golf club is known by its initials with the 'and' spelled out, the Royal and Ancient at St Andrews.",
+     "definitionFit": "It is a woman's name, as borne by Prospero's daughter in Shakespeare's 'The Tempest'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -490,7 +1430,40 @@
     "text": "Not lost but found in the next antique",
     "enumeration": "6"
    },
-   "solution": "EXTANT"
+   "solution": "EXTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not lost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 13,
+       "note": "found in says that the answer can be discovered inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the next antique",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A missing item turns up inside the next old piece of furniture.",
+     "walkthrough": "'Not lost but found' reads as one phrase; cut it after 'lost'.",
+     "definitionFit": "Something such as an old manuscript that is not lost still survives today."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 26,
@@ -503,6 +1476,31 @@
    "clue": {
     "text": "Old boys can be philosophers",
     "enumeration": "6"
+   },
+   "solution": "STOICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old boys",
+      "at": 0,
+      "meaning": "former pupils of Stowe, an English private school, are known by this name"
+     },
+     {
+      "text": "philosophers",
+      "at": 16,
+      "meaning": "members of the ancient Greek school of thought founded by Zeno, who taught calm endurance"
+     }
+    ],
+    "explanation": {
+     "surface": "Men who left school long ago may turn into deep thinkers.",
+     "walkthrough": "'Old boys' is British for former pupils of a school. Those of Stowe, in Buckinghamshire, take a name that puns on the school's.",
+     "definitionFit": "One sense is former pupils of Stowe School; the other is the followers of Zeno in ancient Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boys"
+    }
    }
   }
  ]
