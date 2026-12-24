@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "24 entries, 44 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "2-down": "STROLL",
+   "3-down": "EFFECT",
+   "4-down": "SCALPS",
+   "7-across": "MORTIFICATION",
+   "8-across": "UNDONE",
+   "9-across": "LIVING",
+   "10-across": "CAP",
+   "11-across": "AMULET",
+   "12-down": "EYE",
+   "13-across": "STRUNG",
+   "14-down": "TUB",
+   "15-across": "BUSSES",
+   "17-down": "SCHOOL",
+   "18-across": "ABBESS",
+   "18-down": "ALARMS",
+   "19-down": "BETISE",
+   "20-across": "COL",
+   "22-across": "ACTORS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "DOWNINGSTREET",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SHIFTS",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "STATIONMASTER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,12 @@
    "clue": {
     "text": "Lady Macbeth was one.",
     "enumeration": "13"
+   },
+   "solution": "SOMNAMBULISTS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Lady Macbeth was one.' The clue wants a singular, and the sleepwalking noun has 12 letters where the light has 13. The plural fits the crossings but does not answer 'one', so the clue looks cut short or the light misprinted, and there is no page image to settle it.",
+    "clue": "Lady Macbeth was one.",
+    "answer": "SOMNAMBULISTS"
    }
   },
   {
@@ -43,7 +92,46 @@
     "text": "Go for a walk and get bread at the end of the street.",
     "enumeration": "6"
    },
-   "solution": "STROLL"
+   "solution": "STROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go for a walk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the end of the",
+       "at": 28,
+       "note": "what this phrase points at is placed last, behind the thing named after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 46,
+       "gives": "ST"
+      },
+      {
+       "words": "bread",
+       "at": 22,
+       "gives": "ROLL",
+       "note": "a small loaf for one person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is off on foot to the baker's at the far end of the road.",
+     "definitionFit": "Both mean to walk in a leisurely way, for pleasure rather than to arrive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,7 +145,30 @@
     "text": "Produce an impression.",
     "enumeration": "6"
    },
-   "solution": "EFFECT"
+   "solution": "EFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produce",
+      "at": 0,
+      "meaning": "as a verb: to bring something about, as in producing a change"
+     },
+     {
+      "text": "an impression",
+      "at": 8,
+      "meaning": "as a noun: the mark something makes on the mind, as when words are chosen for show"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being told to do a piece of mimicry on demand.",
+     "walkthrough": "The clue reads as one instruction, but it splits into a verb and a noun that share a spelling.",
+     "definitionFit": "To bring about a change is the verb; the impact made on an audience is the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Produce"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +182,35 @@
     "text": "Causes people partially to lose their heads.",
     "enumeration": "6"
    },
-   "solution": "SCALPS"
+   "solution": "SCALPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Causes people partially to lose their heads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Causes people partially to lose their heads",
+       "at": 0,
+       "note": "'lose their heads' usually means to panic; here only the skin and hair on top is taken, as a war trophy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes a crowd panic a little.",
+     "walkthrough": "'Partially' belongs with 'heads': only the top of each one goes.",
+     "definitionFit": "Cutting away the skin and hair from the crown removes part of a victim's head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heads"
+    }
+   }
   },
   {
    "number": 5,
@@ -84,6 +223,40 @@
    "clue": {
     "text": "Strive perhaps for very little money.",
     "enumeration": "6"
+   },
+   "solution": "STIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very little money",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 7,
+       "note": "perhaps suggests one possibility among several, so the letters may stand in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strive",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person toils hard for a pittance.",
+     "walkthrough": "The answer was a small Dutch coin, whose name came to be used in English for anything of trifling value.",
+     "definitionFit": "It was a Dutch coin of low worth, a twentieth of a guilder, hence any paltry sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strive"
+    }
    }
   },
   {
@@ -103,6 +276,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOWNINGSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Political Mecca",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Political Mecca",
+       "at": 0,
+       "note": "Mecca is used figuratively for a place that draws devotees; this one draws those who follow or seek power in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some city is the holy place of politicians.",
+     "walkthrough": "The place is an address in London, where the British Prime Minister lives at Number 10.",
+     "definitionFit": "The Prime Minister's London address is the goal that ambitious British politicians hope to reach."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Mecca"
+    }
    }
   },
   {
@@ -117,7 +318,12 @@
     "text": "\"A tonic for Tim.\" (Anag.)",
     "enumeration": "13"
    },
-   "solution": "MORTIFICATION"
+   "solution": "MORTIFICATION",
+   "annotationWithheld": {
+    "why": "Clue as held: '\"A tonic for Tim.\" (Anag.)' No word defines the answer, and the fodder 'A tonic for Tim' has 12 letters, one I short of the 13-letter answer.",
+    "clue": "\"A tonic for Tim.\" (Anag.)",
+    "answer": "MORTIFICATION"
+   }
   },
   {
    "number": 8,
@@ -128,10 +334,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Kuined-as a result of not being fastened?",
+    "text": "Ruined-as a result of not being fastened?",
     "enumeration": "6"
    },
-   "solution": "UNDONE"
+   "solution": "UNDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruined",
+      "at": 0,
+      "meaning": "brought to disaster, as a person whose fortune or good name is destroyed"
+     },
+     {
+      "text": "as a result of not being fastened",
+      "at": 7,
+      "meaning": "the state of a button or lace that has been left open"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has come to grief because a catch or button was left open.",
+     "walkthrough": "The clue reads as one mishap and its cause, but each half points to the same word in a different sense.",
+     "definitionFit": "Someone brought to disaster is described by this word, and so is a button or shoelace left loose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fastened"
+    }
+   }
   },
   {
    "number": 9,
@@ -146,7 +376,35 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "LIVING"
+   "solution": "LIVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matter of vital importance -particularly to the vicar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A matter of vital importance -particularly to the vicar",
+       "at": 0,
+       "note": "'vital' is taken in its old sense, to do with life; for a vicar the same word also names a paid church post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some parish business is weighing heavily on the clergyman.",
+     "walkthrough": "'Vital' looks like 'very important', but its root sense is 'of life'. In the Church of England a benefice, the post that gives a vicar an income, goes by the same name.",
+     "definitionFit": "Being alive is literally vital to everyone, and a vicar also depends on a benefice for income."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vital"
+    }
+   }
   },
   {
    "number": 10,
@@ -160,7 +418,29 @@
     "text": "Outdo in headgear.",
     "enumeration": "3"
    },
-   "solution": "CAP"
+   "solution": "CAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outdo",
+      "at": 0,
+      "meaning": "to go one better, as when a second story beats the first"
+     },
+     {
+      "text": "headgear",
+      "at": 9,
+      "meaning": "a soft covering for the head, often with a peak"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wins the contest for the best hat.",
+     "definitionFit": "To follow a story with a better one is the verb; a schoolboy's or cricketer's peaked hat is the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Outdo"
+    }
+   }
   },
   {
    "number": 11,
@@ -171,10 +451,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "An obstinate brute is clearly not decking in charm.",
+    "text": "An obstinate brute is clearly not lacking in charm.",
     "enumeration": "6"
    },
-   "solution": "AMULET"
+   "solution": "AMULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An obstinate brute is clearly not lacking in charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An obstinate brute is clearly not lacking in charm",
+       "at": 0,
+       "note": "read 'in charm' literally: a word for a lucky charm has a proverbially stubborn animal, with its article, inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn lout turns out to be thoroughly likeable.",
+     "walkthrough": "The brute is a mule, seen in the first five letters. The clue only says that the animal is present in the charm, so nothing accounts for the final T.",
+     "definitionFit": "It is a charm worn to ward off evil, and the stubborn animal can be seen in its spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charm"
+    }
+   }
   },
   {
    "number": 12,
@@ -188,7 +496,30 @@
     "text": "Look at a Suffolk town.",
     "enumeration": "3"
    },
-   "solution": "EYE"
+   "solution": "EYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look at",
+      "at": 0,
+      "meaning": "to watch or regard someone, often with interest or suspicion"
+     },
+     {
+      "text": "a Suffolk town",
+      "at": 8,
+      "meaning": "a small market town in the north of this county in eastern England"
+     }
+    ],
+    "explanation": {
+     "surface": "Tourists are invited to visit a place in East Anglia.",
+     "walkthrough": "Suffolk is a county in eastern England, and this small town there is a crossword favourite for its short name.",
+     "definitionFit": "To regard someone warily is the verb, and the same three letters name a market town near Diss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 13,
@@ -202,7 +533,35 @@
     "text": "Gallows birds might have been described as highly this.",
     "enumeration": "6"
    },
-   "solution": "STRUNG"
+   "solution": "STRUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gallows birds might have been described as highly this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gallows birds might have been described as highly this",
+       "at": 0,
+       "note": "gallows birds are people who deserve hanging; 'highly' goes with the missing word to describe nervous people, and here also says how far up they were"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Condemned criminals are being given a character reference.",
+     "walkthrough": "'Highly' does double work: with the answer it makes a phrase for tense, nervous people, while hanged criminals were literally up high.",
+     "definitionFit": "Hanged criminals were suspended high by a rope, and 'highly' plus this word means nervous."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highly"
+    }
+   }
   },
   {
    "number": 14,
@@ -216,7 +575,34 @@
     "text": "One may do it to children or oarsmen.",
     "enumeration": "3"
    },
-   "solution": "TUB"
+   "solution": "TUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may do it to children or oarsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may do it to children or oarsmen",
+       "at": 0,
+       "note": "'it' is one verb with two uses: washing youngsters, and coaching rowers in a broad, steady practice boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters and rowers are open to the same mysterious treatment.",
+     "walkthrough": "Rowing coaches train beginners in a wide, stable practice boat, and the boat's name became a verb for the coaching.",
+     "definitionFit": "As a verb it means to give a bath, or to coach rowers in a stable practice boat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oarsmen"
+    }
+   }
   },
   {
    "number": 15,
@@ -230,7 +616,43 @@
     "text": "Old-fashioned embraces in public vehicles by the sound of it.",
     "enumeration": "6"
    },
-   "solution": "BUSSES"
+   "solution": "BUSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned embraces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BUSSES",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 42,
+       "note": "this phrase asks for a word as the ear takes it, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public vehicles",
+       "at": 26,
+       "gives": "BUSES",
+       "note": "large road vehicles that carry passengers along a fixed route"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Couples are heard kissing in the old style on public transport.",
+     "walkthrough": "The definition is an old word for kisses; it survives mainly in poetry and dialect.",
+     "definitionFit": "This is an archaic word for kisses, which an older writer might loosely count as embraces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vehicles"
+    }
+   }
   },
   {
    "number": 16,
@@ -243,6 +665,30 @@
    "clue": {
     "text": "Moves about relays of workmen.",
     "enumeration": "6"
+   },
+   "solution": "SHIFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moves about",
+      "at": 0,
+      "meaning": "changes position from one place to another"
+     },
+     {
+      "text": "relays of workmen",
+      "at": 12,
+      "meaning": "groups who take over from one another through the day and night at a factory"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone transfers gangs of labourers from site to site.",
+     "walkthrough": "'Moves about' seems to take the workmen as its object; cut the clue between them and each part means the same word.",
+     "definitionFit": "Changing position is the verb, and teams working by turns, such as the night team, are the noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relays"
+    }
    }
   },
   {
@@ -257,7 +703,31 @@
     "text": "Should be instructive though possibly fishy.",
     "enumeration": "6"
    },
-   "solution": "SCHOOL"
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should be instructive",
+      "at": 0,
+      "meaning": "a place where pupils are taught ought to be this"
+     },
+     {
+      "text": "though possibly fishy",
+      "at": 22,
+      "meaning": "a group of fish or whales swimming together goes by the same name"
+     }
+    ],
+    "explanation": {
+     "surface": "Something meant to teach a lesson has a suspicious air about it.",
+     "walkthrough": "'Fishy' suggests something suspicious; here it is literal, about creatures in the sea.",
+     "definitionFit": "A place of teaching ought to instruct, and a shoal swimming together shares its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 18,
@@ -271,7 +741,41 @@
     "text": "Mother of sailor queen.",
     "enumeration": "6"
    },
-   "solution": "ABBESS"
+   "solution": "ABBESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 10,
+       "gives": "AB",
+       "note": "AB is short for able seaman, or able-bodied seaman"
+      },
+      {
+       "words": "queen",
+       "at": 17,
+       "gives": "BESS",
+       "note": "Good Queen Bess was a nickname of Elizabeth I of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady has a son in the navy.",
+     "walkthrough": "'Mother' is a title here, not a parent: the head of a convent is addressed as Mother.",
+     "definitionFit": "The nun in charge of a convent is addressed as Reverend Mother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mother"
+    }
+   }
   },
   {
    "number": 18,
@@ -285,7 +789,30 @@
     "text": "May give timely warning associated with excursion",
     "enumeration": "6"
    },
-   "solution": "ALARMS"
+   "solution": "ALARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May give timely warning",
+      "at": 0,
+      "meaning": "bells or signals that alert people to danger, or wake them on time"
+     },
+     {
+      "text": "associated with excursion",
+      "at": 24,
+      "meaning": "a stock phrase from old stage directions pairs this word with 'excursions', for the noise and bustle of battle"
+     }
+    ],
+    "explanation": {
+     "surface": "Travellers on a day trip may be told of trouble in good time.",
+     "walkthrough": "'Excursion' is no outing: Elizabethan plays used a set phrase pairing the two words as a direction for battle noise and soldiers rushing across the stage.",
+     "definitionFit": "Bells and sirens warn in time, and the old stage direction couples the word with 'excursions'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excursion"
+    }
+   }
   },
   {
    "number": 19,
@@ -299,7 +826,12 @@
     "text": "To sit up with an insect ins around is a stupid thing do:",
     "enumeration": "6"
    },
-   "solution": "BETISE"
+   "solution": "BETISE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'To sit up with an insect ins around is a stupid thing do:'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'To sit up with an insect around is a stupid thing to do.' (OCR misread: the feed prints 'ins' after 'insect' and 'thing do:' where the definition needs 'thing to do'), which is more than a misread and has no scan behind it.",
+    "clue": "To sit up with an insect ins around is a stupid thing do:",
+    "answer": "BETISE"
+   }
   },
   {
    "number": 20,
@@ -313,7 +845,30 @@
     "text": "Saddle for a short officer.",
     "enumeration": "3"
    },
-   "solution": "COL"
+   "solution": "COL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saddle",
+      "at": 0,
+      "meaning": "in geography, a dip in a ridge between two peaks"
+     },
+     {
+      "text": "a short officer",
+      "at": 11,
+      "meaning": "the written abbreviation of an army rank just below brigadier"
+     }
+    ],
+    "explanation": {
+     "surface": "A small cavalryman needs something suitable to sit on.",
+     "walkthrough": "'Saddle' is not for a horse: mountaineers use it for a pass between peaks. 'Short' refers to the spelling of the rank, not to height.",
+     "definitionFit": "A mountain pass dips like a saddle between summits, and a colonel's rank is shortened to these letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saddle"
+    }
+   }
   },
   {
    "number": 21,
@@ -326,6 +881,70 @@
    "clue": {
     "text": "If turning is followed by a broken bone it's all over.",
     "enumeration": "6"
+   },
+   "solution": "FINISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's all over",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is followed by",
+       "at": 11,
+       "note": "this says that the next part comes directly behind"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 3,
+         "note": "turning means going round to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 28,
+         "note": "something broken has its parts out of place, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bone",
+         "at": 35,
+         "gives": "SHIN",
+         "note": "the front of the leg below the knee, or the bone in it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A twist that fractures a leg puts an end to somebody's game.",
+     "walkthrough": "'If' looks like the start of a condition, but it is there only for its two letters.",
+     "definitionFit": "When a race or film reaches its end, this is the word that says nothing remains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "If"
+    }
    }
   },
   {
@@ -340,7 +959,35 @@
     "text": "They might be described as part-time workers.",
     "enumeration": "6"
    },
-   "solution": "ACTORS"
+   "solution": "ACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They might be described as part-time workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They might be described as part-time workers",
+       "at": 0,
+       "note": "'part' is taken in its theatrical sense, a role in a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some employees do fewer hours than the rest of the staff.",
+     "walkthrough": "'Part-time' suggests short hours; the parts are roles on the stage.",
+     "definitionFit": "Stage performers spend their working time playing parts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part-time"
+    }
+   }
   },
   {
    "number": 23,
@@ -353,6 +1000,35 @@
    "clue": {
     "text": "He should feel quite at home on the platform.",
     "enumeration": "13"
+   },
+   "solution": "STATIONMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should feel quite at home on the platform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should feel quite at home on the platform",
+       "at": 0,
+       "note": "'platform' suggests a speaker's stage; this one is beside a railway line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confident public speaker is at ease in front of an audience.",
+     "walkthrough": "A public speaker is the natural first thought, but this platform has trains beside it.",
+     "definitionFit": "The railway official in charge works among the platforms every day, and often lived on the premises."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "platform"
+    }
    }
   }
  ]
