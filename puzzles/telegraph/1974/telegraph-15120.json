@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "FOLLOWSTHE",
    "2-down": "LIGHTSOUT",
@@ -43,8 +43,33 @@
    "27-across": "STAIRCASE",
    "28-across": "WHALE",
    "30-across": "HOPGARDENS"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "PIPEDMUSIC",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "INCISORS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "MUFFS",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "CARD",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +97,35 @@
    "group": [
     "1-across",
     "6-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doesn't lead the stock conception of an exciting life?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doesn't lead the stock conception of an exciting life?",
+       "at": 0,
+       "note": "'stock' can be cattle as well as an adjective meaning conventional, so think of someone who is behind the animals and not in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's days fall short of the usual idea of a thrilling existence.",
+     "walkthrough": "'Lead' seems to belong with 'life'. Stop at 'stock' instead: a person not leading the cattle is behind them, and the phrase describes a conformist, whose life is hardly exciting.",
+     "definitionFit": "A conformist goes along with the crowd and so is neither a leader nor an adventurer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,6 +138,48 @@
    "clue": {
     "text": "Young animal or duck entering a river",
     "enumeration": "4"
+   },
+   "solution": "FOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 21,
+       "note": "entering means going in, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 30,
+       "gives": "FAL",
+       "note": "the Fal is a river in Cornwall, in south-west England"
+      },
+      {
+       "words": "duck",
+       "at": 16,
+       "gives": "O",
+       "note": "in cricket a duck is a score of nought, written as the letter that looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small creature or a water bird goes into a stream.",
+     "walkthrough": "'Young animal or duck' looks like a choice of two creatures, but the duck is cricket's word for a batsman's score of nought.",
+     "definitionFit": "A baby horse is a young animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -105,7 +200,31 @@
      }
     ]
    },
-   "solution": "LIGHTSOUT"
+   "solution": "LIGHTSOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes off secretly",
+      "at": 0,
+      "meaning": "slips away in a hurry, a mainly American expression"
+     },
+     {
+      "text": "after dark?",
+      "at": 19,
+      "meaning": "the time at night when the lamps are switched off, as in a dormitory or barracks"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone slips away under cover of night.",
+     "walkthrough": "The clue reads as one stealthy departure; cut it after 'secretly' and the rest points to bedtime in a dormitory or barracks.",
+     "definitionFit": "To leave in a hurry is one sense; the other is bedtime, when lamps are switched off and it is dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +238,39 @@
     "text": "Low deck or dock, perhaps",
     "enumeration": "5"
    },
-   "solution": "ORLOP"
+   "solution": "ORLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low deck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 9
+      },
+      {
+       "words": "dock, perhaps",
+       "at": 12,
+       "gives": "LOP",
+       "note": "to dock can be to cut short, as with an animal's tail, which is one way to cut something off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's lower level, or possibly the quayside, is being described.",
+     "walkthrough": "'Or' looks like a joining word but supplies its own letters, and 'dock' is a verb, not a place for ships.",
+     "definitionFit": "It is the lowest deck of a ship with three or more of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dock"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +284,31 @@
     "text": "Models that can scarcely be missed",
     "enumeration": "7"
    },
-   "solution": "SITTERS"
+   "solution": "SITTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Models",
+      "at": 0,
+      "meaning": "people who pose for an artist"
+     },
+     {
+      "text": "that can scarcely be missed",
+      "at": 7,
+      "meaning": "in sport, very easy shots or catches"
+     }
+    ],
+    "explanation": {
+     "surface": "Fashion models are so striking that nobody could overlook them.",
+     "walkthrough": "'Missed' suggests failing to notice; it is meant as in sport, where an easy chance at goal or an easy catch has this name.",
+     "definitionFit": "People who pose for a painter are one sense, and very easy chances in sport are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "missed"
+    }
+   }
   },
   {
    "number": 5,
@@ -153,7 +328,42 @@
      }
     ]
    },
-   "solution": "HANDSUP"
+   "solution": "HANDSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in response to a class question?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Workers",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "manual workers are called hands, as in 'all hands on deck'"
+      },
+      {
+       "words": "in revolt",
+       "at": 8,
+       "gives": "UP",
+       "note": "a people in revolt have risen, as in 'up in arms'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The proletariat rebel over a matter of social class.",
+     "walkthrough": "'Class' suggests social rank and a strike; the class is in a schoolroom, where a teacher has just asked something.",
+     "definitionFit": "Pupils who know what the teacher wants raise their arms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 6,
@@ -180,7 +390,48 @@
     "text": "The poet's even investing £2 for her",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "investing",
+       "at": 16,
+       "note": "to invest can mean to surround or besiege, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The poet's even",
+       "at": 0,
+       "gives": "EEN",
+       "note": "poets shorten 'even', meaning evening, to e'en"
+      },
+      {
+       "words": "£2",
+       "at": 26,
+       "gives": "LL",
+       "note": "L stands for a pound, from the Latin libra, so two pounds give two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer puts a small sum of money aside for a woman.",
+     "walkthrough": "'Even' is not an adverb here but an old word for evening, and 'investing' has nothing to do with savings.",
+     "definitionFit": "The pronoun stands for a woman, and this is a female name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "investing"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +445,41 @@
     "text": "A record the present era certainly doesn't mean to promote",
     "enumeration": "10"
    },
-   "solution": "DISCOURAGE"
+   "solution": "DISCOURAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certainly doesn't mean to promote",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A record",
+       "at": 0,
+       "gives": "DISC",
+       "note": "a gramophone record is a flat round plate"
+      },
+      {
+       "words": "the present era",
+       "at": 9,
+       "gives": "OURAGE",
+       "note": "the era now belongs to us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Today's times set a record that nobody wants to encourage.",
+     "walkthrough": "'Doesn't mean to' suggests lack of intention; the clue is saying that the answer's meaning is not 'to promote'.",
+     "definitionFit": "To put someone off is the opposite of promoting, so the word surely does not mean that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +499,51 @@
      }
     ]
    },
-   "solution": "FAIRISLE"
+   "solution": "FAIRISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such colourful designs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just",
+       "at": 27,
+       "gives": "FAIR",
+       "note": "just can mean even-handed, as in a just decision"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a tissue of",
+         "at": 32,
+         "note": "a tissue is something woven, so the letters are interlaced in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lies",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gaudy patterns are dismissed as a complete fraud.",
+     "walkthrough": "'Just' reads as 'merely' but is the adjective. The patterns are knitted, named after a Scottish island between Orkney and Shetland.",
+     "definitionFit": "These are multicoloured knitting patterns named after a small Scottish island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +557,34 @@
     "text": "A minister of God",
     "enumeration": "5"
    },
-   "solution": "ANGEL"
+   "solution": "ANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A minister of God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A minister of God",
+       "at": 0,
+       "note": "'minister' has an older sense of one who serves or attends, which need not be a member of the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is described.",
+     "walkthrough": "The vicar is the first thought. In the Bible the heavenly messengers are called 'ministering spirits', and that kind of minister is wanted.",
+     "definitionFit": "In the Bible these heavenly beings serve God as messengers and attendants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +598,58 @@
     "text": "They feel for a knotted lace under canvas",
     "enumeration": "9"
    },
-   "solution": "TENTACLES"
+   "solution": "TENTACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They feel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 29,
+       "note": "being under a covering means being inside it, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "canvas",
+       "at": 35,
+       "gives": "TENTS",
+       "note": "canvas can stand for the shelters campers sleep in, here more than one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a knotted",
+         "at": 14,
+         "note": "something knotted is tangled up, so the letters are twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lace",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers grope about for a tangled bit of trimming.",
+     "walkthrough": "'Feel for' reads as groping about, but the definition stops at 'feel': these are organs of touch.",
+     "definitionFit": "An octopus or a sea anemone uses these flexible limbs to touch and grasp things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feel"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +663,31 @@
     "text": "Slow trains that get into bottle-necks?",
     "enumeration": "8"
    },
-   "solution": "STOPPERS"
+   "solution": "STOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow trains",
+      "at": 0,
+      "meaning": "local services that call at every station along the line"
+     },
+     {
+      "text": "that get into bottle-necks?",
+      "at": 12,
+      "meaning": "corks and similar plugs, pushed into the tops of bottles"
+     }
+    ],
+    "explanation": {
+     "surface": "Local trains are held up where the line narrows.",
+     "walkthrough": "'Bottle-necks' suggests congestion on the railway; take it literally, as the necks of bottles.",
+     "definitionFit": "Local trains halt at every station, and corks plug the necks of bottles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bottle-necks"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +701,35 @@
     "text": "An air of repetition",
     "enumeration": "5"
    },
-   "solution": "RONDO"
+   "solution": "RONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An air of repetition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An air of repetition",
+       "at": 0,
+       "note": "'air' can be a tune as well as an impression, so think of music in which something keeps coming back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gives the impression of having happened before.",
+     "walkthrough": "'Air' looks like a mood or impression; it is a piece of music whose main theme keeps returning.",
+     "definitionFit": "In this musical form the principal theme returns again and again between contrasting sections."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,6 +748,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PIPEDMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tunes relayed from the High land games?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tunes relayed from the High land games?",
+       "at": 0,
+       "note": "'relayed' points to background sound sent by wire to loudspeakers, and the Scottish gatherings suggest the instrument heard there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish sporting event is broadcast with its bagpipe melodies.",
+     "walkthrough": "Recorded tunes are relayed to shops and restaurants; at the Highland games, Scottish gatherings of sport and dancing, bagpipes would supply them in another sense.",
+     "definitionFit": "Background tunes are relayed to shops and lifts, and bagpipers play at Highland gatherings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relayed"
+    }
    }
   },
   {
@@ -302,6 +790,40 @@
    "clue": {
     "text": "I rose in another form, things not being what they seem",
     "enumeration": "7"
+   },
+   "solution": "IRONIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "things not being what they seem",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "another form",
+       "at": 10,
+       "note": "another form means a different arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I rose in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person comes back to life in a different shape, and appearances deceive.",
+     "walkthrough": "'In another form' looks like the signal, but 'in' is needed among the letters to be rearranged.",
+     "definitionFit": "In such situations the reality is the opposite of what appearances suggest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -315,6 +837,35 @@
    "clue": {
     "text": "They come together for a bite",
     "enumeration": "8"
+   },
+   "solution": "INCISORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They come together for a bite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They come together for a bite",
+       "at": 0,
+       "note": "'bite' can be the action itself and not a snack, so think of what has to meet when it happens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends meet for a quick snack.",
+     "walkthrough": "'A bite' suggests a light meal shared by friends; the things that meet are in the mouth.",
+     "definitionFit": "These front teeth, upper and lower, meet when someone bites."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bite"
+    }
    }
   },
   {
@@ -329,7 +880,51 @@
     "text": "Chemist whose fame spread from France over half Europe",
     "enumeration": "7"
    },
-   "solution": "PASTEUR"
+   "solution": "PASTEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemist whose fame spread from France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over",
+       "at": 38,
+       "gives": "PAST",
+       "note": "over can mean finished, gone by"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 43,
+         "note": "half of a six-letter word is three of its letters, here the opening three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Europe",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French scientist's renown reaches across much of a continent.",
+     "walkthrough": "'Over half Europe' reads as one phrase about how far the fame reached; 'over' and 'half Europe' are separate pieces.",
+     "definitionFit": "Louis, the French scientist, became world famous for his work on germs and vaccines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +938,53 @@
     "text": "Cover a path up, make a speech and disappear",
     "enumeration": "9"
    },
-   "solution": "EVAPORATE"
+   "solution": "EVAPORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disappear",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cover a path",
+         "at": 0,
+         "gives": "PAVE",
+         "note": "to cover a path with slabs or stones"
+        }
+       ]
+      },
+      {
+       "words": "make a speech",
+       "at": 17,
+       "gives": "ORATE",
+       "note": "to speak formally in public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hides a trail, addresses a crowd and vanishes.",
+     "walkthrough": "'Cover up' suggests hiding the path; it is being given a hard surface.",
+     "definitionFit": "To vanish like water turning into vapour is to disappear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +998,51 @@
     "text": "Makes a tempting offer of 10 assorted ices",
     "enumeration": "7"
    },
-   "solution": "ENTICES"
+   "solution": "ENTICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a tempting offer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "assorted",
+         "at": 29,
+         "note": "assorted means mixed, so the letters are jumbled together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "10",
+         "at": 26,
+         "gives": "TEN",
+         "note": "the number is written out as a word"
+        }
+       ]
+      },
+      {
+       "words": "ices",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ice-cream seller tempts customers with a varied selection.",
+     "walkthrough": "The figure 10 has to be spelt out as a word before the letters are mixed.",
+     "definitionFit": "To dangle something attractive in front of a person is to lure or tempt them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assorted"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +1056,35 @@
     "text": "Her vocal abilities are highly assessed",
     "enumeration": "7"
    },
-   "solution": "SOPRANO"
+   "solution": "SOPRANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her vocal abilities are highly assessed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her vocal abilities are highly assessed",
+       "at": 0,
+       "note": "'highly' can refer to pitch as well as to praise, so think of where her voice lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics think very well of a woman's singing.",
+     "walkthrough": "'Highly' sounds like praise from the critics; it is about the pitch of her voice.",
+     "definitionFit": "A woman with this singing voice has the highest range in a choir."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highly"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1098,41 @@
     "text": "Undignified American business girl -with square-cut fringe",
     "enumeration": "7"
    },
-   "solution": "SHEBANG"
+   "solution": "SHEBANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undignified American business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "girl",
+       "at": 30,
+       "gives": "SHE",
+       "note": "a girl is referred to by the female pronoun"
+      },
+      {
+       "words": "square-cut fringe",
+       "at": 41,
+       "gives": "BANG",
+       "note": "a bang is hair cut straight across the forehead, a mainly North American word for a fringe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female executive in the States has an unflattering haircut.",
+     "walkthrough": "'American business girl' looks like one person; the definition ends at 'business'. The word is American slang, usually met in 'the whole' thing.",
+     "definitionFit": "American slang uses it for an affair or concern, as in 'the whole' lot, and it is hardly a formal word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "business"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1146,40 @@
     "text": "Gloves I ordered for a character in \"Peer Gynt\"",
     "enumeration": "7"
    },
-   "solution": "SOLVEIG"
+   "solution": "SOLVEIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a character in \"Peer Gynt\"",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 9,
+       "note": "ordered means arranged, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gloves I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A costume maker sends off for handwear for an actor in Ibsen's play.",
+     "walkthrough": "'Peer Gynt' is a play by Ibsen, with music by Grieg that includes this character's song.",
+     "definitionFit": "She is the faithful woman who waits for the hero of Ibsen's play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,6 +1192,31 @@
    "clue": {
     "text": "They hold hands, but miss the ball!",
     "enumeration": "5"
+   },
+   "solution": "MUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hold hands",
+      "at": 0,
+      "meaning": "tubes of fur or cloth into which both hands are tucked for warmth"
+     },
+     {
+      "text": "miss the ball!",
+      "at": 21,
+      "meaning": "bungles a catch; the clue's verb is plural to suit 'They', while the answer's is singular"
+     }
+    ],
+    "explanation": {
+     "surface": "An affectionate couple are too wrapped up in each other to play the game well.",
+     "walkthrough": "'They hold hands' suggests sweethearts; these are old-fashioned hand-warmers, which literally hold the hands.",
+     "definitionFit": "The furry hand-warmers contain the hands, and as a verb the word means fumbles a catch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
@@ -425,6 +1230,48 @@
    "clue": {
     "text": "It naturally enables one to discern about fifty roundabouts and swings",
     "enumeration": "5"
+   },
+   "solution": "FLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It naturally enables one to discern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roundabouts and swings",
+       "at": 48,
+       "gives": "FAIR",
+       "note": "roundabouts (merry-go-rounds) and swings are rides at a travelling funfair"
+      },
+      {
+       "words": "fifty",
+       "at": 42,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gift for observation lets someone make out dozens of playground rides.",
+     "walkthrough": "'About fifty' looks like an approximate number, but the two words do separate jobs.",
+     "definitionFit": "A natural talent or instinct helps a person to pick out what is good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -439,7 +1286,34 @@
     "text": "Versatile languages master",
     "enumeration": "8"
    },
-   "solution": "POLYGLOT"
+   "solution": "POLYGLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Versatile languages master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Versatile languages master",
+       "at": 0,
+       "note": "'master' can be anyone with full command of a subject, not only a schoolteacher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school employs an adaptable teacher of French and German.",
+     "walkthrough": "'Languages master' sounds like a member of a school's staff; here it is a person who has mastered several tongues.",
+     "definitionFit": "Someone fluent in many tongues has mastered them and can switch from one to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1327,50 @@
     "text": "A Welsh peninsula we go over, right?",
     "enumeration": "5"
    },
-   "solution": "GOWER"
+   "solution": "GOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Welsh peninsula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 24,
+         "note": "over suggests turning, so the front part is carried across to the back"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we go",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 30,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers check that they are to cross a piece of Wales.",
+     "walkthrough": "'We go' does not turn letter by letter: the two words change places.",
+     "definitionFit": "It is the peninsula in south Wales, west of Swansea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,6 +1383,39 @@
    "clue": {
     "text": "Risks best redistributed",
     "enumeration": "4"
+   },
+   "solution": "BETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "redistributed",
+       "at": 11,
+       "note": "redistributed means shared out afresh, so the letters are given new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "best",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dangers are better spread among several people.",
+     "definitionFit": "Stakes placed on a horse or a card are money put at risk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "best"
+    }
    }
   },
   {
@@ -480,7 +1430,35 @@
     "text": "It. provides cover for the flight",
     "enumeration": "9"
    },
-   "solution": "STAIRCASE"
+   "solution": "STAIRCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It. provides cover for the flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It. provides cover for the flight",
+       "at": 0,
+       "note": "'flight' can be a set of steps as well as a journey by air, so think of what encloses one inside a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something protects an aircraft on its journey.",
+     "walkthrough": "'Cover' and 'flight' suggest fighter escorts or travel insurance; the flight is a set of steps. The full stop after 'It' is a stray mark.",
+     "definitionFit": "It is the part of a building that encloses a flight of steps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1472,34 @@
     "text": "Tremendously strong swimmer",
     "enumeration": "5"
    },
-   "solution": "WHALE"
+   "solution": "WHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tremendously strong swimmer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tremendously strong swimmer",
+       "at": 0,
+       "note": "'swimmer' need not be a person: think of a creature of enormous size and power that lives in the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete powers through the water.",
+     "walkthrough": "The phrase suggests a champion in the pool; the swimmer is a sea mammal.",
+     "definitionFit": "This huge sea mammal is among the most powerful creatures in the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swimmer"
+    }
+   }
   },
   {
    "number": 29,
@@ -507,6 +1512,30 @@
    "clue": {
     "text": "An eccentric member of the pack",
     "enumeration": "4"
+   },
+   "solution": "CARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An eccentric",
+      "at": 0,
+      "meaning": "an old-fashioned informal word for an odd or amusing person"
+     },
+     {
+      "text": "member of the pack",
+      "at": 13,
+      "meaning": "one of the fifty-two used in games such as bridge"
+     }
+    ],
+    "explanation": {
+     "surface": "One hound or wolf behaves oddly among the others.",
+     "walkthrough": "'Pack' suggests wolves or hounds; it is the kind that is shuffled and dealt.",
+     "definitionFit": "An amusing, odd person is called this informally, and the ace of spades is one of a pack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pack"
+    }
    }
   },
   {
@@ -527,7 +1556,35 @@
      }
     ]
    },
-   "solution": "HOPGARDENS"
+   "solution": "HOPGARDENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Kent provides for open-air dances!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Kent provides for open-air dances!",
+       "at": 0,
+       "note": "an informal word for a dance is also the name of a crop used in brewing, for which Kent, a county in south-east England, is famous"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English county lays on outdoor entertainment.",
+     "walkthrough": "Kent, a county in south-east England, grows plants used to flavour beer. A dance is informally a 'hop', so the fields sound like outdoor ballrooms.",
+     "definitionFit": "Kent's fields of climbing plants for beer-making share their name with informal dances."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dances"
+    }
+   }
   }
  ]
 }
