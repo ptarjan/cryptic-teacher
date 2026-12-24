@@ -81,8 +81,8 @@ class Case(unittest.TestCase):
              mock.patch.object(cb, "solves", lambda pid: pid not in tails), \
              mock.patch.object(cb, "cold_held", lambda ids: set(cold) & set(ids)), \
              mock.patch.object(cb, "refused_at_home", lambda ids: set(refused) & set(ids)), \
-             mock.patch.object(prereset_plan, "index_rows", lambda: [{"id": p} for p in tails]), \
-             mock.patch.object(clue_bag, "ledger_skipped", set), \
+             mock.patch.object(prereset_plan, "index_rows_of", lambda ids: {p: {"id": p} for p in ids if p in tails}), \
+             mock.patch.object(clue_bag, "ledger_skipped", lambda only: set()), \
              mock.patch.object(clue_bag, "row_is_tail", lambda row: bool(row) and tails[row["id"]] <= clue_bag.MAX_DUE), \
              mock.patch.object(clue_bag, "row_outdated", lambda row: False), \
              mock.patch.object(clue_bag, "tail_due", lambda pid, row, runs, resume: tails[pid]):

@@ -3382,6 +3382,12 @@ def index_rows(index_path=INDEX):
     return index.get("puzzles", []) + index.get("unlisted", [])
 
 
+def index_rows_of(ids, index_path=None):
+    """{id: its index row} for `ids` alone, the rest of the index unread (index_store)."""
+    import index_store
+    return index_store.rows_of(INDEX if index_path is None else index_path, ids)
+
+
 def tagged_puzzles(index_path=INDEX):
     """{id: its tags outside COMMON_TAGS} from the index, which the burn
     rebuilds as it starts, so a puzzle tagged since is promoted on the next run.
@@ -3800,6 +3806,21 @@ def clues_only_rows(filed=(), cache_path=None, index=None):
     return [r for r in rows if not clues_only.copy_of(clues_only.read(r["id"], held_dir()), index)]
 
 
+def clues_only_rows_of(ids):
+    """clues_only_rows() of `ids`, none of which puzzles/ holds: each one's own record is read, and the clue index is
+    opened only when one of them is a clues-only puzzle."""
+    import clues_only
+    out = []
+    for pid in ids:
+        record = clues_only.read(pid, held_dir())
+        row = record and _held_row(record)
+        if row:
+            from fetch_puzzle import clue_index
+            if not clues_only.copy_of(record, clue_index()):
+                out.append(row)
+    return out
+
+
 PUZZLE_NAME = re.compile(r"-[0-9].*\.json\Z")
 
 
@@ -3880,7 +3901,47 @@ def changed_since(tree, old_head, gone=None):
     return kept
 
 
+class PlanState(NamedTuple):
+    """The last whole pass's rows (plan_state), brought up to HEAD by git alone."""
+    rows: dict         # {id: row} of the files it found newer than the index
+    stale: list        # the files changed since it, to be read again
+    gone: set          # ids whose file was deleted or renamed away
+    new_gone: bool     # whether any of `gone` went since it
+    walked_at: float   # when the corpus was last walked
+
+
+def plan_state(path, built, tree):
+    """The PlanState saved at `path` for the index written at `built`, None when none stands: another index, a walk
+    over FULL_WALK_SECS old, or a commit git cannot compare with."""
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if saved["built"] != built or time.time() - saved["walked_at"] >= FULL_WALK_SECS:
+            return None
+        dropped = []
+        stale = changed_since(tree, saved["head"], dropped)
+        if stale is None:
+            return None
+        return PlanState(saved["rows"], stale, set(saved.get("dropped", ())) | set(dropped), bool(dropped),
+                         saved["walked_at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 CHUNK = 2000  # puzzles per cached_map call, to bound its memory
+
+
+def read_rows(files):
+    """The index row of each puzzle file, off the row cache. In chunks: a stale index (every file newer than it) is
+    the whole corpus, and one cached_map over it held every blob and row at once."""
+    if not files:
+        return []
+    import fetch_puzzle
+    import row_cache
+    out = []
+    for i in range(0, len(files), CHUNK):
+        out += row_cache.cached_map("fetch_puzzle", fetch_puzzle.index_row, files[i:i + CHUNK],
+                                    roots={"index_row_deps"}, deps=fetch_puzzle.index_row_deps)
+    return out
 
 
 def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
@@ -3919,19 +3980,10 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
         tree = index_path.parent
         state = Path(state_path) if state_path else plan_state_path(index_path)
         head = (_git(tree, "rev-parse", "HEAD") or b"").decode().strip()
-        stale = None
-        try:
-            saved = json.loads(state.read_text(encoding="utf-8"))
-            if (saved["built"] == built and head and time.time() - saved["walked_at"] < FULL_WALK_SECS):
-                dropped = []
-                stale = changed_since(tree, saved["head"], dropped)
-                if stale is not None:
-                    saved_rows, walked_at = saved["rows"], saved["walked_at"]
-                    gone = set(saved.get("dropped", ())) | set(dropped)
-                    new_gone = bool(dropped)
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
-        if stale is None:
+        saved = plan_state(state, built, tree)
+        if saved is not None:
+            saved_rows, stale, gone, new_gone, walked_at = saved
+        else:
             walk = corpus_mtimes(tree)
             stale = [Path(path) for stem, path, mtime in walk
                      if stem not in known or mtime > built]
@@ -3952,16 +4004,7 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
     if not stale:
         fresh = []
     elif row_of is None:
-        import fetch_puzzle
-        import row_cache
-        # In chunks: a stale index (every file newer than it) is the whole
-        # corpus, and one cached_map over it held every blob and row at once.
-        fresh = []
-        for i in range(0, len(stale), CHUNK):
-            fresh += [r for r in row_cache.cached_map(
-                "fetch_puzzle", fetch_puzzle.index_row, stale[i:i + CHUNK],
-                roots={"index_row_deps"}, deps=fetch_puzzle.index_row_deps)
-                if not series.unlisted(r["series"])]
+        fresh = [r for r in read_rows(stale) if not series.unlisted(r["series"])]
     else:
         fresh = [row_of(f) for f in stale]
     by_id = {i: r for i, r in saved_rows.items() if i not in gone}
@@ -3976,6 +4019,35 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
             pass
     out = [by_id.pop(r["id"], r) for r in rows if r["id"] not in gone]
     return out + list(by_id.values())
+
+
+def fresh_rows_of(ids, index_path=None, row_of=None, state_path=None):
+    """{id: row} for `ids`: what fresh_rows(index_rows()) has for them, for the cost of those ids. It reads the state
+    the last whole pass left and writes none: what git says changed since is read again here if it is one of `ids`.
+    With no state that stands, each id's own file is stat'd where the whole pass walks the corpus."""
+    import puzzle_paths
+    index_path = Path(INDEX if index_path is None else index_path)
+    try:
+        built = index_path.stat().st_mtime
+    except OSError:
+        return {}
+    ids = dict.fromkeys(ids)
+    rows, tree = index_rows_of(ids, index_path), index_path.parent
+    saved = plan_state(Path(state_path) if state_path else plan_state_path(index_path), built, tree)
+    if saved is not None:
+        rows.update((i, saved.rows[i]) for i in ids if i in saved.rows)
+        stale = [f for f in saved.stale if f.stem in ids]
+        rows = {i: r for i, r in rows.items() if i not in saved.gone}   # one filed again is in `stale`
+    else:
+        stale = []
+        for i in ids:
+            listing = puzzle_paths.folder_listing(puzzle_paths.series_folder(i))
+            if i not in listing:
+                rows.pop(i, None)
+            elif listing[i] and (i not in rows or listing[i].stat().st_mtime > built):
+                stale.append(listing[i])
+    rows.update((r["id"], r) for r in (map(row_of, stale) if row_of else read_rows(stale)) if not series.unlisted(r["series"]))
+    return rows
 
 
 def fresh_self_test():
@@ -4308,7 +4380,7 @@ def solve_owed(puzzle):
         # is hinted round its blank lights, not solved again: one retry for the same inputs.
         if provenance.model_partial(puzzle):
             import failed_inputs
-            return puzzle["id"] not in failed_inputs.skipped_all(failed_inputs.load())["solve"]
+            return not failed_inputs.skipped(failed_inputs.load(), "solve", [puzzle["id"]])
         return True
     return False
 
@@ -4535,22 +4607,21 @@ def cold_held_id(pid):
         return True
 
 
-def cold_waiting(given, rows=None, solve=None):
-    """The ids of `given` that lack answers (cold_hold), read off the index and the files written since."""
+def cold_rows(given):
+    """The rows the hold judges `given` by: the index's and those of files written since (fresh_rows_of), and a
+    promotable clues-only record's (clues_only_rows). For those ids alone: a pass over all 110,000 for a few hundred
+    queued ones took minutes and 550 MB, in the cloud's pick, the re-plan and the launch gate at once (12-24)."""
+    rows = fresh_rows_of(given)
+    held = clues_only_rows_of([i for i in dict.fromkeys(given) if i not in rows])
+    return list(rows.values()) + held
+
+
+def solve_held_out(rows):
+    """The ids of `rows` whose solve the ledger holds out, for cold_start_row, which asks it of a model's partial
+    solve alone: the others' records are not judged."""
     import failed_inputs
-    if rows is None:
-        rows = cold_rows()
-    if solve is None:
-        solve = failed_inputs.skipped_all(failed_inputs.load())["solve"]
-    wanted = set(given)
-    return cold_hold([r for r in rows if r["id"] in wanted], (), solve)
-
-
-def cold_rows():
-    """Every row the hold judges: the index and the files written since, and the promotable clues-only ones."""
-    from fetch_puzzle import clue_index
-    rows = fresh_rows(index_rows())
-    return rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
+    partial = [r["id"] for r in rows if r.get("modelPartial")]
+    return failed_inputs.skipped(failed_inputs.load(), "solve", partial) if partial else []
 
 
 def cold_held_many(given, rows=None, asked=None, unknown=None, solve=None):
@@ -4558,11 +4629,12 @@ def cold_held_many(given, rows=None, asked=None, unknown=None, solve=None):
     --cold-held asked one id per python start). The same gate as the re-plan's (cold_hold, release included),
     less the hand requests. An id no row names is judged on its own file (cold_held_id, which fails closed)."""
     given = list(dict.fromkeys(given))
-    rows = cold_rows() if rows is None else rows
+    rows = cold_rows(given) if rows is None else rows
     asked = set(requested([]) if asked is None else asked)
     unknown = cold_held_id if unknown is None else unknown
     known = {r["id"] for r in rows}
-    held = cold_waiting(given, rows, solve) - asked
+    wanted = set(given)
+    held = cold_hold([r for r in rows if r["id"] in wanted], (), solve_held_out(rows) if solve is None else solve) - asked
     return [i for i in given if i in held or (i not in known and i not in asked and unknown(i))]
 
 
@@ -5028,10 +5100,10 @@ def plan_command():
     if "--waiting" in sys.argv:  # ids on stdin -> those waiting on a reread; argv after it: ids that stay (pins)
         pins = sys.argv[sys.argv.index("--waiting") + 1:]
         given = sys.stdin.read().split()
-        import failed_inputs
-        rows, solve = cold_rows(), failed_inputs.skipped_all(failed_inputs.load())["solve"]
-        cold = cold_waiting(given, rows, solve)
-        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve) & set(given)):
+        rows = cold_rows(given)
+        solve = solve_held_out(rows)
+        cold = cold_hold(rows, (), solve)
+        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve)):
             print(pid)
         return 0
     if "--cover-first" in sys.argv:

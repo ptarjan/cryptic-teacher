@@ -254,6 +254,12 @@ def _keys(code, blobs):
             for p, b in blobs.items()}
 
 
+#: A map over this many files or fewer asks for its own: their rows by key and their blobs by hashing them, not
+#: every row its code has stored (~110k, 100 MB) and every name in git's index (12-24: a re-plan's handful of
+#: changed files cost both, twice over with the view digests).
+FEW = 500
+
+
 #: How many missing keys are looked up under their legacy key before the
 #: rest are: a new code has no legacy rows, and looking up all ~55k of them
 #: would cost minutes for nothing.
@@ -272,8 +278,12 @@ def _lookup(conn, code, keys, vals=True):
     lo = _prefix(code) + ":"
     want = set(keys.values())
     col = "val" if vals else "NULL"
-    stored = {k: (v, d, u) for k, v, d, u in conn.execute(
-        f"SELECT key, {col}, deps, used FROM rows WHERE key >= ? AND key < ?", (lo, lo[:-1] + ";")) if k in want}
+    if len(want) <= FEW:
+        stored = {k: (v, d, u) for k, v, d, u in conn.execute(
+            f"SELECT key, {col}, deps, used FROM rows WHERE key IN ({','.join('?' * len(want))})", sorted(want))}
+    else:
+        stored = {k: (v, d, u) for k, v, d, u in conn.execute(
+            f"SELECT key, {col}, deps, used FROM rows WHERE key >= ? AND key < ?", (lo, lo[:-1] + ";")) if k in want}
     legacy = {k: k[len(lo):] for k in want if k not in stored}
     names = list(legacy.values())
     found = {}
@@ -541,6 +551,8 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     through once; the rows made here are held until they are reached."""
     assert not (lazy and deps), "lazy rows are not checked against deps"
     paths = list(paths)
+    if listed is None and len(paths) <= FEW:
+        listed = {}   # _blobs hashes each file, the view digests' too
     marks = [("start", time.monotonic())]
     try:
         conn = _open()

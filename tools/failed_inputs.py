@@ -458,10 +458,12 @@ def alone(cmd):
     return run
 
 
-def skipped(data, kind):
-    """Ids whose recorded failure is on the puzzle as it is now."""
-    with one_pass():
-        return sorted(i for i, rec in data[kind].items() if not due(kind, i, rec))
+def skipped(data, kind, only=None):
+    """Ids whose recorded failure is on the puzzle as it is now. `only`: of those ids alone, each other
+    record left unread (judging one reads its puzzle, and the ledger holds a thousand)."""
+    recs = data[kind] if only is None else {i: data[kind][i] for i in only if i in data[kind]}
+    with one_pass() if recs else contextlib.nullcontext():
+        return sorted(i for i, rec in recs.items() if not due(kind, i, rec))
 
 
 def spent_retry(held, data, pid):

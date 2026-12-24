@@ -123,14 +123,15 @@ def shape_clues(pid):
         return None
 
 
-def ledger_skipped():
+def ledger_skipped(only=None):
     """Ids the annotate ledger (tools/failed_inputs.py) holds out on the puzzle as it is now.
     A bag's members come from a queue cut hours or days before (the leader's own stdin) and from
     the shape list, which never read the ledger: a puzzle that failed since, or was never cut
     against it, was bagged again for nothing (11-05: cryptic-22081, unchanged since 10-19, failed
-    and was bagged again). It leaves the bag when its record holds, and returns when the puzzle changes."""
+    and was bagged again). It leaves the bag when its record holds, and returns when the puzzle changes.
+    `only`: of those ids alone, the rest of the ledger not judged."""
     import failed_inputs
-    return set(failed_inputs.skipped(failed_inputs.load(), "annotate"))
+    return set(failed_inputs.skipped(failed_inputs.load(), "annotate", only))
 
 
 def pickable_ids(rows=None):

@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+# A few queued ids cost their own rows, and get the answers a pass over the whole corpus gives:
+#   - tools/index_store.py: an id's row is the index's as the file is now, the index parsed once each time it moves,
+#     by one process while the others wait for it;
+#   - prereset_plan.fresh_rows_of(ids) is fresh_rows(index_rows()) for those ids, with the saved state and without;
+#   - failed_inputs.skipped(only=) judges the records of those ids alone.
+#
+#     python3 tests/test_index_store.py
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import failed_inputs
+import index_store
+import prereset_plan
+import puzzle_paths
+
+
+def row(n, **more):
+    return {"id": f"quiptic-{n}", "series": "quiptic", "annotated": False, "hasSolutions": True, **more}
+
+
+class IndexStore(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.dir = Path(d.name)
+        self.index = self.dir / "puzzles" / "index.json"
+        self.index.parent.mkdir()
+        self.parsed = []
+        real = index_store.parse
+
+        def parse(path):
+            self.parsed.append(path)
+            return real(path)
+        for patch in (mock.patch.object(index_store, "STORE_DIR", self.dir / "store"),
+                      mock.patch.object(index_store, "parse", parse)):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def write(self, rows, unlisted=()):
+        tmp = self.index.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"puzzles": rows, "unlisted": list(unlisted)}))
+        os.replace(tmp, self.index)
+
+    def test_rows_are_the_index_as_it_is_now(self):
+        self.assertEqual(index_store.rows_of(self.index, ["quiptic-1"]), {})
+        self.write([row(1), row(2)], [row(3, clues=1)])
+        ids = ["quiptic-3", "quiptic-1", "quiptic-9"]
+        want = {"quiptic-3": row(3, clues=1), "quiptic-1": row(1)}
+        self.assertEqual(index_store.rows_of(self.index, ids), want)
+        self.assertEqual(index_store.rows_of(self.index, ids), want)
+        self.assertEqual(len(self.parsed), 1)
+        self.write([row(1, annotated=True)])
+        self.assertEqual(index_store.rows_of(self.index, ids), {"quiptic-1": row(1, annotated=True)})
+        self.assertEqual(len(self.parsed), 2)
+
+    def test_many_at_once_parse_it_once(self):
+        self.write([row(n) for n in range(50)])
+        got = []
+        ts = [threading.Thread(target=lambda: got.append(index_store.rows_of(self.index, ["quiptic-7"]))) for _ in range(6)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        self.assertEqual(got, [{"quiptic-7": row(7)}] * 6)
+        self.assertEqual(len(self.parsed), 1)
+
+    def test_a_damaged_store_is_made_again(self):
+        self.write([row(1)])
+        index_store.STORE_DIR.mkdir()
+        index_store.store_path(self.index).write_text("no database, and long enough to be read as one" * 40)
+        with mock.patch("sys.stderr"):
+            self.assertEqual(index_store.rows_of(self.index, ["quiptic-1"]), {"quiptic-1": row(1)})
+        self.assertEqual(index_store.rows_of(self.index, ["quiptic-1"]), {"quiptic-1": row(1)})
+        self.assertEqual(len(self.parsed), 1)
+
+    def test_fresh_rows_of_is_the_whole_pass_for_those_ids(self):
+        tree = self.index.parent
+        year = tree / "quiptic" / "2001"
+        year.mkdir(parents=True)
+        for n in (1, 2, 3, 4, 6):
+            (year / f"quiptic-{n}.json").write_text("{}")
+        self.write([row(n) for n in (1, 2, 3, 5)])   # 4 and 6 are filed since, 5 has no file
+
+        def git(*a):
+            subprocess.run(["git", "-C", str(self.dir), "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                           check=True, capture_output=True)
+        git("init", "-q")
+        git("add", "puzzles/quiptic")
+        git("commit", "-q", "-m", "one")
+        now = self.index.stat().st_mtime
+        for n in (1, 2, 3):
+            os.utime(year / f"quiptic-{n}.json", (now - 100, now - 100))
+        ids = [f"quiptic-{n}" for n in (1, 2, 4, 5, 6, 9)]
+        state = self.dir / "state.json"
+
+        def row_of(f):
+            return row(int(Path(f).stem.split("-")[1]), text=Path(f).read_text())
+
+        def both():
+            few = prereset_plan.fresh_rows_of(ids, self.index, row_of, state)
+            whole = {r["id"]: r for r in prereset_plan.fresh_rows(prereset_plan.index_rows(self.index), self.index, None,
+                                                                 row_of, state)}
+            self.assertEqual(few, {i: whole[i] for i in ids if i in whole})
+            return few
+        with mock.patch.object(puzzle_paths, "PUZZLE_DIR", tree), mock.patch.dict(prereset_plan._INDEXES, clear=True):
+            got = both()   # no state yet: each id's file is looked at
+            self.assertEqual(sorted(got), ["quiptic-1", "quiptic-2", "quiptic-4", "quiptic-6"])
+            self.assertNotIn("text", got["quiptic-1"])
+            both()         # the state the whole pass left
+            (year / "quiptic-1.json").write_text('{"a": 1}')
+            (year / "quiptic-3.json").write_text('{"a": 1}')
+            (year / "quiptic-6.json").unlink()
+            git("commit", "-q", "-am", "two")
+            got = both()
+            self.assertEqual(got["quiptic-1"]["text"], '{"a": 1}')
+            self.assertNotIn("quiptic-6", got)
+            (year / "quiptic-6.json").write_text('{"b": 1}')
+            git("add", "puzzles/quiptic")
+            git("commit", "-q", "-m", "three")
+            self.assertEqual(both()["quiptic-6"]["text"], '{"b": 1}')
+
+    def test_only_the_ids_asked_about_are_judged(self):
+        judged = []
+
+        def due(kind, pid, rec):
+            judged.append(pid)
+            return rec["due"]
+        data = {"solve": {"a-1": {"due": False}, "a-2": {"due": True}, "a-3": {"due": False}}}
+        with mock.patch.object(failed_inputs, "due", due):
+            self.assertEqual(failed_inputs.skipped(data, "solve", ["a-2", "a-3", "a-9"]), ["a-3"])
+            self.assertEqual(sorted(judged), ["a-2", "a-3"])
+            self.assertEqual(failed_inputs.skipped(data, "solve"), ["a-1", "a-3"])
+
+
+if __name__ == "__main__":
+    unittest.main()

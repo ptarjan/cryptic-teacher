@@ -86,6 +86,8 @@ UNSENT_S = 900
 #: Puzzles read for one pick, and the seconds it may take. An id whose answer is remembered is no look, so
 #: a pick goes on past what earlier ones ruled out, however long that stretch is.
 LOOK, LOOK_S = 900, 240
+#: Ids of the queue ahead a pick asks the cold hold about at a time.
+COLD_ASK = 300
 #: Fewer puzzles than this are not worth a session, unless the setting asks for so few.
 LEAST = 5
 #: A puzzle goes to the cloud once in this long: one that came back undone is the home burn's.
@@ -309,10 +311,12 @@ def solves(pid):
 
 
 def cold_held(ids):
-    """The ids of `ids` whose cold solve the burn starts none of now (its cold hold). One pass over the index
-    and the solution ledgers, a minute and more on a busy box, so a pick asks once, for its whole queue."""
+    """The ids of `ids` whose cold solve the burn starts none of now (its cold hold). What it costs is the ids'
+    own rows and a second to start, so a pick asks for COLD_ASK of them at a time. One held as clues alone is
+    left out: no cloud run takes it (home_only), and to judge it opens the clue index of the whole corpus."""
     import prereset_plan
-    return set(prereset_plan.cold_held_many(ids))
+    import puzzle_paths
+    return set(prereset_plan.cold_held_many([i for i in ids if puzzle_paths.find_listed(i)]))
 
 
 def refused_at_home(ids):
@@ -323,14 +327,15 @@ def refused_at_home(ids):
     return bad | {pid for pid in ids if pid not in bad and annotate_check.nothing_due_id(pid)}
 
 
-def bagger(runs):
+def bagger(runs, queue):
     """bag(lead, rest, fit): (`lead` and the puzzles of `rest` (ids, in the queue's order) that share its session, as
     the burn's launch bags them (prereset_backfill.sh pool_bag, clue_bag.py): [lead] when it is no tail; whether
-    that bag waits for more tails, clue_bag.held_back). `fit` says of an id whether it may be lent."""
+    that bag waits for more tails, clue_bag.held_back). `fit` says of an id whether it may be lent. `queue` is
+    every id it is asked about."""
     import clue_bag
     import prereset_plan
-    rows = {r["id"]: r for r in prereset_plan.index_rows()}
-    skipped = clue_bag.ledger_skipped() | clue_bag.held_in_bags(runs)
+    rows = prereset_plan.index_rows_of([*queue, *prereset_plan.requested([])])
+    skipped = clue_bag.ledger_skipped(queue) | clue_bag.held_in_bags(runs)
     asked = clue_bag.asked_for(rows)
 
     def bag(lead, rest, fit):
@@ -403,7 +408,8 @@ def pick(batch, size, queue, now=None):
         return []
     whose = Whose(now)
     until, end = now + UNSENT_S, time.monotonic() + LOOK_S
-    fits, mine, jobs, looked, cut, bag, cold = set(), set(), [], 0, False, None, None
+    fits, mine, jobs, looked, cut, bag = set(), set(), [], 0, False, None
+    cold, judged = set(), set()
     waiting = set()
 
     def fit(pid):
@@ -438,12 +444,16 @@ def pick(batch, size, queue, now=None):
                 continue
             solve = solves(pid)
             if solve:
-                cold = cold_held(queue[at - 1:]) if cold is None else cold
+                if pid not in judged:
+                    ask = [p for p in queue[at - 1:] if p not in judged
+                           and whose.known(p) in (None, "", TOO_FEW)][:COLD_ASK]
+                    cold |= cold_held(ask)
+                    judged.update(ask)
                 if pid in cold:
                     whose.note([pid], "no cold solve of it is started now", REFUSED_S)
                     continue
             elif bag is None:
-                bag = bagger(whose.runs)
+                bag = bagger(whose.runs, queue)
             ids, waits = ([pid], False) if solve else bag(pid, queue[at:], fit)
             if waits:
                 waiting.update(ids)
