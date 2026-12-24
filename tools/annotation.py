@@ -538,15 +538,14 @@ def restates_abbreviation(leaf):
 
 def strip_abbreviation_notes(tree):
     """Drop every restates_abbreviation note from a wordplay tree, in place.
-    Returns how many were dropped."""
-    n, stack = 0, [tree] if isinstance(tree, dict) else []
+    Returns (words, gives, note) of each one dropped."""
+    out, stack = [], [tree] if isinstance(tree, dict) else []
     while stack:
         node = stack.pop()
         if restates_abbreviation(node):
-            del node["note"]
-            n += 1
+            out.append((node["words"], node["gives"], node.pop("note")))
         stack += [p for p in node.get("parts") or [] if isinstance(p, dict)]
-    return n
+    return out
 
 
 # ---------- selection and hidden-word block notes: derived from the op, never stored ----------

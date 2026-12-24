@@ -34,15 +34,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def strip_puzzle(puzzle):
     """Notes dropped from every annotation of the puzzle, in place: a list of
     (where, words, gives, note)."""
-    out = []
-    for where, _, ann in puzzle_schema.annotations(puzzle):
-        stack = [ann.get("wordplay")] if isinstance(ann.get("wordplay"), dict) else []
-        while stack:
-            node = stack.pop()
-            if annotation.restates_abbreviation(node):
-                out.append((where, node["words"], node["gives"], node.pop("note")))
-            stack += [p for p in node.get("parts") or [] if isinstance(p, dict)]
-    return out
+    return [(where, *dropped) for where, _, ann in puzzle_schema.annotations(puzzle)
+            for dropped in annotation.strip_abbreviation_notes(ann.get("wordplay"))]
 
 
 def strip_file(path, write):
