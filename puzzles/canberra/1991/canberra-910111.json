@@ -16,8 +16,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "STYE",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ORANGERY",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ADVERTISER",
+    "sure": 93,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ANGLER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ORRERY",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "BRIGHTNESS",
+    "sure": 92,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TUBE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "TODO",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +78,47 @@
    "clue": {
     "text": "Buy tea in a bag",
     "enumeration": "8"
+   },
+   "solution": "PURCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bag",
+       "at": 11,
+       "gives": "PURSE",
+       "note": "a purse is a small bag for money, or a handbag in American use"
+      },
+      {
+       "words": "tea",
+       "at": 4,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea, from Chinese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is told to get teabags.",
+     "definitionFit": "Both verbs mean to get something by paying for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bag"
+    }
    }
   },
   {
@@ -43,6 +132,35 @@
    "clue": {
     "text": "A spot of trouble over a pupil?",
     "enumeration": "4"
+   },
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spot of trouble over a pupil?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spot of trouble over a pupil?",
+       "at": 0,
+       "note": "the spot is a real swelling, and the pupil is the one in the eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolchild is the cause of a minor difficulty for the teacher.",
+     "walkthrough": "Think of the doctor's surgery and not the classroom: 'spot' is a pimple, and 'over' gives its position.",
+     "definitionFit": "It is an inflamed swelling on the eyelid, just above the eye's dark centre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupil"
+    }
    }
   },
   {
@@ -56,6 +174,41 @@
    "clue": {
     "text": "Friendly attempt to appear unimportant",
     "enumeration": "6"
+   },
+   "solution": "PALTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unimportant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friendly",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a friendly effort is one made by a pal, so the noun stands in front of another as a describing word"
+      },
+      {
+       "words": "attempt",
+       "at": 9,
+       "gives": "TRY",
+       "note": "a try is a go at doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a kindly effort to seem humble.",
+     "walkthrough": "'Friendly' is loose for a noun: a friend's attempt would be nearer.",
+     "definitionFit": "Both describe something trifling or too small to matter, such as a petty sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Friendly"
+    }
    }
   },
   {
@@ -75,6 +228,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GEARBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in the car",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Suit",
+       "at": 0,
+       "gives": "GEAR",
+       "note": "a suit is a set of clothes, and gear is an informal word for clothes"
+      },
+      {
+       "words": "case",
+       "at": 4,
+       "gives": "BOX",
+       "note": "a case is a container, as a box is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's luggage turns up in a vehicle.",
+     "walkthrough": "'Suitcase' must be cut into 'suit' and 'case', each replaced by another word.",
+     "definitionFit": "It is the part of a vehicle that houses the transmission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Suitcase"
+    }
    }
   },
   {
@@ -86,8 +275,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "A . hothouse for Protestant extremists?",
+    "text": "A hothouse for Protestant extremists?",
     "enumeration": "8"
+   },
+   "solution": "ORANGERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hothouse for Protestant extremists?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hothouse for Protestant extremists?",
+       "at": 0,
+       "note": "a hothouse is a glass building for tender plants, and the Protestants are members of an Ulster order with a colour in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place breeds religious fanatics.",
+     "walkthrough": "Members of the Protestant order in Northern Ireland are named after William III's royal house, which shares its name with a citrus fruit.",
+     "definitionFit": "It is a glasshouse for citrus trees, and it sounds like a home for Ulster's marching Protestants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hothouse"
+    }
    }
   },
   {
@@ -101,6 +319,35 @@
    "clue": {
     "text": "He has to pay the price of publicity",
     "enumeration": "10"
+   },
+   "solution": "ADVERTISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has to pay the price of publicity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has to pay the price of publicity",
+       "at": 0,
+       "note": "the price is a real bill, charged for space in a newspaper or time on television"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous man suffers for being in the public eye.",
+     "walkthrough": "'Pay the price' suggests a celebrity's suffering; take it literally, as money handed over.",
+     "definitionFit": "A business that promotes its goods in the press or on television must buy the space."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "price"
+    }
    }
   },
   {
@@ -114,6 +361,35 @@
    "clue": {
     "text": "He drops a line, hoping for some response",
     "enumeration": "6"
+   },
+   "solution": "ANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He drops a line, hoping for some response",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He drops a line, hoping for some response",
+       "at": 0,
+       "note": "the line goes into water, and the response hoped for is a bite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man writes a short letter and waits for a reply.",
+     "walkthrough": "To 'drop a line' is to write a brief letter; here the line has a hook on it.",
+     "definitionFit": "Someone fishing with a rod lowers a line and waits for a bite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -127,6 +403,40 @@
    "clue": {
     "text": "It causes trouble as an item of luggage",
     "enumeration": "8"
+   },
+   "solution": "SUITCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an item of luggage",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 10,
+       "note": "trouble is disturbance or upheaval, so the letters beside it are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It causes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some awkward piece of baggage makes life difficult for its owner.",
+     "walkthrough": "'It causes trouble' reads as a complaint about the bag, yet 'trouble' is a signal and not the thing caused.",
+     "definitionFit": "It is a case for carrying clothes on a journey, one kind of baggage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trouble"
+    }
    }
   },
   {
@@ -140,6 +450,48 @@
    "clue": {
     "text": "Noise inside gear when travelling",
     "enumeration": "6"
+   },
+   "solution": "RIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "travelling",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 6,
+       "note": "inside says that one piece is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gear",
+       "at": 13,
+       "gives": "RIG",
+       "note": "rig is equipment or an outfit, as gear is"
+      },
+      {
+       "words": "Noise",
+       "at": 0,
+       "gives": "DIN",
+       "note": "a din is a loud, unpleasant noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle's gearbox is making a racket on the road.",
+     "walkthrough": "'Gear' suggests a car's transmission; here it is equipment.",
+     "definitionFit": "Someone on a horse, a bicycle or a bus is being carried along, so is on the move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gear"
+    }
    }
   },
   {
@@ -153,6 +505,40 @@
    "clue": {
     "text": "Came out top",
     "enumeration": "4"
+   },
+   "solution": "ACME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean wrongly placed or dislocated, so the letters need putting into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody finished in first place.",
+     "walkthrough": "'Came out top' is one everyday phrase for winning; split it into three separate jobs.",
+     "definitionFit": "Both words name the highest point, the peak of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -164,8 +550,60 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dance with a sailor be fore everyone returns",
+    "text": "Dance with a sailor before everyone returns",
     "enumeration": "10"
+   },
+   "solution": "TARANTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a sailor",
+       "at": 11,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a seaman"
+      },
+      {
+       "words": "before",
+       "at": 20,
+       "gives": "ANTE",
+       "note": "ante is Latin for before, as in antenatal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 36,
+         "note": "returns means goes back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everyone",
+         "at": 27,
+         "gives": "ALL",
+         "note": "all can mean every person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take a turn on the floor with a seaman while the others are still away.",
+     "definitionFit": "It is a fast, whirling folk step from southern Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -179,6 +617,60 @@
    "clue": {
     "text": "Support an attempt to back a horse to come first",
     "enumeration": "6"
+   },
+   "solution": "GANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to come first",
+       "at": 35,
+       "note": "to come first says which piece stands at the front, whatever the order in the clue"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to back",
+         "at": 19,
+         "note": "to back can mean to go backwards, so the piece it governs is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a horse",
+         "at": 27,
+         "gives": "NAG",
+         "note": "a nag is a horse, often a worn-out one"
+        }
+       ]
+      },
+      {
+       "words": "an attempt",
+       "at": 8,
+       "gives": "TRY",
+       "note": "a try is a go at doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter should be encouraged to bet on the winner of a race.",
+     "walkthrough": "The betting phrase 'to back a horse' hides an instruction: 'back' is a direction here, not a wager.",
+     "definitionFit": "It is a frame that holds up a crane, railway signals or a rocket, used here as a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -198,6 +690,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TIMESIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It tells us when",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a fresh batch of",
+       "at": 17,
+       "note": "a fresh batch is a new lot, so the same letters are made up afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mail",
+       "at": 34
+      },
+      {
+       "words": "gets in",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice announces the arrival of the latest post.",
+     "walkthrough": "The definition stops at 'when', although the sentence runs on as if 'when' introduced the post's arrival.",
+     "definitionFit": "It is a broadcast set of pips or a chime that lets people set their clocks to the exact hour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "batch"
+    }
    }
   },
   {
@@ -211,6 +741,41 @@
    "clue": {
     "text": "Upset an open container",
     "enumeration": "8"
+   },
+   "solution": "OVERTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "open",
+       "at": 9,
+       "gives": "OVERT",
+       "note": "overt means done or shown openly"
+      },
+      {
+       "words": "container",
+       "at": 14,
+       "gives": "URN",
+       "note": "an urn is a vase or a large vessel for tea or ashes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone knocks a jar with its lid off.",
+     "walkthrough": "'Upset' looks like the usual signal for jumbled letters, but it is the definition, and nothing is jumbled.",
+     "definitionFit": "To upset a boat or a glass is to tip it so that it lies the wrong way up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
@@ -224,6 +789,40 @@
    "clue": {
     "text": "Ends an interim arrangement",
     "enumeration": "7"
+   },
+   "solution": "TERMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 16,
+       "note": "an arrangement is a way of ordering things, so the letters are set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "interim",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings a temporary agreement to a close.",
+     "walkthrough": "'Ends' reads as a verb, but it is a plural noun.",
+     "definitionFit": "These are the finishing points of railway or bus lines, in a Latin plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ends"
+    }
    }
   },
   {
@@ -237,6 +836,50 @@
    "clue": {
     "text": "Need one tap repaired when the flow is minimal",
     "enumeration": "8"
+   },
+   "solution": "NEAPTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when the flow is minimal",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "repaired",
+       "at": 13,
+       "note": "repaired means put right, so the letters are put together in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Need",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "tap",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plumber is wanted because hardly any water is coming out.",
+     "walkthrough": "The flow is the sea's, not a tap's. 'When' makes the definition a time, twice in each lunar month.",
+     "definitionFit": "It comes just after the moon's first and third quarters, when the sea rises and falls least."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "flow"
+    }
    }
   },
   {
@@ -250,6 +893,40 @@
    "clue": {
     "text": "Regards unrefined mineral as a blot on the landscape",
     "enumeration": "7"
+   },
+   "solution": "EYESORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a blot on the landscape",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Regards",
+       "at": 0,
+       "gives": "EYES",
+       "note": "to eye something is to look at it, so he regards means he does this"
+      },
+      {
+       "words": "unrefined mineral",
+       "at": 8,
+       "gives": "ORE",
+       "note": "ore is rock from which metal has yet to be extracted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody thinks that raw rock spoils the view.",
+     "definitionFit": "Both describe something ugly, such as a derelict building, that spoils a view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regards"
+    }
    }
   },
   {
@@ -269,6 +946,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROSEBOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower show",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "Rose is a woman's name"
+      },
+      {
+       "words": "take over",
+       "at": 7,
+       "gives": "BOWL",
+       "note": "in cricket an over is a set of six balls, and to take one is to deliver those balls at the batter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman should assume charge of a horticultural event.",
+     "walkthrough": "'Take over' is cricket: an over is six deliveries. 'Female' is any woman's name.",
+     "definitionFit": "It is a dish in which cut blooms are displayed, so it puts flowers on show."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -282,6 +995,44 @@
    "clue": {
     "text": "It is mingled with shame and disbelief",
     "enumeration": "7"
+   },
+   "solution": "ATHEISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disbelief",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is mingled with",
+       "at": 3,
+       "note": "to be mingled is to be mixed together, so the letters of both sides are blended"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 0
+      },
+      {
+       "words": "shame",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feeling is blended with embarrassment and incredulity.",
+     "walkthrough": "'Disbelief' suggests astonishment, but here it is a matter of religion.",
+     "definitionFit": "It is the lack of belief in any god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disbelief"
+    }
    }
   },
   {
@@ -293,8 +1044,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Canst riot be shaken!",
+    "text": "Canst not be shaken!",
     "enumeration": "8"
+   },
+   "solution": "CONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canst not be shaken!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be shaken",
+       "at": 10,
+       "note": "to be shaken is to be agitated or jolted about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canst not",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An old-fashioned voice declares that someone's resolve is firm.",
+     "walkthrough": "The whole clue does both jobs: 'shaken' stirs the letters, while the full sentence describes a person who stays firm.",
+     "definitionFit": "Someone steadfast or unwavering cannot be moved from a belief or loyalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaken"
+    }
    }
   },
   {
@@ -308,6 +1094,35 @@
    "clue": {
     "text": "A heavenly model",
     "enumeration": "6"
+   },
+   "solution": "ORRERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A heavenly model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A heavenly model",
+       "at": 0,
+       "note": "heavenly can mean of the sky and its planets, and a model can be a working miniature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous woman poses on the catwalk.",
+     "walkthrough": "'Heavenly' is literal: the heavens are where the planets move.",
+     "definitionFit": "It is a clockwork device showing how the planets move round the sun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -321,6 +1136,52 @@
    "clue": {
     "text": "Gentle touch worries the skinhead",
     "enumeration": "6"
+   },
+   "solution": "CARESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gentle touch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "worries",
+       "at": 13,
+       "gives": "CARES",
+       "note": "cares are anxieties, the things that trouble a person"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 29,
+         "note": "the head of a word is its front, so only its opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skin",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough youth with a shaved scalp is alarmed by tenderness.",
+     "walkthrough": "'Skinhead', a shaven-headed youth of a British subculture, must be split into two words.",
+     "definitionFit": "It is a stroke of the hand given in affection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "skinhead"
+    }
    }
   },
   {
@@ -334,6 +1195,67 @@
    "clue": {
     "text": "One takes no end of cash in here, finishing with nothing",
     "enumeration": "6"
+   },
+   "solution": "CASINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One takes no end of cash in here, finishing with nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finishing with",
+       "at": 34,
+       "note": "finishing with says that the next piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no end of",
+         "at": 10,
+         "note": "no end of tells you to leave off the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cash",
+         "at": 20
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 25
+      },
+      {
+       "words": "nothing",
+       "at": 49,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A gambler brings a fortune to the tables and leaves broke.",
+     "walkthrough": "The whole clue is the definition as well as holding the wordplay: 'no end of cash' is a fortune on the surface and a trimmed word underneath.",
+     "definitionFit": "It is a gambling house, where a visitor may arrive rich and leave penniless."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -347,6 +1269,35 @@
    "clue": {
     "text": "It will enable the pupil to shine",
     "enumeration": "10"
+   },
+   "solution": "BRIGHTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will enable the pupil to shine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It will enable the pupil to shine",
+       "at": 0,
+       "note": "a pupil can shine by being clever at school, or as the dark centre of an eye that gleams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something will help a schoolchild do very well in class.",
+     "walkthrough": "The word sought covers a clever child and a gleaming eye alike.",
+     "definitionFit": "Intelligence lets a schoolchild excel, and the same word is used of light in an eye."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupil"
+    }
    }
   },
   {
@@ -360,6 +1311,30 @@
    "clue": {
     "text": "Underground pipe",
     "enumeration": "4"
+   },
+   "solution": "TUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underground",
+      "at": 0,
+      "meaning": "London's rapid-transit railway, known by an informal name"
+     },
+     {
+      "text": "pipe",
+      "at": 12,
+      "meaning": "a long hollow cylinder that carries liquid or gas"
+     }
+    ],
+    "explanation": {
+     "surface": "A water main or sewer lies buried beneath the street.",
+     "walkthrough": "The words look like one description of a buried conduit; the first is the name of London's metro.",
+     "definitionFit": "It is the Londoner's nickname for the city's metro, and also any hollow cylinder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underground"
+    }
    }
   },
   {
@@ -379,6 +1354,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confidence trickster's aim",
+      "at": 0,
+      "meaning": "a swindler wants to cheat people, and a short slang verb for cheating is used in the infinitive"
+     },
+     {
+      "text": "trouble",
+      "at": 34,
+      "meaning": "a fuss or commotion"
+     }
+    ],
+    "explanation": {
+     "surface": "A swindler's plans mean that somebody will suffer.",
+     "walkthrough": "In British slang, to 'do' someone is to swindle them.",
+     "definitionFit": "It is a noun for a fuss, and split in two it is a swindler's purpose: to cheat somebody."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spells"
+    }
    }
   },
   {
@@ -392,6 +1392,40 @@
    "clue": {
     "text": "Make a mistake and run for it",
     "enumeration": "6"
+   },
+   "solution": "ERRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "run for it",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make a mistake",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go wrong"
+      },
+      {
+       "words": "and",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody blunders and flees before being caught.",
+     "walkthrough": "'Run for it' suggests escaping, but read 'run' as a noun: a trip made to fetch something. The little word 'and' is used as it stands.",
+     "definitionFit": "It is a short trip to fetch or deliver something, so a run made for a purpose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -411,6 +1445,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SENTDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rusticated",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "berserk",
+       "at": 10,
+       "note": "berserk means wildly out of control, so the letters run riot"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dons went",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "University teachers lost their tempers and were banished to the country.",
+     "walkthrough": "At Oxford and Cambridge, to rusticate a student is to suspend them, a sense that suits the dons of the surface.",
+     "definitionFit": "Both are British university terms for a student made to leave as a punishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rusticated"
+    }
    }
   }
  ]

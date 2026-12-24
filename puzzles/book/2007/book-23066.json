@@ -25,8 +25,88 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 56 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "5-down": {
+    "answer": "MATRICIDAL",
+    "sure": 96,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "CHAR",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CARDSHARP",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "OER",
+    "sure": 88,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "RARE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "BREADBOARD",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "GARDENING",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SACK",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "STRANDS",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "EDIT",
+    "sure": 88,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "OFF",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "SOIL",
+    "sure": 91,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "IMPERFECT",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "RAIL",
+    "sure": 95,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "TEES",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +120,12 @@
     "text": "Colourful old Scot — chosen",
     "enumeration": "4"
    },
-   "solution": "PICT"
+   "solution": "PICT",
+   "annotationWithheld": {
+    "why": "'Colourful old Scot — chosen': the answer sounds like 'picked' (chosen), but no word of the clue signals a sound, so the homophone has no indicator.",
+    "clue": "Colourful old Scot — chosen",
+    "answer": "PICT"
+   }
   },
   {
    "number": 2,
@@ -54,7 +139,12 @@
     "text": "Carrying cargo to middle east?",
     "enumeration": "4"
    },
-   "solution": "ADEN"
+   "solution": "ADEN",
+   "annotationWithheld": {
+    "why": "'Carrying cargo to middle east?': 'carrying cargo' is LADEN, which is ADEN with an extra L, but no word of the clue as held removes the L; words seem to be missing.",
+    "clue": "Carrying cargo to middle east?",
+    "answer": "ADEN"
+   }
   },
   {
    "number": 3,
@@ -68,7 +158,57 @@
     "text": "Exchange was affected by president",
     "enumeration": "4"
    },
-   "solution": "SWAP"
+   "solution": "SWAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exchange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "affected",
+         "at": 13,
+         "note": "something affected is altered, so these letters are changed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "president",
+       "at": 25,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of state had an influence on a telephone exchange or a trade.",
+     "walkthrough": "'Was affected by' reads as one verb phrase; break it up, because 'was' is raw material and only 'affected' is the signal.",
+     "definitionFit": "To trade one thing for another is to make an exchange."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "was"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +222,53 @@
     "text": "Warm wind drives ducks into narrow opening",
     "enumeration": "7"
    },
-   "solution": "CHINOOK"
+   "solution": "CHINOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warm wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drives",
+       "at": 10,
+       "note": "to drive something in is to force it inside something else"
+      },
+      {
+       "text": "into",
+       "at": 23,
+       "note": "into says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "narrow opening",
+       "at": 28,
+       "gives": "CHINK",
+       "note": "a chink is a slit or crack, as in a chink of light"
+      },
+      {
+       "words": "ducks",
+       "at": 17,
+       "gives": "OO",
+       "note": "a duck is a cricketer's score of nought, written O, and the plural gives two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mild breeze forces waterfowl through a small gap.",
+     "walkthrough": "The birds are cricket scores: a batsman out for nought has made a duck.",
+     "definitionFit": "This is the warm, dry wind that blows down the eastern side of the Rocky Mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ducks"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,7 +282,35 @@
     "text": "Is \"domain\" such an order?",
     "enumeration": "10"
    },
-   "solution": "MATRICIDAL"
+   "solution": "MATRICIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is \"domain\" such an order?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is \"domain\" such an order",
+       "at": 0,
+       "note": "cut the quoted word into three, 'do', 'ma' and 'in': to do someone in is to kill them, and ma is mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the word 'domain' counts as a command.",
+     "walkthrough": "Split up, 'domain' is an instruction to 'do ma in', British slang for killing one's mother, and the question asks what kind of order that would be.",
+     "definitionFit": "The adjective describes the killing of one's own mother, which is what the split-up command demands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "domain"
+    }
+   }
   },
   {
    "number": 6,
@@ -116,7 +330,41 @@
      }
     ]
    },
-   "solution": "WINDOWSHOP"
+   "solution": "WINDOWSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to admire but not buy",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Glass",
+       "at": 0,
+       "gives": "WINDOW",
+       "note": "a window is a pane of glass"
+      },
+      {
+       "words": "peach",
+       "at": 6,
+       "gives": "SHOP",
+       "note": "to peach on someone is old slang for informing on them, and to shop them is British slang for the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fruit made of glass is lovely to look at but not worth purchasing.",
+     "walkthrough": "'Glass peach' looks like an ornament, but 'peach' is a verb here: to betray someone to the police.",
+     "definitionFit": "Someone doing this looks at goods on display without spending any money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peach"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,7 +378,40 @@
     "text": "Sponging at Capri is smashed",
     "enumeration": "9"
    },
-   "solution": "PARASITIC"
+   "solution": "PARASITIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sponging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "smashed",
+       "at": 21,
+       "note": "something smashed is broken into bits, so these letters are broken up and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at Capri is",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freeloader on an Italian island is very drunk.",
+     "walkthrough": "'Sponging' is living at other people's expense, not washing.",
+     "definitionFit": "Someone sponging lives off others, as a tick or a flea lives off its host."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smashed"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +425,30 @@
     "text": "Fish for tea?",
     "enumeration": "4"
    },
-   "solution": "CHAR"
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a freshwater relative of the trout and salmon"
+     },
+     {
+      "text": "tea",
+      "at": 9,
+      "meaning": "an informal British word for the drink, from the Chinese"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether seafood is on the menu for the evening meal.",
+     "walkthrough": "'Tea' looks like the British early-evening meal, but it is the drink.",
+     "definitionFit": "One word names both a trout-like fish and, in British slang, a cup of tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +468,35 @@
      }
     ]
    },
-   "solution": "CARDSHARP"
+   "solution": "CARDSHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tricky dealer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tricky dealer",
+       "at": 0,
+       "note": "the dealing is done with a pack at the table, and the tricks are a cheat's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader seems awkward or untrustworthy to do business with.",
+     "walkthrough": "'Dealer' suggests a merchant or a drug seller; this one hands out aces and kings, and 'tricky' covers both the cheating and the tricks won in games such as whist.",
+     "definitionFit": "This is a swindler who cheats at poker and similar games, so a dealer full of tricks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dealer"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +516,42 @@
      }
     ]
    },
-   "solution": "TINOPENER"
+   "solution": "TINOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prove useful in the kitchen?",
+      "at": 17,
+      "note": "this describes the thing by what it does, so a noun answers a phrase with a verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0,
+       "gives": "TIN",
+       "note": "a can is a metal food container, called a tin in Britain"
+      },
+      {
+       "words": "first man in",
+       "at": 4,
+       "gives": "OPENER",
+       "note": "in cricket, an opener is one of the two batsmen who go in first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether Adam might be of any help with the cooking.",
+     "walkthrough": "'First man' suggests Adam, but 'first man in' is the cricketer who starts the batting. 'Can' looks like a verb and is a noun.",
+     "definitionFit": "The gadget proves useful in a kitchen whenever beans or soup must be got out of their container."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +565,36 @@
     "text": "What can be done for a poet?",
     "enumeration": "3"
    },
-   "solution": "OER"
+   "solution": "OER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What can be done for a poet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What can be done for a poet",
+       "at": 0,
+       "note": "'done' here means finished, and the question asks how a poet would write a word for that"
+      }
+     ]
+    },
+    "spelling": "O'ER",
+    "explanation": {
+     "surface": "Someone wonders how to help a struggling writer of verse.",
+     "walkthrough": "'Done for a poet' sounds like a favour. Take 'done' as finished, or 'over', and give it the shortened form that poets use to save a syllable.",
+     "definitionFit": "It is the contracted verse form of 'over', which can mean done or finished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "done"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +608,30 @@
     "text": "Bloody thin on the ground",
     "enumeration": "4"
    },
-   "solution": "RARE"
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloody",
+      "at": 0,
+      "meaning": "describes a steak cooked so briefly that it is still red inside"
+     },
+     {
+      "text": "thin on the ground",
+      "at": 7,
+      "meaning": "an idiom for scarce or seldom found"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone swears about how skinny a person lying on the floor is.",
+     "walkthrough": "'Bloody' looks like the British swear word, but it belongs on a steakhouse menu.",
+     "definitionFit": "A steak that is still bloody is barely cooked, and things thin on the ground are scarce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bloody"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +645,39 @@
     "text": "A divine annexe!",
     "enumeration": "3"
    },
-   "solution": "ADD"
+   "solution": "ADD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annexe!",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "divine",
+       "at": 2,
+       "gives": "DD",
+       "note": "a divine is a theologian, shown by DD, Doctor of Divinity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gushes over a lovely extension to a building.",
+     "walkthrough": "'Divine' looks like an adjective of praise, but it is a noun for a clergyman. 'Annexe' looks like a building, but it is a verb.",
+     "definitionFit": "To annexe something is to join it on to what is already there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +691,49 @@
     "text": "Hand leaves mixed boarding-house that is middle class",
     "enumeration": "9"
    },
-   "solution": "BOURGEOIS"
+   "solution": "BOURGEOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is middle class",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 5,
+       "note": "to leave is to go away, so one set of letters departs from the other"
+      },
+      {
+       "text": "mixed",
+       "at": 12,
+       "note": "mixed means jumbled, so the letters that remain are in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boarding-house",
+       "at": 18
+      },
+      {
+       "words": "Hand",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker quits a respectable lodging house that takes both men and women.",
+     "walkthrough": "'Hand' suggests a workman moving out, but it is only four letters to be taken away.",
+     "definitionFit": "The French word describes the middle classes and their conventional tastes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hand"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +753,35 @@
      }
     ]
    },
-   "solution": "BREADBOARD"
+   "solution": "BREADBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solid base for one making cuts at home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solid base for one making cuts at home",
+       "at": 0,
+       "note": "the cuts are made with a knife in the kitchen, and the base is what lies beneath the loaf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trimming the household budget has a firm foundation to work from.",
+     "walkthrough": "'Making cuts at home' suggests saving money or domestic politics; the cuts are slices.",
+     "definitionFit": "It is the slab of wood on which a loaf is sliced in the kitchen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +795,12 @@
     "text": "Being so tense",
     "enumeration": "9"
    },
-   "solution": "UNSETTLED"
+   "solution": "UNSETTLED",
+   "annotationWithheld": {
+    "why": "'Being so tense': 'tense' defines the answer, but 'Being so' gives none of its letters and is no second definition, so no wordplay is left in the clue as held.",
+    "clue": "Being so tense",
+    "answer": "UNSETTLED"
+   }
   },
   {
    "number": 15,
@@ -288,7 +814,35 @@
     "text": "Making beds",
     "enumeration": "9"
    },
-   "solution": "GARDENING"
+   "solution": "GARDENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making beds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Making beds",
+       "at": 0,
+       "note": "these beds are dug outdoors and planted with flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is doing the housework in the bedroom.",
+     "walkthrough": "The beds are for roses, not for sleepers.",
+     "definitionFit": "Digging and planting flower beds is part of this outdoor hobby."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beds"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +856,30 @@
     "text": "Rifle fire",
     "enumeration": "4"
    },
-   "solution": "SACK"
+   "solution": "SACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rifle",
+      "at": 0,
+      "meaning": "to plunder or ransack a place"
+     },
+     {
+      "text": "fire",
+      "at": 6,
+      "meaning": "to dismiss someone from a job"
+     }
+    ],
+    "explanation": {
+     "surface": "Shots ring out from a soldier's gun.",
+     "walkthrough": "'Rifle fire' looks like gunshots; split the phrase and both words are verbs.",
+     "definitionFit": "To rifle a town is to plunder it, and to fire an employee is to dismiss them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rifle"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +893,41 @@
     "text": "Hawaiian garland certain to provide the rest",
     "enumeration": "7"
    },
-   "solution": "LEISURE"
+   "solution": "LEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rest",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hawaiian garland",
+       "at": 0,
+       "gives": "LEI",
+       "note": "a lei is a wreath of flowers worn round the neck in Hawaii"
+      },
+      {
+       "words": "certain",
+       "at": 17,
+       "gives": "SURE",
+       "note": "sure means certain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wreath from the Pacific islands is bound to supply everything else that is needed.",
+     "walkthrough": "'The rest' looks like the remainder, but it is time off.",
+     "definitionFit": "Rest here is free time, away from work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +941,30 @@
     "text": "Twists and runs aground",
     "enumeration": "7"
    },
-   "solution": "STRANDS"
+   "solution": "STRANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twists",
+      "at": 0,
+      "meaning": "nouns: lengths of thread or hair wound together"
+     },
+     {
+      "text": "runs aground",
+      "at": 11,
+      "meaning": "drives a ship on to a beach or rocks so that it is stuck"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship turns about and hits the bottom.",
+     "walkthrough": "'Twists' looks like a verb with the ship as its subject, but it is a plural noun.",
+     "definitionFit": "Twists of thread or hair make up a rope or plait, and a captain who runs a ship aground leaves it stuck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Twists"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +978,53 @@
     "text": "Taking apple before midnight and failing exam as a result",
     "enumeration": "7"
    },
-   "solution": "PIPPING"
+   "solution": "PIPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "failing exam as a result",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Taking",
+       "at": 0,
+       "note": "to take something is to have it alongside, so one piece has another joined to it"
+      },
+      {
+       "text": "before",
+       "at": 13,
+       "note": "before says that this piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apple",
+       "at": 7,
+       "gives": "PIPPIN",
+       "note": "a pippin is a kind of eating apple, as in Cox's Orange Pippin"
+      },
+      {
+       "words": "midnight",
+       "at": 20,
+       "gives": "G",
+       "note": "read as 'mid-night', the letter in the middle of the word 'night'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student eats fruit late in the evening and flunks a test because of it.",
+     "walkthrough": "'Midnight' is no time of day here, but the centre of a word. To pip was old British slang for failing an examination.",
+     "definitionFit": "To pip is dated British slang for failing an exam, or for failing a candidate in one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "midnight"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1038,35 @@
     "text": "Work to improve set features?",
     "enumeration": "4"
    },
-   "solution": "EDIT"
+   "solution": "EDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work to improve set features?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work to improve set features",
+       "at": 0,
+       "note": "the features are newspaper articles, and they have been set in type"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon might operate on a face with a fixed expression.",
+     "walkthrough": "'Set features' suggests a rigid face and plastic surgery; the features are articles in a newspaper or magazine.",
+     "definitionFit": "To do this is to correct and polish articles written for a newspaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "features"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1080,60 @@
     "text": "Work in special order",
     "enumeration": "9"
    },
-   "solution": "EPISCOPAL"
+   "solution": "EPISCOPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work in special order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "order",
+         "at": 16,
+         "note": "to order things is to arrange them, so these letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "special",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "OP is short for opus, a work, usually of music"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Staff are busy with a customer's one-off request.",
+     "walkthrough": "The whole clue is also the definition: the special order is holy orders, the ranks of the clergy.",
+     "definitionFit": "A bishop's work is done in a special order, that of the senior clergy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1147,30 @@
     "text": "Cricket side disappointing",
     "enumeration": "3"
    },
-   "solution": "OFF"
+   "solution": "OFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricket side",
+      "at": 0,
+      "meaning": "the half of a cricket field that the batsman faces when standing to bat, the opposite of leg"
+     },
+     {
+      "text": "disappointing",
+      "at": 13,
+      "meaning": "not up to standard, as in 'that was a bit ...' of unfair behaviour"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket team has let its supporters down.",
+     "walkthrough": "The 'side' is not a team but one half of a cricket field, the other half being the leg side.",
+     "definitionFit": "It is the side of a cricket field opposite leg, and in British speech a word for poor or unsatisfactory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1184,43 @@
     "text": "Heavy-sounding beer-cask",
     "enumeration": "3"
    },
-   "solution": "TUN"
+   "solution": "TUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beer-cask",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TUN",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 6,
+       "note": "sounding means a word is taken by its noise, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heavy",
+       "at": 0,
+       "gives": "TON",
+       "note": "a ton is a heavy weight, and to say something weighs a ton is to call it heavy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrel of ale makes a deep thud.",
+     "walkthrough": "'Heavy-sounding' looks like one description of the barrel; only 'heavy' gives the word that is spoken.",
+     "definitionFit": "It is a large barrel for beer or wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heavy"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1234,30 @@
     "text": "Muddy ground?",
     "enumeration": "4"
    },
-   "solution": "SOIL"
+   "solution": "SOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muddy",
+      "at": 0,
+      "meaning": "a verb: to make dirty"
+     },
+     {
+      "text": "ground",
+      "at": 6,
+      "meaning": "the earth in which plants grow"
+     }
+    ],
+    "explanation": {
+     "surface": "A field has turned to sludge after rain.",
+     "walkthrough": "'Muddy' looks like an adjective describing the ground, but it is a verb.",
+     "definitionFit": "To muddy something is to make it dirty, and the ground is earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Muddy"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1271,30 @@
     "text": "Unfinished tense",
     "enumeration": "9"
    },
-   "solution": "IMPERFECT"
+   "solution": "IMPERFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfinished",
+      "at": 0,
+      "meaning": "not complete, or with something lacking"
+     },
+     {
+      "text": "tense",
+      "at": 11,
+      "meaning": "a form of the verb used for continuing past action, as in 'was going'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is nervous about a job not yet done.",
+     "walkthrough": "'Tense' looks like a state of nerves, but it belongs to grammar.",
+     "definitionFit": "Something unfinished is not complete, and the grammatical tense describes a past action still going on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tense"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1308,30 @@
     "text": "Track of corncrake",
     "enumeration": "4"
    },
-   "solution": "RAIL"
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Track",
+      "at": 0,
+      "meaning": "one of the metal bars on which a train runs"
+     },
+     {
+      "text": "corncrake",
+      "at": 9,
+      "meaning": "a shy brown bird of the meadows, a member of the family that includes the coot"
+     }
+    ],
+    "explanation": {
+     "surface": "A bird has left its footprints on the ground.",
+     "walkthrough": "'Track' suggests footprints, but it is for trains. The corncrake is also known as the land bird of this family.",
+     "definitionFit": "A train runs along it as a track, and the corncrake belongs to the bird family of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Track"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1345,40 @@
     "text": "Response from the choir",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Response",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 9,
+       "note": "from says that the letters are taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the choir",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singers in church answer the priest.",
+     "walkthrough": "'Response' suggests the sung replies in a church service, but it is any sound that comes back.",
+     "definitionFit": "It is sound returned from a wall or cliff, as if in reply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Response"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1392,31 @@
     "text": "Tiny sandbanks in river",
     "enumeration": "4"
    },
-   "solution": "TEES"
+   "solution": "TEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tiny sandbanks",
+      "at": 0,
+      "meaning": "little heaps of sand on which golfers once set the ball for a drive"
+     },
+     {
+      "text": "river",
+      "at": 18,
+      "meaning": "a river of north-east England, flowing through Middlesbrough"
+     }
+    ],
+    "explanation": {
+     "surface": "Little ridges of silt show above the water of a stream.",
+     "walkthrough": "'Sandbanks in river' looks like one scene, but the sand is on a golf course: golfers used a pinch of it before wooden pegs came in.",
+     "definitionFit": "Golfers once drove from little mounds of sand, and the river runs to the North Sea at Middlesbrough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sandbanks"
+    }
+   }
   },
   {
    "number": 29,
@@ -484,7 +1430,42 @@
     "text": "Dry section of Bihari district",
     "enumeration": "4"
    },
-   "solution": "ARID"
+   "solution": "ARID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "section of",
+       "at": 4,
+       "note": "section of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bihari district",
+       "at": 15,
+       "gives": "ARID",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of an administrative area in north-east India gets little rain.",
+     "walkthrough": "Bihar is a state in north-east India; the place matters only for its spelling.",
+     "definitionFit": "Dry land with too little rainfall for crops is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "section"
+    }
+   }
   },
   {
    "number": 30,
@@ -498,7 +1479,12 @@
     "text": "To live",
     "enumeration": "10"
    },
-   "solution": "GUNFIGHTER"
+   "solution": "GUNFIGHTER",
+   "annotationWithheld": {
+    "why": "'To live' for a ten-letter noun: the clue is cut short as held, and the words that should define the answer (perhaps about someone who draws) are missing.",
+    "clue": "To live",
+    "answer": "GUNFIGHTER"
+   }
   }
  ]
 }
