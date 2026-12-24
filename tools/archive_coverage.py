@@ -28,7 +28,6 @@ import argparse
 import collections
 import datetime
 import functools
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -37,6 +36,7 @@ import canberra_london_numbers
 import downloads
 import fetch_archive_org_editions as fetcher
 import media_manifest
+import mtime_cache
 import puzzle_paths
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,47 +119,25 @@ def printed_dates(series, until):
         d += datetime.timedelta(days=1)
 
 
+def _date_and_number(path):
+    try:
+        p = json.loads(path.read_text())
+    except ValueError:
+        return None, None
+    return p.get("date"), p.get("number")
+
+
 @functools.cache
 def corpus(series):
     """{date: puzzle number} and {number: date} of the series' filed puzzles.
-    Each file's (date, number) is kept in STATE/corpus-<series>.json against
-    its mtime and size, so a run re-reads only the files that changed."""
-    # One cache file per checkout: the same file has a different mtime in each
-    # tree, so a shared cache made every caller invalidate the others' entries.
-    tree = hashlib.sha1(str(Path(__file__).resolve().parent.parent).encode()).hexdigest()[:8]
-    cache_path = STATE / f"corpus-{series}-{tree}.json"
-    try:
-        cache = json.loads(cache_path.read_text())
-    except (OSError, ValueError):
-        cache = {}
-    fresh, by_date, by_number = {}, {}, {}
-    for path in puzzle_paths.puzzle_files(series):
-        try:
-            st = path.stat()
-        except OSError:
-            continue
-        rel, stamp = f"{path.parent.name}/{path.name}", [st.st_mtime_ns, st.st_size]
-        hit = cache.get(rel)
-        if hit and hit[:2] == stamp:
-            date, number = hit[2], hit[3]
-        else:
-            try:
-                p = json.loads(path.read_text())
-            except (OSError, ValueError):
-                continue
-            date, number = p.get("date"), p.get("number")
-        fresh[rel] = stamp + [date, number]
+    Each file's (date, number) is kept by its git blob (mtime_cache), so a run
+    in any checkout re-reads only the files that changed since the last in any."""
+    by_date, by_number = {}, {}
+    for date, number in mtime_cache.scan(f"corpus-{series}", puzzle_paths.puzzle_files(series),
+                                         _date_and_number).values():
         if date:
             by_date.setdefault(date, number)
             by_number[number] = date
-    if fresh != cache:
-        try:
-            STATE.mkdir(parents=True, exist_ok=True)
-            tmp = cache_path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(fresh))
-            os.replace(tmp, cache_path)
-        except OSError:
-            pass
     return by_date, by_number
 
 
