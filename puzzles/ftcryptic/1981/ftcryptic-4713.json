@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 7-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "FITSIN",
    "1-down": "FORGO",
@@ -43,8 +43,18 @@
    "24-across": "MIRACLE",
    "25-across": "DOLMEN",
    "26-across": "EGRESS"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "EQUALISER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,41 @@
      }
     ]
    },
-   "solution": "FITSIN"
+   "solution": "FITSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmonises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 16,
+       "gives": "FIT",
+       "note": "right means suitable or proper, as in 'the right man for the job'"
+      },
+      {
+       "words": "wrong",
+       "at": 26,
+       "gives": "SIN",
+       "note": "a wrong is an immoral act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes along happily with good and evil alike.",
+     "walkthrough": "'Right and wrong' reads as a moral pair; here 'right' has the sense of suitable, and 'wrong' is a noun.",
+     "definitionFit": "Something that harmonises blends comfortably with its surroundings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +122,48 @@
     "text": "In favour of having leave to give up",
     "enumeration": "5"
    },
-   "solution": "FORGO"
+   "solution": "FORGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give up",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 13,
+       "note": "having means possessing, so the next piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "FOR",
+       "note": "supporting, the opposite of against"
+      },
+      {
+       "words": "leave",
+       "at": 20,
+       "gives": "GO",
+       "note": "to leave is to depart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone supports being allowed to quit.",
+     "walkthrough": "'Leave' reads as a noun, permission; here it is a verb, to depart.",
+     "definitionFit": "Each means to do without something or relinquish it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +177,30 @@
     "text": "Handled awkwardly when hitched",
     "enumeration": "7"
    },
-   "solution": "THUMBED"
+   "solution": "THUMBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handled awkwardly",
+      "at": 0,
+      "meaning": "touched or turned over clumsily, as with the pages of a well-worn book"
+     },
+     {
+      "text": "hitched",
+      "at": 23,
+      "meaning": "got a free lift by signalling to passing drivers"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone was treated clumsily while being married or tied up.",
+     "walkthrough": "'Hitched' might suggest being married or fastened; here it is about begging a lift at the roadside.",
+     "definitionFit": "Pages handled clumsily get marked by the digit that hitch-hikers stick out for a lift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hitched"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +214,40 @@
     "text": "Beginning to become nice in pit",
     "enumeration": "9"
    },
-   "solution": "INCIPIENT"
+   "solution": "INCIPIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 10,
+       "note": "to become is to change into something else, so the letters are turned into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice in pit",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are starting to get pleasant down the mine.",
+     "walkthrough": "'Beginning to become' runs together naturally; stop after the first word, because the rest is an instruction.",
+     "definitionFit": "Both describe something just starting to develop, as with the first signs of an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +261,48 @@
     "text": "Wither female pet within",
     "enumeration": "6"
    },
-   "solution": "SCATHE"
+   "solution": "SCATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wither",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 18,
+       "note": "within means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "female",
+       "at": 7,
+       "gives": "SHE",
+       "note": "a pronoun for a female"
+      },
+      {
+       "words": "pet",
+       "at": 14,
+       "gives": "CAT",
+       "note": "a common household pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tame female animal is wasting away inside.",
+     "walkthrough": "'Female pet' looks like one animal; split it, because only the pet goes inside.",
+     "definitionFit": "Both verbs can mean to injure by scorching or blasting, or to crush someone with scorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +316,58 @@
     "text": "Successful stroke gets early start in car",
     "enumeration": "5"
    },
-   "solution": "COUPE"
+   "solution": "COUPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "car",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 18,
+       "note": "gets means acquires, so the next piece is added on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Successful stroke",
+       "at": 0,
+       "gives": "COUP",
+       "note": "a coup is a brilliantly successful move, from the French for a blow"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 29,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "early",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine shot lets a golfer drive off ahead of the others.",
+     "walkthrough": "'Early start' reads as setting off in good time; it is really about the opening of a word.",
+     "definitionFit": "It is a type of car with two doors and usually a sloping roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,6 +380,58 @@
    "clue": {
     "text": "Hothead taken in by army discharge in trees",
     "enumeration": "7"
+   },
+   "solution": "THICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trees",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 8,
+       "note": "taken in by means absorbed or enclosed by, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "army discharge",
+       "at": 20,
+       "gives": "TICKET",
+       "note": "ticket is British military slang for a discharge, as in 'to work one's ticket'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 3,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hot",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rash soldier is fooled by the military firing its guns among the woods.",
+     "walkthrough": "'Discharge' suggests gunfire, but it is release from service. 'Hothead' must be split into two words.",
+     "definitionFit": "It is a dense group of small trees and bushes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discharge"
+    }
    }
   },
   {
@@ -161,7 +446,35 @@
     "text": "Draw producer",
     "enumeration": "9"
    },
-   "solution": "EQUALISER"
+   "solution": "EQUALISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Draw producer",
+       "at": 0,
+       "note": "a draw here is a tied match, and the producer is whatever brings the scores level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist or a lottery organiser is at work.",
+     "walkthrough": "'Draw' suggests sketching or a lottery; think of a football match with one side a goal behind.",
+     "definitionFit": "It is the goal that brings the scores level and so turns a losing position into a draw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Draw"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +488,40 @@
     "text": "Counter-revolutionary thrash",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thrash",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revolutionary",
+       "at": 8,
+       "note": "revolutionary suggests upheaval, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Counter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opponent of the uprising is given a beating.",
+     "walkthrough": "The hyphenated political term has to be split: one half is raw material and the other an instruction.",
+     "definitionFit": "Each means to beat an opponent soundly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +535,41 @@
     "text": "Wanting to know if blackguard promises to pay",
     "enumeration": "7"
    },
-   "solution": "CURIOUS"
+   "solution": "CURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanting to know if",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blackguard",
+       "at": 19,
+       "gives": "CUR",
+       "note": "a cur is a contemptible man, as a blackguard is"
+      },
+      {
+       "words": "promises to pay",
+       "at": 30,
+       "gives": "IOUS",
+       "note": "IOUs are written acknowledgements of debt, from 'I owe you'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking whether a scoundrel will settle his debts.",
+     "walkthrough": "'Promises' looks like a verb with the blackguard as its subject; it is a plural noun, the debt notes themselves.",
+     "definitionFit": "An inquisitive person is keen to find something out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promises"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +583,58 @@
     "text": "Throw doubt on record before revolutionary gets it",
     "enumeration": "9"
    },
-   "solution": "DISCREDIT"
+   "solution": "DISCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw doubt on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before gives the order, so what precedes it is placed first"
+      },
+      {
+       "text": "gets",
+       "at": 43,
+       "note": "gets means acquires, so the next piece is added on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 15,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "revolutionary",
+       "at": 29,
+       "gives": "RED",
+       "note": "a red is a communist or left-wing revolutionary"
+      },
+      {
+       "words": "it",
+       "at": 48,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone questions a document's accuracy before a rebel can lay hands on it.",
+     "walkthrough": "'Revolutionary' often tells you to turn or scramble something; here it is simply a person.",
+     "definitionFit": "Each means to make something seem unreliable or untrue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +654,35 @@
      }
     ]
    },
-   "solution": "BOOBYPRIZE"
+   "solution": "BOOBYPRIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The worst award",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The worst award",
+       "at": 0,
+       "note": "an award normally goes to the best; this one goes to whoever finishes last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One honour is far poorer than all the others.",
+     "walkthrough": "'Worst' seems to judge the quality of the award; it really describes the performance of the person who receives it.",
+     "definitionFit": "It is the joke trophy handed to whoever comes last in a contest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worst"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,6 +695,41 @@
    "clue": {
     "text": "Think a leek could envelop another vegetable",
     "enumeration": "4"
+   },
+   "solution": "KALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another vegetable",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "could envelop",
+       "at": 13,
+       "note": "to envelop is to wrap around, so what is wanted lies wrapped up inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Think a leek",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imagine a leek big enough to wrap itself round some other veg.",
+     "walkthrough": "'Think' looks like an instruction to the solver, but it supplies letters just as the leek does.",
+     "definitionFit": "It is a leafy green member of the cabbage family, a different vegetable from the leek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Think"
+    }
    }
   },
   {
@@ -250,7 +744,30 @@
     "text": "Club door-opener",
     "enumeration": "5"
    },
-   "solution": "WEDGE"
+   "solution": "WEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0,
+      "meaning": "a golf club with a steeply angled face, used for short high shots"
+     },
+     {
+      "text": "door-opener",
+      "at": 5,
+      "meaning": "a tapered block pushed under a door to keep it open"
+     }
+    ],
+    "explanation": {
+     "surface": "A nightclub employee lets the guests in.",
+     "walkthrough": "'Club door-opener' suggests a doorman at a nightspot; cut it in two, and the club belongs in a golf bag.",
+     "definitionFit": "Golfers use one to loft the ball, and a tapering block of the same name holds a door open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Club"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +787,31 @@
      }
     ]
    },
-   "solution": "WELLOILED"
+   "solution": "WELLOILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things go smoothly when",
+      "at": 0,
+      "meaning": "machinery runs without friction when it has been properly lubricated"
+     },
+     {
+      "text": "drunk a lot",
+      "at": 24,
+      "meaning": "a slang description of someone who has had plenty of alcohol"
+     }
+    ],
+    "explanation": {
+     "surface": "Life seems easy after a great deal of alcohol.",
+     "walkthrough": "The clue sounds like praise of heavy drinking; the smooth running belongs to a lubricated machine.",
+     "definitionFit": "Machinery in this lubricated state runs smoothly, and the same phrase is slang for being very intoxicated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoothly"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +825,45 @@
     "text": "Is pure about beat",
     "enumeration": "8"
    },
-   "solution": "CHASTISE"
+   "solution": "CHASTISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beat",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pure",
+       "at": 3,
+       "gives": "CHASTE",
+       "note": "pure in the sense of sexually virtuous"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the talk is purely of rhythm.",
+     "definitionFit": "Both can mean to punish physically, as with a cane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +877,61 @@
     "text": "Pop up before making rings attractive",
     "enumeration": "9"
    },
-   "solution": "APPEALING"
+   "solution": "APPEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attractive",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 7,
+       "note": "before gives the order, so what precedes it is placed first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "this is a down clue, so going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pop",
+         "at": 0,
+         "gives": "PA",
+         "note": "both are informal words for father"
+        }
+       ]
+      },
+      {
+       "words": "making rings",
+       "at": 14,
+       "gives": "PEALING",
+       "note": "bells make rings when they sound out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drops in before crafting some pretty jewellery.",
+     "walkthrough": "'Pop up' looks like one verb, and the rings look like jewellery; the first is a father, and the second come from bells.",
+     "definitionFit": "Something attractive has qualities that draw people to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,6 +950,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLOSETIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intimate connection",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small room",
+       "at": 0,
+       "gives": "CLOSET",
+       "note": "a closet is a small private room, or a cupboard"
+      },
+      {
+       "words": "that is",
+       "at": 11,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin 'id est', meaning 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny chamber is going to hint at some link.",
+     "walkthrough": "'Intimate' can be read as a verb, to hint; here it is an adjective describing the connection.",
+     "definitionFit": "A strong bond between people is an intimate connection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intimate"
+    }
    }
   },
   {
@@ -331,7 +999,35 @@
     "text": "Shadowy time-keeper",
     "enumeration": "7"
    },
-   "solution": "SUNDIAL"
+   "solution": "SUNDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shadowy time-keeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shadowy time-keeper",
+       "at": 0,
+       "note": "shadowy is meant literally: this device tells the hour by means of a shadow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious figure is holding the stopwatch.",
+     "walkthrough": "'Shadowy' suggests someone sinister or secretive; take it literally, and the time-keeper is an object.",
+     "definitionFit": "It shows the hour by the shadow a pointer casts on a marked plate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shadowy"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +1041,30 @@
     "text": "Earlier politician",
     "enumeration": "5"
    },
-   "solution": "PRIOR"
+   "solution": "PRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Earlier",
+      "at": 0,
+      "meaning": "coming before in time, as in a previous engagement"
+     },
+     {
+      "text": "politician",
+      "at": 8,
+      "meaning": "Jim, a Conservative minister in Margaret Thatcher's cabinet when this puzzle appeared in 1981"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone held political office in former days.",
+     "walkthrough": "It reads as one phrase, a politician of the past; the second half is the surname of a particular British minister of 1981.",
+     "definitionFit": "One sense is 'previous'; the other is the surname of Jim, who served in Margaret Thatcher's cabinet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "politician"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1078,51 @@
     "text": "Strange final note to pump",
     "enumeration": "7"
    },
-   "solution": "INFLATE"
+   "solution": "INFLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pump",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "strange means odd or unfamiliar, so the letters appear in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "final",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 14,
+       "gives": "TE",
+       "note": "te is a note in the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar last message is addressed to a piece of machinery.",
+     "walkthrough": "'Final note' looks like one phrase, a last message or the end of a tune; only 'final' is affected by 'Strange'.",
+     "definitionFit": "To pump up a tyre is to fill it with air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1136,30 @@
     "text": "Continue to clown",
     "enumeration": "4"
    },
-   "solution": "GOON"
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue",
+      "at": 0,
+      "meaning": "to keep doing something; read here as two words"
+     },
+     {
+      "text": "clown",
+      "at": 12,
+      "meaning": "a silly person, like the performers in the BBC radio comedy show of the 1950s"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone will not stop playing the fool.",
+     "walkthrough": "'Clown' looks like a verb after 'to'; it is a noun, and 'to' only joins the two halves.",
+     "definitionFit": "Split in two, it means to carry on; as one word, it is a foolish person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clown"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1179,35 @@
      }
     ]
    },
-   "solution": "ANIMALFARM"
+   "solution": "ANIMALFARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of beastly revolution in novel form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of beastly revolution in novel form",
+       "at": 0,
+       "note": "the revolution is carried out by beasts, and 'novel form' means it is told in a work of fiction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horrible uprising takes place in some new shape.",
+     "walkthrough": "'Beastly' seems to mean nasty and 'novel' to mean new; take both literally, as of beasts and as a book.",
+     "definitionFit": "George Orwell's book of 1945 tells how livestock overthrow their human owner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +1221,41 @@
     "text": "Quick article not recorded",
     "enumeration": "5"
    },
-   "solution": "ALIVE"
+   "solution": "ALIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article",
+       "at": 6,
+       "gives": "A",
+       "note": "a is the indefinite article"
+      },
+      {
+       "words": "not recorded",
+       "at": 14,
+       "gives": "LIVE",
+       "note": "a broadcast that is not recorded goes out as it happens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short newspaper piece was never written down.",
+     "walkthrough": "'Quick' has its old sense here, as in 'the quick and the dead'.",
+     "definitionFit": "Quick is an old word for living, as in 'the quick and the dead'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quick"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,7 +1269,31 @@
     "text": "Confectionery whose master is no mean judge",
     "enumeration": "5"
    },
-   "solution": "ROLLS"
+   "solution": "ROLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confectionery",
+      "at": 0,
+      "meaning": "sweet baked goods such as a sponge cake spread with jam and coiled up"
+     },
+     {
+      "text": "whose master is no mean judge",
+      "at": 14,
+      "meaning": "in England the Master of these, originally the official records on parchment, is one of the most senior judges"
+     }
+    ],
+    "explanation": {
+     "surface": "A sweet-maker's boss has excellent taste.",
+     "walkthrough": "'No mean judge' suggests someone with fine taste; it is a real judge, holding one of the highest legal offices in England.",
+     "definitionFit": "Some cakes are coiled into this shape, and the Master of the legal records so named is a senior English judge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "judge"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,6 +1306,58 @@
    "clue": {
     "text": "Unfortunate one Conservative gets it forbidden",
     "enumeration": "7"
+   },
+   "solution": "ILLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forbidden",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 29,
+       "note": "gets means acquires, so the next piece is added on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unfortunate",
+       "at": 0,
+       "gives": "ILL",
+       "note": "ill can mean unlucky or adverse, as in 'ill fortune'"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Conservative",
+       "at": 16,
+       "gives": "C",
+       "note": "C is an abbreviation for the Conservative party"
+      },
+      {
+       "words": "it",
+       "at": 34,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hapless Tory has something banned.",
+     "definitionFit": "Something forbidden by law or custom is not permitted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unfortunate"
+    }
    }
   },
   {
@@ -448,7 +1372,58 @@
     "text": "Wonder vehicle needs to turn back within mile",
     "enumeration": "7"
    },
-   "solution": "MIRACLE"
+   "solution": "MIRACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 34,
+       "note": "within means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mile",
+       "at": 41
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "needs to turn back",
+         "at": 15,
+         "note": "turning back means changing direction, so what it applies to is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 7,
+         "gives": "CAR",
+         "note": "a common motor vehicle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marvellous car has to make a U-turn before it has gone a mile.",
+     "walkthrough": "'Wonder vehicle' looks like a marvellous machine; 'Wonder' stands alone as a noun.",
+     "definitionFit": "Each is an amazing event that seems beyond natural explanation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wonder"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1437,46 @@
     "text": "Party left soldiers in old tomb",
     "enumeration": "6"
    },
-   "solution": "DOLMEN"
+   "solution": "DOLMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old tomb",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Party",
+       "at": 0,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      },
+      {
+       "words": "left",
+       "at": 6,
+       "gives": "L"
+      },
+      {
+       "words": "soldiers",
+       "at": 11,
+       "gives": "MEN",
+       "note": "men is a standard term for soldiers in the ranks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Revellers abandoned some troops in an ancient burial place.",
+     "walkthrough": "'Left' looks like the verb 'abandoned'; it is the direction.",
+     "definitionFit": "It is a prehistoric burial chamber, made of a flat stone laid across upright ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1490,45 @@
     "text": "Way out African beheaded",
     "enumeration": "6"
    },
-   "solution": "EGRESS"
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 16,
+       "note": "to behead is to remove the head, so the opening letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "African",
+       "at": 8,
+       "gives": "NEGRESS",
+       "note": "a dated word for a black woman, now considered offensive"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Africa has met an extreme and gruesome end.",
+     "walkthrough": "The clue dates from 1981 and relies on a term for a black woman that is now offensive and would not be used today. 'Way out' sounds like 'eccentric', but is an exit.",
+     "definitionFit": "A formal word for an exit, or for the act of leaving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   }
  ]
 }
