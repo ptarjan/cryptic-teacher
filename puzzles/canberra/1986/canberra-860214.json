@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "JEROMEKJEROME",
+   "2-down": "ESPERANTO",
+   "3-down": "OATHS",
+   "4-down": "ELIXIRS",
+   "5-down": "JUGGLER",
+   "6-down": "ROTARIANS",
+   "7-down": "MANIA",
+   "8-down": "MUSICALCHAIRS",
+   "9-down": "ATASTEOFHONEY",
+   "10-across": "UNPITYING",
+   "11-across": "TENET",
+   "12-across": "IDRIS",
+   "13-across": "ILLTREATS",
+   "15-down": "ROSEMARIE",
+   "16-across": "REAWAKE",
+   "17-down": "ANIMATION",
+   "18-across": "CROSSED",
+   "19-down": "DRESSUP",
+   "20-across": "MASTIFF",
+   "20-down": "MOLOTOV",
+   "21-across": "ALARMBELL",
+   "22-down": "ARDEN",
+   "23-across": "SHAKO",
+   "23-down": "SARUM",
+   "24-across": "RIDER",
+   "25-across": "SATURNINE",
+   "26-across": "ANGELPAVEMENT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +75,93 @@
      }
     ]
    },
-   "solution": "JEROMEKJEROME"
+   "solution": "JEROMEKJEROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "humorist",
+      "at": 88
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 53,
+       "note": "gets means receives, so something is taken in by the longer run"
+      },
+      {
+       "text": "inside",
+       "at": 72,
+       "note": "inside says that a piece sits within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 47,
+         "note": "twice means that what has been built so far is written out two times"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "to use",
+           "at": 24,
+           "note": "to use something is to take it on, so one piece picks up the next"
+          }
+         ],
+         "parts": [
+          {
+           "words": "First person in France",
+           "at": 1,
+           "gives": "JE",
+           "note": "the first person singular pronoun in French, the word for I, is je"
+          },
+          {
+           "words": "foreign capital",
+           "at": 31,
+           "gives": "ROME",
+           "note": "Rome is the capital of Italy"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at last",
+         "at": 64,
+         "note": "at last points to the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stuck",
+         "at": 58
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A humorist writes of a French pioneer who spends foreign money twice and ends up trapped.",
+     "walkthrough": "'First person' is a matter of grammar, not of who arrived first. The writer is the English author of Three Men in a Boat (1889).",
+     "definitionFit": "He was the English comic author best known for Three Men in a Boat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
+   }
   },
   {
    "number": 2,
@@ -54,7 +175,52 @@
     "text": "Eastern poets ran amok — the language!",
     "enumeration": "9"
    },
-   "solution": "ESPERANTO"
+   "solution": "ESPERANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the language",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for east or eastern"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amok",
+         "at": 18,
+         "note": "amok means in a wild frenzy, so the letters go wildly out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poets ran",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oriental versifiers went berserk, and their swearing was shocking.",
+     "walkthrough": "'Ran amok' is one phrase on the surface, but 'ran' gives letters and only 'amok' is the signal. The language is the invented one published by Zamenhof in 1887.",
+     "definitionFit": "It is the best-known invented tongue, created by Zamenhof for international use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "language"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +234,12 @@
     "text": "A shot? Curses!",
     "enumeration": "5"
    },
-   "solution": "OATHS"
+   "solution": "OATHS",
+   "annotationWithheld": {
+    "why": "'A shot? Curses! (5)': OATHS is an anagram of A SHOT, but 'shot' would have to be both fodder and the only anagram indicator; no other clue word signals the anagram.",
+    "clue": "A shot? Curses!",
+    "answer": "OATHS"
+   }
   },
   {
    "number": 4,
@@ -82,7 +253,59 @@
     "text": "Six lie shamefully about recipe for life-preservers",
     "enumeration": "7"
    },
-   "solution": "ELIXIRS"
+   "solution": "ELIXIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "life-preservers",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shamefully",
+         "at": 8,
+         "note": "shamefully means in a bad or improper way, so the letters are badly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Six lie",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "recipe",
+       "at": 25,
+       "gives": "R",
+       "note": "R is the abbreviation for the Latin recipe, meaning take, used at the head of prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a dozen people tell disgraceful untruths about how to make lifebelts.",
+     "walkthrough": "'Life-preservers' suggests lifebelts at sea; these are potions said to make people live for ever.",
+     "definitionFit": "They are the magic potions alchemists sought in order to prolong life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life-preservers"
+    }
+   }
   },
   {
    "number": 5,
@@ -93,10 +316,78 @@
    },
    "length": 7,
    "clue": {
-    "text": "Junior covers big-end with bits of glue —.he's good with his hands!",
+    "text": "Junior covers big-end with bits of glue — he's good with his hands!",
     "enumeration": "7"
    },
-   "solution": "JUGGLER"
+   "solution": "JUGGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's good with his hands",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covers",
+       "at": 7,
+       "note": "covers means goes over both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Junior",
+       "at": 0,
+       "gives": "JR",
+       "note": "Jr is the abbreviation for Junior after a name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bits of",
+         "at": 27,
+         "note": "bits of suggests something broken into fragments, so the letters are reassembled"
+        }
+       ],
+       "parts": [
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end",
+           "at": 18,
+           "note": "end points to the final letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "big",
+           "at": 14
+          }
+         ]
+        },
+        {
+         "words": "glue",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy lad patches an engine bearing with scraps of adhesive.",
+     "walkthrough": "A 'big-end' is a bearing in a car engine, which makes this look like a mechanic's repair; here it is only a letter of 'big'.",
+     "definitionFit": "He is an entertainer whose manual skill keeps several objects in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "big-end"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,10 +398,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Club members with'\" rubbish songs appealing around noon",
+    "text": "Club members with rubbish songs appealing around noon",
     "enumeration": "9"
    },
-   "solution": "ROTARIANS"
+   "solution": "ROTARIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rubbish",
+       "at": 18,
+       "gives": "ROT",
+       "note": "rot can mean rubbish or nonsense"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 42,
+         "note": "around means on both sides, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "songs appealing",
+         "at": 26,
+         "gives": "ARIAS",
+         "note": "arias are the melodious solo songs of an opera, which appeal to the ear"
+        },
+        {
+         "words": "noon",
+         "at": 49,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in a nightclub like terrible music at midday.",
+     "walkthrough": "'Rubbish songs' looks like one phrase, but the two words give separate pieces. The club is an international one for business and professional people, known for its charity work.",
+     "definitionFit": "They belong to an international service organisation of business and professional people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Club"
+    }
+   }
   },
   {
    "number": 7,
@@ -124,7 +466,45 @@
     "text": "Being one with a kind of madness",
     "enumeration": "5"
    },
-   "solution": "MANIA"
+   "solution": "MANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of madness",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Being",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a man is a human being"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is at peace with a form of insanity.",
+     "walkthrough": "'Being' looks like a verb, but it is a noun, a human being.",
+     "definitionFit": "It is a psychiatric state of frenzied excitement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +524,31 @@
      }
     ]
    },
-   "solution": "MUSICALCHAIRS"
+   "solution": "MUSICALCHAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a party contest in which players scramble for seats when the tune stops"
+     },
+     {
+      "text": "held by professors of harmony?",
+      "at": 5,
+      "meaning": "a professorship is called a chair, so these are the university posts in that subject"
+     }
+    ],
+    "explanation": {
+     "surface": "Teachers of harmony at a university organise a sporting contest.",
+     "walkthrough": "'Held' suggests hosting an event, but professors hold posts, which universities call chairs.",
+     "definitionFit": "The party contest for seats is one sense; university posts for teachers of harmony are the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +576,30 @@
      }
     ]
    },
-   "solution": "ATASTEOFHONEY"
+   "solution": "ATASTEOFHONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0,
+      "meaning": "a stage drama of 1958 by Shelagh Delaney, set in Salford in northern England"
+     },
+     {
+      "text": "little sweetness?",
+      "at": 10,
+      "meaning": "a small sample of the sugary stuff that bees make"
+     }
+    ],
+    "explanation": {
+     "surface": "A drama turns out to be rather sour.",
+     "walkthrough": "'Play' is a noun: Shelagh Delaney's 1958 drama about a teenage girl in Salford.",
+     "definitionFit": "It is Shelagh Delaney's 1958 drama, and also a small sample of what bees produce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Play"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +613,54 @@
     "text": "Merciless organisation needs constant binding",
     "enumeration": "9"
    },
-   "solution": "UNPITYING"
+   "solution": "UNPITYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merciless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 23,
+       "note": "needs says that one piece requires the next to be attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "organisation",
+       "at": 10,
+       "gives": "UN",
+       "note": "UN is the abbreviation for the United Nations"
+      },
+      {
+       "words": "constant",
+       "at": 29,
+       "gives": "PI",
+       "note": "pi is the mathematical constant, about 3.14"
+      },
+      {
+       "words": "binding",
+       "at": 38,
+       "gives": "TYING",
+       "note": "binding means fastening with rope or string"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel company has to be kept permanently under restraint.",
+     "walkthrough": "'Merciless organisation' reads as one cruel body, and 'constant' as an adjective; it is a noun here, a fixed number from geometry.",
+     "definitionFit": "Someone merciless shows no compassion to those who suffer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constant"
+    }
+   }
   },
   {
    "number": 11,
@@ -200,7 +674,43 @@
     "text": "It can be held either way",
     "enumeration": "5"
    },
-   "solution": "TENET"
+   "solution": "TENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be held",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "either way",
+       "at": 15,
+       "note": "either way means the letters read the same forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It can be held",
+       "at": 0,
+       "gives": "TENET",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some object has no right way up, so you can grip it as you please.",
+     "walkthrough": "'Held' suggests the hand, but this is something held in the mind.",
+     "definitionFit": "A belief or principle is something a person holds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +724,53 @@
     "text": "Legendary Welshman wraps old coin in flag",
     "enumeration": "5"
    },
-   "solution": "IDRIS"
+   "solution": "IDRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legendary Welshman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wraps",
+       "at": 19,
+       "note": "wraps means goes round, so one piece encloses another"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that a piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flag",
+       "at": 37,
+       "gives": "IRIS",
+       "note": "flag is another name for the iris, a garden and waterside plant"
+      },
+      {
+       "words": "old coin",
+       "at": 25,
+       "gives": "D",
+       "note": "D is the abbreviation for the old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hero of Wales folds an antique penny in his national banner.",
+     "walkthrough": "The 'flag' is a flower, not a banner. The Welshman is the giant whose chair is the mountain Cadair Idris in north Wales.",
+     "definitionFit": "He is the giant of Welsh folklore said to have used a mountain as his chair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +784,40 @@
     "text": "Misuses evil entertainments",
     "enumeration": "9"
    },
-   "solution": "ILLTREATS"
+   "solution": "ILLTREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misuses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "evil",
+       "at": 8,
+       "gives": "ILL",
+       "note": "ill can mean evil, as in ill deeds or ill will"
+      },
+      {
+       "words": "entertainments",
+       "at": 13,
+       "gives": "TREATS",
+       "note": "treats are entertainments laid on for someone's pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts wicked amusements to the wrong purpose.",
+     "definitionFit": "To misuse a person or animal is to handle them badly or cruelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertainments"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,6 +830,40 @@
    "clue": {
     "text": "Sir — name poor Aida's rival!",
     "enumeration": "7"
+   },
+   "solution": "AMNERIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aida's rival",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "poor",
+       "at": 11,
+       "note": "poor means badly made, so the letters it describes are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir — name",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman is asked to identify the unfortunate Aida's competitor in love.",
+     "walkthrough": "'Poor' seems to pity Aida, but it belongs with the words before it. The opera is Verdi's, where an Egyptian princess and the enslaved Aida love the same man, Radames.",
+     "definitionFit": "In Verdi's opera she is the Pharaoh's daughter, who competes with Aida for the love of Radames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -252,7 +875,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Girls wanted — must' be musical",
+    "text": "Girls wanted — must be musical",
     "enumeration": "4,5",
     "separators": [
      {
@@ -261,7 +884,42 @@
      }
     ]
    },
-   "solution": "ROSEMARIE"
+   "solution": "ROSEMARIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "must be musical",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "Rose is a girl's name, the first of the two needed"
+      },
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "MARIE",
+       "note": "Marie is a girl's name, the second of the two needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An advertisement seeks young women who can sing or play.",
+     "walkthrough": "'Musical' looks like a quality asked of applicants, but it is a noun: the 1924 stage show set in the Canadian Rockies.",
+     "definitionFit": "It is the title of a 1924 Broadway show, famous for 'Indian Love Call'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +933,46 @@
     "text": "Come round again about a funeral",
     "enumeration": "7"
    },
-   "solution": "REAWAKE"
+   "solution": "REAWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come round again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "funeral",
+       "at": 25,
+       "gives": "WAKE",
+       "note": "a wake is the vigil or gathering that goes with a funeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is asked to call a second time to discuss burial arrangements.",
+     "walkthrough": "'Come round' looks like paying a visit; here it is what a sleeper does.",
+     "definitionFit": "To come round is to regain consciousness, so doing it again is stirring from sleep once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +986,60 @@
     "text": "Spirit of a people taking the road back",
     "enumeration": "9"
    },
-   "solution": "ANIMATION"
+   "solution": "ANIMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 19,
+       "note": "taking means receiving, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a people",
+       "at": 10,
+       "gives": "ANATION",
+       "note": "a people can be a whole country's population, a nation, with its 'a' kept"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 35,
+         "note": "back says that a piece is read from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the road",
+         "at": 26,
+         "gives": "MI",
+         "note": "the M1 is the motorway from London to Leeds, its figure 1 read as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation's resolve shows as its citizens make their way home.",
+     "walkthrough": "'The road' is a particular one, the M1, Britain's first long motorway.",
+     "definitionFit": "Spirit here is liveliness, the energy someone shows in talk or movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "road"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +1053,30 @@
     "text": "Changed sides, frustrated",
     "enumeration": "7"
    },
-   "solution": "CROSSED"
+   "solution": "CROSSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changed sides",
+      "at": 0,
+      "meaning": "went over from one side to the other, as of a road or a political divide"
+     },
+     {
+      "text": "frustrated",
+      "at": 15,
+      "meaning": "thwarted or opposed, as when someone's plans or wishes are blocked"
+     }
+    ],
+    "explanation": {
+     "surface": "A disappointed player went over to the other team.",
+     "walkthrough": "It reads as one story of a disgruntled turncoat; cut at the comma, each half means the same word.",
+     "definitionFit": "Going over to the other side is one sense, and thwarting somebody is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sides"
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +1096,31 @@
      }
     ]
    },
-   "solution": "DRESSUP"
+   "solution": "DRESSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hem-line raised",
+      "at": 0,
+      "meaning": "a frock's lower edge has been lifted, so the garment is higher than it was"
+     },
+     {
+      "text": "prepare for a special occasion",
+      "at": 19,
+      "meaning": "put on one's best clothes, as for a party or wedding"
+     }
+    ],
+    "explanation": {
+     "surface": "A skirt has been shortened for a party.",
+     "walkthrough": "The first half describes the garment by what has happened to its lower edge: it has gone higher.",
+     "definitionFit": "Putting on one's finest clothes is one sense; the other is a frock whose edge has risen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1134,41 @@
     "text": "Dog qualification, very formal",
     "enumeration": "7"
    },
-   "solution": "MASTIFF"
+   "solution": "MASTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "qualification",
+       "at": 4,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts, a university degree"
+      },
+      {
+       "words": "very formal",
+       "at": 19,
+       "gives": "STIFF",
+       "note": "stiff describes manners that are rigidly formal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certificate for canines is awarded with great ceremony.",
+     "definitionFit": "It is a large, powerful breed long kept for guarding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Dog"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +1182,76 @@
     "text": "Doctor to look in before five for a cocktail?",
     "enumeration": "7"
    },
-   "solution": "MOLOTOV"
+   "solution": "MOLOTOV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cocktail",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 18,
+       "note": "before means that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in says that one piece goes within the others"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Doctor",
+           "at": 0,
+           "gives": "MO",
+           "note": "MO is the abbreviation for medical officer"
+          },
+          {
+           "words": "to",
+           "at": 7
+          }
+         ]
+        },
+        {
+         "words": "look",
+         "at": 10,
+         "gives": "LO",
+         "note": "lo is an old word for look or behold"
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 25,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician will drop by in the late afternoon for a drink.",
+     "walkthrough": "'Look in' reads as paying a short visit, but 'in' says where 'look' goes. The cocktail is not for drinking: it is a petrol bomb named after a Soviet foreign minister.",
+     "definitionFit": "The Soviet minister's name is given to a petrol bomb, a bottle with a burning rag."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cocktail"
+    }
+   }
   },
   {
    "number": 21,
@@ -371,7 +1271,59 @@
      }
     ]
    },
-   "solution": "ALARMBELL"
+   "solution": "ALARMBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warning",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 9,
+       "note": "carrying means holding, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all can mean everyone, as in 'all are welcome'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bust",
+         "at": 25,
+         "note": "bust means broken, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "marble",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All those holding a stone sculpture are told to take care.",
+     "walkthrough": "'Marble bust' looks like a sculpture, but 'bust' is the slang for broken.",
+     "definitionFit": "It is rung to alert people to danger such as fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bust"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,10 +1334,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Forest country lies \"' across river",
+    "text": "Forest country lies across river",
     "enumeration": "5"
    },
-   "solution": "ARDEN"
+   "solution": "ARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lies across",
+       "at": 15,
+       "note": "lies across means stretches over both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "country",
+       "at": 7,
+       "gives": "ADEN",
+       "note": "Aden is the port and former British colony that is now part of Yemen"
+      },
+      {
+       "words": "river",
+       "at": 27,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Woodland stretches along the far bank of a stream.",
+     "walkthrough": "'Forest country' looks like one phrase for woodland, but the words do separate jobs. The forest is in Warwickshire, England, and shares its name with the setting of As You Like It.",
+     "definitionFit": "It is the Warwickshire woodland linked with Shakespeare's As You Like It."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1392,54 @@
     "text": "Hat turned back to front by hookah smoker",
     "enumeration": "5"
    },
-   "solution": "SHAKO"
+   "solution": "SHAKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned back to front",
+       "at": 4,
+       "note": "turned back to front says the letters are read from the end to the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 25,
+         "note": "by credits what follows as the source, so the letters are supplied from within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hookah smoker",
+         "at": 28,
+         "gives": "OKAHS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puffing on a water pipe puts his cap on the wrong way round.",
+     "walkthrough": "'Turned' belongs with 'back to front', not with the hat, so 'Hat' alone is the definition. The hat is a tall, stiff military one with a plume.",
+     "definitionFit": "It is a stiff, cylindrical military cap with a peak and a plume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1453,51 @@
     "text": "South — to a strange old English city",
     "enumeration": "5"
    },
-   "solution": "SARUM"
+   "solution": "SARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old English city",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "to says that one piece is joined on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "strange",
+       "at": 13,
+       "gives": "RUM",
+       "note": "rum is an old-fashioned British word for odd or strange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller heads south to an odd, ancient town.",
+     "walkthrough": "'Strange' seems to describe the city, but it is a piece of its own. The city is Salisbury in southern England, by its old name.",
+     "definitionFit": "It is the old name of Salisbury, whose first settlement stood on a hill nearby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1511,30 @@
     "text": "An addition to the document one carried",
     "enumeration": "5"
    },
-   "solution": "RIDER"
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An addition to the document",
+      "at": 0,
+      "meaning": "an extra clause or condition added to a contract, bill or verdict"
+     },
+     {
+      "text": "one carried",
+      "at": 28,
+      "meaning": "a person borne along, for instance on horseback"
+     }
+    ],
+    "explanation": {
+     "surface": "A person had brought along an extra page for the paperwork.",
+     "walkthrough": "'One carried' looks like somebody who did the carrying; read it as somebody who is being carried, by a horse or a bicycle.",
+     "definitionFit": "An extra clause is one meaning, and a person on a horse's back is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1548,44 @@
     "text": "Gloomy nature afflicted with sin",
     "enumeration": "9"
    },
-   "solution": "SATURNINE"
+   "solution": "SATURNINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "afflicted",
+       "at": 14,
+       "note": "afflicted means troubled or distressed, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nature",
+       "at": 7
+      },
+      {
+       "words": "sin",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A melancholy character is plagued by wickedness.",
+     "walkthrough": "'Gloomy nature' reads as one phrase; the definition stops after its first word.",
+     "definitionFit": "A person born under the planet Saturn was thought to have a dark, melancholy temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nature"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1605,58 @@
      }
     ]
    },
-   "solution": "ANGELPAVEMENT"
+   "solution": "ANGELPAVEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on places one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fresh",
+         "at": 11,
+         "note": "fresh means new, so the letters are given a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "angle",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "part of street",
+       "at": 26,
+       "gives": "PAVEMENT",
+       "note": "the pavement is the British word for the sidewalk, the part of a street for walkers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something original offers a new view of a section of road.",
+     "walkthrough": "'Novel' looks like an adjective, new, but it is a book: J. B. Priestley's story of London office life, published in 1930.",
+     "definitionFit": "It is J. B. Priestley's 1930 book about the staff of a London firm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
+   }
   }
  ]
 }
