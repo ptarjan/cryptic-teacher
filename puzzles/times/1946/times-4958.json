@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -368,10 +369,32 @@
     "enumeration": "7"
    },
    "solution": "RACEMES",
-   "annotationWithheld": {
-    "why": "'Scare me with horticultural specimens': SCARE ME rearranges to the answer but no clue word signals an anagram ('with' is only a link), so the anagram has no indicator.",
-    "clue": "Scare me with horticultural specimens",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horticultural specimens",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Scare me",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dares another to frighten them with plants.",
+     "definitionFit": "They are flower clusters with stalked blooms along one stem, as on a hyacinth or lupin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Scare"
+    }
    }
   },
   {
@@ -1200,9 +1223,44 @@
     "enumeration": "5"
    },
    "solution": "LEASE",
-   "annotationWithheld": {
-    "why": "'One can't get pleased without it even if one is not a tenant': the answer sits inside 'pleased' (P_D), and 'tenant' alludes to its sense, but no clue stretch defines the answer and a cd is refused because the clue holds it.",
-    "clue": "One can't get pleased without it even if one is not a tenant"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it even if one is not a tenant",
+      "at": 30,
+      "note": "'it' is the thing wanted, and the mention of a tenant says what kind of thing it is"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "One can't get",
+       "at": 0,
+       "note": "you cannot have the word that comes next unless something else is present in it, so look inside it"
+      },
+      {
+       "text": "without",
+       "at": 22,
+       "note": "the word that comes next cannot be made if this is missing, so it must be part of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleased",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can be happy lacking a certain thing, whether or not they rent their home.",
+     "walkthrough": "The definition is an allusion: 'it' is a thing a tenant has, though the clue says that others need it too.",
+     "definitionFit": "It is the contract under which someone rents a property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
