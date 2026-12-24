@@ -47,8 +47,10 @@ def parse_ids(lines):
     return out
 
 
-def refusal(entry):
-    """Why `entry` cannot be marked, or None."""
+def refusal(entry, puzzle):
+    """Why `entry` of `puzzle` cannot be marked, or None. A light with no answer can be only where the planner
+    hints round the blanks and does not solve again (prereset_plan.blank_lights_asked_again); its new hint
+    then files the answer it proves (apply_solution.file_proven)."""
     import fetch_puzzle as F
     if entry is None:
         return "no such light"
@@ -62,7 +64,9 @@ def refusal(entry):
     if not F.withheld_stands(entry):
         return "its withheld note no longer stands (clue or answer changed): it is due already"
     if not entry.get("solution"):
-        return "no answer on file (a rechecked blank light would be solved cold)"
+        from prereset_plan import blank_lights_asked_again
+        if blank_lights_asked_again(puzzle):
+            return "no answer on file (a rechecked blank light would be solved cold)"
     return None
 
 
@@ -72,7 +76,7 @@ def mark(puzzle, lights, reason):
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or ()}
     out = {}
     for lid in lights:
-        why = refusal(by_id.get(lid)) if light_id(lid) == lid else "not a light's id (an alsoLeads or off-grid clue is not handled)"
+        why = refusal(by_id.get(lid), puzzle) if light_id(lid) == lid else "not a light's id (an alsoLeads or off-grid clue is not handled)"
         out[lid] = why
         if why is None:
             by_id[lid][F.WITHHELD][F.RECHECK] = reason

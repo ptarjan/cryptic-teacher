@@ -84,7 +84,9 @@ blank = {"solutions": {"origin": "model", "model": "opus", "partial": ["22-down"
          "entries": [light(1), {"number": 22, "direction": "down", "clue": {"text": "To purchase chickory new prices"}}]}
 blank["entries"][1][F.WITHHELD] = {"why": "mid-clue", "clue": "To purchase chickory new prices"}
 check("a blank light withheld is not solved again", prereset_plan.blank_lights_asked_again(blank) is False)
-check("the tool refuses a blank light", "no answer" in (R.refusal(blank["entries"][1]) or ""))
+check("the tool marks a blank light the planner hints round", R.refusal(blank["entries"][1], blank) is None)
+keyed = {**blank, "solutions": {"origin": "published"}}
+check("the tool refuses a blank light a solve would be asked for", "no answer" in (R.refusal(blank["entries"][1], keyed) or ""))
 blank["entries"][1][F.WITHHELD][F.RECHECK] = REASON
 check("a marked blank light is not solved again either", prereset_plan.blank_lights_asked_again(blank) is False)
 
