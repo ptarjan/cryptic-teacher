@@ -18,14 +18,26 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 62 crossings, 0 conflicts, 13-down, 19-down left blank (its definition is mid-clue)",
+  "check": "30 entries, 62 crossings, 0 conflicts, 19-down left blank (its definition is mid-clue)",
   "partial": [
-   "13-down",
    "19-down"
-  ]
+  ],
+  "looked": {
+   "2-down": {
+    "answer": "DIVERSION",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "MAIN",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -760,10 +772,58 @@
     "text": "Without gravity the drivers would be missing in action",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Without gravity the drivers would be missing in action",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "WAGGONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the drivers",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 48,
+       "gives": "WARS",
+       "note": "action here is military fighting, taken broadly as armed conflicts"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Without gravity",
+         "at": 0,
+         "gives": "G",
+         "note": "G is the physics symbol for gravity; the clue describes what is left once it goes, so the full answer still has it"
+        },
+        {
+         "words": "would be missing",
+         "at": 28,
+         "gives": "GONE",
+         "note": "someone who would be missing is no longer there"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Motorists cut loose from the pull of the earth would never be seen again after a battle.",
+     "walkthrough": "The clue runs backwards from the answer: it describes what is left once one G goes. 'Action' has to be read as a plural, fighting in general.",
+     "definitionFit": "They drive horse-drawn carts; the double G is a traditional British spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gravity"
+    }
    }
   },
   {
@@ -1119,10 +1179,35 @@
     "text": "If the priest were beheaded, it would be concerning a quarrel",
     "enumeration": "7"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "If the priest were beheaded, it would be concerning a quarrel",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the priest",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "P ON TIFF",
+     "parts": [
+      {
+       "words": "were beheaded, it would be concerning a quarrel",
+       "at": 14,
+       "note": "cut off the top letter, P, and what is left reads as two words: one meaning concerning, the other a petty quarrel"
+      }
+     ]
+    },
+    "spelling": "PONTIFF",
+    "explanation": {
+     "surface": "A clergyman's execution would have been the outcome of some dispute.",
+     "walkthrough": "The clue runs backwards from the answer: it tells you what remains once the priest loses his head, and leaves you to restore the first letter from the definition.",
+     "definitionFit": "The word is used for a high priest, above all the Pope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "concerning"
+    }
    }
   },
   {

@@ -18,11 +18,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries, 64 crossings, 0 conflicts, 1-across, 22-across left blank (its definition is mid-clue)",
-  "partial": [
-   "1-across",
-   "22-across"
-  ],
+  "check": "32 entries, 64 crossings, 0 conflicts",
   "looked": {
    "2-down": {
     "answer": "YIELDED",
@@ -77,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -92,10 +89,58 @@
     "text": "Nonsensical terms set her back!",
     "enumeration": "7"
    },
-   "annotationWithheld": {
-    "why": "'Nonsensical terms set her back!': SILLY + HP reversed gives PHYLLIS, but the only defining word is 'her', which sits mid-clue inside the split indicator 'set ... back', so no end of the clue defines the answer.",
-    "clue": "Nonsensical terms set her back!",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "PHYLLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 22,
+      "note": "her points to a female person, here one particular woman's name"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 18,
+       "note": "set can mean placed or arranged, so it begins the instruction about which way the letters are to run"
+      },
+      {
+       "text": "back",
+       "at": 26,
+       "note": "back means towards the rear, so what has been gathered is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nonsensical",
+         "at": 0,
+         "gives": "SILLY",
+         "note": "nonsensical means silly"
+        },
+        {
+         "words": "terms",
+         "at": 12,
+         "gives": "HP",
+         "note": "HP is hire purchase, the British way of buying by instalments, known as buying 'on terms'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some gibberish in a conversation or contract has held a woman up.",
+     "walkthrough": "'Set her back' reads as one phrase, delaying or costing a woman; here 'her' stands apart as the definition, in the middle of the clue.",
+     "definitionFit": "The pronoun stands for a woman, and this is a girl's given name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terms"
+    }
    }
   },
   {
@@ -1290,10 +1335,39 @@
     "text": "A self-deceptive arrangement",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "'A self-deceptive arrangement': an anagram of A SELF gives FALSE, but the defining word 'deceptive' sits mid-clue between the fodder and its indicator 'arrangement', so no end of the clue defines the answer.",
-    "clue": "A self-deceptive arrangement",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "FALSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deceptive",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 17,
+       "note": "an arrangement is a putting into order, so the letters are to be placed in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A self",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has set things up so as to fool themselves.",
+     "walkthrough": "The hyphen makes 'self-deceptive' look like one word; cut it there, and the definition is its second half, in the middle of the clue.",
+     "definitionFit": "Something deceptive misleads, as a bottom in a smuggler's suitcase or an untrue impression does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "self"
+    }
    }
   },
   {
