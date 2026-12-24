@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-across": "POSTAGESTAMP",
+   "3-down": "TELLTALE",
+   "4-down": "GOYA",
+   "6-down": "AURAL",
+   "10-across": "HITPLAY",
+   "11-across": "HARPOON",
+   "12-across": "ROAST",
+   "13-across": "POULTICE",
+   "14-down": "STRATAGEMS",
+   "17-down": "STAREDAT",
+   "18-across": "EASE",
+   "19-down": "SINGLET",
+   "20-across": "WALLSTREET",
+   "21-down": "ENTRAIN",
+   "22-across": "LONGBOAT",
+   "23-down": "BUNYA",
+   "24-across": "RATIO",
+   "25-down": "MINI",
+   "26-across": "SILENCE",
+   "27-across": "INDIANA",
+   "28-across": "TRANSMITTING"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "OUTLAWS",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SCHOOLWALL",
+    "sure": 77,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CHARACTERLESS",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "INTERNATIONAL",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +87,12 @@
      }
     ]
    },
-   "solution": "POSTAGESTAMP"
+   "solution": "POSTAGESTAMP",
+   "annotationWithheld": {
+    "why": "Clue as held: 'MP toasts page for sticking to the letter'. 'MP toasts page' is an exact anagram fodder and 'for sticking to the letter' is the whole definition, so no word is left to signal the anagram; a word may have been lost or misread, and there is no scan to check.",
+    "clue": "MP toasts page for sticking to the letter",
+    "answer": "POSTAGESTAMP"
+   }
   },
   {
    "number": 2,
@@ -49,6 +105,31 @@
    "clue": {
     "text": "Sends away the opposite of marriage relations?",
     "enumeration": "7"
+   },
+   "solution": "OUTLAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sends away",
+      "at": 0,
+      "meaning": "to banish people, putting them beyond society's protection"
+     },
+     {
+      "text": "the opposite of marriage relations?",
+      "at": 11,
+      "meaning": "relations by marriage are in-laws, so swap 'in' for its opposite"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone banishes the reverse of their relatives by marriage.",
+     "walkthrough": "The question mark warns that the second half is a joke: nobody really calls blood relations by this name.",
+     "definitionFit": "Banishing someone puts them beyond legal protection, and in-laws turned to their opposite give the same word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
    }
   },
   {
@@ -63,7 +144,36 @@
     "text": "Unquiet prelate, by the look of it, is a prattler",
     "enumeration": "8"
    },
-   "solution": "TELLTALE"
+   "solution": "TELLTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prattler",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TELL TALE",
+     "parts": [
+      {
+       "words": "Unquiet prelate, by the look of it",
+       "at": 0,
+       "note": "'quiet' is P in music, so an unquiet 'prelate' has lost its P and looks like 'relate', which means to recount a story"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restless bishop appears to be a chatterbox.",
+     "walkthrough": "'Unquiet' looks like a description of a fidgety bishop, but it strips the musical P (piano) from 'prelate'; what remains is then taken as a phrase.",
+     "definitionFit": "Someone who prattles gives away other people's secrets, as a sneak or gossip does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unquiet"
+    }
+   }
   },
   {
    "number": 4,
@@ -77,7 +187,54 @@
     "text": "Artist back in Mayo guesthouse",
     "enumeration": "4"
    },
-   "solution": "GOYA"
+   "solution": "GOYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 7,
+       "note": "back says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "in says the letters sit inside the words that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mayo guesthouse",
+         "at": 15,
+         "gives": "AYOG",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter has returned to lodgings in the west of Ireland.",
+     "walkthrough": "Mayo is a county in the west of Ireland, and here it only lends its letters.",
+     "definitionFit": "Francisco de Goya was a Spanish painter, so 'Artist' describes him by profession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,6 +253,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCHOOLWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notices area for students",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notices area for students",
+       "at": 0,
+       "note": "take 'Notices' as a noun, the things pinned up for pupils to read, and think of the surface they are pinned on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots a zone set aside for students.",
+     "walkthrough": "'Notices' looks like a verb, 'spots'; it is a plural noun, the announcements themselves.",
+     "definitionFit": "Announcements for pupils are pinned up on such a surface in the corridor or classroom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notices"
+    }
    }
   },
   {
@@ -110,7 +295,40 @@
     "text": "A range of sound sense",
     "enumeration": "5"
    },
-   "solution": "AURAL"
+   "solution": "AURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of sound sense",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "range",
+       "at": 2,
+       "gives": "URAL",
+       "note": "the Urals are a mountain range in Russia, here in the singular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody shows a variety of good judgment.",
+     "walkthrough": "'sound sense' suggests good judgment; here it is the sense that deals with sound, hearing.",
+     "definitionFit": "The word describes anything relating to hearing, the sense that detects sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 7,
@@ -123,6 +341,50 @@
    "clue": {
     "text": "Make available for a difficult dive",
     "enumeration": "7"
+   },
+   "solution": "PROVIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make available",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 15,
+       "gives": "PRO",
+       "note": "pro means in favour of, or for"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a difficult",
+         "at": 19,
+         "note": "something difficult is awkward and hard to manage, so the letters here are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dive",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked to be free for a tricky plunge.",
+     "definitionFit": "To supply something is to make it available to those who need it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difficult"
+    }
    }
   },
   {
@@ -136,6 +398,31 @@
    "clue": {
     "text": "Dull person missing from 10 across, perhaps",
     "enumeration": "13"
+   },
+   "solution": "CHARACTERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0,
+      "meaning": "lacking any interesting quality"
+     },
+     {
+      "text": "person missing from 10 across, perhaps",
+      "at": 5,
+      "meaning": "the answer at 10 across is a stage work, and one with no person in it would have no roles"
+     }
+    ],
+    "explanation": {
+     "surface": "A boring individual has failed to turn up at 10 across.",
+     "walkthrough": "'Dull person' reads as one phrase, but the break comes after 'Dull'; the people in a drama are its characters.",
+     "definitionFit": "Something bland has no distinctive quality, and a drama lacking its people would be without any roles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "person"
+    }
    }
   },
   {
@@ -149,6 +436,35 @@
    "clue": {
     "text": "Chap with a cap",
     "enumeration": "13"
+   },
+   "solution": "INTERNATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chap with a cap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chap with a cap",
+       "at": 0,
+       "note": "in British sport a cap is awarded to a player for each appearance for their country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow is wearing something on his head.",
+     "walkthrough": "The cap is not ordinary headgear: British sports players are said to win a cap each time they play for their country.",
+     "definitionFit": "A player who has represented their country in sport has been awarded a cap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cap"
+    }
    }
   },
   {
@@ -169,7 +485,35 @@
      }
     ]
    },
-   "solution": "HITPLAY"
+   "solution": "HITPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A smash at one stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A smash at one stage",
+       "at": 0,
+       "note": "a smash is a great success, and the stage is the one in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was a collision at some point.",
+     "walkthrough": "'at one stage' sounds like 'at some time'; take the stage as a theatre's, and the smash as a box-office success.",
+     "definitionFit": "A theatrical success is called a smash, and it runs on a stage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +528,46 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "HARPOON"
+   "solution": "HARPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the hunting weapon",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An instrument",
+       "at": 0,
+       "gives": "HARP",
+       "note": "a harp is a stringed musical instrument"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "O looks like a zero, the figure for nothing"
+      },
+      {
+       "words": "on",
+       "at": 26,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical instrument cannot compare with the weapon used for hunting.",
+     "walkthrough": "'has nothing on' is an idiom for 'cannot compare with'; here 'nothing' and 'on' are separate pieces.",
+     "definitionFit": "It is a barbed spear thrown or fired at whales and large fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +581,45 @@
     "text": "Expose to ridicule, like Astor perhaps",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expose to ridicule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "like",
+       "at": 20,
+       "note": "like offers something resembling the answer, so the letters are similar but not in the same order"
+      },
+      {
+       "text": "perhaps",
+       "at": 31,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Astor",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is to be mocked in the way one of the Astors was.",
+     "walkthrough": "The Astors are a wealthy Anglo-American family; here the name only lends its letters.",
+     "definitionFit": "To mock someone severely, as at a celebrity dinner in their honour, is to subject them to ridicule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +633,35 @@
     "text": "Something hot for drawing",
     "enumeration": "8"
    },
-   "solution": "POULTICE"
+   "solution": "POULTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something hot for drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something hot for drawing",
+       "at": 0,
+       "note": "drawing here is medical: pulling infection or inflammation out of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has a heated tool for sketching.",
+     "walkthrough": "'drawing' points to pencils and paper; a warm dressing was said to draw the poison from a wound.",
+     "definitionFit": "It is a soft, warm dressing laid on the skin to draw out infection."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +675,40 @@
     "text": "Gas matters in providing artifices",
     "enumeration": "10"
    },
-   "solution": "STRATAGEMS"
+   "solution": "STRATAGEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artifices",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in providing",
+       "at": 12,
+       "note": "the words before this supply the material from which something else is made, so their letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gas matters",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Questions about the gas supply are raised by those who supply cunning tricks.",
+     "walkthrough": "'in providing' is a loose signal: the opening words are raw material for the tricks.",
+     "definitionFit": "Artifices are cunning tricks or schemes meant to outwit an opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matters"
+    }
+   }
   },
   {
    "number": 15,
@@ -237,8 +719,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Set down at finding a place in Ireland",
+    "text": "Set clown at finding a place in Ireland",
     "enumeration": "10"
+   },
+   "solution": "CASTLETOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place in Ireland",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "finding",
+       "at": 13,
+       "note": "the letters are on their way to discovering something new, so they are reordered to arrive at it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set clown at",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus entertainer is given the job of locating somewhere in Ireland.",
+     "walkthrough": "The wordplay needs 'clown', which the scanned text shows as 'down'. 'finding' is a loose signal: the letters go looking for a new arrangement.",
+     "definitionFit": "Several Irish towns and villages bear this name, including one in County Laois."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finding"
+    }
    }
   },
   {
@@ -252,6 +768,48 @@
    "clue": {
     "text": "Bird, as before, would be behind",
     "enumeration": "4"
+   },
+   "solution": "TERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "before, would be",
+       "at": 9,
+       "note": "this is a condition: put the extra piece in front and the longer word results, so take it off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "behind",
+       "at": 26,
+       "gives": "STERN",
+       "note": "the stern is the rear end, of a ship or a person"
+      },
+      {
+       "words": "as",
+       "at": 6,
+       "gives": "S",
+       "note": "read this as 'a S', a single letter S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird would be at the back, just as it was earlier.",
+     "walkthrough": "The clue says what the bird would become with a letter added in front, so work back from the longer word.",
+     "definitionFit": "It is a seabird related to the gulls, with a forked tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {
@@ -272,7 +830,56 @@
      }
     ]
    },
-   "solution": "STAREDAT"
+   "solution": "STAREDAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kept an eye on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sat",
+       "at": 33
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "diverse",
+         "at": 15,
+         "note": "diverse means varied, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trade",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone monitored varied commerce and lounged around.",
+     "walkthrough": "'sat about' reads as idling, but 'about' is an instruction to the word before it.",
+     "definitionFit": "To keep one's eye fixed on something is to look at it steadily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -286,7 +893,40 @@
     "text": "Comfort, as one would expect in the guinea seats",
     "enumeration": "4"
    },
-   "solution": "EASE"
+   "solution": "EASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "as one would expect in",
+       "at": 9,
+       "note": "it tells you where the thing is to be found: inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the guinea seats",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most expensive places in the theatre are naturally comfortable.",
+     "walkthrough": "A guinea was an old British sum of 21 shillings, so guinea seats would be costly ones.",
+     "definitionFit": "Both words describe a relaxed state free from hardship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guinea"
+    }
+   }
   },
   {
    "number": 19,
@@ -300,7 +940,42 @@
     "text": "Just one letter on your back?",
     "enumeration": "7"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on your back?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Just one",
+       "at": 0,
+       "gives": "SINGLE",
+       "note": "single means only one"
+      },
+      {
+       "words": "letter",
+       "at": 9,
+       "gives": "T",
+       "note": "T is simply one of the letters of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a solitary character printed across their shoulders.",
+     "walkthrough": "'on your back' suggests where the letter is; it really says where the garment is worn. The British word means a sleeveless vest.",
+     "definitionFit": "It is a sleeveless vest, and clothes you are wearing are said to be on your back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 20,
@@ -320,7 +995,60 @@
      }
     ]
    },
-   "solution": "WALLSTREET"
+   "solution": "WALLSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place for business, obviously",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disney",
+       "at": 20,
+       "gives": "WALT",
+       "note": "Walt Disney was the American film-maker"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 8,
+         "note": "involved can mean complicated or tangled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Piggott",
+         "at": 0,
+         "gives": "LESTER",
+         "note": "Lester Piggott was a champion English jockey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The jockey Lester Piggott may have invested in the Disney company.",
+     "walkthrough": "Both surnames stand for first names; Lester Piggott was a famous English jockey.",
+     "definitionFit": "It is the New York street that is home to the American financial industry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 21,
@@ -334,7 +1062,58 @@
     "text": "Depart around ten, before the downpour",
     "enumeration": "7"
    },
-   "solution": "ENTRAIN"
+   "solution": "ENTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 19,
+       "note": "before says this piece comes ahead of the next one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 7,
+         "note": "around suggests turning about, so the letters move to new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "the downpour",
+       "at": 26,
+       "gives": "RAIN",
+       "note": "a downpour is a heavy fall of rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leave at about ten o'clock to avoid getting wet.",
+     "walkthrough": "'around ten' sounds like a time of day, but the number only supplies letters.",
+     "definitionFit": "To board a railway carriage is one way to set off on a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 22,
@@ -354,7 +1133,35 @@
      }
     ]
    },
-   "solution": "LONGBOAT"
+   "solution": "LONGBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Receptacle for smashed tar, according to shanty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Receptacle for smashed tar, according to shanty",
+       "at": 0,
+       "note": "a tar is a seaman and smashed means drunk: recall what the sea song suggests doing with him early in the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea song mentions a container for broken-up pitch.",
+     "walkthrough": "The shanty is 'What shall we do with the drunken sailor?'; one verse says where to put him till he's sober.",
+     "definitionFit": "The song proposes putting the drunken sailor in this small craft until he is sober."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tar"
+    }
+   }
   },
   {
    "number": 23,
@@ -368,7 +1175,40 @@
     "text": "Maybe buy an Australian tree",
     "enumeration": "5"
    },
-   "solution": "BUNYA"
+   "solution": "BUNYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Australian tree",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Maybe",
+       "at": 0,
+       "note": "maybe suggests another possibility, so the letters could be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "buy an",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is thinking of purchasing a tree from Australia.",
+     "walkthrough": "'an Australian tree' reads as one phrase, but 'an' belongs with 'buy'.",
+     "definitionFit": "It is a tall Queensland conifer with large edible seeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maybe"
+    }
+   }
   },
   {
    "number": 24,
@@ -382,7 +1222,41 @@
     "text": "Peroration without relatively speaking",
     "enumeration": "5"
    },
-   "solution": "RATIO"
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relatively speaking",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 11,
+       "note": "without here means lacking its outside, so the letters at the edges are discarded"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peroration",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a closing speech with no comparisons made.",
+     "walkthrough": "'relatively speaking' looks like an aside; it is the definition, about how one quantity stands to another.",
+     "definitionFit": "It expresses one quantity in relation to another, as in three to one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
+   }
   },
   {
    "number": 25,
@@ -396,7 +1270,48 @@
     "text": "Mother leaves the smallest car",
     "enumeration": "4"
    },
-   "solution": "MINI"
+   "solution": "MINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "car",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 7,
+       "note": "leaves means goes away, so one piece is taken out of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the smallest",
+       "at": 14,
+       "gives": "MINIMUM",
+       "note": "the minimum is the least possible amount"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MUM",
+       "note": "mum is the British informal word for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent gets out of the tiniest vehicle.",
+     "walkthrough": "'the smallest car' reads as one phrase, and rather gives the game away: this one is a famously small British make.",
+     "definitionFit": "It is a famous small British motor vehicle, launched in 1959."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 26,
@@ -410,7 +1325,58 @@
     "text": "He's French in the new scene — and quiet",
     "enumeration": "7"
    },
-   "solution": "SILENCE"
+   "solution": "SILENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quiet",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 12,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 19,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scene",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "He's French",
+       "at": 0,
+       "gives": "IL",
+       "note": "il is the French word for he"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman arrives in unfamiliar surroundings and says little.",
+     "walkthrough": "'He's French' reads as a nationality; it asks for the French word for 'he'.",
+     "definitionFit": "As a noun, quiet is the absence of any noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 27,
@@ -421,10 +1387,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Easterner with a following in the U-. S.",
+    "text": "Easterner with a following in the U.S.",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the U.S.",
+      "at": 27,
+      "note": "it names no category, only where the place is: one of the American states"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 17,
+       "note": "following says the next piece comes after this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Easterner",
+       "at": 0,
+       "gives": "INDIAN",
+       "note": "someone from India comes from the East"
+      },
+      {
+       "words": "a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the East has attracted admirers in America.",
+     "walkthrough": "'a following' reads as a band of supporters, but 'following' only gives the order of the pieces.",
+     "definitionFit": "It is a state in the American Midwest, so it is found in that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 28,
@@ -439,7 +1445,35 @@
     "enumeration": "12",
     "countFrom": "grid"
    },
-   "solution": "TRANSMITTING"
+   "solution": "TRANSMITTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being a medium term",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being a medium term",
+       "at": 0,
+       "note": "a medium passes messages on, so look for the term that describes doing that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a period of neither long nor short duration.",
+     "walkthrough": "'medium term' looks like a length of time; split it, so that the medium is a channel for messages and 'term' just means a word.",
+     "definitionFit": "Something that acts as a medium passes signals or messages from one place to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
+   }
   }
  ]
 }

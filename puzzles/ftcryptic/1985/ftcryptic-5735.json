@@ -15,8 +15,68 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
+  "printed": {
+   "1-across": "LIMOUSINE",
+   "1-down": "LUNCH",
+   "3-down": "UPHOLSTERY",
+   "4-down": "INCUBUS",
+   "5-down": "ENFORCE",
+   "6-across": "MIMIC",
+   "8-down": "CHAMELEON",
+   "9-across": "NYMPH",
+   "10-across": "CAFETERIA",
+   "11-across": "HANDLEBARS",
+   "12-across": "SHOE",
+   "14-across": "GLOTTIS",
+   "15-across": "ENNOBLE",
+   "17-across": "ASSURED",
+   "27-across": "NITRE"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "MOTH",
+    "sure": 93,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MARCH",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "GUARDSMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TALLYHO",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TENSE",
+    "sure": 93,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "LINE",
+    "sure": 88,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "APRON",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +90,60 @@
     "text": "Car the Finns put back in stock",
     "enumeration": "9"
    },
-   "solution": "LIMOUSINE"
+   "solution": "LIMOUSINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stock",
+       "at": 26,
+       "gives": "LINE",
+       "note": "a line is a range of goods that a shop keeps"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 14,
+         "note": "put back means turned round, so what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Finns",
+         "at": 4,
+         "gives": "SUOMI",
+         "note": "Suomi is the Finnish name for Finland, and also for its people's language"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Finnish dealers return a popular vehicle to their showroom.",
+     "walkthrough": "'Put back in stock' reads as one act of restocking, but it splits: 'put back' turns a piece round and 'in stock' says where it goes.",
+     "definitionFit": "It is a long, luxurious saloon, often driven by a chauffeur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +157,35 @@
     "text": "Tiller's course set at one, roughly?",
     "enumeration": "5"
    },
-   "solution": "LUNCH"
+   "solution": "LUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tiller's course set at one, roughly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tiller's course set at one, roughly?",
+       "at": 0,
+       "note": "a tiller can be someone who tills the soil, a course can be food, and one can be a time of day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helmsman steers a boat in approximately one direction.",
+     "walkthrough": "The boat is a decoy: a tiller of the soil is a ploughman, and a ploughman's is a British pub meal of bread, cheese and pickle.",
+     "definitionFit": "It is the midday meal, served at about one o'clock, and the ploughman has a pub version named after him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tiller's"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +198,40 @@
    "clue": {
     "text": "Some mount erupting can be earth-shaking",
     "enumeration": "9"
+   },
+   "solution": "MOMENTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "earth-shaking",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "erupting",
+       "at": 11,
+       "note": "erupting means bursting out violently, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some mount",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain volcanoes set off tremors in the ground when they blow.",
+     "walkthrough": "The volcano makes 'earth-shaking' sound literal, but it is meant figuratively.",
+     "definitionFit": "Both describe an event of huge importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth-shaking"
+    }
    }
   },
   {
@@ -71,7 +246,35 @@
     "text": "Work to make spring more comfortable?",
     "enumeration": "10"
    },
-   "solution": "UPHOLSTERY"
+   "solution": "UPHOLSTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work to make spring more comfortable?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work to make spring more comfortable?",
+       "at": 0,
+       "note": "the spring is a metal coil in a seat, which needs padding and covering before anyone sits on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does jobs around the house so that the season after winter will be pleasant.",
+     "walkthrough": "'Spring' looks like the season, but it is the coil inside an armchair.",
+     "definitionFit": "This is the craft of padding and covering sprung furniture so that it is soft to sit on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +288,57 @@
     "text": "At home, copper business starts to be a nightmare",
     "enumeration": "7"
    },
-   "solution": "INCUBUS"
+   "solution": "INCUBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nightmare",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "copper",
+       "at": 9,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 25,
+         "note": "starts are the opening letters, here the first three of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "business",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal trade run from the house is turning into a disaster.",
+     "walkthrough": "'Starts' looks like a verb, but it is a plural noun, which allows more than one opening letter to be taken.",
+     "definitionFit": "It originally meant a demon that lay on sleepers and gave them bad dreams, and so came to mean the bad dream itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +352,41 @@
     "text": "Quarters police to ensure obedience",
     "enumeration": "7"
    },
-   "solution": "ENFORCE"
+   "solution": "ENFORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to ensure obedience",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quarters",
+       "at": 0,
+       "gives": "EN",
+       "note": "quarters are points of the compass, here east and north"
+      },
+      {
+       "words": "police",
+       "at": 9,
+       "gives": "FORCE",
+       "note": "the police are often called the force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers are given lodgings so that people will behave.",
+     "walkthrough": "'Quarters' looks like a verb, meaning lodges, but it is a plural noun for two compass points.",
+     "definitionFit": "To do this to a law or rule is to compel people to comply with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quarters"
+    }
+   }
   },
   {
    "number": 6,
@@ -110,10 +397,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Operatic -heroine starts calling like a parrot",
+    "text": "Operatic heroine starts calling like a parrot",
     "enumeration": "5"
    },
-   "solution": "MIMIC"
+   "solution": "MIMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a parrot",
+      "at": 32,
+      "note": "a parrot copies what it hears, so this describes someone or something that imitates"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Operatic heroine",
+       "at": 0,
+       "gives": "MIMI",
+       "note": "Mimi is the seamstress heroine of Puccini's opera La bohème"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 17,
+         "note": "starts points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "calling",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soprano on stage suddenly begins squawking like a tropical bird.",
+     "definitionFit": "Parrots are famous for imitating voices, so to be like one is to be a copycat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,6 +458,35 @@
    "clue": {
     "text": "Light aircraft dazzled into destruction",
     "enumeration": "4"
+   },
+   "solution": "MOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light aircraft dazzled into destruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light aircraft dazzled into destruction",
+       "at": 0,
+       "note": "'light' can be a lamp or flame, and a small flier drawn to it is dazzled and burned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small plane crashes after its pilot is blinded by glare.",
+     "walkthrough": "Two readings share the answer: the de Havilland light aeroplanes such as the Tiger, and the winged insect that flies into a flame.",
+     "definitionFit": "This insect is proverbially drawn to a flame, and a famous family of small British biplanes carries its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -139,6 +500,30 @@
    "clue": {
     "text": "Military music of the border",
     "enumeration": "5"
+   },
+   "solution": "MARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military music",
+      "at": 0,
+      "meaning": "a piece with a steady beat, played for soldiers on the move"
+     },
+     {
+      "text": "the border",
+      "at": 18,
+      "meaning": "an old word for frontier country, as in the Welsh borderlands"
+     }
+    ],
+    "explanation": {
+     "surface": "Regimental bands play tunes from the frontier country between England and Scotland.",
+     "walkthrough": "The second sense is usually met in the plural, for the land along the border between England and Wales.",
+     "definitionFit": "Soldiers step in time to the first, and the second is a historical term for a frontier district."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
    }
   },
   {
@@ -153,7 +538,39 @@
     "text": "Changeable person has clean home rebuilt",
     "enumeration": "9"
    },
-   "solution": "CHAMELEON"
+   "solution": "CHAMELEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changeable person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rebuilt",
+       "at": 33,
+       "note": "rebuilt means put together again in a new way, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clean home",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fickle householder has a spotless house put up again.",
+     "definitionFit": "The lizard is known for altering its colour, so the word is used for someone who keeps changing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rebuilt"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +584,43 @@
     "text": "Tomato-or Big Apple, at any rate?",
     "enumeration": "5"
    },
-   "solution": "NYMPH"
+   "solution": "NYMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tomato",
+      "at": 0,
+      "note": "dated American slang for an attractive young woman"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Big Apple",
+       "at": 10,
+       "gives": "NY",
+       "note": "the Big Apple is a nickname for New York, abbreviated NY"
+      },
+      {
+       "words": "at any rate",
+       "at": 21,
+       "gives": "MPH",
+       "note": "miles per hour is a rate of speed, whatever the figure in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at a greengrocer's will settle for either a tomato or a large apple.",
+     "walkthrough": "The fruit stall is a front: one fruit is American slang for a girl, the other an American city, and 'at any rate' is about speed.",
+     "definitionFit": "Both are words for a beautiful young woman, one from old American slang and one from Greek myth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tomato"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +634,41 @@
     "text": "Where to get tea, if race is off?",
     "enumeration": "9"
    },
-   "solution": "CAFETERIA"
+   "solution": "CAFETERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to get tea, if race is off?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 29,
+       "note": "off can mean not in its proper state, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea, if race",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Racegoers look for a warm drink when the meeting has been cancelled.",
+     "walkthrough": "The whole clue describes the place, while its later words also supply the letters. 'Off' looks like 'cancelled'.",
+     "definitionFit": "It is a self-service restaurant, an obvious refuge for a cuppa when there is no sport to watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +682,41 @@
     "text": "Moustaches needed to manage pubs?",
     "enumeration": "10"
    },
-   "solution": "HANDLEBARS"
+   "solution": "HANDLEBARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moustaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to manage",
+       "at": 18,
+       "gives": "HANDLE",
+       "note": "to handle something is to deal with it or run it"
+      },
+      {
+       "words": "pubs",
+       "at": 28,
+       "gives": "BARS",
+       "note": "bars are places that serve drinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Landlords, it seems, must grow facial hair before they can run a public house.",
+     "definitionFit": "These are the long, thick kind whose curved ends resemble the steering part of a bicycle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "manage"
+    }
+   }
   },
   {
    "number": 12,
@@ -209,7 +730,30 @@
     "text": "Fit plate for Oxford, perhaps",
     "enumeration": "4"
    },
-   "solution": "SHOE"
+   "solution": "SHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit plate for",
+      "at": 0,
+      "meaning": "a farrier fits a metal plate to a horse's hoof; a racehorse's light one is actually called a plate"
+     },
+     {
+      "text": "Oxford, perhaps",
+      "at": 14,
+      "meaning": "an Oxford is a style of laced footwear, and 'perhaps' marks it as an example"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wants a suitable piece of crockery for a university city.",
+     "walkthrough": "'Fit' looks like an adjective and 'Oxford' like the city; 'fit' is a verb, and the capital letter belongs to footwear.",
+     "definitionFit": "A blacksmith does the first to a horse, and the second is a laced item worn on the foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oxford"
+    }
+   }
   },
   {
    "number": 13,
@@ -222,6 +766,36 @@
    "clue": {
     "text": "In an inferior position, like Port Talbot",
     "enumeration": "10"
+   },
+   "solution": "UNDERNEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an inferior position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UNDER NEATH",
+     "parts": [
+      {
+       "words": "like Port Talbot",
+       "at": 25,
+       "note": "Port Talbot is a steel town in south Wales, just south of another town, so on a map it sits below it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Welsh industrial town is said to be worse off than others.",
+     "walkthrough": "The clue sounds rude about Port Talbot, but it is only geography: find the Welsh town just above it on the map and split the answer in two.",
+     "definitionFit": "Inferior literally means lower, so something in that position is below something else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inferior"
+    }
    }
   },
   {
@@ -236,7 +810,39 @@
     "text": "Slit got opened in entrance to windpipe",
     "enumeration": "7"
    },
-   "solution": "GLOTTIS"
+   "solution": "GLOTTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance to windpipe",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "opened",
+       "at": 9,
+       "note": "opened suggests something undone and pulled apart, so the letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slit got",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon makes a cut at the top of a patient's airway.",
+     "definitionFit": "It is the opening between the vocal cords, through which air passes from the throat to the trachea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opened"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,6 +855,35 @@
    "clue": {
     "text": "Alice's intended put in the box?",
     "enumeration": "9"
+   },
+   "solution": "GUARDSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice's intended put in the box?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice's intended put in the box?",
+       "at": 0,
+       "note": "Alice is the nanny in A. A. Milne's poem Buckingham Palace, her intended is her fiancé, and the box is the sentry's shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alice meant to place something inside a carton.",
+     "walkthrough": "In Milne's children's poem Christopher Robin goes to Buckingham Palace with Alice, who is marrying a soldier there. 'Intended' is a noun, fiancé, and the box is a sentry box.",
+     "definitionFit": "He is the soldier Alice is to marry, and he stands on duty in a sentry box outside the palace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "intended"
+    }
    }
   },
   {
@@ -263,7 +898,58 @@
     "text": "Honour England's openers before August",
     "enumeration": "7"
    },
-   "solution": "ENNOBLE"
+   "solution": "ENNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 25,
+       "note": "before puts one piece in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 17,
+         "note": "openers are the letters that come at the beginning, here more than one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England's",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "August",
+       "at": 32,
+       "gives": "NOBLE",
+       "note": "august, as an adjective, means majestic or dignified"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first two batsmen of the national cricket team deserve praise ahead of late summer.",
+     "walkthrough": "In cricket the openers are the two batsmen who go in first, which is a fair hint to take two letters. 'August' is not the month.",
+     "definitionFit": "To honour someone in this way is to raise them to the peerage or make them more dignified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "August"
+    }
+   }
   },
   {
    "number": 16,
@@ -276,6 +962,59 @@
    "clue": {
     "text": "Twice, Head Office cut price see!",
     "enumeration": "9"
+   },
+   "solution": "BISHOPRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "see",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Twice",
+       "at": 0,
+       "gives": "BIS",
+       "note": "bis is Latin for twice, used in music to ask for a repeat"
+      },
+      {
+       "words": "Head Office",
+       "at": 7,
+       "gives": "HO"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 19,
+         "note": "cut means shortened, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "price",
+         "at": 23
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look, the company's management has reduced what it charges on two occasions!",
+     "walkthrough": "'See!' looks like a cry of 'look!', but it is a noun, the area of a churchman.",
+     "definitionFit": "A see is the diocese or office of a senior churchman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -290,7 +1029,30 @@
     "text": "Guaranteed life of an underwriter",
     "enumeration": "7"
    },
-   "solution": "ASSURED"
+   "solution": "ASSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guaranteed",
+      "at": 0,
+      "meaning": "made certain or promised"
+     },
+     {
+      "text": "life of an underwriter",
+      "at": 11,
+      "meaning": "in insurance, a 'life' is a person covered by a policy, and an underwriter accepts the risk"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who works in insurance is promised a long and secure existence.",
+     "walkthrough": "Insurers call the person whose life is covered 'the life', so 'life' here is a customer and not an existence.",
+     "definitionFit": "Something certain is this, and so in insurance language is the person covered by a life policy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "life"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,6 +1065,40 @@
    "clue": {
     "text": "Way of talking about citadel",
     "enumeration": "7"
+   },
+   "solution": "DIALECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way of talking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "citadel",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a particular style when discussing a fortress.",
+     "walkthrough": "'Talking about' reads as one phrase, but the definition stops at 'talking' and 'about' goes to work on the fortress.",
+     "definitionFit": "It is a form of speech peculiar to a region or group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -316,6 +1112,40 @@
    "clue": {
     "text": "Crime of corrupt senator?",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrupt",
+       "at": 9,
+       "note": "corrupt means spoiled or debased, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senator",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked American politician has broken the law.",
+     "walkthrough": "The whole clue also hints at the answer, as a corrupt senator might well be guilty of betraying the country.",
+     "definitionFit": "Betraying one's country is among the gravest offences in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corrupt"
+    }
    }
   },
   {
@@ -335,6 +1165,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TALLYHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call in the field to see",
+      "at": 0,
+      "meaning": "a huntsman's shout on sighting the fox, telling the rest of the field where it is"
+     },
+     {
+      "text": "the coach",
+      "at": 25,
+      "meaning": "a fast horse-drawn stagecoach of former times was known by this name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to drop by the sports ground and speak to the trainer.",
+     "walkthrough": "It sounds like a visit to a sports trainer, but the field is a fox hunt, the call is a shout and the coach is drawn by horses.",
+     "definitionFit": "Huntsmen shout it when the fox breaks cover, and it was also a name for a four-horse stagecoach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coach"
+    }
    }
   },
   {
@@ -348,6 +1202,45 @@
    "clue": {
     "text": "Dutch pottery left out that's handy!",
     "enumeration": "4"
+   },
+   "solution": "DEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's handy",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out says that something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dutch pottery",
+       "at": 0,
+       "gives": "DELFT",
+       "note": "Delft is blue and white glazed earthenware from the Dutch city of that name"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is pleased to find some Dutch crockery lying around.",
+     "walkthrough": "'Left out' reads as one phrase, meaning not put away, but 'left' is the thing that goes 'out'. 'Handy' here means good with the hands.",
+     "definitionFit": "Someone handy is skilful and nimble with their fingers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -361,6 +1254,47 @@
    "clue": {
     "text": "View of champion in this paper",
     "enumeration": "5"
+   },
+   "solution": "FACET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "View",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this paper",
+       "at": 20,
+       "gives": "FT",
+       "note": "the clue appeared in the Financial Times, known as the FT"
+      },
+      {
+       "words": "champion",
+       "at": 8,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspaper prints the opinion of a title-holder.",
+     "definitionFit": "A particular aspect of a subject is one side from which to look at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
    }
   },
   {
@@ -380,6 +1314,37 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FALLINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarrelling over",
+      "at": 0,
+      "note": "'over' only introduces the subject of the argument"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FALL IN GOUT",
+     "parts": [
+      {
+       "words": "lower incidence of big-toe trouble",
+       "at": 17,
+       "note": "a lower incidence is a drop in the number of cases, and the painful swelling that typically attacks the big toe is the complaint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doctors argue about figures showing that fewer people have sore feet.",
+     "walkthrough": "The clue describes a health statistic in three words; move the spaces and those words become the everyday phrase for having a row.",
+     "definitionFit": "People who quarrel stop being friends, which is what this phrasal verb describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
    }
   },
   {
@@ -393,6 +1358,31 @@
    "clue": {
     "text": "Rigid flex?",
     "enumeration": "5"
+   },
+   "solution": "TENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rigid",
+      "at": 0,
+      "meaning": "stretched tight or stiff"
+     },
+     {
+      "text": "flex?",
+      "at": 6,
+      "meaning": "to flex a muscle is to tighten it"
+     }
+    ],
+    "explanation": {
+     "surface": "An electrical cable is oddly stiff.",
+     "walkthrough": "In Britain a flex is an electrical cord, and 'flex' suggests bending, so the clue looks like a contradiction. Here it is a verb, what you do to a muscle.",
+     "definitionFit": "A stiff thing is this, and to flex a muscle is to make it so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flex"
+    }
    }
   },
   {
@@ -406,6 +1396,30 @@
    "clue": {
     "text": "Policy file",
     "enumeration": "4"
+   },
+   "solution": "LINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Policy",
+      "at": 0,
+      "meaning": "a course of action or an official position, as in the one a party takes"
+     },
+     {
+      "text": "file",
+      "at": 7,
+      "meaning": "a row of people or things one behind another"
+     }
+    ],
+    "explanation": {
+     "surface": "A folder holds the documents of an insurance scheme.",
+     "walkthrough": "The two words read together as office stationery; taken apart, 'file' is a row, as in single file.",
+     "definitionFit": "A party's official stance is one sense, and a row of people standing one behind another is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "file"
+    }
    }
   },
   {
@@ -419,6 +1433,53 @@
    "clue": {
     "text": "Plant Bennett's card on eastern lines",
     "enumeration": "9"
+   },
+   "solution": "MACHINERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bennett's card",
+       "at": 6,
+       "gives": "MACHIN",
+       "note": "Arnold Bennett's comic novel The Card is about Denry Machin, a 'card' being an amusing character"
+      },
+      {
+       "words": "eastern",
+       "at": 24,
+       "gives": "E"
+      },
+      {
+       "words": "lines",
+       "at": 32,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway, which runs on lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bennett's greetings card is to be placed on some railway in the east.",
+     "walkthrough": "'Plant' looks like an instruction to place something, but it is a noun. The Card is a 1911 novel set in the Staffordshire Potteries.",
+     "definitionFit": "Plant is the industrial equipment used in a factory or on a building site."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
    }
   },
   {
@@ -430,8 +1491,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Part of stage employed for \"HMS Pinafore \"?",
+    "text": "Part of stage employed for \"HMS Pinafore\"?",
     "enumeration": "5"
+   },
+   "solution": "APRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of stage employed for \"HMS Pinafore\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of stage employed for \"HMS Pinafore\"",
+       "at": 0,
+       "note": "the opera's title ends in a garment that covers the front of a dress, and one area of a stage shares its name with such a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre company is putting on a Gilbert and Sullivan operetta.",
+     "walkthrough": "HMS Pinafore is a comic opera of 1878 by Gilbert and Sullivan. Think of the title as clothing: the stage area is the strip in front of the curtain.",
+     "definitionFit": "This is the strip of stage projecting in front of the curtain, and also a protective garment much like a pinafore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pinafore"
+    }
    }
   },
   {
@@ -443,10 +1533,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Larva about? Try this chemical-",
+    "text": "Larva about? Try this chemical",
     "enumeration": "5"
    },
-   "solution": "NITRE"
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try this chemical",
+      "at": 13,
+      "note": "'Try this' simply points the solver to the substance"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Larva",
+       "at": 0,
+       "gives": "NIT",
+       "note": "a nit is the egg or young form of a louse"
+      },
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means concerning, or about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener with grubs on the plants is advised to use a pesticide.",
+     "definitionFit": "It is another name for saltpetre, potassium nitrate, used in gunpowder and fertiliser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,6 +1583,41 @@
    "clue": {
     "text": "Oho! the cat is involved in canine trouble",
     "enumeration": "9"
+   },
+   "solution": "TOOTHACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "canine trouble",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 16,
+       "note": "involved can mean tangled or complicated, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oho! the cat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to find the cat has been fighting with the dog.",
+     "walkthrough": "'Canine' beside 'cat' suggests a dog, but a canine is also one of the pointed biters in the mouth.",
+     "definitionFit": "A canine is a pointed item in the mouth, and this is the pain it may give you."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "canine"
+    }
    }
   }
  ]
