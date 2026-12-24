@@ -34,6 +34,7 @@ import failed_inputs
 import fetch_puzzle
 import kept_fill
 import launch_checks
+import post_index
 import prereset_plan
 import puzzle_paths
 
@@ -339,6 +340,7 @@ class Choice(Case):
         with mock.patch.object(puzzle_paths, "find", lambda pid: said["path"]), \
              mock.patch.object(fetch_puzzle, "read_puzzle_file", lambda p: puzzle), \
              mock.patch.object(corroborate, "needs_posts", lambda pid: said["posts"]), \
+             mock.patch.object(post_index, "entries", lambda posts: {}), \
              mock.patch.object(annotate_check, "no_page_image", lambda p: said["no_image"]), \
              mock.patch.dict(os.environ, {"CT_MAIN_CHECKOUT": str(self.dir)}):
             return cb.home_only("times-1")
@@ -360,6 +362,31 @@ class Choice(Case):
             self.assertIn("kept at home", self.why(plain))
         with mock.patch.object(kept_fill, "current", lambda pid: "corrected since"):
             self.assertIsNone(self.why(plain))
+
+    def test_a_series_with_blog_posts_is_lent_when_the_read_index_names_none_of_the_puzzle(self):
+        def may(pid, entries, ids):
+            with mock.patch.object(post_index, "entries", lambda posts: entries), \
+                 mock.patch.object(corroborate, "_posts", {}), \
+                 mock.patch.object(corroborate, "_fifteensquared_index", lambda: ids):
+                return corroborate.may_have_post(pid)
+        read, ids = {"7": ["t", "l", "s"]}, {"independent-1": [7]}
+        self.assertFalse(may("independent-2", read, ids))
+        self.assertTrue(may("independent-1", read, ids))
+        self.assertTrue(may("independent-2", {}, ids))   # no manifest, or an empty one
+        self.assertTrue(may("independent-2", read, {}))
+        self.assertFalse(may("times-1", {}, {}))
+
+        def broken(posts):
+            raise ValueError("torn")
+        with mock.patch.object(post_index, "entries", broken):
+            self.assertTrue(corroborate.may_have_post("independent-2"))
+        with mock.patch.object(corroborate, "may_have_post", lambda pid: False):
+            self.assertIsNone(self.why({"entries": []}, posts=True))
+
+    def test_what_was_remembered_under_another_rule_is_asked_again(self):
+        until = time.time() + 999
+        (cb.root() / "home_only.json").write_text(json.dumps({"times-1": [until, "old"], "times-2": [until, "now", cb.RULE]}))
+        self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2")], [None, "now"])
 
     def test_a_page_image_is_a_certain_no_only_when_the_pages_were_asked(self):
         import downloads
@@ -497,6 +524,23 @@ class Sending(Case):
         self.assertIn(" hint:times-1,times-2 hint:times-4 times-5\n", said[0])
         self.assertIn(": 4 crossword puzzles", said[0])
         self.assertEqual([cb.lead_of(f"times-{n}") for n in (1, 2, 4, 5)], ["times-1", "times-1", "times-4", "times-5"])
+
+    def test_a_puzzle_with_no_blog_post_is_named_to_the_session_and_the_landing(self):
+        self.lend("batch-a", "independent-1", "independent-2")
+        said = []
+
+        def run(cmd, **_):
+            said.append(Path(cmd[-1]).read_text())
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        with mock.patch.dict(os.environ, {"CT_CLOUD_WORKER": "cloud_worker"}), \
+             mock.patch.object(corroborate, "may_have_post", lambda pid: pid == "independent-2"):
+            self.assertTrue(cb.send("batch-a", ["independent-1", "independent-2"], run))
+        self.assertIn("RUN opus medium no-post:independent-1 independent-1 independent-2\n", said[0])
+        jobs = cb.batches()["batch-a"]["jobs"]
+        for job in jobs:
+            cb.store(job, {"rc": b"0"})
+        self.assertEqual([(cb.root() / "in" / f"independent-{n}" / "nopost").read_text() for n in (1, 2)],
+                         ["independent-1\n", ""])
 
     def test_the_sessions_model_is_off_until_set_and_can_be_for_one_batch(self):
         def sent():

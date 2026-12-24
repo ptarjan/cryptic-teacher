@@ -147,9 +147,30 @@ out = io.StringIO()
 try:
     with redirect_stdout(out):
         rc = AC.main(["independent-7284"])
+
+
+    # Home lent it having found no post (corroborate.NO_POST_ENV): the check goes on to its first step.
+    class Went(Exception):
+        pass
+
+    def went(path):
+        raise Went
+
+    real_cut, AC.cut_run_on_clues = AC.cut_run_on_clues, went
+    gone = []
+    for named in ("independent-1,independent-7284", "independent-1"):
+        os.environ["CT_NO_BLOG_POST"] = named
+        try:
+            with redirect_stdout(io.StringIO()):
+                gone.append(AC.main(["independent-7284"]))
+        except Went:
+            gone.append("on")
 finally:
     AC.resolve_puzzle, downloads.away = real_resolve, real_away
+    os.environ.pop("CT_NO_BLOG_POST", None)
 check("annotate_check ends deferred (75), applying nothing", rc == downloads.DEFERRED_RC)
+check("one lent with no post is checked all the same, and no other is", gone == ["on", downloads.DEFERRED_RC])
+AC.cut_run_on_clues = real_cut
 check("with one line saying to stop now", out.getvalue().count("\n") == 1 and "STOP NOW" in out.getvalue())
 
 sys.exit(1 if fails else 0)

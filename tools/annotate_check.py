@@ -2522,9 +2522,10 @@ def check(argv):
     # A blog-series puzzle is cross-checked against the posts on the media share: with the share
     # away nothing is applied or saved (never a save that skips the cross-check), and the run ends
     # here, deferred (75), for the worker to retry (12-14: four sessions polled the share for up to
-    # 14 minutes and the puzzles were parked as failed).
+    # 14 minutes and the puzzles were parked as failed). One home lent out, having found it has no post, has
+    # nothing to be checked against (corroborate.lent_without_post).
     import corroborate
-    if corroborate.needs_posts(stem) and downloads.away():
+    if corroborate.needs_posts(stem) and not corroborate.lent_without_post(stem) and downloads.away():
         print(f"annotate_check {stem}: deferred, the blog cross-check needs the media share, which is away. "
               f"{downloads.STOP_NOW}.")
         return downloads.DEFERRED_RC

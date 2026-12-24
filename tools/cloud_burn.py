@@ -302,8 +302,8 @@ def home_only(pid):
         return "its preamble is read, and that committed, before a run"
     if kept_fill.kept(pid):
         return "an earlier run's fill is kept at home"
-    if corroborate.needs_posts(pid):
-        return "its answers are compared with the blog posts cached at home"
+    if corroborate.may_have_post(pid):
+        return "its answers are compared with a blog post cached at home, or the posts' index does not read"
     if not annotate_check.no_page_image(puzzle):
         return "it has a page image to read"
     return None
@@ -368,9 +368,13 @@ def bagger(runs, queue):
     return bag
 
 
+#: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
+RULE = 2
+
+
 class Whose:
     """Whose each puzzle of the queue is: the one rule the picks, the burn's launch gate and `count` share.
-    What home_only said is remembered in home_only.json, {id: [until, why]}, "" for the cloud's."""
+    What home_only said is remembered in home_only.json, {id: [until, why, RULE]}, "" for the cloud's."""
 
     def __init__(self, now=None):
         self.now = now or time.time()
@@ -383,7 +387,7 @@ class Whose:
 
     def _read(self):
         try:
-            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now}
+            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now and v[2:] == [RULE]}
         except (OSError, ValueError):
             return {}
 
@@ -407,7 +411,7 @@ class Whose:
 
     def note(self, pids, why, secs):
         for pid in pids:
-            self.memo[pid] = self.new[pid] = [int(self.now + secs), why]
+            self.memo[pid] = self.new[pid] = [int(self.now + secs), why, RULE]
 
     def save(self):
         if self.new:
@@ -587,6 +591,9 @@ def home(queue, now=None):
 
 # --- sending --------------------------------------------------------------------
 
+#: The word of the task that names the blog-series puzzles home found no post of (cloud_run.sh start).
+NO_POST_ARG = "no-post:"
+
 BRIEF = """Hint batch {batch}: {n} crossword puzzles.
 
 Follow the section "A hint batch" of docs/cloud-workers.md in this repository. This batch lands nothing on the
@@ -610,21 +617,30 @@ def jobs_of(rec, ids=None):
 
 
 def brief(batch, jobs, model, effort):
-    """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together."""
+    """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together;
+    before them NO_POST_ARG and the ids of the jobs' "nopost"."""
+    words = [j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs]
+    nopost = [p for j in jobs for p in j.get("nopost", ())]
+    if nopost:
+        words.insert(0, NO_POST_ARG + ",".join(nopost))
     return BRIEF.format(batch=batch, n=sum(len(j["ids"]) for j in jobs), branch=BRANCH + batch, model=model, effort=effort,
-                        ids=" ".join(j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs))
+                        ids=" ".join(words))
 
 
 def send(batch, ids, run=subprocess.run):
     """Start the cloud session of `batch` for `ids`, already leased to it. True when it is out."""
     import cloud_landings
+    import corroborate
     now = time.time()
     until = now + HOURS * 3600
+    # Asked here, where the posts' index is, and carried with each job to the session and the landing runner.
+    bare = {p for p in ids if corroborate.needs_posts(p) and not corroborate.may_have_post(p)}
     land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
     with locked():
         ids = [p for p in ids if holds(p, batch)]
         jobs = jobs_of(batches().get(batch) or {"ids": ids}, set(ids))
         ids = [p for j in jobs for p in j["ids"]]
+        jobs = [{**j, "nopost": named} if (named := [p for p in j["ids"] if p in bare]) else j for j in jobs]
         for j in jobs:
             for p in j["ids"]:
                 _write_lease(p, batch, until, j["ids"][0])
@@ -778,11 +794,13 @@ def read_result(job, files):
 
 def store(job, files):
     """A checked result where the burn lands it from, in/<the job's first id>: whole, or not there at all.
-    `ids` there is the puzzles still to land, `kind` what the run was: solve, hint or bag."""
+    `ids` there is the puzzles still to land, `kind` what the run was: solve, hint or bag, `nopost` the job's
+    (brief), which the landing runner reads."""
     pid = job["ids"][0]
     dest, part = root() / "in" / pid, root() / "in" / f".{pid}.part"
     shutil.rmtree(part, ignore_errors=True)
     files = {**files, "ids": "".join(p + "\n" for p in job["ids"]).encode(),
+             "nopost": "".join(p + "\n" for p in job.get("nopost", ())).encode(),
              "kind": b"solve\n" if job["solve"] else b"bag\n" if len(job["ids"]) > 1 else b"hint\n"}
     for rel, data in files.items():
         (part / rel).parent.mkdir(parents=True, exist_ok=True)

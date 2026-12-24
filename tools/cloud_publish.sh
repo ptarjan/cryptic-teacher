@@ -74,6 +74,9 @@ land() {   # the id the result came under
   LEAD="$1" LANDED_IDS=()
   kind=$(<"$in/kind")
   mapfile -t KEEP <"$in/ids"
+  # What home found no blog post of when it lent it: this runner has no index of the posts (corroborate.NO_POST_ENV).
+  CT_NO_BLOG_POST="$(paste -sd, "$in/nopost")"
+  export CT_NO_BLOG_POST
   alert() { leave "at home this is said out loud: $*"; }
   worker_annotate() { leave "it does not pass as it is, and the model is asked to mend it"; }
   worker_reopen() { leave "answers are to be solved again"; }

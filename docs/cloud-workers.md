@@ -58,7 +58,7 @@ handled as any other: what its runs pushed is landed, and the rest goes back to 
 
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
-repository: no page image to read, no blog post to compare with, no unread preamble and no grid search
+repository: no page image to read, no cached blog post to compare with, no unread preamble and no grid search
 (`cloud_burn.home_only`). Puzzles with a few clues due go in bags, chosen as the burn chooses its own
 (`tools/clue_bag.py`); a bag is never cut, so a batch may pass its size by the rest of one, and a bag of only a
 few clues stays in the burn's queue while whole puzzles are queued (its docstring, "THE HOLD"). A puzzle that lacks

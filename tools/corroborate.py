@@ -53,6 +53,7 @@ import functools
 import html
 import itertools
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -475,6 +476,33 @@ def needs_posts(puzzle_id):
     (fifteensquared()): its series is one a fifteensquared title can name. The burn holds a
     cold solve of such a puzzle while downloads.disk_missing()."""
     return series_meta.parse_id(puzzle_id)[0] in BLOG_SERIES_NAMED
+
+
+#: The ids, comma-separated, of blog-series puzzles home lent out having found no post (may_have_post): set only
+#: where their results are made and checked, a cloud session (cloud_run.sh) and the landing runner
+#: (cloud_publish.sh), which have neither the media disk nor the index of its posts.
+NO_POST_ENV = "CT_NO_BLOG_POST"
+
+
+def may_have_post(puzzle_id):
+    """False only when fifteensquared() has no post to read for `puzzle_id`: its series is one no title names, or
+    the index of the cached posts was read and names none of it. An index that is empty or does not read tells
+    nothing."""
+    if not needs_posts(puzzle_id):
+        return False
+    try:
+        if not post_index.entries(FIFTEENSQUARED_POSTS):
+            return True
+        if "ids" not in _posts:
+            _posts["ids"] = _fifteensquared_index()
+    except (OSError, ValueError, LookupError, TypeError):
+        return True
+    return not _posts["ids"] or puzzle_id in _posts["ids"]
+
+
+def lent_without_post(puzzle_id):
+    """Whether home lent `puzzle_id` to this run saying it has no post (NO_POST_ENV)."""
+    return puzzle_id in os.environ.get(NO_POST_ENV, "").split(",")
 
 
 @same_grid_only
