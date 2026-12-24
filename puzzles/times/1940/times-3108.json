@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-14",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "FIREBRANDS",
    "1-down": "FITS",
@@ -40,8 +40,48 @@
    "25-across": "IRELAND",
    "26-across": "DYER",
    "27-across": "WHITESHEET"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "DOGSHOME",
+    "sure": 96,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "CROW",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "REMOVES",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "GOURMET",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "CORONACH",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "THRIFT",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "GUESTSOFHONOUR",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +95,35 @@
     "text": "They blaze, no doubt, with agitation",
     "enumeration": "10"
    },
-   "solution": "FIREBRANDS"
+   "solution": "FIREBRANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They blaze, no doubt, with agitation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They blaze, no doubt, with agitation",
+       "at": 0,
+       "note": "the blazing suggests burning sticks of wood, and the agitation is the political kind, stirred up by hotheads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people or things are glowing with nervous excitement.",
+     "walkthrough": "'Agitation' reads as nervous trembling; it is the stirring up of public unrest, by people named after burning wood.",
+     "definitionFit": "Troublemakers who inflame a crowd share their name with pieces of burning wood, which really do blaze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "agitation"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,7 +137,12 @@
     "text": "Put",
     "enumeration": "4"
    },
-   "solution": "FITS"
+   "solution": "FITS",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Put (4)'. FITS (printed answer) is a plural noun or a present-tense verb, which 'Put' does not define, and there is no wordplay: the clue looks cut short or misread, and there is no scan to restore it.",
+    "clue": "Put",
+    "answer": "FITS"
+   }
   },
   {
    "number": 2,
@@ -83,7 +156,41 @@
     "text": "Put down about newspapers",
     "enumeration": "7"
    },
-   "solution": "REPRESS"
+   "solution": "REPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 9,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "newspapers",
+       "at": 15,
+       "gives": "PRESS",
+       "note": "newspapers taken together are the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has left the daily papers lying around the room.",
+     "walkthrough": "'Put down about' reads as leaving papers lying around; the first two words belong together, as in putting down a revolt.",
+     "definitionFit": "To put down a revolt is to subdue it by force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +217,35 @@
      "(three"
     ]
    },
-   "solution": "BREADANDBUTTER"
+   "solution": "BREADANDBUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two-thirds' of a sandwich",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two-thirds' of a sandwich",
+       "at": 0,
+       "note": "a sandwich is counted here by its ingredients, not by its size: two of the three, leaving out the filling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has eaten a third of their sandwich and left the rest.",
+     "walkthrough": "The fraction suggests a bitten sandwich; it counts ingredients, and the filling is the third one.",
+     "definitionFit": "A simple sandwich has three ingredients, and these are the two that are not the filling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Two-thirds"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,6 +258,39 @@
    "clue": {
     "text": "A heap of snow gets loose",
     "enumeration": "6"
+   },
+   "solution": "ADRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loose",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "heap of snow",
+       "at": 2,
+       "gives": "DRIFT",
+       "note": "a drift is snow piled up by the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pile of snow breaks free and starts to slide.",
+     "walkthrough": "The picture is of an avalanche starting, but 'loose' describes a boat that has slipped its moorings.",
+     "definitionFit": "A boat that has come loose from its moorings floats without control."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -142,6 +310,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOGSHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chez Barker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chez Barker",
+       "at": 0,
+       "note": "chez is French for at the house of, and the barker is an animal that barks, not a person with that surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the house of somebody called Barker.",
+     "walkthrough": "'Barker' looks like a surname, with 'Chez' a grand name for the family house. The place meant takes in strays, like the famous one at Battersea in London.",
+     "definitionFit": "A shelter for stray canines is where those that bark live."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
    }
   },
   {
@@ -155,6 +352,35 @@
    "clue": {
     "text": "People don't like its feet on their faces",
     "enumeration": "4"
+   },
+   "solution": "CROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People don't like its feet on their faces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People don't like its feet on their faces",
+       "at": 0,
+       "note": "the feet are the wrinkles at the outer corners of the eyes, which are named after a bird's foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody enjoys being trodden on in the face by some creature.",
+     "walkthrough": "Nobody is being trampled: these 'feet' are lines that come with age.",
+     "definitionFit": "Wrinkles round the eyes are called this bird's feet, and few people welcome them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -168,6 +394,30 @@
    "clue": {
     "text": "Shifts boys get into in school",
     "enumeration": "7"
+   },
+   "solution": "REMOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shifts",
+      "at": 0,
+      "meaning": "moves things from one place to another"
+     },
+     {
+      "text": "boys get into in school",
+      "at": 7,
+      "meaning": "certain classes in some English public schools, usually between the fourth and fifth forms"
+     }
+    ],
+    "explanation": {
+     "surface": "Schoolboys change into loose garments for lessons.",
+     "walkthrough": "'Shifts' could be garments that boys put on, but it is a verb. The second half relies on an old name for a class in some English public schools.",
+     "definitionFit": "To shift something is to take it away, and the same word names intermediate forms in some English public schools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shifts"
+    }
    }
   },
   {
@@ -182,7 +432,35 @@
     "text": "The missing third of 3,perhaps",
     "enumeration": "10"
    },
-   "solution": "WATERCRESS"
+   "solution": "WATERCRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The missing third of 3,perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The missing third of 3,perhaps",
+       "at": 0,
+       "note": "3 is the clue at 3 down, which gives two of a sandwich's three ingredients; the missing third is a possible filling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A part of the number three has gone astray.",
+     "walkthrough": "'3' is not a number to divide but the clue at 3 down, about a sandwich. 'Perhaps' admits that other fillings exist.",
+     "definitionFit": "This peppery green leaf is a typical filling, the ingredient that the sandwich in 3 down lacks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "third"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +480,33 @@
      }
     ]
    },
-   "solution": "GUARDIANANGELS"
+   "solution": "GUARDIANANGELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They sang. \"Rule Britannia\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They sang. \"Rule Britannia\"",
+       "at": 0,
+       "note": "this recalls the words of the song itself, whose first verse says who sang the strain when Britain arose from the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patriotic crowd gave a rendering of the famous song.",
+     "walkthrough": "The song's first verse, by James Thomson, says who 'sung this strain' when Britain first rose from the sea. The clue asks for those singers, not a concert audience.",
+     "definitionFit": "In the lyric of the patriotic song, these heavenly protectors sing its chorus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +526,35 @@
      }
     ]
    },
-   "solution": "TOPGEAR"
+   "solution": "TOPGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motorists engage in this, generally, shortly after beginning to drive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Motorists engage in this, generally, shortly after beginning to drive",
+       "at": 0,
+       "note": "engage is meant mechanically, as a driver engages part of the transmission once the car is moving well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newly qualified drivers soon take up some common habit.",
+     "walkthrough": "'Engage in this' sounds like taking up an activity, and 'beginning to drive' like learning; it is one journey, and what is engaged is in the transmission.",
+     "definitionFit": "A driver setting off changes up through the ratios and soon engages the highest one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "engage"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,6 +567,35 @@
    "clue": {
     "text": "A man of taste",
     "enumeration": "7"
+   },
+   "solution": "GOURMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of taste",
+       "at": 0,
+       "note": "taste is meant literally, as the sense used on food and wine, not as judgement in art or dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman shows fine judgement in art, clothes and furniture.",
+     "walkthrough": "'Taste' suggests refinement in general; here it belongs to the palate.",
+     "definitionFit": "A connoisseur of food and wine is someone whose palate is finely trained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -263,7 +624,35 @@
      }
     ]
    },
-   "solution": "HEADOFTHERIVER"
+   "solution": "HEADOFTHERIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh-water Neptune?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fresh-water Neptune?",
+       "at": 0,
+       "note": "Neptune ruled the salt sea, so a fresh-water counterpart would be the chief of an inland stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Roman sea god seems to have moved to a lake.",
+     "walkthrough": "The phrase is also a rowing title: a crew that finishes first in bumping races, or in the yearly race on the Thames in London, earns it.",
+     "definitionFit": "Neptune is chief of the sea, so his fresh-water equivalent would be chief of a flowing stream."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Neptune"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,7 +666,35 @@
     "text": "Obviously not a sentry of the light infantry",
     "enumeration": "10"
    },
-   "solution": "BLACKGUARD"
+   "solution": "BLACKGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously not a sentry of the light infantry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously not a sentry of the light infantry",
+       "at": 0,
+       "note": "light is taken as a shade, so a sentry who is its opposite in colour could not belong to that infantry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier on watch plainly belongs to some other regiment.",
+     "walkthrough": "'Light infantry' are soldiers with light equipment; the clue pretends that 'light' is their colour, so a sentry of the opposite shade cannot be one of them. The answer itself means a scoundrel.",
+     "definitionFit": "Split in two, this word for a scoundrel suggests a sentry of the darkest colour, the opposite of light."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +708,54 @@
     "text": "Return like this in the heather",
     "enumeration": "6"
    },
-   "solution": "LOSING"
+   "solution": "LOSING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the heather",
+       "at": 20,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "to return is to go back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like this",
+         "at": 7,
+         "gives": "SO",
+         "note": "so can mean in this way, like this"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to come back in the same manner across the moor.",
+     "walkthrough": "The clue has no definition, as sometimes happened in Times puzzles of this period: every word belongs to the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +769,32 @@
     "text": "A tram, Sir? (anag.)",
     "enumeration": "8"
    },
-   "solution": "AMRITSAR"
+   "solution": "AMRITSAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tram, Sir",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only letters and a label. The result is a city in the Punjab, India, home of the Golden Temple."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -318,6 +807,35 @@
    "clue": {
     "text": "A lamentable Scots horse",
     "enumeration": "8"
+   },
+   "solution": "CORONACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lamentable Scots horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lamentable Scots horse",
+       "at": 0,
+       "note": "a lament sung or played at Highland funerals shares its name with the horse that won the Derby in 1926"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor old nag from Scotland is a sorry sight.",
+     "walkthrough": "'Lamentable' suggests a wretched nag; it means to do with a lament. The horse is no failure: it won the Derby, England's most famous flat race, in 1926.",
+     "definitionFit": "The name of the 1926 Derby winner is also the Highland word for a funeral dirge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lamentable"
+    }
    }
   },
   {
@@ -331,7 +849,35 @@
    "clue": {
     "text": "A fellow volume"
    },
-   "solution": "CHAPBOOK"
+   "solution": "CHAPBOOK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fellow",
+       "at": 0,
+       "gives": "CHAP",
+       "note": "chap is an informal British word for a man or fellow"
+      },
+      {
+       "words": "volume",
+       "at": 9,
+       "gives": "BOOK",
+       "note": "a volume is a bound printed work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One volume is the companion of another on the shelf.",
+     "walkthrough": "'Fellow' looks like an adjective meaning companion, but it is a man. No word is left over to define the answer, a small pamphlet once sold by pedlars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +891,31 @@
     "text": "Mean feature of cricket, as some think",
     "enumeration": "7"
    },
-   "solution": "AVERAGE"
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0,
+      "meaning": "the arithmetical middle value, found by adding up and dividing"
+     },
+     {
+      "text": "feature of cricket, as some think",
+      "at": 5,
+      "meaning": "a batsman's runs per dismissal or a bowler's runs per wicket, a figure that some followers of the game prize highly"
+     }
+    ],
+    "explanation": {
+     "surface": "Some people consider part of cricket to be unkind.",
+     "walkthrough": "'Mean' looks like an adjective, unkind, describing the feature; it is a mathematical noun. In cricket the figure rates batsmen and bowlers.",
+     "definitionFit": "A statistical mean is found by division, and cricket uses such a figure to rate its players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +928,33 @@
    "clue": {
     "text": "Not much to eat"
    },
-   "solution": "SNACKS"
+   "solution": "SNACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much to eat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not much to eat",
+       "at": 0,
+       "note": "this describes light bites taken between meals, rather than complaining of an empty larder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that the larder is almost bare.",
+     "walkthrough": "It sounds like a complaint about shortage; it simply describes small bites taken between meals.",
+     "definitionFit": "Light bites between meals do not amount to much food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +968,41 @@
     "text": "South Africa in the raw state",
     "enumeration": "7"
    },
-   "solution": "CRUSADE"
+   "solution": "CRUSADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the raw state",
+       "at": 16,
+       "gives": "CRUDE",
+       "note": "crude describes something in its raw state, such as unrefined oil"
+      },
+      {
+       "words": "South Africa",
+       "at": 0,
+       "gives": "SA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The country of South Africa is still undeveloped.",
+     "walkthrough": "The clue has no definition: every word belongs to the wordplay, as sometimes happened in Times puzzles of this period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raw"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1016,31 @@
     "text": "Growth of economy",
     "enumeration": "6"
    },
-   "solution": "THRIFT"
+   "solution": "THRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growth",
+      "at": 0,
+      "meaning": "something that grows: a seaside plant with pink flowers, also called sea pink"
+     },
+     {
+      "text": "economy",
+      "at": 10,
+      "meaning": "careful management of money"
+     }
+    ],
+    "explanation": {
+     "surface": "A nation's trade and industry are expanding.",
+     "walkthrough": "It reads as a phrase from the financial pages, but 'growth' is a plant and 'economy' is careful spending.",
+     "definitionFit": "Sea pink, a coastal plant, has this other name, which also means being careful with money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Growth"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,6 +1066,35 @@
     "asPrinted": [
      "(tbrec"
     ]
+   },
+   "solution": "GUESTSOFHONOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are highly entertained, no doubt (tbrec words)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are highly entertained, no doubt (tbrec words)",
+       "at": 0,
+       "note": "entertained is meant as receiving hospitality, and highly as in the best style or at the top table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audience is enjoying a very amusing show.",
+     "walkthrough": "'Highly entertained' suggests people greatly amused; here they are given hospitality, and of the best sort.",
+     "definitionFit": "The most important visitors at a function receive the grandest hospitality."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entertained"
+    }
    }
   },
   {
@@ -426,7 +1109,35 @@
     "text": "A way of mine",
     "enumeration": "4"
    },
-   "solution": "ADIT"
+   "solution": "ADIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A way of mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A way of mine",
+       "at": 0,
+       "note": "mine is a noun, a place where coal or ore is dug, and the way is a passage leading into it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing a personal habit.",
+     "walkthrough": "'Of mine' sounds like a possessive, one of my habits; the mine is a pit.",
+     "definitionFit": "A nearly level passage gives a way into underground workings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1151,46 @@
     "text": "Airport where a girl goes about lame",
     "enumeration": "7"
    },
-   "solution": "ALAMEDA"
+   "solution": "ALAMEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Airport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes about",
+       "at": 21,
+       "note": "to go about something is to surround it, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 14,
+       "gives": "ADA",
+       "note": "Ada is a girl's name"
+      },
+      {
+       "words": "lame",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A limping girl makes her way through an airport.",
+     "walkthrough": "'Goes about lame' pictures a girl limping. The airport is on San Francisco Bay in California, and was a base for the Pan American flying boats of the 1930s.",
+     "definitionFit": "This Californian city on San Francisco Bay had a well-known airfield in the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1204,35 @@
     "text": "Composer, but hardly of harmonious duets",
     "enumeration": "7"
    },
-   "solution": "IRELAND"
+   "solution": "IRELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer, but hardly of harmonious duets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Composer, but hardly of harmonious duets",
+       "at": 0,
+       "note": "the composer is John, an English writer of songs and piano music; the unharmonious duet is a country's two quarrelling parts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer has no gift for writing pleasant music for two.",
+     "walkthrough": "John, the English composer (1879-1962), shares his surname with an island split in 1921 into north and south, two parts that were not in harmony.",
+     "definitionFit": "The surname of the English musician John is also that of a partitioned island whose two parts disagreed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duets"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1246,35 @@
     "text": "He changes colour",
     "enumeration": "4"
    },
-   "solution": "DYER"
+   "solution": "DYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He changes colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He changes colour",
+       "at": 0,
+       "note": "changes takes an object here: he alters the colour of cloth, not of his own face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man turns pale or blushes.",
+     "walkthrough": "It looks as if his own face turns red or white; the colour he changes is that of cloth.",
+     "definitionFit": "A man whose trade is staining cloth changes its colour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1294,35 @@
      }
     ]
    },
-   "solution": "WHITESHEET"
+   "solution": "WHITESHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a sign of repentance when one lying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a sign of repentance when one lying",
+       "at": 0,
+       "note": "lying is meant as stretched out in bed; the sign of repentance is the garment a penitent once wore standing in church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person telling untruths shows no remorse.",
+     "walkthrough": "Penitents once stood in church wrapped in this as public penance. Lying on one in bed shows no remorse at all, and 'lying' has nothing to do with untruths.",
+     "definitionFit": "Penitents wore this pale linen in church, but on a bed it is only something to sleep on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lying"
+    }
+   }
   }
  ]
 }
