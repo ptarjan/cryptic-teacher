@@ -15,8 +15,119 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "reopened": {
+   "21-down": "PYTHON"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "DIRECT",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SEAMAN",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "INEVIDENCE",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ROSELEAF",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HINDMOST",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "RADIATED",
+    "sure": 88,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CARYATID",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "MOSLEM",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "REPETITION",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "SEVENDIALS",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "FESTIVAL",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "UNEXPECTED",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "HAGGLE",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "DINANT",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "PYTHON",
+    "sure": 55,
+    "flag": true
+   },
+   "22-across": {
+    "answer": "LATTEN",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "INVADE",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BIOGRAPH",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "GALAXY",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "UNBEATEN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +140,12 @@
    "clue": {
     "text": "Most dice come from this",
     "enumeration": "8"
+   },
+   "solution": "DOMESTIC",
+   "annotationWithheld": {
+    "why": "'Most dice come from this': the answer is an anagram of 'Most dice', signalled by 'come from', but no word of the clue defines it ('this' only points at the answer).",
+    "clue": "Most dice come from this",
+    "answer": "DOMESTIC"
    }
   },
   {
@@ -42,6 +159,30 @@
    "clue": {
     "text": "Guide straight",
     "enumeration": "6"
+   },
+   "solution": "DIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0,
+      "meaning": "a verb here: to show someone the way or steer them"
+     },
+     {
+      "text": "straight",
+      "at": 6,
+      "meaning": "going by the shortest way, without a detour"
+     }
+    ],
+    "explanation": {
+     "surface": "A guide is told to be honest.",
+     "walkthrough": "'Guide' looks like a noun, a person who leads tourists, but it is a verb.",
+     "definitionFit": "To guide someone is to point them the right way, and a straight route has no detours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guide"
+    }
    }
   },
   {
@@ -55,6 +196,48 @@
    "clue": {
     "text": "Of course the navy must follow the fashion to be up-to date",
     "enumeration": "6"
+   },
+   "solution": "MODERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up-to date",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "must follow",
+       "at": 19,
+       "note": "to follow is to come behind, so one piece is written later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fashion",
+       "at": 31,
+       "gives": "MODE",
+       "note": "mode is a word for the current fashion"
+      },
+      {
+       "words": "the navy",
+       "at": 10,
+       "gives": "RN",
+       "note": "RN is the abbreviation for Royal Navy, the British fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fleet ought to keep in step with the latest styles.",
+     "walkthrough": "'Follow the fashion' sounds like copying a trend, but 'follow' is an instruction about the order of the pieces.",
+     "definitionFit": "Something up to date belongs to the present day, not to the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -66,8 +249,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "O.or A.B. are his usual initials",
+    "text": "O.S. or A.B. are his usual initials",
     "enumeration": "6"
+   },
+   "solution": "SEAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O.S. or A.B. are his usual initials",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O.S. or A.B. are his usual initials",
+       "at": 0,
+       "note": "the letters are naval ratings, Ordinary and Able, each followed by the word for the man who holds them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man signs himself with one of two sets of initials.",
+     "walkthrough": "They look like the initials of a person's name, but they show a rank on board ship. SAILOR also fits the length; the crossing letters rule it out.",
+     "definitionFit": "O.S. is the lowest rating of deckhand in the navy, and A.B. (able-bodied) is the next one up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initials"
+    }
    }
   },
   {
@@ -87,6 +298,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INEVIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be seen",
+      "at": 0,
+      "meaning": "visible, plainly noticeable"
+     },
+     {
+      "text": "heard in the courts",
+      "at": 16,
+      "meaning": "given as testimony before a judge"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone can be both watched and listened to at the tennis or the law courts.",
+     "walkthrough": "The clue contrasts seeing with hearing, but one phrase covers both: the everyday sense is about being noticed, the legal one about testimony.",
+     "definitionFit": "Something conspicuous is there for all to notice, and testimony is what a judge and jury listen to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -100,6 +335,40 @@
    "clue": {
     "text": "The bar has made this Mesepotamian port",
     "enumeration": "6"
+   },
+   "solution": "BASRAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mesepotamian port",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made this",
+       "at": 12,
+       "note": "to make one thing out of another is to work the material into a new form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar has",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ban on something has created a harbour town in ancient Iraq.",
+     "walkthrough": "'Has' reads as a plain verb helping 'made', but it is part of the material. Mesopotamia is the old name for the land that is now mostly Iraq.",
+     "definitionFit": "It is the chief seaport of Iraq, the country covering most of old Mesopotamia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
    }
   },
   {
@@ -113,6 +382,40 @@
    "clue": {
     "text": "Reptile from Canada, No?",
     "enumeration": "8"
+   },
+   "solution": "ANACONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reptile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 8,
+       "note": "from shows what something is made out of, so the letters are used as material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canada, No",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a cold-blooded creature is Canadian.",
+     "walkthrough": "'No?' looks like a tag asking for agreement, but its two letters are needed too. The creature really comes from South America.",
+     "definitionFit": "It is a very large South American snake, and snakes are reptiles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -132,6 +435,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROSELEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of the potpourri",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of the potpourri",
+       "at": 0,
+       "note": "potpourri is a bowl of dried, scented petals, so name one piece of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks a fragment out of a bowl of dried flowers.",
+     "walkthrough": "This is a plain description with no wordplay. The answer's second word is an old usage for a petal.",
+     "definitionFit": "Potpourri is made of dried petals and spices, and this is an old term for one such petal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -143,11 +473,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "The part taken bythe devil in a sauve-qui-peut",
+    "text": "The part taken by the devil in a sauve-qui-peut",
     "enumeration": "8",
     "asPrinted": [
      "sauve-qui-peut"
     ]
+   },
+   "solution": "HINDMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The part taken by the devil in a sauve-qui-peut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The part taken by the devil in a sauve-qui-peut",
+       "at": 0,
+       "note": "a sauve-qui-peut is a panic where everyone flees for himself; recall the proverb about whom the devil takes then"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The devil is cast in a role in some French drama.",
+     "walkthrough": "'Part taken' suggests an actor's role, but it is the portion the devil carries off. Sauve-qui-peut is French for 'save himself who can', a general stampede.",
+     "definitionFit": "The proverb 'every man for himself, and the devil take the ...' gives him whoever is last."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -161,6 +520,34 @@
    "clue": {
     "text": "Spokes have always this",
     "enumeration": "8"
+   },
+   "solution": "RADIATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spokes have always this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spokes have always this",
+       "at": 0,
+       "note": "the clue is a sentence to finish: say what the spokes of a wheel have always done, spreading from the hub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wheel spokes are said to possess some constant feature.",
+     "walkthrough": "'Have' looks like possession, so you hunt for a thing that spokes own; it is the helper of a past tense, and 'this' stands for a verb.",
+     "definitionFit": "Spokes spread outwards from a central hub, so this is what they have always done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "have"
+    }
    }
   },
   {
@@ -174,6 +561,12 @@
    "clue": {
     "text": "He was a cham-",
     "enumeration": "6"
+   },
+   "solution": "SAMSON",
+   "annotationWithheld": {
+    "why": "'He was a cham-': the clue as held breaks off in the middle of a hyphenated word (perhaps 'champion ...'), and no page image exists to supply the rest.",
+    "clue": "He was a cham-",
+    "answer": "SAMSON"
    }
   },
   {
@@ -187,6 +580,35 @@
    "clue": {
     "text": "She is a pillar of uprightness",
     "enumeration": "8"
+   },
+   "solution": "CARYATID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She is a pillar of uprightness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She is a pillar of uprightness",
+       "at": 0,
+       "note": "take 'pillar' literally: a stone column carved as a standing woman, holding up part of a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of irreproachable moral character is being praised.",
+     "walkthrough": "The praise sounds moral, but 'pillar' and 'uprightness' are both architectural here: she is carved in stone and holds up a roof, as on the Erechtheion in Athens.",
+     "definitionFit": "It is a column sculpted in the form of a draped female figure, literally an upright pillar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uprightness"
+    }
    }
   },
   {
@@ -198,8 +620,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Mohammed a n",
+    "text": "Mohammedan",
     "enumeration": "6"
+   },
+   "solution": "MOSLEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mohammedan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mohammedan",
+       "at": 0,
+       "note": "an old-fashioned word for a follower of Islam, so a plain synonym is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay. Both the clue's word and this spelling of the answer are dated.",
+     "definitionFit": "Each is an older English name for an adherent of Islam."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -213,6 +661,35 @@
    "clue": {
     "text": "The schoolboy who stammers starts with this subject",
     "enumeration": "10"
+   },
+   "solution": "REPETITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The schoolboy who stammers starts with this subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The schoolboy who stammers starts with this subject",
+       "at": 0,
+       "note": "a stammer makes a speaker say the opening sound again and again, and saying lines again was a school lesson"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy with a speech difficulty has a particular first lesson of the day.",
+     "walkthrough": "'Subject' hides an old school lesson: reciting by heart a passage that had been learnt. The stammerer's first words show the same thing in the ordinary sense.",
+     "definitionFit": "It was an old school name for reciting by heart, and it is also what a stammer produces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -232,6 +709,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEVENDIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this part of London are-there only 14 hands employed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this part of London are-there only 14 hands employed?",
+       "at": 0,
+       "note": "the hands are on clocks, two to each face, so divide by two and look for a district named after that many faces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London district seems to have a workforce of just fourteen people.",
+     "walkthrough": "'Hands' suggests workers, but these belong to clocks. The district is near Covent Garden, named after the sundials on its central pillar.",
+     "definitionFit": "Clock faces carry two hands apiece, so fourteen hands serve the number in this Covent Garden district's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
    }
   },
   {
@@ -245,6 +751,41 @@
    "clue": {
     "text": "Remote suggestion of a liar not at home",
     "enumeration": "8"
+   },
+   "solution": "OUTLYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not at home",
+       "at": 28,
+       "gives": "OUT",
+       "note": "someone who is not at home is out"
+      },
+      {
+       "words": "suggestion of a liar",
+       "at": 7,
+       "gives": "LYING",
+       "note": "a liar suggests the telling of untruths, which is lying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a faint hint that an absent person tells untruths.",
+     "walkthrough": "'Remote suggestion' looks like one phrase, a faint hint; cut it after the first word, which means far off.",
+     "definitionFit": "Remote places are those far from the centre, such as distant villages or islands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Remote"
+    }
    }
   },
   {
@@ -258,6 +799,33 @@
    "clue": {
     "text": "Should be a jolly occasion",
     "enumeration": "8"
+   },
+   "solution": "FESTIVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should be a jolly occasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should be a jolly occasion",
+       "at": 0,
+       "note": "a plain description of a time set aside for public celebration"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes a forthcoming event will be fun.",
+     "walkthrough": "This is a plain description with no wordplay.",
+     "definitionFit": "It is a time of celebration, so people expect merriment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,6 +839,36 @@
    "clue": {
     "text": "Part of a book that tells how to make A a French town",
     "enumeration": "8"
+   },
+   "solution": "APPENDIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "APPEND IX",
+     "parts": [
+      {
+       "words": "that tells how to make A a French town",
+       "at": 15,
+       "note": "read it as an order to add two letters after A, which makes Aix, a town in Provence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volume includes a chapter on turning somewhere into a town in France.",
+     "walkthrough": "The answer itself is an instruction: tack two letters on to 'A' and you get the town of Aix. Those letters are also nine in Roman numerals.",
+     "definitionFit": "It is the extra section of supplementary matter at the back of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -284,6 +882,34 @@
    "clue": {
     "text": "This is what always happens, they say",
     "enumeration": "10"
+   },
+   "solution": "UNEXPECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is what always happens, they say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is what always happens, they say",
+       "at": 0,
+       "note": "'they say' points to a proverb about what always happens: the very thing nobody saw coming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People complain wearily that events follow the same old pattern.",
+     "walkthrough": "The clue sounds as if it wants something routine; the saying it quotes is a paradox, that what always happens is what no one foresaw.",
+     "definitionFit": "A proverbial saying holds that surprises are the one thing sure to occur."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "always"
+    }
    }
   },
   {
@@ -297,6 +923,33 @@
    "clue": {
     "text": "Bargain",
     "enumeration": "6"
+   },
+   "solution": "HAGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bargain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bargain",
+       "at": 0,
+       "note": "a verb here, not a noun: to argue over a price"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bargain' looks like a noun, something bought cheaply, but it is a verb. There is no wordplay.",
+     "definitionFit": "Both verbs mean to dispute a price until buyer and seller agree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bargain"
+    }
    }
   },
   {
@@ -310,6 +963,32 @@
    "clue": {
     "text": "Town of Belgium",
     "enumeration": "6"
+   },
+   "solution": "DINANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town of Belgium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Town of Belgium",
+       "at": 0,
+       "note": "a plain description: a place on the River Meuse, south of Namur"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight general-knowledge clue with no wordplay; the crossing letters do the work.",
+     "definitionFit": "It is a Belgian town on the River Meuse, below a cliff-top citadel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -336,6 +1015,33 @@
    "clue": {
     "text": "Old alloy like brass",
     "enumeration": "6"
+   },
+   "solution": "LATTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old alloy like brass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old alloy like brass",
+       "at": 0,
+       "note": "a plain description of a yellow metal, beaten into sheets and much used for church monuments and vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique metal resembles brass.",
+     "walkthrough": "This is a straight definition with no wordplay. The metal is best known from medieval church lecterns and memorial plates.",
+     "definitionFit": "It is a mix of copper and zinc made in the Middle Ages, much resembling brass."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -349,6 +1055,52 @@
    "clue": {
     "text": "Jollity (you get it in a legal term!)",
     "enumeration": "8"
+   },
+   "solution": "HILARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jollity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you get",
+       "at": 9,
+       "note": "'you get' announces what will be found when the pieces are fitted together"
+      },
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a legal term",
+       "at": 23,
+       "gives": "HILARY",
+       "note": "Hilary is one of the four terms of the English legal year, running from January to spring"
+      },
+      {
+       "words": "it",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Merriment turns up, surprisingly, in a piece of lawyers' jargon.",
+     "walkthrough": "'A legal term' looks like a word lawyers use, but it is a period of the year when the courts sit. The little word 'it' supplies letters.",
+     "definitionFit": "Both mean merriment, the state of being cheerful and full of laughter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "term"
+    }
    }
   },
   {
@@ -362,6 +1114,33 @@
    "clue": {
     "text": "Aggressor nations generally start to do this",
     "enumeration": "6"
+   },
+   "solution": "INVADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aggressor nations generally start to do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aggressor nations generally start to do this",
+       "at": 0,
+       "note": "say what an attacking country does first to its neighbour: send its army over the border"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warlike countries tend to begin things in the same way.",
+     "walkthrough": "This is a plain description with no wordplay. The puzzle dates from 1945, when the idea was painfully topical.",
+     "definitionFit": "Aggressors open a war by marching their forces into another country's territory."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -375,6 +1154,34 @@
    "clue": {
     "text": "Early cinema show",
     "enumeration": "8"
+   },
+   "solution": "BIOGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early cinema show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early cinema show",
+       "at": 0,
+       "note": "a plain description: an old name for a machine that projected moving pictures, and for the shows given with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film is being screened early in the day.",
+     "walkthrough": "'Early' means early in the history of film, not early in the day. BIOSCOPE is a tempting rival of the same length, but the crossing letters rule it out.",
+     "definitionFit": "It was a name for a pioneering film projector around 1900, and for the entertainment it gave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Early"
+    }
    }
   },
   {
@@ -388,6 +1195,35 @@
    "clue": {
     "text": "A brilliant gathering",
     "enumeration": "6"
+   },
+   "solution": "GALAXY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A brilliant gathering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A brilliant gathering",
+       "at": 0,
+       "note": "take 'brilliant' literally, as shining: a vast collection of stars, or a party of the famous sort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dazzling party is in full swing.",
+     "walkthrough": "'Brilliant' suggests wit or talent, but it can be literal: these guests give off light. The word is also used for a company of celebrities.",
+     "definitionFit": "It is a huge assembly of shining stars, and by extension a glittering company of famous people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brilliant"
+    }
    }
   },
   {
@@ -401,6 +1237,34 @@
    "clue": {
     "text": "Describes any record, while it lasts",
     "enumeration": "8"
+   },
+   "solution": "UNBEATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes any record, while it lasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describes any record, while it lasts",
+       "at": 0,
+       "note": "the record is a sporting best, which stands only until somebody does better"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gramophone disc is discussed until it wears out.",
+     "walkthrough": "'Record' could be a disc that wears out, but it is the best performance yet. UNBROKEN fits the sense and length too; the crossing letters decide.",
+     "definitionFit": "A record stands only for as long as nobody has surpassed it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   }
  ]
