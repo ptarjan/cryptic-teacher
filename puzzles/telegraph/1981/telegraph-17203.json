@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 61 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BLOODYMARY",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OWNS",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "MATERIALWITNESS",
+    "sure": 98,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "CIVILSTATE",
+    "sure": 94,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "ACUTEANGLE",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "STRETCH",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "PAIRING",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "INTHEWILDERNESS",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "INFACT",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "HUNTING",
+    "sure": 94,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BADEXAMPLE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +98,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLOODYMARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pre-Elizabethan",
+      "at": 0,
+      "meaning": "the hostile nickname of the Tudor queen who reigned just before Elizabeth I"
+     },
+     {
+      "text": "cocktail",
+      "at": 16,
+      "meaning": "a mixed drink of vodka and tomato juice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is sipping a mixed drink from the days before the Tudor queen.",
+     "walkthrough": "'Pre-Elizabethan' reads as an adjective of period; treat it as a noun, a person who came immediately before Elizabeth I on the English throne.",
+     "definitionFit": "Mary I, called this for burning Protestants, ruled until 1558, and the vodka drink shares her nickname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pre-Elizabethan"
+    }
    }
   },
   {
@@ -48,6 +136,45 @@
    "clue": {
     "text": "Told to take two-fifths of 25",
     "enumeration": "4"
+   },
+   "solution": "BADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Told",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "take two-fifths of",
+       "at": 8,
+       "note": "two-fifths is a fraction to keep, here four letters out of ten, counted from the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "25",
+       "at": 27,
+       "gives": "BADEXAMPLE",
+       "note": "the number refers to the answer at 25 across, which you need to solve first"
+      },
+      {
+       "gives": "XAMPLE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is ordered to remove ten from a total of twenty-five.",
+     "walkthrough": "Two-fifths of 25 looks like a sum with the answer ten; the number is really another clue in this puzzle.",
+     "definitionFit": "It is an old past tense meaning ordered, as in 'he did as he was asked'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "25"
+    }
    }
   },
   {
@@ -61,6 +188,30 @@
    "clue": {
     "text": "Admits to being in possession",
     "enumeration": "4"
+   },
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admits to",
+      "at": 0,
+      "meaning": "confesses, as someone does who comes clean about a fault"
+     },
+     {
+      "text": "being in possession",
+      "at": 10,
+      "meaning": "having something as one's property; the clue's '-ing' form is loose for the present tense"
+     }
+    ],
+    "explanation": {
+     "surface": "A suspect confesses to having the goods on them.",
+     "walkthrough": "It reads as one confession, perhaps about stolen goods or drugs; cut it after 'to' and each part gives the same word.",
+     "definitionFit": "The verb can mean confesses, as when followed by 'up', and also has or possesses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possession"
+    }
    }
   },
   {
@@ -74,6 +225,42 @@
    "clue": {
     "text": "Society girl was apparently hungry for an argument",
     "enumeration": "6"
+   },
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "argument",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Society girl",
+       "at": 0,
+       "gives": "DEB",
+       "note": "a deb, or debutante, was a young upper-class woman being presented to fashionable society"
+      },
+      {
+       "words": "was apparently hungry",
+       "at": 13,
+       "gives": "ATE",
+       "note": "someone who consumed a meal gave every sign of having wanted food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young lady of fashion was spoiling for a row.",
+     "walkthrough": "'Hungry for an argument' reads as one phrase, but the hunger is for food and ends before 'an'.",
+     "definitionFit": "It is a formal dispute in which two sides put opposing cases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hungry"
+    }
    }
   },
   {
@@ -93,6 +280,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MATERIALWITNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he present fabricated evidence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he present fabricated evidence?",
+       "at": 0,
+       "note": "fabric is cloth, so 'fabricated' can hint at textiles as well as lies; the person giving evidence is one whose testimony matters to a case"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is suspected of telling lies in court.",
+     "walkthrough": "'Fabricated' suggests invented, but it contains 'fabric', another word for cloth. In law the first word of the answer means important to the case.",
+     "definitionFit": "In court this is someone whose testimony is important, and cloth is another sense of the first word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fabricated"
+    }
    }
   },
   {
@@ -106,6 +322,59 @@
    "clue": {
     "text": "A monkey man in USSR compound",
     "enumeration": "6"
+   },
+   "solution": "RHESUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "compound",
+         "at": 21,
+         "note": "a compound is a mixture, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "USSR",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "man",
+       "at": 9,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-ape, half-human creature is kept in a Soviet enclosure.",
+     "walkthrough": "'Monkey man' runs together in the surface but must be split, and 'compound' is a mixture and not an enclosure.",
+     "definitionFit": "It is a small Asian macaque, long used in medical research and known for giving its name to a blood factor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "compound"
+    }
    }
   },
   {
@@ -117,8 +386,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "Stonework one gets left with",
+    "text": "Stone work one gets left with",
     "enumeration": "4"
+   },
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 15,
+       "note": "to get something is to acquire it, so one more piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 6,
+       "gives": "OP",
+       "note": "OP is short for opus, a numbered musical work"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "A",
+       "note": "one can be the indefinite article: one apple is an apple"
+      },
+      {
+       "words": "left",
+       "at": 20,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been landed with a job of masonry.",
+     "walkthrough": "'Stonework' has to be split in two: its first half is the definition and its second half begins the wordplay.",
+     "definitionFit": "It is a gem, a milky one that flashes many colours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stonework"
+    }
    }
   },
   {
@@ -138,6 +454,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRIVATEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elizabethan seadogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 33,
+       "note": "surrounding means standing on both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 24,
+       "gives": "PRIVATES",
+       "note": "privates are soldiers of the lowest rank"
+      },
+      {
+       "words": "their sovereign",
+       "at": 45,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the queen's Latin title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors and troops form a ring to guard Queen Elizabeth.",
+     "walkthrough": "The queen's initials serve for either Elizabeth: the first, whom the sailors served, or the second, on the throne when the puzzle appeared.",
+     "definitionFit": "They were captains of private ships licensed to attack Spanish vessels, as Drake did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seadogs"
+    }
    }
   },
   {
@@ -157,6 +515,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEAVEASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LEAVE A SIDE",
+     "parts": [
+      {
+       "words": "transfer to another team",
+       "at": 7,
+       "note": "a player who changes clubs quits the eleven they were in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should a footballer turn down the chance of a move to a new club?",
+     "walkthrough": "Divide the second word after its first letter: the phrase then describes a footballer quitting one team.",
+     "definitionFit": "To disregard a matter is to put it out of consideration for now."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "transfer"
+    }
    }
   },
   {
@@ -176,6 +564,37 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DONTBOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DON T BOTH ER",
+     "parts": [
+      {
+       "words": "if only one of the twins hesitates",
+       "at": 18,
+       "note": "when a single twin says 'um', the pair of them are not doing so together"
+      }
+     ]
+    },
+    "spelling": "DON'T BOTHER",
+    "explanation": {
+     "surface": "One twin's moment of doubt is of no importance.",
+     "walkthrough": "Split the second word after its fourth letter: the last two letters are the sound of someone hesitating, and the pair of twins do not make it together.",
+     "definitionFit": "Each is said to tell someone that a thing is not worth the trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hesitates"
+    }
    }
   },
   {
@@ -189,6 +608,46 @@
    "clue": {
     "text": "Tower is discovered in Pennsylvania",
     "enumeration": "4"
+   },
+   "solution": "PISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered in",
+       "at": 9,
+       "note": "something discovered in a place is found inside it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pennsylvania",
+       "at": 23,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for the American state"
+      },
+      {
+       "words": "is",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody comes across a tall building in an American state.",
+     "walkthrough": "The tower is in Italy, not America: the definition points to the city's famous leaning one.",
+     "definitionFit": "The Italian city is so well known for its leaning landmark that its name can stand for the building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discovered"
+    }
    }
   },
   {
@@ -200,7 +659,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Marital! condition calls for non-belligerency",
+    "text": "Marital condition calls for non-belligerency",
     "enumeration": "5,5",
     "separators": [
      {
@@ -208,6 +667,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CIVILSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marital condition",
+      "at": 0,
+      "meaning": "whether a person is single, married, widowed or divorced, as asked on official forms"
+     },
+     {
+      "text": "non-belligerency",
+      "at": 28,
+      "meaning": "a condition of being polite and not quarrelsome"
+     }
+    ],
+    "explanation": {
+     "surface": "A happy marriage demands that the couple stop fighting.",
+     "walkthrough": "One half is the official term for being single, married or widowed; the other takes the first word of the answer as 'polite'.",
+     "definitionFit": "Officials use the phrase for being married or single, and read literally it is a condition of politeness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "condition"
+    }
    }
   },
   {
@@ -227,6 +711,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ACUTEANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a jaunty hat should be worn in",
+      "at": 0,
+      "meaning": "a hat worn with swagger is tilted sharply to one side"
+     },
+     {
+      "text": "a tight corner",
+      "at": 36,
+      "meaning": "a corner of less than ninety degrees, taken literally"
+     }
+    ],
+    "explanation": {
+     "surface": "Advice is given on what to put on your head when in difficulties.",
+     "walkthrough": "'In a tight corner' usually means in trouble; here the corner is a geometrical one, and 'in' belongs to the hat.",
+     "definitionFit": "A rakish hat is steeply tilted, and a narrow corner measures less than ninety degrees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -246,6 +755,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STARTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aries",
+       "at": 11,
+       "gives": "STAR",
+       "note": "Aries is a sign of the zodiac, a constellation, so it belongs to the heavens"
+      },
+      {
+       "words": "Aries",
+       "at": 11,
+       "gives": "TUP",
+       "note": "Aries is the Ram, and tup is a farming word for a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astrologer opens the zodiac at its first sign.",
+     "walkthrough": "Aries really is the first sign of the zodiac, which makes the surface so natural. The one word gives both pieces: read together they describe a heavenly ram.",
+     "definitionFit": "Both mean to get something going, such as a business or an engine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Aries"
+    }
    }
   },
   {
@@ -259,6 +804,30 @@
    "clue": {
     "text": "Time for expansion",
     "enumeration": "7"
+   },
+   "solution": "STRETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "meaning": "a period, and in slang a period spent in prison"
+     },
+     {
+      "text": "expansion",
+      "at": 9,
+      "meaning": "the act of making something longer or wider"
+     }
+    ],
+    "explanation": {
+     "surface": "A business decides the moment has come to grow.",
+     "walkthrough": "The clue reads as a business slogan, but 'for' only joins two separate meanings.",
+     "definitionFit": "One sense is a spell, especially one in prison, and the other is an extending or lengthening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
    }
   },
   {
@@ -272,6 +841,35 @@
    "clue": {
     "text": "Wedding between opponents of parties in the house",
     "enumeration": "7"
+   },
+   "solution": "PAIRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wedding between opponents of parties in the house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wedding between opponents of parties in the house",
+       "at": 0,
+       "note": "the house is the House of Commons and the parties are political; two members on opposite sides agree that both will miss a vote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people who hate having guests round get married.",
+     "walkthrough": "The parties are political and the house is Parliament. British MPs from opposing sides may agree to stay away from a vote together, so that neither side loses by it.",
+     "definitionFit": "It is the arrangement by which two MPs from rival parties are joined together and both miss a vote."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parties"
+    }
    }
   },
   {
@@ -285,6 +883,43 @@
    "clue": {
     "text": "Urge to action is in sight so it is said",
     "enumeration": "6"
+   },
+   "solution": "INCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Urge to action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INCITE",
+     "indicators": [
+      {
+       "text": "so it is said",
+       "at": 27,
+       "note": "what is said reaches the ear, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in sight",
+       "at": 18,
+       "gives": "INSIGHT",
+       "note": "these two words are taken as printed, run together when spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a sudden wish to do something is about to appear.",
+     "walkthrough": "'Urge' looks like a noun, a desire; in the definition it is a verb, an instruction to stir somebody up.",
+     "definitionFit": "To stir people up, as to riot or rebellion, is to push them into doing something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Urge"
+    }
    }
   },
   {
@@ -298,6 +933,49 @@
    "clue": {
     "text": "Protective headgear for boy opening up stamped addressed envelope",
     "enumeration": "6"
+   },
+   "solution": "SALADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protective headgear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "opening up",
+       "at": 28,
+       "note": "to open something up is to part it, so one piece makes a gap in the other and sits there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stamped addressed envelope",
+       "at": 39,
+       "gives": "SAE",
+       "note": "SAE is the usual British abbreviation, for a reply envelope sent with the postage paid"
+      },
+      {
+       "words": "boy",
+       "at": 24,
+       "gives": "LAD",
+       "note": "a lad is a boy or young man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child wears a helmet to tackle the post.",
+     "walkthrough": "The word is a less common spelling of 'sallet', a light medieval helmet that curves out over the back of the neck.",
+     "definitionFit": "It is a light helmet worn by soldiers in the fifteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -321,6 +999,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHEWILDERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where politicians find themselves after their exodus from office?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where politicians find themselves after their exodus from office?",
+       "at": 0,
+       "note": "exodus recalls the Israelites, who left Egypt and wandered the desert for forty years; the same phrase is used of public figures who have lost power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ministers wonder where they have ended up after leaving their posts.",
+     "walkthrough": "'Exodus' is the pointer: the biblical book tells of a people wandering in the desert, and politicians out of power are said to be in the same place.",
+     "definitionFit": "The phrase describes a politician out of power and influence, as Churchill was in the 1930s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exodus"
+    }
    }
   },
   {
@@ -334,6 +1041,48 @@
    "clue": {
     "text": "High award given to actor as formality",
     "enumeration": "6"
+   },
+   "solution": "STARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "formality",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 11,
+       "note": "what is given to someone is added to what they have, so one piece is joined to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "actor",
+       "at": 20,
+       "gives": "STAR",
+       "note": "a star is a leading actor in a film or play"
+      },
+      {
+       "words": "High award",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British order limited to 65 members"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer gets a great honour purely for the sake of protocol.",
+     "walkthrough": "The award comes first in the clue but last in the answer, because it is 'given to' the actor. The Companion of Honour is a British distinction.",
+     "definitionFit": "Stiffness of manner is named after the laundry substance that stiffens collars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "formality"
+    }
    }
   },
   {
@@ -347,6 +1096,48 @@
    "clue": {
     "text": "Compassionate chap in an outcry",
     "enumeration": "6"
+   },
+   "solution": "HUMANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compassionate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an outcry",
+       "at": 22,
+       "gives": "HUE",
+       "note": "a hue is a clamour, as in the phrase 'hue and cry'"
+      },
+      {
+       "words": "chap",
+       "at": 14,
+       "gives": "MAN",
+       "note": "a chap is an informal British word for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind fellow is caught up in a public protest.",
+     "walkthrough": "'Hue' in the sense of shouting survives almost only in 'hue and cry', once the call to chase a criminal.",
+     "definitionFit": "Someone who is kind and wants to spare others suffering fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outcry"
+    }
    }
   },
   {
@@ -360,6 +1151,46 @@
    "clue": {
     "text": "Accustomed to being injured without justice",
     "enumeration": "6"
+   },
+   "solution": "INURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accustomed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 28,
+       "note": "to be without something is to lack it, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "injured",
+       "at": 20
+      },
+      {
+       "words": "justice",
+       "at": 36,
+       "gives": "J",
+       "note": "J is the legal abbreviation for Justice, a judge's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is used to getting hurt and never having the wrong put right.",
+     "walkthrough": "'Justice' looks like fairness, but it is a judge, whose title is shortened to one letter in law reports.",
+     "definitionFit": "Someone hardened to a thing by long exposure is used to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "justice"
+    }
    }
   },
   {
@@ -379,6 +1210,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INFACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Truly",
+      "at": 0,
+      "meaning": "really, used to stress that something is so"
+     },
+     {
+      "text": "non-fictional",
+      "at": 6,
+      "meaning": "belonging to the real world and not to invented stories"
+     }
+    ],
+    "explanation": {
+     "surface": "A book is said to be entirely free of invention.",
+     "walkthrough": "'Truly' seems to strengthen the word after it; the two are separate definitions.",
+     "definitionFit": "Both senses rest on reality: one means really, the other describes what is not made up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Truly"
+    }
    }
   },
   {
@@ -392,6 +1247,31 @@
    "clue": {
     "text": "In the pink no doubt, but running erratically",
     "enumeration": "7"
+   },
+   "solution": "HUNTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the pink no doubt",
+      "at": 0,
+      "meaning": "pink is the traditional name for the scarlet coat of a rider to hounds"
+     },
+     {
+      "text": "running erratically",
+      "at": 26,
+      "meaning": "an engine does this when its speed keeps rising and falling"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in fine health is jogging all over the place.",
+     "walkthrough": "'In the pink' usually means in good health, but here it is clothing: British foxhunters call their scarlet coats 'pink'. The second sense belongs to engineers.",
+     "definitionFit": "Riders after foxes wear 'pink' coats, and an engine whose speed surges up and down is described with the same word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pink"
+    }
    }
   },
   {
@@ -405,6 +1285,40 @@
    "clue": {
     "text": "It sailed in fargone days .",
     "enumeration": "4"
+   },
+   "solution": "ARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you to look inside the words that come next, where the letters stand in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fargone days",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel crossed the seas long ago.",
+     "walkthrough": "In Greek myth this was the ship in which Jason sought the Golden Fleece, so the far-off days suit it.",
+     "definitionFit": "It is the ship that carried Jason and his crew in the Greek legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -418,6 +1332,41 @@
    "clue": {
     "text": "Nothing the matter with work",
     "enumeration": "4"
+   },
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      },
+      {
+       "words": "the matter",
+       "at": 8,
+       "gives": "PUS",
+       "note": "matter is what oozes from an infected wound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything is going well at the office.",
+     "walkthrough": "'The matter' looks like 'the trouble', but it is the unpleasant substance in an infected spot.",
+     "definitionFit": "It is the Latin word for a composition, used in numbering a composer's pieces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -429,11 +1378,40 @@
    },
    "length": 4,
    "clue": {
-    "text": "Look after 5/6ths of a shill, ing",
+    "text": "Look after 5/6ths of a shilling",
     "enumeration": "4",
     "asPrinted": [
      "5/6ths"
     ]
+   },
+   "solution": "TEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEN D",
+     "parts": [
+      {
+       "words": "5/6ths of a shilling",
+       "at": 11,
+       "note": "a shilling was twelve old pence, and the old penny was written d, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to mind most of a small coin.",
+     "walkthrough": "Before Britain's money went decimal in 1971 a shilling held twelve pence, so work out the fraction and write the sum with the old penny sign.",
+     "definitionFit": "To care for a garden, a flock or a patient is to mind it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
    }
   },
   {
@@ -453,6 +1431,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BADEXAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor specimen",
+      "at": 0,
+      "meaning": "a sample that represents its kind badly"
+     },
+     {
+      "text": "not to be imitated",
+      "at": 15,
+      "meaning": "describes behaviour that others should avoid following"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is such a sorry creature that nobody should copy them.",
+     "walkthrough": "The clue reads as one description of a person; cut it at the comma and each half stands alone, one about samples and one about conduct.",
+     "definitionFit": "One sense is an inferior sample of its kind, the other a model of conduct that nobody should follow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "specimen"
+    }
    }
   },
   {
@@ -466,6 +1468,41 @@
    "clue": {
     "text": "Sightseers in the Mersey estuary",
     "enumeration": "4"
+   },
+   "solution": "EYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sightseers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you to look inside the words that come next, where the letters stand in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Mersey estuary",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists are visiting the river mouth at Liverpool.",
+     "walkthrough": "'Sightseers' looks like tourists; take it literally, as the things that see sights. The Mersey is the river at Liverpool in north-west England.",
+     "definitionFit": "They are the organs of vision, so they are literally what sees the sights."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sightseers"
+    }
    }
   },
   {
@@ -477,8 +1514,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "Like film sets inside location",
+    "text": "Like film sets inside dislocation",
     "enumeration": "10"
+   },
+   "solution": "SENSITISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dislocation",
+       "at": 22,
+       "note": "dislocation is a putting out of joint, so the letters are knocked out of their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sets inside",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scenery for a movie is stored in a state of upheaval.",
+     "walkthrough": "'Film sets' wants to be read as movie scenery; split it, because 'film' is the photographic kind and 'sets' belongs to the wordplay.",
+     "definitionFit": "Photographic film is treated with chemicals so that it reacts to light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   }
  ]
