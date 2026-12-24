@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -462,11 +463,32 @@
     "enumeration": "7"
    },
    "solution": "DERANGE",
-   "annotationWithheld": {
-    "why": "'Confuse the grandee': DERANGE is an anagram of 'grandee', but 'Confuse' is the only word that could signal the anagram and also the only word that defines the answer, so it does two jobs",
-    "clue": "Confuse the grandee",
-    "answer": "DERANGE",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "grandee",
+       "at": 12,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to bewilder a Spanish nobleman.",
+     "walkthrough": "'Confuse' looks like the signal for an anagram, but it is the definition, and the clue has no separate signal.",
+     "definitionFit": "Both verbs can mean to throw into disorder or unsettle the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Confuse"
+    }
    }
   },
   {
