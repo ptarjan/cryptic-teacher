@@ -2893,6 +2893,93 @@ def tele_left_edge(img, x0, top, grid):
     return x0
 
 
+#: HUNG_NUMBERS: four clue columns under a grid (ACROSS over the first two, DOWN under it and on) hang their numbers left of
+#: the grid, further than the margin of a paper whose lists usually stand over it (15 px), so the crop began between column 1's
+#: numbers and its words: no number on any of its lines, the column skipped as no clue or dropped as prose, never shown to the
+#: VLM (1930-31 Telegraph). A constant 40 px does not do: the column rule stands 34-56 px left of the text and reads as a "1"
+#: before a number, or the numbers reach further still. The edge is MEASURED: the text's left edge is where the pixel columns
+#: under the grid turn inked after the rightmost white run (HUNG_GAP px, under HUNG_GAP_INK) from HUNG_TEXT left and right of
+#: the grid's edge; a margin that stops short of HUNG_EDGE[0] left of the text is widened to the whitest pixel column HUNG_EDGE
+#: left of it, between the numbers and the rule. Read over HUNG_DEPTH of the grid's width under its foot (below it the book
+#: notice's box inks the gap). All in px at SCAN_WIDTH. tele_left_edge walks to a 14 px gutter, wider than any here; ft_hang
+#: needs a first column with no number at all and a read already made. Read-time only: no scan key moves. The title-over
+#: four-column windows alone ("titlequarters"): the "quarters" window of a title beside or over its lists is unchanged.
+HUNG_TEXT, HUNG_EDGE, HUNG_GAP, HUNG_GAP_INK, HUNG_CLEAR = (45, 30), (28, 34), 5, 0.05, 0.02
+HUNG_DEPTH = 0.38
+#: A column rule alone never widens the margin: what the wider crop takes in (from the measured edge to HUNG_PEEK right of
+#: the old one, as deep as the lists, QUARTER_SHALLOW) must hold numbers: HUNG_ROWS runs of pixel rows or more, each
+#: HUNG_DIGIT_HIGH high and HUNG_DIGIT_WIDE or more across (the two digits of a number up to HUNG_DIGIT_GAP apart), pixel
+#: columns inked over HUNG_STROKE of the height left out. A rule is one such column, one run the strip's height, or
+#: narrower than a digit. Numbers the old margin already holds (a digit's edge alone past it) are no run either.
+HUNG_ROWS, HUNG_PEEK, HUNG_DIGIT_WIDE, HUNG_DIGIT_GAP, HUNG_DIGIT_HIGH, HUNG_STROKE = 3, 6, 5, 8, (7, 24), 0.8
+
+
+def hung_rows(dark, k):
+    """The numbered rows of `dark` (pixel rows of booleans, a strip of the page at a text column's left; HUNG_ROWS)."""
+    rows = [[x for x, on in enumerate(row) if on] for row in dark]
+    inked = {}
+    for row in rows:
+        for x in row:
+            inked[x] = inked.get(x, 0) + 1
+    stroke = {x for x, n in inked.items() if n > HUNG_STROKE * len(rows)}
+    found, run = 0, []  # run: (row, first x, last x) of the widest cluster of each inked pixel row
+    for y, row in enumerate(rows + [[]] * 3):
+        clusters = []
+        for x in (x for x in row if x not in stroke):
+            if clusters and x - clusters[-1][1] - 1 <= HUNG_DIGIT_GAP * k:
+                clusters[-1][1] = x
+            else:
+                clusters.append([x, x])
+        if clusters:
+            run.append((y, *max(clusters, key=lambda c: c[1] - c[0])))
+        elif run and y - run[-1][0] > 1:  # one faded pixel row does not end a number
+            high = run[-1][0] - run[0][0] + 1
+            wide = max(r[2] for r in run) - min(r[1] for r in run) + 1
+            found += HUNG_DIGIT_HIGH[0] * k <= high <= HUNG_DIGIT_HIGH[1] * k and wide >= HUNG_DIGIT_WIDE * k
+            run = []
+    return found
+
+
+def hung_edge(ink, gx0, x0, k):
+    """The left edge a crop from `x0` needs to hold the clue numbers hung left of the text under a grid whose left edge is
+    `gx0`, else `x0` (HUNG_NUMBERS). `ink`: {x: share of the pixel column under the grid that is dark}; `k`: the scan's px
+    per px at SCAN_WIDTH."""
+    text, run = None, 0
+    for x in range(int(gx0 - HUNG_TEXT[0] * k), int(gx0 + HUNG_TEXT[1] * k)):
+        if ink.get(x, 0) < HUNG_GAP_INK:
+            run += 1
+            continue
+        if run >= max(2, round(HUNG_GAP * k)):
+            text = x
+        run = 0
+    if text is None or x0 <= text - HUNG_EDGE[0] * k:
+        return x0
+    left, right = max(0, int(text - HUNG_EDGE[1] * k)), int(text - HUNG_EDGE[0] * k)
+    if not any(ink.get(x, 0) >= HUNG_CLEAR for x in range(right, text - max(2, round(HUNG_GAP * k)))):
+        return x0  # nothing hangs there
+    edge = min(range(left, right + 1), key=lambda x: (ink.get(x, 0), -x))
+    return min(x0, edge) if ink.get(edge, 0) < HUNG_CLEAR else x0
+
+
+def hung_margin(img, grid, margin):
+    """`margin`, the paper's, widened to hold the clue numbers hung left of the first of four clue columns under `grid`
+    (hung_edge)."""
+    import numpy as np
+    gx0, _, gx1, gy1 = (int(v) for v in grid)
+    k = img.width / SCAN_WIDTH
+    lo, hi = max(0, gx0 - int(80 * k)), min(img.width, gx0 + int(40 * k))
+    top, foot = gy1 + int(25 * k), min(img.height, gy1 + int(QUARTER_SHALLOW * (gx1 - gx0)))
+    edge_rows = int(HUNG_DEPTH * (gx1 - gx0)) - int(25 * k)
+    if foot <= top or edge_rows <= 0 or hi <= lo:
+        return margin
+    dark = np.asarray(img.crop((lo, top, hi, foot)).convert("L")) < SUB_INK
+    x0 = gx0 - margin
+    edge = hung_edge(dict(zip(range(lo, hi), dark[:edge_rows].mean(axis=0).tolist())), gx0, x0, k)
+    if edge >= x0 or hung_rows(dark[:, max(0, edge - lo):max(0, x0 + round(HUNG_PEEK * k) - lo)].tolist(), k) < HUNG_ROWS:
+        return margin
+    return gx0 - edge
+
+
 def gutter(lines, grid, top, lo=None, hi=None):
     """The x between two clue columns over the grid: the middle of the
     longest run of x in [lo, hi) (by default the grid's middle half) that
@@ -5184,11 +5271,23 @@ def ink_quarters(img, grid):
     return ink_cuts(img, grid)[0]
 
 
-def quarter_gutters(img, grid):
+#: TITLE_QUARTERS_SHALLOW: the book notice and the prize winners' under a title-over page's clue lists run across the columns,
+#: so ink measured SUB_DEPTH grid widths deep found the first gutter inked (0.06-0.16 against QUARTER_WHITE) and the page was
+#: never read in four columns (1930-31 Telegraph, its Fridays above all). The title-over window's gutters are sought again in
+#: the QUARTER_SHALLOW of a grid width the lists themselves fill.
+QUARTER_SHALLOW = 0.55
+
+
+def title_quarters(img, grid):
+    """Whether the ink under a title-over page's `grid` shows four clue columns, down to SUB_DEPTH or QUARTER_SHALLOW."""
+    return quarter_gutters(img, grid) or quarter_gutters(img, grid, QUARTER_SHALLOW)
+
+
+def quarter_gutters(img, grid, depth=None):
     """Whether the ink under `grid` holds all three gutters of four clue columns: each ink_quarters cut within
     QUARTER_SLACK of QUARTER_AT's share of the grid's width, and the pixel columns about the first two (a few px) white
-    (QUARTER_WHITE of their rows inked)."""
-    cuts, share, gx0 = ink_cuts(img, grid)
+    (QUARTER_WHITE of their rows inked). `depth` as ink_cuts'."""
+    cuts, share, gx0 = ink_cuts(img, grid, depth)
     width = grid[2] - grid[0]
     if width <= 0 or not len(share):
         return False
@@ -5202,12 +5301,13 @@ def quarter_gutters(img, grid):
     return True
 
 
-def ink_cuts(img, grid):
-    """(ink_quarters' tuple, the share of each pixel column under `grid` inked, the grid's left edge)."""
+def ink_cuts(img, grid, depth=None):
+    """(ink_quarters' tuple, the share of each pixel column under `grid` inked, the grid's left edge), over `depth`
+    (SUB_DEPTH) of the grid's width under its foot."""
     import numpy as np
     gx0, _, gx1, gy1 = grid
     width = gx1 - gx0
-    ink = np.asarray(img.crop((int(gx0), int(gy1) + 5, int(gx1) + 15, min(img.height, int(gy1 + SUB_DEPTH * width)))).convert("L")) < SUB_INK
+    ink = np.asarray(img.crop((int(gx0), int(gy1) + 5, int(gx1) + 15, min(img.height, int(gy1 + (depth or SUB_DEPTH) * width)))).convert("L")) < SUB_INK
     share = ink.mean(axis=0) if ink.size else np.zeros(int(width) + 15)
     cuts = []
     for lo, hi in QUARTER_SPANS:
@@ -8430,13 +8530,33 @@ def quarter_lead(line):
     return int(m.group(1)) if m else None
 
 
+#: QUARTER_MISREAD: one number of a column's part that falls out of the list's order ("14 Material" read "4 Material" between 13
+#: and 22) refused the whole band order, and the second column's ACROSS clues were parsed under DOWN (1931-12-18 No 1939). Of
+#: QUARTER_MISREAD_LEAST numbers or more, one may be out.
+QUARTER_MISREAD_LEAST = 5
+
+
+def quarter_rising(nums):
+    """`nums` if they never fall; less the one number whose leaving makes them so (QUARTER_MISREAD); else None."""
+    def rises(seq):
+        return not any(b < a for a, b in zip(seq, seq[1:]))
+    if rises(nums):
+        return nums
+    if len(nums) >= QUARTER_MISREAD_LEAST:
+        for i in range(len(nums)):
+            rest = nums[:i] + nums[i + 1:]
+            if rises(rest):
+                return rest
+    return None
+
+
 def quarter_bands_rise(over0, under0, over1, under1):
     """Whether the clue numbers of a first-two-columns band layout (the ACROSS lists' ends over a cut, the DOWN list's start under it:
     `over0`/`under0` the first column's, `over1`/`under1` the second's) rise as the two lists do: each part rising, the first column's
     ACROSS carried on at the top of the second, the DOWN list starting again under the cut and carried on below it."""
+    over0, under0 = quarter_rising(over0), quarter_rising(under0)
     return bool(over0 and under0 and over1 and under1) and under0[0] < over0[-1] and under1[0] > under0[-1] \
-        and over1[0] > over0[-1] and not any(b < a for a, b in zip(over0, over0[1:])) \
-        and not any(b < a for a, b in zip(under0, under0[1:]))
+        and over1[0] > over0[-1]
 
 
 def quarter_descents(cols):
@@ -8454,20 +8574,21 @@ def quarter_descents(cols):
 QUARTER_FIRST_DOWN = True
 
 
-def quarter_first_down(cols, first_at):
-    """`cols` in print order for a DOWN heading mid first column with the second column cut at its height, else `cols`."""
+def quarter_first_down(cols, first_at, a=0):
+    """`cols` in print order for a DOWN heading mid column `a` (the first, or the third: 1930-08-25) with the column after it
+    cut at its height, else `cols`."""
     if len(first_at) != 1 or first_at[0] == 0 or not QUARTER_FIRST_DOWN:
         return cols
     k = first_at[0]
-    head = cols[0][k]
+    head = cols[a][k]
     mid = head[0] + head[1]
-    over1 = [line for line in cols[1] if line[0] + line[1] < mid]
-    under1 = [line for line in cols[1] if line[0] + line[1] > mid]
-    over0, under0 = cols[0][:k], cols[0][k + 1:]
+    over1 = [line for line in cols[a + 1] if line[0] + line[1] < mid]
+    under1 = [line for line in cols[a + 1] if line[0] + line[1] > mid]
+    over0, under0 = cols[a][:k], cols[a][k + 1:]
     nums = [[n for n in map(quarter_lead, part) if n is not None] for part in (over0, under0, over1, under1)]
     if not (over1 and under1 and quarter_bands_rise(*nums)):
         return cols
-    got = [over0, over1, [head, *under0, *under1], cols[2], cols[3]]
+    got = [*cols[:a], over0, over1, [head, *under0, *under1], *cols[a + 2:]]
     return got if quarter_descents(got) < quarter_descents(cols) else cols
 
 
@@ -8481,6 +8602,9 @@ def quarter_reading_order(cols):
     first_at = [i for i, line in enumerate(cols[0]) if printed_heading(line[4]) == "DOWN"]
     if first_at and not any(printed_heading(line[4]) == "DOWN" for c in cols[1:] for line in c):
         return quarter_first_down(cols, first_at)
+    third_at = [i for i, line in enumerate(cols[2]) if printed_heading(line[4]) == "DOWN"]
+    if third_at and not any(printed_heading(line[4]) == "DOWN" for c in (cols[0], cols[1], cols[3]) for line in c):
+        return quarter_first_down(cols, third_at, 2)
     at = [i for i, line in enumerate(cols[1]) if printed_heading(line[4]) == "DOWN"]
     if len(at) != 1 or at[0] == 0 or any(printed_heading(line[4]) == "DOWN" for c in (cols[0], *cols[2:]) for line in c):
         return cols
@@ -8557,6 +8681,10 @@ def text_columns(cols):
     """The columns column_text reads, in the print's column order: a page's prose left out, a rule's mark off a number."""
     if PROSE_WINDOWS and len(cols) > 1:
         clue = [c for c in cols if not vlm.prose([c])]
+        if len(cols) == 4 and clue:
+            # A dropped column keeps its place, empty: quarter_reading_order reads the four by place, and one faded column of
+            # the DOWN list dropped as prose left the other three in print order, ACROSS run into DOWN (1931-12-18).
+            clue = [c if c in clue else [] for c in cols]
         cols = clue or cols
     if len(cols) == 4:
         # The four columns under a 1936-40 Times grid: a rule between two reads as "[" before a number, glueing that clue
@@ -28760,7 +28888,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # Telegraph prints its lists as the Times' then, ACROSS over the first two columns, DOWN under them and on in the third and
         # fourth, with no counts), the lists are read in those four columns first of the other windows, kept only if they read better.
         under_grid = located_grid(d, leaf, img, hit["box"], False)[0]
-        if under_grid is not None and quarter_gutters(img, under_grid):
+        if under_grid is not None and title_quarters(img, under_grid):
             alts.insert(0, ("titlequartersheads", None))
             alts.insert(0, ("titlequarters", None))
     # NUMBERED_FIRST: a title lying under the Quick's caption (tele_title_under_quick) is the Quick's, so every window built on it (the
@@ -29049,6 +29177,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             third = guardian_across_top(lines, gbox, third, hit["box"][3])
         third = guardian_fourth(lines, gbox, third)
     m = paper.margin
+    if titlequarters and side == "below" and gbox is not None:  # the "quarters" window keeps its paper's margin
+        m = hung_margin(img, gbox, m)  # HUNG_NUMBERS
     # Clues over the grid: from the title line down, split where the fewest
     # words of any reading cross.
     top = hit["box"][1] - 10 if paper.clues_above else over_top
@@ -29635,7 +29765,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
              and gbox[2] - gbox[0] >= QUARTER_WIDTH else
              under_gutter(every, gbox, UNDER_FIFTIES if paper.key == "gale" and "1950" <= d.name[:4] <= "1959" and kind != "plainunder" else None)) \
             if above is None and left is None and not right else None
-        quartered = (paper.key == "gale" and quarter_print(paper, d) or alt_window_paper(paper) and quarter_gutters(img, gbox)) \
+        quartered = (paper.key == "gale" and quarter_print(paper, d)
+                     or alt_window_paper(paper) and (title_quarters if titlequarters else quarter_gutters)(img, gbox)) \
             and above is None and left is None and not right and not over and not wide
         if over and paper.key == "galeindependent":
             split = indy_under_columns(every, gbox, split, m)

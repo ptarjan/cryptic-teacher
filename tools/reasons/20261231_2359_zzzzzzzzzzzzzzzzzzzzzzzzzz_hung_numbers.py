@@ -1,0 +1,25 @@
+"""HUNG_NUMBERS / TITLE_QUARTERS_SHALLOW (fa.hung_margin, fa.title_quarters, fa.quarter_rising; read-time, no scan, solution
+or key reads them).
+Fault (12-23, Gale Telegraph 1930-31, title over the grid, four clue columns under it): the crop began 15 px left of the grid,
+between column 1's hung numbers and its words (72 pages, 526 blank lights); the column order then failed on the numbers lost; and
+ink under the lists (notices) kept pages from being read in four columns at all.
+Rules (no paper or year named): the four-column window's left edge is measured from the ink; one misread number or a column
+dropped as prose no longer keeps the columns in print order; the gutters are sought again no deeper than the lists.
+Due: a 1930-31 Gale Telegraph page left unfiled from a title-over window, or with no reading that parses, read before REREAD."""
+from fix_reasons import Reason
+
+TEXT = "Page with four clue columns under its grid lost the first column's hung numbers, read from the measured edge since"
+REREAD = "2026-12-24T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+EDITIONS = ("GaleTelegraph1930UKEnglish/", "GaleTelegraph1931UKEnglish/")
+
+
+def due(row):
+    import file_archive_org_puzzles as fa
+    if "inputs" not in (row or {}) or not str(row.get("edition") or "").startswith(EDITIONS) \
+            or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
+        return False
+    return any(v.get("cause") == "no-reading-parses" or v.get("window") in fa.TITLE_OVER_KINDS and v.get("unfiled")
+               for v in row.get("verdicts") or ())
+
+
+REASON = Reason(TEXT, rank=1, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)
