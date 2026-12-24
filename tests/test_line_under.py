@@ -31,8 +31,8 @@ def test_a_clue_that_goes_on_with_the_line_under_is_laid_as_before():
 
 
 def test_a_clue_that_holds_the_line_already_stands():
-    windows = page("18 This headache would be in", "18 This headache would be in Germisny", "(8)")
-    assert laid("This headache would be in Germany", windows) == "This headache would be in Germany"
+    windows = page("18 This headache would be in", "18 This headache would be in Germisny", "they say (8)")
+    assert laid("This headache would be in Germany they say", windows) == "This headache would be in Germany they say"
 
 
 if __name__ == "__main__":

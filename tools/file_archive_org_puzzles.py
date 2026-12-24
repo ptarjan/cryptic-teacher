@@ -23715,8 +23715,8 @@ def edge_pairs(windows, short=False):
 #: both ("settling he will settle always", "is sure to some rise!", "party will p doubtless"). The print says where the scrap
 #: ends: at the first two words of the line under the cut one (one word is met anywhere down a clue). The longer line's words
 #: stand in the scrap's place when they are more than it by two letters at least; else the clue holds the line already ("in
-#: Germany" against a reading "in Germisny") and stands. A clue that goes on with no such words, over a line that reads words,
-#: is laid as before.
+#: Germany" against a reading "in Germisny") and stands. A clue with no such words is laid as before (a clue that ends on the cut
+#: line is one: taking all that follows for scrap kept the print's words out, "melted (Tempest)", 8037 19 down).
 class CutWords(list):
     """The last words of a line a window cut (edge_pairs'), and `line`, that line's box."""
 
@@ -23732,22 +23732,20 @@ def _pitch_once(windows):
 
 
 def lines_below(windows, line, geo):
-    """(the first two words of each line `windows` read under the box `line` at the page's pitch and indent `geo` (_pitch), whether
-    one of them opens another clue or is its count alone)."""
+    """The first two words of each line `windows` read under the box `line` at the page's pitch and indent `geo` (_pitch) that goes
+    on with its clue: none of a line that opens another clue or is its count alone."""
     pitch, indent, itol = geo
     mid = (line[1] + line[3]) / 2
-    words, ends = set(), False
+    words = set()
     for _, found in windows:
         for b in found:
             if abs((b[1] + b[3]) / 2 - mid - pitch) < 0.3 * pitch and -itol < b[0] - line[0] < indent + itol:
                 text = str(b[4]).strip()
                 opening = tuple(itertools.takewhile(bool, ("" if t[0] in "([{\uff08" else _squeeze(t) for t in text.split()[:2])))
-                # a count alone or a clue's number ends the clue; a longer figure ("1910 (5)") is a word of it
-                if not opening or re.fullmatch(r"\d{1,2}", opening[0]) or _clue_number(text) is not None:
-                    ends = True
-                else:
+                # a count alone or a clue's number is no more of the clue; a longer figure ("1910 (5)") is a word of it
+                if opening and not re.fullmatch(r"\d{1,2}", opening[0]) and _clue_number(text) is None:
                     words.add(opening)
-    return words, ends
+    return words
 
 
 def rest_after(extra, rest, windows, lines):
@@ -23757,13 +23755,9 @@ def rest_after(extra, rest, windows, lines):
     if geo is None:
         return rest
     under = [lines_below(windows, ln, geo) for ln in set(lines)]
-    words = {w for u in under for w in u[0]}
+    words = {w for u in under for w in u}
     at = next((k for k in range(len(rest)) if any(all(_held_word(_joined([w]), u) for w, u in zip(rest[k:], opening))
                                                   for opening in words)), None)
-    if at is None:
-        if words or not any(u[1] for u in under):
-            return rest
-        at = len(rest)  # the clue ends on this line
     if not at or not extra:
         return rest
     return rest[at:] if len(_joined(extra)) > len(_joined(rest[:at])) + 1 else None
