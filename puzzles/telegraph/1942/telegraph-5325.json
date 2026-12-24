@@ -15,8 +15,141 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "FUHRER",
+    "sure": 88,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CHIC",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MERCER",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "FABRIC",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MERE",
+    "sure": 88,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "CAPUCHIN",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ELATED",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BARRACKS",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "WARSHIP",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "WHARFINGER",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "AHEAD",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "FIFE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EMBARGO",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CHER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "HAUSA",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "FLAT",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TWELFTH",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "EDDY",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "YARROW",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "SPIRITLAMP",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "SASHES",
+    "sure": 94,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SHORES",
+    "sure": 98,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "HOST",
+    "sure": 98,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "MARS",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "SERGEANT",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +162,54 @@
    "clue": {
     "text": "In this carriage a sailor would make a gourd",
     "enumeration": "6"
+   },
+   "solution": "CALASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this carriage",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that something extra has to be put inside before the longer word appears, so here it must come out again"
+      },
+      {
+       "text": "would make",
+       "at": 26,
+       "note": "would make tells you the longer word is only the result of an addition, so undo that addition"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gourd",
+       "at": 37,
+       "gives": "CALABASH",
+       "note": "a calabash is a gourd whose dried shell is used as a bottle"
+      },
+      {
+       "words": "a sailor",
+       "at": 17,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman, a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor riding in a carriage turns it into a vegetable.",
+     "walkthrough": "The clue runs backwards from usual: it says what the answer becomes once the sailor climbs aboard, so take him out of the gourd.",
+     "definitionFit": "It is a light, low-wheeled horse-drawn vehicle with a folding hood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sailor"
+    }
    }
   },
   {
@@ -42,6 +223,34 @@
    "clue": {
     "text": "The arch enemy",
     "enumeration": "6"
+   },
+   "solution": "FUHRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The arch enemy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The arch enemy",
+       "at": 0,
+       "note": "arch can mean chief, so this is the chief of the enemy side when the puzzle appeared in 1942"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has one particular foe worse than all the rest.",
+     "walkthrough": "The date matters: this is a British wartime puzzle, and the enemy's chief was known by his German title.",
+     "definitionFit": "Hitler took this German title, meaning leader, and in 1942 he was Britain's principal foe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arch"
+    }
    }
   },
   {
@@ -55,6 +264,33 @@
    "clue": {
     "text": "A la mode",
     "enumeration": "4"
+   },
+   "solution": "CHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A la mode",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A la mode",
+       "at": 0,
+       "note": "a French phrase used in English for being in fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is done in the latest fashion.",
+     "walkthrough": "This is a straight definition with no letter play; the French phrase nudges you towards another word borrowed from French.",
+     "definitionFit": "Both are French borrowings for stylish or fashionable."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +304,12 @@
    "clue": {
     "text": "Two of them side could make cricket team",
     "enumeration": "4"
+   },
+   "solution": "ONES",
+   "annotationWithheld": {
+    "why": "Held as 'Two of them side could make cricket team': words are missing (probably 'side by side' and 'a'), more than three letters, and there is no scan or other print to supply them",
+    "clue": "Two of them side could make cricket team",
+    "answer": "ONES"
    }
   },
   {
@@ -79,8 +321,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Liveryman who on sold",
+    "text": "Liveryman who once sold",
     "enumeration": "6"
+   },
+   "solution": "MERCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liveryman who once sold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liveryman who once sold",
+       "at": 0,
+       "note": "a liveryman here is a member of a London livery company, one of the old trade guilds, not a uniformed servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A uniformed servant used to be in trade.",
+     "walkthrough": "The livery companies are the City of London's old trade guilds; this one heads their order of precedence and began with dealers in cloth. The sentence seems to run on into 6 down.",
+     "definitionFit": "The Mercers are a London livery company whose members were originally traders in textiles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Liveryman"
+    }
    }
   },
   {
@@ -94,6 +364,34 @@
    "clue": {
     "text": "this material",
     "enumeration": "6"
+   },
+   "solution": "FABRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "this material",
+       "at": 0,
+       "note": "material is meant as cloth; the small opening letter suggests the sentence carries on from the clue before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points to some unspecified stuff.",
+     "walkthrough": "This is a straight definition with no letter play. It seems to finish the sentence begun at 5 down, about what the liveryman once sold.",
+     "definitionFit": "Material in the sense of cloth or textile is the same thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -105,8 +403,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "This man is not nice warily a lake-dweller",
+    "text": "This man is not necessarily a lake-dweller",
     "enumeration": "4"
+   },
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This man is not necessarily a lake-dweller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This man is not necessarily a lake-dweller",
+       "at": 0,
+       "note": "put the wanted word before man: it can mean 'nothing more than', though it is also an old word for a lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man should not be assumed to live beside a lake.",
+     "walkthrough": "The pun rests on the phrase 'a mere man', somebody who is only human. 'Mere' is also a lake, as in Windermere in the English Lake District.",
+     "definitionFit": "A 'mere man' is only a man, although a mere is also a lake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lake-dweller"
+    }
    }
   },
   {
@@ -120,6 +447,33 @@
    "clue": {
     "text": "A Franciscan friar",
     "enumeration": "8"
+   },
+   "solution": "CAPUCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Franciscan friar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Franciscan friar",
+       "at": 0,
+       "note": "a member of one of the branches of the order founded by St Francis of Assisi"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friar belongs to the order of St Francis.",
+     "walkthrough": "This is a straight definition with no letter play. This branch of the order is named after its long pointed hood.",
+     "definitionFit": "The Capuchins are an independent branch of the order of St Francis."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -133,6 +487,34 @@
    "clue": {
     "text": "In high spirits",
     "enumeration": "6"
+   },
+   "solution": "ELATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In high spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In high spirits",
+       "at": 0,
+       "note": "spirits here are a person's mood, not drinks or ghosts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is in a very cheerful mood.",
+     "walkthrough": "This is a straight definition with no letter play.",
+     "definitionFit": "Someone who is overjoyed is in this buoyant mood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirits"
+    }
    }
   },
   {
@@ -146,6 +528,35 @@
    "clue": {
     "text": "Wherein the spirits of the soldiers are kept up?",
     "enumeration": "8"
+   },
+   "solution": "BARRACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein the spirits of the soldiers are kept up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein the spirits of the soldiers are kept up?",
+       "at": 0,
+       "note": "spirits are both morale and strong drink, and kept up can mean stored on a shelf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere the troops' morale is kept high.",
+     "walkthrough": "Cut the answer after its third letter and it says where a pub stores its bottles: 'spirits' are gin and whisky, 'kept up' on shelves.",
+     "definitionFit": "Soldiers are housed there, and split in two the word suggests shelves for drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
    }
   },
   {
@@ -159,6 +570,45 @@
    "clue": {
     "text": "A tie of pinkish origin",
     "enumeration": "7"
+   },
+   "solution": "KINSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of says the answer is made out of the letters that come next"
+      },
+      {
+       "text": "origin",
+       "at": 17,
+       "note": "origin marks the source material, the letters from which something new is formed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pinkish",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A necktie started out a pale shade of red.",
+     "walkthrough": "'Tie' looks like neckwear because of the colour beside it; it is a bond between people.",
+     "definitionFit": "A blood relationship is a bond, or tie, between people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
    }
   },
   {
@@ -172,6 +622,55 @@
    "clue": {
     "text": "One may hear this animal with not many following from a church tower",
     "enumeration": "6"
+   },
+   "solution": "CURFEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may hear this animal with not many following from a church tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with sets one piece alongside another"
+      },
+      {
+       "text": "following",
+       "at": 39,
+       "note": "following says that the other piece comes afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 18,
+       "gives": "CUR",
+       "note": "a cur is a mongrel dog"
+      },
+      {
+       "words": "not many",
+       "at": 30,
+       "gives": "FEW",
+       "note": "few means not many"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A beast with a small band of followers is heard up in a church tower.",
+     "walkthrough": "The animal and its followers build the word, while the rest, 'One may hear this ... from a church tower', describes it: an evening bell.",
+     "definitionFit": "The curfew was a bell rung in the evening, commonly from a church tower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "animal"
+    }
    }
   },
   {
@@ -185,6 +684,32 @@
    "clue": {
     "text": "H.M.S.",
     "enumeration": "7"
+   },
+   "solution": "WARSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "H.M.S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "H.M.S.",
+       "at": 0,
+       "note": "the letters before a Royal Navy vessel's name, standing for His (or Her) Majesty's Ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no letter play: the initials belong to vessels of Britain's Royal Navy.",
+     "definitionFit": "The initials introduce the name of a British naval vessel, which is built for fighting."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -198,6 +723,35 @@
    "clue": {
     "text": "Would this workman use his \" tail\" to point with?",
     "enumeration": "10"
+   },
+   "solution": "WHARFINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would this workman use his \" tail\" to point with?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would this workman use his \" tail\" to point with?",
+       "at": 0,
+       "note": "the tail is the back end of the workman's name, whose last six letters are something people point with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer with a tail may be using it to show the way.",
+     "walkthrough": "The quotation marks round 'tail' hint that it belongs to the word, not the man: its last six letters are the digit used for pointing.",
+     "definitionFit": "A wharfinger runs a wharf, and the word ends in 'finger', which one points with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -209,8 +763,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "In her old age a woman perhaps does this an still has her wits about her",
+    "text": "In her old age a woman perhaps does this and still has her wits about her",
     "enumeration": "7"
+   },
+   "solution": "WITHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In her old age a woman perhaps does this and still has her wits about her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 64,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wits",
+       "at": 59
+      },
+      {
+       "words": "her",
+       "at": 70
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An elderly woman may be ageing, but her mind is still sharp.",
+     "walkthrough": "'Has her wits about her' is an idiom for being alert, and here it is also a literal instruction. The opening words give the sense, to shrivel with age.",
+     "definitionFit": "To wither is to shrivel or fade, as a person may in old age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -222,8 +816,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A horse must be th to win by it",
+    "text": "A horse must be this to win by it",
     "enumeration": "5"
+   },
+   "solution": "AHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A horse must be this to win by it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A horse must be this to win by it",
+       "at": 0,
+       "note": "'this' is being in front; 'it' is a short winning margin in racing, the same letters read as two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racehorse has to meet some condition to win.",
+     "walkthrough": "In racing a narrow margin of victory is measured by the horse's own anatomy, 'a head'. Closed up, the same letters mean in front.",
+     "definitionFit": "A horse winning by a head must be in front at the post."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -235,8 +858,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Not only Scottish reg ments use this music instrument",
+    "text": "Not only Scottish regiments use this musical instrument",
     "enumeration": "4"
+   },
+   "solution": "FIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not only Scottish regiments use this musical instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not only Scottish regiments use this musical instrument",
+       "at": 0,
+       "note": "a small shrill flute played with drums in army bands; its name is also that of a Scottish county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bagpipes are perhaps played by more than just the Scottish regiments.",
+     "walkthrough": "'Scottish' tempts you to the bagpipes. It is there because the instrument shares its name with Fife, a county on Scotland's east coast.",
+     "definitionFit": "It is a small high-pitched flute traditionally played with drums in military bands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scottish"
+    }
    }
   },
   {
@@ -248,8 +899,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "A kind of prohibit",
+    "text": "A kind of prohibition",
     "enumeration": "7"
+   },
+   "solution": "EMBARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind of prohibition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kind of prohibition",
+       "at": 0,
+       "note": "an official ban, especially one placed on trade or shipping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been forbidden in one way or another.",
+     "walkthrough": "This is a straight definition with no letter play. 'Prohibition' may suggest the American ban on alcohol, but any ban on trade will do.",
+     "definitionFit": "It is an official ban on trade or on the movement of ships."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,6 +941,31 @@
    "clue": {
     "text": "A little river dear to Oxonians and to the French",
     "enumeration": "4"
+   },
+   "solution": "CHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little river",
+      "at": 0,
+      "meaning": "a shortened name for the Cherwell, which joins the Thames at Oxford; France has a river spelt this way too"
+     },
+     {
+      "text": "dear to Oxonians and to the French",
+      "at": 15,
+      "meaning": "the word a French speaker uses for beloved, and also the stream Oxford people are fond of"
+     }
+    ],
+    "explanation": {
+     "surface": "Oxford people and the French share an affection for a small stream.",
+     "walkthrough": "'Little' suggests a clipped name as well as a small stream: Oxford students punt on the Cherwell. 'Dear' does double service, as fondness and as a word to translate into French.",
+     "definitionFit": "It is a short form of Oxford's Cherwell, and it is French for 'dear'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dear"
+    }
    }
   },
   {
@@ -274,8 +977,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "This African makes good soldier",
+    "text": "This African makes a good soldier",
     "enumeration": "5"
+   },
+   "solution": "HAUSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This African makes a good soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This African makes a good soldier",
+       "at": 0,
+       "note": "a member of a people of northern Nigeria and Niger, many of whom served in Britain's colonial West African forces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Africa does well in the army.",
+     "walkthrough": "This is a straight definition with no letter play. The remark reflects its time: Britain recruited heavily among this people for the Royal West African Frontier Force.",
+     "definitionFit": "The Hausa are a West African people, widely recruited into British colonial regiments."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -289,6 +1019,30 @@
    "clue": {
     "text": "Even often a home",
     "enumeration": "4"
+   },
+   "solution": "FLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even",
+      "at": 0,
+      "meaning": "level, with no bumps or slopes"
+     },
+     {
+      "text": "often a home",
+      "at": 5,
+      "meaning": "a set of rooms on one floor, which many people live in; the British word for an apartment"
+     }
+    ],
+    "explanation": {
+     "surface": "A place frequently serves as somebody's home, surprisingly enough.",
+     "walkthrough": "'Even' looks like an adverb adding emphasis; read it as an adjective describing a surface.",
+     "definitionFit": "A level surface is flat, and in Britain a flat is an apartment people live in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Even"
+    }
    }
   },
   {
@@ -300,8 +1054,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "A date for snooting people",
+    "text": "A date for shooting people",
     "enumeration": "7"
+   },
+   "solution": "TWELFTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A date for shooting people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A date for shooting people",
+       "at": 0,
+       "note": "shooting people are those who shoot game birds, and the date is the August day when their season opens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appointment has been fixed for gunning people down.",
+     "walkthrough": "Nobody is being shot except grouse. The season for these British moorland birds opens on 12 August, called the Glorious Twelfth.",
+     "definitionFit": "The Glorious Twelfth, 12 August, opens the grouse season for those who shoot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
    }
   },
   {
@@ -315,6 +1098,44 @@
    "clue": {
     "text": "It sounds as if this plant might be met on the way to Goring",
     "enumeration": "7"
+   },
+   "solution": "BULRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this plant",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BULRUSH",
+     "indicators": [
+      {
+       "text": "It sounds as if",
+       "at": 0,
+       "note": "it sounds as if means a word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "might be met on the way to Goring",
+       "at": 27,
+       "gives": "BULLRUSH",
+       "note": "a charge by a bull is what one might meet just before being gored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant grows beside the road to an English village on the Thames.",
+     "walkthrough": "Goring is a village on the Thames, and in 1942 also a Nazi leader's name. Lose the capital letter and it is what an angry animal does with its horns.",
+     "definitionFit": "It is a tall reed-like waterside plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Goring"
+    }
    }
   },
   {
@@ -328,6 +1149,35 @@
    "clue": {
     "text": "Current circles",
     "enumeration": "4"
+   },
+   "solution": "EDDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current circles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Current circles",
+       "at": 0,
+       "note": "read circles as a verb: the current goes round, as water does in a small whirlpool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody mentions the social sets of the present day.",
+     "walkthrough": "'Current' looks like an adjective meaning present-day; it is a flow of water, and 'circles' is what it does.",
+     "definitionFit": "Water that swirls round against the main stream forms a small whirlpool."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -341,6 +1191,29 @@
    "clue": {
     "text": "Scottish river or plant",
     "enumeration": "6"
+   },
+   "solution": "YARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish river",
+      "at": 0,
+      "meaning": "a stream in the Borders, in southern Scotland, famous from old ballads"
+     },
+     {
+      "text": "plant",
+      "at": 18,
+      "meaning": "a wild herb with feathery leaves and flat white flower heads, also called milfoil"
+     }
+    ],
+    "explanation": {
+     "surface": "Something in Scotland is either a river or a plant.",
+     "walkthrough": "The river is a tributary of Ettrick Water in the Scottish Borders, and Wordsworth wrote several poems about it.",
+     "definitionFit": "Yarrow Water flows in the Scottish Borders, and yarrow is the herb milfoil."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -354,6 +1227,35 @@
    "clue": {
     "text": "Illumination for a seance?",
     "enumeration": "10"
+   },
+   "solution": "SPIRITLAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illumination for a seance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Illumination for a seance?",
+       "at": 0,
+       "note": "a seance is held to call up the dead, but the light meant here is named after the alcohol it burns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim light is needed while the medium contacts the dead.",
+     "walkthrough": "The answer is printed as one word, though it is usually two. The fuel is methylated spirit; the seance supplies the ghostly sort.",
+     "definitionFit": "A spirit lamp burns alcohol, while a seance seeks spirits of the other kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seance"
+    }
    }
   },
   {
@@ -367,6 +1269,35 @@
    "clue": {
     "text": "Does a shopkeeper have these in his window for decoration?",
     "enumeration": "6"
+   },
+   "solution": "SASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does a shopkeeper have these in his window for decoration?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does a shopkeeper have these in his window for decoration?",
+       "at": 0,
+       "note": "the frames that hold window panes share their name with ornamental bands of cloth worn round the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper has perhaps dressed his window with ornaments.",
+     "walkthrough": "The question plays on two things: the sliding frames that every such window needs, and the ribbons worn for show. The shopkeeper's are not there for decoration.",
+     "definitionFit": "Window sashes are frames holding the glass, while sashes of cloth are worn as ornament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decoration"
+    }
    }
   },
   {
@@ -380,6 +1311,12 @@
    "clue": {
     "text": "Many outsides wit their outside inside",
     "enumeration": "6"
+   },
+   "solution": "LEDGES",
+   "annotationWithheld": {
+    "why": "Held as 'Many outsides wit their outside inside': 'Many outsides' gives L + EDGES for LEDGES, but no word left in the clue defines the answer, and no scan shows whether words are missing",
+    "clue": "Many outsides wit their outside inside",
+    "answer": "LEDGES"
    }
   },
   {
@@ -391,8 +1328,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Very many in debt 'al cutting down",
+    "text": "Very many in debt cutting down",
     "enumeration": "6"
+   },
+   "solution": "MOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutting down",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very many",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a very large number"
+      },
+      {
+       "words": "in debt",
+       "at": 10,
+       "gives": "OWING",
+       "note": "owing means having money still to pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great number of people who owe money are spending less.",
+     "walkthrough": "'Cutting down' sounds like economising, as debtors must; here it is done to grass.",
+     "definitionFit": "Grass is cut down with a scythe or a machine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {
@@ -406,6 +1378,35 @@
    "clue": {
     "text": "Supports at the seaside",
     "enumeration": "6"
+   },
+   "solution": "SHORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supports at the seaside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supports at the seaside",
+       "at": 0,
+       "note": "a word for props that hold up a wall or a ship also names the land along the edge of the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Piers or deckchairs hold people up on a seaside holiday.",
+     "walkthrough": "'Supports' may suggest the legs of a pier. The props meant are the timbers set against a wall or a ship, which share their name with beaches.",
+     "definitionFit": "Shores are props for a building or ship, and also the land beside the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Supports"
+    }
    }
   },
   {
@@ -419,6 +1420,30 @@
    "clue": {
     "text": "One entertainer many-",
     "enumeration": "4"
+   },
+   "solution": "HOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One entertainer",
+      "at": 0,
+      "meaning": "a person who receives and looks after guests"
+     },
+     {
+      "text": "many",
+      "at": 16,
+      "meaning": "a great number, as in an army or a crowd"
+     }
+    ],
+    "explanation": {
+     "surface": "A single performer is set against a large number.",
+     "walkthrough": "The clue enjoys the contrast between 'one' and 'many': the same word covers a single person and a multitude.",
+     "definitionFit": "Someone entertaining guests is a host, and a host is also a multitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertainer"
+    }
    }
   },
   {
@@ -432,6 +1457,42 @@
    "clue": {
     "text": "If one were used to champagne Medoc now would become this for a change",
     "enumeration": "8"
+   },
+   "solution": "COMEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If one were used to champagne Medoc now would become this for a change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 58,
+       "note": "for a change says that what is printed is to be altered, so its letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medoc now",
+       "at": 30
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A champagne drinker must make do with a humbler red wine.",
+     "walkthrough": "Medoc is a red wine from Bordeaux. The whole sentence describes the answer, and its closing words, which sound like 'to vary things', are also an instruction.",
+     "definitionFit": "Switching from champagne to an ordinary claret would be a drop in standards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -443,8 +1504,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Many inquire forth from the brewers",
+    "text": "Many inquire for this from the brewers",
     "enumeration": "4"
+   },
+   "solution": "CASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this from the brewers",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "inquire",
+       "at": 5,
+       "gives": "ASK",
+       "note": "to ask is to inquire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of customers want to buy something the brewers make.",
+     "definitionFit": "Brewers send out beer in a barrel of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
    }
   },
   {
@@ -456,8 +1551,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Spoils in the heaver",
+    "text": "Spoils in the heavens",
     "enumeration": "4"
+   },
+   "solution": "MARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoils",
+      "at": 0,
+      "meaning": "a verb: damages or disfigures"
+     },
+     {
+      "text": "in the heavens",
+      "at": 7,
+      "meaning": "a planet seen in the night sky, the fourth from the sun"
+     }
+    ],
+    "explanation": {
+     "surface": "Plunder has been laid up in paradise.",
+     "walkthrough": "'Spoils' looks like a noun meaning loot, fitting for a god of war; it is a verb here.",
+     "definitionFit": "To mar is to spoil, and the red planet is found in the sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoils"
+    }
    }
   },
   {
@@ -471,6 +1590,40 @@
    "clue": {
     "text": "One of 28 across on land",
     "enumeration": "6"
+   },
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on land",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "a means one, as in a dozen"
+      },
+      {
+       "words": "of 28 across",
+       "at": 4,
+       "gives": "SHORE",
+       "note": "28 across is a plural, and one of them is wanted, so it is taken in the singular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a group mentioned elsewhere has come on land.",
+     "walkthrough": "The number sends you to another answer in the grid, which must be solved first.",
+     "definitionFit": "A sailor who has left the ship is on dry ground."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -484,6 +1637,33 @@
    "clue": {
     "text": "Is-strict in his arrest (\"Hamlet\")",
     "enumeration": "8"
+   },
+   "solution": "SERGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is-strict in his arrest (\"Hamlet\")",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is-strict in his arrest (\"Hamlet\")",
+       "at": 0,
+       "note": "words from the dying prince's last speech, where Death is pictured as an officer who makes arrests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in Shakespeare's play enforces the law without mercy.",
+     "walkthrough": "The clue is a quotation to complete. Hamlet, dying, says 'this fell sergeant, death, is strict in his arrest'; the officer in question carried out arrests for a court.",
+     "definitionFit": "Hamlet uses this officer of the law as his image for Death."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
