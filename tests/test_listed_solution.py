@@ -18,3 +18,10 @@ def test_a_named_day_and_a_grid_heading_are_no_list():
 def test_a_word_two_readers_split_on_is_the_dictionary_one():
     readings = [{"1-across": "BRIDE", "5-across": "PHOXY"}, {"1-across": "BRLDE"}]
     assert listed_solution.agreed(readings, lambda light, word: word == "BRIDE") == {"1-across": "BRIDE"}
+
+
+def test_a_worn_letter_no_crossing_checks_is_not_filed():
+    entries = [{"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 6}]
+    words = {"CEREAL"}
+    assert listed_solution.checked({"1-down": "OEREAL"}, entries, lambda light, w: w in words) == {}
+    assert listed_solution.checked({"1-down": "ROWTON"}, entries, lambda light, w: w in words) == {"1-down": "ROWTON"}

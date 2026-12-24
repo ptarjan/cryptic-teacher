@@ -27217,36 +27217,119 @@ def list_texts(sol):
     return vlm.read_all([vlm.crop(img, box) for box in list_windows(img, sol["box"]) if not vlm.too_small(box)])
 
 
-def listed_words(d, leaf, box):
-    """{reader: its printed lines} of the strip `box` of leaf `leaf`, each read once and cached (LISTED_SOLUTION)."""
+def listed_words(d, leaf, box, which, img=None):
+    """Reader `which`'s words in the strip `box` of leaf `leaf`, cached (LISTED_SOLUTION); [] where it timed out."""
+    path = CROPS / "lists" / f"{d.parent.name}_{d.name}_{leaf}_{'_'.join(map(str, box))}.{reader_key(which)}.json"
+    try:
+        words = band_words(img if img is not None else page(d, leaf), box, which, path)
+    except subprocess.TimeoutExpired:
+        return []
+    return [(*w[:4], mend_misreads(w[4])) for w in words]
+
+
+def listed_text(words):
+    """listed_solution.list_text of a reader's `words`."""
+    return listed_solution.list_text([" ".join(w[4] for w in ln) for ln in printed_lines(words)])
+
+
+def listed_model_text(img, box):
+    """listed_solution.list_text of the local image reader's reading of the strip `box` (vlm.read, cached and spooled as
+    every ask of it is); None where it is off."""
+    if not vlm.wanted():
+        return None
+    return listed_solution.list_text(vlm.read(vlm.crop(img, box)).split("\n"))
+
+
+def listed_box(d, leaf, title, entries):
+    """The box of the text list on leaf `leaf` that answers `entries`: each caption a PAGE_READERS reader reads in the
+    search regions, its column measured off the page, and the first whose list en5 or ch reads fits (list_answers), else the
+    first the image reader's does (small worn type those two lose lines of). The grid's own lengths and crossings part it
+    from the Quick's list, which the same caption heads."""
+    import numpy as np
     img = page(d, leaf)
-    out = {}
-    for which in PAGE_READERS:
-        path = CROPS / "lists" / f"{d.parent.name}_{d.name}_{leaf}_{'_'.join(map(str, box))}.{reader_key(which)}.json"
-        try:
-            words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, box, which, path)]
-        except subprocess.TimeoutExpired:
-            continue
-        out[which] = [" ".join(w[4] for w in ln) for ln in printed_lines(words)]
-    return out
+    gray = np.asarray(img.convert("L"), dtype=np.uint8)
+    grids = grids_on(img, shaped=lambda b: shaped_on(img, b))
+    tried = []
+    for region in listed_solution.search_regions(grids, title, img.size):
+        for which in PAGE_READERS:
+            for caption in listed_solution.captions(printed_lines(listed_words(d, leaf, region, which, img))):
+                box = listed_solution.list_box(gray, caption)
+                if any(abs(box[0] - b[0]) < 60 and abs(box[1] - b[1]) < 60 for b in tried):
+                    continue
+                tried.append(box)
+                for reader in PAGE_READERS:
+                    text = listed_text(listed_words(d, leaf, box, reader, img))
+                    if text and list_answers(entries, [text])[0]:
+                        return box
+    for box in sorted(tried, key=lambda b: b[1]):
+        text = listed_model_text(img, box)
+        if text and list_answers(entries, [text])[0]:
+            return box
+    return None
 
 
 #: LISTED_SOLUTION: the stamp of a scan listed_solutions looked over: its rescan is done.
 LISTED_LOOKED = "listedLooked"
 
 
+#: How many days either side of an edition another of its paper showing a list's caption says the paper printed lists then.
+LISTED_NEAR = 21
+#: {edition dir: whether its cached reads show a list's caption, or a list was linked there}, per process.
+_LISTED_SHOWN = {}
+
+
+def listed_mark(d):
+    """The file left when a list was linked on edition directory `d`."""
+    return CROPS / "listed" / f"{d.parent.name}_{d.name}"
+
+
+def list_shown(d):
+    """Whether edition directory `d` had a list linked (listed_mark) or its cached whole-page reads (never made here) show a
+    list's caption."""
+    if str(d) not in _LISTED_SHOWN:
+        shown = listed_mark(d).exists()
+        for name in (f"{d.parent.name}_{d.name}_{leaf}_page.{reader_key(which)}{tail}.json"
+                     for leaf in range(2) for which in PAGE_READERS for tail in ("", ".gf")):
+            if shown:
+                break
+            try:
+                words = json.loads((CROPS / "titles" / name).read_text())["words"]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            shown = bool(listed_solution.captions(printed_lines([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])))
+        _LISTED_SHOWN[str(d)] = shown
+    return _LISTED_SHOWN[str(d)]
+
+
+def lists_printed(d):
+    """Whether the paper of edition directory `d` was printing its answers as lists then: it or an issue within LISTED_NEAR
+    days shows one (list_shown). So a list once linked carries the search to the issues round it."""
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+    except ValueError:
+        return False
+    for k in sorted(range(-LISTED_NEAR, LISTED_NEAR + 1), key=abs):
+        near = day + datetime.timedelta(k)
+        item = re.sub(r"(?:19|20)\d\d", str(near.year), d.parent.name)
+        if list_shown(d.parent.parent / item / (near.isoformat() + d.name[10:] if k == 0 else near.isoformat())):
+            return True
+    return False
+
+
 def listed_solutions(d, found):
-    """Scan `found` of edition directory `d` with the text list of the day before's answers linked (listed_solution): the
-    strip under each grid of a titled leaf, where a reader reads "Yesterday's solution ... ACROSS" there. The list is puzzle
-    N's, N one before the leaf's title, and only where the series files N under the issue before this one (a Sunday left out):
-    the caption names the day, and the grid's own lengths and crossings are checked as the list is read (listed_answers).
-    Stamped LISTED_LOOKED. Outside scan(), whose key a change here would move."""
-    if found.get("failed") or not found.get("puzzles"):
+    """Scan `found` of edition directory `d` with the text list of the day before's answers linked (listed_solution): a list
+    captioned "Yesterday's solution ... ACROSS" on a titled leaf. The list is puzzle N's, N one before the leaf's title,
+    and only where the series files N under the issue before this one (a Sunday left out: the caption names the day) and
+    the list fits N's lengths and crossings (listed_box). Looked for, and stamped LISTED_LOOKED, only where the paper was
+    printing lists then (lists_printed): an issue not stamped comes due once a neighbour shows one. Outside scan(), whose key
+    a change here would move."""
+    if found.get("failed") or not found.get("puzzles") or not lists_printed(d):
         return found
     stamped = {**found, LISTED_LOOKED: True}
     try:
         day = datetime.date.fromisoformat(d.name[:10])
-        held = held_dates(filing_series(paper_of(d)))
+        series = filing_series(paper_of(d))
+        held = held_dates(series)
     except (ValueError, KeyError):
         return stamped
     before = day - datetime.timedelta(2 if day.weekday() == 0 else 1)
@@ -27256,30 +27339,40 @@ def listed_solutions(d, found):
         number = p["number"] - 1
         if "fromSolutions" in p or number in have or held.get(number) != before:
             continue
-        img = page(d, p["leaf"])
-        for grid in grids_on(img, shaped=lambda b: shaped_on(img, b)):
-            box = listed_solution.window(grid, img.size)
-            if any(listed_solution.list_text(lines) for lines in listed_words(d, p["leaf"], box).values()):
-                have.add(number)
-                added.append({"number": number, "leaf": p["leaf"], "box": list(box), "textList": True})
-                break
+        entries = (held_file(series, number) or {}).get("entries")
+        box = listed_box(d, p["leaf"], p["box"], entries) if entries else None
+        if box:
+            have.add(number)
+            added.append({"number": number, "leaf": p["leaf"], "box": list(box), "textList": True})
+            listed_mark(d).parent.mkdir(parents=True, exist_ok=True)
+            listed_mark(d).touch()
     return {**stamped, "solutions": [*(found.get("solutions") or ()), *added]}
 
 
 def listed_answers(sol, entries):
-    """({"12-across": word}, info) of a puzzle's `entries` off the text list `sol` links (listed_solutions): each reader's
-    list checked against the lights' lengths and crossings (list_answers), then word by word (listed_solution.agreed);
-    ({}, {}) where no reader's list is this puzzle's."""
-    texts = {}
-    for box in listed_solution.widened(tuple(sol["box"]), page(sol["dir"], sol["leaf"]).size):
-        for which, lines in listed_words(sol["dir"], sol["leaf"], box).items():
-            texts.setdefault(which, []).append(listed_solution.list_text(lines))
-    fits = [(a, i) for a, i in (list_answers(entries, [t for t in ts if t]) for ts in texts.values()) if a]
+    """({"12-across": word}, info) of a puzzle's `entries` off the text list `sol` links (listed_solutions), read twice: by
+    the local image reader (listed_model_text; ch where it is off) and by whichever of en5 and ch reads more of it. One
+    reading's list must fit the lights' lengths and crossings (list_answers); then word by word (listed_solution.agreed,
+    checked). ({}, {}) where neither is this puzzle's list."""
+    d, leaf, box = sol["dir"], sol["leaf"], tuple(sol["box"])
+    lengths = {(e["number"], e["direction"]): e["length"] for e in entries}
+    ocr = {which: listed_text(listed_words(d, leaf, box, which)) or "" for which in PAGE_READERS}
+    first = listed_model_text(page(d, leaf), box)
+    if first is None:
+        first, ocr = ocr["ch"], {"en5": ocr["en5"]}
+    second = max(ocr.values(), key=lambda t: len(listed_solution.fitting(list_runs(t), lengths)))
+    texts = [first or "", second]
+    fits = [(a, i) for a, i in (list_answers(entries, [t]) for t in texts) if a]
     if not fits:
         return {}, {}
     enums = trove_solution_ocr.light_enums(entries)
-    answers = listed_solution.agreed([a for a, _ in fits],
-                                     lambda light, w: worded(w, enums.get((int(light.split("-")[0]), light.split("-")[1]))))
+
+    def is_word(light, w):
+        number, direction = light.split("-")
+        return worded(w, enums.get((int(number), direction)))
+
+    answers = listed_solution.agreed([listed_solution.fitting(list_runs(t), lengths) for t in texts], is_word)
+    answers = listed_solution.checked(answers, entries, is_word)
     return answers, {**fits[0][1], "accepted": len(answers)}
 
 

@@ -10,23 +10,56 @@ CAPTION = re.compile(r"(?:(?<![a-z])y\W{0,2}|yester|(?<![a-z]))day\W{0,2}s?\W{0,
                      re.IGNORECASE)
 #: The Quick crossword's own list, printed on after the cryptic's in the same strip.
 QUICK = re.compile(r"quick\W{0,3}cr[o0]ss", re.IGNORECASE)
-#: How far under a grid the list stands, in the grid's heights (the 1940-45 lists end under half of one).
-DEPTH = 0.6
-#: Pixels either side of the grid the column may start or end.
-MARGIN = 20
+#: A list's lines, in the caption's heights: at most this many (the 1940-45 lists run 6 to 12).
+LINES = 14
+#: A column is at least, and at most, this many caption heights wide.
+NARROWEST, WIDEST = 20, 48
 
 
-def window(grid, size):
-    """The strip (x0, y0, x1, y1) of a page of `size` under the grid box `grid`, the grid's width."""
-    x0, y0, x1, y1 = grid
-    return max(0, x0 - MARGIN), y1, min(size[0], x1 + MARGIN), min(size[1], y1 + int(DEPTH * (y1 - y0)))
+def search_regions(grids, title, size):
+    """The strips of a page of `size` a list's caption is looked for in: under each grid box, then the column under the
+    leaf's title box (a page whose grid no box was found on)."""
+    w, h = size
+    out = [(max(0, x0 - 60), max(0, y1 - 60), min(w, x1 + 250), min(h, y1 + int(0.35 * (y1 - y0)))) for x0, y0, x1, y1 in grids]
+    x0, _, _, y1 = (int(v) for v in title)
+    # (in pieces: the readers shrink a tall strip, and the small type is lost as on a whole page)
+    out += [(max(0, x0 - 150), top, min(w, x0 + 900), min(h, top + 800)) for top in range(y1, y1 + 2100, 700) if top < h - 100]
+    return out
 
 
-def widened(box, size):
-    """The strips a list under `box` (window's) is read in: the grid's width, and a quarter wider to the right, where the
-    column is set past its grid and the narrow strip cuts every line's last words."""
-    x0, y0, x1, y1 = box
-    return [(x0, y0, x1, y1), (x0, y0, min(size[0], x1 + (x1 - x0) // 4), y1)]
+def captions(rows):
+    """The box of the word opening each caption in `rows` (printed lines of (x0, y0, x1, y1, text), left to right)."""
+    out = []
+    for ws in rows:
+        for k in range(len(ws)):
+            m = CAPTION.search(" ".join(w[4] for w in ws[k:k + 4]))
+            if m and m.start() <= 2:
+                out.append(tuple(ws[k][:4]))
+                break
+    return out
+
+
+def column_end(ink, height):
+    """Where the column opening at `ink`'s left edge ends: the first upright past NARROWEST caption heights that is blank
+    (a gutter a third of a line high) or ruled down all of `ink` (a bool array, the list's first lines); WIDEST where none."""
+    share = ink.mean(axis=0)
+    blank = 0
+    for x in range(NARROWEST * height, min(len(share), WIDEST * height)):
+        blank = blank + 1 if share[x] < 0.02 else 0
+        if blank >= max(height // 3, 6) or share[x] > 0.8:
+            return x
+    return min(len(share), WIDEST * height)
+
+
+def list_box(gray, caption):
+    """(x0, y0, x1, y1) of the list under the `caption` word box on a page `gray` (uint8 array): the caption's column, LINES
+    of its heights."""
+    x0, y0, x1, y1 = (int(v) for v in caption)
+    height = max(y1 - y0, 12)
+    left, top = max(0, x0 - height // 2), max(0, y0 - height // 4)
+    part = gray[top:top + 5 * height, left:left + WIDEST * height]
+    ink = part < min(160, int(part.mean()) - 30)
+    return left, top, min(gray.shape[1], left + column_end(ink, height) + 4), min(gray.shape[0], top + LINES * height)
 
 
 def list_text(lines):
@@ -45,10 +78,21 @@ def list_text(lines):
     return re.sub(r"(?<!\d)(\d{1,2})\s*[,.:]\s*(?=[A-Za-z])", r"\1 ", text)
 
 
+def fitting(runs, lengths):
+    """{light: word} of a reading's lists (`runs`, list_runs') that fit `lengths` ({(number, direction): letters}), per
+    direction the list fitting most: what one reader read, whether or not its whole list stands."""
+    best = {}
+    for direction, words in runs:
+        fit = {f"{n}-{direction}": w for n, w in words.items() if lengths.get((n, direction)) == len(w)}
+        if len(fit) > len(best.get(direction, ())):
+            best[direction] = fit
+    return {k: v for fit in best.values() for k, v in fit.items()}
+
+
 def agreed(readings, is_word):
-    """{light: word} of the {light: word} `readings`, one a reader: a light's word where every reader that read it reads the
-    same, or where just one of its readings is a word (`is_word`(light, word)); a letter no crossing checks is then never one
-    reader's slip."""
+    """{light: word} of the {light: word} `readings`, one a reader: a light's word where every reader reads the same, or
+    where just one of its readings (one reader's alone included) is a word (`is_word`(light, word)); a letter no crossing
+    checks is then never one reader's slip."""
     out = {}
     for light in sorted({k for r in readings for k in r}):
         words = {r[light] for r in readings if light in r}
@@ -57,3 +101,30 @@ def agreed(readings, is_word):
         if len(words) == 1:
             out[light] = words.pop()
     return out
+
+
+def checked(answers, entries, is_word):
+    """`answers` less every word that crosses another of them, or a held answer, on a different letter, and every one that
+    is no word (`is_word`(light, word)) but becomes one by changing a letter no other answer crosses: a worn letter both
+    readers take alike ("Oereal" for Cereal). A name no dictionary lists stands."""
+    cells = {}
+    spots = {}
+    for e in entries:
+        light = f"{e['number']}-{e['direction']}"
+        word = answers.get(light) or e.get("solution")
+        if not word or len(word) != e["length"]:
+            continue
+        x, y = e["position"]["x"], e["position"]["y"]
+        spots[light] = [(x + i * (e["direction"] == "across"), y + i * (e["direction"] == "down")) for i in range(len(word))]
+        for spot, ch in zip(spots[light], word):
+            cells.setdefault(spot, []).append(ch)
+
+    def doubtful(light, word):
+        if any(len(set(cells[spot])) > 1 for spot in spots.get(light, ())):
+            return True
+        return not is_word(light, word) and any(
+            is_word(light, word[:i] + ch + word[i + 1:])
+            for i, spot in enumerate(spots.get(light, ())) if len(cells[spot]) == 1
+            for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if ch != word[i])
+
+    return {k: w for k, w in answers.items() if not doubtful(k, w)}

@@ -2,14 +2,15 @@
 the day's grid ("Y'DAY'S SOLUTION. ACROSS: 1, Pathos; ..."), the wartime Daily Telegraph's way, were never linked: the
 whole-page reads drop the small type. The strip under each grid is now read, and the list answers the puzzle it follows.
 Due: a row under a current scan key, not looked over yet, with a title whose number follows a puzzle the series files under
-the issue before and holds with no answers, and no solution heading for it."""
+the issue before and holds with no answers, and no solution heading for it, where the paper was printing lists then: it or an
+issue within a few weeks shows the caption in its cached page reads or had a list linked (fa.lists_printed)."""
 import datetime
 from pathlib import Path
 
 from fix_reasons import Reason
 
 TEXT = "a page that may print the day before's answers as a word list under its grid, an unanswered puzzle's, read for one since"
-REREAD = "2026-12-24T15:00:00+00:00"  # the lander stamps the push minute (UTC)
+REREAD = "2026-12-24T16:30:00+00:00"  # the lander stamps the push minute (UTC)
 
 
 def follows(edition, scan, held):
@@ -42,7 +43,7 @@ def rescan(row):
     for number in numbers:
         entries = (fa.held_file(series, number) or {}).get("entries")
         if entries and not any(e.get("solution") for e in entries):
-            return True
+            return fa.lists_printed(Path(edition))
     return False
 
 
