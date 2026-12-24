@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-across": "SCATTER",
+   "2-down": "ARMADILLO",
+   "3-down": "THROW",
+   "5-across": "BRAINED",
+   "5-down": "BRASS",
+   "6-down": "ACCOUTRED",
+   "8-down": "DEEPSEA",
+   "9-across": "DEMUR",
+   "11-across": "SIDEWARDS",
+   "12-across": "USERS",
+   "13-across": "SOLAR",
+   "15-across": "NICARAGUA",
+   "16-down": "COURTSHIP",
+   "18-across": "TROUSSEAU",
+   "18-down": "TENTPIN",
+   "22-down": "ATTIC",
+   "23-down": "JUROR",
+   "25-across": "PATRIARCH"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SADISTS",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "REFERENCE",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "GAZETTEER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +83,35 @@
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking concentration",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "SCATTER + BRAINED",
+     "parts": [
+      {
+       "words": "Do it to get near bid",
+       "at": 0,
+       "note": "these words are the result, not the instruction: obeying the first part of the solution on the letters of its second part leaves 'near bid'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised how to come close to a winning offer despite a wandering mind.",
+     "walkthrough": "The usual direction is turned round: the solution is itself an anagram instruction, and 'near bid' is one outcome of carrying it out.",
+     "definitionFit": "A person who cannot focus and keeps forgetting things is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bid"
+    }
+   }
   },
   {
    "number": 1,
@@ -53,6 +124,35 @@
    "clue": {
     "text": "Followers of the marquis?",
     "enumeration": "7"
+   },
+   "solution": "SADISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Followers of the marquis?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Followers of the marquis?",
+       "at": 0,
+       "note": "the marquis is the Marquis de Sade, the French writer whose name gave the language a word for taking pleasure in cruelty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat walks along with his retinue behind him.",
+     "walkthrough": "'Followers' suggests servants or attendants, but these people share the nobleman's tastes.",
+     "definitionFit": "People who enjoy inflicting pain follow the example of the writer de Sade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Followers"
+    }
    }
   },
   {
@@ -67,7 +167,69 @@
     "text": "Fleet endlessly upset by round. It's' protected by plates",
     "enumeration": "9"
    },
-   "solution": "ARMADILLO"
+   "solution": "ARMADILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's' protected by plates",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 6,
+         "note": "endlessly means without its end, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fleet",
+         "at": 0,
+         "gives": "ARMADA",
+         "note": "an armada is a fleet of warships, as Spain sent against England in 1588"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "upset",
+       "at": 16,
+       "gives": "ILL",
+       "note": "upset can mean ill, as in an upset stomach"
+      },
+      {
+       "words": "round",
+       "at": 25,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navy is forever being hit by shellfire, though its armour keeps it safe.",
+     "walkthrough": "'Protected by plates' suggests an armoured warship, but the armour is an animal's.",
+     "definitionFit": "This burrowing American mammal has a covering of bony armour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "plates"
+    }
+   }
   },
   {
    "number": 3,
@@ -81,7 +243,40 @@
     "text": "Worth changing for cast",
     "enumeration": "5"
    },
-   "solution": "THROW"
+   "solution": "THROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cast",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 6,
+       "note": "changing means becoming different, so the letters take up a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Worth",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It would be worthwhile altering something to suit the actors.",
+     "walkthrough": "'Cast' looks like a group of actors, but it is a verb here.",
+     "definitionFit": "To cast a stone or a fishing line is to fling it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 4,
@@ -94,6 +289,35 @@
    "clue": {
     "text": "It's often looked up",
     "enumeration": "9"
+   },
+   "solution": "REFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's often looked up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's often looked up",
+       "at": 0,
+       "note": "looking something up here means finding it in a book, not raising your eyes to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something high overhead regularly draws people's gaze.",
+     "walkthrough": "'Looked up' suggests gazing at the sky; think of a library instead.",
+     "definitionFit": "A pointer to a book or passage is something a reader consults or checks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "looked"
+    }
    }
   },
   {
@@ -121,7 +345,41 @@
     "text": "Brother, the idiot has cheek",
     "enumeration": "5"
    },
-   "solution": "BRASS"
+   "solution": "BRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheek",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brother",
+       "at": 0,
+       "gives": "BR",
+       "note": "Br is the abbreviation for Brother, as in a monk's title"
+      },
+      {
+       "words": "the idiot",
+       "at": 9,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish sibling is being impudent.",
+     "walkthrough": "'Has' only joins the wordplay to the definition, and 'cheek' is impudence rather than part of the face.",
+     "definitionFit": "Both are informal words for impudence or nerve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +393,49 @@
     "text": "English court cad could be suitably equipped",
     "enumeration": "9"
    },
-   "solution": "ACCOUTRED"
+   "solution": "ACCOUTRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suitably equipped",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 18,
+       "note": "could be means might turn into, so the letters can make something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "court",
+       "at": 8
+      },
+      {
+       "words": "cad",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel at the royal palace may have all the right gear.",
+     "walkthrough": "'Could be suitably equipped' reads as one phrase, but it divides after 'be'. Only the initial of 'English' is used.",
+     "definitionFit": "Someone fitted out with the proper dress or gear, such as a soldier, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,6 +448,43 @@
    "clue": {
     "text": "French town rises unconsciously",
     "enumeration": "5"
+   },
+   "solution": "NAIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unconsciously",
+      "at": 18,
+      "note": "the clue has an adverb where the solution is an adjective; the shared idea is of being without self-awareness"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rises",
+       "at": 12,
+       "note": "rises means goes up, so in a down entry the word is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French town",
+       "at": 0,
+       "gives": "EVIAN",
+       "note": "Evian is a French spa town on Lake Geneva, known for its bottled water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place in France gets out of bed while still asleep.",
+     "walkthrough": "The definition is loose: it prints an adverb for an adjective.",
+     "definitionFit": "Someone artless and unaffected behaves without being aware of the effect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rises"
+    }
    }
   },
   {
@@ -168,7 +505,35 @@
      }
     ]
    },
-   "solution": "DEEPSEA"
+   "solution": "DEEPSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These divers could be well down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These divers could be well down",
+       "at": 0,
+       "note": "well down means a long way below the surface, and down is where such divers go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some divers may be feeling thoroughly miserable.",
+     "walkthrough": "'Well down' suggests being depressed, or being at the bottom of a well; it is a matter of depth. The solution describes the divers rather than naming them.",
+     "definitionFit": "It describes divers who work far beneath the ocean's surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +547,41 @@
     "text": "Part baffled Emu (Rod Hull)? Raise objection",
     "enumeration": "5"
    },
-   "solution": "DEMUR"
+   "solution": "DEMUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raise objection",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part",
+       "at": 0,
+       "note": "part signals that only a portion of the text that comes next is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "baffled Emu (Rod Hull)",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Entertainer Rod Hull's bird is partly bewildered, and somebody complains.",
+     "walkthrough": "Rod Hull was a British entertainer famous for his unruly puppet, Emu, so the names look inseparable. The brackets and question mark are only decoration.",
+     "definitionFit": "To take exception to something is to voice disagreement with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Emu"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,6 +594,46 @@
    "clue": {
     "text": "Voting right (his is in country abroad)",
     "enumeration": "9"
+   },
+   "solution": "FRANCHISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voting right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 18,
+       "note": "is in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "country abroad",
+       "at": 24,
+       "gives": "FRANCE",
+       "note": "France is a foreign country from a British setter's point of view"
+      },
+      {
+       "words": "his",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's entitlement to vote lies in a foreign land.",
+     "walkthrough": "'His' looks like the voter's, but it is there purely for its three letters.",
+     "definitionFit": "This is the formal name for suffrage, the entitlement to take part in elections."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "his"
+    }
    }
   },
   {
@@ -209,7 +648,41 @@
     "text": "Team watches over the way crabs move",
     "enumeration": "9"
    },
-   "solution": "SIDEWARDS"
+   "solution": "SIDEWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the way crabs move",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Team",
+       "at": 0,
+       "gives": "SIDE",
+       "note": "a side is a team in sport"
+      },
+      {
+       "words": "watches over",
+       "at": 5,
+       "gives": "WARDS",
+       "note": "to ward is an old verb meaning to guard, so he wards means he watches over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of observers keeps an eye on how crabs get about.",
+     "walkthrough": "'Over' seems to lead on to the crabs, but it belongs with 'watches'.",
+     "definitionFit": "Crabs are known for walking laterally rather than straight ahead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +696,40 @@
     "text": "Employers of tricky ruses",
     "enumeration": "5"
    },
-   "solution": "USERS"
+   "solution": "USERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tricky",
+       "at": 13,
+       "note": "tricky suggests something awkward or devious, so the letters must be worked into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ruses",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some bosses resort to cunning ploys.",
+     "walkthrough": "'Employers' suggests bosses, but here they are simply people who employ a thing, not staff.",
+     "definitionFit": "Those who employ a tool or method are putting it to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employers"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +743,48 @@
     "text": "Fly aloft taking in sign of the sun",
     "enumeration": "5"
    },
-   "solution": "POLAR"
+   "solution": "SOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the sun",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 10,
+       "note": "taking in means absorbing, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fly aloft",
+       "at": 0,
+       "gives": "SOAR",
+       "note": "to soar is to fly high in the air"
+      },
+      {
+       "words": "sign",
+       "at": 20,
+       "gives": "L",
+       "note": "L is the sign shown on a learner driver's car in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A high flyer spots an astrological emblem of the sun.",
+     "walkthrough": "'Sign of the sun' looks like one astrological phrase; split it after 'sign'. The newspaper's printed grid had P as the first letter, which neither the wordplay nor the crossing supports.",
+     "definitionFit": "The adjective describes anything relating to our star, such as its energy or eclipses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,6 +797,51 @@
    "clue": {
     "text": "Showing opposition, is in uneasy surroundings",
     "enumeration": "9"
+   },
+   "solution": "RESISTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one piece goes inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 33,
+       "note": "surroundings are what lies all round something, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uneasy",
+       "at": 26,
+       "gives": "RESTIVE",
+       "note": "restive means uneasy or fidgety"
+      },
+      {
+       "words": "is",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A protester stands in an uncomfortable environment.",
+     "walkthrough": "'Is' looks like the clue's verb, but it supplies letters.",
+     "definitionFit": "It describes a person or force that pushes back rather than yielding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -261,10 +853,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Maa: curing trouble in American republic",
+    "text": "Aaa: curing trouble in American republic",
     "enumeration": "9"
    },
-   "solution": "NICARAGUA"
+   "solution": "NICARAGUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American republic",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 12,
+       "note": "trouble means to disturb or agitate, so the letters are unsettled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aaa: curing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medical treatment is causing difficulties in a country of the Americas.",
+     "walkthrough": "'American republic' suggests the United States, but this one is in Central America.",
+     "definitionFit": "It is a Spanish-speaking country lying between Honduras and Costa Rica."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +903,48 @@
     "text": "Playing area on vessel for gaining favour?",
     "enumeration": "9"
    },
-   "solution": "COURTSHIP"
+   "solution": "COURTSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaining favour?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on places one piece on top of another in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Playing area",
+       "at": 0,
+       "gives": "COURT",
+       "note": "a court is where tennis or squash is played"
+      },
+      {
+       "words": "vessel",
+       "at": 16,
+       "gives": "SHIP",
+       "note": "a ship is a seagoing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deck set aside for games makes a cruise liner popular.",
+     "walkthrough": "The question mark warns that the favour is of a particular, romantic kind.",
+     "definitionFit": "It is the wooing of a person, trying to win their affection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 17,
@@ -291,6 +957,34 @@
    "clue": {
     "text": "Volume of 4 for places",
     "enumeration": "9"
+   },
+   "solution": "GAZETTEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Volume of 4 for places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Volume of 4 for places",
+       "at": 0,
+       "note": "4 points to the solution at 4 down, which says what kind of volume this is; places are what it lists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be a measure of capacity, or a book reserving room for four people.",
+     "walkthrough": "'Volume' is a book, not a quantity, and '4' is a clue number. Solve 4 down first.",
+     "definitionFit": "It is a geographical dictionary, a book in which towns and countries are listed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "4"
+    }
    }
   },
   {
@@ -305,7 +999,41 @@
     "text": "Our U.S. seat prepared for the bride",
     "enumeration": "9"
    },
-   "solution": "TROUSSEAU"
+   "solution": "TROUSSEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the bride",
+      "at": 23,
+      "note": "the clue describes what the thing is for, where the solution is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "prepared",
+       "at": 14,
+       "note": "prepared means made ready, so the letters are worked up into a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Our U.S. seat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American home has been made ready for a woman about to marry.",
+     "walkthrough": "'Prepared for the bride' reads as one phrase, but 'prepared' belongs to the wordplay.",
+     "definitionFit": "It is the collection of clothes and linen traditionally gathered by a woman before her wedding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prepared"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +1053,42 @@
      }
     ]
    },
-   "solution": "TENTPIN"
+   "solution": "TENTPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "associated with guys",
+      "at": 18,
+      "note": "the clue describes what the thing goes with, where the solution is a noun; these guys are ropes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Canned",
+       "at": 0,
+       "note": "canned is slang for drunk, so the letters are left reeling out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pint (net)",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tinned beer is thought of as a drink for men.",
+     "walkthrough": "'Guys' suggests men in a pub, but these are the ropes that hold up canvas.",
+     "definitionFit": "A guy is a rope that steadies a camper's shelter, and it is fastened to the ground by this peg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "guys"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,6 +1101,41 @@
    "clue": {
     "text": "Attorney's last letter produced bewilderment",
     "enumeration": "5"
+   },
+   "solution": "DAZED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "produced bewilderment",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Attorney's",
+       "at": 0,
+       "gives": "DA",
+       "note": "DA is short for District Attorney, an American public prosecutor"
+      },
+      {
+       "words": "last letter",
+       "at": 11,
+       "gives": "ZED",
+       "note": "zed is the British name for the final letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer's final piece of correspondence left everybody confused.",
+     "walkthrough": "'Last letter' suggests correspondence, or the Y that ends 'Attorney', but it is the end of the alphabet. The name is the British one; Americans say zee.",
+     "definitionFit": "The verb is in the past tense: it stunned someone or left them confused."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -351,6 +1149,48 @@
    "clue": {
     "text": "Removed in performance and scorned",
     "enumeration": "7"
+   },
+   "solution": "DERIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scorned",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "performance",
+       "at": 11,
+       "gives": "DEED",
+       "note": "a deed is an act carried out, something performed"
+      },
+      {
+       "words": "Removed",
+       "at": 0,
+       "gives": "RID",
+       "note": "rid means freed of or cleared, so it matches removed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is taken off in the middle of a show and treated with contempt.",
+     "walkthrough": "'Performance' suggests the theatre, but it is simply an act that someone carries out.",
+     "definitionFit": "To scorn someone openly is to mock them or laugh at them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "performance"
+    }
    }
   },
   {
@@ -364,6 +1204,48 @@
    "clue": {
     "text": "Approaches sound receiver between poles",
     "enumeration": "5"
+   },
+   "solution": "NEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 26,
+       "note": "between means having something on either side, so one piece separates the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poles",
+       "at": 34,
+       "gives": "NS",
+       "note": "N and S are the abbreviations for the north and south poles"
+      },
+      {
+       "words": "sound receiver",
+       "at": 11,
+       "gives": "EAR",
+       "note": "an ear is the organ that picks up sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks towards a radio set mounted between two posts.",
+     "walkthrough": "'Sound receiver' suggests audio equipment, but it is part of the body.",
+     "definitionFit": "To approach a place is to come closer to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receiver"
+    }
    }
   },
   {
@@ -378,7 +1260,30 @@
     "text": "Room being in sort of order?",
     "enumeration": "5"
    },
-   "solution": "ATTIC"
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room",
+      "at": 0,
+      "meaning": "a space at the top of a house, just under the roof"
+     },
+     {
+      "text": "being in sort of order?",
+      "at": 5,
+      "meaning": "belonging to a style of classical architecture, where an order is a type of column"
+     }
+    ],
+    "explanation": {
+     "surface": "A bedroom is more or less tidy.",
+     "walkthrough": "'Order' suggests tidiness, but it is the architectural kind, like Doric or Ionic.",
+     "definitionFit": "One sense is a loft; the other describes an architectural order with square columns, named after the region round Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,6 +1302,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "JETSETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Member of fashionable group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flier",
+       "at": 30,
+       "gives": "JET",
+       "note": "a jet is an aircraft, so it flies"
+      },
+      {
+       "words": "composer",
+       "at": 40,
+       "gives": "SETTER",
+       "note": "a setter is someone who composes type for printing, or composes a crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trendy band's member is both a pilot and a writer of music.",
+     "walkthrough": "'Group' and 'composer' suggest music, but the composer works with type or with crosswords.",
+     "definitionFit": "The person belongs to the wealthy, stylish crowd who fly from one smart resort to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composer"
+    }
    }
   },
   {
@@ -411,7 +1351,34 @@
     "text": "One of 12 in first part of 16?",
     "enumeration": "5"
    },
-   "solution": "JUROR"
+   "solution": "JUROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of 12 in first part of 16?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of 12 in first part of 16?",
+       "at": 0,
+       "note": "16 points to the solution at 16 down, whose opening letters name a place where trials are held; twelve people sit there to give a verdict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks like a sum in fractions, one twelfth of part of sixteen.",
+     "walkthrough": "The numbers look alike, but '12' is a real count of people while '16' is a clue number. Solve 16 down first.",
+     "definitionFit": "Twelve people are traditionally sworn in to decide the verdict at a trial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "16"
+    }
+   }
   },
   {
    "number": 24,
@@ -424,6 +1391,40 @@
    "clue": {
     "text": "The joint below is out of order",
     "enumeration": "5"
+   },
+   "solution": "ELBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is out of order",
+       "at": 16,
+       "note": "is out of order means not in its proper sequence, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "below",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bar downstairs has broken down.",
+     "walkthrough": "'Joint' suggests a seedy bar, but it is part of the body.",
+     "definitionFit": "It is the hinge in the middle of the arm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -438,7 +1439,58 @@
     "text": "A trip (upset) by the vault for venerable old man",
     "enumeration": "9"
    },
-   "solution": "PATRIARCH"
+   "solution": "PATRIARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "venerable old man",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 8,
+         "note": "upset means knocked over or disturbed, so the letters fall into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A trip",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the vault",
+       "at": 18,
+       "gives": "ARCH",
+       "note": "a vault is an arched roof or ceiling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly gentleman stumbles beside a tomb.",
+     "walkthrough": "'Trip' and 'upset' together suggest a fall, and 'vault' a tomb or strongroom; here it is a piece of architecture.",
+     "definitionFit": "It is a title for the respected male head of a family or tribe, such as Abraham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vault"
+    }
+   }
   },
   {
    "number": 26,
@@ -451,6 +1503,48 @@
    "clue": {
     "text": "Money? It's poor round about",
     "enumeration": "5"
+   },
+   "solution": "BREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 17,
+       "note": "round means surrounding, so one piece goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poor",
+       "at": 12,
+       "gives": "BAD",
+       "note": "poor means bad, as in poor quality"
+      },
+      {
+       "words": "about",
+       "at": 23,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash is in short supply in this neighbourhood.",
+     "walkthrough": "'Round about' looks like a single phrase, but its two words do separate jobs.",
+     "definitionFit": "Both words can be slang for cash; the food name is said to come from Cockney rhyming slang, with honey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -471,10 +1565,71 @@
      }
     ]
    },
+   "solution": "NUCLEAR",
    "group": [
     "27-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fuelled with modern energy",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "alteration",
+         "at": 8,
+         "note": "alteration means a change, so the letters are changed into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Unclear",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in tells you that one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 30,
+         "gives": "POD",
+         "note": "a pod is a school of whales or dolphins"
+        },
+        {
+         "words": "we're",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are puzzled by building work at a school that has a new energy supply.",
+     "walkthrough": "'School' suggests pupils and lessons, but this one swims.",
+     "definitionFit": "Such a submarine or ship runs on atomic fission, a twentieth-century source of energy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1641,8 @@
    "length": 7,
    "clue": {
     "text": "See 27"
-   }
+   },
+   "solution": "POWERED"
   }
  ]
 }
