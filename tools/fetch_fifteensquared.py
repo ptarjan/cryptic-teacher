@@ -21,6 +21,9 @@ silently truncates the archive: Independent alone is 73 pages, and a capped
 run looks exactly like a finished one. `--pages` is there to bound a
 quick spot-check, never to bound a top-up.
 
+The site is configured in tools/fetch_wp_blog.py (FIFTEENSQUARED), which walks
+its posts and writes its files; here is what only this site needs.
+
   python3 tools/fetch_fifteensquared.py                       # top up the cache
   python3 tools/fetch_fifteensquared.py --status              # what is cached
   python3 tools/fetch_fifteensquared.py --category Everyman   # one series
@@ -31,22 +34,20 @@ default User-Agent, with nothing in the error naming the header.
 """
 
 import argparse
-import http.client
 import json
-import os
 import sys
 import urllib.error
 import urllib.parse
 import downloads
+import fetch_wp_blog
 import http_fetch
 import media_manifest
 
-CACHE = downloads.FIFTEENSQUARED
-POSTS = CACHE / "posts"
-COMMENTS = CACHE / "comments"
-# Post id -> categories, kept by post_categories().
+SITE = fetch_wp_blog.FIFTEENSQUARED
+CACHE, POSTS, COMMENTS = SITE.cache, SITE.posts, SITE.comments
+store = fetch_wp_blog.store
 
-BASE = "https://fifteensquared.net/wp-json/wp/v2"
+BASE = SITE.api.rstrip("/")
 PER_PAGE = 100
 # Posts per comments request. Small enough that a busy day's threads still fit
 # in a page or two, large enough that the archive is tens of requests.
@@ -77,29 +78,17 @@ CATEGORIES = {
 }
 
 def get(path, **params):
-    """One polite GET: (parsed JSON, total pages). tools/http_fetch.py paces it
-    at fifteensquared's crawl delay and retries a dropped connection or a 200
-    whose body is not JSON (an empty answer the site gives now and then). What
-    outlasts the retries and is the site's doing (it never answered, a 429 or 5xx
-    that stayed, a body that stayed non-JSON) is downloads.SourceUnavailable, a
-    deferral for the caller; any other HTTP error ends the run, with the reason in
-    the message, and so does a bug of ours (a malformed URL is
-    http.client.InvalidURL, raised as it is)."""
+    """One polite GET: (parsed JSON, total pages). fetch_wp_blog.get, so what
+    outlasts the retries and is the site's doing is downloads.SourceUnavailable,
+    a deferral for the caller; any other HTTP error ends the run here, with the
+    reason in the message."""
     url = f"{BASE}/{path}?" + urllib.parse.urlencode(params)
     try:
-        reply = http_fetch.polite_reply(url, parse=json.loads)
+        value, headers = fetch_wp_blog.get(url)
     except urllib.error.HTTPError as e:
-        if e.code in http_fetch.RETRY_STATUSES:
-            raise downloads.SourceUnavailable(f"{url} -> HTTP {e.code} after every retry") from e
         # Put the failure in the message; a caller should never need the log.
         raise SystemExit(f"{url} -> HTTP {e.code}: {e.read()[:200].decode('utf-8', 'replace')}")
-    except json.JSONDecodeError as e:
-        raise downloads.SourceUnavailable(f"{url} answered with a body that is not JSON after every retry ({e})") from e
-    except http.client.InvalidURL:
-        raise   # an HTTPException by class, but the URL is ours
-    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
-        raise downloads.SourceUnavailable(f"{url} unreachable after every retry ({type(e).__name__}: {e})") from e
-    return reply.value, int(reply.headers.get("X-WP-TotalPages") or 1)
+    return value, int(headers.get("X-WP-TotalPages") or 1)
 
 
 def resolve_categories():
@@ -156,48 +145,12 @@ def cached_comment_ids():
     return {int(k) for k in media_manifest.comment_keys(COMMENTS)}
 
 
-def store(directory, key, payload):
-    directory.mkdir(parents=True, exist_ok=True)
-    tmp = directory / f".{key}.{os.getpid()}.tmp"
-    tmp.write_text(json.dumps(payload), encoding="utf-8")
-    # Rename last, so a killed run never leaves a half-written file that the
-    # next run would treat as already fetched.
-    tmp.rename(directory / f"{key}.json")
-
-
 def fetch_posts(cat_id, name, pages_max=None):
-    """Newest first, to the last page the API reports. Stops early at the first
-    fully-cached page, but only once the cache holds every full page's worth of
-    this category — the archive only grows at the head, so a cache that is
-    complete below the head cannot have changed under us, while one with holes
-    in it (a run that was killed, or bounded by --pages) must keep walking.
-    pages_max is an explicit spot-check bound and is None for a real run: a
-    default that caps pages truncates the archive without ever saying so."""
-    have = cached_post_ids()
-    held = sum(cat_id in cats for cats in post_categories().values())
-    new = 0
-    page, pages = 1, 1
-    while page <= pages and (pages_max is None or page <= pages_max):
-        rows, pages = get("posts", categories=cat_id, per_page=PER_PAGE, page=page,
-                          _fields="id,date,link,title,content,categories")
-        fresh = [r for r in rows if r["id"] not in have]
-        for row in rows:    # an edit to a recent post (a retitle) replaces its cached copy
-            if row["id"] in have and media_manifest.edited_recently(POSTS, row):
-                store(POSTS, row["id"], row)
-                media_manifest.record_post(POSTS, row)
-                print(f"  {name}: post {row['id']} was edited, cached again", flush=True)
-        if not fresh and page > 1 and held + new >= PER_PAGE * (pages - 1):
-            break
-        for row in fresh:
-            store(POSTS, row["id"], row)
-            media_manifest.record_post(POSTS, row)
-            have.add(row["id"])
-            new += 1
-        print(f"  {name} page {page}/{pages}: +{len(fresh)} new", flush=True)
-        page += 1
-    if pages_max is not None and pages_max < pages:
-        print(f"  {name}: STOPPED at --pages {pages_max} of {pages} pages", flush=True)
-    return new
+    """fetch_wp_blog.fetch_category on this site: newest first, to the last page
+    the API reports, stopping early only at a cached page with no hole left in
+    the cache below it. pages_max is None for a real run."""
+    return fetch_wp_blog.fetch_category(SITE, cat_id, name, pages_cap=pages_max,
+                                        ask=lambda query: get("posts", **query))
 
 
 def fetch_comments(post_ids):

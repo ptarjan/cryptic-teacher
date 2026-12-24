@@ -30,16 +30,21 @@ month on disk.
 
 The API returns 403 to python-urllib's default User-Agent with nothing in the
 error naming the header — the same trap fifteensquared sets.
+
+fifteensquared is configured here too (FIFTEENSQUARED), and its posts walk is
+the one below; tools/fetch_fifteensquared.py is its command and holds what only
+it needs: categories found by name, comments cached per post.
 """
 
 import argparse
 import http.client
 import json
+import os
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 
 import downloads
@@ -47,6 +52,11 @@ import http_fetch
 import media_manifest
 
 DATA = downloads.ROOT
+
+#: Only the fields a parser or a grid needs. The API will otherwise send
+#: rendered excerpts, yoast metadata and a _links block per post, which is most
+#: of the bytes and none of the information.
+FIELDS = "id,date,slug,link,title,content,categories"
 
 
 @dataclass(frozen=True)
@@ -56,7 +66,13 @@ class Blog:
     #: Puzzle categories only. Announcements, site updates and meetups blog no
     #: grid, and a post with no clue list is a post the parser would have to
     #: learn to reject — cheaper never to fetch it.
-    categories: dict
+    categories: dict = field(default_factory=dict)
+    #: What a post row carries, and whether its cached JSON escapes non-ASCII (the caches hold what they hold).
+    fields: str = FIELDS
+    ascii: bool = False
+    #: A walk goes on past a page with nothing new while the cache holds fewer of the category's posts than the
+    #: pages above the last one: a hole a killed walk left. Without this, `--full` mends one.
+    fills_holes: bool = False
     #: What a comment row carries. A blog whose commenters are counted once a person asks for the name too.
     comment_fields: str = "id,post,parent,date,content"
     #: The month its comments walk starts at (the blog's first post, not the site's).
@@ -94,10 +110,9 @@ BLOGS = {b.name: b for b in (
          comment_fields="id,post,parent,author_name,date,content", comments_from=date(2009, 1, 1)),
 )}
 
-#: Only the fields a parser or a grid needs. The API will otherwise send
-#: rendered excerpts, yoast metadata and a _links block per post, which is most
-#: of the bytes and none of the information.
-FIELDS = "id,date,slug,link,title,content,categories"
+#: Not in BLOGS: those are the blogs this file's command walks. Its categories are looked up by name at each run.
+FIFTEENSQUARED = Blog("fifteensquared", "https://fifteensquared.net/wp-json/wp/v2/",
+                      fields="id,date,link,title,content,categories", ascii=True, fills_holes=True)
 
 
 def get(url):
@@ -120,6 +135,15 @@ def get(url):
     except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
         raise downloads.SourceUnavailable(f"{url} unreachable after every retry ({type(e).__name__}: {e})") from e
     return reply.value, reply.headers
+
+
+def store(directory, key, payload, ascii=True):
+    """Write <directory>/<key>.json aside and rename it in: a killed run never leaves a half-written file the
+    next would treat as already fetched, and blog_facts reads posts while a walk runs."""
+    directory.mkdir(parents=True, exist_ok=True)
+    tmp = directory / f".{key}.{os.getpid()}.tmp"
+    tmp.write_text(json.dumps(payload, ensure_ascii=ascii), encoding="utf-8")
+    tmp.replace(directory / f"{key}.json")
 
 
 def cached_ids(blog):
@@ -172,7 +196,7 @@ def fetch_comments(blog):
                                  f"the API counts {visible} on the same posts")
             print(f"  comments {month:%Y-%m}: {len(rows)} rows; "
                   f"{total - len(rows)} more are on posts the API hides", flush=True)
-        (blog.comments / f"{month:%Y-%m}.json").write_text(json.dumps(rows), encoding="utf-8")
+        store(blog.comments, f"{month:%Y-%m}", rows)
         media_manifest.record_comments(blog.comments, f"{month:%Y-%m}")
         print(f"  comments {month:%Y-%m}", flush=True)
         month = after
@@ -183,60 +207,67 @@ class FetchError(Exception):
     """The API refused a page, so the category's walk did not finish."""
 
 
-def fetch_category(blog, cid, name, since=None, pages_cap=None, full=False):
+def fetch_category(blog, cid, name, since=None, pages_cap=None, full=False, ask=None):
     """Walk one category newest first, and stop at the first page that is
     already wholly cached: everything older than it was cached by an earlier
     walk. That makes a top-up one page per category rather than the whole
     archive, which at the crawl delay is twenty-odd minutes.
 
-    `full` walks every page, for a cache an interrupted walk left with a hole
-    below its newest page. `--pages` bounds a spot-check, never a top-up.
+    A blog with `fills_holes` stops there only past the first page and once the
+    cache holds every full page's worth of the category. `full` walks every
+    page, for a cache an interrupted walk left with a hole below its newest
+    page. `pages_cap` is an explicit spot-check bound, never a top-up: a default
+    that caps pages truncates the archive without ever saying so.
+
+    `ask(query)` is (posts, total pages) for one page, for a caller with its own
+    handling of a refused page; by default a refusal is FetchError. Returns how
+    many posts were new.
     """
     have = cached_ids(blog)
-    page, total_pages, new = 1, None, 0
-    while True:
-        args = {
+    held = (sum(cid in r["categories"] for r in media_manifest.posts(blog.posts).values())
+            if blog.fills_holes else None)
+    page, total_pages, new = 1, 1, 0
+
+    def from_api(query):
+        try:
+            posts, headers = get(blog.api + "posts?" + urllib.parse.urlencode(query))
+        except urllib.error.HTTPError as e:
+            raise FetchError(f"{name} page {page}: HTTP {e.code} {e.reason}") from e
+        pages = int(headers.get("X-WP-TotalPages") or 1)
+        if page == 1:
+            span = f" since {since}" if since else ""
+            print(f"  {name}: {headers.get('X-WP-Total')} posts{span}, {pages} page(s)", flush=True)
+        return posts, pages
+
+    while page <= total_pages and (pages_cap is None or page <= pages_cap):
+        query = {
             "categories": cid, "per_page": 100, "page": page,
-            "orderby": "date", "order": "desc", "_fields": FIELDS,
+            "orderby": "date", "order": "desc", "_fields": blog.fields,
         }
         if since:
-            args["after"] = since + "T00:00:00"
-        q = urllib.parse.urlencode(args)
-        try:
-            posts, headers = get(blog.api + "posts?" + q)
-        except urllib.error.HTTPError as e:
-            if e.code == 400 and total_pages and page > total_pages:
-                break  # walked off the end; the API 400s rather than emptying
-            raise FetchError(f"{name} page {page}: HTTP {e.code} {e.reason}") from e
-        if total_pages is None:
-            total_pages = int(headers.get("X-WP-TotalPages") or 1)
-            span = f" since {since}" if since else ""
-            print(f"  {name}: {headers.get('X-WP-Total')} posts{span}, "
-                  f"{total_pages} page(s)", flush=True)
+            query["after"] = since + "T00:00:00"
+        posts, total_pages = (ask or from_api)(query)
         if not posts:
             break
         fresh = [p for p in posts if p["id"] not in have]
-        for p in fresh:
-            # Written aside and renamed in: blog_facts reads posts while this runs.
-            part = blog.posts / f".{p['id']}.json.part"
-            part.write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
-            part.replace(blog.posts / f"{p['id']}.json")
-            media_manifest.record_post(blog.posts, p)
-        # A post edited since it was cached (retitled, corrected) is stored
-        # again from the page already in hand, and read again by its parsers.
         for p in posts:
-            if p["id"] in have and media_manifest.edited_recently(blog.posts, p):
-                part = blog.posts / f".{p['id']}.json.part"
-                part.write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
-                part.replace(blog.posts / f"{p['id']}.json")
+            # A post edited since it was cached (retitled, corrected) is stored
+            # again from the page already in hand, and read again by its parsers.
+            edited = p["id"] in have and media_manifest.edited_recently(blog.posts, p)
+            if edited or p["id"] not in have:
+                store(blog.posts, p["id"], p, blog.ascii)
                 media_manifest.record_post(blog.posts, p)
+                have.add(p["id"])
+            if edited:
                 print(f"  {name}: post {p['id']} was edited, cached again", flush=True)
+        caught_up = held is None or (page > 1 and held + new >= 100 * (total_pages - 1))
+        if not fresh and not full and caught_up:
+            break
         new += len(fresh)
-        if not fresh and not full:
-            break
+        print(f"  {name} page {page}/{total_pages}: +{len(fresh)} new", flush=True)
         page += 1
-        if page > total_pages or (pages_cap and page > pages_cap):
-            break
+    if pages_cap is not None and pages_cap < total_pages and page > pages_cap:
+        print(f"  {name}: STOPPED at --pages {pages_cap} of {total_pages} pages", flush=True)
     return new
 
 
@@ -251,8 +282,7 @@ def fetch_categories(blog):
         if page >= int(headers.get("X-WP-TotalPages") or 1):
             break
         page += 1
-    (blog.cache / "categories.json").write_text(
-        json.dumps(names, ensure_ascii=False), encoding="utf-8")
+    store(blog.cache, "categories", names, blog.ascii)
 
 
 def status(blog):
