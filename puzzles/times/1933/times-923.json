@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1174,10 +1175,32 @@
     "text": "Does for verse."
    },
    "solution": "ODES",
-   "annotationWithheld": {
-    "why": "Held as 'Does for verse.': the answer is an anagram of 'Does' defined by 'verse', but the clue prints no anagram indicator ('for' is only a link).",
-    "clue": "Does for verse.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "verse",
+      "at": 9,
+      "note": "verse is a collective word for poetry, so it can stand for several poems"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Does",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Does for' looks like a verb phrase meaning ruins, but 'for' only links the two halves.",
+     "definitionFit": "Lyric poems such as those by Keats are poetry, which is what the collective noun means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Does"
+    }
    }
   },
   {
