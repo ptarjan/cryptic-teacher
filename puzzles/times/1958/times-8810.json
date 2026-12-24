@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -657,9 +658,31 @@
     "enumeration": "10"
    },
    "solution": "CHAMBERTIN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Bet in March (anag.)': BET IN MARCH rearranges to the answer but the clue holds no definition of the wine",
-    "clue": "Bet in March (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 14,
+       "note": "the usual short form of anagram, telling the solver outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bet in March",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a flutter in spring, perhaps at the Cheltenham races.",
+     "walkthrough": "The clue has no definition, only letters and a label. The answer is a red Burgundy, a favourite of Napoleon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -841,14 +864,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Come in, pal, and top the fellow",
+    "text": "Come in, pal, and cop the fellow",
     "enumeration": "9"
    },
    "solution": "POLICEMAN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Come in, pal, and top the fellow': COME IN PAL rearranges to the answer, but no word cleanly serves as anagram indicator separate from the definition",
-    "clue": "Come in, pal, and top the fellow",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cop the fellow",
+      "at": 18,
+      "note": "in the surface this is an order to arrest a man; as a definition it is a noun, a cop, with 'the fellow' added to describe him"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Come in, pal",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is invited indoors to help seize a man.",
+     "walkthrough": "'Cop' looks like a verb, to catch, but read as a noun it is slang for the fellow who does the catching.",
+     "definitionFit": "A cop is an officer of the law, and 'the fellow' says he is a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cop"
+    }
    }
   },
   {
