@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed; printed-crossing fills: 14-down, 20-down, 22-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "HOWDAH",
    "1-down": "HAMILTON",
@@ -39,8 +39,43 @@
    "19-across": "FENCES",
    "21-across": "JANITOR",
    "23-across": "HIGHLANDER"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "JEEVES",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "GULES",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BEND",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "CHAR",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "THETHRONE",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "LASTYEAR",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,7 +89,41 @@
     "text": "Who had to change for a ride on Jumbo?",
     "enumeration": "6"
    },
-   "solution": "HOWDAH"
+   "solution": "HOWDAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ride on Jumbo",
+      "at": 22,
+      "note": "the clue names the ride loosely; the thing itself is the seat the rider sits in"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 8,
+       "note": "changing means taking a new form, so letters are put into a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Who had",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger has to switch vehicles before getting aboard an elephant.",
+     "walkthrough": "'Had to change' reads like swapping trains, but 'had' belongs with 'Who' as letters. Jumbo was a famous Victorian circus elephant, not only an aircraft.",
+     "definitionFit": "It is the canopied seat on an elephant's back, in which passengers are carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 1,
@@ -68,7 +137,46 @@
     "text": "Am in the hotel with the Admiral's lady",
     "enumeration": "8"
    },
-   "solution": "HAMILTON"
+   "solution": "HAMILTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Admiral's lady",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hotel",
+       "at": 6,
+       "gives": "HILTON",
+       "note": "Hilton is an international hotel chain"
+      },
+      {
+       "words": "Am",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is staying at a hotel with a naval officer's wife.",
+     "walkthrough": "The Admiral is Nelson, and the lady was his mistress Emma, wife of Sir William.",
+     "definitionFit": "Emma, Lady Hamilton, was the lover of Admiral Nelson."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lady"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +196,29 @@
      }
     ]
    },
-   "solution": "WIDEAWAKE"
+   "solution": "WIDEAWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Headgear",
+      "at": 0,
+      "meaning": "a soft felt hat with a low crown and broad brim"
+     },
+     {
+      "text": "alert",
+      "at": 17,
+      "meaning": "fully conscious and watchful"
+     }
+    ],
+    "explanation": {
+     "surface": "Watchful people have their own kind of hat.",
+     "walkthrough": "The hat is said to have got its name as a pun: its felt had no nap.",
+     "definitionFit": "It is a broad-brimmed felt hat, and also describes someone fully conscious and watchful."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +232,30 @@
     "text": "Competent seaman might follow it",
     "enumeration": "4"
    },
-   "solution": "ABLE"
+   "solution": "ABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competent",
+      "at": 0,
+      "meaning": "having the skill to do a job"
+     },
+     {
+      "text": "seaman might follow it",
+      "at": 10,
+      "meaning": "the word that comes before 'seaman' in the name of a naval rank"
+     }
+    ],
+    "explanation": {
+     "surface": "A skilled sailor may pursue something.",
+     "walkthrough": "'Competent seaman' looks like a single phrase; the second half asks only which word can stand before 'seaman'.",
+     "definitionFit": "It means skilled enough, and it goes before 'seaman' in the naval rank above ordinary seaman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +269,36 @@
     "text": "A bowler is commended for the racecourse",
     "enumeration": "8"
    },
-   "solution": "GOODWOOD"
+   "solution": "GOODWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the racecourse",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GOOD WOOD",
+     "parts": [
+      {
+       "words": "A bowler is commended",
+       "at": 0,
+       "note": "in lawn bowls the ball is called a wood, and a spectator praises the player by applauding the shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is recommended for a day at the races.",
+     "walkthrough": "The bowler plays lawn bowls, not cricket: the praise is what a spectator would call out after a fine delivery.",
+     "definitionFit": "It is a famous horse-racing venue in Sussex, in southern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,10 +309,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stuffed but nut by a taxidermist",
+    "text": "Stuffed but not by a taxidermist",
     "enumeration": "7"
    },
-   "solution": "OVERFED"
+   "solution": "OVERFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuffed but not by a taxidermist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stuffed but not by a taxidermist",
+       "at": 0,
+       "note": "the stuffing is done with food, at the table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been stuffed, though not by the usual professional.",
+     "walkthrough": "A taxidermist stuffs dead animals; the clue rules that sense out and leaves the one about dinner.",
+     "definitionFit": "Someone given too much to eat is stuffed, though no animal-preserver is involved."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stuffed"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +354,31 @@
     "text": "Out-of-the-way amusements",
     "enumeration": "10"
    },
-   "solution": "DIVERSIONS"
+   "solution": "DIVERSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out-of-the-way",
+      "at": 0,
+      "meaning": "suggests detours, routes that take traffic off its usual road"
+     },
+     {
+      "text": "amusements",
+      "at": 15,
+      "meaning": "pastimes that take the mind off work"
+     }
+    ],
+    "explanation": {
+     "surface": "Some entertainments are to be found only in remote places.",
+     "walkthrough": "'Out-of-the-way' looks like it means remote, but it hints at traffic sent off its usual road.",
+     "definitionFit": "Detours take drivers out of their way, and pastimes keep people entertained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Out-of-the-way"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +392,33 @@
     "text": "'Tempered to the — flute rough satyrs danced\" (Milton)",
     "enumeration": "5"
    },
-   "solution": "OATEN"
+   "solution": "OATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Tempered to the — flute rough satyrs danced\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'Tempered to the — flute rough satyrs danced\" (Milton)",
+       "at": 0,
+       "note": "a line from Milton's poem Lycidas with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Milton pictures wild woodland creatures dancing to a flute.",
+     "walkthrough": "The missing word says what the flute was made from: in pastoral poetry shepherds play pipes cut from cereal straw.",
+     "definitionFit": "It is the word Milton wrote in Lycidas, describing a pipe made of straw."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +432,30 @@
     "text": "Cleaner, if coloured, may become ensign",
     "enumeration": "6"
    },
-   "solution": "DUSTER"
+   "solution": "DUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleaner",
+      "at": 0,
+      "meaning": "a cloth for wiping furniture"
+     },
+     {
+      "text": "if coloured, may become ensign",
+      "at": 9,
+      "meaning": "with 'red' in front, it is the nickname of the British merchant navy's flag"
+     }
+    ],
+    "explanation": {
+     "surface": "A domestic help might be promoted to junior officer.",
+     "walkthrough": "The ensign is a flag, not an officer: British merchant ships fly the Red Ensign, which has a homely nickname.",
+     "definitionFit": "It is a cloth for cleaning, and with 'Red' before it, a nickname for the Red Ensign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ensign"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +469,34 @@
     "text": "Peak of silence in Keats",
     "enumeration": "6"
    },
-   "solution": "DARIEN"
+   "solution": "DARIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peak of silence in Keats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peak of silence in Keats",
+       "at": 0,
+       "note": "recalls the last line of the sonnet On First Looking into Chapman's Homer, where explorers stand silent on a peak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keats's poetry reaches a moment of perfect quiet.",
+     "walkthrough": "'Peak' is a real mountain top here: in the sonnet Cortez and his men gaze at the Pacific from one in Panama.",
+     "definitionFit": "Keats's sonnet ends 'Silent, upon a peak in Darien', a region of Panama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Peak"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +516,35 @@
      }
     ]
    },
-   "solution": "MIDDLEAGE"
+   "solution": "MIDDLEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The accepted time for a spread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The accepted time for a spread",
+       "at": 0,
+       "note": "the spread is a thickening waistline, and the time is a stage of life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone agrees on the hour at which a feast should be laid.",
+     "walkthrough": "'Spread' suggests a lavish meal, and 'time' an hour of the day. The spread is round the waist.",
+     "definitionFit": "People proverbially put on weight round the waist in their forties and fifties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spread"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +558,35 @@
     "text": "The Saint of Chorea",
     "enumeration": "5"
    },
-   "solution": "VITUS"
+   "solution": "VITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Saint of Chorea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Saint of Chorea",
+       "at": 0,
+       "note": "chorea is a disorder causing jerky movements, traditionally called some saint's dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy figure is revered in a place that sounds like an Asian country.",
+     "walkthrough": "'Chorea' resembles Korea, but it is a medical condition, long known by the name of the saint invoked against it.",
+     "definitionFit": "Sydenham's chorea is popularly known as Saint Vitus's dance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chorea"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +600,31 @@
     "text": "Eaten daily and used' by the intelligent",
     "enumeration": "4"
    },
-   "solution": "LOAF"
+   "solution": "LOAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eaten daily",
+      "at": 0,
+      "meaning": "describes bread, our proverbial daily food"
+     },
+     {
+      "text": "used' by the intelligent",
+      "at": 16,
+      "meaning": "British slang for the head or brain, from rhyming slang; sensible people are told to use it"
+     }
+    ],
+    "explanation": {
+     "surface": "Clever people get through some foodstuff every day.",
+     "walkthrough": "The second half rests on the British phrase 'use your ...', meaning think; rhyming slang turned 'head' into a bread item.",
+     "definitionFit": "Bread is a daily food, and in British slang the same word means the brain, which clever people use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +638,30 @@
     "text": "Quarrel with distinction",
     "enumeration": "10"
    },
-   "solution": "DIFFERENCE"
+   "solution": "DIFFERENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarrel",
+      "at": 0,
+      "meaning": "a disagreement between people"
+     },
+     {
+      "text": "distinction",
+      "at": 13,
+      "meaning": "a way in which two things are not alike"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone conducts an argument with great style.",
+     "walkthrough": "'With distinction' sounds like honours in an exam; here the word means a point of contrast.",
+     "definitionFit": "A disagreement and a point of contrast are both everyday senses of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distinction"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +675,59 @@
     "text": "Is a small room among many just a mixture?",
     "enumeration": "10"
    },
-   "solution": "MISCELLANY"
+   "solution": "MISCELLANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just a mixture",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 16,
+       "note": "among means in the midst of, so something sits in the middle of something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 22,
+       "gives": "MANY",
+       "note": "taken as it stands, letter for letter"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0,
+         "gives": "IS",
+         "note": "taken as it stands, letter for letter"
+        },
+        {
+         "words": "a small room",
+         "at": 3,
+         "gives": "CELL",
+         "note": "a cell is a small room, as in a prison or monastery"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether one little chamber among lots is merely a jumble.",
+     "walkthrough": "'Mixture' looks like a signal for an anagram, but it is part of the definition.",
+     "definitionFit": "It is an assortment of various things gathered together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,7 +741,53 @@
     "text": "Harangue goes on about proportion",
     "enumeration": "7"
    },
-   "solution": "ORATION"
+   "solution": "ORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harangue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes",
+       "at": 9,
+       "note": "goes tells us that one piece travels, here to a place around another"
+      },
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on",
+       "at": 14,
+       "gives": "ON",
+       "note": "taken as it stands, letter for letter"
+      },
+      {
+       "words": "proportion",
+       "at": 23,
+       "gives": "RATIO",
+       "note": "a ratio is a proportion between two quantities"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ranting speaker will not stop talking about fair shares.",
+     "walkthrough": "'Goes on about' reads as one phrase, talking tediously; split it so that only 'on' supplies letters.",
+     "definitionFit": "Both are long formal speeches, though a harangue is the more aggressive kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +801,41 @@
     "text": "Club for a GP with a place in Bucks",
     "enumeration": "6"
    },
-   "solution": "DRIVER"
+   "solution": "DRIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a GP",
+       "at": 9,
+       "gives": "DR",
+       "note": "a GP is a general practitioner, a British family doctor, shortened to Dr"
+      },
+      {
+       "words": "a place in Bucks",
+       "at": 19,
+       "gives": "IVER",
+       "note": "Iver is a village in Buckinghamshire, the English county shortened to Bucks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A society welcomes a family doctor who has a home in the country.",
+     "walkthrough": "The club is not a place for members: it is swung on a golf course.",
+     "definitionFit": "It is the golf club used for long shots from the tee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Club"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,6 +854,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENTRENOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confidentially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French come",
+       "at": 15,
+       "gives": "ENTRE",
+       "note": "'entre' is a French verb form telling someone to come in"
+      },
+      {
+       "words": "intelligence",
+       "at": 36,
+       "gives": "NOUS",
+       "note": "nous is a British word for common sense or intelligence, from Greek"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is whispered that agents from Paris are arriving with secret information.",
+     "walkthrough": "'Intelligence' suggests spies' secrets, but it is brainpower. The whole answer is also a French phrase, literally 'between us'.",
+     "definitionFit": "The phrase is French for 'between ourselves', said when sharing a secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intelligence"
+    }
    }
   },
   {
@@ -322,6 +902,12 @@
    "clue": {
     "text": "An allowance about to disappear? This cannot be on the floods of wine level",
     "enumeration": "8"
+   },
+   "solution": "GRADIENT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'An allowance about to disappear? This cannot be on the floods of wine level'. The words 'floods of wine' are stray text run into the definition, which should read 'This cannot be on the level'; no scan exists to read them off. Wordplay is GRANT about DIE.",
+    "clue": "An allowance about to disappear? This cannot be on the floods of wine level",
+    "answer": "GRADIENT"
    }
   },
   {
@@ -336,7 +922,30 @@
     "text": "Keeps off crooked purchasers",
     "enumeration": "6"
    },
-   "solution": "FENCES"
+   "solution": "FENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keeps off",
+      "at": 0,
+      "meaning": "holds something at bay with a barrier, or parries it"
+     },
+     {
+      "text": "crooked purchasers",
+      "at": 10,
+      "meaning": "criminals who buy stolen goods"
+     }
+    ],
+    "explanation": {
+     "surface": "A shopkeeper refuses to let dishonest customers near.",
+     "walkthrough": "'Crooked' looks like a signal for an anagram, but it simply means dishonest.",
+     "definitionFit": "To put up a barrier is to keep others off, and dealers who buy stolen goods share the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crooked"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +959,12 @@
     "text": "It is a strain for a singer",
     "enumeration": "7"
    },
-   "solution": "SINATRA"
+   "solution": "SINATRA",
+   "annotationWithheld": {
+    "why": "Clue as held: 'It is a strain for a singer'. SINATRA is an anagram of 'a strain', but the only possible signal for it is 'strain' itself, which would be indicator and fodder at once.",
+    "clue": "It is a strain for a singer",
+    "answer": "SINATRA"
+   }
   },
   {
    "number": 21,
@@ -364,7 +978,59 @@
     "text": "We have one short month to get it or a doorkeeper",
     "enumeration": "7"
    },
-   "solution": "JANITOR"
+   "solution": "JANITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a doorkeeper",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "We have",
+       "at": 0,
+       "note": "having something means holding it ready, to be joined to what comes next"
+      },
+      {
+       "text": "to get",
+       "at": 24,
+       "note": "getting something means acquiring it, so what comes next is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one short month",
+       "at": 8,
+       "gives": "JAN",
+       "note": "month number one of the year, in its shortened form"
+      },
+      {
+       "words": "it",
+       "at": 31,
+       "gives": "IT",
+       "note": "taken as it stands, letter for letter"
+      },
+      {
+       "words": "or",
+       "at": 34,
+       "gives": "OR",
+       "note": "taken as it stands, letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have only a few weeks to obtain something, failing which they must hire a porter.",
+     "walkthrough": "The 'short month' is not February: the month's name is what has been cut short. 'It' and 'or' are simply themselves.",
+     "definitionFit": "The word comes from Latin for a door, and its older sense is a porter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,6 +1043,32 @@
    "clue": {
     "text": "Inimitable valet",
     "enumeration": "6"
+   },
+   "solution": "JEEVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inimitable valet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inimitable valet",
+       "at": 0,
+       "note": "recalls the title of a 1923 P. G. Wodehouse book about a gentleman's gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The book's title begins 'The Inimitable ...', and its hero looks after Bertie Wooster.",
+     "definitionFit": "He is Bertie Wooster's peerless manservant in the stories of P. G. Wodehouse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -391,7 +1083,42 @@
     "text": "Push student with spade",
     "enumeration": "6"
    },
-   "solution": "SHOVEL"
+   "solution": "SHOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spade",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Push",
+       "at": 0,
+       "gives": "SHOVE",
+       "note": "to shove is to push roughly"
+      },
+      {
+       "words": "student",
+       "at": 5,
+       "gives": "L",
+       "note": "L is for learner, as on the plates a learner driver displays in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses a garden tool to prod a pupil.",
+     "walkthrough": "'Push student with spade' reads as an instruction to prod; 'with' only joins the wordplay to the definition.",
+     "definitionFit": "Both are hand tools for digging or lifting earth, and the names are often swapped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Push"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1132,35 @@
     "text": "One of the top Scots",
     "enumeration": "10"
    },
-   "solution": "HIGHLANDER"
+   "solution": "HIGHLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the top Scots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the top Scots",
+       "at": 0,
+       "note": "top is meant geographically: high ground in the north of the country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading figure in Scotland is singled out.",
+     "walkthrough": "'Top' suggests eminence; it is altitude, and the upper part of the map.",
+     "definitionFit": "Such a person comes from the mountainous north of Scotland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,8 +1171,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" And threw warm on Madeline's fair breast\" (Keats)",
+    "text": "\" And threw warm — on Madeline's fair breast\" (Keats)",
     "enumeration": "5"
+   },
+   "solution": "GULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" And threw warm — on Madeline's fair breast\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" And threw warm — on Madeline's fair breast\" (Keats)",
+       "at": 0,
+       "note": "a line from Keats's poem The Eve of St Agnes with one word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keats describes something warm falling on a young woman's breast.",
+     "walkthrough": "The missing word is a heraldic term for red: moonlight shining through a stained-glass window colours Madeline as she kneels.",
+     "definitionFit": "It is the word Keats wrote in that line, the heraldic name for red."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -431,6 +1213,31 @@
    "clue": {
     "text": "It may be sinister-it's crazy to go round it",
     "enumeration": "4"
+   },
+   "solution": "BEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be sinister",
+      "at": 0,
+      "meaning": "in heraldry, a diagonal band running the unusual way across a shield is called sinister"
+     },
+     {
+      "text": "it's crazy to go round it",
+      "at": 19,
+      "meaning": "to be round it, in the British idiom, is to be mad"
+     }
+    ],
+    "explanation": {
+     "surface": "Something looks threatening, and only a fool would walk around it.",
+     "walkthrough": "'Sinister' is heraldic, from the Latin for left, and not menacing.",
+     "definitionFit": "A heraldic band can be sinister, and someone who has gone round the same word is mad."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sinister"
+    }
    }
   },
   {
@@ -444,6 +1251,29 @@
    "clue": {
     "text": "Fish cleaner",
     "enumeration": "4"
+   },
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a cold-water relative of the trout"
+     },
+     {
+      "text": "cleaner",
+      "at": 5,
+      "meaning": "an old British word for a woman paid to do housework"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one job, someone who guts fish; cut it in two and each half means the same word.",
+     "definitionFit": "One is a trout-like fish, and the other a British name for a domestic help."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {
@@ -457,6 +1287,49 @@
    "clue": {
     "text": "A house where the baddie drops in",
     "enumeration": "5"
+   },
+   "solution": "VILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A house where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "drops",
+       "at": 25,
+       "note": "to drop something is to let it go, so letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the baddie",
+       "at": 14,
+       "gives": "VILLAIN",
+       "note": "a villain is the bad character in a story"
+      },
+      {
+       "words": "in",
+       "at": 31,
+       "gives": "IN",
+       "note": "taken as it stands, letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked character pays a casual visit to someone's home.",
+     "walkthrough": "'Drops in' sounds like a casual visit; split it, and 'in' is what gets dropped.",
+     "definitionFit": "It is a type of residence, often a detached or holiday one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drops"
+    }
    }
   },
   {
@@ -476,6 +1349,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THETHRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kings and Queens must come to this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kings and Queens must come to this",
+       "at": 0,
+       "note": "to come to it is to begin a reign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even monarchs must meet some unhappy end.",
+     "walkthrough": "'Must come to this' has a ring of doom, or of a pack of cards, but it describes accession.",
+     "definitionFit": "Monarchs are said to come to it when their reign begins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "come"
+    }
    }
   },
   {
@@ -495,6 +1397,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "MCMLXXVI",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "MCMLXXVI",
+       "at": 0,
+       "note": "Roman numerals for 1976; the puzzle appeared in 1977"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Everything depends on when the puzzle was printed: 1977.",
+     "definitionFit": "The Roman numerals make 1976, and the puzzle was published in 1977."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -508,6 +1436,49 @@
    "clue": {
     "text": "Experts need it for health",
     "enumeration": "6"
+   },
+   "solution": "PROSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "health",
+      "at": 20,
+      "note": "here a word spoken as a toast, as in 'your health!'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "need",
+       "at": 8,
+       "note": "needing something means it has to be supplied, so what comes next is added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Experts",
+       "at": 0,
+       "gives": "PROS",
+       "note": "pros are professionals, people expert in their field"
+      },
+      {
+       "words": "it",
+       "at": 13,
+       "gives": "IT",
+       "note": "taken as it stands, letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Specialists require something to stay well.",
+     "walkthrough": "'Health' is not fitness but what drinkers say as they raise their glasses.",
+     "definitionFit": "It is a German drinking toast, equivalent to 'good health!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "health"
+    }
    }
   }
  ]

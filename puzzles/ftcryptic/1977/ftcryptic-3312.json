@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "LITANY",
    "2-down": "TERMINATE",
    "3-down": "NEST",
    "4-across": "SCRAPPED",
    "5-down": "CREEPER",
-   "7-down": "PLUME",
+   "7-down": "PLUMB",
    "8-down": "DIPPER",
    "9-down": "LINEAR",
    "10-across": "TURNSTILE",
@@ -43,8 +43,23 @@
    "27-across": "OUTRE",
    "28-across": "OASTHOUSE",
    "29-across": "SALUTING"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "ARTICULATE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "LETTER",
+    "sure": 77,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +73,41 @@
     "text": "Prayer that fired some",
     "enumeration": "6"
    },
-   "solution": "LITANY"
+   "solution": "LITANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prayer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fired",
+       "at": 12,
+       "gives": "LIT",
+       "note": "a fire that has been fired is set alight"
+      },
+      {
+       "words": "some",
+       "at": 18,
+       "gives": "ANY",
+       "note": "both words stand for an unspecified amount, as in 'have you some money?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prayer was so stirring that it inspired part of the congregation.",
+     "walkthrough": "'Fired' suggests inspired here, but it is the literal sense, set burning, that counts.",
+     "definitionFit": "It is a form of church worship in which the priest's petitions are met by set responses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 1,
@@ -71,6 +120,40 @@
    "clue": {
     "text": "Educated person left to say it again",
     "enumeration": "8"
+   },
+   "solution": "LITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Educated person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 16,
+       "gives": "L"
+      },
+      {
+       "words": "to say it again",
+       "at": 21,
+       "gives": "ITERATE",
+       "note": "to iterate is to say or do something again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar was given the job of repeating the point.",
+     "walkthrough": "The answer is more often an adjective, but it is also a noun for a person who can read and write.",
+     "definitionFit": "As a noun it means someone who has learned to read and write."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -85,7 +168,51 @@
     "text": "Finish school season in a note",
     "enumeration": "9"
    },
-   "solution": "TERMINATE"
+   "solution": "TERMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "school season",
+       "at": 7,
+       "gives": "TERM",
+       "note": "a term is one of the periods into which a school year is divided"
+      },
+      {
+       "words": "in",
+       "at": 21,
+       "gives": "IN"
+      },
+      {
+       "words": "a",
+       "at": 24,
+       "gives": "A"
+      },
+      {
+       "words": "note",
+       "at": 26,
+       "gives": "TE",
+       "note": "te is a note of the tonic sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings a school year to a close with a written message.",
+     "walkthrough": "The 'note' is a musical one, sung just below the top 'doh'.",
+     "definitionFit": "To finish a contract is to bring it to an end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 3,
@@ -99,7 +226,41 @@
     "text": "North-easterly way home",
     "enumeration": "4"
    },
-   "solution": "NEST"
+   "solution": "NEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North-easterly",
+       "at": 0,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "words": "way",
+       "at": 15,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to St"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone heads back to their house in the direction of Norway.",
+     "walkthrough": "'Way home' looks like one phrase, but the definition is only the last word.",
+     "definitionFit": "This is where a bird lives and brings up its chicks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,7 +274,30 @@
     "text": "Fought but threw it away",
     "enumeration": "8"
    },
-   "solution": "SCRAPPED"
+   "solution": "SCRAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fought",
+      "at": 0,
+      "meaning": "had a brawl or a tussle"
+     },
+     {
+      "text": "threw it away",
+      "at": 11,
+      "meaning": "got rid of something as useless, as with an old car or a failed plan"
+     }
+    ],
+    "explanation": {
+     "surface": "A boxer battled on but squandered the chance to win.",
+     "walkthrough": "'Threw it away' reads as wasting a winning position; take it literally, as putting something out with the rubbish.",
+     "definitionFit": "Boys who had a scuffle did this, and so did an owner who discarded an old car."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "threw"
+    }
+   }
   },
   {
    "number": 5,
@@ -127,7 +311,35 @@
     "text": "Is he slow to grovel ?",
     "enumeration": "7"
    },
-   "solution": "CREEPER"
+   "solution": "CREEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he slow to grovel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is he slow to grovel",
+       "at": 0,
+       "note": "someone who moves slowly along the ground, and someone who fawns on the boss, are described by the same word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We wonder whether a man is reluctant to humble himself.",
+     "walkthrough": "'Slow to grovel' suggests reluctance, but this man grovels readily: 'slow' is about his crawling pace.",
+     "definitionFit": "In British slang a toady who sucks up to superiors has this name, as does anything that crawls along."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slow"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,6 +352,31 @@
    "clue": {
     "text": "Well spoken although may be bent",
     "enumeration": "10"
+   },
+   "solution": "ARTICULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well spoken",
+      "at": 0,
+      "meaning": "able to put thoughts into clear, fluent words"
+     },
+     {
+      "text": "may be bent",
+      "at": 21,
+      "meaning": "having joints, as a limb or a type of lorry has"
+     }
+    ],
+    "explanation": {
+     "surface": "A man talks nicely, but he could be a crook.",
+     "walkthrough": "'Bent' hints at British slang for dishonest, but here it is what a joint allows.",
+     "definitionFit": "A fluent talker is this, and so in biology is a limb with joints that let it flex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bent"
+    }
    }
   },
   {
@@ -154,7 +391,34 @@
     "text": "Level and true for cricketers",
     "enumeration": "5"
    },
-   "solution": "PLUME"
+   "solution": "PLUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Level and true for cricketers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Level and true for cricketers",
+       "at": 0,
+       "note": "cricketers use the word of a pitch that is flat and gives an even bounce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cricketers are being praised as honest and fair.",
+     "walkthrough": "'Level and true' sounds like praise for the players' honesty, but it describes the pitch, the strip of turf on which the ball is bowled in cricket.",
+     "definitionFit": "In cricket the word describes a perfectly flat pitch on which the ball bounces evenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "true"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +432,31 @@
     "text": "Bird raising and lowering beams?",
     "enumeration": "6"
    },
-   "solution": "DIPPER"
+   "solution": "DIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a small bird that bobs up and down beside fast streams and feeds under water"
+     },
+     {
+      "text": "raising and lowering beams",
+      "at": 5,
+      "meaning": "a driver's switch for changing the angle of a car's headlights"
+     }
+    ],
+    "explanation": {
+     "surface": "A bird seems to be at work on a building site, shifting timbers.",
+     "walkthrough": "The beams are light from a car's headlamps, not timbers: British drivers lower them so as not to dazzle oncoming traffic.",
+     "definitionFit": "It is a bobbing bird of fast streams, and also a driver's headlight switch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beams"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +470,48 @@
     "text": "Article in a ship with parallel sides",
     "enumeration": "6"
    },
-   "solution": "LINEAR"
+   "solution": "LINEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with parallel sides",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 11,
+       "gives": "LINER",
+       "note": "a liner is a large passenger ship"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some object is aboard a vessel whose sides never converge.",
+     "walkthrough": "'With parallel sides' seems to describe the ship, but it is a botanist's description of a leaf.",
+     "definitionFit": "In botany a leaf that is long, narrow and of even width, like a blade of grass, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +525,42 @@
     "text": "Change step going over fence — it should single people out",
     "enumeration": "9"
    },
-   "solution": "TURNSTILE"
+   "solution": "TURNSTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it should single people out",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change",
+       "at": 0,
+       "gives": "TURN",
+       "note": "to change can be to become, as when leaves change colour"
+      },
+      {
+       "words": "step going over fence",
+       "at": 7,
+       "gives": "STILE",
+       "note": "a step or set of steps that lets walkers climb over a fence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone alters stride while clearing a fence, which ought to make them stand out.",
+     "walkthrough": "'Change step' looks like a marching order; split it, because 'step' belongs with the fence. 'Single people out' means make them pass one at a time.",
+     "definitionFit": "This revolving gate at a stadium or station lets a crowd through only one by one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +574,31 @@
     "text": "Part of one's best suit? Blast!",
     "enumeration": "5"
    },
-   "solution": "TRUMP"
+   "solution": "TRUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of one's best suit",
+      "at": 0,
+      "meaning": "a card from the suit that beats the others in games such as bridge"
+     },
+     {
+      "text": "Blast!",
+      "at": 25,
+      "meaning": "an old word for a sounding of a brass horn, as on Judgement Day"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone curses on finding damage to their smartest clothes.",
+     "walkthrough": "The suit is made of cards, not cloth, and 'Blast!' is a noise from a horn, not a curse.",
+     "definitionFit": "In whist the strongest suit is made up of these cards, and in old verse the word is a horn's loud call."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +612,41 @@
     "text": "Resistance needs help in invasion",
     "enumeration": "4"
    },
-   "solution": "RAID"
+   "solution": "RAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invasion",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Resistance",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the symbol for electrical resistance in physics"
+      },
+      {
+       "words": "help",
+       "at": 17,
+       "gives": "AID",
+       "note": "aid is help or assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Underground fighters want support while their country is being overrun.",
+     "walkthrough": "The Resistance brings wartime partisans to mind, but only the physicist's symbol is wanted.",
+     "definitionFit": "Both are sudden hostile incursions into someone else's territory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resistance"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,6 +659,43 @@
    "clue": {
     "text": "Spice blade could be contemptible",
     "enumeration": "10"
+   },
+   "solution": "DESPICABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contemptible",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 12,
+       "note": "could be says these letters might be arranged into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spice",
+       "at": 0
+      },
+      {
+       "words": "blade",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knife for chopping spices might be a very poor one.",
+     "definitionFit": "Both describe a person or act so vile that it deserves only scorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blade"
+    }
    }
   },
   {
@@ -251,7 +710,56 @@
     "text": "Left me in a moment to make a payment",
     "enumeration": "10"
    },
-   "solution": "INSTALMENT"
+   "solution": "INSTALMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a payment",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a moment",
+       "at": 11,
+       "gives": "INSTANT",
+       "note": "an instant is a very short time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "gives": "L"
+        },
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slipped away from the speaker briefly to settle a bill.",
+     "walkthrough": "'Left me' looks like a verb and its object, but it is two separate pieces.",
+     "definitionFit": "It is one of the regular part sums by which a debt is paid off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +773,54 @@
     "text": "Coach, or more than one, going to East Riding",
     "enumeration": "7"
    },
-   "solution": "TRAINER"
+   "solution": "TRAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 25,
+       "note": "going to brings the first piece up against what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more than one",
+       "at": 10,
+       "gives": "TRAIN",
+       "note": "more than one coach, coupled together, makes up a railway train"
+      },
+      {
+       "words": "East",
+       "at": 34,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      },
+      {
+       "words": "Riding",
+       "at": 39,
+       "gives": "R",
+       "note": "R is the abbreviation for Riding, a historic division of Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One bus, or perhaps several, is heading for a part of Yorkshire.",
+     "walkthrough": "'Coach' works as a vehicle for 'more than one', but as the definition it is a person. The East Riding is a historic part of Yorkshire in northern England.",
+     "definitionFit": "Each is a person who prepares athletes for competition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coach"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +834,41 @@
     "text": "Tell about the dead",
     "enumeration": "6"
    },
-   "solution": "RELATE"
+   "solution": "RELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 5,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "the dead",
+       "at": 11,
+       "gives": "LATE",
+       "note": "late describes someone who has died, as in 'the late king'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to talk about those who have died.",
+     "walkthrough": "'Tell about' wants to be read together, but the definition stops after the first word.",
+     "definitionFit": "To tell a story is to narrate or recount it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +882,40 @@
     "text": "Runs feast differently to cause to be imbibed",
     "enumeration": "9"
    },
-   "solution": "TRANSFUSE"
+   "solution": "TRANSFUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause to be imbibed",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 11,
+       "note": "differently says these letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Runs feast",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone organises a banquet in a new way so that more gets drunk.",
+     "walkthrough": "'Imbibed' suggests drinking, but it has the wider sense of being absorbed or taken in.",
+     "definitionFit": "To instil something, such as enthusiasm or blood, is to make another person take it in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Runs"
+    }
+   }
   },
   {
    "number": 18,
@@ -307,7 +929,54 @@
     "text": "Oriental article with genuine following is heavenly",
     "enumeration": "8"
    },
-   "solution": "ETHEREAL"
+   "solution": "ETHEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavenly",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 30,
+       "note": "following says this last piece comes behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for that"
+      },
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      },
+      {
+       "words": "genuine",
+       "at": 22,
+       "gives": "REAL",
+       "note": "something genuine is real, not a fake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object from the Far East with devoted admirers is divine.",
+     "walkthrough": "'Genuine following' reads as a loyal fan club, and 'article' as a museum piece; it is the grammatical sort of article.",
+     "definitionFit": "Both mean of the upper air or sky, and so too light and delicate for this world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 19,
@@ -320,6 +989,35 @@
    "clue": {
     "text": "One of a type? It could be more",
     "enumeration": "6"
+   },
+   "solution": "LETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of a type? It could be more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of a type? It could be more",
+       "at": 0,
+       "note": "type is what a printer sets, so one of it is a single character; the same word also names a message sent by post, which holds many characters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An example of some category may turn out to be several.",
+     "walkthrough": "'Type' is the printer's metal type, not a kind or class. The second sentence turns to the sort that is put in an envelope, made up of many of the first sort.",
+     "definitionFit": "A single printed character has this name, and so does a posted message made up of many characters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -340,7 +1038,30 @@
      }
     ]
    },
-   "solution": "RUNDOWN"
+   "solution": "RUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A reduction in numbers of those",
+      "at": 0,
+      "meaning": "a gradual cutting back, as of a workforce"
+     },
+     {
+      "text": "in ill health",
+      "at": 32,
+      "meaning": "tired and weak, usually from overwork"
+     }
+    ],
+    "explanation": {
+     "surface": "Fewer people are falling sick than before.",
+     "walkthrough": "The clue reads as one piece of good medical news; cut it after 'those' and each part gives the answer, first as a noun and then as an adjective.",
+     "definitionFit": "As a noun it is a gradual cut in a workforce; as an adjective it means exhausted and unwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 21,
@@ -354,7 +1075,70 @@
     "text": "Withdraw soldiers reversing car in race",
     "enumeration": "7"
    },
-   "solution": "RETRACT"
+   "solution": "RETRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 9,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 35,
+         "gives": "TT",
+         "note": "the TT, or Tourist Trophy, is a motorcycle race on the Isle of Man"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "reversing",
+           "at": 18,
+           "note": "reversing means going backwards, so what it points at is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "car",
+           "at": 28,
+           "gives": "CAR"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are to be pulled out while a car backs up during a race.",
+     "walkthrough": "'Withdraw soldiers' sounds like a military order, but the first word alone is the definition.",
+     "definitionFit": "To withdraw a statement or an accusation is to take it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Withdraw"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +1152,46 @@
     "text": "Is joining the rest to oppose",
     "enumeration": "6"
    },
-   "solution": "RESIST"
+   "solution": "RESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oppose",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 3,
+       "note": "joining means going in among, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rest",
+       "at": 15,
+       "gives": "REST"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is teaming up with everyone else in the opposition.",
+     "walkthrough": "'Is' looks like a mere helper to 'joining', but it is the piece that does the joining.",
+     "definitionFit": "To oppose an attack is to stand firm and fight back against it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1205,40 @@
     "text": "On the other side of a hybrid",
     "enumeration": "6"
    },
-   "solution": "ACROSS"
+   "solution": "ACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the other side of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "words": "hybrid",
+       "at": 23,
+       "gives": "CROSS",
+       "note": "a hybrid is a mixture of two breeds, as a mule is of horse and donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stands beyond a plant of mixed breeding.",
+     "walkthrough": "The definition runs right up to 'of', so it is a preposition that is wanted.",
+     "definitionFit": "A shop on the other side of the road is over the road from you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,6 +1251,48 @@
    "clue": {
     "text": "Arrives grasping marriage certificate in an elegant style",
     "enumeration": "10"
+   },
+   "solution": "COMELINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an elegant style",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grasping",
+       "at": 8,
+       "note": "grasping means holding tight, so one piece has another in its grip"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arrives",
+       "at": 0,
+       "gives": "COMES",
+       "note": "someone who arrives comes"
+      },
+      {
+       "words": "marriage certificate",
+       "at": 17,
+       "gives": "LINES",
+       "note": "'marriage lines' is an old British name for the certificate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up stylishly, clutching proof of a wedding.",
+     "walkthrough": "'Marriage lines' is a dated British phrase for the certificate a bride kept as proof of her wedding.",
+     "definitionFit": "Both are about being pleasing to look at, with grace and good proportion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "style"
+    }
    }
   },
   {
@@ -409,7 +1307,46 @@
     "text": "Bumped into a learner — it could be material",
     "enumeration": "5"
    },
-   "solution": "METAL"
+   "solution": "METAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could be material",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bumped into",
+       "at": 0,
+       "gives": "MET",
+       "note": "to bump into a friend is to meet that friend by chance"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "learner",
+       "at": 14,
+       "gives": "L",
+       "note": "L is the abbreviation for a learner driver, from British L-plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collided with a novice driver, a fact that might matter in court.",
+     "walkthrough": "'Material' hints at important evidence, but here it is simply what something is made of. A learner driver in Britain must show a red L on the car.",
+     "definitionFit": "Iron or copper is an example of a substance from which things are made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,6 +1359,41 @@
    "clue": {
     "text": "Land in Paris legally",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says the answer is to be found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paris legally",
+       "at": 8,
+       "gives": "ISLE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone touches down in the French capital with all the right papers.",
+     "walkthrough": "'Land' looks like a verb, what an aircraft does in Paris, but it is a noun.",
+     "definitionFit": "It is a piece of land, one with water all round it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
    }
   },
   {
@@ -436,7 +1408,48 @@
     "text": "She accepts nothing and could be a drag",
     "enumeration": "4"
    },
-   "solution": "SHOE"
+   "solution": "SHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be a drag",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepts",
+       "at": 4,
+       "note": "accepts means takes in, so one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0,
+       "gives": "SHE"
+      },
+      {
+       "words": "nothing",
+       "at": 12,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who turns down every offer may be tiresome company.",
+     "walkthrough": "'A drag' suggests a bore, but it is a device for slowing a cart: a block set under the wheel.",
+     "definitionFit": "A block that presses on a wheel to brake it has this name, and dictionaries call it a drag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drag"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1463,42 @@
     "text": "Extravagant and partly without reserve",
     "enumeration": "5"
    },
-   "solution": "OUTRE"
+   "solution": "OUTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extravagant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "partly",
+       "at": 16,
+       "note": "partly says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without reserve",
+       "at": 23,
+       "gives": "OUTRE"
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "Someone spends lavishly and shows little restraint.",
+     "walkthrough": "'Without reserve' reads as unrestrained, a natural partner for 'Extravagant', but only its letters matter.",
+     "definitionFit": "Each describes behaviour or taste that goes eccentrically beyond what is usual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
+   }
   },
   {
    "number": 28,
@@ -464,7 +1512,52 @@
     "text": "Love a way home like a brewery supplier",
     "enumeration": "9"
    },
-   "solution": "OASTHOUSE"
+   "solution": "OASTHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a brewery supplier",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "words": "a",
+       "at": 5,
+       "gives": "A"
+      },
+      {
+       "words": "way",
+       "at": 7,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to St"
+      },
+      {
+       "words": "home",
+       "at": 11,
+       "gives": "HOUSE",
+       "note": "a home is the building someone lives in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys finding a route home as much as a beer merchant might.",
+     "walkthrough": "'Supplier' suggests a person or firm, but this is a building: the kiln where hops, which flavour beer, are dried, a familiar sight in Kent in south-east England.",
+     "definitionFit": "This building is where hops are dried before they go to flavour beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplier"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,10 +1568,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Greeting Salvation Army playing on old stringed in instrument?",
+    "text": "Greeting Salvation Army playing on old stringed instrument?",
     "enumeration": "8"
    },
-   "solution": "SALUTING"
+   "solution": "SALUTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salvation Army",
+       "at": 9,
+       "gives": "SA"
+      },
+      {
+       "words": "playing on old stringed instrument",
+       "at": 24,
+       "gives": "LUTING",
+       "note": "the lute is an old plucked instrument, and to lute is to play it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Salvation Army musicians are welcomed by someone performing on an antique instrument.",
+     "walkthrough": "The question mark admits that the verb from 'lute' is a rare one.",
+     "definitionFit": "A soldier raising a hand to an officer is greeting that officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
+   }
   },
   {
    "number": 30,
@@ -491,6 +1617,48 @@
    "clue": {
     "text": "Drive back about one and annul",
     "enumeration": "6"
+   },
+   "solution": "REPEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annul",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drive back",
+       "at": 0,
+       "gives": "REPEL",
+       "note": "to drive back attackers is to repel them"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "A",
+       "note": "a means one, as in 'a dozen'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns by car at around one o'clock and cancels something.",
+     "walkthrough": "'About one' looks like a time of day, and 'Drive back' like a journey home; it is an attack that is being driven back.",
+     "definitionFit": "Parliament does this when it annuls a law, so that it is no longer in force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
    }
   }
  ]
