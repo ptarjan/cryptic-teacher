@@ -18,13 +18,18 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-04",
-  "check": "28 entries, 56 crossings, 0 conflicts, 22-down left blank (its definition is mid-clue)",
-  "partial": [
-   "22-down"
-  ]
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "11-down": {
+    "answer": "MULBERRYBUSH",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1289,10 +1294,47 @@
     "text": "Cart standing on this narrow crest may contain explosive",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Cart standing on this narrow crest may contain explosive",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "narrow crest",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "standing on this",
+       "at": 5,
+       "note": "in a down light, one thing standing on another comes above it, so the entry is what is left underneath when the upper part is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "may contain explosive",
+       "at": 35,
+       "gives": "CARTRIDGE",
+       "note": "a cartridge is a case that can hold the charge for a gun or for blasting"
+      },
+      {
+       "words": "Cart",
+       "at": 0,
+       "gives": "CART",
+       "note": "the word is used exactly as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cart perched on a thin hilltop could be carrying dangerous cargo.",
+     "walkthrough": "The definition sits mid-clue. 'This' stands for the entry itself: put the clue's first word on top of it and the longer word is something that may hold explosive.",
+     "definitionFit": "A long, thin line of high ground along the top of hills is a narrow crest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
