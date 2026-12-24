@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 54 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
+  "printed": {
+   "1-across": "SHORTCOMINGS",
+   "1-down": "SAUSAGE",
+   "2-down": "OWLS",
+   "3-down": "TATTOO",
+   "7-across": "DOUBLET",
+   "8-across": "ENTHRAL",
+   "15-across": "OMELET",
+   "23-across": "ARCH"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "DAYSOFGRACE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "LIGHTHEADED",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "GOODS",
+    "sure": 93,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SENSE",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "GROUSE",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "GERMAN",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "DISH",
+    "sure": 98,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "ONER",
+    "sure": 88,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "INTHELONGRUN",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +93,43 @@
     "text": "Approaching in truncated nether garments",
     "enumeration": "12"
    },
-   "solution": "SHORTCOMINGS"
+   "solution": "SHORTCOMINGS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in puts one piece inside another, which has to open up to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truncated nether garments",
+       "at": 15,
+       "gives": "SHORTS",
+       "note": "shorts are trousers cut off above the knee"
+      },
+      {
+       "words": "Approaching",
+       "at": 0,
+       "gives": "COMING",
+       "note": "something approaching is on its way, or coming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is drawing near, dressed in cut-down trousers.",
+     "walkthrough": "Nothing here defines the answer: setters of the 1930s sometimes left the wordplay to do all the work. 'Truncated' describes the garments, so no letters are cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "truncated"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +143,12 @@
     "text": "Get wise about",
     "enumeration": "7"
    },
-   "solution": "SAUSAGE"
+   "solution": "SAUSAGE",
+   "annotationWithheld": {
+    "why": "'Get wise about' is cut short: the wordplay is SAGE (wise) about USA, and the word for USA, 'America', has strayed into the clue at 6 down; no scan to restore it",
+    "clue": "Get wise about",
+    "answer": "SAUSAGE"
+   }
   },
   {
    "number": 2,
@@ -58,7 +162,34 @@
     "text": "Slow birds",
     "enumeration": "4"
    },
-   "solution": "OWLS"
+   "solution": "OWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Slow",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some birds take their time getting anywhere.",
+     "walkthrough": "'Slow birds' sounds like a description of plodding fowl, but 'Slow' is there only for its four letters.",
+     "definitionFit": "Barn and tawny are familiar kinds of these nocturnal hunters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slow"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +203,31 @@
     "text": "Parade on the skin",
     "enumeration": "6"
    },
-   "solution": "TATTOO"
+   "solution": "TATTOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parade",
+      "at": 0,
+      "meaning": "a military display with music and marching, often held in the evening"
+     },
+     {
+      "text": "on the skin",
+      "at": 7,
+      "meaning": "a design made there permanently with needle and ink"
+     }
+    ],
+    "explanation": {
+     "surface": "A procession marches across somebody's body.",
+     "walkthrough": "The two halves are separate meanings: soldiers put on the first, and sailors were famous for wearing the second.",
+     "definitionFit": "A military show goes by this name, and so does an inked design worn on the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Parade"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,6 +240,35 @@
    "clue": {
     "text": "Six balls bowled",
     "enumeration": "8"
+   },
+   "solution": "OVERDONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six balls",
+       "at": 0,
+       "gives": "OVER",
+       "note": "in cricket, six balls bowled in succession make an over"
+      },
+      {
+       "words": "bowled",
+       "at": 10,
+       "gives": "DONE",
+       "note": "once the six have been bowled, that set of deliveries is done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer has sent down half a dozen deliveries.",
+     "walkthrough": "Nothing here defines the answer: the whole clue is wordplay, as setters of the 1930s allowed. It describes a cricket bowler who has finished a set of six deliveries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowled"
+    }
    }
   },
   {
@@ -98,6 +282,40 @@
    "clue": {
     "text": "It isn't a big thing in the Riot Act",
     "enumeration": "4"
+   },
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't a big thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says the answer is contained within the words that follow, letter by letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Riot Act",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in a law against public disorder is of little importance.",
+     "walkthrough": "The Riot Act was a British law read aloud to order crowds to disperse; here only its spelling matters.",
+     "definitionFit": "The smallest Greek letter gave its name to any tiny amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -111,6 +329,12 @@
    "clue": {
     "text": "He gives one America false impression",
     "enumeration": "7"
+   },
+   "solution": "GARBLER",
+   "annotationWithheld": {
+    "why": "'He gives one America false impression' holds a stray word, 'America', run in from the clue at 1 down; the clue was 'He gives one false impression', and no scan shows it",
+    "clue": "He gives one America false impression",
+    "answer": "GARBLER"
    }
   },
   {
@@ -125,7 +349,33 @@
     "text": "tt",
     "enumeration": "7"
    },
-   "solution": "DOUBLET"
+   "solution": "DOUBLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "tt",
+       "at": 0,
+       "note": "the same letter is printed two times, so say what you see"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a picture made of letters. Nothing in it mentions the usual meaning of the answer, a close-fitting jacket worn by men in Tudor times.",
+     "definitionFit": "The same letter stands there two times, and describing that pair in words also names a man's close-fitting jacket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,6 +398,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DAYSOFGRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time in which to pay",
+      "at": 0,
+      "meaning": "the extra time, traditionally three, allowed for settling a bill of exchange after it falls due"
+     },
+     {
+      "text": "suggesting a historic cricket period",
+      "at": 21,
+      "meaning": "the era of W. G. Grace, the bearded Victorian who was England's most famous cricketer"
+     }
+    ],
+    "explanation": {
+     "surface": "A payment deadline brings to mind a bygone age of cricket.",
+     "walkthrough": "W. G. Grace dominated English cricket in the late nineteenth century, so his surname turns a banking term into an era of the game.",
+     "definitionFit": "The law allowed debtors this short extension, and the phrase could equally name the era of cricketer W. G. Grace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "period"
+    }
    }
   },
   {
@@ -162,7 +437,32 @@
     "text": "Captivate",
     "enumeration": "7"
    },
-   "solution": "ENTHRAL"
+   "solution": "ENTHRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captivate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Captivate",
+       "at": 0,
+       "note": "to charm completely, though by its origin the word means to take prisoner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a single straight definition with no wordplay. Both words began with bondage: a captive is a prisoner, and a thrall was a slave.",
+     "definitionFit": "Each verb means to hold someone spellbound, and each once meant to make a person a prisoner or slave."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -175,6 +475,35 @@
    "clue": {
     "text": "Vesta's delirium?",
     "enumeration": "11"
+   },
+   "solution": "LIGHTHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vesta's delirium?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vesta's delirium?",
+       "at": 0,
+       "note": "a vesta is a short match, so think of which part of it catches fire, and of how a feverish person feels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Roman goddess of the hearth is raving with fever.",
+     "walkthrough": "Vesta looks like the Roman goddess, but a vesta was also a small wax match, struck at its tip.",
+     "definitionFit": "A giddy or feverish person feels this way, and a match has its flame at the top."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Vesta's"
+    }
    }
   },
   {
@@ -188,6 +517,12 @@
    "clue": {
     "text": "At the spring, sang",
     "enumeration": "4"
+   },
+   "solution": "YEAR",
+   "annotationWithheld": {
+    "why": "'At the spring, sang' is cut short: it needs its last word 'Pippa' (Browning's 'The year's at the spring', sung in Pippa Passes), which has strayed into the clue at 24 across; no scan to restore it",
+    "clue": "At the spring, sang",
+    "answer": "YEAR"
    }
   },
   {
@@ -201,6 +536,35 @@
    "clue": {
     "text": "Would it be fraudulent thus to term imperfect wares?",
     "enumeration": "5"
+   },
+   "solution": "GOODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would it be fraudulent thus to term imperfect wares?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would it be fraudulent thus to term imperfect wares?",
+       "at": 0,
+       "note": "a trader's everyday word for what is on sale also seems to promise quality, which faulty stock lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader wonders whether a label for faulty stock is dishonest.",
+     "walkthrough": "The question is whether a seller may use a word containing a claim of quality when the stock is flawed.",
+     "definitionFit": "Merchandise is called this even when it is bad, which makes the name sound like a false claim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "term"
+    }
    }
   },
   {
@@ -214,6 +578,43 @@
    "clue": {
     "text": "Beat from green to tee",
     "enumeration": "4"
+   },
+   "solution": "FLOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from gives the starting point, and here the start is where play should finish, so the word runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "green to tee",
+       "at": 10,
+       "gives": "GOLF",
+       "note": "a tee and a green are the two ends of a hole in golf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer outplays an opponent over the whole hole.",
+     "walkthrough": "Golf is played from tee to green. The clue names the journey the wrong way round, and that is what tells you to turn the game about.",
+     "definitionFit": "Both verbs mean to thrash, as with a whip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -227,6 +628,30 @@
    "clue": {
     "text": "One of five you may detect",
     "enumeration": "5"
+   },
+   "solution": "SENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of five",
+      "at": 0,
+      "meaning": "sight, hearing, smell, taste and touch make up the set"
+     },
+     {
+      "text": "you may detect",
+      "at": 12,
+      "meaning": "what you do when you become aware of something, such as danger"
+     }
+    ],
+    "explanation": {
+     "surface": "A sharp observer might spot one person in a group of five.",
+     "walkthrough": "'One of five' suggests a suspect in a line-up; the five are the ways the body perceives the world.",
+     "definitionFit": "Sight or touch is one of the five faculties, and to detect something is to perceive it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "five"
+    }
    }
   },
   {
@@ -240,6 +665,12 @@
    "clue": {
     "text": "Harps needing tun vessel",
     "enumeration": "5"
+   },
+   "solution": "SHARP",
+   "annotationWithheld": {
+    "why": "'Harps needing tun vessel' is garbled: the clue seems to have been 'Harps needing tuning', an anagram, with 'vessel' run in from the clue at 21 down; no scan shows it",
+    "clue": "Harps needing tun vessel",
+    "answer": "SHARP"
    }
   },
   {
@@ -254,7 +685,12 @@
     "text": "Tom Lee can't displant dispense with eggs",
     "enumeration": "6"
    },
-   "solution": "OMELET"
+   "solution": "OMELET",
+   "annotationWithheld": {
+    "why": "'Tom Lee can't displant dispense with eggs' holds a stray word, 'displant', which has no job; the clue seems to have been 'Tom Lee can't dispense with eggs', and no scan shows it",
+    "clue": "Tom Lee can't displant dispense with eggs",
+    "answer": "OMELET"
+   }
   },
   {
    "number": 16,
@@ -267,6 +703,12 @@
    "clue": {
     "text": "Can't Hero become petitor a lover of solitude? four words",
     "enumeration": "8"
+   },
+   "solution": "ANCHORET",
+   "annotationWithheld": {
+    "why": "'Can't Hero become petitor a lover of solitude? four words' holds stray words, 'petitor' and 'four words', run in from the clue at 30 across; no scan shows the clean clue",
+    "clue": "Can't Hero become petitor a lover of solitude? four words",
+    "answer": "ANCHORET"
    }
   },
   {
@@ -280,6 +722,32 @@
    "clue": {
     "text": "Mere play (anag.)",
     "enumeration": "8"
+   },
+   "solution": "EMPYREAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the label is short for anagram, so the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mere play",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing here defines the answer, a poetic word meaning heavenly. Clues made only of letters and a label were common in the 1930s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -293,6 +761,12 @@
    "clue": {
     "text": "What the gardener truncated nether who liked horrible garments plants did",
     "enumeration": "8"
+   },
+   "solution": "GRUESOME",
+   "annotationWithheld": {
+    "why": "'What the gardener truncated nether who liked horrible garments plants did' holds stray words, 'truncated nether garments', run in from the clue at 1 across; no scan shows the clean clue",
+    "clue": "What the gardener truncated nether who liked horrible garments plants did",
+    "answer": "GRUESOME"
    }
   },
   {
@@ -306,6 +780,38 @@
    "clue": {
     "text": "Uncle Andrew drew away",
     "enumeration": "7"
+   },
+   "solution": "UNCLEAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 18,
+       "note": "away says that some letters depart from the rest and are not kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Uncle Andrew",
+       "at": 0
+      },
+      {
+       "words": "drew",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative called Andrew pulled back from something.",
+     "walkthrough": "Nothing here defines the answer, which means dirty. 'Drew away' reads as one action, but 'drew' is simply the end of the name 'Andrew'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drew"
+    }
    }
   },
   {
@@ -319,6 +825,35 @@
    "clue": {
     "text": "It certainly has one on the Twelfth",
     "enumeration": "6"
+   },
+   "solution": "GROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It certainly has one on the Twelfth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It certainly has one on the Twelfth",
+       "at": 0,
+       "note": "the Twelfth of August opens the shooting season on British moors, so ask which creature then has cause to complain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is sure to possess a certain item on a particular date.",
+     "walkthrough": "The Twelfth is 12 August, when the British season for shooting a certain moorland bird begins. The bird's name also means a complaint, which it is then entitled to make.",
+     "definitionFit": "On 12 August this moorland bird becomes a target for guns, so it has good reason to complain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Twelfth"
+    }
    }
   },
   {
@@ -332,6 +867,59 @@
    "clue": {
     "text": "The beast has a bent coin in a vessel",
     "enumeration": "7"
+   },
+   "solution": "UNICORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within another, which wraps round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 29,
+       "gives": "URN",
+       "note": "an urn is a vase or container"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bent",
+         "at": 16,
+         "note": "something bent is forced out of shape, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal owns a damaged piece of money kept in a pot.",
+     "walkthrough": "'Bent coin' looks like damaged money, but only its letters are out of shape.",
+     "definitionFit": "It is the horned, horse-like creature of legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bent"
+    }
    }
   },
   {
@@ -345,6 +933,31 @@
    "clue": {
     "text": "Foreign English composer",
     "enumeration": "6"
+   },
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign",
+      "at": 0,
+      "meaning": "from another country, in this case one whose capital is Berlin"
+     },
+     {
+      "text": "English composer",
+      "at": 8,
+      "meaning": "Sir Edward, who wrote the light opera Merrie England"
+     }
+    ],
+    "explanation": {
+     "surface": "A composer from England is working abroad.",
+     "walkthrough": "The clue seems to contradict itself, since the composer cannot be both foreign and English. Sir Edward German (1862-1936) was English with a foreign-looking surname.",
+     "definitionFit": "Someone from Berlin is foreign to the British, and Edward was the English composer of Merrie England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Foreign"
+    }
    }
   },
   {
@@ -359,7 +972,30 @@
     "text": "Coy structure",
     "enumeration": "4"
    },
-   "solution": "RANA"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coy",
+      "at": 0,
+      "meaning": "playfully knowing, as in a teasing smile"
+     },
+     {
+      "text": "structure",
+      "at": 4,
+      "meaning": "a curved construction that spans an opening, as in a bridge"
+     }
+    ],
+    "explanation": {
+     "surface": "A building seems shy about being looked at.",
+     "walkthrough": "The two words are separate meanings, one for a teasing manner and one for something a builder makes.",
+     "definitionFit": "A coy look is a teasing, knowing one, and the building sense is a curved span such as Marble has in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coy"
+    }
+   }
   },
   {
    "number": 24,
@@ -372,6 +1008,12 @@
    "clue": {
     "text": "Just printing office Pippa",
     "enumeration": "5"
+   },
+   "solution": "TYPES",
+   "annotationWithheld": {
+    "why": "'Just printing office Pippa' is garbled: 'Pippa' has run in from the clue at 10 across, and what is left, 'Just printing office', has words missing; no scan shows the clue",
+    "clue": "Just printing office Pippa",
+    "answer": "TYPES"
    }
   },
   {
@@ -385,6 +1027,47 @@
    "clue": {
     "text": "Landworker most taken by the Devil",
     "enumeration": "4"
+   },
+   "solution": "HIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Landworker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 16,
+       "note": "taken means carried off, so some letters are removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by the Devil",
+       "at": 22,
+       "gives": "HINDMOST",
+       "note": "the proverb says 'the devil take the hindmost', the person at the back"
+      },
+      {
+       "words": "most",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm labourer is the one Satan carries off most often.",
+     "walkthrough": "The proverb is 'Every man for himself, and the devil take the hindmost'. 'Most taken' reads as 'most often taken', but it tells you to remove the word 'most'.",
+     "definitionFit": "It is an old word for a farm labourer, especially in northern England and Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "most"
+    }
    }
   },
   {
@@ -398,6 +1081,35 @@
    "clue": {
     "text": "Bolted with a spoon",
     "enumeration": "4"
+   },
+   "solution": "DISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bolted with a spoon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bolted with a spoon",
+       "at": 0,
+       "note": "bolted can mean ran away as well as ate fast, so think of the nursery rhyme with a cat, a fiddle and an elopement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gulped down a meal using a spoon.",
+     "walkthrough": "'Bolted' suggests food eaten in a hurry, but it means ran away. The nursery rhyme is 'Hey Diddle Diddle', where the cow jumps over the moon.",
+     "definitionFit": "In the nursery rhyme this piece of crockery ran away with the spoon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bolted"
+    }
    }
   },
   {
@@ -411,6 +1123,35 @@
    "clue": {
     "text": "An expert at stealing short singles",
     "enumeration": "4"
+   },
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An expert at stealing short singles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An expert at stealing short singles",
+       "at": 0,
+       "note": "an old slang word for an outstanding person looks as if it means somebody who deals in single runs at cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is skilled at snatching quick runs.",
+     "walkthrough": "In cricket a single is one run, and a short single is a risky one taken off a gentle hit. The slang word for an ace is read as if it named the person taking them.",
+     "definitionFit": "It is old slang for someone outstanding, and it could describe a batsman who scores by single runs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singles"
+    }
    }
   },
   {
@@ -424,6 +1165,41 @@
    "clue": {
     "text": "16 before a little thing",
     "enumeration": "7"
+   },
+   "solution": "EREMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "16",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 3,
+       "gives": "ERE",
+       "note": "ere is an old and poetic word for before"
+      },
+      {
+       "words": "a little thing",
+       "at": 10,
+       "gives": "MITE",
+       "note": "a mite is a tiny creature, or a very small amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The number sixteen is placed in front of something small.",
+     "walkthrough": "'16' is not a number to use in the wordplay: it sends you to the answer at 16 across, which has the same meaning as this one.",
+     "definitionFit": "The answer at 16 across is a religious recluse, and this is another word for such a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "16"
+    }
    }
   },
   {
@@ -437,6 +1213,48 @@
    "clue": {
     "text": "A fellow gets wealth from a plant",
     "enumeration": "7"
+   },
+   "solution": "MANGOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 9,
+       "note": "gets means acquires, so the first piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is an informal word for a man"
+      },
+      {
+       "words": "wealth",
+       "at": 14,
+       "gives": "GOLD",
+       "note": "gold stands for riches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap makes his fortune out of something he grows.",
+     "walkthrough": "The surface suggests a lucky gardener, but the plant is a humble one: a large beet grown to feed cattle, also called mangel-wurzel.",
+     "definitionFit": "It is a kind of beet grown as cattle food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -464,6 +1282,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHELONGRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to see a marathon competitor",
+      "at": 0,
+      "meaning": "a marathon is a race on foot of over 26 miles, so say where its entrants are found"
+     },
+     {
+      "text": "eventually",
+      "at": 35,
+      "meaning": "after much time has passed, when everything has been taken into account"
+     }
+    ],
+    "explanation": {
+     "surface": "A spectator waits for ages to catch sight of a distance runner.",
+     "walkthrough": "'Eventually' seems to say how long the spectator waits, but it is a second meaning by itself.",
+     "definitionFit": "A marathon is a lengthy race, and the same phrase is an idiom for 'after enough time has passed'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eventually"
+    }
    }
   }
  ]

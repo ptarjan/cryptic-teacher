@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "SEESAW",
    "1-down": "SUPERIOR",
@@ -27,7 +27,7 @@
    "3-down": "ACME",
    "4-across": "SCAFFOLD",
    "5-down": "CURRENT",
-   "6-down": "FLATDENTAL",
+   "6-down": "FLATDENIAL",
    "7-down": "OLIVE",
    "8-down": "DEMIST",
    "9-down": "STARED",
@@ -43,8 +43,18 @@
    "25-across": "DEAL",
    "29-across": "PUNCTURE",
    "30-across": "HOORAY"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "PARACHUTE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +68,41 @@
     "text": "Watch the cutter go up and down",
     "enumeration": "6"
    },
-   "solution": "SEESAW"
+   "solution": "SEESAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go up and down",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Watch",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to watch something, such as a film, is to see it"
+      },
+      {
+       "words": "the cutter",
+       "at": 6,
+       "gives": "SAW",
+       "note": "a saw is a toothed tool for cutting wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps an eye on a small boat bobbing on the waves.",
+     "walkthrough": "The 'cutter' looks like a boat riding the swell, but it belongs in a toolbox. The definition is a verb.",
+     "definitionFit": "As a verb it means to rise and fall by turns, like children on a playground plank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutter"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +116,30 @@
     "text": "A better abbot",
     "enumeration": "8"
    },
-   "solution": "SUPERIOR"
+   "solution": "SUPERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A better",
+      "at": 0,
+      "meaning": "someone of higher rank or quality than another"
+     },
+     {
+      "text": "abbot",
+      "at": 9,
+      "meaning": "the head of a monastery, a role with this title in religious orders"
+     }
+    ],
+    "explanation": {
+     "surface": "One monastery head is an improvement on another.",
+     "walkthrough": "'Better' looks like an adjective describing the abbot; with 'A' it is a noun, as in 'respect your betters'.",
+     "definitionFit": "One's better is a person of higher rank, and the head of a religious community also holds this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +153,47 @@
     "text": "Try to evade run round for another spell",
     "enumeration": "9"
    },
-   "solution": "ENDEAVOUR"
+   "solution": "ENDEAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for another spell",
+       "at": 23,
+       "note": "another spell here means a different spelling, so the letters are to be set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evade run",
+       "at": 7
+      },
+      {
+       "words": "round",
+       "at": 17,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired batsman attempts to avoid running for a while longer.",
+     "walkthrough": "A 'spell' looks like a period of time, but it is about spelling. 'Try to evade' also hides the break after 'Try'.",
+     "definitionFit": "Both are verbs meaning to make an effort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +207,40 @@
     "text": "Came out top",
     "enumeration": "4"
    },
-   "solution": "ACME"
+   "solution": "ACME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "top",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean dislocated or wrong, so the letters are not in their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Came",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone won the contest.",
+     "walkthrough": "'Came out top' reads as one phrase meaning won; each word has its own job.",
+     "definitionFit": "It is the highest point or peak of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +254,35 @@
     "text": "Stage for a breakneck ending",
     "enumeration": "8"
    },
-   "solution": "SCAFFOLD"
+   "solution": "SCAFFOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage for a breakneck ending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stage for a breakneck ending",
+       "at": 0,
+       "note": "the stage is a raised wooden platform, and the ending is somebody's life finishing with a broken neck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre is ready for a play that finishes at furious speed.",
+     "walkthrough": "'Breakneck' normally means dangerously fast; here it is literal, since hanging breaks the neck.",
+     "definitionFit": "It is the raised platform on which condemned people were hanged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breakneck"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +296,29 @@
     "text": "Up-to date power supply",
     "enumeration": "7"
    },
-   "solution": "CURRENT"
+   "solution": "CURRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up-to date",
+      "at": 0,
+      "meaning": "belonging to the present time, as in the latest news"
+     },
+     {
+      "text": "power supply",
+      "at": 11,
+      "meaning": "the flow of electricity that runs appliances"
+     }
+    ],
+    "explanation": {
+     "surface": "A modern source of electricity has been installed.",
+     "walkthrough": "It reads as one description of modern electrics; cut it after 'date' and each half gives the answer.",
+     "definitionFit": "Present-day affairs are described this way, and the same word names a flow of electricity."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +338,35 @@
      }
     ]
    },
-   "solution": "FLATDENTAL"
+   "solution": "FLATDENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete refutation of request for an apartment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complete refutation of request for an apartment",
+       "at": 0,
+       "note": "an outright contradiction, which could also be a refusal to do with somewhere to live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be tenant is turned down outright by the landlord.",
+     "walkthrough": "In Britain an apartment has a shorter everyday name, which is also an adjective meaning absolute. The clue plays on both.",
+     "definitionFit": "The phrase means an outright contradiction, and could humorously describe being refused rented rooms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "apartment"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +380,48 @@
     "text": "Love to exist on fruit",
     "enumeration": "5"
    },
-   "solution": "OLIVE"
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down clue, on places one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      },
+      {
+       "words": "to exist",
+       "at": 5,
+       "gives": "LIVE",
+       "note": "to exist is to be alive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is keen on a diet of fruit alone.",
+     "walkthrough": "'Exist on fruit' suggests a diet, but 'fruit' stands alone as the definition. 'Love' is a tennis score.",
+     "definitionFit": "The small, oily fruit of a Mediterranean tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +435,49 @@
     "text": "One who believes holding the mark will make the outlook clearer",
     "enumeration": "6"
    },
-   "solution": "DEMIST"
+   "solution": "DEMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make the outlook clearer",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 17,
+       "note": "holding means having something in its grasp, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One who believes",
+       "at": 0,
+       "gives": "DEIST",
+       "note": "a deist believes in a god who does not intervene in the world"
+      },
+      {
+       "words": "the mark",
+       "at": 25,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the former German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An optimist expects that a steady currency will improve economic prospects.",
+     "walkthrough": "The 'outlook' seems to be a forecast, but it is the view through a car windscreen.",
+     "definitionFit": "Clearing condensation from a windscreen improves the driver's view."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outlook"
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +491,40 @@
     "text": "Fixed one's gaze on top journalist",
     "enumeration": "6"
    },
-   "solution": "STARED"
+   "solution": "STARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed one's gaze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "top",
+       "at": 20,
+       "gives": "STAR",
+       "note": "star can describe a leading performer, as in a top pupil"
+      },
+      {
+       "words": "journalist",
+       "at": 24,
+       "gives": "ED",
+       "note": "ed is the abbreviation for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone could not stop looking at a leading reporter.",
+     "walkthrough": "'Top journalist' looks like a single person; each word supplies its own piece.",
+     "definitionFit": "To have looked long and hard at something is to have done this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +538,54 @@
     "text": "It records the steps needed to get roof in safe keeping",
     "enumeration": "9"
    },
-   "solution": "PEDOMETER"
+   "solution": "PEDOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It records the steps needed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "in places one word within the other"
+      },
+      {
+       "text": "keeping",
+       "at": 48,
+       "note": "keeping means holding on to something, so one word has the other in its possession"
+      }
+     ],
+     "parts": [
+      {
+       "words": "safe",
+       "at": 43,
+       "gives": "PETER",
+       "note": "peter is criminals' slang for a safe or strongbox"
+      },
+      {
+       "words": "roof",
+       "at": 35,
+       "gives": "DOME",
+       "note": "a dome is a rounded roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manual lists what must be done to store a roof securely.",
+     "walkthrough": "'Safe keeping' reads as one phrase, but the 'safe' is a strongbox and 'keeping' a separate instruction. The 'steps' are paces.",
+     "definitionFit": "The device counts the paces a walker takes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +599,52 @@
     "text": "Principle of having a vote on the island",
     "enumeration": "5"
    },
-   "solution": "AXIOM"
+   "solution": "AXIOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Principle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "on joins one piece to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "vote",
+       "at": 22,
+       "gives": "X",
+       "note": "X is the mark a voter puts on a ballot paper"
+      },
+      {
+       "words": "the island",
+       "at": 30,
+       "gives": "IOM",
+       "note": "IOM is the abbreviation for the Isle of Man, in the Irish Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Islanders hold dear their right to go to the polls.",
+     "walkthrough": "The island is the Isle of Man, a self-governing island between Britain and Ireland.",
+     "definitionFit": "Each is a basic truth accepted as a starting point for reasoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "island"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +658,46 @@
     "text": "Study a revolutionary setting",
     "enumeration": "4"
    },
-   "solution": "READ"
+   "solution": "READ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "setting",
+       "at": 22,
+       "note": "a setting is what surrounds something, as gold surrounds a jewel"
+      }
+     ],
+     "parts": [
+      {
+       "words": "revolutionary",
+       "at": 8,
+       "gives": "RED",
+       "note": "a red is a communist or left-wing revolutionary"
+      },
+      {
+       "words": "a",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student examines a scene of political upheaval.",
+     "walkthrough": "'Revolutionary' may suggest turning letters round, but here it is a person of the far left.",
+     "definitionFit": "To study a subject at university is to do this, as in law or history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setting"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,6 +710,41 @@
    "clue": {
     "text": "Start of the weekend is interminable without companionship",
     "enumeration": "10"
+   },
+   "solution": "FRIENDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without companionship",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Start of the weekend",
+       "at": 0,
+       "gives": "FRI",
+       "note": "Fri is short for Friday, when the weekend is felt to begin"
+      },
+      {
+       "words": "interminable",
+       "at": 24,
+       "gives": "ENDLESS",
+       "note": "something interminable goes on for ever, so it has no end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friday night drags when you are on your own.",
+     "walkthrough": "'Start of' looks like an instruction to take a first letter, W; it is simply a day of the week.",
+     "definitionFit": "Somebody with no pals or company is in this lonely state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
    }
   },
   {
@@ -258,6 +758,58 @@
    "clue": {
     "text": "Somehow gaunter after prison, but still a destructive force",
     "enumeration": "10"
+   },
+   "solution": "JUGGERNAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a destructive force",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prison",
+       "at": 22,
+       "gives": "JUG",
+       "note": "jug is slang for prison"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Somehow",
+         "at": 0,
+         "note": "somehow means in one way or another, so the letters may fall in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gaunter",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ex-convict has lost weight inside but remains dangerous.",
+     "walkthrough": "The word comes from Jagannath, a Hindu god whose huge processional chariot was said to crush worshippers.",
+     "definitionFit": "It is something huge and unstoppable that crushes whatever is in its path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Somehow"
+    }
    }
   },
   {
@@ -272,7 +824,41 @@
     "text": "To round off in pompous fashion",
     "enumeration": "7"
    },
-   "solution": "OROTUND"
+   "solution": "OROTUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in pompous fashion",
+      "at": 13,
+      "note": "this describes a manner of speaking or writing, and the answer is the adjective for that manner"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 9,
+       "note": "off can mean gone bad or not right, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To round",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker brings things to a close with great self-importance.",
+     "walkthrough": "'Round off' reads as one phrase meaning finish; split it, and 'off' is the instruction.",
+     "definitionFit": "Speech or writing like this is inflated and pretentious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +872,60 @@
     "text": "One after the other encountered is holding hereditary code back",
     "enumeration": "6"
    },
-   "solution": "TANDEM"
+   "solution": "TANDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One after the other",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 59,
+       "note": "back tells you to read the result from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 35,
+         "note": "holding means having something in its grasp, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "encountered",
+         "at": 20,
+         "gives": "MET",
+         "note": "to have encountered someone is to have met them"
+        },
+        {
+         "words": "hereditary code",
+         "at": 43,
+         "gives": "DNA",
+         "note": "DNA carries the genetic instructions passed from parent to child"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People met in succession are keeping genetic secrets to themselves.",
+     "walkthrough": "The definition is easy to run into 'encountered'; the break comes between them. The turnaround applies to everything built.",
+     "definitionFit": "Horses harnessed or riders seated in single file, front to back, are arranged this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +939,42 @@
     "text": "Former supervisor, we're told, at national treasury",
     "enumeration": "9"
    },
-   "solution": "EXCHEQUER"
+   "solution": "EXCHEQUER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "national treasury",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EXCHEQUER",
+     "indicators": [
+      {
+       "text": "we're told",
+       "at": 19,
+       "note": "being told something means hearing it, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Former supervisor",
+       "at": 0,
+       "gives": "EXCHECKER",
+       "note": "ex- means former, and a checker is someone who oversees or inspects work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reports say an old boss now works at the finance ministry.",
+     "walkthrough": "In Britain the finance minister is the Chancellor of this department.",
+     "definitionFit": "It is the British government's account holding public money."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +988,57 @@
     "text": "Additional message — change your leading instrument",
     "enumeration": "8"
    },
-   "solution": "PSALTERY"
+   "solution": "PSALTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instrument",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Additional message",
+       "at": 0,
+       "gives": "PS",
+       "note": "a PS, or postscript, is a note added after the end of a letter"
+      },
+      {
+       "words": "change",
+       "at": 21,
+       "gives": "ALTER",
+       "note": "to alter something is to change it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 33,
+         "note": "leading means at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A further note tells the orchestra's principal to swap what they play.",
+     "walkthrough": "'Leading instrument' suggests the first violin, but 'leading' belongs with the word before it.",
+     "definitionFit": "An old stringed instrument, plucked like a zither."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,6 +1051,48 @@
    "clue": {
     "text": "Terror at having run into a scrap",
     "enumeration": "6"
+   },
+   "solution": "FRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terror",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 21,
+       "note": "into sends one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scrap",
+       "at": 26,
+       "gives": "FIGHT",
+       "note": "a scrap is an informal word for a brawl"
+      },
+      {
+       "words": "run",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is horrified to have blundered into a brawl.",
+     "walkthrough": "'Run into' reads as one phrase meaning met by chance; 'run' is a cricket score and 'into' stands alone.",
+     "definitionFit": "Both words name sudden, intense fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -341,7 +1107,64 @@
     "text": "He's always swearing to bring back report-but there's nothing in it",
     "enumeration": "7"
    },
-   "solution": "TROOPER"
+   "solution": "TROOPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's always swearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there's",
+       "at": 46,
+       "note": "there's says that something is present, and the words after it say where"
+      },
+      {
+       "text": "in it",
+       "at": 62,
+       "note": "in it says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to bring back",
+         "at": 21,
+         "note": "bringing something back returns it, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "report",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 54,
+       "gives": "O",
+       "note": "nothing is zero, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foul-mouthed man is sent to fetch a report that turns out to be empty.",
+     "walkthrough": "'Nothing in it' suggests an empty report, but 'nothing' is itself put there.",
+     "definitionFit": "The simile 'to swear like' this soldier describes someone who curses a great deal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1178,49 @@
     "text": "Looks round Mandela's party meetings for spiritual guidance",
     "enumeration": "7"
    },
-   "solution": "SEANCES"
+   "solution": "SEANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meetings for spiritual guidance",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means on all sides, so one word encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Looks",
+       "at": 0,
+       "gives": "SEES",
+       "note": "looks here is a verb, as in sees"
+      },
+      {
+       "words": "Mandela's party",
+       "at": 12,
+       "gives": "ANC",
+       "note": "the ANC is the African National Congress, which Nelson Mandela led in South Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor tours the ANC's gatherings in search of moral direction.",
+     "walkthrough": "'Party meetings' looks like one phrase; the break falls between the two words. The guidance comes from spirits.",
+     "definitionFit": "At these sittings a medium tries to contact the dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spiritual"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1234,40 @@
     "text": "Throwing light on why society will lag behind",
     "enumeration": "6"
    },
-   "solution": "STARRY"
+   "solution": "STARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throwing light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "society",
+       "at": 22,
+       "gives": "S"
+      },
+      {
+       "words": "lag behind",
+       "at": 35,
+       "gives": "TARRY",
+       "note": "to tarry is to linger or be slow to move on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert explains the causes of social backwardness.",
+     "walkthrough": "'Throwing light on' suggests explaining something, but the light is real.",
+     "definitionFit": "A night sky like this is shining with distant suns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,6 +1286,51 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TOSSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an even chance",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 3,
+         "note": "back tells you to read a word from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 8,
+         "gives": "PUSS",
+         "note": "a tom is a male cat, and puss is a pet name for a cat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bet on Tom has a fifty-fifty prospect of paying off.",
+     "walkthrough": "'To back' suggests placing a bet, but 'To' is used just as it stands. 'Tom' is a cat, not a man.",
+     "definitionFit": "Flipping a coin gives a fifty-fifty prospect, so the phrase names any such uncertain matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -407,6 +1350,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OTHERWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her rival",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "skirmish",
+       "at": 13,
+       "note": "a skirmish is a disorderly scuffle, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mother won a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mum comes out on top in a scrap with a competitor.",
+     "walkthrough": "'A skirmish' looks like one unit, but the 'a' is part of the material and only 'skirmish' is the instruction.",
+     "definitionFit": "A wife's competitor is her husband's mistress, known by this phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "skirmish"
+    }
    }
   },
   {
@@ -420,6 +1397,40 @@
    "clue": {
     "text": "Fisher who worked the Rhone",
     "enumeration": "5"
+   },
+   "solution": "HERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fisher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "worked",
+       "at": 11,
+       "note": "to work something is to shape or knead it, so the letters are given a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rhone",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man made his living catching fish on a French river.",
+     "walkthrough": "The 'Fisher' sounds like a person with a boat, but it has feathers.",
+     "definitionFit": "This long-legged wading bird catches fish with its beak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Fisher"
+    }
    }
   },
   {
@@ -434,7 +1445,41 @@
     "text": "Lead off as a prelude to holding hands",
     "enumeration": "4"
    },
-   "solution": "DEAL"
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prelude to holding hands",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 5,
+       "note": "off can mean wrong or gone bad, so the letters are not in their right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lead",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes the first move in a romance.",
+     "walkthrough": "'Lead off' suggests removing a first letter, or going first. The hands are sets of playing cards.",
+     "definitionFit": "In card games, handing out the cards comes before players have hands to hold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,6 +1492,40 @@
    "clue": {
     "text": "Call back some speech on democracy",
     "enumeration": "4"
+   },
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 10,
+       "note": "some means only a part of what follows is needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "speech on democracy",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quotes from an address about government by the people.",
+     "walkthrough": "'Call back' may suggest a word meaning call, turned round, but it is the whole definition.",
+     "definitionFit": "A shout in a cave or valley is returned as a repeated sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -460,6 +1539,53 @@
    "clue": {
     "text": "Part of the column showed way to bring back music",
     "enumeration": "5"
+   },
+   "solution": "STRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the column",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 26,
+       "gives": "ST",
+       "note": "St is the abbreviation for street"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to bring back",
+         "at": 30,
+         "note": "bringing something back returns it, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "music",
+         "at": 44,
+         "gives": "AIR",
+         "note": "an air is a tune or melody"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper article explained how to revive music.",
+     "walkthrough": "The 'column' looks like a newspaper article, but it is an architect's one.",
+     "definitionFit": "In architecture this is the narrow ridge between the flutes of a pillar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "column"
+    }
    }
   },
   {
@@ -473,6 +1599,35 @@
    "clue": {
     "text": "Essential equipment for down to earth person",
     "enumeration": "9"
+   },
+   "solution": "PARACHUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential equipment for down to earth person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Essential equipment for down to earth person",
+       "at": 0,
+       "note": "the person is literally coming down to earth, out of the sky, and needs something to slow the fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible, practical type needs a basic kit.",
+     "walkthrough": "'Down to earth' normally means practical and unpretentious; take it as a direction of travel.",
+     "definitionFit": "A skydiver heading for the ground cannot do without this canopy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -487,7 +1642,44 @@
     "text": "Prune and cut away to make a hole",
     "enumeration": "8"
    },
-   "solution": "PUNCTURE"
+   "solution": "PUNCTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a hole",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 14,
+       "note": "away means out of place, so the letters have left their usual positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prune",
+       "at": 0
+      },
+      {
+       "words": "cut",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener trims back a hedge until there is a gap in it.",
+     "walkthrough": "'Cut away' reads as one gardening action, but 'cut' is material and 'away' is the instruction.",
+     "definitionFit": "To pierce something, such as a tyre, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "away"
+    }
+   }
   },
   {
    "number": 30,
@@ -501,7 +1693,31 @@
     "text": "A cheer for Henry!",
     "enumeration": "6"
    },
-   "solution": "HOORAY"
+   "solution": "HOORAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cheer",
+      "at": 0,
+      "meaning": "a shout of joy or approval"
+     },
+     {
+      "text": "Henry",
+      "at": 12,
+      "meaning": "a loud, upper-class young Englishman, known by this word followed by his name, or by this word alone"
+     }
+    ],
+    "explanation": {
+     "surface": "The crowd applauds a man called Henry.",
+     "walkthrough": "In Britain a loud, well-off young man is mocked with a two-word nickname ending in 'Henry'.",
+     "definitionFit": "It is a shout of approval, and also British slang for a noisy, upper-class young man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Henry"
+    }
+   }
   }
  ]
 }
