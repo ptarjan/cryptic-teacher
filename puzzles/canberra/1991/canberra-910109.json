@@ -32,6 +32,14 @@
   "model": "opus",
   "date": "2026-10-10",
   "check": "28 entries, 48 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "12-across",
+    "was": "ACUMEN",
+    "now": "ICEMAN",
+    "date": "2026-12-24"
+   }
+  ],
   "reopened": {
    "12-across": "ACUMEN"
   },
@@ -75,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -95,19 +104,37 @@
     "definitions": [
      {
       "text": "Joseph and his brother dramatically",
-      "at": 0,
-      "meaning": "first meaning: Joseph and Charles, the two brothers in Sheridan's play The School for Scandal, share this surname, pluralised"
-     },
-     {
-      "text": "champions of wind and wave",
-      "at": 36,
-      "meaning": "second meaning: read as two words, ..., experts at riding the sea"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 46,
+       "note": "of ties the two parts together: the champions belong to the wind and wave, which are named first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind and wave",
+       "at": 49,
+       "gives": "SURF",
+       "note": "wind-driven waves breaking on a shore are surf"
+      },
+      {
+       "words": "champions",
+       "at": 36,
+       "gives": "ACES",
+       "note": "aces are experts or champions"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A biblical-sounding Joseph and his brother are cast as heroic battlers against storm and sea.",
-     "walkthrough": "'Joseph and his brother' points at the Bible, but 'dramatically' sends you to the stage: Joseph Surface and his brother Charles in The School for Scandal. Split the answer as SURF ACES for the second meaning.",
-     "definitionFit": "The Surface brothers are a pair of Sheridan characters, and surf aces are top surfers, masters of breakers driven by the wind."
+     "surface": "Two theatrical brothers have become masters of some watery sport.",
+     "walkthrough": "'Joseph and his brother' suggests the Bible or the musical; 'dramatically' means in a play, Sheridan's 'The School for Scandal', where the brothers are Joseph and Charles.",
+     "definitionFit": "Joseph and Charles share a family name in Sheridan's comedy 'The School for Scandal', so together they take its plural."
     },
     "features": {
      "aptDefinition": true,
@@ -132,23 +159,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Go away",
-      "at": 0,
-      "meaning": "surface reading: a shouted order to clear off"
-     },
-     {
-      "text": "or I'll t",
-      "at": 8,
-      "meaning": "setter's reading: a threat whose last word is missing all but its final letter, so the answer is the part left out"
+      "text": "Go away or I'll t",
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go away or I'll t",
+       "at": 0,
+       "note": "the first two words are a plain order to leave; the rest is a threat whose last word lacks all but its final t, and the missing part is that same order"
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "The OCR shows '1', which would point at 1 Down, but that makes no sense; a printed 't' does: the answer plus t completes the threat.",
-     "definitionFit": "The word is an interjection used to drive off animals or people, telling them to leave at once."
+     "surface": "Someone orders an intruder off with an unfinished threat.",
+     "walkthrough": "Put the answer in front of the lone 't' and the speaker is threatening to open fire.",
+     "definitionFit": "It is the cry used to drive off birds or other pests, telling them to leave."
     },
     "features": {
      "aptDefinition": false,
-     "joke": "pun"
+     "joke": "pun",
+     "misdirectedWord": "t"
     }
    }
   },
@@ -178,20 +211,22 @@
      "indicators": [
       {
        "text": "spoken by",
-       "note": "something spoken is heard rather than read, so the bird's name is taken by its sound"
+       "at": 9,
+       "note": "spoken by means a word is taken as it sounds, not as it is spelt"
       }
      ],
      "parts": [
       {
        "words": "dove",
+       "at": 19,
        "gives": "PIGEON",
-       "note": "a dove is a kind of pigeon"
+       "note": "a dove is a bird of the pigeon family"
       }
      ]
     },
     "explanation": {
-     "surface": "A question about what tongue a dove might talk in.",
-     "definitionFit": "A pidgin is a simplified contact tongue that grows up between speakers who share no common one."
+     "surface": "A bird of peace has a tongue of its own.",
+     "definitionFit": "It is a simplified form of speech used between people with no common tongue."
     },
     "features": {
      "aptDefinition": false,
@@ -226,40 +261,47 @@
       {
        "text": "make",
        "at": 19,
-       "note": "to make something is to form it, so the leftover letters are formed into a new word"
+       "note": "make means build something new, so the letters are put together in a new arrangement"
       }
      ],
      "parts": [
+      {
+       "words": "7",
+       "at": 0,
+       "gives": "SEVEN",
+       "note": "the figure 7 written as a word"
+      },
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "headless",
          "at": 9,
-         "note": "headless means each number word loses its first letter"
+         "note": "headless means having no head, so the opening letter is lost"
         }
        ],
        "parts": [
         {
-         "words": "7 and 9",
-         "at": 0,
-         "gives": "SEVENNINES",
-         "note": "the numbers written as words, seven and nines"
+         "words": "9",
+         "at": 6,
+         "gives": "NINE",
+         "note": "the figure 9 written as a word"
         },
         {
-         "gives": "SN"
+         "gives": "N"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A sum where two numbers, missing their tops, somehow add up to the residents of a capital city.",
-     "walkthrough": "Behead SEVEN and NINES to get EVEN and INES; 'make' then rearranges those letters. The S needs nine in the plural.",
-     "definitionFit": "Vienna is the capital of Austria, and its inhabitants are called by this name."
+     "surface": "Two numbers, one of them decapitated, turn into some splendid folk.",
+     "walkthrough": "The numbers look like references to other clues, but they are simply to be spelt out; only the second is 'headless'.",
+     "definitionFit": "They are the inhabitants of Austria's capital city."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
+     "joke": "pun",
      "misdirectedWord": "capital"
     }
    }
@@ -295,39 +337,41 @@
      "indicators": [
       {
        "text": "in",
-       "note": "one thing in another sits inside it, so the measure goes within the word for the works"
+       "at": 10,
+       "note": "in means one part sits inside another"
       }
      ],
      "parts": [
       {
-       "words": "the factory",
+       "words": "factory",
+       "at": 17,
        "gives": "PLANT",
-       "note": "a plant is an industrial works"
+       "note": "a plant is a factory or industrial works"
       },
       {
        "op": "charade",
        "parts": [
         {
          "words": "A",
-         "note": "taken as written"
+         "at": 0
         },
         {
          "words": "measure",
+         "at": 2,
          "gives": "INCH",
-         "note": "an inch is a unit of length"
+         "note": "an inch is a measure of length"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Two contrasting workplaces: a measuring task on the factory floor, and something heard in a cloister.",
-     "walkthrough": "'A measure in the factory' reads like one idea, a work quota perhaps, but it is three pieces: the measure sits inside the factory, and 'or' only links.",
-     "definitionFit": "Plainchant is the unaccompanied single-line singing of the medieval church, still heard from monks at their services."
+     "surface": "Noises and dimensions are compared in an industrial building and a religious house.",
+     "definitionFit": "Monks sing this unaccompanied music, also called Gregorian, at their services."
     },
     "features": {
-     "aptDefinition": true,
-     "misdirectedWord": "factory"
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
     }
    }
   },
@@ -340,7 +384,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hoodoo on radio opera tor in abbey town",
+    "text": "Hoodoo on radio operator in abbey town",
     "enumeration": "6"
    },
    "solution": "HEXHAM",
@@ -348,28 +392,37 @@
     "definitions": [
      {
       "text": "abbey town",
-      "at": 29
+      "at": 28
      }
     ],
     "wordplay": {
      "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on joins the two parts, the first being placed directly against the second"
+      }
+     ],
      "parts": [
       {
        "words": "Hoodoo",
+       "at": 0,
        "gives": "HEX",
        "note": "a hoodoo is a jinx or curse, as is a hex"
       },
       {
-       "words": "radio opera tor",
+       "words": "radio operator",
+       "at": 10,
        "gives": "HAM",
-       "note": "an amateur radio operator is a ham; the OCR splits 'operator'"
+       "note": "a ham is an amateur radio operator"
       }
      ]
     },
     "explanation": {
-     "surface": "A curse carried on the airwaves by a radio operator somewhere in an old abbey town.",
-     "walkthrough": "'on' just places the second piece after the first, read as 'radio operator'. HEXHAM is a market town in Northumberland, England, built around its abbey.",
-     "definitionFit": "Hexham grew up around the priory church founded by St Wilfrid, still known as Hexham Abbey."
+     "surface": "A broadcaster is under a curse in a town with a monastery.",
+     "walkthrough": "The town is in Northumberland, in the north of England.",
+     "definitionFit": "This Northumberland market town grew up around its great medieval abbey."
     },
     "features": {
      "aptDefinition": false,
@@ -396,27 +449,62 @@
     ]
    },
    "solution": "BUSHFIRE",
+   "alteration": {
+    "from": "FIREBUSH",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
       "text": "Danger of dry land",
-      "at": 0,
-      "meaning": "surface reading: a hazard facing parched country in an Australian summer"
-     },
-     {
-      "text": "If otherwise, play on word \"Horrific\"",
-      "at": 20,
-      "meaning": "setter's reading: the clue admits to being a pun, with 'if' turned the other way round making the start of the second word"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "otherwise",
+         "at": 23,
+         "note": "otherwise means in another way, so the letters are arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "play on word",
+       "at": 34,
+       "gives": "REBUS",
+       "note": "a rebus is a puzzle that plays on words by means of pictures and letters"
+      },
+      {
+       "words": "Horrific",
+       "at": 48,
+       "gives": "H",
+       "note": "H was the old British film certificate for horror films, marked 'Horrific'"
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "In January 1991 this works two ways: the menace of the dry Australian bush in summer, and the US president's firepower aimed at the desert of the Gulf. Only the reversed 'if' of the tail is clear.",
-     "definitionFit": "A bushfire is a wildfire in scrub or forest, the great seasonal hazard of dry Australian country."
+     "surface": "Parched country is perilous, and someone suggests punning on a frightening word.",
+     "walkthrough": "The quotation marks round 'Horrific' point to a label: British film censors used it in the 1930s and 1940s.",
+     "definitionFit": "Parched country, above all in Australia, is at risk of going up in flames."
     },
     "features": {
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "Horrific"
+     "aptDefinition": false,
+     "misdirectedWord": "play"
     }
    }
   },
@@ -451,26 +539,29 @@
      "indicators": [
       {
        "text": "between",
-       "note": "something between two things is flanked by them, so the city goes inside the pair"
+       "at": 27,
+       "note": "between means one part stands in the middle, with the other on either side"
       }
      ],
      "parts": [
       {
        "words": "couple that never meet",
+       "at": 35,
        "gives": "EW",
-       "note": "east and west, opposite compass points that never meet; this is the first"
+       "note": "E and W are East and West, and Kipling wrote that 'never the twain shall meet'"
       },
       {
        "words": "place of divorce",
+       "at": 10,
        "gives": "RENO",
-       "note": "Reno, Nevada, was famous for quick divorces"
+       "note": "Reno in Nevada was famous for quick divorces"
       }
      ]
     },
     "explanation": {
-     "surface": "A couple who never see each other have, until now, been visiting a divorce town.",
-     "walkthrough": "The couple sounds like an estranged pair of people, but it is East and West, which 'never the twain shall meet'.",
-     "definitionFit": "Ere now is an old-fashioned phrase meaning before this time, the same as hitherto or until now."
+     "surface": "An estranged pair who refuse to see each other have a place to end their marriage.",
+     "walkthrough": "The couple are compass points, not spouses: Kipling's line is 'East is East, and West is West, and never the twain shall meet'.",
+     "definitionFit": "Both are old-fashioned ways of saying before the present time."
     },
     "features": {
      "aptDefinition": false,
@@ -498,22 +589,40 @@
     ]
    },
    "solution": "ILLMET",
+   "alteration": {
+    "from": "METILL",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
       "text": "Oberon and Titania, moonlighting, were",
-      "at": 0,
-      "meaning": "surface reading: the fairy king and queen working a second job by night"
-     },
-     {
-      "text": "with me, it doesn't say for how long",
-      "at": 39,
-      "meaning": "setter's reading: Oberon greets Titania in A Midsummer Night's Dream with a famous line about an unlucky moonlit meeting; the clue quotes it, leaving out the moonlight"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 44
+      },
+      {
+       "words": "it doesn't say for how long",
+       "at": 48,
+       "gives": "TILL",
+       "note": "till means up to the time that, and by itself it leaves the end time unstated"
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "In A Midsummer Night's Dream Oberon greets Titania with 'Ill met by moonlight, proud Titania', so by moonlight they were badly met; the rest of the clue is padding whose wordplay is not clear.",
-     "definitionFit": "Two people who are ill met encounter each other unluckily or with hostility, as the quarrelling fairy rulers do."
+     "surface": "The fairy king and queen had second jobs alongside the speaker for an unknown period.",
+     "walkthrough": "'Moonlighting' suggests a second job, but it points to Oberon's greeting in 'A Midsummer Night's Dream', spoken 'by moonlight' to 'proud Titania'.",
+     "definitionFit": "Oberon greets Titania in Shakespeare's play with these words, followed by 'by moonlight, proud Titania'."
     },
     "features": {
      "aptDefinition": true,
@@ -541,33 +650,35 @@
     ]
    },
    "solution": "IFSO",
+   "alteration": {
+    "from": "SOIF",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
+      "text": "Parched condition in Paris",
+      "at": 0,
+      "meaning": "soif is the French word for thirst, and its two halves change places here"
+     },
+     {
       "text": "in that case",
-      "at": 28
+      "at": 28,
+      "meaning": "on that condition, supposing it to be true"
      }
     ],
-    "wordplay": {
-     "op": "cycling",
-     "unchecked": true,
-     "gives": "IFSO",
-     "parts": [
-      {
-       "words": "Parched condition in Paris",
-       "gives": "SOIF",
-       "note": "soif is the French word for thirst"
-      }
-     ]
-    },
     "explanation": {
-     "surface": "Someone in Paris discussing what happens when you are thirsty.",
-     "walkthrough": "Split the French word into its two halves and swap them; no word in the clue signals the swap.",
-     "definitionFit": "If so is a conditional phrase meaning provided that is true, the same as in that case."
+     "surface": "A visitor to the French capital is suffering from the heat.",
+     "walkthrough": "'in Paris' asks for a French word.",
+     "definitionFit": "The second phrase means 'supposing that is true'; the first gives the French for thirst, whose halves are exchanged."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Paris"
+     "misdirectedWord": "condition"
     }
    }
   },
@@ -590,25 +701,34 @@
     ]
    },
    "solution": "GREENLIGHT",
+   "alteration": {
+    "from": "LIGHTGREEN",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
       "text": "Go-ahead",
       "at": 0,
-      "meaning": "first meaning: permission to proceed, the signal at a crossing"
+      "meaning": "permission to proceed, as given by a traffic signal"
      },
      {
       "text": "eau-de-Nil",
       "at": 13,
-      "meaning": "second meaning: eau-de-Nil is a pale, light green colour, so it is literally a light green"
+      "meaning": "a pale shade whose French name means 'water of the Nile'; its two-word description has its halves exchanged here"
      }
     ],
     "explanation": {
-     "walkthrough": "Eau-de-Nil, 'Nile water' in French, sounds like a drink but is the name of a pale green shade; the question mark flags the literal reading.",
-     "definitionFit": "A green light is both a signal to go and, read literally, a pale shade of green such as eau-de-Nil."
+     "surface": "Someone gives approval for what sounds like a perfume.",
+     "walkthrough": "Eau-de-Nil looks like a scent or a drink, but it is the name of a colour.",
+     "definitionFit": "The first is permission to proceed, from the traffic signal; the second is a pale colour, described with the two words exchanged."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "eau-de-Nil"
     }
@@ -626,27 +746,52 @@
     "text": "Comer on stage, crazy on point",
     "enumeration": "6"
    },
-   "solution": "ACUMEN",
+   "solution": "ICEMAN",
    "annotation": {
     "definitions": [
      {
       "text": "Comer on stage",
-      "at": 0,
-      "meaning": "surface reading: someone making an entrance in a play"
-     },
-     {
-      "text": "crazy on point",
-      "at": 16,
-      "meaning": "setter's reading: the definition is the last word, sharpness of mind; how the opening words build the answer is not clear from the printed clue"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on moves things along, so the letters at one end are carried round to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "crazy",
+         "at": 16,
+         "gives": "MANIC",
+         "note": "manic means wildly excited or crazy"
+        },
+        {
+         "words": "point",
+         "at": 25,
+         "gives": "E",
+         "note": "E is east, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "walkthrough": "The first part may play on 'a cue man', an actor who comes on at his cue, but 'crazy' has no clear role, so treat this parse as uncertain; the crossings fix the answer.",
-     "definitionFit": "Acumen is keenness of judgement, a mind with a sharp point to it, from the Latin for sharpness."
+     "surface": "An actor makes an entrance and is madly keen on ballet.",
+     "walkthrough": "The stage arrival comes from the title of Eugene O'Neill's 1946 play, whose verb is the old-fashioned 'Cometh'.",
+     "definitionFit": "In Eugene O'Neill's play title, this is the person who 'Cometh'."
     },
     "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "Comer"
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
     }
    }
   },
@@ -676,8 +821,8 @@
    "annotation": {
     "definitions": [
      {
-      "text": "blades at blades",
-      "at": 20
+      "text": "We want Holm to set blades at blades",
+      "at": 0
      }
     ],
     "wordplay": {
@@ -685,25 +830,27 @@
      "indicators": [
       {
        "text": "to set",
-       "note": "to set is to put in order or arrange, so these letters are laid out afresh"
+       "at": 13,
+       "note": "to set is to arrange or put in place, so the letters are put in a new arrangement"
       }
      ],
      "parts": [
       {
        "words": "We want Holm",
-       "note": "the three words as letters"
+       "at": 0
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A demand that someone called Holm be put to work, with talk of blades.",
-     "walkthrough": "The full stop in the copy is a stray mark. The definition plays on two kinds of blade: a mower's cutters set to work on blades of grass.",
-     "definitionFit": "Mowing the lawn means running cutting blades over the grass, whose leaves are also called blades."
+     "surface": "Holm is wanted for a job that pits one sharp edge against another.",
+     "walkthrough": "The whole clue describes the job: the first blades are a machine's, the second are blades of grass.",
+     "definitionFit": "Setting a machine's blades to blades of grass is exactly this garden chore."
     },
     "features": {
      "aptDefinition": true,
      "joke": "pun",
-     "misdirectedWord": "Holm"
+     "misdirectedWord": "blades"
     }
    }
   },
@@ -720,37 +867,40 @@
     "enumeration": "8"
    },
    "solution": "OVERCOME",
+   "alteration": {
+    "from": "COMEOVER",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
       "text": "We shall one day",
-      "at": 0
+      "at": 0,
+      "meaning": "the protest song of the American civil rights movement promises 'We shall ... some day'"
+     },
+     {
+      "text": "give an impression",
+      "at": 17,
+      "meaning": "to seem or appear to others, a two-word phrase with its halves exchanged here"
+     },
+     {
+      "text": "cross to our side",
+      "at": 39,
+      "meaning": "to change sides and join us, the same two-word phrase with its halves exchanged"
      }
     ],
-    "wordplay": {
-     "op": "cycling",
-     "indicators": [
-      {
-       "text": "or",
-       "note": "or offers the alternative arrangement, so the two words of the phrase trade places"
-      }
-     ],
-     "parts": [
-      {
-       "words": "give an impression or cross to our side",
-       "gives": "COMEOVER",
-       "note": "to come over is both to give an impression (he comes over as shy) and to cross to our side"
-      }
-     ]
-    },
     "explanation": {
-     "surface": "A hopeful crowd promises future triumph, or invites someone to defect to their camp.",
-     "walkthrough": "The definition is a fill-in: the anthem 'We shall overcome some day' with the missing word left as a gap. The phrasal verb that the rest defines has its halves swapped.",
-     "definitionFit": "The civil-rights anthem promises 'We shall overcome some day'; the gap is the verb meaning defeat or prevail over."
+     "surface": "The speakers hope to impress people eventually, or to join their own party.",
+     "walkthrough": "The opening words recall the anthem of the American civil rights movement; the other two phrases both describe the same pair of words in the opposite order.",
+     "definitionFit": "The civil rights anthem says we shall do this some day; swapped, the words mean both to seem and to join our side."
     },
     "features": {
      "aptDefinition": true,
-     "misdirectedWord": "impression"
+     "misdirectedWord": "cross"
     }
    }
   },
@@ -773,6 +923,14 @@
     ]
    },
    "solution": "SAWFLY",
+   "alteration": {
+    "from": "FLYSAW",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
@@ -784,24 +942,25 @@
      "op": "charade",
      "parts": [
       {
-       "words": "saying",
-       "gives": "SAW",
-       "note": "a saw is an old saying or proverb"
+       "words": "Avoid",
+       "at": 0,
+       "gives": "FLY",
+       "note": "to fly something is to flee from it or shun it"
       },
       {
-       "words": "Avoid",
-       "gives": "FLY",
-       "note": "to fly from something is to flee or avoid it"
+       "words": "saying",
+       "at": 6,
+       "gives": "SAW",
+       "note": "a saw is an old saying or proverb"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone shying away from mentioning an insect's saw-edged egg-laying tube.",
-     "walkthrough": "The pieces come in the opposite order to the clue. The definition is fair because the insect's toothed egg-laying organ is what gives it its name.",
-     "definitionFit": "Sawflies are wasp relatives whose females cut into plants with a toothed, saw-like ovipositor to lay eggs."
+     "surface": "One is advised not to mention an insect's jagged egg-laying organ.",
+     "definitionFit": "The female of this insect uses a toothed, blade-like organ to cut slits in plants for her eggs."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "saying"
     }
    }
@@ -831,24 +990,27 @@
      "parts": [
       {
        "words": "a number",
+       "at": 24,
        "gives": "L",
-       "note": "L is the Roman numeral fifty"
+       "note": "L is the Roman numeral for fifty"
       },
       {
        "words": "always",
+       "at": 33,
        "gives": "EVER",
-       "note": "ever means always"
+       "note": "ever can mean always"
       },
       {
        "words": "get older",
+       "at": 40,
        "gives": "AGE",
-       "note": "to age is to grow older"
+       "note": "to age is to get older"
       }
      ]
     },
     "explanation": {
-     "surface": "A rule that a number of people are always growing older, presented as a law of motion.",
-     "definitionFit": "Leverage is the mechanical advantage a lever gives, the extra power to move a load."
+     "surface": "Keeping mobile lets some people grow old for ever.",
+     "definitionFit": "It is the mechanical force gained by using a bar on a pivot to shift something."
     },
     "features": {
      "aptDefinition": false,
@@ -875,32 +1037,34 @@
     ]
    },
    "solution": "SEAAIR",
+   "alteration": {
+    "from": "AIRSEA",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
       "text": "Ozone",
-      "at": 0
+      "at": 0,
+      "meaning": "in informal use, the bracing fresh stuff breathed at the coast"
+     },
+     {
+      "text": "to the rescue in World War II",
+      "at": 6,
+      "meaning": "the wartime service that saved airmen who came down in the water was named for two elements, whose order is exchanged here"
      }
     ],
-    "wordplay": {
-     "op": "cycling",
-     "unchecked": true,
-     "gives": "SEAAIR",
-     "parts": [
-      {
-       "words": "to the rescue in World War II",
-       "gives": "AIRSEA",
-       "note": "the wartime Air-Sea Rescue service picked up airmen downed at sea"
-      }
-     ]
-    },
     "explanation": {
-     "surface": "Ozone arrives to save the day during the Second World War.",
-     "walkthrough": "The two words of the wartime service's name are taken in the other order; the full stop is a stray mark in the copy. Ozone is a jokey everyday name for bracing seaside air.",
-     "definitionFit": "Popular usage calls the fresh, tangy smell of the seaside ozone, though it is really just air off the sea."
+     "surface": "A gas saves the day in the 1940s.",
+     "walkthrough": "Britain's wartime rescue service picked up aircrew who had ditched in the water; its two elements appear in the opposite order.",
+     "definitionFit": "Ozone is an informal name for bracing coastal breezes; the wartime service saving ditched airmen has the same two words exchanged."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "Ozone"
     }
    }
@@ -926,28 +1090,48 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means one part sits inside another"
+      }
+     ],
      "parts": [
       {
-       "words": "about",
-       "gives": "RE",
-       "note": "re means concerning or about"
+       "words": "its first word",
+       "at": 24,
+       "gives": "REST",
+       "note": "the epitaph 'Rest in peace' opens with rest"
       },
       {
-       "words": "epitaph in its first word",
-       "gives": "SCRIPT",
-       "note": "writing that holds the letters RIP, the usual opening of an epitaph"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 7,
+         "gives": "C",
+         "note": "c is short for circa, meaning about"
+        },
+        {
+         "words": "epitaph",
+         "at": 13,
+         "gives": "RIP",
+         "note": "RIP, for 'rest in peace', is a common inscription on a gravestone"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A legal order concerning a grave inscription, asking what its opening word should be.",
-     "walkthrough": "RIP, short for Requiescat in pace, opens many epitaphs and sits inside the second piece; exactly how 'its first word' reads is uncertain, but the crossings fix the answer.",
-     "definitionFit": "A rescript is a formal written decree or edict, originally a Roman emperor's or pope's written ruling."
+     "surface": "An official ruling concerns the opening of a gravestone inscription.",
+     "walkthrough": "The epitaph is used twice: once as its initials, and once for the word it opens with when written in full.",
+     "definitionFit": "It is an official edict, originally a written reply from a Roman emperor or a pope."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "epitaph"
+     "misdirectedWord": "about"
     }
    }
   },
@@ -982,6 +1166,14 @@
     "enumeration": "8"
    },
    "solution": "ARCHIVES",
+   "alteration": {
+    "from": "IVESARCH",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
@@ -993,40 +1185,44 @@
      "op": "charade",
      "parts": [
       {
-       "words": "Joan's",
+       "words": "Saint",
+       "at": 0,
+       "gives": "IVES",
+       "note": "St Ives is a Cornish town named after a saint"
+      },
+      {
+       "words": "Joan's place",
+       "at": 6,
        "gives": "ARC",
-       "note": "Joan of Arc"
+       "note": "Joan of Arc's name seems to place her at Arc"
       },
       {
        "op": "first",
        "indicators": [
         {
-         "text": "a head start",
-         "note": "a head start is a lead at the very front, so only the opening letter of the next word is used"
+         "text": "start",
+         "at": 30,
+         "note": "the start of a word is its opening letter"
         }
        ],
        "parts": [
         {
-         "words": "has",
-         "note": "the word has supplies only its opening letter"
+         "words": "head",
+         "at": 25
         }
        ]
-      },
-      {
-       "words": "Saint",
-       "gives": "IVES",
-       "note": "St Ives, the Cornish seaside town named after a saint"
       }
      ]
     },
     "explanation": {
-     "surface": "The birthplace of the saint gets an early mention in the historical documents.",
-     "walkthrough": "'Saint Joan's place' reads as one phrase but splits: the saint's place is St Ives, a town in Cornwall, England, and Joan's is the Arc of her name.",
-     "definitionFit": "Archives are collections of historical records, and the place where such documents are kept."
+     "surface": "The French heroine's home is well ahead in the history books.",
+     "walkthrough": "'Saint Joan's place' reads as one phrase; split it after 'Saint', then find where Joan is said to be 'of'.",
+     "definitionFit": "They are stored historical documents."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "place"
+     "joke": "pun",
+     "misdirectedWord": "head"
     }
    }
   },
@@ -1055,26 +1251,29 @@
      "indicators": [
       {
        "text": "drops",
-       "note": "to drop something is to let it fall away, so the little word goes missing"
+       "at": 9,
+       "note": "drops means lets go of, so something is lost"
       }
      ],
      "parts": [
       {
        "words": "Fugitive",
+       "at": 0,
        "gives": "RUNAWAY",
-       "note": "a fugitive is one who has run off"
+       "note": "a runaway is someone who has fled"
       },
       {
        "words": "article",
+       "at": 15,
        "gives": "A",
-       "note": "a is the indefinite article, the letter taken out"
+       "note": "a is the indefinite article"
       }
      ]
     },
     "explanation": {
-     "surface": "An escaped prisoner abandons a newspaper piece somewhere on an aerodrome.",
-     "walkthrough": "'Article' looks like a newspaper story but is the grammatical article. The definition stretches a little: the strip is part of an airfield rather than the whole of one.",
-     "definitionFit": "A runway is the paved strip on an aerodrome where aircraft take off and land."
+     "surface": "A person on the run loses something near the planes.",
+     "walkthrough": "'Article' is the grammatical kind, not an object.",
+     "definitionFit": "It is an airstrip, the landing ground that makes a field usable by planes."
     },
     "features": {
      "aptDefinition": false,
@@ -1095,50 +1294,61 @@
     "enumeration": "6"
    },
    "solution": "POTASH",
+   "alteration": {
+    "from": "ASHPOT",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
-      "text": "alkali",
-      "at": 32
+      "text": "an alkali",
+      "at": 29
      }
     ],
     "wordplay": {
      "op": "charade",
      "parts": [
       {
-       "words": "cannabis",
-       "gives": "POT",
-       "note": "pot is slang for cannabis"
-      },
-      {
        "op": "deletion",
        "indicators": [
         {
          "text": "'Ere's",
-         "note": "the dropped aitch of a Cockney 'here's' tells you to treat the next word the same way, losing its opening letter"
+         "at": 0,
+         "note": "'Ere's is 'Here's' said by a Cockney, who leaves off an opening h"
         }
        ],
        "parts": [
         {
          "words": "cannabis",
+         "at": 7,
          "gives": "HASH",
-         "note": "hash, short for hashish, is another name for the drug; it loses its first letter"
+         "note": "hash is short for hashish, a form of cannabis"
         },
         {
          "gives": "H"
         }
        ]
+      },
+      {
+       "words": "cannabis",
+       "at": 17,
+       "gives": "POT",
+       "note": "pot is a slang word for cannabis"
       }
      ]
     },
     "explanation": {
-     "surface": "A street dealer offers drugs, then a pedant declares cannabis to be a chemical alkali.",
-     "walkthrough": "Two different slang words for the same drug; the h-less 'ere's shows the second is said Cockney-style, 'ash.",
-     "definitionFit": "Potash is potassium carbonate or a related compound, a strongly alkaline salt once made from wood ashes."
+     "surface": "A Cockney drug dealer offers his wares with a chemistry lesson.",
+     "walkthrough": "The Cockney, a working-class Londoner, says ''ere' for 'here', and the drug's name is treated in the same way.",
+     "definitionFit": "It is potassium carbonate, a substance that neutralises acids, once got from wood."
     },
     "features": {
      "aptDefinition": false,
-     "joke": "pun",
+     "joke": "absurd",
      "misdirectedWord": "'Ere's"
     }
    }
@@ -1167,30 +1377,40 @@
      "op": "deletion",
      "indicators": [
       {
-       "text": "I'm on top of it",
-       "note": "the answer becomes the longer word once these two letters are placed above it, so the clue builds the answer by taking them off"
+       "text": "if",
+       "at": 23,
+       "note": "if sets a condition: the longer word is true only with an extra part added, so that part is taken away"
+      },
+      {
+       "text": "on top of it",
+       "at": 30,
+       "note": "on top of it says that the extra part stands above the rest in this down entry"
       }
      ],
      "parts": [
       {
        "words": "impressive",
+       "at": 12,
        "gives": "IMPOSING",
-       "note": "impressive means grand or imposing"
+       "note": "imposing means grand or impressive"
       },
       {
        "words": "I'm",
-       "note": "taken as written, the letters to remove"
+       "at": 26,
+       "gives": "IM",
+       "note": "I'm without its apostrophe"
       }
      ]
     },
     "explanation": {
-     "surface": "An ambitious modelling assignment would be impressive if the speaker were in charge of it.",
-     "walkthrough": "In a down clue 'on top of' means at the start, so the longer word is I'M placed over the answer.",
-     "definitionFit": "Posing, holding still in positions for a photographer or artist, is the core of a model's work."
+     "surface": "The speaker's exemplary piece of work will look good once it is mastered.",
+     "walkthrough": "'Model' looks like an adjective, but the task is one done by a model.",
+     "definitionFit": "Holding a position for an artist or photographer is what a model is hired to do."
     },
     "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "top"
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Model"
     }
    }
   },
@@ -1237,29 +1457,31 @@
     ]
    },
    "solution": "INRE",
+   "alteration": {
+    "from": "REIN",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
       "text": "Legal term relating to",
-      "at": 0
+      "at": 0,
+      "meaning": "a Latin phrase used in law to mean 'in the matter of'"
+     },
+     {
+      "text": "check",
+      "at": 23,
+      "meaning": "to restrain, as a rider does a horse, with the two halves of the word exchanged here"
      }
     ],
-    "wordplay": {
-     "op": "cycling",
-     "unchecked": true,
-     "gives": "INRE",
-     "parts": [
-      {
-       "words": "check",
-       "gives": "REIN",
-       "note": "to rein in is to check or restrain"
-      }
-     ]
-    },
     "explanation": {
-     "surface": "A lawyer's term connected with checking.",
-     "walkthrough": "Split the four-letter word into two halves and swap them; nothing in the clue signals the swap.",
-     "definitionFit": "In re is Latin used in legal titles, meaning in the matter of, that is, concerning or relating to."
+     "surface": "A lawyer's phrase is about some sort of inspection.",
+     "walkthrough": "'Check' here is to hold back, not to inspect.",
+     "definitionFit": "Lawyers use the Latin phrase for 'in the matter of'; to check is to restrain, by a word whose halves are exchanged."
     },
     "features": {
      "aptDefinition": false,
@@ -1292,20 +1514,21 @@
      "parts": [
       {
        "words": "Devil",
+       "at": 0,
        "gives": "IMP",
        "note": "an imp is a little devil"
       },
       {
        "words": "first",
+       "at": 6,
        "gives": "I",
-       "note": "I is the Roman numeral one, as in first"
+       "note": "I is the Roman numeral one, as in Elizabeth I, 'the First'"
       }
      ]
     },
     "explanation": {
-     "surface": "The devil takes the lead and captures a band of Zulu fighters.",
-     "walkthrough": "'Devil first' reads as an instruction to put the devil at the front, but 'first' supplies the final letter.",
-     "definitionFit": "An impi is a Zulu regiment or armed band of warriors, the word also used in the plural sense."
+     "surface": "Satan reaches some African fighters before anyone else does.",
+     "definitionFit": "It is the word for a body of armed Zulu men, a regiment."
     },
     "features": {
      "aptDefinition": false,
@@ -1326,6 +1549,14 @@
     "enumeration": "6"
    },
    "solution": "EARWIG",
+   "alteration": {
+    "from": "WIGEAR",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
@@ -1334,22 +1565,31 @@
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "charade",
      "parts": [
       {
-       "words": "Insect with garments worn in Mayfair",
-       "note": "surface reading: a creepy-crawly dressed up in clothes; setter's reading: the answer splits into a body part and a hairpiece, the sort of thing worn in a smart district"
+       "words": "Mayfair",
+       "at": 29,
+       "gives": "WI",
+       "note": "Mayfair is a smart district of London with the postcode W1, its figure read as I"
+      },
+      {
+       "words": "garments worn",
+       "at": 12,
+       "gives": "GEAR",
+       "note": "gear is an informal word for clothes"
       }
      ]
     },
     "explanation": {
-     "walkthrough": "Mayfair is an expensive district of London. The second half of the answer is a hairpiece; how the clue gets the first half is not clear, but the crossings fix the answer.",
-     "definitionFit": "An earwig is a small insect with pincers at the tail end, once believed to crawl into ears."
+     "surface": "A bug is dressed in fashionable London clothes.",
+     "walkthrough": "W1 is a postal district in the West End of London.",
+     "definitionFit": "It is a small brown bug with pincers at its tail."
     },
     "features": {
      "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "garments"
+     "joke": "absurd",
+     "misdirectedWord": "Mayfair"
     }
    }
   },
@@ -1372,54 +1612,47 @@
     ]
    },
    "solution": "VENTPIPE",
+   "alteration": {
+    "from": "PIPEVENT",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
-      "text": "gas escape",
-      "at": 30
+      "text": "to let gas escape",
+      "at": 23
      }
     ],
     "wordplay": {
-     "op": "move",
-     "indicators": [
-      {
-       "text": "to let",
-       "at": 23,
-       "note": "to let a letter go means freeing the opening E so it can run to the very end"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
-       "parts": [
-        {
-         "words": "happening",
-         "at": 13,
-         "gives": "EVENT",
-         "note": "an event is a happening, something that takes place"
-        },
-        {
-         "words": "Dickens hero",
-         "at": 0,
-         "gives": "PIP",
-         "note": "Pip is the hero of Dickens's Great Expectations"
-        }
-       ]
+       "words": "Dickens hero",
+       "at": 0,
+       "gives": "PIP",
+       "note": "Pip is the hero of Dickens's 'Great Expectations'"
       },
       {
-       "gives": "E"
+       "words": "happening",
+       "at": 13,
+       "gives": "EVENT",
+       "note": "an event is something that happens, a happening"
       }
      ]
     },
     "explanation": {
-     "surface": "A Dickens hero happens to break wind, as the clue's picture suggests.",
-     "walkthrough": "'to let' frees the first E of EVENTPIP and sends it to the end.",
-     "definitionFit": "A pipe that vents is an outlet through which fumes and gas are released from a building or system."
+     "surface": "A character in a Victorian novel causes a dangerous leak.",
+     "walkthrough": "'Happening' reads as a verb, but it is a noun.",
+     "definitionFit": "It is a tube fitted for fumes to get out, so its purpose is to let gas escape."
     },
     "features": {
      "aptDefinition": false,
      "joke": "absurd",
-     "misdirectedWord": "hero"
+     "misdirectedWord": "happening"
     }
    }
   }
