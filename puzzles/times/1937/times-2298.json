@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -308,9 +309,9 @@
    },
    "solution": "SHINGLES",
    "annotationWithheld": {
-    "why": "Held as 'Complaint of a cup Strand hairdresser?': 'a cup' is OCR garble with no scan or reprint to recover the printed clue for SHINGLES.",
+    "why": "Held as 'Complaint of a cup Strand hairdresser?': 'cup' is a stray word run in from the neighbouring clue ('the Scottish Cup'), and no page image exists to read the printed clue for SHINGLES.",
     "clue": "Complaint of a cup Strand hairdresser?",
-    "recheck": "the page scan is now shown"
+    "answer": "SHINGLES"
    }
   },
   {
@@ -366,10 +367,43 @@
     "enumeration": "5"
    },
    "solution": "NOSES",
-   "annotationWithheld": {
-    "why": "Held as 'Medical examinations conclude with these organs': 'conclude' recurs in 18-across and the clue is OCR garble with no recoverable wordplay for NOSES.",
-    "clue": "Medical examinations conclude with these organs",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these organs",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "conclude with",
+       "at": 21,
+       "note": "to conclude with something is to have it at the end, so the opening letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medical examinations",
+       "at": 0,
+       "gives": "DIAGNOSES",
+       "note": "a doctor examines patients to reach these findings about what is wrong with them"
+      },
+      {
+       "gives": "DIAG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor's check-up finishes by looking at certain parts of the body.",
+     "walkthrough": "'Conclude with' sounds like the last stage of a check-up, but it is about spelling: look at how the word for the examinations ends.",
+     "definitionFit": "They are the parts of the face used for smelling and breathing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclude"
+    }
    }
   },
   {
@@ -386,9 +420,9 @@
    },
    "solution": "BARBARISM",
    "annotationWithheld": {
-    "why": "Held as 'Savage hair-cut? ship': the trailing 'ship' is OCR garble and the printed clue for BARBARISM cannot be recovered.",
+    "why": "Held as 'Savage hair-cut? ship': the trailing 'ship' is a stray word or the tail of a broken one, and no page image exists to read the printed clue for BARBARISM.",
     "clue": "Savage hair-cut? ship",
-    "recheck": "the page scan is now shown"
+    "answer": "BARBARISM"
    }
   },
   {
@@ -403,7 +437,35 @@
     "text": "\"Putting something on a horse?\"",
     "enumeration": "8"
    },
-   "solution": "BRIDLING"
+   "solution": "BRIDLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting something on a horse",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Putting something on a horse",
+       "at": 1,
+       "note": "this sounds like placing a bet at the races, but take it literally: something is being fitted to the animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is having a flutter at the races.",
+     "walkthrough": "In Britain 'something on a horse' is the usual phrase for a bet; here the thing put on is a piece of tack.",
+     "definitionFit": "The headgear that carries the bit and reins is being fitted to the animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "something"
+    }
+   }
   },
   {
    "number": 10,
@@ -560,10 +622,33 @@
     "enumeration": "7"
    },
    "solution": "ATHLETE",
-   "annotationWithheld": {
-    "why": "Held as 'The tale of a strong man.': THE TALE is the anagram fodder for ATHLETE but no anagram indicator survives in the OCR text, and no scan or reprint restores it.",
-    "clue": "The tale of a strong man.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a strong man",
+      "at": 12,
+      "note": "someone who is physically powerful through training and sport"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "The tale",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is telling the story of a man of great strength.",
+     "walkthrough": "The clue prints no signal for the anagram, which was common in 1930s puzzles; seven letters in 'The tale' and seven in the answer are the hint.",
+     "definitionFit": "Someone who trains and competes in sport is typically muscular and powerful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tale"
+    }
    }
   },
   {
@@ -622,9 +707,9 @@
    },
    "solution": "BESIEGED",
    "annotationWithheld": {
-    "why": "Held as 'I beg seed (anag meadow.)': the anagram of I BEG SEED gives BESIEGED, but the definition is lost and 'meadow' is OCR garble from 20-down.",
+    "why": "Held as 'I beg seed (anag meadow.)': 'meadow.' is a stray word run in from 20-down ('ends in a meadow'), and no page image exists to read the printed clue for BESIEGED.",
     "clue": "I beg seed (anag meadow.)",
-    "recheck": "the page scan is now shown"
+    "answer": "BESIEGED"
    }
   },
   {
@@ -639,7 +724,35 @@
     "text": "How the characters in 1 across fell",
     "enumeration": "8"
    },
-   "solution": "HEADLONG"
+   "solution": "HEADLONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the characters in 1 across fell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the characters in 1 across fell",
+       "at": 0,
+       "note": "the clue at 1 across names Jack and Jill, who came tumbling down the hill in the nursery rhyme; say in what manner they fell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something brought down the people who appear in another clue.",
+     "walkthrough": "The characters are people, not letters, and they are named in the clue to 1 across, not in its answer. In the rhyme Jack 'broke his crown', so he landed on his skull.",
+     "definitionFit": "It describes tumbling with the skull foremost, as Jack did when he broke his crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 17,
@@ -695,9 +808,9 @@
    },
    "solution": "UNARMED",
    "annotationWithheld": {
-    "why": "Held as 'Venus de Milo medical apparently was no Amazon conclude amazon': OCR garble with words from other clues; the printed clue for UNARMED cannot be recovered.",
+    "why": "Held as 'Venus de Milo medical apparently was no Amazon conclude amazon': 'medical', 'conclude' and 'amazon' are stray words, the first two run in from 8-across, and no page image exists to read the printed clue for UNARMED.",
     "clue": "Venus de Milo medical apparently was no Amazon conclude amazon",
-    "recheck": "the page scan is now shown"
+    "answer": "UNARMED"
    }
   },
   {
@@ -714,9 +827,9 @@
    },
    "solution": "BEATEN",
    "annotationWithheld": {
-    "why": "Held as 'Not the track for on those who want back the winner': OCR garble; the printed clue for BEATEN cannot be recovered.",
+    "why": "Held as 'Not the track for on those who want back the winner': 'on' is stray and a word such as 'to' is missing before 'back', and no page image exists to read the printed clue for BEATEN.",
     "clue": "Not the track for on those who want back the winner",
-    "recheck": "the page scan is now shown"
+    "answer": "BEATEN"
    }
   },
   {
@@ -732,10 +845,33 @@
     "enumeration": "6"
    },
    "solution": "AZALEA",
-   "annotationWithheld": {
-    "why": "Held as 'Flower that ends in a meadow': 'meadow' looks like OCR garble and no wordplay for AZALEA can be read from the text as held.",
-    "clue": "Flower that ends in a meadow",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower that ends in a meadow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flower that ends in a meadow",
+       "at": 0,
+       "note": "it is the flower's name that ends this way: its last letters are 'a' and then a poetic word for grassland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom finishes its days in a grassy field.",
+     "walkthrough": "The clue accounts only for the end of the name: A, then LEA, a poetic word for a meadow. The first two letters come from knowing the flower.",
+     "definitionFit": "It is a flowering shrub of the rhododendron family, and its name finishes with 'a lea', a grassy field."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ends"
+    }
    }
   },
   {
@@ -752,9 +888,9 @@
    },
    "solution": "SPICES",
    "annotationWithheld": {
-    "why": "Held as 'Anna is seasonably quartered in a ship': PICE (a quarter anna) inside SS gives SPICES, but no clue word defines the answer; 'seasonably' is an adverb and the text looks garbled.",
+    "why": "Held as 'Anna is seasonably quartered in a ship': a quarter of an anna, PICE, inside SS gives SPICES, but 'quartered' must be both the fraction and the lodging, split from 'Anna' by 'is seasonably', and the only word left to define the plural noun is the adverb 'seasonably'.",
     "clue": "Anna is seasonably quartered in a ship",
-    "recheck": "the page scan is now shown"
+    "answer": "SPICES"
    }
   },
   {
@@ -818,10 +954,32 @@
     "enumeration": "4"
    },
    "solution": "MINE",
-   "annotationWithheld": {
-    "why": "Held as 'Red car': no parse gives MINE from these words and the clue appears garbled in the OCR.",
-    "clue": "Red car",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Red car",
+       "at": 0,
+       "note": "the clue is a word left unfinished: find what to write after 'car' to name a deep shade of red"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no vehicle here. 'Car' is the first three letters of a longer word for a red, and the answer is the rest of it.",
+     "definitionFit": "Written after 'car' it completes carmine, a deep crimson pigment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "car"
+    }
    }
   },
   {
@@ -843,9 +1001,33 @@
     ]
    },
    "solution": "RIGHTWING",
-   "annotationWithheld": {
-    "why": "Held as 'Correct R A F. (two words)': RIGHT + WING gives the wordplay, but the clue has no defining word and the enumeration note '(two words)' blocks a wordplay-only reading.",
-    "clue": "Correct R A F. (two words)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Correct",
+       "at": 0,
+       "gives": "RIGHT",
+       "note": "correct means free from error, as an accurate answer is"
+      },
+      {
+       "words": "R A F",
+       "at": 8,
+       "gives": "WING",
+       "note": "Britain's Royal Air Force is an air arm, and one of its large units, made up of squadrons, has this name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is putting the air force straight.",
+     "walkthrough": "No word defines the whole answer, as sometimes happened in 1930s puzzles: the two halves are clued one after the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Correct"
+    }
    }
   },
   {
