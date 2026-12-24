@@ -12724,12 +12724,34 @@ def cited_solution_word(text):
     return len(word) >= 5 and not word.startswith("re") and like(word, "solution")
 
 
+def cited_prize_dated(day):
+    """Whether a prize heading on the page of `day` can be numbered by date: TELEGRAPH_PRIZE_DAYS before it is a Saturday, the prize
+    puzzle's day (1935-05-24's report of No. 2,997 is nine days after a Wednesday, and was taken for that day's 2994)."""
+    return (day - datetime.timedelta(days=TELEGRAPH_PRIZE_DAYS)).weekday() == 5
+
+
+def cited_prize_heading(words, grid):
+    """The nearest line over `grid` ((x0, y0, x1, y1)), in its column, that says "competition" or "prize" and prints a number of three
+    or more figures ("Prize Competition No. 2,997", over the winners' names and the solution's own heading); "" when none does."""
+    slack = (grid[2] - grid[0]) / 4
+    over = [w for w in words if grid[0] - slack <= (w[0] + w[2]) / 2 <= grid[2] + slack and w[3] <= grid[1] + 4]
+    found = []
+    for ln in printed_lines(over) if over else []:
+        text = " ".join(w[4] for w in ln)
+        said = any(like(re.sub(r"[^a-z]", "", w.lower()), m) for w in text.split() for m in CITED_PRIZE_WORD)
+        if said and re.search(r"\d[,.\s]?\d\d", text) and not CITED_NOT_SOLUTION.search(text):
+            found.append((max(w[3] for w in ln), text))
+    return max(found)[1] if found else ""
+
+
 def cited_evidence_number(d, day, paper, number, prize):
     """The number of the puzzle a solution heading on the page of `day` (cited `number`) is of, from what is held: the number the
     neighbouring issues carry (cited_neighbours: their citations, the filed puzzles) for the issue before `day` (the nearest day before
     it that is not a Sunday), or, for a prize heading, for the day TELEGRAPH_PRIZE_DAYS before; None unless exactly one number is held
     there and it stands one of the paper's measured lags (SOLUTION_LAGS, HOLIDAY_LAGS, TELEGRAPH_PRIZE_LAGS, PRIZE_LAG) before `number`."""
     target = day - datetime.timedelta(days=TELEGRAPH_PRIZE_DAYS if prize else 1)
+    if prize and not cited_prize_dated(day):
+        return None  # (no prize puzzle that day: the box is another week's, only its printed number says which)
     while not prize and target.weekday() == 6:
         target -= datetime.timedelta(days=1)
     near = cited_neighbours(d, day, paper)
@@ -12744,12 +12766,12 @@ def cited_evidence_number(d, day, paper, number, prize):
     return None
 
 
-def cited_heading_number(texts, evidence, number):
+def cited_heading_number(texts, evidence, number, printed_only=False):
     """The number a solution heading (its words as each reader read them over the grid, `texts`) is of: the figures printed when a reader
     read them clean as one of the paper's measured lags before `number` (all such readers agreeing), else `evidence`
     (cited_evidence_number) when no reader printed figures that disagree with it (cited_figures_agree), no figures read at all being no
     disagreement; with no evidence, the one number solution_number repairs the figures to, among SOLUTION_LAGS before `number`. None where
-    it cannot be pinned."""
+    it cannot be pinned. `printed_only`: none but figures read clean (a prize box no date pins, cited_prize_dated)."""
     lags = SOLUTION_LAGS + HOLIDAY_LAGS + TELEGRAPH_PRIZE_LAGS + (PRIZE_LAG,)
     runs = []
     for text in texts:
@@ -12759,7 +12781,7 @@ def cited_heading_number(texts, evidence, number):
     clean = {int(r) for r in runs if r.isdigit() and number - int(r) in lags}
     if len(clean) == 1:
         return clean.pop()
-    if clean:
+    if clean or printed_only:
         return None
     if evidence is not None:
         return evidence  # (figures read clean as no number a lag before are a misread of it: the heading is the issue before's)
@@ -12812,7 +12834,10 @@ def cited_solutions(d, leaf, day, number, paper, have=()):
     plain = sum(1 for h in heads if not h[3])
     for g, texts, box, prize in heads:
         evidence = cited_evidence_number(d, day, paper, number, prize)
-        n = cited_heading_number(texts, evidence, number)
+        undated = prize and not cited_prize_dated(day)
+        if undated:
+            texts = texts + [cited_prize_heading(words, g) for words in sets]
+        n = cited_heading_number(texts, evidence, number, printed_only=undated)
         # (two plain headings on a page, none printing figures, are one number's twice: no telling which grid is which)
         unread = not prize and plain > 1 and not any(re.search(r"\d{3}", t) for t in texts)
         if n is None or unread or n == number or n in held or n in {s["number"] for s in out}:
