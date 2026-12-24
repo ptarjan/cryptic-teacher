@@ -1,7 +1,6 @@
-"""What the menders (mend_garbled_clues, mend_relaid_clues, mend_run_on_clues, mend_label_words, and the annotation
-menders of tools/repairs.py MENDERS) share: write the puzzle, queue the hints new clue words leave behind, run the deploy's
-drift step on them, report, and read a run's clue as the checks do. A label cut (mend_label_words) is written only: every
-write of a puzzle makes it, and validate_committed reads the cut clue as the same clue.
+"""What the menders (mend_garbled_clues, mend_relaid_clues, mend_run_on_clues, and the annotation menders of
+tools/repairs.py MENDERS) share: write the puzzle, queue the hints new clue words leave behind, run the deploy's drift step
+on them, report, and read a run's clue as the checks do.
 
 A report is {puzzle path: {"done": {light: mend}, <refused key>: {light: why}}}.
 """
