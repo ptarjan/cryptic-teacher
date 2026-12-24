@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
-   "1-across": "WESTGIRL",
+   "1-across": "BESTGIRL",
    "2-down": "SMETANA",
    "3-down": "GROUNDLANDLORDS",
    "4-down": "ROOFTREE",
@@ -42,8 +42,43 @@
    "25-across": "DESERTEDVILLAGE",
    "26-across": "RELISH",
    "27-across": "BREAKERS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "BETIDE",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "STOCKS",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "THETOPOFTHETREE",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "MANTIS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "OUTSIDER",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "LIFTBOY",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +98,42 @@
      }
     ]
    },
-   "solution": "WESTGIRL"
+   "solution": "BESTGIRL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She must be a most superior young woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "most superior",
+       "at": 14,
+       "gives": "BEST",
+       "note": "most superior means finer than all the others"
+      },
+      {
+       "words": "young woman",
+       "at": 28,
+       "gives": "GIRL",
+       "note": "an everyday term for a female in her youth"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is praised as an exceptionally fine young lady.",
+     "walkthrough": "The whole clue also describes her: the phrase is an old-fashioned term for a man's sweetheart.",
+     "definitionFit": "A man's sweetheart, the one he rates above all others, would be this in his eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,6 +149,33 @@
     "asPrinted": [
      "Haig"
     ]
+   },
+   "solution": "BETIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Whate'er — Haig will be Haig of Bemersyde\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Whate'er — Haig will be Haig of Bemersyde\"",
+       "at": 0,
+       "note": "an old Scottish prophecy with one word missing, a verb for come to pass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old rhyme promises that one family will always keep its estate.",
+     "walkthrough": "This is a saying to complete: a prophecy credited to Thomas the Rhymer about the Haigs, whose seat is Bemersyde in the Scottish Borders.",
+     "definitionFit": "The missing verb means happen, so the Haigs will stay at Bemersyde whatever may come to pass."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -93,7 +190,33 @@
     "text": "He composed The Bartered Bride",
     "enumeration": "7"
    },
-   "solution": "SMETANA"
+   "solution": "SMETANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He composed The Bartered Bride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He composed The Bartered Bride",
+       "at": 0,
+       "note": "The Bartered Bride is a Czech comic opera first staged in Prague in 1866"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician wrote a comic opera about a marriage bargain.",
+     "walkthrough": "This is a plain general-knowledge definition: the first name of the Czech composer is Bedřich.",
+     "definitionFit": "Bedřich, the Czech composer, wrote this comic opera, first performed in Prague in 1866."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +236,35 @@
      }
     ]
    },
-   "solution": "GROUNDLANDLORDS"
+   "solution": "GROUNDLANDLORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their interests underlie other people's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their interests underlie other people's",
+       "at": 0,
+       "note": "an interest is a legal share in property, and these people own the earth on which others hold buildings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people's concerns lie beneath everybody else's.",
+     "walkthrough": "'Interests' suggests hobbies or motives; it is the legal word for a stake in property, and these stakes literally lie underneath.",
+     "definitionFit": "They own the freehold of a site and lease it out, so others' buildings stand on their property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interests"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +278,35 @@
     "text": "This doesn't conveniently grow over the house",
     "enumeration": "8"
    },
-   "solution": "ROOFTREE"
+   "solution": "ROOFTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This doesn't conveniently grow over the house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This doesn't conveniently grow over the house",
+       "at": 0,
+       "note": "it sounds like a plant sprouting overhead, but it is the main beam along the ridge of a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant is awkwardly placed, spreading above someone's home.",
+     "walkthrough": "'Grow' suggests a garden plant; the thing is a ridge beam, which is timber but never sprouts.",
+     "definitionFit": "It is the ridge beam at the top of a house, timber which, despite its name, does not grow there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grow"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,6 +319,31 @@
    "clue": {
     "text": "Punishments taken in company",
     "enumeration": "6"
+   },
+   "solution": "STOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishments",
+      "at": 0,
+      "meaning": "wooden frames that once held offenders by the ankles in public"
+     },
+     {
+      "text": "taken in company",
+      "at": 12,
+      "meaning": "shares that an investor buys in a business"
+     }
+    ],
+    "explanation": {
+     "surface": "Penalties are suffered alongside other people.",
+     "walkthrough": "'In company' suggests suffering together; read 'company' as a business and the second half is about investment.",
+     "definitionFit": "Offenders were once locked in a wooden frame, and investors take up shares in a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -168,7 +372,35 @@
      }
     ]
    },
-   "solution": "THEESSAYSOFELIA"
+   "solution": "THEESSAYSOFELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Read with mint sauce?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Read with mint sauce?",
+       "at": 0,
+       "note": "mint sauce is the British accompaniment to roast lamb, so the thing read is by a writer called Lamb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a book over a roast dinner.",
+     "walkthrough": "Mint sauce is what the British eat with roast lamb, and Charles Lamb published this collection under a pen name in 1823.",
+     "definitionFit": "Mint sauce goes with lamb, and Charles Lamb wrote this collection of prose pieces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +414,35 @@
     "text": "Old protection for the main body",
     "enumeration": "7"
    },
-   "solution": "CORSLET"
+   "solution": "CORSLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old protection for the main body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old protection for the main body",
+       "at": 0,
+       "note": "the main body is the trunk of a person, once covered by a piece of armour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops once had a way of shielding the bulk of their army.",
+     "walkthrough": "'Main body' suggests the bulk of an army; it is one soldier's trunk.",
+     "definitionFit": "It is a piece of armour that covered a soldier's trunk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +456,35 @@
     "text": "Hardly a description of 6",
     "enumeration": "8"
    },
-   "solution": "SHEEPISH"
+   "solution": "SHEEPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly a description of 6",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly a description of 6",
+       "at": 0,
+       "note": "6 is the answer at 6 down, whose author is called Lamb; the adjective suits a flock but means bashful, which his work is not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that a label does not suit the number six.",
+     "walkthrough": "The 6 is the answer at 6 down, written by Charles Lamb: his name invites the woolly adjective, but its real sense, bashful, does not fit the work.",
+     "definitionFit": "It means bashful or embarrassed, hardly right for Lamb's confident prose, though his name suggests the animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "6"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +498,31 @@
     "text": "Yet spirits come from it",
     "enumeration": "5"
    },
-   "solution": "STILL"
+   "solution": "STILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet",
+      "at": 0,
+      "meaning": "yet here means nevertheless, or up to this time"
+     },
+     {
+      "text": "spirits come from it",
+      "at": 4,
+      "meaning": "spirits are strong drinks such as whisky, and this is the apparatus that makes them"
+     }
+    ],
+    "explanation": {
+     "surface": "Ghosts keep appearing from some haunted spot.",
+     "walkthrough": "'Spirits' suggests ghosts; they are whisky, gin and the like, which come from a distiller's apparatus.",
+     "definitionFit": "One sense is nevertheless; the other is the apparatus in which whisky and gin are distilled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,6 +536,35 @@
     "text": "Founder's place in the family table (five words)",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "THETOPOFTHETREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Founder's place in the family table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Founder's place in the family table",
+       "at": 0,
+       "note": "the table is a genealogical chart, on which the earliest ancestor is set above all the descendants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the household has a special seat at dinner.",
+     "walkthrough": "'Table' suggests a dining seat; it is a pedigree chart, where the first ancestor stands above everyone else.",
+     "definitionFit": "A pedigree is drawn with its earliest ancestor highest, and the descendants branching out below."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "table"
+    }
    }
   },
   {
@@ -238,7 +579,32 @@
     "text": "Granted (anag.)",
     "enumeration": "7"
    },
-   "solution": "DRAGNET"
+   "solution": "DRAGNET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "anag. is the standard short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Granted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only fodder and a label, with nothing to define the answer, a net drawn along a river bed or a wide police hunt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +624,35 @@
      }
     ]
    },
-   "solution": "LASTLAP"
+   "solution": "LASTLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pet's final refuge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pet's final refuge?",
+       "at": 0,
+       "note": "a pampered pet settles on its owner's knees, and this would be the closing one of its life; the phrase also belongs to racing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing animal finds somewhere to end its days.",
+     "walkthrough": "'Refuge' suggests an animal shelter; it is a person's knees, and the phrase is better known as the closing circuit of a race.",
+     "definitionFit": "A cat or small dog curls up on someone's knees, and 'final' makes it the closing one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "refuge"
+    }
+   }
   },
   {
    "number": 13,
@@ -272,7 +666,31 @@
     "text": "Aunts' witty remarks",
     "enumeration": "7"
    },
-   "solution": "SALLIES"
+   "solution": "SALLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aunts'",
+      "at": 0,
+      "meaning": "an Aunt Sally is a British fairground figure that people throw things at, so this is the name such aunts share, in the plural"
+     },
+     {
+      "text": "witty remarks",
+      "at": 7,
+      "meaning": "quick, clever retorts or quips"
+     }
+    ],
+    "explanation": {
+     "surface": "Some female relatives are known for their clever quips.",
+     "walkthrough": "The aunts are not relations: Aunt Sally is a dummy set up at British fairs for people to throw things at.",
+     "definitionFit": "Aunt Sally supplies the name, made plural for several aunts, and the same word means quips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Aunts'"
+    }
+   }
   },
   {
    "number": 14,
@@ -285,6 +703,35 @@
    "clue": {
     "text": "Its attitude is prayerful",
     "enumeration": "6"
+   },
+   "solution": "MANTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its attitude is prayerful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its attitude is prayerful",
+       "at": 0,
+       "note": "attitude here is a bodily posture: an insect that holds its folded forelegs up as if in church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows a devout frame of mind.",
+     "walkthrough": "'Attitude' looks like a state of mind; it is a physical pose, that of a hunting insect with raised forelegs.",
+     "definitionFit": "This insect is commonly called 'praying' because it holds its front legs folded together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "attitude"
+    }
    }
   },
   {
@@ -299,7 +746,35 @@
     "text": "He may have no standing but often has rank",
     "enumeration": "8"
    },
-   "solution": "OUTSIDER"
+   "solution": "OUTSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may have no standing but often has rank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may have no standing but often has rank",
+       "at": 0,
+       "note": "rank is the adjective often put before this word in racing, for a competitor given almost no chance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of poor reputation nevertheless holds a high title.",
+     "walkthrough": "'Rank' looks like a title or position; it is the adjective meaning utter, as used of a racehorse at very long odds.",
+     "definitionFit": "He does not belong, so has no standing, and 'rank' often precedes the word for a hopeless competitor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rank"
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +794,31 @@
      }
     ]
    },
-   "solution": "CALLOVER"
+   "solution": "CALLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A betting formality",
+      "at": 0,
+      "meaning": "the reading aloud of the runners and their prices at a gathering of bookmakers before a big race"
+     },
+     {
+      "text": "for umpires to perform",
+      "at": 20,
+      "meaning": "a cricket umpire announces the end of each set of six balls by saying one word aloud"
+     }
+    ],
+    "explanation": {
+     "surface": "Officials must carry out a routine wager.",
+     "walkthrough": "In cricket, bowling is done in sets of six balls, and the umpire announces the end of each.",
+     "definitionFit": "Bookmakers hold a reading of the prices before a big race, and cricket umpires announce the end of six balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "umpires"
+    }
+   }
   },
   {
    "number": 17,
@@ -333,7 +832,42 @@
     "text": "No ham at school",
     "enumeration": "6"
    },
-   "solution": "UPPING"
+   "solution": "UPPING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no tells you to do without something, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at school",
+       "at": 7,
+       "gives": "UPPINGHAM",
+       "note": "Uppingham is an English public school in Rutland"
+      },
+      {
+       "words": "ham",
+       "at": 3,
+       "note": "these letters are taken as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are not given a certain meat for lunch.",
+     "walkthrough": "Every word belongs to the wordplay and nothing defines the answer, which means raising, as in upping the stakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ham"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +881,34 @@
     "text": "Overhead defence",
     "enumeration": "7"
    },
-   "solution": "PARASOL"
+   "solution": "PARASOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overhead defence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Overhead defence",
+       "at": 0,
+       "note": "a shield held above the head, and the enemy is the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Defence' suggests guns against aircraft, a natural thought in wartime; the attacker here is only the sun.",
+     "definitionFit": "It is a light umbrella held above the head to keep off the sun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "defence"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +922,41 @@
     "text": "She has got in poison",
     "enumeration": "7"
    },
-   "solution": "BANSHEE"
+   "solution": "BANSHEE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has got in",
+       "at": 4,
+       "note": "to have got in is to have entered, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poison",
+       "at": 15,
+       "gives": "BANE",
+       "note": "bane is an old word for poison, as in ratsbane"
+      },
+      {
+       "words": "She",
+       "at": 0,
+       "note": "the word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has smuggled something deadly into the house.",
+     "walkthrough": "Nothing defines the answer beyond a hint in 'She': it is a female spirit of Irish legend whose wailing warns of a death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +970,42 @@
     "text": "Give 'em two",
     "enumeration": "7"
    },
-   "solution": "EMBRACE"
+   "solution": "EMBRACE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give is to hand over, so one piece is handed on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'em",
+       "at": 5,
+       "gives": "EM",
+       "note": "the short form of them, used as it is printed"
+      },
+      {
+       "words": "two",
+       "at": 9,
+       "gives": "BRACE",
+       "note": "a brace is a pair, especially of game birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone generously orders a double helping for the others.",
+     "walkthrough": "Every word belongs to the wordplay and nothing defines the answer, though a hug is also something you may give."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1019,35 @@
     "text": "This certainly makes one stare.",
     "enumeration": "5"
    },
-   "solution": "ASTER"
+   "solution": "ASTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This certainly makes one",
+       "at": 0,
+       "note": "something that makes another is formed from the same material, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stare",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sight is so astonishing that people cannot look away.",
+     "walkthrough": "'This' stands for the answer, a daisy-like flower: its letters make 'stare'. No clue word says that it is a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1061,34 @@
     "text": "Schools in the French language",
     "enumeration": "6"
    },
-   "solution": "LYCEES"
+   "solution": "LYCEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schools in the French language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Schools in the French language",
+       "at": 0,
+       "note": "the word wanted is the French one for state secondary schools"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some colleges teach their pupils to speak French.",
+     "walkthrough": "The clue seems to be about places that teach French; it wants the French word for such places.",
+     "definitionFit": "These are state secondary schools in France, and the word is French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "language"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1102,35 @@
     "text": "Evidently one doesn't' take them in march time",
     "enumeration": "7"
    },
-   "solution": "STROLLS"
+   "solution": "STROLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently one doesn't' take them in march time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently one doesn't' take them in march time",
+       "at": 0,
+       "note": "march time is a brisk military beat, and the things taken are leisurely walks, which nobody does at that pace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is clearly not to be taken during a spring month.",
+     "walkthrough": "'March time' hints at the month, but it is the beat soldiers step to; what is taken at another pace is a walk.",
+     "definitionFit": "They are leisurely walks, so by nature they are not taken at a soldier's brisk pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "march"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1144,35 @@
     "text": "His life is one series of ups and downs",
     "enumeration": "7"
    },
-   "solution": "LIFTBOY"
+   "solution": "LIFTBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His life is one series of ups and downs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His life is one series of ups and downs",
+       "at": 0,
+       "note": "the ups and downs are real journeys between the floors of a building, made all day by a young attendant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man suffers constant swings between good and bad fortune.",
+     "walkthrough": "'Ups and downs' suggests changing luck; here they are literal trips between floors. A lift is what Americans call an elevator.",
+     "definitionFit": "The young attendant who works an elevator spends his day travelling up and down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downs"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1192,35 @@
      }
     ]
    },
-   "solution": "DESERTEDVILLAGE"
+   "solution": "DESERTEDVILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet without the cast, but not by Shakespeare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet without the cast, but not by Shakespeare",
+       "at": 0,
+       "note": "a hamlet is a small settlement, and one without its cast has lost its people; the work is a poem by Oliver Goldsmith"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another playwright's version of the tragedy is staged with no actors.",
+     "walkthrough": "'Hamlet' looks like the play; it is a small settlement whose people have gone, the subject of a 1770 poem by Oliver Goldsmith.",
+     "definitionFit": "Goldsmith's poem of 1770 mourns a small rural settlement whose inhabitants have all left."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hamlet"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1234,33 @@
     "text": "\"The imaginary — is so sweet that it enchants my sense\" (Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "RELISH"
+   "solution": "RELISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The imaginary — is so sweet that it enchants my sense\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The imaginary — is so sweet that it enchants my sense\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation with one word missing, a word for keen enjoyment or taste; Troilus speaks the line in Troilus and Cressida"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover is enraptured by a pleasure he has only imagined.",
+     "walkthrough": "This is a plain quotation to complete: Troilus, waiting to meet Cressida, says the line in Shakespeare's Troilus and Cressida.",
+     "definitionFit": "The missing noun is a keen enjoyment or taste, which suits 'sweet' and Troilus's eager anticipation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1274,33 @@
     "text": "Causes of coast erosion",
     "enumeration": "8"
    },
-   "solution": "BREAKERS"
+   "solution": "BREAKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Causes of coast erosion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Causes of coast erosion",
+       "at": 0,
+       "note": "what wears a shore away is heavy surf, waves that crash into foam against the land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geographer lists what wears away the shore.",
+     "walkthrough": "This is close to a plain definition: heavy waves are named here by the damage they do to the shore.",
+     "definitionFit": "They are heavy waves that crash on the shore and gradually wear it away."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
