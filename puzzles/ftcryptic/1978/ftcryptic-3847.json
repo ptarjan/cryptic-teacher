@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "DIVINE",
    "1-down": "DECADENT",
@@ -45,8 +45,18 @@
    "28-across": "ONCEOVER",
    "29-across": "MALLOW",
    "30-across": "EARTHNUT"
+  },
+  "looked": {
+   "25-across": {
+    "answer": "SLIGHT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,48 @@
     "text": "Eat about four or six, it's excellent",
     "enumeration": "6"
    },
-   "solution": "DIVINE"
+   "solution": "DIVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excellent",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eat",
+       "at": 0,
+       "gives": "DINE",
+       "note": "to eat a meal is to dine"
+      },
+      {
+       "words": "four or six",
+       "at": 10,
+       "gives": "IV",
+       "note": "in Roman numerals four is IV and six is VI, and either one fits here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a meal at some uncertain early hour, because the food is superb.",
+     "walkthrough": "'About four or six' sounds like a rough time for a meal. The 'or' is honest: either Roman numeral, IV or VI, gives the same result.",
+     "definitionFit": "Both are words of high praise, as in a heavenly meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +125,41 @@
     "text": "Backward although having ten years with book",
     "enumeration": "8"
    },
-   "solution": "DECADENT"
+   "solution": "DECADENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Backward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ten years",
+       "at": 25,
+       "gives": "DECADE",
+       "note": "ten years make a decade"
+      },
+      {
+       "words": "book",
+       "at": 40,
+       "gives": "NT",
+       "note": "NT is the abbreviation for New Testament, a part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is a slow learner despite owning a book for a whole decade.",
+     "walkthrough": "'Backward' looks like a signal to turn letters round, but it is the definition. The 'book' is part of the Bible.",
+     "definitionFit": "A society in moral or cultural decline is going backwards rather than advancing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backward"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +173,45 @@
     "text": "Vehicle I discarded disappeared",
     "enumeration": "8"
    },
-   "solution": "VANISHED"
+   "solution": "VANISHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disappeared",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vehicle",
+       "at": 0,
+       "gives": "VAN",
+       "note": "a van is a vehicle for carrying goods"
+      },
+      {
+       "words": "I",
+       "at": 8
+      },
+      {
+       "words": "discarded",
+       "at": 10,
+       "gives": "SHED",
+       "note": "shed means cast off, as a snake's skin is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old car somebody dumped is no longer there.",
+     "walkthrough": "'Discarded' looks like an order to throw letters away, but nothing is lost: it is a plain synonym.",
+     "definitionFit": "Something that passed suddenly out of sight has gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discarded"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +225,58 @@
     "text": "Ran up on line that's thin",
     "enumeration": "6"
    },
-   "solution": "NARROW"
+   "solution": "NARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thin",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, a piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "line",
+       "at": 10,
+       "gives": "ROW",
+       "note": "a row is a line of things or people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hurried along a slender stripe.",
+     "walkthrough": "'Ran up' reads as one action; because the answer is written downwards, 'up' is a direction of reading.",
+     "definitionFit": "Each describes something of little width."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 4,
@@ -113,8 +287,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "Morbidly rager always to fish outside",
+    "text": "Morbidly eager always to fish outside",
     "enumeration": "8"
+   },
+   "solution": "FEVERISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morbidly eager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 30,
+       "note": "outside says that one piece stands on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 25,
+       "gives": "FISH",
+       "note": "the word is used as it stands"
+      },
+      {
+       "words": "always",
+       "at": 15,
+       "gives": "EVER",
+       "note": "ever means at all times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has an unhealthy craving to go angling in the open air.",
+     "walkthrough": "'To fish outside' reads as angling outdoors, but 'outside' only says where the letters of 'fish' go.",
+     "definitionFit": "Someone in a restless, overheated state of excitement is unhealthily keen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -128,6 +344,48 @@
    "clue": {
     "text": "Deserve receiver connected to pole",
     "enumeration": "4"
+   },
+   "solution": "EARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deserve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected to",
+       "at": 17,
+       "note": "connected to says that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "receiver",
+       "at": 8,
+       "gives": "EAR",
+       "note": "an ear receives sound"
+      },
+      {
+       "words": "pole",
+       "at": 30,
+       "gives": "N",
+       "note": "N is the abbreviation for north, as in the North Pole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A telephone handset fixed to a post is what you ought to have.",
+     "walkthrough": "The surface suggests telephone equipment, but the 'receiver' is part of the body and the 'pole' is at the top of the globe.",
+     "definitionFit": "To merit a reward through work or conduct is to be worthy of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receiver"
+    }
    }
   },
   {
@@ -142,7 +400,49 @@
     "text": "Trapped in type of drum in the end",
     "enumeration": "8"
    },
-   "solution": "ENSNARED"
+   "solution": "ENSNARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trapped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "pick": 2,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 27,
+       "gives": "END",
+       "note": "the word 'end' is used as it stands"
+      },
+      {
+       "words": "type of drum",
+       "at": 11,
+       "gives": "SNARE",
+       "note": "a snare is a drum with wires stretched across its lower skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody finishes up stuck inside a percussion instrument.",
+     "walkthrough": "'In the end' reads as 'finally', but it says where the drum goes.",
+     "definitionFit": "Someone caught as if in a noose or net cannot escape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,6 +461,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ICECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen on mountain top",
+      "at": 16,
+      "note": "this describes the answer as a thing to be seen there, though the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "in a down clue, a piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diamonds",
+       "at": 0,
+       "gives": "ICE",
+       "note": "ice is slang for diamonds"
+      },
+      {
+       "words": "hat",
+       "at": 12,
+       "gives": "CAP",
+       "note": "a cap is a kind of hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's jewelled headgear is spotted at the summit.",
+     "walkthrough": "'Diamonds' often gives D, from the card suit; here it is the jewels, under their slang name.",
+     "definitionFit": "A permanent covering of frozen snow can be seen on a high summit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diamonds"
+    }
    }
   },
   {
@@ -175,7 +518,30 @@
     "text": "Obstruct with a large basket",
     "enumeration": "6"
    },
-   "solution": "HAMPER"
+   "solution": "HAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstruct",
+      "at": 0,
+      "meaning": "to hinder someone's movement or progress"
+     },
+     {
+      "text": "a large basket",
+      "at": 14,
+      "meaning": "a wicker container with a lid, used for picnics or laundry"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody blocks the way using a big wicker container.",
+     "walkthrough": "'With' makes the basket look like the means of blocking; it merely joins two definitions.",
+     "definitionFit": "The verb means to hinder; the noun is a big wicker container, as for a picnic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Obstruct"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +555,30 @@
     "text": "Bird or wine of the Islands",
     "enumeration": "6"
    },
-   "solution": "CANARY"
+   "solution": "CANARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a small yellow songster of the finch family, often kept in a cage"
+     },
+     {
+      "text": "wine of the Islands",
+      "at": 8,
+      "meaning": "a sweet white wine once shipped from a Spanish group in the Atlantic"
+     }
+    ],
+    "explanation": {
+     "surface": "A choice is offered between a bird and a drink from some islands.",
+     "walkthrough": "The capital on 'Islands' is the nudge: one particular Spanish group off north-west Africa gave its name to both the finch and the wine.",
+     "definitionFit": "The yellow finch and the old sweet wine, popular in Shakespeare's day, are both named after the same Atlantic archipelago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Islands"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +598,47 @@
      }
     ]
    },
-   "solution": "DRYSTEAM"
+   "solution": "DRYSTEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of heat but without liquid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thirsty",
+       "at": 38,
+       "gives": "DRY",
+       "note": "someone thirsty is dry, in need of a drink"
+      },
+      {
+       "words": "the south",
+       "at": 56,
+       "gives": "S",
+       "note": "S is the abbreviation for south or southern"
+      },
+      {
+       "words": "side",
+       "at": 46,
+       "gives": "TEAM",
+       "note": "a side in sport is a team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heater has no water to offer the parched people on the southern side.",
+     "walkthrough": "'From the south' can suggest reading upwards, but it only supplies the compass letter, which goes in front of the 'side'.",
+     "definitionFit": "Vapour heated until it holds no water droplets carries warmth without any moisture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +652,30 @@
     "text": "Well-known army officer",
     "enumeration": "7"
    },
-   "solution": "GENERAL"
+   "solution": "GENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-known",
+      "at": 0,
+      "meaning": "widespread among people, as common knowledge is"
+     },
+     {
+      "text": "army officer",
+      "at": 11,
+      "meaning": "a soldier of very high rank, above a colonel or brigadier"
+     }
+    ],
+    "explanation": {
+     "surface": "A soldier with a commission has become famous.",
+     "walkthrough": "The clue reads as one famous soldier; split it after the hyphenated word and each half defines the answer.",
+     "definitionFit": "The adjective means widespread, as in common knowledge; the noun is a senior military rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well-known"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +689,41 @@
     "text": "Find record finished",
     "enumeration": "8"
    },
-   "solution": "DISCOVER"
+   "solution": "DISCOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 5,
+       "gives": "DISC",
+       "note": "a gramophone record is a disc"
+      },
+      {
+       "words": "finished",
+       "at": 12,
+       "gives": "OVER",
+       "note": "something finished is over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to track down an album that has been completed.",
+     "walkthrough": "'Find record' looks like one instruction, but the instruction is the first word alone.",
+     "definitionFit": "To come upon something previously unknown is to find it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,10 +734,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cone with chap before time",
+    "text": "Cope with chap before time",
     "enumeration": "6"
    },
-   "solution": "MANAGE"
+   "solution": "MANAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cope with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "before puts one piece ahead of the next in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chap",
+       "at": 10,
+       "gives": "MAN",
+       "note": "chap is an informal word for a man"
+      },
+      {
+       "words": "time",
+       "at": 22,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has to put up with a fellow ahead of schedule.",
+     "walkthrough": "'With' belongs to 'Cope', not to 'chap'.",
+     "definitionFit": "Someone who can handle a difficult situation copes with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +792,48 @@
     "text": "The most tasteless beer in two ways",
     "enumeration": "7"
    },
-   "solution": "STALEST"
+   "solution": "STALEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most tasteless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two ways",
+       "at": 27,
+       "gives": "STST",
+       "note": "a way can be a street, ST for short, and there are two of them"
+      },
+      {
+       "words": "beer",
+       "at": 19,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker has a pair of reasons for calling this pint the blandest.",
+     "walkthrough": "'The most tasteless beer' reads as one phrase, but the beer is part of the wordplay. The 'ways' are streets.",
+     "definitionFit": "Food or drink that has lost its freshness has lost its flavour, here in the superlative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +847,41 @@
     "text": "Born and died in want",
     "enumeration": "4"
    },
-   "solution": "NEED"
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "want",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Born",
+       "at": 0,
+       "gives": "NEE",
+       "note": "née, French for born, introduces a woman's maiden name"
+      },
+      {
+       "words": "died",
+       "at": 9,
+       "gives": "D",
+       "note": "d. is the abbreviation for died, used with dates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole life is spent in poverty.",
+     "walkthrough": "'In want' reads as living in poverty; the last word alone is the definition.",
+     "definitionFit": "To be in want is to lack what is necessary, a state of poverty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Born"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,6 +894,46 @@
    "clue": {
     "text": "Feat female follows down?",
     "enumeration": "7"
+   },
+   "solution": "FEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "down",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 12,
+       "note": "follows says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feat",
+       "at": 0
+      },
+      {
+       "words": "female",
+       "at": 5,
+       "gives": "HER",
+       "note": "her is the pronoun for a female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman comes down after some daring exploit.",
+     "walkthrough": "'Down' looks like a direction for the woman to take; it is the soft stuff in pillows.",
+     "definitionFit": "Down is the soft plumage of a bird, so one piece of plumage stands for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -312,7 +954,54 @@
      }
     ]
    },
-   "solution": "POOHPOOH"
+   "solution": "POOHPOOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make light of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set up",
+       "at": 24,
+       "note": "in a down clue, set up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "two",
+         "at": 14,
+         "note": "two says that the same word is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rings",
+         "at": 18,
+         "gives": "HOOP",
+         "note": "a hoop is a ring"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shrugs off a pair of circles that have been erected.",
+     "walkthrough": "'Rings' so often gives O that two of them suggest OO; here each is a whole word.",
+     "definitionFit": "To dismiss an idea scornfully is to treat it as of no importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,6 +1014,48 @@
    "clue": {
     "text": "I'll thrash around for a sweet",
     "enumeration": "8"
+   },
+   "solution": "PASTILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sweet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 12,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thrash",
+       "at": 5,
+       "gives": "PASTE",
+       "note": "to paste someone is, informally, to beat or thrash them"
+      },
+      {
+       "words": "I'll",
+       "at": 0,
+       "gives": "ILL",
+       "note": "the letters are used as they stand, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will fling their limbs about until given some candy.",
+     "walkthrough": "'Thrash around' reads as one action, but the two words do separate jobs: a beating, and where it goes.",
+     "definitionFit": "It is a small flavoured lozenge, often of fruit gum, and a 'sweet' is the British word for candy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -339,7 +1070,48 @@
     "text": "Displayed notice inside that could be followed",
     "enumeration": "8"
    },
-   "solution": "SHADOWED"
+   "solution": "SHADOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "followed",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 17,
+       "note": "inside puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Displayed",
+       "at": 0,
+       "gives": "SHOWED",
+       "note": "displayed means showed"
+      },
+      {
+       "words": "notice",
+       "at": 10,
+       "gives": "AD",
+       "note": "an ad, short for advertisement, is a public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign put up indoors gave directions anyone could understand.",
+     "walkthrough": "'Followed' reads as 'understood' or 'obeyed', but it is what a detective did to a suspect.",
+     "definitionFit": "A detective who secretly tailed a suspect went after them wherever they went."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1125,39 @@
     "text": "To agree completely",
     "enumeration": "7"
    },
-   "solution": "TOTALLY"
+   "solution": "TOTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "completely",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "agree",
+       "at": 3,
+       "gives": "TALLY",
+       "note": "to tally is to agree or correspond, as two sets of figures do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are to be of exactly the same mind.",
+     "walkthrough": "'To agree' looks like one infinitive, but 'To' is used exactly as printed.",
+     "definitionFit": "Each means entirely, with nothing left out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agree"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1171,41 @@
     "text": "Money making accountant quiet",
     "enumeration": "4"
    },
-   "solution": "CASH"
+   "solution": "CASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "accountant",
+       "at": 13,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      },
+      {
+       "words": "quiet",
+       "at": 24,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Earning a fortune has made a bookkeeper go silent.",
+     "walkthrough": "'Money making' reads as a description of the accountant, but 'making' only joins the definition to the wordplay.",
+     "definitionFit": "Notes and coins are ready money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1219,41 @@
     "text": "Wood and material for smelting on land",
     "enumeration": "6"
    },
-   "solution": "ASHORE"
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on land",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wood",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is a tough pale wood"
+      },
+      {
+       "words": "material for smelting",
+       "at": 9,
+       "gives": "ORE",
+       "note": "ore is rock that is smelted to extract metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Timber and metal-bearing rock lie about on somebody's property.",
+     "walkthrough": "'On land' looks like the place where the materials are lying; it is where a sailor goes on leave.",
+     "definitionFit": "Sailors who have left their ship are on dry ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1267,48 @@
     "text": "Collier getting caught inside shredding machine",
     "enumeration": "6"
    },
-   "solution": "MINCER"
+   "solution": "MINCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shredding machine",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 23,
+       "note": "inside puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Collier",
+       "at": 0,
+       "gives": "MINER",
+       "note": "a collier is a coal miner"
+      },
+      {
+       "words": "caught",
+       "at": 16,
+       "gives": "C",
+       "note": "c is the cricket abbreviation for caught, used on scorecards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pit worker suffers a horrible industrial accident.",
+     "walkthrough": "'Caught' describes the poor worker's plight on the surface; in cricket it is a way of being out, shortened to one letter.",
+     "definitionFit": "A kitchen or butcher's device cuts meat into tiny shreds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 24,
@@ -409,7 +1322,41 @@
     "text": "Comfort the sun expert",
     "enumeration": "6"
    },
-   "solution": "SOLACE"
+   "solution": "SOLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 8,
+       "gives": "SOL",
+       "note": "Sol is the sun, from its Latin name"
+      },
+      {
+       "words": "expert",
+       "at": 16,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody offers consolation to an astronomer.",
+     "walkthrough": "'The sun expert' looks like one person, an astronomer; cut it into the sun and the expert.",
+     "definitionFit": "Each means consolation in time of grief or trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expert"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,7 +1370,30 @@
     "text": "Trifling insult",
     "enumeration": "6"
    },
-   "solution": "SLIGHT"
+   "solution": "SLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifling",
+      "at": 0,
+      "meaning": "small and unimportant, an adjective here"
+     },
+     {
+      "text": "insult",
+      "at": 9,
+      "meaning": "a snub or show of disrespect, a noun or a verb"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has made a rude remark that is hardly worth noticing.",
+     "walkthrough": "The two words read as one phrase, a petty snub; cut between them and each defines the answer alone.",
+     "definitionFit": "As an adjective it means minor; as a noun or verb it means a snub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trifling"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,7 +1407,41 @@
     "text": "Mixed when categorised",
     "enumeration": "8"
    },
-   "solution": "ASSORTED"
+   "solution": "ASSORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 6,
+       "gives": "AS",
+       "note": "as can mean when: 'as I arrived, it rained'"
+      },
+      {
+       "words": "categorised",
+       "at": 11,
+       "gives": "SORTED",
+       "note": "things put into categories have been sorted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things got muddled while they were being put into classes.",
+     "walkthrough": "'Mixed' looks like an anagram signal, but it is the definition, with the opposite sense to 'categorised'.",
+     "definitionFit": "A box of different biscuits together holds a variety of kinds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mixed"
+    }
+   }
   },
   {
    "number": 27,
@@ -451,7 +1455,39 @@
     "text": "List of dishes included in some nutriments",
     "enumeration": "4"
    },
-   "solution": "MENU"
+   "solution": "MENU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "List of dishes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 15,
+       "note": "included in says the letters are found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some nutriments",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain nourishing foods come with a catalogue of meals.",
+     "definitionFit": "A restaurant gives its diners a card showing what they can order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "included"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1507,57 @@
      }
     ]
    },
-   "solution": "ONCEOVER"
+   "solution": "ONCEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quick look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 13
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in puts one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cover",
+         "at": 28,
+         "gives": "COVER",
+         "note": "the word is used as it stands"
+        },
+        {
+         "words": "Oriental",
+         "at": 16,
+         "gives": "E",
+         "note": "Oriental means eastern, and E is the abbreviation for east"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a glance at an Asian person in hiding.",
+     "walkthrough": "'Oriental' is only a point of the compass here, and 'on' is used exactly as printed.",
+     "definitionFit": "A rapid appraising glance is given to someone or something in a single sweep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oriental"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,7 +1571,46 @@
     "text": "Mow round every plant",
     "enumeration": "6"
    },
-   "solution": "MALLOW"
+   "solution": "MALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 4,
+       "note": "round says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mow",
+       "at": 0
+      },
+      {
+       "words": "every",
+       "at": 10,
+       "gives": "ALL",
+       "note": "every one of them is all of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is told to cut the grass carefully beside each growing thing.",
+     "walkthrough": "'Every plant' looks like one phrase; the two words do separate jobs.",
+     "definitionFit": "It is a wild flower with pink or purple blooms, related to the hollyhock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 30,
@@ -505,7 +1630,51 @@
      }
     ]
    },
-   "solution": "EARTHNUT"
+   "solution": "EARTHNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 15,
+         "note": "something broken is in pieces, so these letters need putting together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heart",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "crank",
+       "at": 22,
+       "gives": "NUT",
+       "note": "a crank is an eccentric person, informally a nut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric disappointed in love is being offered something to eat.",
+     "walkthrough": "'Heart-broken' reads as a lover's misery; split it at the hyphen. The 'crank' is an eccentric, not a handle.",
+     "definitionFit": "It is an edible tuber or pod that grows underground, such as the peanut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crank"
+    }
+   }
   },
   {
    "number": 31,
@@ -518,6 +1687,41 @@
    "clue": {
     "text": "Rely on some French to be undecided",
     "enumeration": "6"
+   },
+   "solution": "DEPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some French",
+       "at": 8,
+       "gives": "DE",
+       "note": "de can translate 'some' in French"
+      },
+      {
+       "words": "to be undecided",
+       "at": 20,
+       "gives": "PEND",
+       "note": "to pend is to await a decision, as in a case still pending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can count on certain people from France not to make up their minds.",
+     "walkthrough": "'Some French' looks like a group of people, but it asks for the French word for 'some'.",
+     "definitionFit": "Each is followed by 'on' and means to trust in or count on somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   }
  ]
