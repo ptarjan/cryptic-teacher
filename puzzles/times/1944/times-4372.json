@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,11 +213,31 @@
     "enumeration": "8"
    },
    "solution": "ELEVATED",
-   "annotationWithheld": {
-    "why": "Leave Ted exalted (8): 'Leave Ted' is an anagram of the answer and 'exalted' defines it, but no word is left to signal the anagram; 'exalted' would have to be definition and indicator at once.",
-    "clue": "Leave Ted exalted",
-    "answer": "ELEVATED",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exalted",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Leave Ted",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go away and let Ted enjoy his high spirits.",
+     "definitionFit": "Someone exalted has been raised to a high position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
    }
   },
   {

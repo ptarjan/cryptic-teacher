@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -189,8 +190,9 @@
    },
    "solution": "HOTTENTOT",
    "annotationWithheld": {
-    "why": "'With a warm half-score the end goes either way': HOT (warm) + TEN (half-score) + TOT, but no clue word gives TOT ('the end goes either way' only says it is a palindrome), 'With a' is unused and nothing defines HOTTENTOT.",
-    "clue": "With a warm half-score the end goes either way"
+    "why": "'With a warm half-score the end goes either way': 'warm' gives HOT and 'half-score' gives TEN, but no clue word gives the last three letters TOT ('the end goes either way' only remarks that they read the same backwards), and 'With a' has no job.",
+    "clue": "With a warm half-score the end goes either way",
+    "answer": "HOTTENTOT"
    }
   },
   {
@@ -271,10 +273,34 @@
     "enumeration": "9"
    },
    "solution": "TONSORIAL",
-   "annotationWithheld": {
-    "why": "'Art practised on heads,--or on tails': TONSORIAL is an anagram of OR ON TAILS with 'Art practised on heads' the definition, but the clue prints no anagram indicator.",
-    "clue": "Art practised on heads,--or on tails",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Art practised on heads",
+      "at": 0,
+      "note": "a loose definition: it names the craft itself, where the answer is the adjective that goes with that craft"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "or on tails",
+       "at": 25,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coin is tossed, and a skill is tried on whichever side lands up.",
+     "walkthrough": "Heads and tails suggest a tossed coin, but these heads have hair on them.",
+     "definitionFit": "The word describes the work of a barber, who cuts hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heads"
+    }
    }
   },
   {
@@ -499,10 +525,31 @@
     "enumeration": "5"
    },
    "solution": "LARGE",
-   "annotationWithheld": {
-    "why": "'A big lager': LARGE is an anagram of LAGER with 'big' the definition, but the clue prints no anagram indicator.",
-    "clue": "A big lager",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "lager",
+       "at": 6,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker orders a generous glass of beer.",
+     "definitionFit": "Both words describe something of great size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lager"
+    }
    }
   },
   {
