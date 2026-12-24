@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 12 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
   "printed": {
    "1-across": "PORTRAIT",
    "1-down": "PANTRY",
@@ -32,8 +32,48 @@
    "22-across": "PATOIS",
    "24-across": "AMUSED",
    "25-across": "AGITATOR"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "TRULYRURAL",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "MANIFEST",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "BOSTON",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "BERTHA",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "STARED",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "TONITE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STANDARD",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,7 +87,52 @@
     "text": "Left the artist with it to make a picture",
     "enumeration": "8"
    },
-   "solution": "PORTRAIT"
+   "solution": "PORTRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a picture",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 16,
+       "note": "with sets one piece alongside another, so the parts simply sit next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a ship, facing forward"
+      },
+      {
+       "words": "the artist",
+       "at": 5,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "it",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody abandoned a painter with some object, leaving them to create a painting from it.",
+     "walkthrough": "'Left' reads as the verb 'abandoned', but it is the direction, as sailors say it.",
+     "definitionFit": "A likeness of a person, painted or photographed, is one kind of picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 1,
@@ -61,7 +146,42 @@
     "text": "Face an attempt for storing food",
     "enumeration": "6"
    },
-   "solution": "PANTRY"
+   "solution": "PANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for storing food",
+      "at": 16,
+      "note": "the phrase gives the purpose of the place, not its name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Face",
+       "at": 0,
+       "gives": "PAN",
+       "note": "pan is slang for the face, as in deadpan"
+      },
+      {
+       "words": "an attempt",
+       "at": 5,
+       "gives": "TRY",
+       "note": "a try is a go at doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody must confront a bid to stockpile groceries.",
+     "walkthrough": "'Face' looks like a verb, 'confront', but it is the noun.",
+     "definitionFit": "It is a small room or cupboard whose purpose is to keep provisions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Face"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +195,31 @@
     "text": "What spit can do but polish can't turn round",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What spit can do but polish can't",
+      "at": 0,
+      "meaning": "a roasting spit goes round and round over the fire, which no polish does"
+     },
+     {
+      "text": "turn round",
+      "at": 34,
+      "meaning": "to spin about an axis"
+     }
+    ],
+    "explanation": {
+     "surface": "Saliva is better than shoe polish at making something turn.",
+     "walkthrough": "'Spit and polish' is a phrase for thorough cleaning, from the army; this spit is the rod that holds roasting meat.",
+     "definitionFit": "A roasting spit does this over a fire, and the word means to go round on an axis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spit"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +233,33 @@
     "text": "A thank-you letter for hospitality",
     "enumeration": "6"
    },
-   "solution": "ROOFER"
+   "solution": "ROOFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thank-you letter for hospitality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thank-you letter for hospitality",
+       "at": 0,
+       "note": "old British slang for the note a guest writes after a stay, thanking the host for shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite guest writes to the hosts after a pleasant stay.",
+     "walkthrough": "The slang is old and British: the guest gives thanks for having had a roof overhead.",
+     "definitionFit": "This is dated British slang for a guest's written thanks after staying at someone's house."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +273,39 @@
     "text": "Later Miami might become unimportant",
     "enumeration": "10"
    },
-   "solution": "IMMATERIAL"
+   "solution": "IMMATERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unimportant",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might become",
+       "at": 12,
+       "note": "might become signals a change into something else, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Later Miami",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In years to come, the Florida city could cease to matter.",
+     "definitionFit": "Both describe something that has no bearing on the matter in hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Later"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,6 +324,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WITHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Modern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets with",
+       "at": 14,
+       "note": "meets with brings two things into contact, so the pieces touch end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "humour",
+       "at": 7,
+       "gives": "WIT",
+       "note": "wit is cleverness that amuses"
+      },
+      {
+       "words": "success",
+       "at": 25,
+       "gives": "HIT",
+       "note": "a hit is a show or song that does well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Today's style of comedy is going down well with audiences.",
+     "walkthrough": "'Modern humour' reads as one phrase; cut it after the first word, which is the definition.",
+     "definitionFit": "Someone up to date with current fashion was, in sixties slang, described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Modern"
+    }
    }
   },
   {
@@ -136,7 +380,33 @@
     "text": "\"And stubbornness as iniquity and -\" (O.T.)",
     "enumeration": "8"
    },
-   "solution": "IDOLATRY"
+   "solution": "IDOLATRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And stubbornness as iniquity and",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And stubbornness as iniquity and",
+       "at": 1,
+       "note": "a line from the Old Testament, 1 Samuel 15:23, broken off before its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern line of scripture condemns obstinacy as a sin.",
+     "walkthrough": "This is a quotation to complete: Samuel is rebuking King Saul in the King James Bible. 'O.T.' stands for Old Testament.",
+     "definitionFit": "The missing word in Samuel's rebuke to Saul is the worship of false gods."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -149,6 +419,53 @@
    "clue": {
     "text": "Surprise prohibition on time for West Indian dance",
     "enumeration": "8"
+   },
+   "solution": "HABANERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West Indian dance",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on joins one piece to the next, so they run together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surprise",
+       "at": 0,
+       "gives": "HA",
+       "note": "ha is an exclamation of surprise"
+      },
+      {
+       "words": "prohibition",
+       "at": 9,
+       "gives": "BAN",
+       "note": "a ban is an official order forbidding something"
+      },
+      {
+       "words": "time",
+       "at": 24,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Without warning, the authorities limit how long a Caribbean dance may last.",
+     "definitionFit": "It is a slow Cuban dance named after Havana, and Cuba is in the West Indies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Surprise"
+    }
    }
   },
   {
@@ -168,6 +485,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNPALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it will make you change colour",
+      "at": 26,
+      "note": "the clue describes the effect, where the answer names the change itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Switch",
+       "at": 0,
+       "gives": "TURN",
+       "note": "to switch something on or off is to turn it"
+      },
+      {
+       "words": "quietly",
+       "at": 7,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "drink",
+       "at": 18,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Move discreetly to alcohol and your complexion will suffer.",
+     "definitionFit": "Losing the blood from one's face, through fear or illness, is a change of colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -191,6 +549,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTFORME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hardly my cup of tea",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Memo",
+       "at": 0,
+       "gives": "NOTE",
+       "note": "a memo is a short written note"
+      },
+      {
+       "words": "protocol",
+       "at": 11,
+       "gives": "FORM",
+       "note": "protocol is the correct form, the accepted way of doing things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office memorandum on correct procedure fails to appeal to its reader.",
+     "walkthrough": "'About' looks like 'concerning', the natural word after 'Memo'; here it describes position.",
+     "definitionFit": "Both are ways of saying that something does not suit the speaker's taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -204,6 +604,48 @@
    "clue": {
     "text": "South African takes doctor inside a war machine",
     "enumeration": "6"
+   },
+   "solution": "BOMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a war machine",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 14,
+       "pick": 1,
+       "note": "takes signals that one piece receives another and holds it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South African",
+       "at": 0,
+       "gives": "BOER",
+       "note": "a Boer is a South African of Dutch descent"
+      },
+      {
+       "words": "doctor",
+       "at": 20,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Cape Town smuggles a medic into a tank.",
+     "definitionFit": "It is an aircraft built to drop explosives on an enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -218,7 +660,40 @@
     "text": "Places of refuge concerned with free entertainments",
     "enumeration": "8"
    },
-   "solution": "RETREATS"
+   "solution": "RETREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places of refuge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerned with",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "free entertainments",
+       "at": 32,
+       "gives": "TREATS",
+       "note": "treats are outings or pleasures that someone else pays for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shelters are laying on shows that cost their residents nothing.",
+     "definitionFit": "They are quiet, safe spots to which people withdraw from the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concerned"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +707,41 @@
     "text": "Forty winks — a certainty with a domestic pet",
     "enumeration": "6"
    },
-   "solution": "CATNAP"
+   "solution": "CATNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forty winks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a domestic pet",
+       "at": 31,
+       "gives": "CAT",
+       "note": "a cat is an animal commonly kept in the home"
+      },
+      {
+       "words": "a certainty",
+       "at": 14,
+       "gives": "NAP",
+       "note": "a nap is a racing tipster's best bet of the day, the horse thought sure to win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who keeps an animal at home is sure to doze off with it.",
+     "walkthrough": "'A certainty' comes from British horse racing, where a tipster marks the day's surest bet as the nap.",
+     "definitionFit": "Forty winks is an idiom for a short, light sleep, usually taken in the daytime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certainty"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,6 +764,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FLYBYNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absconder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "takes shows one piece picking up the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cab",
+       "at": 16,
+       "gives": "FLY",
+       "note": "a fly was a light one-horse carriage for hire"
+      },
+      {
+       "words": "after dark",
+       "at": 22,
+       "gives": "BYNIGHT",
+       "note": "a phrase for the hours when the sun is down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runaway escapes by taxi once the sun has set.",
+     "walkthrough": "The cab is a Victorian one: a horse-drawn carriage that could be hired.",
+     "definitionFit": "It is a person who slips away in secret, typically to escape debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cab"
+    }
    }
   },
   {
@@ -274,6 +825,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRULYRURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verbal test for one who drinks and drives",
+      "at": 0,
+      "meaning": "a tongue-twisting phrase that a suspected drunk was asked to say clearly, before breath tests"
+     },
+     {
+      "text": "really in the country",
+      "at": 42,
+      "meaning": "genuinely belonging to the countryside, not the town"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver suspected of drinking is questioned by the police, far from any town.",
+     "walkthrough": "The phrase is hard to say when drunk, all those Rs and Ls, so it was a traditional test of sobriety.",
+     "definitionFit": "It was a traditional tongue-twister for testing sobriety, and taken literally it describes somewhere genuinely rustic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -294,7 +870,41 @@
      }
     ]
    },
-   "solution": "EGGPLANT"
+   "solution": "EGGPLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aubergine",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Urge",
+       "at": 0,
+       "gives": "EGG",
+       "note": "to egg someone on is to urge them"
+      },
+      {
+       "words": "to sow",
+       "at": 5,
+       "gives": "PLANT",
+       "note": "to sow seed is to put it in the ground to grow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener longs to grow a purple vegetable.",
+     "walkthrough": "'Urge' reads as a noun, a longing, but it is a verb here. Aubergine is the British name for the vegetable.",
+     "definitionFit": "Aubergine is the British word for the purple vegetable that Americans call by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Urge"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +924,31 @@
      }
     ]
    },
-   "solution": "LEFTTURN"
+   "solution": "LEFTTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word of command",
+      "at": 0,
+      "meaning": "a drill order shouted at soldiers on parade"
+     },
+     {
+      "text": "change from conservatism",
+      "at": 19,
+      "meaning": "a political move towards socialism"
+     }
+    ],
+    "explanation": {
+     "surface": "An order goes out that people should abandon their traditional politics.",
+     "walkthrough": "The command is a sergeant's on the parade ground; the same words describe a shift in politics.",
+     "definitionFit": "On parade it is a drill order; in politics it is a swing away from the right."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "command"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,6 +961,28 @@
    "clue": {
     "text": "A passenger list — that is obvious",
     "enumeration": "8"
+   },
+   "solution": "MANIFEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A passenger list",
+      "at": 0,
+      "meaning": "the document naming everyone aboard a ship or aircraft"
+     },
+     {
+      "text": "obvious",
+      "at": 27,
+      "meaning": "plain to see or understand"
+     }
+    ],
+    "explanation": {
+     "surface": "Anyone could see that the paper is a register of travellers.",
+     "definitionFit": "As a noun it is a ship's record of travellers or cargo; as an adjective it means plain to see."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -347,7 +1003,40 @@
      }
     ]
    },
-   "solution": "GRETAGARBO"
+   "solution": "GRETAGARBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A solitary star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 20,
+       "note": "could make says that the material can be formed into something else, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bogart rage",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reclusive film star had the power to infuriate Humphrey Bogart.",
+     "walkthrough": "The definition alludes to the actress's famous line 'I want to be alone' and to her long, reclusive retirement.",
+     "definitionFit": "This Swedish-born film actress was celebrated for wanting to be alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,6 +1049,35 @@
    "clue": {
     "text": "The place for a tea-party",
     "enumeration": "6"
+   },
+   "solution": "BOSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place for a tea-party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The place for a tea-party",
+       "at": 0,
+       "note": "the party is the protest of 1773, when American colonists threw tea into a harbour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is choosing a nice spot for tea and cakes with friends.",
+     "walkthrough": "The tea-party is no polite afternoon affair but the 1773 protest against British taxes, when chests of tea went into the harbour.",
+     "definitionFit": "This American city was the scene of the 1773 protest in which tea was dumped in the harbour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tea-party"
+    }
    }
   },
   {
@@ -373,6 +1091,35 @@
    "clue": {
     "text": "A big girl who was fired",
     "enumeration": "6"
+   },
+   "solution": "BERTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A big girl who was fired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A big girl who was fired",
+       "at": 0,
+       "note": "fired as artillery is fired: the girl's name was given to a huge German gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large young woman lost her job.",
+     "walkthrough": "'Fired' suggests the sack, but it is meant literally: 'Big' plus this name was a huge German gun of the First World War.",
+     "definitionFit": "'Big' followed by this woman's name was the nickname of a German heavy howitzer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
    }
   },
   {
@@ -386,6 +1133,33 @@
    "clue": {
     "text": "\"When with eagle eyes he at the Pacific\" (Keats)",
     "enumeration": "6"
+   },
+   "solution": "STARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When with eagle eyes he at the Pacific",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When with eagle eyes he at the Pacific",
+       "at": 1,
+       "note": "a line from the Keats sonnet on Chapman's Homer, with the verb after 'he' left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with very sharp sight is standing before the great ocean.",
+     "walkthrough": "This is a quotation to complete, from Keats's 'On First Looking into Chapman's Homer'; 'he' is stout Cortez.",
+     "definitionFit": "The missing verb says that Cortez gazed fixedly at the ocean."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,7 +1174,12 @@
     "text": "Dialect started by an Irishman",
     "enumeration": "6"
    },
-   "solution": "PATOIS"
+   "solution": "PATOIS",
+   "annotationWithheld": {
+    "why": "Dialect started by an Irishman (6): 'an Irishman' gives PAT and 'started by' puts it first, but no clue word supplies the remaining letters OIS, so the wordplay is incomplete as held.",
+    "clue": "Dialect started by an Irishman",
+    "answer": "PATOIS"
+   }
   },
   {
    "number": 23,
@@ -413,6 +1192,38 @@
    "clue": {
     "text": "Rude in the strait",
     "enumeration": "8"
+   },
+   "solution": "INSOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "words": "the strait",
+       "at": 8,
+       "gives": "SOLENT",
+       "note": "the Solent is the strait between the Isle of Wight and the mainland of southern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is behaving offensively while out on a narrow stretch of sea.",
+     "definitionFit": "Both describe someone who speaks or behaves with a cheeky lack of respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strait"
+    }
    }
   },
   {
@@ -427,7 +1238,42 @@
     "text": "Medusa might be, but Victoria was not",
     "enumeration": "6"
    },
-   "solution": "AMUSED"
+   "solution": "AMUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victoria was not",
+      "at": 21,
+      "note": "this points to the queen's famous remark by saying what she denied being"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 7,
+       "note": "might be suggests a possible other form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medusa",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The snake-haired Gorgon may have been something that the British queen never was.",
+     "walkthrough": "Queen Victoria is said to have remarked 'We are not amused', and the clue relies on your knowing it.",
+     "definitionFit": "Queen Victoria's supposed reply to an improper story was that she did not find it funny."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Medusa"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1287,31 @@
     "text": "A good mixer but a troublemaker",
     "enumeration": "8"
    },
-   "solution": "AGITATOR"
+   "solution": "AGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good mixer",
+      "at": 0,
+      "meaning": "a device that stirs a liquid, such as the moving part in a washing machine"
+     },
+     {
+      "text": "a troublemaker",
+      "at": 17,
+      "meaning": "someone who stirs up unrest, for instance among workers"
+     }
+    ],
+    "explanation": {
+     "surface": "A sociable person who gets on with everybody nevertheless causes strife.",
+     "walkthrough": "'A good mixer' suggests someone at ease at parties; here it is a piece of machinery.",
+     "definitionFit": "One sense is a machine part that stirs, the other a person who stirs up discontent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mixer"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,6 +1324,30 @@
    "clue": {
     "text": "In America this evening can be explosive",
     "enumeration": "6"
+   },
+   "solution": "TONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In America this evening",
+      "at": 0,
+      "meaning": "an informal American spelling of the word for this evening"
+     },
+     {
+      "text": "explosive",
+      "at": 31,
+      "meaning": "a blasting material made from guncotton and a nitrate"
+     }
+    ],
+    "explanation": {
+     "surface": "Across the United States, the hours after sunset may turn violent.",
+     "walkthrough": "'Explosive' looks like an adjective about a tense evening, but it is a noun, the name of a blasting material.",
+     "definitionFit": "It is an informal American spelling of the word for this evening, and also a guncotton-based blasting material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "explosive"
+    }
    }
   },
   {
@@ -467,6 +1361,30 @@
    "clue": {
     "text": "Paper ensign",
     "enumeration": "8"
+   },
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper",
+      "at": 0,
+      "meaning": "a London evening newspaper, familiarly known by this one word"
+     },
+     {
+      "text": "ensign",
+      "at": 6,
+      "meaning": "a flag, especially one carried or flown as an emblem"
+     }
+    ],
+    "explanation": {
+     "surface": "It might be a flag cut out of paper, the sort stuck in a sandcastle.",
+     "walkthrough": "'Paper' looks like the material the flag is made of; it is a newspaper, London's Evening one.",
+     "definitionFit": "One is the short name of a London evening newspaper, the other a military or ceremonial flag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paper"
+    }
    }
   }
  ]
