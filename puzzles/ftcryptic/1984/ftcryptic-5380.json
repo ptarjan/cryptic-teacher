@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "BUFFET",
    "1-down": "BUTCHERS",
@@ -37,8 +37,43 @@
    "27-down": "ABUT",
    "28-across": "MADEIRA",
    "31-across": "STRESS"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "THEDANUBE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CORNLAWS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "EDITION",
+    "sure": 94,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "STILL",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SASH",
+    "sure": 93,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "STARFISH",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +87,30 @@
     "text": "Strike for which the catering staff is responsible",
     "enumeration": "6"
    },
-   "solution": "BUFFET"
+   "solution": "BUFFET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike",
+      "at": 0,
+      "meaning": "to hit or knock about, as strong winds do"
+     },
+     {
+      "text": "for which the catering staff is responsible",
+      "at": 7,
+      "meaning": "a self-service meal laid out by caterers"
+     }
+    ],
+    "explanation": {
+     "surface": "Canteen workers are being blamed for an industrial walkout.",
+     "walkthrough": "'Strike' and 'staff' suggest an industrial dispute, but the strike here is a blow. The two senses are pronounced differently.",
+     "definitionFit": "One sense is a blow, or to batter with blows; the other is a spread of food from which guests help themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,7 +124,41 @@
     "text": "Makes a mess of a Schubert variation",
     "enumeration": "8"
    },
-   "solution": "BUTCHERS"
+   "solution": "BUTCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a mess of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variation",
+       "at": 27,
+       "note": "a variation is an altered version, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Schubert",
+       "at": 18
+      }
+     ]
+    },
+    "spelling": "BUTCHER'S",
+    "explanation": {
+     "surface": "A pianist gives a poor performance of a piece by an Austrian composer.",
+     "walkthrough": "'Variation' looks like the musical form, a theme reworked, but here it reworks the composer's name.",
+     "definitionFit": "To do a job so badly that it is ruined is to botch it, or make a mess of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variation"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +172,42 @@
     "text": "Wrong poet? Don't believe it!'",
     "enumeration": "9"
    },
-   "solution": "FALSEHOOD"
+   "solution": "FALSEHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't believe it!",
+      "at": 12,
+      "note": "advice on how to treat a lie, standing for the lie itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wrong",
+       "at": 0,
+       "gives": "FALSE",
+       "note": "false means wrong or untrue"
+      },
+      {
+       "words": "poet",
+       "at": 6,
+       "gives": "HOOD",
+       "note": "Thomas Hood was a 19th-century English poet, who wrote 'I remember, I remember'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to accept that a verse has been credited to the incorrect writer.",
+     "walkthrough": "The definition is an exclamation, not a synonym: it tells you what to do with the answer.",
+     "definitionFit": "A lie is something that should not be believed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Wrong"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,6 +220,41 @@
    "clue": {
     "text": "Live up to a wicked description",
     "enumeration": "4"
+   },
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wicked description",
+      "at": 11,
+      "note": "an adjective that describes someone wicked"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down answer, up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Live",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person behaves as badly as their reputation suggests.",
+     "walkthrough": "'Live up to' is a set phrase in the surface, but 'up' has to be split off as an instruction.",
+     "definitionFit": "This adjective describes a person who is morally bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -107,7 +269,34 @@
     "text": "A thoughtful speculator",
     "enumeration": "8"
    },
-   "solution": "THEORIST"
+   "solution": "THEORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thoughtful speculator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thoughtful speculator",
+       "at": 0,
+       "note": "a speculator can be someone who forms ideas about how things work, not only someone who gambles with money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor gives careful consideration to a gamble on the markets.",
+     "walkthrough": "In a financial newspaper 'speculator' suggests the stock market. This one deals only in ideas.",
+     "definitionFit": "Someone who speculates by thought puts forward hypotheses and abstract explanations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speculator"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +310,39 @@
     "text": "This year is affected by emotional instability",
     "enumeration": "8"
    },
-   "solution": "HYSTERIA"
+   "solution": "HYSTERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emotional instability",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is affected by",
+       "at": 10,
+       "note": "something affected is changed, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This year",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The past twelve months have been marked by mood swings.",
+     "definitionFit": "Uncontrolled outbursts of feeling are a sign of being emotionally unstable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +360,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "OFHERCULES"
   },
   {
    "number": 7,
@@ -153,7 +375,39 @@
     "text": "Piece of land is on lease",
     "enumeration": "5"
    },
-   "solution": "ISLET"
+   "solution": "ISLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 14,
+       "gives": "IS"
+      },
+      {
+       "words": "lease",
+       "at": 20,
+       "gives": "LET",
+       "note": "let means rented out, on lease"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plot is being rented out.",
+     "walkthrough": "'Piece of land' suggests a field or building plot, but this one is surrounded by water.",
+     "definitionFit": "This is a very small area of land with water all round it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -166,6 +420,62 @@
    "clue": {
     "text": "This is dropped on a plant for a bird",
     "enumeration": "6"
+   },
+   "solution": "THRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on places one piece against the next; in a down answer the first sits on top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropped",
+         "at": 8,
+         "note": "to drop something is to let it go, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "This",
+         "at": 0
+        },
+        {
+         "words": "is",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "a plant",
+       "at": 19,
+       "gives": "RUSH",
+       "note": "a rush is a tall waterside plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody lets food fall on a shrub so that a bird can eat it.",
+     "walkthrough": "'This is dropped' reads as one statement, but 'is' has to be separated from it and treated as letters.",
+     "definitionFit": "This is a songbird with a speckled breast, common in British gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -180,7 +490,42 @@
     "text": "Does nothing to correct the slide",
     "enumeration": "5"
    },
-   "solution": "IDLES"
+   "solution": "IDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to correct",
+       "at": 13,
+       "note": "to correct something is to put it right, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the slide",
+       "at": 24,
+       "gives": "SLIDE",
+       "note": "the word slide supplies the letters as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fails to act as things get steadily worse.",
+     "walkthrough": "'Does nothing to correct' runs on naturally, but the definition stops after 'nothing'.",
+     "definitionFit": "A person who is lazy and passes time without working does nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +539,48 @@
     "text": "Agreed everything was bound to come out",
     "enumeration": "7"
    },
-   "solution": "TALLIED"
+   "solution": "TALLIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to come out",
+       "at": 28,
+       "note": "to come out is to end up on the outside, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was bound",
+       "at": 18,
+       "gives": "TIED",
+       "note": "tied means bound, as with rope"
+      },
+      {
+       "words": "everything",
+       "at": 7,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People accepted that the whole truth would inevitably emerge.",
+     "walkthrough": "'Bound to come out' reads as 'certain to be revealed'. Split it: 'bound' is about rope, and 'come out' is about position.",
+     "definitionFit": "Two accounts or sets of figures that matched, or corresponded, were in agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +594,30 @@
     "text": "Erudite man or youngster in form",
     "enumeration": "7"
    },
-   "solution": "SCHOLAR"
+   "solution": "SCHOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erudite man",
+      "at": 0,
+      "meaning": "a learned person, expert in an academic subject"
+     },
+     {
+      "text": "youngster in form",
+      "at": 15,
+      "meaning": "a pupil; a form is a class in a British school"
+     }
+    ],
+    "explanation": {
+     "surface": "He is either a learned fellow or a young player at the top of his game.",
+     "walkthrough": "'In form' suggests a sportsman playing well, but a form is also a class in a British school.",
+     "definitionFit": "The word covers both a learned academic and a child attending school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +631,31 @@
     "text": "Not the sole order dogs learn to obey",
     "enumeration": "4"
    },
-   "solution": "HEEL"
+   "solution": "HEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the sole",
+      "at": 0,
+      "meaning": "the other part of a shoe or of the underside of a foot"
+     },
+     {
+      "text": "order dogs learn to obey",
+      "at": 13,
+      "meaning": "the command that brings a pet to walk close behind its owner"
+     }
+    ],
+    "explanation": {
+     "surface": "Dogs are taught to follow more than one command.",
+     "walkthrough": "'Not the sole order' reads as 'not the only command'. Break it after 'sole', which belongs to a shoe.",
+     "definitionFit": "A shoe has this part as well as a sole, and a dog trainer uses the word as a command to walk close behind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sole"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +669,51 @@
     "text": "Abuses awkward seed-boxes",
     "enumeration": "10"
    },
-   "solution": "DESECRATES"
+   "solution": "DESECRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abuses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 7,
+         "note": "awkward suggests something clumsy and out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seed",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "boxes",
+       "at": 20,
+       "gives": "CRATES",
+       "note": "crates are large boxes used for transporting goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody shouts insults at some unwieldy gardening trays.",
+     "walkthrough": "'Seed-boxes' looks like one gardening item. The hyphen has to be ignored, because each half does a different job.",
+     "definitionFit": "To treat something sacred with violent disrespect is to abuse or profane it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seed-boxes"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,6 +726,43 @@
    "clue": {
     "text": "Two features of wild scenery portrayed in \"Wuthering Heights\"",
     "enumeration": "10"
+   },
+   "solution": "HEATHCLIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "portrayed in \"Wuthering Heights\"",
+      "at": 29,
+      "note": "this points to a character described in the novel"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two features of wild scenery",
+       "at": 0,
+       "gives": "HEATH",
+       "note": "a heath is a stretch of open uncultivated land"
+      },
+      {
+       "words": "Two features of wild scenery",
+       "at": 0,
+       "gives": "CLIFF",
+       "note": "a cliff is a steep rock face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Emily Brontë's novel describes parts of the rugged Yorkshire landscape.",
+     "walkthrough": "The novel is set on the moors, so you expect landscape. The two features join to name its brooding hero.",
+     "definitionFit": "He is the brooding central character of Emily Brontë's novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "features"
+    }
    }
   },
   {
@@ -263,7 +777,60 @@
     "text": "In a permanent position, but also returns in debt",
     "enumeration": "6"
    },
-   "solution": "ROOTED"
+   "solution": "ROOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a permanent position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "debt",
+       "at": 45,
+       "gives": "RED",
+       "note": "red stands for debt, as in 'in the red', from the ink once used for overdrawn accounts"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 34,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "also",
+         "at": 29,
+         "gives": "TOO",
+         "note": "too means also"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with a secure job nevertheless comes home owing money.",
+     "walkthrough": "'Permanent position' suggests a steady job, but it is about being unable to move.",
+     "definitionFit": "Something fixed firmly in place, like an established plant, is there permanently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +844,34 @@
     "text": "It's to be found in the estate agent's brochure",
     "enumeration": "7"
    },
-   "solution": "SITUATE"
+   "solution": "SITUATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's to be found in the estate agent's brochure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's to be found in the estate agent's brochure",
+       "at": 0,
+       "note": "the thing found there is not a house but a piece of the trade's jargon, an old-fashioned word saying where a property stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some property is advertised in a leaflet from a firm that sells houses.",
+     "walkthrough": "You look for a house or a room, but the clue wants a word from the text. An estate agent is what Americans call a realtor.",
+     "definitionFit": "British property advertisements traditionally used this formal adjective for 'located'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "It's"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,6 +890,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEDANUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blue Viennese flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blue Viennese flower",
+       "at": 0,
+       "note": "a flower can be something that flows, and Johann Strauss's waltz calls this one blue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blossom of a particular colour grows in the Austrian capital.",
+     "walkthrough": "A 'flower' that flows is a river. Strauss, who lived in Vienna, made its colour famous in a waltz.",
+     "definitionFit": "This river flows through Vienna, and a Strauss waltz calls it blue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -316,7 +939,35 @@
      }
     ]
    },
-   "solution": "CORNLAWS"
+   "solution": "CORNLAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legislation that went against the grain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Legislation that went against the grain",
+       "at": 0,
+       "note": "take grain literally, as wheat and other cereals, instead of as part of the idiom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament passed some measures that ran contrary to people's instincts.",
+     "walkthrough": "To 'go against the grain' is to be contrary to one's nature. Here the grain is a cereal crop.",
+     "definitionFit": "These British Acts, repealed in 1846, put duties on imported cereals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grain"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,6 +980,40 @@
    "clue": {
     "text": "Same ship, different 31 across",
     "enumeration": "8"
+   },
+   "solution": "EMPHASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "31 across",
+      "at": 21,
+      "note": "the answer at that number is a synonym, taken here as a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 11,
+       "note": "different suggests another version, so the letters are arranged in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Same ship",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is described as the same and yet not the same.",
+     "definitionFit": "The answer at 31 across can mean the extra weight laid on a word or point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -342,6 +1027,34 @@
    "clue": {
     "text": "One impression produced by journalists",
     "enumeration": "7"
+   },
+   "solution": "EDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One impression produced by journalists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One impression produced by journalists",
+       "at": 0,
+       "note": "an impression is also a printing, the batch of copies run off at one time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reporters leave people with a particular opinion of them.",
+     "walkthrough": "'Impression' suggests an effect on the mind, but here it is the printer's word for copies run off the press.",
+     "definitionFit": "Journalists produce a newspaper, and each printing or version of it goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impression"
+    }
    }
   },
   {
@@ -355,6 +1068,41 @@
    "clue": {
     "text": "Free to think again",
     "enumeration": "6"
+   },
+   "solution": "REDEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 14,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      },
+      {
+       "words": "think",
+       "at": 8,
+       "gives": "DEEM",
+       "note": "deem means to think or consider"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is at liberty to reconsider.",
+     "walkthrough": "'Free' looks like an adjective, 'at liberty', but it is a verb.",
+     "definitionFit": "To buy back a captive or a pledged item is to release it, so both words mean to liberate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
    }
   },
   {
@@ -368,6 +1116,48 @@
    "clue": {
     "text": "Mother hits out on August 1st",
     "enumeration": "6"
+   },
+   "solution": "LAMMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "August 1st",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 12,
+       "note": "out means on the outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hits",
+       "at": 7,
+       "gives": "LAMS",
+       "note": "lams is an informal word for hits or thrashes"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent loses her temper on a summer's day.",
+     "walkthrough": "'Hits out' looks like one phrase, but 'out' is about position.",
+     "definitionFit": "This old English harvest festival falls on the first day of August."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -381,6 +1171,29 @@
    "clue": {
     "text": "Yet wine may be so described",
     "enumeration": "5"
+   },
+   "solution": "STILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet",
+      "at": 0,
+      "meaning": "nevertheless, or up to this time"
+     },
+     {
+      "text": "wine may be so described",
+      "at": 4,
+      "meaning": "not sparkling, having no bubbles"
+     }
+    ],
+    "explanation": {
+     "surface": "In spite of everything, somebody could give that account of the wine.",
+     "definitionFit": "One sense is 'even now' or 'nevertheless'; the other is the wine trade's term for the opposite of sparkling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yet"
+    }
    }
   },
   {
@@ -401,7 +1214,40 @@
      }
     ]
    },
-   "solution": "ADVICENOTE"
+   "solution": "ADVICENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indication of a deal",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 14,
+       "note": "new suggests a fresh arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I've acted on",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I have responded to a fresh sign that an agreement is close.",
+     "walkthrough": "'New indication' looks like one phrase, but 'new' belongs with the words before it. The stray hyphen in the printed clue means nothing.",
+     "definitionFit": "This is a document sent to a customer confirming that goods in a transaction have been dispatched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1261,35 @@
     "text": "The leading spirit in Russia",
     "enumeration": "5"
    },
-   "solution": "VODKA"
+   "solution": "VODKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The leading spirit in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The leading spirit in Russia",
+       "at": 0,
+       "note": "a spirit can be a strong distilled drink, and leading can mean the most popular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One inspiring figure guides the Russian people.",
+     "walkthrough": "'Leading spirit' suggests a revolutionary or a statesman, but this spirit comes in a bottle.",
+     "definitionFit": "This is the most popular distilled drink among Russians."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,6 +1302,35 @@
    "clue": {
     "text": "Corporation band",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corporation band",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Corporation band",
+       "at": 0,
+       "note": "corporation is an old humorous word for a large belly, and the band is a strip of cloth worn round it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town council has its own group of musicians.",
+     "walkthrough": "It suggests a brass band run by a town council. A 'corporation' is also a paunch, and this band is made of cloth.",
+     "definitionFit": "This strip of material is worn round the waist, so it can encircle a paunch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Corporation"
+    }
    }
   },
   {
@@ -442,7 +1345,40 @@
     "text": "Come up against an objection",
     "enumeration": "4"
    },
-   "solution": "ABUT"
+   "solution": "ABUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come up against",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 16,
+       "gives": "A",
+       "note": "an is the indefinite article, which also has the form a"
+      },
+      {
+       "words": "objection",
+       "at": 19,
+       "gives": "BUT",
+       "note": "a but is an objection, as in 'no ifs or buts'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's plan meets with a protest.",
+     "walkthrough": "'Come up against' suggests meeting difficulty, but it is meant physically.",
+     "definitionFit": "To touch along an edge, or border on something, is to be right up against it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1392,48 @@
     "text": "Wine forced on republicans",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forced",
+       "at": 5,
+       "gives": "MADE",
+       "note": "made means forced, as in 'they made me do it'"
+      },
+      {
+       "words": "republicans",
+       "at": 15,
+       "gives": "IRA",
+       "note": "the IRA is the Irish Republican Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opponents of the monarchy are compelled to drink alcohol.",
+     "walkthrough": "'Forced on' reads as one phrase, 'imposed upon', but only 'forced' supplies letters.",
+     "definitionFit": "This is a fortified drink from the Portuguese Atlantic island of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forced"
+    }
+   }
   },
   {
    "number": 29,
@@ -476,10 +1453,39 @@
      }
     ]
    },
+   "solution": "LABOURS",
    "group": [
     "29-across",
     "6-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous classicalworks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous classicalworks",
+       "at": 0,
+       "note": "classical can mean from Greek and Roman legend, and works can be tasks that take hard toil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are celebrated pieces of music or literature from the great tradition.",
+     "walkthrough": "'Classical works' suggests symphonies or books. These are the twelve tasks set for a hero of Greek myth. The missing space is a slip in the printed clue.",
+     "definitionFit": "The hero's twelve tasks, such as killing the Nemean lion, are celebrated feats of toil in classical myth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "classicalworks"
+    }
+   }
   },
   {
    "number": 30,
@@ -493,7 +1499,35 @@
     "text": "As seen in the constellation Pisces?",
     "enumeration": "8"
    },
-   "solution": "STARFISH"
+   "solution": "STARFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As seen in the constellation Pisces?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As seen in the constellation Pisces?",
+       "at": 0,
+       "note": "Pisces is the Fishes, a zodiac sign, so think what a creature drawn in points of light might be called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronomer describes something visible in one part of the night sky.",
+     "walkthrough": "The question mark warns of a whimsical reading: the real creature lives on the sea bed, not in the sky.",
+     "definitionFit": "Pisces is a pair of sea creatures made of heavenly bodies, which gives a fanciful literal reading of this marine animal's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seen"
+    }
+   }
   },
   {
    "number": 31,
@@ -507,7 +1541,29 @@
     "text": "A problem for the bridge-builder to emphasise",
     "enumeration": "6"
    },
-   "solution": "STRESS"
+   "solution": "STRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A problem for the bridge-builder",
+      "at": 0,
+      "meaning": "the physical force that a structure must withstand"
+     },
+     {
+      "text": "emphasise",
+      "at": 36,
+      "meaning": "to give extra weight to a word or point"
+     }
+    ],
+    "explanation": {
+     "surface": "An engineer has a difficulty that needs to be highlighted.",
+     "walkthrough": "The first half is a noun from engineering and the second is a verb.",
+     "definitionFit": "Engineers must allow for the strain on a structure, and to underline a point is to lay weight on it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
