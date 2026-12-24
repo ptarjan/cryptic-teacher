@@ -41,14 +41,29 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "30 entries, 58 crossings, 0 conflicts, 20-down left blank (its definition is mid-clue)",
-  "partial": [
-   "20-down"
-  ]
+  "date": "2026-12-24",
+  "check": "30 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "MAKEWAR",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "MAGPIE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "LINESMAN",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -471,17 +486,26 @@
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "charade",
      "parts": [
       {
-       "words": "The Latin sort has leanings",
-       "at": 0,
-       "note": "a sort is a printer's single piece of metal lettering, and these leanings are a physical slope, not political or romantic ones"
+       "words": "Latin",
+       "at": 4,
+       "gives": "ITALIC",
+       "note": "Latin belongs to the Italic family, the languages of ancient Italy"
+      },
+      {
+       "words": "sort",
+       "at": 10,
+       "gives": "TYPE",
+       "note": "sort means type or kind; a sort is also a printer's single piece of metal lettering"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "walkthrough": "'Leanings' suggests a person's sympathies, but the letters on the page are what lean. 'Latin' points to Italy, where this style of printing began.",
+     "surface": "The Mediterranean temperament comes with certain sympathies.",
+     "walkthrough": "'Leanings' suggests a person's sympathies, but here they are a physical slope. The whole clue also describes the answer, with 'sort' in its printing sense.",
      "definitionFit": "Printed letters of this style slope to the right and were first cut in Renaissance Italy."
     },
     "features": {
@@ -666,6 +690,7 @@
     "text": "Maestro! Maestro! It's thickly spread within",
     "enumeration": "6"
    },
+   "solution": "STROMA",
    "annotation": {
     "definitions": [
      {
@@ -685,14 +710,14 @@
      "parts": [
       {
        "words": "Maestro! Maestro!",
-       "at": 0
+       "at": 0,
+       "gives": "STROMA"
       }
      ]
     },
-    "spelling": "STROMA",
     "explanation": {
      "surface": "An admirer calls out to a conductor about something laid on heavily inside.",
-     "walkthrough": "The definition stands in the middle, between the repeated cry and 'within', which signals the hidden word.",
+     "walkthrough": "The definition stands in the middle, between the repeated cry and its signal. The run crosses from the first cry into the second.",
      "definitionFit": "In biology this is the dense supporting tissue that extends through an organ; its Greek source means a bed covering."
     },
     "features": {
@@ -835,7 +860,7 @@
      {
       "text": "rhubarb",
       "at": 28,
-      "meaning": "the botanical name of the plant family group with edible stalks"
+      "meaning": "the botanical name of the plant genus with edible stalks"
      }
     ],
     "wordplay": {
@@ -856,9 +881,7 @@
       },
       {
        "words": "he",
-       "at": 10,
-       "gives": "HE",
-       "note": "taken as written"
+       "at": 10
       }
      ]
     },
