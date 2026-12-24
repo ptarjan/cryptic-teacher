@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1380,10 +1381,40 @@
     "enumeration": "8"
    },
    "solution": "CELLISTS",
-   "annotationWithheld": {
-    "why": "Bowmen first to be imprisoned? The parse is IST (first) inside CELLS, but 'imprisoned' has to be both the container indicator and the source of CELLS, so one word does two jobs.",
-    "clue": "Bowmen first to be imprisoned?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "to be imprisoned",
+       "at": 13,
+       "gives": "CELLS",
+       "note": "to be imprisoned means in CELLS"
+      },
+      {
+       "words": "first",
+       "at": 7,
+       "gives": "IST",
+       "note": "first is written 1st, and the figure one looks like a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archers are the earliest captives to be locked up.",
+     "walkthrough": "'Bowmen' suggests archers at Agincourt, but these men draw their bows across strings to make music.",
+     "definitionFit": "These musicians each play with a bow, so they are men with bows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bowmen"
+    }
    }
   },
   {

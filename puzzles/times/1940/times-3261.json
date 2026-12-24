@@ -71,7 +71,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -286,10 +287,32 @@
     "enumeration": "6"
    },
    "solution": "AVOCET",
-   "annotationWithheld": {
-    "why": "'Covet a bird': AVOCET is an anagram of COVET A, defined by 'bird', but the clue prints no anagram indicator.",
-    "clue": "Covet a bird",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Covet a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs to own a feathered pet.",
+     "walkthrough": "The bird is a black and white wader with a long upturned bill, the emblem of Britain's bird protection society, the RSPB.",
+     "definitionFit": "It is a black and white wader with an upturned bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Covet"
+    }
    }
   },
   {
@@ -309,36 +332,29 @@
     "definitions": [
      {
       "text": "Aint vim in this?",
-      "at": 0
+      "at": 0,
+      "note": "a question standing for the thing it asks about, something with vigour in it"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 9,
-       "note": "says the letters are all to be found in the thing sought, though not in this order"
-      }
-     ],
      "parts": [
       {
        "words": "Aint vim",
        "at": 0,
-       "note": "the two words are the raw letters"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "Someone asks, slangily, whether a tonic is full of energy.",
-     "walkthrough": "The whole clue is both definition and wordplay: 'in this' signals the anagram of AINT VIM, and asks whether the thing is not full of energy.",
-     "definitionFit": "A nutrient of this kind is taken for health and energy, so there surely is vigour in it."
+     "surface": "Somebody asks whether a tonic is full of energy.",
+     "walkthrough": "The whole clue describes the answer, and two of its words also supply the letters. 'Vim' means energy.",
+     "definitionFit": "This is a nutrient in food, popularly credited with giving people energy."
     },
     "features": {
      "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "Aint"
+     "misdirectedWord": "vim"
     }
    }
   },

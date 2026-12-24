@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -215,10 +216,33 @@
     "enumeration": "8"
    },
    "solution": "ITERATED",
-   "annotationWithheld": {
-    "why": "'Tried tea, it is said': the letters are an anagram of 'Tried tea' and 'it is said' is the definition, but the clue as printed has no anagram indicator.",
-    "clue": "Tried tea, it is said",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is said",
+      "at": 11,
+      "note": "a whole clause standing for a participle: spoken, and in this case spoken again"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tried tea",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that somebody sampled a cup of tea.",
+     "walkthrough": "'it is said' often signals a word that sounds like another; here it is the definition.",
+     "definitionFit": "A thing repeated in speech is uttered once more, so it is certainly spoken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -1117,10 +1141,33 @@
     ]
    },
    "solution": "MONTDORE",
-   "annotationWithheld": {
-    "why": "'Motor den in France': the letters are an anagram of 'Motor den' and 'in France' defines the spa town, but the clue as printed has no anagram indicator.",
-    "clue": "Motor den in France (two words)",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in France",
+      "at": 10,
+      "note": "a phrase of location standing for the place itself, which is to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Motor den",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garage for the car lies somewhere across the Channel.",
+     "walkthrough": "The place is a spa and ski resort in the Auvergne, usually written with 'Le' in front.",
+     "definitionFit": "This spa town in the mountains of the Auvergne is a French resort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "den"
+    }
    }
   },
   {

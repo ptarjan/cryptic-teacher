@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1006,10 +1007,38 @@
     "enumeration": "5"
    },
    "solution": "POINT",
-   "annotationWithheld": {
-    "why": "Clue 'Potted in, sharp!': the wordplay needs IN inside POT, but 'Potted' would have to give POT and also signal the insertion, one word doing two jobs",
-    "clue": "Potted in, sharp!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp",
+      "at": 11,
+      "note": "taken as a noun: a sharp tip, or a needle with one"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Potted",
+       "at": 0,
+       "gives": "POT",
+       "note": "Potted means in a POT"
+      },
+      {
+       "words": "in",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant has been put in its container, and quickly.",
+     "walkthrough": "'sharp' sounds like 'promptly' here, but the definition uses it as a noun.",
+     "definitionFit": "A sharp, as a noun, is a thing with a keen tip, such as a needle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
    }
   },
   {
