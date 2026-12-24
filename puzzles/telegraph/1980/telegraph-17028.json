@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "WELLDONE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SNARES",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "CLEARINGBANKS",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CAUSEFORALARM",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SHAKEONESHEAD",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "BULLET",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ESCORIAL",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DETOUR",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "DESISTED",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "FOREPAW",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "PIE",
+    "sure": 94,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DIVINITY",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "DEFENCE",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "HARDLIFE",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "MISPUNCTUATED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +118,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A commendation",
+      "at": 0,
+      "meaning": "words of praise for a job somebody has finished"
+     },
+     {
+      "text": "by no means rare in cookery",
+      "at": 15,
+      "meaning": "the opposite of rare when ordering a steak: cooked right through"
+     }
+    ],
+    "explanation": {
+     "surface": "Praise is handed out freely in the kitchen.",
+     "walkthrough": "'Rare' looks like 'uncommon', but in cookery it describes lightly cooked meat.",
+     "definitionFit": "It is a phrase of praise, and also describes a steak cooked right through, the opposite of a bloody one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rare"
+    }
    }
   },
   {
@@ -48,6 +156,40 @@
    "clue": {
     "text": "A report I amended for the government of South Africa",
     "enumeration": "8"
+   },
+   "solution": "PRETORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the government of South Africa",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amended",
+       "at": 11,
+       "note": "amended means altered, so the letters it governs are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A report I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone revises an official document meant for the South African authorities.",
+     "walkthrough": "A capital city often stands for the government that sits there, as Westminster does for Britain's.",
+     "definitionFit": "The city is South Africa's administrative capital, so its name is used for the country's rulers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
    }
   },
   {
@@ -61,6 +203,58 @@
    "clue": {
     "text": "Means to close and isn't perturbed about it",
     "enumeration": "7"
+   },
+   "solution": "INTENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perturbed",
+         "at": 25,
+         "note": "perturbed means disturbed, so the letters it governs are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "isn't",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "to close",
+       "at": 6,
+       "gives": "END",
+       "note": "to end something is to bring it to a close"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plans to shut up shop and is quite calm about it.",
+     "walkthrough": "'Means to' reads as one phrase, but the definition stops at 'Means' and 'to close' is a separate piece.",
+     "definitionFit": "To mean to do something is to plan it or have it as a purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perturbed"
+    }
    }
   },
   {
@@ -74,6 +268,66 @@
    "clue": {
     "text": "Handy device for counting a hundred in a public conveyance",
     "enumeration": "6"
+   },
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy device for counting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 39
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 36,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "public conveyance",
+         "at": 41,
+         "gives": "BUS",
+         "note": "a bus is a vehicle that carries the public"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 26
+          },
+          {
+           "words": "hundred",
+           "at": 28,
+           "gives": "C",
+           "note": "C is the Roman numeral for 100"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget tallies up a crowd of passengers aboard a vehicle.",
+     "walkthrough": "'Counting a hundred' runs together on the surface; the definition ends at 'counting'.",
+     "definitionFit": "It is a frame of sliding beads, worked by hand, used for doing sums."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
    }
   },
   {
@@ -87,6 +341,35 @@
    "clue": {
     "text": "Deceptive features of side-drums?",
     "enumeration": "6"
+   },
+   "solution": "SNARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deceptive features of side-drums?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deceptive features of side-drums",
+       "at": 0,
+       "note": "one word names both traps that deceive their victims and the wires stretched across the underside of a side-drum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about a side-drum is not what it seems.",
+     "walkthrough": "The rattling wires or strings under a side-drum share their name with devices for catching animals.",
+     "definitionFit": "They are traps, which work by deception, and also the strings that give a side-drum its rattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Deceptive"
+    }
    }
   },
   {
@@ -106,6 +389,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLEARINGBANKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Institutions through which cheques pass",
+      "at": 0,
+      "meaning": "the big British high-street lenders, which settle cheques with one another through a central exchange"
+     },
+     {
+      "text": "river conservancy work?",
+      "at": 44,
+      "meaning": "tidying the sides of a waterway, removing weeds and rubbish"
+     }
+    ],
+    "explanation": {
+     "surface": "Money is paid through financial bodies to look after a river.",
+     "walkthrough": "The second half takes the financial name literally, as a job done along the sides of a river.",
+     "definitionFit": "Such lenders exchange cheques through a central system; read literally, the phrase describes tidying a river's edges."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "river"
+    }
    }
   },
   {
@@ -129,6 +437,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAUSEFORALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You needn't worry if there isn't any",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You needn't worry if there isn't any",
+       "at": 0,
+       "note": "the clue describes the thing by its absence: when people say there is none of it, everybody can relax"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reassured that running out of something does not matter.",
+     "walkthrough": "It sounds like comfort over a shortage; 'any' stands for the answer itself, usually met in a sentence beginning 'There is no'.",
+     "definitionFit": "It is a reason to be frightened, so where none exists there is nothing to worry about."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "any"
+    }
    }
   },
   {
@@ -152,6 +488,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHAKEONESHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital way to indicate silent disapproval?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital way to indicate silent disapproval",
+       "at": 0,
+       "note": "capital comes from the Latin for the top part of the body, and here describes a gesture made with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an excellent method of showing displeasure without a word.",
+     "walkthrough": "'Capital' looks like 'excellent', but its older sense is 'to do with the head', as in capital punishment.",
+     "definitionFit": "Moving it from side to side is a wordless gesture that says no."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -165,6 +530,35 @@
    "clue": {
     "text": "Dangerous article to put in a magazine, perhaps",
     "enumeration": "6"
+   },
+   "solution": "BULLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dangerous article to put in a magazine, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dangerous article to put in a magazine, perhaps",
+       "at": 0,
+       "note": "the article is an object and the magazine is the part of a gun that holds its ammunition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor wonders whether to publish a risky piece of journalism.",
+     "walkthrough": "'Article' and 'magazine' suggest journalism; think of an object and a gun instead.",
+     "definitionFit": "It is a piece of ammunition, loaded into the magazine of a firearm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "magazine"
+    }
    }
   },
   {
@@ -178,6 +572,34 @@
    "clue": {
     "text": "The place from which Philip II planned to send the armada",
     "enumeration": "8"
+   },
+   "solution": "ESCORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place from which Philip II planned to send the armada",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The place from which Philip II planned to send the armada",
+       "at": 0,
+       "note": "it asks where the king was when he made his plans, not which port the ships left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Spanish king chooses the port from which his fleet will sail against England.",
+     "walkthrough": "A port wants to be the answer, but the place is where Philip did his planning: his palace and monastery near Madrid.",
+     "definitionFit": "It is the vast palace-monastery near Madrid that Philip II built and from which he ruled Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -191,6 +613,40 @@
    "clue": {
     "text": "Have now diversified",
     "enumeration": "3"
+   },
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "diversified",
+       "at": 9,
+       "note": "diversified means made different or varied, so the letters it governs change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "now",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Businesses have lately branched out into new lines.",
+     "walkthrough": "'Have' looks like a helper to the verb 'diversified', but it stands alone, meaning possess.",
+     "definitionFit": "To have something is to possess it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Have"
+    }
    }
   },
   {
@@ -204,6 +660,35 @@
    "clue": {
     "text": "One can't go straight ahead and make it",
     "enumeration": "6"
+   },
+   "solution": "DETOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't go straight ahead and make it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't go straight ahead and make it",
+       "at": 0,
+       "note": "make it is meant literally: it is a thing a traveller makes by leaving the direct road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who charges straight on will never succeed.",
+     "walkthrough": "'Make it' looks like 'succeed', but 'it' is something a driver makes, and going straight ahead rules it out.",
+     "definitionFit": "It is a roundabout route, so nobody can take one while travelling straight ahead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -217,6 +702,33 @@
    "clue": {
     "text": "Took no further action",
     "enumeration": "8"
+   },
+   "solution": "DESISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took no further action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Took no further action",
+       "at": 0,
+       "note": "a plain description of stopping what one was doing, with no letters to assemble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The authorities let a matter drop.",
+     "walkthrough": "There is no separate wordplay here: the clue is simply a description of giving something up.",
+     "definitionFit": "It means stopped or refrained, which is to go no further with what one was doing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -228,8 +740,49 @@
    },
    "length": 3,
    "clue": {
-    "text": "I deal with Noel 'among the mountains of Crete",
+    "text": "I deal with Noel among the mountains of Crete",
     "enumeration": "3"
+   },
+   "solution": "IDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "among the mountains of Crete",
+      "at": 17,
+      "note": "the clue says where the answer belongs: it is one of the peaks on the island"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with Noel",
+       "at": 7,
+       "note": "split Noel in two and it reads 'no EL', telling the solver to leave those two letters out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I deal",
+       "at": 0,
+       "gives": "IDEAL",
+       "note": "the two words run together supply the letters, as printed"
+      },
+      {
+       "gives": "EL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does business with a man called Noel high up on a Greek island.",
+     "walkthrough": "'Noel' looks like a person, but it divides into 'no EL'.",
+     "definitionFit": "It is the highest mountain in Crete, linked in Greek myth with the childhood of Zeus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Noel"
+    }
    }
   },
   {
@@ -242,6 +795,35 @@
    "length": 7,
    "clue": {
     "text": "A front-runner in the animal kingdom"
+   },
+   "solution": "FOREPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A front-runner in the animal kingdom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A front-runner in the animal kingdom",
+       "at": 0,
+       "note": "front-runner is taken literally, as a thing at the front that an animal runs on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature leads all the others in a race.",
+     "walkthrough": "CHEETAH has the right length and suits a race leader, but the crossing letters rule it out; the 'runner' is part of an animal.",
+     "definitionFit": "It is one of the feet at the front of an animal, on which it runs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "front-runner"
+    }
    }
   },
   {
@@ -255,6 +837,30 @@
    "clue": {
     "text": "A bird that may be eaten hot or cold",
     "enumeration": "3"
+   },
+   "solution": "PIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "an old name for the magpie"
+     },
+     {
+      "text": "that may be eaten hot or cold",
+      "at": 7,
+      "meaning": "a pastry dish served straight from the oven or cold, as pork ones are"
+     }
+    ],
+    "explanation": {
+     "surface": "Some poultry makes a good meal whether or not it is heated.",
+     "walkthrough": "The surface suggests chicken or turkey, but the bird and the food are two separate things.",
+     "definitionFit": "It is an old word for a magpie, and a pastry dish served at either temperature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -268,6 +874,40 @@
    "clue": {
     "text": "Traffic grant I'd reallocated",
     "enumeration": "7"
+   },
+   "solution": "TRADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reallocated",
+       "at": 18,
+       "note": "reallocated means given out afresh, so the letters it governs are assigned new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grant I'd",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shifted the money meant for improving the roads.",
+     "walkthrough": "'Traffic' suggests vehicles, but here it is commerce, as in the drugs traffic.",
+     "definitionFit": "Traffic can mean commerce, the buying and selling of goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Traffic"
+    }
    }
   },
   {
@@ -287,6 +927,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RULESOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dismisses as irrelevant",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort",
+       "at": 0,
+       "note": "sort as an instruction means arrange, so the letters it governs are put into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "true soul",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of honest person waves something away as beside the point.",
+     "walkthrough": "'Sort' looks like a noun meaning 'type', but it is an instruction to the solver.",
+     "definitionFit": "To dismiss a possibility as irrelevant is to exclude it from consideration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -300,6 +974,30 @@
    "clue": {
     "text": "Not a mortal theologians have to study",
     "enumeration": "8"
+   },
+   "solution": "DIVINITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a mortal",
+      "at": 0,
+      "meaning": "a god or goddess, a being that never dies"
+     },
+     {
+      "text": "theologians have to study",
+      "at": 13,
+      "meaning": "the academic subject that students of religion take, as in a university degree"
+     }
+    ],
+    "explanation": {
+     "surface": "No living person is obliged to read religion.",
+     "walkthrough": "The clue reads as one statement about theologians; cut it after 'mortal' and each part points to the same word.",
+     "definitionFit": "It names a god, who is immortal, and also the university subject concerned with religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mortal"
+    }
    }
   },
   {
@@ -313,6 +1011,30 @@
    "clue": {
     "text": "The answer to a charge against protection?",
     "enumeration": "7"
+   },
+   "solution": "DEFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The answer to a charge against",
+      "at": 0,
+      "meaning": "the case put forward in court by the person accused"
+     },
+     {
+      "text": "protection?",
+      "at": 31,
+      "meaning": "something that guards against attack"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody replies to an accusation about a protection racket.",
+     "walkthrough": "'Charge' is an accusation in the first half, though a military charge would also be met by the second.",
+     "definitionFit": "It is the accused person's case in court, and also anything that guards against attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -326,6 +1048,67 @@
    "clue": {
     "text": "Garbled tale about a Yorkshire river poet of recognised ability",
     "enumeration": "8"
+   },
+   "solution": "LAUREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet of recognised ability",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Garbled",
+         "at": 0,
+         "note": "garbled means jumbled or confused, so the letters it governs are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tale",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19
+        },
+        {
+         "words": "Yorkshire river",
+         "at": 21,
+         "gives": "URE",
+         "note": "the Ure is a river in Yorkshire, in northern England, flowing through Wensleydale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused story is told of a talented writer who lived beside a northern river.",
+     "walkthrough": "'Yorkshire river poet' runs together on the surface; the definition starts at 'poet'.",
+     "definitionFit": "The title goes to a poet officially honoured for their work, as with Britain's royal appointment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -339,6 +1122,58 @@
    "clue": {
     "text": "Pungent root I'd turn in without thinking",
     "enumeration": "6"
+   },
+   "solution": "RADISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungent root",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without thinking",
+       "at": 25,
+       "gives": "RASH",
+       "note": "rash means acting without thinking"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 17,
+         "note": "turn tells the solver to swing the letters round so that they read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands over a strong-smelling root without a second thought.",
+     "walkthrough": "'Turn in' reads as 'hand over', but the two words do separate jobs.",
+     "definitionFit": "It is a small, peppery root vegetable eaten raw in salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -350,8 +1185,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Characteristic shown by Amin when 'annoyed with us?",
+    "text": "Characteristic shown by Amin when annoyed with us?",
     "enumeration": "6"
+   },
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic shown by Amin when annoyed with us?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "annoyed",
+         "at": 34,
+         "note": "annoyed means disturbed or upset, so the letters it governs are unsettled from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Amin",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 47
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The Ugandan dictator loses his temper with the British.",
+     "walkthrough": "Idi Amin ruled Uganda in the 1970s and was openly hostile to Britain; the whole clue also serves as the definition.",
+     "definitionFit": "It means hostility or ill feeling, which an angry Amin would display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "annoyed"
+    }
    }
   },
   {
@@ -365,6 +1244,49 @@
    "clue": {
     "text": "Extravagant sextet having whip-round",
     "enumeration": "6"
+   },
+   "solution": "LAVISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extravagant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 31,
+       "note": "round can mean surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "whip",
+       "at": 26,
+       "gives": "LASH",
+       "note": "to lash is to whip, and a lash is a whip"
+      },
+      {
+       "words": "sextet",
+       "at": 12,
+       "gives": "VI",
+       "note": "a sextet is a group of six, and VI is the Roman numeral for six"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Six free-spending musicians pass the hat among themselves.",
+     "walkthrough": "A 'whip-round' is a British term for an informal collection of money; here it splits into two separate instructions.",
+     "definitionFit": "Both words describe spending or giving on a very generous scale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "whip-round"
+    }
    }
   },
   {
@@ -377,6 +1299,48 @@
    "length": 3,
    "clue": {
     "text": "Adversary put in iron circle"
+   },
+   "solution": "FOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adversary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 10,
+       "note": "put in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron",
+       "at": 17,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "circle",
+       "at": 22,
+       "gives": "O",
+       "note": "the letter O is drawn as a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enemy is shut inside a ring of metal.",
+     "walkthrough": "On the surface the adversary is put in the circle; in the wordplay it is the circle that is put in.",
+     "definitionFit": "An adversary is an enemy or opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
    }
   },
   {
@@ -388,7 +1352,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Kind of existence prehistoric man had before cushions: were invented?",
+    "text": "Kind of existence prehistoric man had before cushions were invented?",
     "enumeration": "4,4",
     "separators": [
      {
@@ -396,6 +1360,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HARDLIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of existence prehistoric man had before cushions were invented?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of existence prehistoric man had before cushions were invented",
+       "at": 0,
+       "note": "with nothing soft to sit on, the description of a tough existence becomes literally true of the seats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cave dwellers had nothing soft to sit on.",
+     "walkthrough": "The usual phrase means a life full of difficulty; the missing cushions add the literal sense of uncomfortable, unpadded seats.",
+     "definitionFit": "It means a tough existence, and without cushions everything a cave dweller sat on was unyielding too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cushions"
+    }
    }
   },
   {
@@ -409,6 +1402,12 @@
    "clue": {
     "text": "Whip-round",
     "enumeration": "6"
+   },
+   "solution": "SINNET",
+   "annotationWithheld": {
+    "why": "Clue as held is only 'Whip-round (6)', repeating the last words of 23-across ('Extravagant sextet having whip-round'); it looks like a feed error, no scan exists, and no word fitting S?N?E? is given by it. SINNET is only a crossing fit.",
+    "clue": "Whip-round",
+    "answer": "SINNET"
    }
   },
   {
@@ -422,6 +1421,35 @@
    "clue": {
     "text": "Stopped at the wrong: places?",
     "enumeration": "13"
+   },
+   "solution": "MISPUNCTUATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped at the wrong: places?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stopped at the wrong: places",
+       "at": 0,
+       "note": "stops here are full stops, commas and colons, put where they do not belong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bus or train has halted where it should not have.",
+     "walkthrough": "'Stopped' suggests a vehicle, but a stop is also a mark in writing; the odd colon in the clue shows the fault it describes.",
+     "definitionFit": "It means having commas, colons and full stops in the wrong positions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stopped"
+    }
    }
   }
  ]
