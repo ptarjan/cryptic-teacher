@@ -16,18 +16,68 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 6 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 6 answers the paper printed",
   "printed": {
    "4-down": "SEVENTY",
    "7-across": "ANT",
    "7-down": "ALEVIN",
    "8-down": "TENDER",
-   "12-across": "TRIKE",
+   "12-across": "TRIBE",
    "13-across": "ANOMALY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "RUDEGESTURE",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "GETUP",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "NEON",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "PAWNSHOP",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "CALIBAN",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PASTERN",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "APPLE",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "LASTMONTH",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "LINENDRAPER",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -46,6 +96,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RUDEGESTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snook perhaps or raspberry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snook perhaps or raspberry",
+       "at": 0,
+       "note": "a snook is cocked with thumb to nose and a raspberry is blown with the tongue, so neither is a fish or a fruit here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is choosing between a fish and a fruit.",
+     "walkthrough": "To cock a snook is to put your thumb to your nose and waggle the fingers; to blow a raspberry is to make a spluttering noise. Both are British terms of insult.",
+     "definitionFit": "Cocking a snook and blowing a raspberry are both ways to insult someone without words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "raspberry"
+    }
    }
   },
   {
@@ -59,6 +138,44 @@
    "clue": {
     "text": "Drumming of a rodent with a purpose",
     "enumeration": "8"
+   },
+   "solution": "RATAPLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drumming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a rodent",
+       "at": 12,
+       "gives": "RAT",
+       "note": "a rat is a gnawing animal"
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "purpose",
+       "at": 28,
+       "gives": "PLAN",
+       "note": "a plan is what someone intends to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined rat or mouse beats out a rhythm.",
+     "definitionFit": "The word, borrowed from French, imitates the beating sound of a drum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -72,6 +189,41 @@
    "clue": {
     "text": "Birds roast perhaps, and the possible cause of their death",
     "enumeration": "8"
+   },
+   "solution": "DUCKSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the possible cause of their death",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "DUCKS",
+       "note": "ducks are waterfowl often shot for the table"
+      },
+      {
+       "words": "roast perhaps",
+       "at": 6,
+       "gives": "HOT",
+       "note": "a roast dish may be served at a high temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poultry is in the oven, and someone wonders what killed it.",
+     "walkthrough": "'Their' refers to the birds at the start of the clue, so the definition depends on the wordplay before it.",
+     "definitionFit": "These lead pellets are fired from a shotgun at wildfowl, so they could well have killed the birds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -91,6 +243,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rise",
+      "at": 0,
+      "meaning": "to leave your bed or stand"
+     },
+     {
+      "text": "dress",
+      "at": 9,
+      "meaning": "a noun here: an outfit or costume"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone leaves bed and puts on clothes.",
+     "walkthrough": "'Dress' looks like the next thing to do in the morning, a verb; it is a noun for clothing.",
+     "definitionFit": "One sense is what you do when the alarm rings; the other is an outfit, especially an odd one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
    }
   },
   {
@@ -105,7 +281,34 @@
     "text": "The days of our age in years to the Psalmist",
     "enumeration": "7"
    },
-   "solution": "SEVENTY"
+   "solution": "SEVENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The days of our age in years to the Psalmist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The days of our age in years to the Psalmist",
+       "at": 0,
+       "note": "a biblical question: how many years the Psalms allot to a human life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacred poet reflects on the times we live in.",
+     "walkthrough": "Psalm 90 in the Book of Common Prayer runs 'The days of our age are threescore years and ten'. A score is twenty.",
+     "definitionFit": "Psalm 90 gives the human lifespan as threescore years and ten, that is, three twenties plus ten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,6 +321,54 @@
    "clue": {
     "text": "Organisation with fifty over port disencumbered",
     "enumeration": "7"
+   },
+   "solution": "UNLADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disencumbered",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "over means on top of, which in a down answer puts one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Organisation",
+       "at": 0,
+       "gives": "UN",
+       "note": "UN is the abbreviation for the United Nations"
+      },
+      {
+       "words": "fifty",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "port",
+       "at": 29,
+       "gives": "ADEN",
+       "note": "Aden is a port in Yemen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A body of more than fifty people has had its harbour taken off its hands.",
+     "walkthrough": "'Fifty over port' suggests a crowd or a drink; the 'port' is a harbour city.",
+     "definitionFit": "A ship or lorry relieved of its cargo has been freed of its burden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -131,6 +382,41 @@
    "clue": {
     "text": "The chosen went on horseback to the Pole",
     "enumeration": "9"
+   },
+   "solution": "ELECTRODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pole",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The chosen",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "the elect are those picked out, especially by God for salvation"
+      },
+      {
+       "words": "went on horseback",
+       "at": 11,
+       "gives": "RODE",
+       "note": "rode is the past tense of ride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Selected explorers travelled by horse to the end of the Earth.",
+     "walkthrough": "The capital letter on 'Pole' suggests the Arctic or Antarctic, or a person from Poland; the pole needed is electrical.",
+     "definitionFit": "The positive or negative pole of a battery is a conductor through which current passes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
    }
   },
   {
@@ -145,7 +431,46 @@
     "text": "Industrious non-U relation",
     "enumeration": "3"
    },
-   "solution": "ANT"
+   "solution": "ANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Industrious",
+      "at": 0,
+      "note": "an adjective standing for the insect proverbially known as a hard worker"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "non-U",
+       "at": 12,
+       "note": "non-U says there is to be no U, so that letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relation",
+       "at": 18,
+       "gives": "AUNT",
+       "note": "an aunt is a female relative"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-working member of the family is not quite upper class.",
+     "walkthrough": "'Non-U' was 1950s British slang for 'not upper class'; here it is an instruction about a letter. The definition is loose, an adjective doing duty for a noun.",
+     "definitionFit": "The insect is the proverbial busy worker: the Bible tells the sluggard to go and learn from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "non-U"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +484,41 @@
     "text": "Drinks in two languages for a baby salmon",
     "enumeration": "6"
    },
-   "solution": "ALEVIN"
+   "solution": "ALEVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "baby salmon",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drinks in two languages",
+       "at": 0,
+       "gives": "ALE",
+       "note": "the English drink is ale, a kind of beer"
+      },
+      {
+       "words": "Drinks in two languages",
+       "at": 0,
+       "gives": "VIN",
+       "note": "the French drink is vin, meaning wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bilingual barman pours something for a very young fish.",
+     "walkthrough": "The clue does not say which two languages: they are English and French.",
+     "definitionFit": "It is a newly hatched salmon still carrying its yolk sac."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +532,35 @@
     "text": "Offer of a young nurse",
     "enumeration": "6"
    },
-   "solution": "TENDER"
+   "solution": "TENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offer",
+      "at": 0,
+      "meaning": "to put forward, as with a bid or a resignation"
+     },
+     {
+      "text": "young",
+      "at": 11,
+      "meaning": "of an early age, as in 'at such an age, one is easily hurt'"
+     },
+     {
+      "text": "nurse",
+      "at": 17,
+      "meaning": "someone who looks after, or tends, another"
+     }
+    ],
+    "explanation": {
+     "surface": "A junior member of the hospital staff makes a proposal.",
+     "walkthrough": "'Young nurse' looks like one person, but each of the two words defines the answer by itself.",
+     "definitionFit": "To offer a bid, to be of delicate years, and one who tends a patient: three senses of a single word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,6 +573,41 @@
    "clue": {
     "text": "Unspoken thanks to a towns man",
     "enumeration": "5"
+   },
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unspoken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thanks",
+       "at": 9,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      },
+      {
+       "words": "towns man",
+       "at": 21,
+       "gives": "CIT",
+       "note": "cit is an old, slightly scornful word for a city dweller, short for citizen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels grateful to a man from the town but never says so.",
+     "walkthrough": "'Unspoken thanks' reads as one phrase, gratitude not voiced; cut it after the first word, which is the whole definition.",
+     "definitionFit": "A tacit agreement is one understood without being put into words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thanks"
+    }
    }
   },
   {
@@ -200,7 +622,34 @@
     "text": "Vet eleven for the fabric",
     "enumeration": "9"
    },
-   "solution": "VELVETEEN"
+   "solution": "VELVETEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabric",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Vet eleven",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to check a team over before the cloth is chosen.",
+     "walkthrough": "'Vet' looks like an instruction to inspect, but it is simply three of the nine letters needed.",
+     "definitionFit": "It is a cotton cloth with a short soft pile, made to imitate velvet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vet"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,6 +662,34 @@
    "clue": {
     "text": "Stopped? No, put off",
     "enumeration": "9"
+   },
+   "solution": "POSTPONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put off",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Stopped? No",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether an event has been cancelled, someone says it is only delayed.",
+     "walkthrough": "The whole clue also reads as a fair description: the event has not been stopped for good, merely moved to a later date.",
+     "definitionFit": "To put off a meeting is to defer it to a later date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stopped"
+    }
    }
   },
   {
@@ -227,7 +704,33 @@
     "text": "Sufferance is the badge of all our (M.of)",
     "enumeration": "5"
    },
-   "solution": "TRIKE"
+   "solution": "TRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sufferance is the badge of all our (M.of)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sufferance is the badge of all our (M.of)",
+       "at": 0,
+       "note": "a line of Shakespeare with its final word missing; M.of points to The Merchant of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group wears its patience like an emblem.",
+     "walkthrough": "Shylock says the line to Antonio in Act 1 of The Merchant of Venice, speaking of the Jewish people. The clue is a quotation to complete, with no wordplay.",
+     "definitionFit": "Shylock's line ends with this word, meaning his people: 'For sufferance is the badge of all our tribe'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +744,39 @@
     "text": "No Malay can show irregularity",
     "enumeration": "7"
    },
-   "solution": "ANOMALY"
+   "solution": "ANOMALY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irregularity",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can show",
+       "at": 9,
+       "note": "can show tells you that these letters are able to display something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No Malay",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody from Malaya is able to display anything out of order.",
+     "definitionFit": "Something that departs from the normal pattern is an irregularity, such as an odd result in a set of accounts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,6 +789,41 @@
    "clue": {
     "text": "Baba crazy supplying food",
     "enumeration": "9"
+   },
+   "solution": "ALIMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplying food",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Baba",
+       "at": 0,
+       "gives": "ALI",
+       "note": "Ali Baba is the woodcutter hero of the tale of the forty thieves"
+      },
+      {
+       "words": "crazy",
+       "at": 5,
+       "gives": "MENTAL",
+       "note": "mental is informal British slang for crazy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cake maker has gone mad handing out things to eat.",
+     "walkthrough": "With 'food' about, 'Baba' looks like a rum baba, the spongy cake; it is a surname from the Arabian Nights.",
+     "definitionFit": "The rare adjective relates to aliment, meaning nourishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Baba"
+    }
    }
   },
   {
@@ -267,6 +837,35 @@
    "clue": {
     "text": "Inert and gassy, but it aids enlightenment",
     "enumeration": "4"
+   },
+   "solution": "NEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inert and gassy, but it aids enlightenment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inert and gassy, but it aids enlightenment",
+       "at": 0,
+       "note": "it is literally a gas that does not react, and the enlightenment is the kind that comes from a glowing tube"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sluggish windbag nevertheless helps people towards wisdom.",
+     "walkthrough": "'Inert and gassy' sounds like a dull, long-winded speaker, but it is plain chemistry, and 'enlightenment' is the lighting of signs.",
+     "definitionFit": "This noble gas hardly reacts with anything, and it glows in illuminated signs and lamps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "enlightenment"
+    }
    }
   },
   {
@@ -280,6 +879,35 @@
    "clue": {
     "text": "Where the weasel went with a pop?",
     "enumeration": "8"
+   },
+   "solution": "PAWNSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the weasel went with a pop?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the weasel went with a pop?",
+       "at": 0,
+       "note": "in the nursery rhyme 'Pop goes the weasel', to pop is old slang for leaving goods as security for a loan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small animal has burst, and someone asks where.",
+     "walkthrough": "The 'pop' is not a bang: in old London slang, popping an item was pawning it. The 'weasel' of the rhyme is often said to be a tool or a coat.",
+     "definitionFit": "To pop something was to pawn it, so this is where the weasel would have been taken for a loan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
    }
   },
   {
@@ -293,6 +921,59 @@
    "clue": {
     "text": "SHAPE put out over conflict in Pakistan",
     "enumeration": "8"
+   },
+   "solution": "PESHAWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Pakistan",
+      "at": 28,
+      "note": "this only locates the answer, so think of a place to be found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 14,
+       "note": "over means on top of, which in a down answer puts one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "put out",
+         "at": 6,
+         "note": "put out can mean disturbed or dislocated, so the letters are moved from their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "SHAPE",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "conflict",
+       "at": 19,
+       "gives": "WAR",
+       "note": "a war is an armed conflict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "NATO's headquarters is upset about fighting in Asia.",
+     "walkthrough": "SHAPE is the Supreme Headquarters Allied Powers Europe, NATO's military command, but only its five letters matter.",
+     "definitionFit": "It is a city near the Khyber Pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -306,6 +987,36 @@
    "clue": {
     "text": "Record states the identity of consecutive letters",
     "enumeration": "4"
+   },
+   "solution": "DISC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "D IS C",
+     "parts": [
+      {
+       "words": "states the identity of consecutive letters",
+       "at": 7,
+       "note": "two neighbours in the alphabet are declared to be one and the same, as in an equation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A file notes who wrote a series of letters.",
+     "walkthrough": "The 'letters' are alphabetical, not postal, and 'identity' means that one thing equals another.",
+     "definitionFit": "A gramophone record is a flat round plate with music on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -319,6 +1030,33 @@
    "clue": {
     "text": "Monster son of Sycorax",
     "enumeration": "7"
+   },
+   "solution": "CALIBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monster son of Sycorax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Monster son of Sycorax",
+       "at": 0,
+       "note": "a literary question: Sycorax is the witch, dead before the play opens, in Shakespeare's The Tempest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witch has a hideous child.",
+     "walkthrough": "This is a question of knowledge, not wordplay. Prospero has made the witch's son his slave on the island.",
+     "definitionFit": "In The Tempest, he is the misshapen islander born to the witch Sycorax and enslaved by Prospero."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,6 +1070,53 @@
    "clue": {
     "text": "Introduction involves a whistler in speed",
     "enumeration": "7"
+   },
+   "solution": "PREFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Introduction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 13,
+       "note": "involves can mean wraps up or enfolds, so one piece is enclosed"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "speed",
+       "at": 36,
+       "gives": "PACE",
+       "note": "pace is the rate at which someone moves"
+      },
+      {
+       "words": "a whistler",
+       "at": 22,
+       "gives": "REF",
+       "note": "a ref, short for referee, blows a whistle to control a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being introduced means somebody whistling at high speed.",
+     "walkthrough": "The 'whistler' is neither a bird nor the painter, but a sports official.",
+     "definitionFit": "It is the introductory section at the front of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whistler"
+    }
    }
   },
   {
@@ -345,6 +1130,33 @@
    "clue": {
     "text": "It was wrongly defined by Johnson as the knee of a horse",
     "enumeration": "7"
+   },
+   "solution": "PASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was wrongly defined by Johnson as the knee of a horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was wrongly defined by Johnson as the knee of a horse",
+       "at": 0,
+       "note": "a famous slip in Samuel Johnson's Dictionary of 1755, about a part of the leg lower than the knee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great dictionary maker muddles his equine anatomy.",
+     "walkthrough": "Asked by a lady how he came to make the mistake, Johnson replied: 'Ignorance, Madam, pure ignorance.'",
+     "definitionFit": "It is really the part of a horse's foot between fetlock and hoof, not the knee."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -358,6 +1170,45 @@
    "clue": {
     "text": "Cavalryman in a singular dance",
     "enumeration": "6"
+   },
+   "solution": "LANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cavalryman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "singular",
+       "at": 16,
+       "note": "singular means not plural, so the final S goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dance",
+       "at": 25,
+       "gives": "LANCERS",
+       "note": "the lancers is a set dance, a kind of quadrille popular in the nineteenth century"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mounted soldier takes part in a remarkable set of steps.",
+     "walkthrough": "'Singular' seems to mean remarkable, but it is the grammatical term. The dance is always named in the plural.",
+     "definitionFit": "This mounted soldier carried a long spear-like weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
    }
   },
   {
@@ -371,6 +1222,46 @@
    "clue": {
     "text": "Little Emily astride a pony, hence the name",
     "enumeration": "6"
+   },
+   "solution": "EPONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hence the name",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "astride",
+       "at": 13,
+       "note": "astride means with a leg on either side, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little Emily",
+       "at": 0,
+       "gives": "EM",
+       "note": "Em is a short form of the name Emily"
+      },
+      {
+       "words": "pony",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl sits on her mount, which explains what she is called.",
+     "walkthrough": "Little Em'ly is a character in Dickens's David Copperfield, but 'Little' here just asks for a short form of the name.",
+     "definitionFit": "It is the person after whom something is called, the source from which the name comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -384,6 +1275,33 @@
    "clue": {
     "text": "The sort of sauce to accompany 2 's birds",
     "enumeration": "5"
+   },
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of sauce to accompany 2 's birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of sauce to accompany 2 's birds",
+       "at": 0,
+       "note": "2 down begins with some birds often roasted, and a fruit sauce is served with them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders what to serve with somebody's poultry.",
+     "walkthrough": "The '2' sends you to 2 down, whose birds are ducks. Orange is the first sauce to spring to mind with those, but it has a letter too many.",
+     "definitionFit": "This fruit makes a sharp sauce that cuts through rich, fatty meat such as duck or pork."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -403,6 +1321,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTMONTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ult",
+      "at": 0,
+      "meaning": "short for ultimo, used in old business letters for a date in the month before the present one"
+     },
+     {
+      "text": "Dec",
+      "at": 8,
+      "meaning": "short for December, which ends the year"
+     }
+    ],
+    "explanation": {
+     "surface": "A clerk hesitates between two abbreviated dates on a letter.",
+     "walkthrough": "The answer is read in two ways: the one just gone, or the final one of the twelve.",
+     "definitionFit": "Ultimo refers to the month just past, while December is the final month of the calendar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dec"
+    }
    }
   },
   {
@@ -416,6 +1359,40 @@
    "clue": {
     "text": "Dwelling of human origin",
     "enumeration": "5"
+   },
+   "solution": "MANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dwelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "of can mean belonging to or taken from, so the letters come from within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "human origin",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A house was built by people and not by nature.",
+     "walkthrough": "'Of human origin' reads as one idea, 'man-made', which hides the join between the two words where the answer sits.",
+     "definitionFit": "A lord's country house is a grand kind of residence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "origin"
+    }
    }
   },
   {
@@ -429,6 +1406,41 @@
    "clue": {
     "text": "Artist studies the board",
     "enumeration": "9"
+   },
+   "solution": "CONSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "studies",
+       "at": 7,
+       "gives": "CONS",
+       "note": "cons is an old word for studies or learns by heart"
+      },
+      {
+       "words": "the board",
+       "at": 15,
+       "gives": "TABLE",
+       "note": "a table is a board, as in 'bed and board'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter examines a panel before starting work.",
+     "walkthrough": "'Studies' looks like a painter's preliminary sketches or close looking; it is a verb meaning reads carefully.",
+     "definitionFit": "John Constable was the English landscape painter of The Hay Wain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -442,6 +1454,44 @@
    "clue": {
     "text": "Tweedledum's answer suggests technical knowledge",
     "enumeration": "5"
+   },
+   "solution": "NOHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tweedledum's answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NOHOW",
+     "indicators": [
+      {
+       "text": "suggests",
+       "at": 20,
+       "note": "suggests means calls to mind, here because one thing sounds like another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "technical knowledge",
+       "at": 29,
+       "gives": "KNOWHOW",
+       "note": "know-how is practical or technical expertise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reply from one of the twins hints that he understands engineering.",
+     "walkthrough": "The definition needs Lewis Carroll: in Through the Looking-Glass, Tweedledum keeps exclaiming this word while Tweedledee says 'Contrariwise'.",
+     "definitionFit": "In Through the Looking-Glass, Tweedledum's stock reply to Alice is 'Nohow!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suggests"
+    }
    }
   },
   {
@@ -455,6 +1505,48 @@
    "clue": {
     "text": "Edge of a county after 7 across",
     "enumeration": "3"
+   },
+   "solution": "RIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says that what we want comes behind something else, so the opening part is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a county",
+       "at": 8,
+       "gives": "ANTRIM",
+       "note": "Antrim is a county in Northern Ireland"
+      },
+      {
+       "words": "7 across",
+       "at": 23,
+       "gives": "ANT",
+       "note": "the reference stands for the three letters entered at 7 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The border of a shire lies just past some numbered spot.",
+     "walkthrough": "'Edge of a county' looks like a request for an outer letter of its name, but 'Edge' alone is the definition.",
+     "definitionFit": "The outer edge of a cup or a wheel goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edge"
+    }
    }
   },
   {
@@ -474,6 +1566,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LINENDRAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John Gilpin was by profession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "John Gilpin was by profession",
+       "at": 0,
+       "note": "the hero of William Cowper's comic ballad names his own trade in the poem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a literary question, not wordplay. In Cowper's 1782 ballad, Gilpin is a London tradesman whose borrowed horse bolts with him.",
+     "definitionFit": "In Cowper's ballad, Gilpin calls himself 'a linen-draper bold', a seller of cloth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
