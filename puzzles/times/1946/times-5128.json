@@ -66,7 +66,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -705,10 +706,34 @@
     "enumeration": "9"
    },
    "solution": "RICOCHETS",
-   "annotationWithheld": {
-    "why": "'Circe shot? By what ?' is an anagram of CIRCE SHOT with no anagram indicator: 'shot' is fodder and 'By what' is the definition, so one would have to do two jobs.",
-    "clue": "Circe shot? By what ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By what",
+      "at": 12,
+      "note": "the question asks for the thing that did the damage, and the answer names it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Circe shot",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The enchantress of the Odyssey has been hit, and someone wants to know the weapon.",
+     "walkthrough": "Circe is the witch who turned Odysseus's men into pigs. The question is answered by the entry: bullets that bounced.",
+     "definitionFit": "Bullets glancing off a surface could be the means by which someone was hit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -1254,37 +1279,27 @@
    "annotation": {
     "definitions": [
      {
-      "text": "sauce",
-      "at": 22
+      "text": "what sauce",
+      "at": 17
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "what",
-       "at": 17,
-       "note": "asking what the letters can become invites the solver to rearrange them"
-      }
-     ],
      "parts": [
       {
-       "words": "I a yes-man",
-       "at": 0
-      },
-      {
-       "words": "No",
-       "at": 13
+       "words": "I a yes-man? No",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone indignantly denies being a toady and objects to the cheek of the suggestion.",
-     "walkthrough": "'What sauce!' is an old cry of 'what cheek!', but the sauce is edible; 'what' is a slight anagram signal for I A YES-MAN NO.",
-     "definitionFit": "It is a cold dressing of egg yolks, oil and vinegar, eaten with salads."
+     "surface": "Someone indignantly denies being a toady and calls the suggestion cheeky.",
+     "walkthrough": "'What sauce!' is an old British cry at someone's cheek; here the sauce is one to eat.",
+     "definitionFit": "It is a cold dressing of egg yolks, oil and vinegar, served with salads."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "sauce"
     }

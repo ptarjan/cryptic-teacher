@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -747,39 +748,10 @@
     "enumeration": "9"
    },
    "solution": "LORGNETTE",
-   "annotation": {
-    "wordplayOnly": true,
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "There's",
-       "at": 0,
-       "note": "says that the letters are present, in whatever order"
-      },
-      {
-       "text": "in this",
-       "at": 20,
-       "note": "says the letters are ingredients of the solution, to be found in it in some order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "no letter G",
-       "at": 8,
-       "note": "taken as written, nine letters"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Somebody remarks that a word lacks the letter G.",
-     "walkthrough": "The clue seems to rule G out, but 'There's' and 'in this' say the answer contains the letters of NO LETTER G, rearranged; it is a pair of glasses on a handle."
-    },
-    "features": {
-     "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "no"
-    }
+   "annotationWithheld": {
+    "why": "There's no letter G in this: the letters of NO LETTER G rearrange to LORGNETTE, but no word signals an anagram, and the words left over ('There's', 'in this') neither define the answer nor serve as links.",
+    "clue": "There's no letter G in this",
+    "answer": "LORGNETTE"
    }
   },
   {
@@ -1219,10 +1191,33 @@
     "enumeration": "10"
    },
    "solution": "HEADSTONES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'And so these are commemorative'. The answer is an anagram of AND SO THESE, but no word signals an anagram, and 'these' is both fodder and the definition's noun.",
-    "clue": "And so these are commemorative",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commemorative",
+      "at": 17,
+      "note": "the clue uses an adjective to describe the objects, where the answer is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "And so these",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker adds that some further items also mark an occasion.",
+     "walkthrough": "'These' points at the objects to be found as well as supplying letters, so only the last word is left to define them.",
+     "definitionFit": "Carved slabs over graves serve as memorials to the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
    }
   }
  ]
