@@ -52,6 +52,7 @@ class IndexStore(unittest.TestCase):
 
     def test_rows_are_the_index_as_it_is_now(self):
         self.assertEqual(index_store.rows_of(self.index, ["quiptic-1"]), {})
+        self.assertEqual(self.parsed, [])
         self.write([row(1), row(2)], [row(3, clues=1)])
         ids = ["quiptic-3", "quiptic-1", "quiptic-9"]
         want = {"quiptic-3": row(3, clues=1), "quiptic-1": row(1)}
@@ -63,8 +64,9 @@ class IndexStore(unittest.TestCase):
         self.assertEqual(len(self.parsed), 2)
 
     def test_a_picker_gets_every_listed_row_less_the_bulk(self):
-        with self.assertRaises(FileNotFoundError), mock.patch("sys.stderr"):
+        with self.assertRaises(FileNotFoundError):
             index_store.listed_rows(self.index)
+        self.assertEqual(self.parsed, [])
         self.write([row(2, difficulty={"score": 3}, style="quick"), row(1)], [row(3)])
         self.assertEqual(index_store.listed_rows(self.index), [row(2, style="quick"), row(1)])
         self.assertEqual(index_store.rows_of(self.index, ["quiptic-2"])["quiptic-2"]["difficulty"], {"score": 3})

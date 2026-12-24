@@ -107,10 +107,11 @@ def _made(index_path, path):
 
 
 def _ask(index_path, read, whole):
-    """read(the store's connection), or whole(listed, unlisted) off the index itself when the store cannot be used."""
-    path, conn = store_path(index_path), None
+    """read(the store's connection), or whole(listed, unlisted) off the index itself when the store cannot be used.
+    No index at all raises: that is no fault of the store's, and there is nothing to read whole."""
+    path, stamp, conn = store_path(index_path), _stamp(index_path), None
     try:
-        conn = _open(path, _stamp(index_path)) or _made(index_path, path)
+        conn = _open(path, stamp) or _made(index_path, path)
         return read(conn)
     except (OSError, sqlite3.Error) as err:
         print(f"index store {path}: {err!r}; reading the whole index", file=sys.stderr)
