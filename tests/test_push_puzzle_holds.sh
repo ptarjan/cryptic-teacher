@@ -1,0 +1,58 @@
+#!/bin/bash
+# tools/push_puzzle_commit.sh never refuses a push for a correction row (tools/push_checks.py --hold): a row added
+# that its puzzle file does not show is left off origin/master and kept at refs/push-held/, the rest goes out and
+# the commit still reads as published; a row nobody edited, broken by the push's puzzle, is only named.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+ROOT=$PWD
+fail() { echo "FAIL: $*"; [ -f "$tmp/log" ] && cat "$tmp/log"; exit 1; }
+tmp=$(mktemp -d "${TMPDIR:-$HOME}/push_holds.XXXXXX"); trap 'rm -rf "$tmp"' EXIT
+export HOME="$tmp/home"; mkdir -p "$HOME"
+git config --global user.email t@example.com; git config --global user.name t
+git config --global init.defaultBranch master
+# every push at once, and an alert that reaches no room
+export PUSH_BATCH_SECS=0 ALERT_ENV_FILE="$tmp/none/.env" ALERT_STATE_DIR="$tmp/alerts"
+unset HOUSEHOLD_LIVE_CHECKOUT
+git init -q --bare "$tmp/origin.git"
+git clone -q "$tmp/origin.git" "$tmp/work" 2>/dev/null
+cd "$tmp/work" || exit 1
+S=tools/data/source_clue_wrong/times-00.json
+P=puzzles/times/2020/times-1.json
+WHY="Scan reads: the page crop shows the printed clue in full as given here"
+puzzle() {  # puzzle <1-across clue> <2-across clue>
+  printf '{"source": {}, "entries": [{"number": 1, "direction": "across", "clue": {"text": "%s"}, "solution": "ABCD", "length": 4}, {"number": 2, "direction": "across", "clue": {"text": "%s"}, "solution": "EFGH", "length": 4}]}\n' "$1" "$2" >"$P"
+}
+row() { printf ' "times-1/%s": ["%s", "%s", "%s"]' "$1" "$2" "$3" "$WHY"; }
+push() { bash "$ROOT/tools/push_puzzle_commit.sh" >"$tmp/log" 2>&1 || fail "the push was refused: $1"; git fetch -q origin master; }
+mkdir -p "$(dirname "$S")" "$(dirname "$P")"
+puzzle "Bird seen in the" "Fish caught by a"
+git add -A; git commit -qm base; git push -q origin HEAD:master
+
+puzzle "Bird seen in the garden" "Fish caught by a"
+{ echo "{"; row 1-across "Bird seen in the" "Bird seen in the garden"; echo ","; row 2-across "Fish caught by a" "Fish caught by a net"; echo; echo "}"; } >"$S"
+git add -A; git commit -qm "Annotate times-1"
+push "a row its file does not show"
+git show "origin/master:$P" | grep -q "in the garden" || fail "the puzzle did not go out"
+git show "origin/master:$S" | grep -q "times-1/1-across" || fail "the good row did not go out"
+git show "origin/master:$S" | grep -q "times-1/2-across" && fail "the row the file does not show went out"
+held=$(git for-each-ref --format='%(refname)' refs/push-held/)
+[ -n "$held" ] || fail "the held row is kept nowhere"
+git show "$held:$S" | grep -q "times-1/2-across" || fail "$held does not hold the row"
+grep -q "held: source_clue_wrong times-1 2-across" "$tmp/log" || fail "the held row is not named"
+[ -z "$(git cherry origin/master HEAD | grep '^+')" ] || fail "the commit no longer reads as published"
+
+git reset -q --hard origin/master
+puzzle "Bird seen in a tree" "Fish caught by a"
+git add -A; git commit -qm "Update times-1"
+push "a puzzle that moved from under its row"
+git show "origin/master:$P" | grep -q "in a tree" || fail "the puzzle did not go out"
+git show "origin/master:$S" | grep -q "times-1/1-across" || fail "a row nobody edited was taken out"
+grep -q "on master: source_clue_wrong times-1 1-across" "$tmp/log" || fail "the broken row is not named"
+[ "$(git log -1 --format=%s origin/master)" = "Update times-1" ] || fail "a commit was added on top with nothing held"
+
+puzzle "Bird seen in a tree" "Fish caught by a line"
+git add -A; git commit -qm "Update times-1 again"
+: >"$tmp/log"
+push "a puzzle that breaks no row it did not already"
+grep -q "times-1 1-across" "$tmp/log" && fail "a row origin/master already had wrong was named again"
+echo "PASS"
