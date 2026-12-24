@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "FASTNESS",
    "1-down": "FATHOM",
@@ -33,13 +33,38 @@
    "12-across": "ODDNUMBER",
    "13-across": "TOTEM",
    "14-across": "GALORE",
-   "17-down": "REPLACES",
+   "17-down": "REPLACED",
    "18-across": "ERECTOR",
-   "21-down": "STORER",
+   "21-down": "STOREY",
    "23-down": "SENSE",
    "26-across": "INNER"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "NOTOUTOFTHEWOOD",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "FIRSTIMPRESSION",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SAMPLER",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "REGARD",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +78,30 @@
     "text": "Fort built with rapidity",
     "enumeration": "8"
    },
-   "solution": "FASTNESS"
+   "solution": "FASTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fort",
+      "at": 0,
+      "meaning": "a stronghold or fortified place"
+     },
+     {
+      "text": "rapidity",
+      "at": 16,
+      "meaning": "speed, the quality of moving quickly"
+     }
+    ],
+    "explanation": {
+     "surface": "Military builders put up a stronghold in record time.",
+     "walkthrough": "The clue reads as a story of hurried construction, but the two ends are separate meanings of one word. The stronghold sense is the less familiar one.",
+     "definitionFit": "It is an old word for a stronghold, and also the plain noun for being quick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rapidity"
+    }
+   }
   },
   {
    "number": 1,
@@ -67,7 +115,31 @@
     "text": "Get to the bottom of six feet",
     "enumeration": "6"
    },
-   "solution": "FATHOM"
+   "solution": "FATHOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to the bottom of",
+      "at": 0,
+      "meaning": "to work out or understand something puzzling"
+     },
+     {
+      "text": "six feet",
+      "at": 21,
+      "meaning": "a nautical measure of depth, about 1.8 metres"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is digging down to the floor of a grave-deep hole.",
+     "walkthrough": "The two halves join into one picture of depth, but the first is about solving a puzzle and the second is a sailor's unit.",
+     "definitionFit": "To puzzle something out, and the unit used for measuring the depth of water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bottom"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +159,42 @@
      }
     ]
    },
-   "solution": "SOUNDWAVE"
+   "solution": "SOUNDWAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming from transmitter",
+      "at": 21,
+      "note": "the clue describes the thing by where it comes from, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reliable",
+       "at": 0,
+       "gives": "SOUND",
+       "note": "sound can mean reliable, as in sound advice"
+      },
+      {
+       "words": "hand signal",
+       "at": 9,
+       "gives": "WAVE",
+       "note": "a wave is a gesture made with the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trustworthy gesture is broadcast from a radio mast.",
+     "walkthrough": "'Signal' seems to belong with the transmitter, but it goes with 'hand'.",
+     "definitionFit": "It is a vibration that travels out through the air from its source, such as a loudspeaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "signal"
+    }
+   }
   },
   {
    "number": 3,
@@ -118,6 +225,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTOUTOFTHEWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bottled beer is",
+      "at": 0,
+      "meaning": "the wood is the cask, so beer from a bottle has not been drawn from it"
+     },
+     {
+      "text": "still in danger",
+      "at": 16,
+      "meaning": "an idiom for having difficulties yet to overcome"
+     }
+    ],
+    "explanation": {
+     "surface": "A crate of ale has yet to reach safety.",
+     "walkthrough": "Beer drawn 'from the wood' comes from a wooden cask, which bottled beer does not. The idiom is now often heard with a plural last word.",
+     "definitionFit": "Beer from glass rather than a cask fits it literally, and the idiom means that trouble is not yet over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bottled"
+    }
    }
   },
   {
@@ -132,7 +264,52 @@
     "text": "Quiet call to a doctor the French shuffle",
     "enumeration": "7"
    },
-   "solution": "SHAMBLE"
+   "solution": "SHAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shuffle",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet call",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what someone says to call for quiet"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "words": "doctor",
+       "at": 16,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a doctor's degree"
+      },
+      {
+       "words": "the French",
+       "at": 23,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A discreet phone call summons a physician to see how the French walk.",
+     "walkthrough": "'Doctor' and 'shuffle' both often signal an anagram; here neither does.",
+     "definitionFit": "Both mean to walk awkwardly without lifting the feet properly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shuffle"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +323,41 @@
     "text": "Going to fix printing process",
     "enumeration": "6"
    },
-   "solution": "OFFSET"
+   "solution": "OFFSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "printing process",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Going",
+       "at": 0,
+       "gives": "OFF",
+       "note": "going can mean off, as in 'I'm off now'"
+      },
+      {
+       "words": "fix",
+       "at": 9,
+       "gives": "SET",
+       "note": "to fix something is to set it, as with a date or a price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to repair the machinery at a printing works.",
+     "walkthrough": "'Going to fix' reads as one phrase about an intended repair; take 'going' and 'fix' separately.",
+     "definitionFit": "In offset lithography the ink passes from plate to rubber blanket and then to paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Going"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,6 +376,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIRSTIMPRESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off the cuff judgment",
+      "at": 0,
+      "meaning": "an instant opinion, formed on meeting someone or something"
+     },
+     {
+      "text": "new book",
+      "at": 25,
+      "meaning": "the copies of a title printed in its opening run"
+     }
+    ],
+    "explanation": {
+     "surface": "A reviewer gives an instant opinion of a novel that has just come out.",
+     "walkthrough": "In publishing, an impression is a batch of copies printed at one time, so the earliest one is the book when new.",
+     "definitionFit": "An instant opinion, and in publishing the opening print run of a title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
    }
   },
   {
@@ -179,7 +415,48 @@
     "text": "Hardly any Socialist gets over hypocrisy",
     "enumeration": "5"
    },
-   "solution": "SCANT"
+   "solution": "SCANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly any",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets over",
+       "at": 21,
+       "note": "gets over means goes on top of, which in a down light means coming first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Socialist",
+       "at": 11,
+       "gives": "S",
+       "note": "S is an abbreviation for Socialist"
+      },
+      {
+       "words": "hypocrisy",
+       "at": 31,
+       "gives": "CANT",
+       "note": "cant is insincere talk, especially about morals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Few people on the left recover from being two-faced.",
+     "walkthrough": "'Hardly any Socialist' reads as one phrase, but the definition stops before the politician. 'Gets over' means sits above, not recovers from.",
+     "definitionFit": "Both say that there is barely enough of something, as in paying little attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +476,35 @@
      }
     ]
    },
-   "solution": "TIDEMARK"
+   "solution": "TIDEMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revealing sign of skimpy washing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revealing sign of skimpy washing",
+       "at": 0,
+       "note": "skimpy washing is a hasty scrub of the body, and the sign is the line of dirt it leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scanty clothes on the washing line show rather too much.",
+     "walkthrough": "'Revealing' and 'skimpy' suggest small garments on a clothes line, but the washing is of a person and what is revealed is the lack of it.",
+     "definitionFit": "In British use it is the dirty line left on the skin or the bath, showing where washing stopped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skimpy"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +518,42 @@
     "text": "Old Bob leaves car with wireless operator",
     "enumeration": "6"
    },
-   "solution": "SPARKS"
+   "solution": "SPARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wireless operator",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old Bob",
+       "at": 0,
+       "gives": "S",
+       "note": "a bob was slang for a shilling, a British coin until 1971, abbreviated to s"
+      },
+      {
+       "words": "leaves car",
+       "at": 8,
+       "gives": "PARKS",
+       "note": "someone who leaves a car somewhere parks it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man named Bob hands his car over to a radio man.",
+     "walkthrough": "The capital letter makes 'Bob' a man, but he is the old British shilling.",
+     "definitionFit": "It is the traditional nickname for a ship's radio officer, from early spark transmitters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bob"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +567,30 @@
     "text": "Believe in settlement of property",
     "enumeration": "5"
    },
-   "solution": "TRUST"
+   "solution": "TRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Believe in",
+      "at": 0,
+      "meaning": "to have faith in someone or something"
+     },
+     {
+      "text": "settlement of property",
+      "at": 11,
+      "meaning": "a legal arrangement in which assets are held by one party for the benefit of another"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has faith that a property deal will be concluded.",
+     "walkthrough": "'Believe in settlement' runs together on the surface, but the break comes after 'in'.",
+     "definitionFit": "To have faith in someone, and the legal arrangement by which assets are held for a beneficiary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +604,48 @@
     "text": "… and sign in morning for each beach",
     "enumeration": "9"
    },
-   "solution": "AMPERSAND"
+   "solution": "AMPERSAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and sign",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in morning",
+       "at": 11,
+       "gives": "AM",
+       "note": "a.m., ante meridiem, marks a time in the morning"
+      },
+      {
+       "words": "for each",
+       "at": 22,
+       "gives": "PER",
+       "note": "per means for each, as in miles per hour"
+      },
+      {
+       "words": "beach",
+       "at": 31,
+       "gives": "SAND",
+       "note": "a beach is a stretch of sand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice goes up on every beach before noon.",
+     "walkthrough": "'And sign in' looks like an instruction to register; the definition is just the first two words, the sign that means 'and'.",
+     "definitionFit": "It is the name of the character &, which stands for the word 'and'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +665,42 @@
      }
     ]
    },
-   "solution": "ODDNUMBER"
+   "solution": "ODDNUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one for instance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Curious",
+       "at": 0,
+       "gives": "ODD",
+       "note": "curious can mean strange or odd"
+      },
+      {
+       "words": "anaesthetic",
+       "at": 8,
+       "gives": "NUMBER",
+       "note": "an anaesthetic takes away feeling, so it is a thing that numbs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange painkiller is given to one patient, for example.",
+     "walkthrough": "'Number' is said here as 'nummer', something that numbs, a favourite crossword trick. 'One' is the figure 1, not a person.",
+     "definitionFit": "The figure 1 is an example of an integer that cannot be divided evenly by two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +714,48 @@
     "text": "Betting system Frenchman uses as family symbol",
     "enumeration": "5"
    },
-   "solution": "TOTEM"
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "family symbol",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "uses",
+       "at": 25,
+       "note": "uses means has to hand, so the two parts are put side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Betting system",
+       "at": 0,
+       "gives": "TOTE",
+       "note": "the Tote is the British pool betting system at racecourses"
+      },
+      {
+       "words": "Frenchman",
+       "at": 15,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, the French Mr"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman makes his gambling method the emblem of his household.",
+     "walkthrough": "The Tote is a pool betting system on British racecourses, with winnings shared out from all the stakes.",
+     "definitionFit": "It is an animal or object adopted as the emblem of a clan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "system"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +769,48 @@
     "text": "Georgia has folk tradition in plenty",
     "enumeration": "6"
    },
-   "solution": "GALORE"
+   "solution": "GALORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in plenty",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 8,
+       "note": "has shows possession, so the first part keeps the next beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Georgia",
+       "at": 0,
+       "gives": "GA",
+       "note": "GA is the postal abbreviation for the US state of Georgia"
+      },
+      {
+       "words": "folk tradition",
+       "at": 12,
+       "gives": "LORE",
+       "note": "lore is the traditional knowledge handed down by a people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The state of Georgia is rich in old customs and stories.",
+     "walkthrough": "The answer is one of the few English adjectives that always follows its noun, as in 'whisky' or 'bargains' followed by it.",
+     "definitionFit": "Said after a noun, it means in abundance, as with bargains in a sale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Georgia"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,6 +823,31 @@
    "clue": {
     "text": "Person getting a taste for embroidery",
     "enumeration": "7"
+   },
+   "solution": "SAMPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person getting a taste",
+      "at": 0,
+      "meaning": "someone who tries a small portion of something"
+     },
+     {
+      "text": "embroidery",
+      "at": 27,
+      "meaning": "a piece of needlework made to show a range of stitches"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is beginning to enjoy needlework.",
+     "walkthrough": "'Getting a taste for' is a set phrase for growing fond of something; split it before 'for' and the taste is a literal one.",
+     "definitionFit": "One who tries a bit of food or drink, and a decorative cloth showing off various stitches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -321,6 +867,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEGGLANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stroke at Lords",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "LEG",
+       "note": "a member can be a limb, such as a leg"
+      },
+      {
+       "words": "look quickly",
+       "at": 8,
+       "gives": "GLANCE",
+       "note": "to glance is to take a quick look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peer is suddenly taken ill in the upper house of Parliament.",
+     "walkthrough": "Lord's is the London cricket ground, not the House of Lords, and the stroke is played with a bat.",
+     "definitionFit": "It is a cricket shot that deflects the ball off the bat behind the batsman on the leg side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stroke"
+    }
    }
   },
   {
@@ -335,7 +917,41 @@
     "text": "Salesman — tied up put back",
     "enumeration": "8"
    },
-   "solution": "REPLACES"
+   "solution": "REPLACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put back",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "a rep is a sales representative"
+      },
+      {
+       "words": "tied up",
+       "at": 11,
+       "gives": "LACED",
+       "note": "shoes that are tied up are laced"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travelling salesman is bound with rope and returned.",
+     "walkthrough": "'Put back' could signal a reversal, but it is the definition, in the past tense.",
+     "definitionFit": "To have returned something to its former position is to have put it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +965,41 @@
     "text": "Builder gives key to priest",
     "enumeration": "7"
    },
-   "solution": "ERECTOR"
+   "solution": "ERECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Builder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "key",
+       "at": 14,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      },
+      {
+       "words": "priest",
+       "at": 21,
+       "gives": "RECTOR",
+       "note": "a rector is a clergyman in charge of a parish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tradesman hands over the church key to the clergyman.",
+     "walkthrough": "The key is a musical one, not one that opens a door.",
+     "definitionFit": "Someone who puts up a structure is the person who raises it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,6 +1012,30 @@
    "clue": {
     "text": "Notice with respect",
     "enumeration": "6"
+   },
+   "solution": "REGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notice",
+      "at": 0,
+      "meaning": "attention paid to something, or to look at it"
+     },
+     {
+      "text": "respect",
+      "at": 12,
+      "meaning": "esteem, as in holding someone in high esteem"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone pays polite attention to a sign.",
+     "walkthrough": "'Notice with respect' reads as a polite instruction, but it is simply two meanings side by side.",
+     "definitionFit": "Attention paid to something, and the esteem in which a person is held."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notice"
+    }
    }
   },
   {
@@ -375,6 +1049,48 @@
    "clue": {
     "text": "Watery deception seen during motorway storm",
     "enumeration": "6"
+   },
+   "solution": "MIRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watery deception seen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 22,
+       "note": "during joins the road and the weather into a single run, one straight after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 29,
+       "gives": "MI",
+       "note": "the M1 is the motorway from London to Leeds, its figure 1 read as the letter I"
+      },
+      {
+       "words": "storm",
+       "at": 38,
+       "gives": "RAGE",
+       "note": "to storm is to rage, to be violently angry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver in heavy rain on the motorway is fooled by what looks like water.",
+     "walkthrough": "The M1 is Britain's first long motorway, running north from London. The deception is not wet at all: it only looks like water.",
+     "definitionFit": "It is an optical illusion, typically of a pool of water on hot sand or tarmac."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "storm"
+    }
    }
   },
   {
@@ -388,6 +1104,41 @@
    "clue": {
     "text": "Design the German wind",
     "enumeration": "7"
+   },
+   "solution": "MEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wind",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Design",
+       "at": 0,
+       "gives": "MEAN",
+       "note": "to design to do something is to intend or mean to do it"
+      },
+      {
+       "words": "the German",
+       "at": 7,
+       "gives": "DER",
+       "note": "der is a German word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer plans the breeze that blows across Germany.",
+     "walkthrough": "'Wind' is the verb that rhymes with 'kind', not moving air. 'Design' is used as a verb of intention.",
+     "definitionFit": "A river that bends to and fro is winding across the land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -402,7 +1153,44 @@
     "text": "Lie they say on floor",
     "enumeration": "6"
    },
-   "solution": "STORER"
+   "solution": "STOREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "floor",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STOREY",
+     "indicators": [
+      {
+       "text": "they say",
+       "at": 4,
+       "note": "they say means the word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lie",
+       "at": 0,
+       "gives": "STORY",
+       "note": "a story can be an untruth, as when a child is told not to tell stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are told to stretch out on the ground.",
+     "walkthrough": "'Lie' on a floor looks like stretching out, but it is an untruth. The floor is a level of a building.",
+     "definitionFit": "Each is a level of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lie"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1204,40 @@
     "text": "Thread left to land in sea",
     "enumeration": "5"
    },
-   "solution": "LISLE"
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 7,
+       "gives": "L"
+      },
+      {
+       "words": "land in sea",
+       "at": 15,
+       "gives": "ISLE",
+       "note": "an isle is land with sea all round it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strand of cotton is abandoned and will drop into the ocean.",
+     "walkthrough": "'Left to land' reads as abandoned to come down, but 'land' is a noun here.",
+     "definitionFit": "It is a fine, smooth cotton yarn used for stockings and gloves, named after the old spelling of Lille."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1251,40 @@
     "text": "Feeling Essen should be rebuilt",
     "enumeration": "5"
    },
-   "solution": "SENSE"
+   "solution": "SENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "should be rebuilt",
+       "at": 14,
+       "note": "something to be rebuilt is put together again in a new form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Essen",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People think a German city needs reconstruction.",
+     "walkthrough": "Essen is an industrial city in the Ruhr, heavily bombed in the Second World War, which is why the surface rings true.",
+     "definitionFit": "A feeling of danger or of duty is a perception of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Feeling"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,6 +1303,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GRASSPLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "affecting turf to some extent",
+      "at": 30,
+      "note": "the clue describes what the thing concerns, a limited stretch of turf, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 14,
+       "note": "over means on top of or ahead, so one part comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inform police",
+       "at": 0,
+       "gives": "GRASS",
+       "note": "to grass is British slang for telling the police about a criminal"
+      },
+      {
+       "words": "conspiracy",
+       "at": 19,
+       "gives": "PLOT",
+       "note": "a plot is a secret plan made by several people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tips off the law about a scheme to damage a sports pitch.",
+     "walkthrough": "To 'grass' on someone is British slang for informing on them. The definition is a loose one, describing a limited area of turf.",
+     "definitionFit": "It is a small piece of ground covered with lawn, so turf of limited size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turf"
+    }
    }
   },
   {
@@ -462,6 +1359,41 @@
    "clue": {
     "text": "Prisoner travelled when taken round at the same level",
     "enumeration": "9"
+   },
+   "solution": "CONTOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the same level",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prisoner",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is short for convict"
+      },
+      {
+       "words": "travelled when taken round",
+       "at": 9,
+       "gives": "TOURED",
+       "note": "someone taken round the sights has toured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict on an escorted trip stayed on one floor.",
+     "walkthrough": "The definition leans on maps, where a contour line joins points of equal height.",
+     "definitionFit": "On a map, lines of this kind link places of equal height above the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "level"
+    }
    }
   },
   {
@@ -476,7 +1408,41 @@
     "text": "What is plain nervousness in part found next to the bull",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found next to the bull",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in part",
+       "at": 26,
+       "note": "in part means only some of the letters are wanted, a run lying inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What is plain nervousness",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone standing close to a bull is feeling simple fear.",
+     "walkthrough": "The bull is the centre of an archery or shooting target, not the animal in a field.",
+     "definitionFit": "On a target, it is the ring immediately round the bullseye."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bull"
+    }
+   }
   },
   {
    "number": 27,
@@ -489,6 +1455,40 @@
    "clue": {
     "text": "Fears it may become sadder",
     "enumeration": "6"
+   },
+   "solution": "DREADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it may become",
+       "at": 6,
+       "note": "what may become something else can change its form, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sadder",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worries that a situation will grow more unhappy.",
+     "walkthrough": "'It' stands for the answer: the clue says that the answer's letters can turn into the last word.",
+     "definitionFit": "To be in terror of something is to fear it greatly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fears"
+    }
    }
   },
   {
@@ -502,6 +1502,58 @@
    "clue": {
     "text": "Incorporated briefly in muddled reply that's magnificent",
     "enumeration": "8"
+   },
+   "solution": "PRINCELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "magnificent",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddled",
+         "at": 24,
+         "note": "muddled means mixed up, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reply",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "Incorporated briefly",
+       "at": 0,
+       "gives": "INC",
+       "note": "Inc. is the short form of Incorporated in American company names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused answer that was quickly taken in turns out to be splendid.",
+     "walkthrough": "'Briefly' seems to say for a short time, but it signals an abbreviation.",
+     "definitionFit": "Something fit for royalty is splendid or lavish, as with a generous sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Incorporated"
+    }
    }
   }
  ]

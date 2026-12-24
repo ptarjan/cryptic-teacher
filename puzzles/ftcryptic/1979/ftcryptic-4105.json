@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-10",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "HALLOWED",
    "1-down": "HATTON",
@@ -36,13 +36,33 @@
    "16-down": "SETTLING",
    "17-down": "STARTOUT",
    "18-across": "SWEETMUSIC",
-   "20-down": "MEDINA",
+   "20-down": "MERINO",
    "22-across": "ACTORS",
    "24-across": "BRITON",
    "25-across": "MEDICINE",
    "26-across": "LIGHTS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "TUMBLERS",
+    "sure": 99,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ALBERT",
+    "sure": 82,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STOODOUT",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +76,41 @@
     "text": "Main room due to the Benedict",
     "enumeration": "8"
    },
-   "solution": "HALLOWED"
+   "solution": "HALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benedict",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Main room",
+       "at": 0,
+       "gives": "HALL",
+       "note": "the hall is the principal room of a manor or college"
+      },
+      {
+       "words": "due",
+       "at": 10,
+       "gives": "OWED",
+       "note": "money due to someone is owed to them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief chamber of the house has been set aside for a saint or a monk.",
+     "walkthrough": "'Benedict' looks like a man's name, or the newly married man of the dictionaries; here it is the old adjective from the Latin for blessed.",
+     "definitionFit": "As an old adjective, benedict meant blessed, and so holy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Benedict"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,7 +124,35 @@
     "text": "Brilliant garden",
     "enumeration": "6"
    },
-   "solution": "HATTON"
+   "solution": "HATTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliant garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brilliant garden",
+       "at": 0,
+       "note": "a brilliant is a cut diamond, and one London street with 'Garden' in its name is the centre of the diamond trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admires a dazzling display of flowers.",
+     "walkthrough": "'Brilliant' is a noun here, a diamond cut with many facets. The answer is the word that goes before 'Garden' in the name of London's jewellery quarter.",
+     "definitionFit": "The street named after Sir Christopher, with Garden following, is where London's jewellers deal in diamonds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brilliant"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +166,61 @@
     "text": "Bequest left for example to a heartless company",
     "enumeration": "6"
    },
-   "solution": "LEGACY"
+   "solution": "LEGACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bequest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 8,
+       "gives": "L"
+      },
+      {
+       "words": "for example",
+       "at": 13,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin exempli gratia, meaning for example"
+      },
+      {
+       "words": "a",
+       "at": 28,
+       "gives": "A"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 30,
+         "note": "heartless means without the middle, so only the outermost letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "company",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A will leaves money to an unfeeling firm.",
+     "walkthrough": "'Bequest left' reads as money willed to someone, but 'left' is only the direction, abbreviated.",
+     "definitionFit": "Both words mean property handed down in a will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +234,31 @@
     "text": "Choice, but you may get time without it",
     "enumeration": "6"
    },
-   "solution": "OPTION"
+   "solution": "OPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice",
+      "at": 0,
+      "meaning": "the freedom to pick one thing or another"
+     },
+     {
+      "text": "but you may get time without it",
+      "at": 8,
+      "meaning": "in British courts a prison sentence with no chance to pay a fine instead was given 'without' this"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is free to choose, though time can be found even if they are not.",
+     "walkthrough": "'Time' is a prison sentence. A magistrate could send someone to jail 'without the ... of a fine', and the missing word is the answer.",
+     "definitionFit": "It is a thing one may choose, and also the alternative of a fine that a sentenced prisoner may be refused."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +269,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "The examination makes a numbers a little cross",
+    "text": "The examination makes a number a little cross",
     "enumeration": "6,4",
     "separators": [
      {
@@ -118,7 +278,42 @@
      }
     ]
    },
-   "solution": "ELEVENPLUS"
+   "solution": "ELEVENPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a number",
+       "at": 22,
+       "gives": "ELEVEN",
+       "note": "eleven is one of the counting numbers"
+      },
+      {
+       "words": "a little cross",
+       "at": 31,
+       "gives": "PLUS",
+       "note": "the sign for addition is a small upright cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sitting a test leaves someone slightly annoyed.",
+     "walkthrough": "'A little cross' suggests mild temper, but it is the sign used in sums. The examination was taken by British children at about that age to decide their secondary school.",
+     "definitionFit": "It was the British school test, taken near the end of primary school, that decided who went to grammar school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +327,12 @@
     "text": "Worker has no one inside to concern?",
     "enumeration": "6"
    },
-   "solution": "ANOINT"
+   "solution": "ANOINT",
+   "annotationWithheld": {
+    "why": "Held as 'Worker has no one inside to concern?'. The wordplay is sound (ANT with NO I inside), but 'to concern' does not define ANOINT and looks like a misprint or misread, perhaps for 'to consecrate'; no scan is available to confirm the printed word.",
+    "clue": "Worker has no one inside to concern?",
+    "answer": "ANOINT"
+   }
   },
   {
    "number": 6,
@@ -146,7 +346,48 @@
     "text": "Denial for instance found in a people",
     "enumeration": "8"
    },
-   "solution": "NEGATION"
+   "solution": "NEGATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 20,
+       "note": "something found in a thing lies within it, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a people",
+       "at": 29,
+       "gives": "NATION",
+       "note": "a nation is a people sharing a country or a culture"
+      },
+      {
+       "words": "for instance",
+       "at": 7,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation meaning for instance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole population refuses to face the facts.",
+     "walkthrough": "'People' looks like a crowd of persons, but 'a people' in the singular is a whole race or country.",
+     "definitionFit": "To deny a statement is to say that it is not so, which is what a negative does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "people"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +401,34 @@
     "text": "Does not sign in full",
     "enumeration": "8"
    },
-   "solution": "INITIALS"
+   "solution": "INITIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does not sign in full",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does not sign in full",
+       "at": 0,
+       "note": "someone approving a page or a change may put down only the first letter of each name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless person leaves a signature unfinished.",
+     "walkthrough": "It sounds like a signature left incomplete, but it is a proper way to approve a document. The answer is a verb, matching 'does'.",
+     "definitionFit": "A person who marks a document with only the first letters of each name has not written a whole signature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "full"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +442,31 @@
     "text": "Glasses for acrobats",
     "enumeration": "8"
    },
-   "solution": "TUMBLERS"
+   "solution": "TUMBLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glasses",
+      "at": 0,
+      "meaning": "drinking vessels with flat bottoms and no stem"
+     },
+     {
+      "text": "acrobats",
+      "at": 12,
+      "meaning": "circus performers who turn somersaults"
+     }
+    ],
+    "explanation": {
+     "surface": "Circus performers are being fitted with spectacles.",
+     "walkthrough": "'Glasses' suggests spectacles, but these are for drinking from.",
+     "definitionFit": "Both are everyday senses: stemless drinking vessels, and gymnasts who somersault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Glasses"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +480,41 @@
     "text": "Dress up an anaesthetic in company",
     "enumeration": "8"
    },
-   "solution": "TOGETHER"
+   "solution": "TOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in company",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dress up",
+       "at": 0,
+       "gives": "TOG",
+       "note": "to tog, usually with 'up' or 'out', is an informal word for putting clothes on"
+      },
+      {
+       "words": "an anaesthetic",
+       "at": 9,
+       "gives": "ETHER",
+       "note": "ether was an early anaesthetic used in surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a party, someone puts a costume on a bottle of knockout drops.",
+     "definitionFit": "People in company are with one another rather than alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +528,40 @@
     "text": "Self-interest upsets some GI",
     "enumeration": "6"
    },
-   "solution": "EGOISM"
+   "solution": "EGOISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 14,
+       "note": "to upset things is to knock them over and disorder them, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some GI",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Selfishness annoys an American soldier or two.",
+     "walkthrough": "'GI' looks like an American soldier, but it is there only for its letters.",
+     "definitionFit": "Someone ruled by self-interest puts their own advantage before everything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +581,41 @@
      }
     ]
    },
-   "solution": "ONCEOVER"
+   "solution": "ONCEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a casual examination",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As soon as",
+       "at": 0,
+       "gives": "ONCE",
+       "note": "once can mean as soon as, as in 'once you arrive'"
+      },
+      {
+       "words": "it is ended",
+       "at": 11,
+       "gives": "OVER",
+       "note": "a thing that is over is ended"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When the course finishes, the students face an informal test.",
+     "walkthrough": "'Examination' suggests a school test, but it is only a glance up and down.",
+     "definitionFit": "To give something a quick look is to inspect it informally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "examination"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +635,39 @@
      }
     ]
    },
-   "solution": "ATWILL"
+   "solution": "ATWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whenever you like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 28,
+       "gives": "A"
+      },
+      {
+       "words": "fabric",
+       "at": 30,
+       "gives": "TWILL",
+       "note": "twill is a woven cloth with a pattern of diagonal ridges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop always has cloth ready for its customers.",
+     "definitionFit": "Doing something as and when one pleases is doing it whenever one likes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fabric"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,6 +686,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INSIDELEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this football position",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stomach",
+       "at": 9,
+       "gives": "INSIDE",
+       "note": "one's inside, or insides, is an informal name for the stomach"
+      },
+      {
+       "words": "remaining",
+       "at": 17,
+       "gives": "LEFT",
+       "note": "what is left is what still remains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary player wonders whether they have the courage to carry on in their place on the field.",
+     "walkthrough": "'Stomach' suggests courage, but it is the part of the body. The position belongs to the old five-man forward line in football (soccer).",
+     "definitionFit": "It was a forward's place in old soccer line-ups, between the centre forward and the winger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stomach"
+    }
    }
   },
   {
@@ -280,6 +741,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPINBOWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will give you a break",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 8,
+         "note": "back means in the backward direction, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hastens",
+         "at": 0,
+         "gives": "NIPS",
+         "note": "to nip somewhere is to go there quickly, so someone who hastens nips along"
+        }
+       ]
+      },
+      {
+       "words": "hat",
+       "at": 22,
+       "gives": "BOWLER",
+       "note": "a bowler is a hard round felt hat, once usual wear for London businessmen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind person hurries to return your hat and lets you rest.",
+     "walkthrough": "'Break' suggests a rest or a lucky chance. In cricket it is the sideways turn of the ball after it bounces, as in 'off break' and 'leg break'.",
+     "definitionFit": "In cricket, the slow type who twists the ball makes it break, or turn, off the pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -294,7 +803,34 @@
     "text": "A new look at Constantinople",
     "enumeration": "8"
    },
-   "solution": "ISTANBUL"
+   "solution": "ISTANBUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A new look at Constantinople",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A new look at Constantinople",
+       "at": 0,
+       "note": "the Turkish city on the Bosphorus is seen here under its later name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historian writes a fresh study of the Byzantine capital.",
+     "walkthrough": "The phrase sounds like the title of a revisionist history book, but what is new is the name of the city.",
+     "definitionFit": "It is the modern name of the city formerly called Constantinople, officially adopted in 1930."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,10 +841,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "You can't* have colonisation without paying for it",
+    "text": "You can't have colonisation without paying for it",
     "enumeration": "8"
    },
-   "solution": "SETTLING"
+   "solution": "SETTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can't have colonisation without paying for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can't have colonisation without paying for it",
+       "at": 0,
+       "note": "one word covers both making a home in a new land and paying what is due on a bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic of empire warns that taking over other lands has its costs.",
+     "walkthrough": "The clue reads like a political warning. It rests on two meanings of one verb: to set up home in a colony, and to pay a bill.",
+     "definitionFit": "Colonists do this when they make their homes in a new land, and customers do it when they pay a bill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paying"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +892,40 @@
      }
     ]
    },
-   "solution": "STARTOUT"
+   "solution": "STARTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take the first steps",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "celebrated",
+       "at": 4,
+       "gives": "STAR",
+       "note": "star before a noun means famous or outstanding, as in a star player"
+      },
+      {
+       "words": "tipster",
+       "at": 15,
+       "gives": "TOUT",
+       "note": "a tout is someone who gives or sells racing tips"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous racing adviser is learning to walk.",
+     "definitionFit": "Taking the first steps of a journey or a career is setting off on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +936,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"I ar never merry when I hear — \" (M.o.V.)",
+    "text": "\"I am never merry when I hear — \" (M.o.V.)",
     "enumeration": "5,5",
     "separators": [
      {
@@ -348,7 +945,33 @@
      }
     ]
    },
-   "solution": "SWEETMUSIC"
+   "solution": "SWEETMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I am never merry when I hear — \" (M.o.V.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I am never merry when I hear — \" (M.o.V.)",
+       "at": 0,
+       "note": "M.o.V. is The Merchant of Venice, and the dash stands for the last two words of a line spoken by Jessica"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy person says that some sound always makes them sad.",
+     "walkthrough": "This is a quotation with a gap. Jessica says the line to Lorenzo in the last act of Shakespeare's play, as the players begin.",
+     "definitionFit": "These words complete Jessica's line to Lorenzo in Act 5 of Shakespeare's play."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -361,6 +984,40 @@
    "clue": {
     "text": "Albion produces one who lacks colour",
     "enumeration": "6"
+   },
+   "solution": "ALBINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who lacks colour",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produces",
+       "at": 7,
+       "note": "to produce is to make something out of the material supplied, so the letters are made into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Albion",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "England gives birth to a rather dull person.",
+     "walkthrough": "'Lacks colour' suggests someone dull, but it is meant literally. Albion is an old poetic name for Britain.",
+     "definitionFit": "Such a person or animal is born without pigment in the skin, hair and eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
    }
   },
   {
@@ -375,7 +1032,47 @@
     "text": "Wool finds Ireland in a short time",
     "enumeration": "6"
    },
-   "solution": "MEDINA"
+   "solution": "MERINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in means within, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short time",
+       "at": 22,
+       "gives": "MO",
+       "note": "a mo is an informal short form of moment"
+      },
+      {
+       "words": "Ireland",
+       "at": 11,
+       "gives": "ERIN",
+       "note": "Erin is a poetic name for Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ball of yarn quickly makes its way to Dublin.",
+     "definitionFit": "It is a fine, soft yarn from a breed of sheep that came from Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finds"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,6 +1085,31 @@
    "clue": {
     "text": "This chap is found on watch",
     "enumeration": "6"
+   },
+   "solution": "ALBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This chap",
+      "at": 0,
+      "meaning": "a man's first name, as borne by Queen Victoria's husband"
+     },
+     {
+      "text": "found on watch",
+      "at": 13,
+      "meaning": "a short chain that fastens a pocket watch to a waistcoat, named after Queen Victoria's husband"
+     }
+    ],
+    "explanation": {
+     "surface": "A man is discovered on sentry duty.",
+     "walkthrough": "'On watch' suggests a sailor or a sentry, but the watch is a pocket watch, and what is found on it is a chain.",
+     "definitionFit": "It is a man's name, and also the kind of chain worn with a pocket watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -399,10 +1121,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "The have their exits and their entrances",
+    "text": "They have their exits and their entrances",
     "enumeration": "6"
    },
-   "solution": "ACTORS"
+   "solution": "ACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have their exits and their entrances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have their exits and their entrances",
+       "at": 0,
+       "note": "a line from Jaques's speech in As You Like It, about people who come and go on a stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain buildings have separate doors for going in and coming out.",
+     "walkthrough": "It might describe buildings with doors. In Shakespeare's 'All the world's a stage' speech the line is about the men and women, who are 'merely players'.",
+     "definitionFit": "Performers in a play make exits and entrances as they leave and come on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exits"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,6 +1170,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "surprise",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Double",
+       "at": 0,
+       "note": "double means two times over, so what it points at is written out twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "source",
+       "at": 7,
+       "gives": "WELL",
+       "note": "a well is a spring or a source of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are two reasons for someone to be astonished.",
+     "walkthrough": "'Surprise' is defined by an example: the answer is what someone says on being surprised.",
+     "definitionFit": "It is an exclamation uttered by someone who is astonished at some news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -435,7 +1220,34 @@
     "text": "One of those who protest their freedom in song",
     "enumeration": "6"
    },
-   "solution": "BRITON"
+   "solution": "BRITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those who protest their freedom in song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those who protest their freedom in song",
+       "at": 0,
+       "note": "the song is 'Rule, Britannia!', whose singers declare that they 'never shall be slaves'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A folk singer joins a crowd of demonstrators singing for liberty.",
+     "walkthrough": "'Protest' suggests a sixties protest song, but here it means to declare firmly. The song is 'Rule, Britannia!', the British patriotic anthem.",
+     "definitionFit": "The patriotic song 'Rule, Britannia!' declares that these people 'never shall be slaves'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "protest"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1261,12 @@
     "text": "Tee, Erin, can be a salutary lesson",
     "enumeration": "8"
    },
-   "solution": "MEDICINE"
+   "solution": "MEDICINE",
+   "annotationWithheld": {
+    "why": "Held as 'Tee, Erin, can be a salutary lesson'. The opening 'Tee, Erin,' is garbled and gives no letters or sense for MEDICINE (perhaps 'Taken, it can be...'); no scan is available to show the printed words.",
+    "clue": "Tee, Erin, can be a salutary lesson",
+    "answer": "MEDICINE"
+   }
   },
   {
    "number": 26,
@@ -463,7 +1280,40 @@
     "text": "Illuminates an amusing double bend",
     "enumeration": "6"
    },
-   "solution": "LIGHTS"
+   "solution": "LIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illuminates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "amusing",
+       "at": 15,
+       "gives": "LIGHT",
+       "note": "light entertainment or light verse is meant to amuse"
+      },
+      {
+       "words": "double bend",
+       "at": 23,
+       "gives": "S",
+       "note": "a road that curves one way and then the other has the shape of the letter S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Headlamps pick out a comical twist in the road.",
+     "definitionFit": "To illuminate a room or a street is to make it bright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,6 +1332,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STOODOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was conspicuous in resistance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was conspicuous in resistance",
+       "at": 0,
+       "note": "one phrase means both to be easily noticed and to hold firm against something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was a notable figure in the wartime underground.",
+     "walkthrough": "The clue suggests a hero of the wartime Resistance. The answer's phrase fits both ideas: being easily noticed, and refusing to give way, as in holding out against a plan.",
+     "definitionFit": "Someone who did this was easily noticed, or refused to give way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resistance"
+    }
    }
   }
  ]

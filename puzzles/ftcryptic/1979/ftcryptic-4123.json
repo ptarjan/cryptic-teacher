@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "DEADLY",
    "1-down": "DOGMA",
@@ -40,8 +40,23 @@
    "17-down": "INGRATE",
    "18-across": "CABLE",
    "20-across": "STAG"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "BESTMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "EXEUNT",
+    "sure": 80,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,10 +67,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Comparatively applied to the -/ female",
+    "text": "Comparatively applied to the female",
     "enumeration": "6"
    },
-   "solution": "DEADLY"
+   "solution": "DEADLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively applied to the female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Comparatively applied to the female",
+       "at": 0,
+       "note": "Kipling's poem compares the sexes with the word 'more' and finds the female of the species the greater danger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making a relative judgement about a woman.",
+     "walkthrough": "The clue leans on Kipling's line that the female of the species is 'more' this 'than the male'; 'Comparatively' points to that comparison.",
+     "definitionFit": "Kipling's refrain uses this adjective, with 'more', to call the female of the species more lethal than the male."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comparatively"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,7 +111,51 @@
     "text": "Am up to follow the doctrine",
     "enumeration": "5"
    },
-   "solution": "DOGMA"
+   "solution": "DOGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doctrine",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to follow",
+       "at": 6,
+       "gives": "DOG",
+       "note": "to dog someone is to follow them closely"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 3,
+         "note": "up means upwards in a down entry, so what it points at is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Am",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A believer says they are ready to obey the teachings.",
+     "walkthrough": "'To follow' looks like obeying a teaching, but it is the sort of following a detective does.",
+     "definitionFit": "Both are a set of beliefs laid down by an authority, such as a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +169,33 @@
     "text": "They dance under its bridge",
     "enumeration": "7"
    },
-   "solution": "AVIGNON"
+   "solution": "AVIGNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They dance under its bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They dance under its bridge",
+       "at": 0,
+       "note": "a French children's song tells of dancing at the bridge of a city in Provence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are holding a dance beneath a bridge.",
+     "walkthrough": "The song now says 'Sur le pont', on the bridge, but the dancing is often said to have been beneath it, 'sous le pont'.",
+     "definitionFit": "The French song about dancing at the bridge names this city on the Rhone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +206,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"Die, my dear doctor, the I shall\" (Palmerston)",
+    "text": "\"Die, my dear doctor, the — I shall\" (Palmerston)",
     "enumeration": "4,5",
     "separators": [
      {
@@ -103,7 +215,33 @@
      }
     ]
    },
-   "solution": "LASTTHING"
+   "solution": "LASTTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Die, my dear doctor, the — I shall\" (Palmerston)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Die, my dear doctor, the — I shall\" (Palmerston)",
+       "at": 0,
+       "note": "the quotation has a gap after 'the', to be filled with the missing words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dying statesman speaks to his physician.",
+     "walkthrough": "Lord Palmerston was a Victorian prime minister. His supposed dying words, usually given as ending 'I shall do', treat death as something he would leave until the end.",
+     "definitionFit": "These are the words missing from Palmerston's reputed deathbed remark, for what he would do after everything else."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +261,40 @@
      }
     ]
    },
-   "solution": "ASWELL"
+   "solution": "ASWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In addition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "bigwig",
+       "at": 22,
+       "gives": "SWELL",
+       "note": "swell is an old slang word for a person of wealth or importance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people announce that an important person has joined them.",
+     "walkthrough": "'In addition' reads as a mere opening to the sentence, but it is what the answer means.",
+     "definitionFit": "Both phrases mean 'too' or 'besides'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "addition"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +308,48 @@
     "text": "Black causes fighting in the street",
     "enumeration": "5"
    },
-   "solution": "SWART"
+   "solution": "SWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 29,
+       "gives": "ST",
+       "note": "St is the abbreviation for street on maps and signs"
+      },
+      {
+       "words": "fighting",
+       "at": 13,
+       "gives": "WAR",
+       "note": "war is fighting between armies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something dark sets off a brawl outdoors.",
+     "walkthrough": "The answer is an old, poetic word, related to 'swarthy'.",
+     "definitionFit": "It is an archaic word for dark in colour, close to 'swarthy'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Black"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +363,59 @@
     "text": "Doctor from the East on ship finds prohibition",
     "enumeration": "7"
    },
-   "solution": "EMBARGO"
+   "solution": "EMBARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prohibition",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from the starting point means that piece comes first and the next one sets out after it"
+      },
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on sets one piece against the next, which in a down entry lies below it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the East",
+       "at": 12,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      },
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is the degree Bachelor of Medicine"
+      },
+      {
+       "words": "ship",
+       "at": 24,
+       "gives": "ARGO",
+       "note": "the Argo was the ship in which Jason sought the Golden Fleece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oriental physician at sea learns that something is banned.",
+     "walkthrough": "The ship is one from Greek myth, not the usual SS.",
+     "definitionFit": "It is an official ban, usually on trade with a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ship"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +429,12 @@
     "text": "Tallies e.g. with what had to do",
     "enumeration": "9"
    },
-   "solution": "LEGISLATE"
+   "solution": "LEGISLATE",
+   "annotationWithheld": {
+    "why": "Tallies e.g. with what had to do: a word is missing between 'what' and 'had' (whoever had to do it), there is no scan to read it from, and 'Tallies e.g.' is the anagram fodder with no word left that signals the shuffle",
+    "clue": "Tallies e.g. with what had to do",
+    "answer": "LEGISLATE"
+   }
   },
   {
    "number": 8,
@@ -179,7 +448,46 @@
     "text": "Opposed to the governor In the street",
     "enumeration": "7"
    },
-   "solution": "AGAINST"
+   "solution": "AGAINST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the governor",
+       "at": 11,
+       "gives": "AGA",
+       "note": "an aga was a commander or governor in the Ottoman Empire"
+      },
+      {
+       "words": "In",
+       "at": 24,
+       "gives": "IN"
+      },
+      {
+       "words": "street",
+       "at": 31,
+       "gives": "ST",
+       "note": "St is the abbreviation for street on maps and signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A protester stands outdoors, hostile to the man in charge.",
+     "walkthrough": "The 'governor' is a Turkish one, a title that crosswords use often.",
+     "definitionFit": "Someone opposed to a plan is anti it, not in favour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "governor"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +501,35 @@
     "text": "Singular vegetable on the Walrus's agenda",
     "enumeration": "7"
    },
-   "solution": "CABBAGE"
+   "solution": "CABBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singular vegetable on the Walrus's agenda",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Singular vegetable on the Walrus's agenda",
+       "at": 0,
+       "note": "in Lewis Carroll's poem the Walrus lists things to talk of, among them a leafy vegetable in the plural; here just one is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walrus is chairing a meeting where one remarkable vegetable is up for discussion.",
+     "walkthrough": "'Singular' looks like 'remarkable' but is grammatical. In 'The Walrus and the Carpenter' the topics run from shoes and ships to this vegetable, in the plural, and kings.",
+     "definitionFit": "It is one of the leafy greens the Walrus proposes as a topic in Lewis Carroll's poem."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +543,48 @@
     "text": "To gain time, get up with speed",
     "enumeration": "9"
    },
-   "solution": "TEMPORISE"
+   "solution": "TEMPORISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To gain time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with sets one piece side by side with another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "speed",
+       "at": 26,
+       "gives": "TEMPO",
+       "note": "tempo is the speed of a piece of music"
+      },
+      {
+       "words": "get up",
+       "at": 14,
+       "gives": "RISE",
+       "note": "to rise is to get up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to leap out of bed quickly to save a few minutes.",
+     "walkthrough": "'To gain time' looks like saving minutes by hurrying, but the answer does the opposite: it means to stall.",
+     "definitionFit": "It is to delay or avoid committing oneself, so as to win a longer wait."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gain"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +604,46 @@
      }
     ]
    },
-   "solution": "MAINSTREET"
+   "solution": "MAINSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "master",
+       "at": 16,
+       "gives": "MA",
+       "note": "MA is the degree Master of Arts"
+      },
+      {
+       "words": "in",
+       "at": 23,
+       "gives": "IN"
+      },
+      {
+       "words": "Somerset town",
+       "at": 26,
+       "gives": "STREET",
+       "note": "Street is a town in Somerset, a county in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher in the west of England is given an unusual form of address.",
+     "walkthrough": "'Novel' looks like 'new', but it is a book: Sinclair Lewis's story of small-town America, published in 1920.",
+     "definitionFit": "Sinclair Lewis gave his 1920 book about small-town American life this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +657,35 @@
     "text": "Got up as a flower girl",
     "enumeration": "4"
    },
-   "solution": "ROSE"
+   "solution": "ROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got up",
+      "at": 0,
+      "meaning": "left one's bed or stood, in the past tense"
+     },
+     {
+      "text": "a flower",
+      "at": 10,
+      "meaning": "a garden bloom, often red and thorny"
+     },
+     {
+      "text": "girl",
+      "at": 19,
+      "meaning": "a woman's first name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has dressed in the costume of a girl selling blooms.",
+     "walkthrough": "'Got up as' suggests fancy dress, but 'Got up' is simply 'stood', and 'flower girl' splits into a bloom and a name.",
+     "definitionFit": "The word is the past tense of 'rise', a thorny garden bloom and a woman's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Got"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +699,47 @@
     "text": "Surprise for no one in Vietnam",
     "enumeration": "5"
    },
-   "solution": "HANOI"
+   "solution": "HANOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Vietnam",
+      "at": 20,
+      "note": "the definition gives only the country where the place is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Surprise",
+       "at": 0,
+       "gives": "HA",
+       "note": "ha is an exclamation of surprise"
+      },
+      {
+       "words": "no",
+       "at": 13,
+       "gives": "NO"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody in a south-east Asian country is startled.",
+     "walkthrough": "'No one' reads as 'nobody', but it is two separate words here. The definition says only where the place is.",
+     "definitionFit": "The city is the Vietnamese capital, so it is to be found in that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +750,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cap-i-pie in our mother tongue",
+    "text": "Cap-a-pie in our mother tongue",
     "enumeration": "4,2,3",
     "separators": [
      {
@@ -279,7 +763,34 @@
      }
     ]
    },
-   "solution": "HEADTOTOE"
+   "solution": "HEADTOTOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cap-a-pie in our mother tongue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cap-a-pie in our mother tongue",
+       "at": 0,
+       "note": "cap-a-pie is an old phrase from French, used of a knight in full armour, and its plain English equivalent is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says the name of a foreign dish in English.",
+     "walkthrough": "'Cap-a-pie' has nothing to do with caps or pies: it comes from Old French, and Hamlet's father's ghost is 'armed' in this way.",
+     "definitionFit": "The French phrase means covering the whole body, from top to bottom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cap-a-pie"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +804,41 @@
     "text": "Previous exam in symphonic composition",
     "enumeration": "8"
    },
-   "solution": "PASTORAL"
+   "solution": "PASTORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "symphonic composition",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Previous",
+       "at": 0,
+       "gives": "PAST",
+       "note": "past means previous or gone by"
+      },
+      {
+       "words": "exam",
+       "at": 9,
+       "gives": "ORAL",
+       "note": "an oral is an examination by spoken question and answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music student has already been tested on writing for an orchestra.",
+     "walkthrough": "Beethoven's Sixth Symphony is known by this name.",
+     "definitionFit": "Beethoven's Sixth, his symphony about the countryside, goes by this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,6 +851,58 @@
    "clue": {
     "text": "Cheap sale of damaged cars if on ice",
     "enumeration": "9"
+   },
+   "solution": "SACRIFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheap sale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on sets one piece against the next, which in a down entry lies below it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 14,
+         "note": "damaged things are broken out of their proper shape, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cars if",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "ice",
+       "at": 33,
+       "gives": "ICE",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dealer is selling off battered vehicles at a low price in case of a frost.",
+     "walkthrough": "'Cheap sale' is meant in the shop sense, as in goods going at a price below their worth.",
+     "definitionFit": "Traders use the word for letting goods go at a loss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sale"
+    }
    }
   },
   {
@@ -320,7 +917,48 @@
     "text": "Stay with mother and say you are ill",
     "enumeration": "8"
    },
-   "solution": "MALINGER"
+   "solution": "MALINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "say you are ill",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 5,
+       "note": "with sets one piece side by side with another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 10,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "Stay",
+       "at": 0,
+       "gives": "LINGER",
+       "note": "to linger is to stay on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is told to remain at home with a parent and claim to be sick.",
+     "walkthrough": "The definition leaves out that the claim is false: the person is dodging work or duty.",
+     "definitionFit": "It is to pretend sickness, claiming to be unwell to escape work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stay"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +972,12 @@
     "text": "It is no good in one. to be thankless",
     "enumeration": "7"
    },
-   "solution": "INGRATE"
+   "solution": "INGRATE",
+   "annotationWithheld": {
+    "why": "It is no good in one. to be thankless: the text breaks off at a full stop after 'one', no scan exists to check it, and as held 'no good' and 'one' give only NG and I, with nothing for the letters RATE",
+    "clue": "It is no good in one. to be thankless",
+    "answer": "INGRATE"
+   }
   },
   {
    "number": 18,
@@ -348,7 +991,35 @@
     "text": "Send a ropy message?",
     "enumeration": "5"
    },
-   "solution": "CABLE"
+   "solution": "CABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send a ropy message?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Send a ropy message?",
+       "at": 0,
+       "note": "'ropy' usually means poor in quality, but here it means made of rope, and the same word also covers telegraphing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being asked to send a badly written note.",
+     "walkthrough": "'Ropy' is British slang for 'of poor quality'; taken literally it points to a thick rope, which shares its name with a telegram.",
+     "definitionFit": "To send a telegram is described by a word that also names a thick, strong rope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ropy"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1030,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "We hope ' he wins, but he doesn't get the girl",
+    "text": "We hope he wins, but he doesn't get the girl",
     "enumeration": "4,3",
     "separators": [
      {
@@ -367,6 +1038,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BESTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We hope he wins, but he doesn't get the girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We hope he wins, but he doesn't get the girl",
+       "at": 0,
+       "note": "a wish for the finest competitor to succeed is also about someone at a wedding who is not the groom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are cheering on a suitor who will lose his sweetheart anyway.",
+     "walkthrough": "The clue recalls the saying 'may the best man win'. At a wedding the person of that name stands beside the groom, who marries the bride.",
+     "definitionFit": "He is the groom's attendant, and also the one the saying 'may the ... win' wishes well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wins"
+    }
    }
   },
   {
@@ -381,7 +1081,35 @@
     "text": "Party unpopular with Women's Lib",
     "enumeration": "4"
    },
-   "solution": "STAG"
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party unpopular with Women's Lib",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Party unpopular with Women's Lib",
+       "at": 0,
+       "note": "the party is a social one, for men only, not a political one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feminists dislike a certain political group.",
+     "walkthrough": "'Party' suggests politics beside 'Women's Lib', the 1970s name for the feminist movement, but this is a social gathering that shuts women out.",
+     "definitionFit": "It is a men-only celebration, the kind held before a wedding, which feminists might resent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Party"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,6 +1128,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RUSTICSEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country mansion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yokels",
+       "at": 0,
+       "gives": "RUSTICS",
+       "note": "rustics are country people, as yokels are"
+      },
+      {
+       "words": "have a meal",
+       "at": 7,
+       "gives": "EAT",
+       "note": "to eat is to have a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm workers are dining in a grand house.",
+     "walkthrough": "The answer divides in a different place from the wordplay: the last letter of the yokels starts the second word.",
+     "definitionFit": "'Seat' is a word for a landed family's large house, and 'rustic' means of the countryside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -419,6 +1182,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to give damaging information",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets up",
+       "at": 10,
+       "note": "gets up means climbs, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No sailor",
+       "at": 0,
+       "gives": "NOTAR",
+       "note": "no is as written, and a tar is an old word for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody in the navy stands to betray a secret.",
+     "walkthrough": "'Gets up to give' looks like one act, a witness rising to speak; the definition starts at 'to'.",
+     "definitionFit": "It is slang for informing against someone, betraying them to the authorities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -432,6 +1231,49 @@
    "clue": {
     "text": "Relatives need an assistant to be shy",
     "enumeration": "5"
+   },
+   "solution": "AUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relatives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "need",
+       "at": 10,
+       "note": "needing something means being without it, so those letters are missing from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shy",
+       "at": 34,
+       "gives": "AUNTSALLY",
+       "note": "an Aunt Sally is a fairground figure that people shy, or throw, things at"
+      },
+      {
+       "words": "an assistant",
+       "at": 15,
+       "gives": "ALLY",
+       "note": "an ally is a helper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Family members want a helper who will be timid.",
+     "walkthrough": "'Shy' is a throw, not a timid person. The clue says what these relatives would become with a helper added: the target at a British fairground stall.",
+     "definitionFit": "They are the sisters of one's parents, so members of the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shy"
+    }
    }
   },
   {
@@ -446,7 +1288,48 @@
     "text": "Difficulties characteristic in a ship",
     "enumeration": "7"
    },
-   "solution": "STRAITS"
+   "solution": "STRAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficulties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 31,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      },
+      {
+       "words": "characteristic",
+       "at": 13,
+       "gives": "TRAIT",
+       "note": "a trait is a characteristic of a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is having the usual sort of trouble.",
+     "walkthrough": "'Characteristic' looks like an adjective, 'typical', but it is a noun.",
+     "definitionFit": "Someone in dire trouble is in dire or desperate ones, a plural word for hardship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characteristic"
+    }
+   }
   },
   {
    "number": 24,
@@ -459,6 +1342,54 @@
    "clue": {
     "text": "Fruit intended, we hear, as an invention",
     "enumeration": "7"
+   },
+   "solution": "FIGMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an invention",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fruit",
+       "at": 0,
+       "gives": "FIG",
+       "note": "a fig is a soft, seedy fruit"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 16,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "intended",
+         "at": 6,
+         "gives": "MEANT",
+         "note": "meant is the past tense of mean, to intend"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that someone planned to create a new kind of fruit.",
+     "walkthrough": "'Invention' suggests a gadget, but it is something made up, as in the phrase that ends 'of the imagination'.",
+     "definitionFit": "Something made up by the imagination is a thing invented, not real."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invention"
+    }
    }
   },
   {
@@ -472,6 +1403,34 @@
    "clue": {
     "text": "Direction at the final curtain …",
     "enumeration": "6"
+   },
+   "solution": "EXEUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direction at the final curtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Direction at the final curtain",
+       "at": 0,
+       "note": "the direction is a stage one, printed in a script when the actors go off at the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guiding a person at the very end, perhaps at the point of death.",
+     "walkthrough": "'Direction' is neither a compass point nor a director's work: it is the Latin word in a play's script for 'they go out'.",
+     "definitionFit": "Scripts print this Latin word, 'they go out', when the characters leave the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direction"
+    }
    }
   },
   {
@@ -485,6 +1444,47 @@
    "clue": {
     "text": "Old airline takes numbers to the festivities",
     "enumeration": "6"
+   },
+   "solution": "BEANOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "festivities",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 12,
+       "note": "takes means one piece picks up another and carries it along at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old airline",
+       "at": 0,
+       "gives": "BEA",
+       "note": "BEA was British European Airways, merged into British Airways in 1974"
+      },
+      {
+       "words": "numbers",
+       "at": 18,
+       "gives": "NOS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-established carrier flies crowds of people to a celebration.",
+     "walkthrough": "'Numbers' looks like 'crowds of people', but it is to be abbreviated. The answer is a British slang word.",
+     "definitionFit": "A beano is British slang for a lively party or outing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
    }
   }
  ]
