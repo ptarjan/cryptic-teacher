@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -779,49 +780,10 @@
     "enumeration": "6"
    },
    "solution": "ZAREBA",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "a stockade",
-      "at": 23
-     }
-    ],
-    "wordplay": {
-     "op": "charade",
-     "parts": [
-      {
-       "op": "anagram",
-       "indicators": [
-        {
-         "text": "in",
-         "at": 20,
-         "note": "the letters are taken into a new arrangement"
-        }
-       ],
-       "parts": [
-        {
-         "words": "striped quadruped",
-         "at": 2,
-         "gives": "ZEBRA",
-         "note": "a black-and-white striped African animal"
-        }
-       ]
-      },
-      {
-       "words": "A",
-       "at": 0,
-       "gives": "A"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A zebra is penned inside an enclosure.",
-     "walkthrough": "An old-style clue: the letters of ZEBRA are rearranged, with only 'in' to signal it, and the clue's opening A goes at the end.",
-     "definitionFit": "A zareba is a thorn-hedge enclosure in Sudan, a kind of fortified camp."
-    },
-    "features": {
-     "aptDefinition": true
-    }
+   "annotationWithheld": {
+    "why": "'A striped quadruped in a stockade': the answer is an anagram of A + ZEBRA, but the clue gives ZEBRA only as a synonym ('striped quadruped') and no word signals the anagram; 'in' cannot.",
+    "clue": "A striped quadruped in a stockade",
+    "answer": "ZAREBA"
    }
   },
   {
@@ -837,10 +799,32 @@
     "enumeration": "7"
    },
    "solution": "INTERIM",
-   "annotationWithheld": {
-    "why": "Clue 'Merit in the interval': INTERIM is an anagram of MERIT IN, but no word is left to signal the anagram ('in' is fodder), so a word would do two jobs",
-    "clue": "Merit in the interval",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the interval",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Merit in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something worth praising in the break between the acts.",
+     "walkthrough": "The interval suggests a theatre, but here it is any stretch of time between two events.",
+     "definitionFit": "The interim is the time between two events, an intervening period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interval"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -719,10 +720,32 @@
     "enumeration": "8"
    },
    "solution": "INSTANCE",
-   "annotationWithheld": {
-    "why": "Cane isn't an example (8): INSTANCE is an anagram of CANE ISN'T, but no clue word signals the rearrangement; 'an example' is the definition, so the anagram has no indicator",
-    "clue": "Cane isn't an example",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an example",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Cane isn't",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The schoolmaster's stick is not a good illustration of something.",
+     "walkthrough": "The sentence reads as one denial, but it breaks after 'isn't': the last two words define the answer on their own.",
+     "definitionFit": "'For instance' and 'for example' are interchangeable: each introduces a typical case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cane"
+    }
    }
   },
   {

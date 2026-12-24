@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -333,9 +334,9 @@
    },
    "solution": "ANOPHELES",
    "annotationWithheld": {
-    "why": "Use soap, Helen, for this (9): the letters of 'soap Helen' rearrange to the answer, but no clue word signals an anagram ('Use' at best) and 'for this' is the only definition",
+    "why": "'Use soap, Helen, for this' (print matches the scan): the answer is an anagram of 'soap, Helen' and 'this' only points at it, but 'Use' is left over: it cannot signal an anagram, and it is neither the definition nor a link word.",
     "clue": "Use soap, Helen, for this",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+    "answer": "ANOPHELES"
    }
   },
   {
@@ -732,10 +733,34 @@
     "enumeration": "9"
    },
    "solution": "DONCASTER",
-   "annotationWithheld": {
-    "why": "A place that is not sacred except to racegoers (9): 'not sacred' rearranges to the answer, but no clue word signals an anagram",
-    "clue": "A place that is not sacred except to racegoers",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place that is not sacred except to racegoers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "not sacred",
+       "at": 16,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A spot with nothing holy about it is still revered by followers of the turf.",
+     "walkthrough": "The whole clue describes the town: this Yorkshire racecourse is the home of the St Leger, one of the five English Classics.",
+     "definitionFit": "The Yorkshire town is no holy city, but its St Leger meeting makes it hallowed ground for followers of the turf."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sacred"
+    }
    }
   },
   {
@@ -1286,10 +1311,34 @@
     "enumeration": "7"
    },
    "solution": "RAREBIT",
-   "annotationWithheld": {
-    "why": "Arbiter of good taste (7): the letters of 'Arbiter' rearrange to the answer and 'of good taste' defines it, but no clue word signals an anagram",
-    "clue": "Arbiter of good taste",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of good taste",
+      "at": 8,
+      "note": "'taste' is meant literally, as flavour: this is something pleasant to eat"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Arbiter",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge of style and refinement lays down what is elegant.",
+     "walkthrough": "'Good taste' suggests refinement, but it is about flavour: the answer is the Welsh dish of melted cheese on toast.",
+     "definitionFit": "Welsh rarebit is a savoury snack of melted cheese on toast, tasty to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
    }
   }
  ]
