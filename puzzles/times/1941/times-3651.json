@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -476,10 +477,33 @@
     "enumeration": "7"
    },
    "solution": "ALMONDS",
-   "annotationWithheld": {
-    "why": "'Old man's fruit': ALMONDS is an anagram of OLD MAN'S with 'fruit' as definition, but no clue word is left to indicate the anagram.",
-    "clue": "Old man's fruit",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 10,
+      "note": "it is used here as a collective word, so it can cover several"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Old man's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fruit belongs to an elderly fellow.",
+     "walkthrough": "We call them nuts, but botanically each is the stone of a fruit related to the peach.",
+     "definitionFit": "They grow on a tree related to the peach, and what we eat is the kernel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man's"
+    }
    }
   },
   {

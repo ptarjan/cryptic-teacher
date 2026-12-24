@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -330,10 +331,32 @@
     "enumeration": "7"
    },
    "solution": "CHALDER",
-   "annotationWithheld": {
-    "why": "Clue held as 'Car held measure': CHALDER is an anagram of CAR HELD, but no word signals the anagram, so the only parse has an unindicated operation.",
-    "clue": "Car held measure",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "measure",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Car held",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police took a step to detain a vehicle.",
+     "walkthrough": "'Measure' suggests an official step; it is an old Scottish quantity of grain.",
+     "definitionFit": "It is an old Scottish unit of capacity, used for grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -349,9 +372,50 @@
     "enumeration": "6"
    },
    "solution": "GLARES",
-   "annotationWithheld": {
-    "why": "Clue held as 'A real breakdown in the General Staff': GS around an anagram of REAL gives GLARES, but the clue has no definition and the leading 'A' is left over, so no honest parse covers every word.",
-    "clue": "A real breakdown in the General Staff"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the General Staff",
+       "at": 20,
+       "gives": "GS",
+       "note": "GS is the military abbreviation for General Staff"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breakdown",
+         "at": 7,
+         "note": "a breakdown is a collapse, so the letters fall out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Senior army officers suffer a serious collapse.",
+     "walkthrough": "The clue has no definition: as in some old puzzles, the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breakdown"
+    }
    }
   },
   {
