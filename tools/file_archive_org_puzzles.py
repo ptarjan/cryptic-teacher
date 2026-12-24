@@ -4200,6 +4200,8 @@ def median_height(readings):
 #: window_cuts afresh of each reader's window, makes none of them there.
 SUB_WORDY = True
 SUB_DROPPED = contextvars.ContextVar("SUB_DROPPED", default=())
+#: The cuts of SUB_CUTS that SUB_FOOT finds cutting clue lines (set_sub_cuts).
+SUB_SLICED = contextvars.ContextVar("SUB_SLICED", default=())
 
 
 def runs_over(boxes, cut, height=None):
@@ -4226,18 +4228,22 @@ def stray_numbers(boxes, cut, height=None):
     return 2 * lined < len(near[0])
 
 
-def pooled_sub_cuts(readings, wins, height=None, word_level=(), line_level=(), dropped=None):
+def pooled_sub_cuts(readings, wins, height=None, word_level=(), line_level=(), dropped=None, sliced=None):
     """(x, ...) the cuts window_cuts finds in the boxes of any of `readings` (lists of rows of boxes) inside each of the main windows
     `wins` ((x0, x1, right, top[, foot])), the cuts within a line's height of each other one. With SUB_WORDY, a cut that only
     `word_level` readings (some of `readings`) find is left out where the `line_level` readings' lines run across it; those left out
-    are added to the list `dropped`."""
+    are added to the list `dropped`. Those SUB_FOOT finds cutting clue lines are
+    added to the list `sliced` (they stand: _cut_rows runs the lines on over them)."""
     if not (SUB_NUMBERED and SUB_POOLED):
         return ()
-    found = []
-    for x0, x1, _, top, *_ in (w for w in wins if len(w) == 4 or len(w) > 4):
+    found, under, held = [], [], []  # SUB_FOOT: each cut's line-level clue print; the cuts that print measures itself
+    for x0, x1, _, top, *foot in (w for w in wins if len(w) == 4 or len(w) > 4):
         inside = [[w for part in rows for w in part if x0 <= w[0] < x1 and top <= w[1]] for rows in readings]
         sure = [c for rows, boxes in zip(readings, inside) if SUB_WORDY and any(rows is r for r in line_level)
                 for c in window_cuts(boxes, height)]
+        clued = [[w for w in boxes if not foot or w[1] <= foot[0]] for boxes in inside]
+        held += [c for boxes in clued for c in window_cuts(boxes, height)]
+        lines = [b for r, b in zip(readings, clued) if any(r is ll for ll in line_level)]
         for rows, boxes in zip(readings, inside):
             for cut in window_cuts(boxes, height):
                 if SUB_WORDY and any(rows is r for r in word_level) and all(abs(cut - c) > (height or 0) for c in sure) and stray_numbers(boxes, cut, height) and any(
@@ -4246,6 +4252,10 @@ def pooled_sub_cuts(readings, wins, height=None, word_level=(), line_level=(), d
                         dropped.append(cut)
                 else:
                     found.append(cut)
+                    under.append((cut, lines))
+    if sliced is not None:
+        sliced.extend(c for c, lines in under if all(abs(c - k) > (height or 0) for k in held)
+                      and any(runs_over(b, c, height) for b in lines))
     out = []
     for c in sorted(found):
         if not out or c - out[-1] > (height or 0):
@@ -4280,10 +4290,13 @@ def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, stri
     wherever the windows or the readings change (lead_retried), so a cut is never one a window no longer has; _read_window_routed
     clears it, so no page's cuts reach the next page's columns(). `rapid` ({reader: rows of boxes}, the readings among `readings`
     that are the readers') tells SUB_WORDY the word-level readings from the line-level."""
-    dropped = []
-    cuts = pooled_sub_cuts(readings, [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
-                           median_height(readings), reader_rows(rapid or {}, True), reader_rows(rapid or {}, False), dropped)
+    dropped, sliced = [], []
+    wins = windows(gbox, third, m, above, left, split, lead, right, strip)
+    feet = window_feet(wins, gbox, above, left, right, clues=True)
+    cuts = pooled_sub_cuts(readings, [(*e, foot) for e, foot in zip(wins, feet) if len(e) == 4],
+                           median_height(readings), reader_rows(rapid or {}, True), reader_rows(rapid or {}, False), dropped, sliced)
     SUB_CUTS.set(cuts)
+    SUB_SLICED.set(tuple(sliced))
     SUB_DROPPED.set(tuple(sorted(dropped)))
     SUB_GAPS.set(gap_rows(words, list(cuts)) if SUB_ACROSS and words and cuts else ())
 
@@ -4327,10 +4340,20 @@ def _cut_rows(rows, cuts, height=None):
     def left(w):
         return w[0] + (pad if pad and _OPENING_NUMBER.match(str(w[4])) else 0)
 
+    at = {id(w): sum(1 for c in cuts if left(w) >= c) for part in rows for w in part}
+    boxes = [w for part in rows for w in part]
+    for k, c in enumerate(cuts):
+        if any(abs(c - s) <= (height or 0) for s in SUB_SLICED.get()):
+            # SUB_FOOT: a box past the cut that goes on a line from before it is that line's, not the next column's.
+            kept = [w for w in boxes if at[id(w)] <= k]
+            for w in sorted((w for w in boxes if at[id(w)] == k + 1), key=lambda w: w[0]):
+                if not _OPENING_NUMBER.match(str(w[4])) and line_continued(w, kept, height or 0, r"\S"):
+                    at[id(w)] = k
+                    kept.append(w)
     out = [[] for _ in range(len(cuts) + 1)]
     for part in rows:
         for k, group in enumerate(out):
-            group.append([w for w in part if sum(1 for c in cuts if left(w) >= c) == k])
+            group.append([w for w in part if at[id(w)] == k])
     out = [group for group in ([part for part in group if part] for group in out) if group]
     return out if len(out) > 1 else [rows]
 
@@ -4409,13 +4432,32 @@ def past_last_edge(ws, read, x0, right, height):
 LINE_CONTINUED = True
 
 
-def line_continued(w, kept, gutter):
-    """Whether the box `w` (x0, y0, x1, y1, text) is a word that follows one of `kept` (boxes of the window's print) on its line
-    within `gutter` px (LINE_CONTINUED)."""
-    if not re.search(r"\w\w", str(w[4])):
+def line_continued(w, kept, gutter, word=r"\w\w"):
+    """Whether the box `w` (x0, y0, x1, y1, text) is a word (holding `word`) that follows one of `kept` (boxes of the window's print)
+    on its line within `gutter` px (LINE_CONTINUED)."""
+    if not re.search(word, str(w[4])):
         return False
     return any(v is not w and v[2] <= w[0] + 1 and w[0] - v[2] <= gutter
                and min(v[3], w[3]) - max(v[1], w[1]) > 0.5 * (w[3] - w[1]) for v in kept)
+
+
+#: SUB_FOOT (pooled_sub_cuts, any paper; telegraph-8038, 8039, 8230, 9018, measured on the cached words): a ringed or grown window's
+#: reading reaches down beside the grid, where the Quick crossword's list is set further right than the DOWN column over it, and the
+#: Quick's numbers cut every DOWN line over the grid: "8 Compensation for the ruin of one's / wardrobe?" read "Compensation for the /
+#: wardrobe?", the line ends left in a column of their own. A cut cuts clue lines where both hold: the window's own clue print (over
+#: the foot of its clue lists, window_feet) does not measure it, and that print's numbered lines run across it (runs_over). Such a
+#: cut still parts the columns (leaving it out ran the heading and the print beside the grid into the list); only a box past it that
+#: goes on a line from before it, a line-height's space at most and opening no clue number, stays with that line (_cut_rows). No
+#: box leaves a line it was in.
+def window_feet(wins, grid, above=None, left=None, right=None, clues=False):
+    """The y under which columns() lays no word in each window of `wins` (windows()' tuples); with `clues`, the y each window's clue
+    lists end at: the same, but a ringed column over the grid (its middle within the grid's width) holds them over the grid only."""
+    gx0, gy0, gx1, gy1 = grid
+    bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
+    if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
+        bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
+    ringed = clues and getattr(left, "ink_edges", False)
+    return [gy0 - 3 if ringed and gx0 < (w[0] + w[1]) / 2 < gx1 else w[4] if len(w) > 4 else bottom for w in wins]
 
 
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
@@ -4431,10 +4473,8 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
         # alone on its row before the DOWN heading) opening right of the grid's left edge under its foot is no clue column's line (a
         # column's lines open at its own edge, left of the grid) and would end the column there.
         lines = [ws for ws in lines if not any(w[0] >= gx0 and w[1] >= gy1 and stops(w[4]) for w in ws)]
-    bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
-    if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
-        bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
     wins = windows(grid, third, margin, above, left, split, lead, right, strip)
+    feet = window_feet(wins, grid, above, left, right)
     main = [w for w in wins if len(w) == 4]
     if isinstance(split, tuple) and len(split) == 4 and above is None and not left and not right:
         lines = without_edge_marks(lines, wins[0])
@@ -4476,8 +4516,8 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             ws = joined_cut(ws, joined_gaps, gutters, height)
         if notices:
             ws = notice_dropped(ws, notices)
-        for side, (x0, x1, right, top, *foot) in enumerate(wins):
-            foot = foot[0] if foot else bottom
+        for side, (x0, x1, right, top, *_) in enumerate(wins):
+            foot = feet[side]
             if wide_row:
                 # UNDER_OVERHANG: a row over the second column's first line is the first column's, to its far edge.
                 if side:
@@ -23714,8 +23754,7 @@ def edge_pairs(windows, short=False):
 #: avoid it", "something some rise!", "chairs the p doubtless"), and laying the longer line's words ahead of the scrap printed
 #: both ("settling he will settle always", "is sure to some rise!", "party will p doubtless"). The print says where the scrap
 #: ends: at the first two words of the line under the cut one (one word is met anywhere down a clue). The longer line's words
-#: stand in the scrap's place when they are more than it by two letters at least; else the clue holds the line already ("in
-#: Germany" against a reading "in Germisny") and stands. A clue with no such words is laid as before (a clue that ends on the cut
+#: stand in the scrap's place when they are more than it by two letters at least. A clue with no such words is laid as before (a clue that ends on the cut
 #: line is one: taking all that follows for scrap kept the print's words out, "melted (Tempest)", 8037 19 down).
 class CutWords(list):
     """The last words of a line a window cut (edge_pairs'), and `line`, that line's box."""
@@ -23732,8 +23771,8 @@ def _pitch_once(windows):
 
 
 def lines_below(windows, line, geo):
-    """The first two words of each line `windows` read under the box `line` at the page's pitch and indent `geo` (_pitch) that goes
-    on with its clue: none of a line that opens another clue or is its count alone."""
+    """The words (letters only, up to its count) of each line `windows` read under the box `line` at the page's pitch and indent
+    `geo` (_pitch) that goes on with its clue: none of a line that opens another clue or is its count alone."""
     pitch, indent, itol = geo
     mid = (line[1] + line[3]) / 2
     words = set()
@@ -23741,7 +23780,7 @@ def lines_below(windows, line, geo):
         for b in found:
             if abs((b[1] + b[3]) / 2 - mid - pitch) < 0.3 * pitch and -itol < b[0] - line[0] < indent + itol:
                 text = str(b[4]).strip()
-                opening = tuple(itertools.takewhile(bool, ("" if t[0] in "([{\uff08" else _squeeze(t) for t in text.split()[:2])))
+                opening = tuple(itertools.takewhile(bool, ("" if t[0] in "([{\uff08" else _squeeze(t) for t in text.split())))
                 # a count alone or a clue's number is no more of the clue; a longer figure ("1910 (5)") is a word of it
                 if opening and not re.fullmatch(r"\d{1,2}", opening[0]) and _clue_number(text) is None:
                     words.add(opening)
@@ -23750,17 +23789,17 @@ def lines_below(windows, line, geo):
 
 def rest_after(extra, rest, windows, lines):
     """The words of `rest` (the clue's, after the cut line's last word) that still follow once that line is laid whole, `extra`
-    its words past the cut one; None where the clue holds the line already (LINE_UNDER). `lines`: the cut line's boxes."""
+    its words past the cut one (LINE_UNDER). `lines`: the cut line's boxes."""
     geo = _pitch_once(tuple((right, tuple(found)) for right, found in windows)) if rest and lines else None
     if geo is None:
         return rest
     under = [lines_below(windows, ln, geo) for ln in set(lines)]
-    words = {w for u in under for w in u}
+    words = {w[:2] for u in under for w in u}
     at = next((k for k in range(len(rest)) if any(all(_held_word(_joined([w]), u) for w, u in zip(rest[k:], opening))
                                                   for opening in words)), None)
     if not at or not extra:
         return rest
-    return rest[at:] if len(_joined(extra)) > len(_joined(rest[:at])) + 1 else None
+    return rest[at:] if len(_joined(extra)) > len(_joined(rest[:at])) + 1 else rest
 
 
 def edge_short_pairs(windows):
@@ -23878,8 +23917,6 @@ def edge_laid(text, pairs, others=(), fragment=True, windows=()):
                 continue  # the clue already goes on with the longer line's words (spaced as it may be): the line was whole, not cut
             tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
             rest = rest_after(tail[1:], words[i + 1:], windows, [l.line for l, _ in pairs if l == last and hasattr(l, "line")])
-            if rest is None:
-                continue
             return " ".join(words[:i] + tail + rest)
     for last, tail in pairs if fragment else ():
         if len(last) < 3 or not _joined(tail[:1]).startswith(last[-1]):
@@ -23898,8 +23935,6 @@ def edge_laid(text, pairs, others=(), fragment=True, windows=()):
             continue
         tail = max(rivals, key=lambda t: sum(_joined(o) == _joined(t) for o in rivals))
         rest = rest_after(tail, words[i + 1:], windows, [l.line for l, _ in pairs if l == last and hasattr(l, "line")])
-        if rest is None:
-            continue
         return " ".join(words[:i + 1] + tail + rest)
     return text
 
@@ -24139,6 +24174,38 @@ def edge_unread(readers):
     return False
 
 
+def lacks_printed(readers, puzzle):
+    """{"N-direction": [words]} of each clue of `puzzle` that lacks known words of its own printed lines: words both readers of
+    `readers` (cached_readers') read on the clue's numbered line (_missing_at) or on the line under it (lines_below; none under a
+    line that ends on its count), the last word of a line a window cut left aside. The line under is where a clue whose first
+    line was cut lost its words ("Compensation for the / wardrobe?")."""
+    windows = [w for ws in readers for w in ws]
+    geo = _pitch_once(tuple((right, tuple(found)) for right, found in windows)) if windows else None
+    ended = {tuple(ln[:4]) for _, found in windows for ln in found if _COUNT_END.search(ln[4])}
+    lines, under, out = _cut_lines(readers), {}, {}
+    for e in puzzle.get("entries") or ():
+        mine = "".join(_clue_letters(str((e.get("clue") or {}).get("text") or "")))
+        if not mine:
+            continue
+        found_by = []
+        for who, by in enumerate(lines):
+            words = set()
+            for ws, caps, raw, edge, box in by.get(e.get("number"), ()):
+                if not _missing_at(mine, ws, caps)[0]:
+                    continue
+                words |= {_squeeze(w) for w in (raw[:-1] if edge else raw) if _known(w)}
+                if geo and box not in ended:
+                    if (who, box) not in under:
+                        under[who, box] = lines_below(readers[who], box, geo)
+                    words |= {w for line in under[who, box] for w in line if _known(w)}
+            if by:
+                found_by.append({w for w in words if w not in mine})
+        both = set.intersection(*found_by) if len(found_by) >= 2 else set()
+        if both:
+            out[f"{e.get('number')}-{e.get('direction')}"] = sorted(both)
+    return out
+
+
 def held_cut(key, pid):
     """Whether the cached words of the page `key` ("{edition dir name}_{number}") show a clue of the held puzzle `pid`
     ("series-number") cut at a column's edge (HELD_CUT). Cached words and the held file only: no picture is opened."""
@@ -24147,7 +24214,7 @@ def held_cut(key, pid):
         return False
     series, _, number = pid.rpartition("-")
     held = held_file(series, int(number)) if series and number.isdigit() else None
-    return held is not None and (edge_unread(readers) or bool(cut_clues(readers, held)))
+    return held is not None and (edge_unread(readers) or bool(lacks_printed(readers, held)))
 
 
 #: RELAY (every paper, read-time, _cut_judged's last step): a clue held cut (cutClues) is laid again whole from the page's cached lines. For
@@ -28566,6 +28633,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     cols = None  # each reader's column boxes, when this window is read by columns
     NOTICE_BOXES.set(())  # the page's own (across_notices) is set once its windows are
     SUB_CUTS.set(())  # SUB_POOLED: the page's own (set_sub_cuts) is set once its windows are
+    SUB_SLICED.set(())
     SUB_DROPPED.set(())
     JOINED_GAPS.set(())
     SUB_GAPS.set(())

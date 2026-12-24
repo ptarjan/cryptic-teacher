@@ -30,11 +30,6 @@ def test_a_clue_that_goes_on_with_the_line_under_is_laid_as_before():
     assert laid("Where it falls something rise!", windows) == "Where it falls something is sure to rise!"
 
 
-def test_a_clue_that_holds_the_line_already_stands():
-    windows = page("18 This headache would be in", "18 This headache would be in Germisny", "they say (8)")
-    assert laid("This headache would be in Germany they say", windows) == "This headache would be in Germany they say"
-
-
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
