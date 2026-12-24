@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 12 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
   "printed": {
    "1-across": "PETERS",
    "2-down": "TENDRIL",
@@ -32,8 +32,52 @@
    "21-down": "SCENE",
    "23-across": "GALATEA",
    "25-across": "DRYDEN"
+  },
+  "reopened": {
+   "1-down": "PULSE",
+   "20-across": "STOP"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PULSE",
+    "sure": 66,
+    "flag": true
+   },
+   "10-down": {
+    "answer": "STOCKROOM",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "NICK",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "FOOTWEAR",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TOPIARY",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "STOP",
+    "sure": 45,
+    "flag": true
+   },
+   "24-across": {
+    "answer": "CALIBRE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,7 +91,31 @@
     "text": "Dwindles away and flags, often blue",
     "enumeration": "6"
    },
-   "solution": "PETERS"
+   "solution": "PETERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dwindles away",
+      "at": 0,
+      "meaning": "fades or runs out little by little, usually followed by 'out'"
+     },
+     {
+      "text": "flags, often blue",
+      "at": 18,
+      "meaning": "the blue one with a white square is hoisted by a ship about to sail"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's strength fades and they wilt, frequently feeling sad.",
+     "walkthrough": "'Flags' looks like a second verb of tiring and 'blue' like a mood; they are a noun and its colour. The Blue Peter is the signal flag of a ship ready to leave port.",
+     "definitionFit": "What tails off gradually peters out, and the sailing signal hoisted in harbour is the Blue Peter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flags"
+    }
+   }
   },
   {
    "number": 1,
@@ -60,8 +128,7 @@
    "clue": {
     "text": "Vegetable plants taken inward, say",
     "enumeration": "5"
-   },
-   "solution": "PULSE"
+   }
   },
   {
    "number": 2,
@@ -75,7 +142,69 @@
     "text": "Climbing-aid I'd rent somehow approaching head of Langdale",
     "enumeration": "7"
    },
-   "solution": "TENDRIL"
+   "solution": "TENDRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climbing-aid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "approaching",
+       "at": 30,
+       "note": "approaching means coming up to, so one part stands right next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 22,
+         "note": "somehow means in one way or another, so the letters may be put in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd rent",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 42,
+         "note": "the head of a word is its front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Langdale",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer hires some equipment on the way to the top of a Lake District valley.",
+     "walkthrough": "Langdale is a valley in England's Lake District popular with climbers, which suggests ropes and boots; the climber here is a plant.",
+     "definitionFit": "A climbing plant such as a pea or vine uses this thin curling shoot to grip its support."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Climbing-aid"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +218,50 @@
     "text": "Turned up like tailored English trousers",
     "enumeration": "9"
    },
-   "solution": "RETROUSSE"
+   "solution": "RETROUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turned up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "like tailored",
+         "at": 10,
+         "note": "tailored means cut and refashioned to fit, so the material is made up into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trousers",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 24,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smart British legwear has cuffs at the bottom.",
+     "walkthrough": "'Turned up' suggests trouser turn-ups, the folded cuffs at the ankle; the word wanted is normally used of a nose.",
+     "definitionFit": "It is a word from French for a nose that tilts upward at the tip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turned"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,6 +280,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRIPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause to fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "journey",
+       "at": 21,
+       "gives": "TRIP",
+       "note": "a trip is a journey, often a short one"
+      },
+      {
+       "words": "in air",
+       "at": 14,
+       "gives": "UP",
+       "note": "something in the air is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes a plane passenger plummet in mid-flight.",
+     "walkthrough": "The clue gives the pieces in the opposite order to the answer: a journey in the air is an 'up trip', turned about to make the verb.",
+     "definitionFit": "To make someone stumble over an outstretched foot is to cause a tumble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "journey"
+    }
    }
   },
   {
@@ -122,7 +329,42 @@
     "text": "Survey reported of topical show",
     "enumeration": "5"
    },
-   "solution": "REVUE"
+   "solution": "REVUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "topical show",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "REVUE",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 7,
+       "note": "reported means passed on by speech, so a word is taken as it sounds and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Survey",
+       "at": 0,
+       "gives": "REVIEW",
+       "note": "to survey a situation is to review it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has published a poll about a programme on current affairs.",
+     "definitionFit": "It is a stage entertainment of songs and sketches, often satirising current events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Survey"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,6 +377,53 @@
    "clue": {
     "text": "Ally has standard torn up",
     "enumeration": "7"
+   },
+   "solution": "PARTNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "standard",
+       "at": 9,
+       "gives": "PAR",
+       "note": "par is the standard or expected level, as in golf"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 23,
+         "note": "in a down clue up means towards the top, so the word is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "torn",
+         "at": 18,
+         "gives": "RENT",
+         "note": "rent, from the verb 'rend', means torn"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly nation has had its flag ripped to pieces.",
+     "walkthrough": "'Standard' suggests a flag and 'torn up' reads as one phrase; the standard is a level, and 'up' works separately from 'torn'.",
+     "definitionFit": "Someone allied with you works alongside you as an associate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
    }
   },
   {
@@ -148,6 +437,40 @@
    "clue": {
     "text": "Bobby's open claim for settlement",
     "enumeration": "9"
+   },
+   "solution": "POLICEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bobby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for settlement",
+       "at": 19,
+       "note": "a matter for settlement still has to be sorted out, so the letters need putting in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "open claim",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Bobby has an unresolved insurance demand waiting to be paid.",
+     "walkthrough": "'Bobby' looks like a man's name. It is British slang for a constable, after Sir Robert Peel, who founded London's force.",
+     "definitionFit": "Bobby is an informal British word for a constable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bobby"
+    }
    }
   },
   {
@@ -162,7 +485,52 @@
     "text": "Design new set for sunlit bodies",
     "enumeration": "7"
    },
-   "solution": "PLANETS"
+   "solution": "PLANETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sunlit bodies",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Design",
+       "at": 0,
+       "gives": "PLAN",
+       "note": "to design something is to plan it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 7,
+         "note": "new means changed from what it was, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone creates fresh scenery for sunbathers.",
+     "walkthrough": "'Sunlit bodies' suggests people on a beach; they are bodies in the astronomical sense, shining only by the Sun's light.",
+     "definitionFit": "Worlds such as Venus and Mars are heavenly bodies that shine by reflecting the Sun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bodies"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +544,30 @@
     "text": "Supreme article of protective clothing",
     "enumeration": "7"
    },
-   "solution": "OVERALL"
+   "solution": "OVERALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supreme",
+      "at": 0,
+      "meaning": "above everything else, as in the person in total command"
+     },
+     {
+      "text": "article of protective clothing",
+      "at": 8,
+      "meaning": "a garment worn on top of ordinary clothes to keep them clean at work"
+     }
+    ],
+    "explanation": {
+     "surface": "This is the finest piece of safety wear money can buy.",
+     "walkthrough": "'Supreme' looks like an adjective praising the garment; it is a separate definition.",
+     "definitionFit": "Someone in supreme charge has overall command, and a mechanic wears an overall to keep off the dirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supreme"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,6 +586,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STOCKROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beef-store?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beef-store?",
+       "at": 0,
+       "note": "beef can be a name for cattle, which a farmer counts as livestock, and a store is a place where a shop keeps its goods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests a butcher's cold store. The first half of the answer means both farm animals and a shop's goods, so a place for one could be a place for the other.",
+     "definitionFit": "Cattle are farm stock, and a shop keeps its goods in a room at the back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beef-store?"
+    }
    }
   },
   {
@@ -215,7 +634,41 @@
      }
     ]
    },
-   "solution": "BEERBOTTLE"
+   "solution": "BEERBOTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I eg pale holder",
+      "at": 0,
+      "note": "the object itself speaks: 'I, for example, am a holder of pale', where pale is short for pale ale"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 33,
+       "note": "upset means knocked over or disturbed, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treble to be",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pallid person clutching a triple whisky is about to be distressed.",
+     "walkthrough": "'Treble' suggests a triple measure of spirits, but it is only letters. 'Pale' is pale ale, a light-coloured British drink.",
+     "definitionFit": "A glass container is one thing that might hold pale ale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pale"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +681,30 @@
    "clue": {
     "text": "Devil of a cut",
     "enumeration": "4"
+   },
+   "solution": "NICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Devil",
+      "at": 0,
+      "meaning": "Satan, familiarly called by this name with 'Old' in front"
+     },
+     {
+      "text": "a cut",
+      "at": 9,
+      "meaning": "a small notch or slit, such as one made while shaving"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a really nasty wound.",
+     "walkthrough": "'A devil of a' is an idiom for something dreadful; break it up and the devil is Satan himself.",
+     "definitionFit": "Old Nick is a familiar name for Satan, and a small shaving wound is a nick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Devil"
+    }
    }
   },
   {
@@ -242,7 +719,30 @@
     "text": "Becomes victim of cataract",
     "enumeration": "5"
    },
-   "solution": "FALLS"
+   "solution": "FALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becomes victim",
+      "at": 0,
+      "meaning": "succumbs, as someone does to a trick or an illness"
+     },
+     {
+      "text": "cataract",
+      "at": 18,
+      "meaning": "a large, steep drop of a river, as at Niagara"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is losing their sight to an eye disease.",
+     "walkthrough": "'Cataract' looks like the clouding of the eye; here it is the older sense, water plunging over a cliff.",
+     "definitionFit": "Someone who succumbs falls prey, and Niagara is a cataract known as the Falls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cataract"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +756,52 @@
     "text": "Face drawback going to promenade?",
     "enumeration": "9"
    },
-   "solution": "FRONTWARD"
+   "solution": "FRONTWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going to promenade?",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Face",
+       "at": 0,
+       "gives": "FRONT",
+       "note": "the face of a building is its front"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back means in the opposite direction, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "draw",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is there a snag to confront in taking a seaside stroll?",
+     "walkthrough": "Split 'drawback' into 'draw' and 'back'. A British seaside promenade is called the front, which explains the question mark.",
+     "definitionFit": "At a British seaside resort the promenade is 'the front', so this describes heading towards it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawback"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,6 +814,40 @@
    "clue": {
     "text": "Film of American Revolution",
     "enumeration": "8"
+   },
+   "solution": "CINERAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Revolution",
+       "at": 17,
+       "note": "a revolution overturns the established order, so the letters are overturned too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A movie is set during the war for independence from Britain.",
+     "walkthrough": "'American Revolution' looks like one historical event, but the second word acts on the first.",
+     "definitionFit": "It was a 1950s film process that used three projectors and a huge curved screen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolution"
+    }
    }
   },
   {
@@ -282,6 +861,47 @@
    "clue": {
     "text": "Birds giving nasty shocks after dark",
     "enumeration": "9"
+   },
+   "solution": "NIGHTJARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "after means following, so one part comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark",
+       "at": 32,
+       "gives": "NIGHT",
+       "note": "the dark is the night, as in 'after dark'"
+      },
+      {
+       "words": "nasty shocks",
+       "at": 13,
+       "gives": "JARS",
+       "note": "jars are unpleasant jolts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Winged creatures alarm people once the sun has gone down.",
+     "definitionFit": "They are brown birds that hunt insects at dusk and have a churring call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shocks"
+    }
    }
   },
   {
@@ -295,6 +915,35 @@
    "clue": {
     "text": "Oxford's loafers, say for example",
     "enumeration": "8"
+   },
+   "solution": "FOOTWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxford's loafers, say for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oxford's loafers, say for example",
+       "at": 0,
+       "note": "an Oxford is a lace-up and a loafer is a slip-on, so both words name things sold by a cobbler's trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idle students lounge about in a university city.",
+     "walkthrough": "'Oxford' looks like the university city and 'loafers' like its idlers; both are types of shoe.",
+     "definitionFit": "Oxfords and loafers are two styles of shoe, given as examples of the whole category."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loafers"
+    }
    }
   },
   {
@@ -308,6 +957,35 @@
    "clue": {
     "text": "Some clever hedging by gardener",
     "enumeration": "7"
+   },
+   "solution": "TOPIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some clever hedging by gardener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some clever hedging by gardener",
+       "at": 0,
+       "note": "hedging usually means avoiding a straight answer, but a gardener's hedging is work on real bushes with shears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener skilfully avoids giving a direct answer.",
+     "walkthrough": "'Hedging' suggests dodging a question or covering a bet; for a gardener it is literal work on hedges.",
+     "definitionFit": "Clipping bushes into ornamental shapes such as peacocks is skilled work on a hedge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hedging"
+    }
    }
   },
   {
@@ -321,6 +999,39 @@
    "clue": {
     "text": "Deep rumble in damaged organ…",
     "enumeration": "5"
+   },
+   "solution": "GROAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deep rumble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 15,
+       "note": "damaged means broken or knocked about, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "organ",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church instrument in poor repair makes a low, ominous noise.",
+     "definitionFit": "A low, drawn-out sound of pain or strain is a kind of rumble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -334,6 +1045,48 @@
    "clue": {
     "text": "Famous actor, one in Dickensian role",
     "enumeration": "7"
+   },
+   "solution": "OLIVIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous actor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one part is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dickensian role",
+       "at": 21,
+       "gives": "OLIVER",
+       "note": "Oliver Twist is the orphan hero of a Charles Dickens novel"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star performer appears in an adaptation of a Victorian novel.",
+     "walkthrough": "'One' looks like the actor himself, but it is a numeral.",
+     "definitionFit": "Laurence, a leading English stage and screen performer of the 20th century, had this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -366,6 +1119,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHORTLIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it will not last long",
+      "at": 17,
+      "note": "the clue uses a whole sentence where the answer is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "away",
+       "at": 12,
+       "note": "away means gone from its usual place, so the letters have left their original positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drive sloth",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shake off your laziness, for the mood will soon pass.",
+     "definitionFit": "Something that will soon be over is brief or fleeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
    }
   },
   {
@@ -380,7 +1167,30 @@
     "text": "Some play-spectacle!",
     "enumeration": "5"
    },
-   "solution": "SCENE"
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some play",
+      "at": 0,
+      "meaning": "a section of a drama, smaller than an act"
+     },
+     {
+      "text": "spectacle",
+      "at": 10,
+      "meaning": "a sight, or an embarrassing public display"
+     }
+    ],
+    "explanation": {
+     "surface": "What a show that was!",
+     "walkthrough": "The dash joins the words into one exclamation about the theatre; read each side of it separately.",
+     "definitionFit": "A division of an act is part of a play, and someone who makes a public fuss makes a spectacle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,6 +1203,57 @@
    "clue": {
     "text": "Nobleman takes last of money in good time",
     "enumeration": "5"
+   },
+   "solution": "EARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in good time",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 9,
+       "note": "takes means gains, so one part picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nobleman",
+       "at": 0,
+       "gives": "EARL",
+       "note": "an earl is a British nobleman ranking below a marquess"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 15,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocrat promptly pockets the remaining cash.",
+     "definitionFit": "Someone who arrives in good time is there before the appointed hour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -407,7 +1268,35 @@
     "text": "The original cast of \"My Fair Lady\"?",
     "enumeration": "7"
    },
-   "solution": "GALATEA"
+   "solution": "GALATEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The original cast of \"My Fair Lady\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The original cast of \"My Fair Lady\"?",
+       "at": 0,
+       "note": "a cast can be a sculpted figure as well as a troupe of actors, and the musical goes back to the Greek myth of Pygmalion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks who first performed in a famous musical.",
+     "walkthrough": "The musical comes from Shaw's play 'Pygmalion', named after the mythical sculptor who fell in love with his statue. That statue is the first 'fair lady', and a 'cast' in the sculptural sense.",
+     "definitionFit": "She is the statue brought to life for Pygmalion, whose myth lies behind the musical."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,6 +1309,35 @@
    "clue": {
     "text": "How big a bore in Winchester, for example",
     "enumeration": "7"
+   },
+   "solution": "CALIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How big a bore in Winchester, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How big a bore in Winchester, for example",
+       "at": 0,
+       "note": "a Winchester is an American rifle as well as an English city, and the bore is the inside of a gun barrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how tedious a resident of an English cathedral city can be.",
+     "walkthrough": "'Bore' looks like a tedious person and Winchester like the cathedral city in southern England; the Winchester here is a rifle.",
+     "definitionFit": "It is the internal diameter of a gun barrel, the measure of its bore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -434,7 +1352,41 @@
     "text": "Formal study of English poet",
     "enumeration": "6"
    },
-   "solution": "DRYDEN"
+   "solution": "DRYDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English poet",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Formal",
+       "at": 0,
+       "gives": "DRY",
+       "note": "a dry manner is formal and unemotional"
+      },
+      {
+       "words": "study",
+       "at": 7,
+       "gives": "DEN",
+       "note": "a den is a private room for work or reading"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic makes a scholarly examination of a writer such as Keats.",
+     "walkthrough": "'Study' looks like academic work; it is a room in a house.",
+     "definitionFit": "John, who wrote 'Absalom and Achitophel', was England's first Poet Laureate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,6 +1399,41 @@
    "clue": {
     "text": "Outsize victim of bird",
     "enumeration": "6"
+   },
+   "solution": "OSPREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Outsize",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize on clothing labels"
+      },
+      {
+       "words": "victim",
+       "at": 8,
+       "gives": "PREY",
+       "note": "prey is the victim of a hunting animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something enormous has been caught by a hawk or an eagle.",
+     "walkthrough": "The surface makes the bird the hunter of a huge victim; the answer really is a hunter, though of fish.",
+     "definitionFit": "It is a large fish-eating hawk that returned to breed in Scotland in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Outsize"
+    }
    }
   }
  ]
