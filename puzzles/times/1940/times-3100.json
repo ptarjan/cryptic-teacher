@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -122,9 +123,9 @@
    },
    "solution": "ANISEED",
    "annotationWithheld": {
-    "why": "Clue held as 'I see in the middle vows shake and all round': AN(I SEE)D fits, but 'vows shake' is OCR garble and no definition of the spice survives",
+    "why": "Held as 'I see in the middle vows shake and all round': 'vows shake' is OCR garble with no job in the clue, and no page image exists to read the printed words off.",
     "clue": "I see in the middle vows shake and all round",
-    "recheck": "the page scan is now shown"
+    "answer": "ANISEED"
    }
   },
   {
@@ -342,9 +343,9 @@
    },
    "solution": "DIMPLE",
    "annotationWithheld": {
-    "why": "Clue held as 'A slight depression that is anything': 'A slight depression' defines it, but the wordplay after it is cut short or garbled",
+    "why": "Held as 'A slight depression that is anything': the clue breaks off after 'anything', so the wordplay is missing, and no page image exists.",
     "clue": "A slight depression that is anything",
-    "recheck": "the page scan is now shown"
+    "answer": "DIMPLE"
    }
   },
   {
@@ -402,9 +403,9 @@
    },
    "solution": "ELATION",
    "annotationWithheld": {
-    "why": "Clue held as 'Eat lion — and fee who should, be swell!': the anagram of EAT LION is clear, but the rest is OCR garble with no recoverable definition",
+    "why": "Held as 'Eat lion — and fee who should, be swell!': 'Eat lion' gives the letters, but 'and fee who should, be swell' is garbled, so no definition can be read, and no page image exists.",
     "clue": "Eat lion — and fee who should, be swell!",
-    "recheck": "the page scan is now shown"
+    "answer": "ELATION"
    }
   },
   {
@@ -621,9 +622,9 @@
    },
    "solution": "CONTESSA",
    "annotationWithheld": {
-    "why": "Clue held as 'Sane Scot (anag the of.)': CONTESSA is an anagram of SANE SCOT, but 'the of.' is garble and the definition is lost",
+    "why": "Held as 'Sane Scot (anag the of.)': 'the of.' is OCR garble with no job in the clue, and no page image exists to read the printed words off.",
     "clue": "Sane Scot (anag the of.)",
-    "recheck": "the page scan is now shown"
+    "answer": "CONTESSA"
    }
   },
   {
@@ -723,9 +724,9 @@
    },
    "solution": "ELFIN",
    "annotationWithheld": {
-    "why": "Clue held as 'She took me to shakespeare her — grot (Keats)': the Keats line has the stray word 'shakespeare' inserted, so the clue as held is garbled",
+    "why": "Held as 'She took me to shakespeare her — grot (Keats)': the stray word 'shakespeare' has run into the Keats quotation, and no page image exists to read it off.",
     "clue": "\"She took me to shakespeare her — grot\" (Keats)",
-    "recheck": "the page scan is now shown"
+    "answer": "ELFIN"
    }
   },
   {
@@ -740,7 +741,41 @@
     "text": "Exasperate after next month",
     "enumeration": "7"
    },
-   "solution": "FEBRILE"
+   "solution": "FEBRILE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after means one piece follows another, so the clue's order is turned about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "next month",
+       "at": 17,
+       "gives": "FEB",
+       "note": "the puzzle appeared in January, so next month is February, shortened to its usual three letters"
+      },
+      {
+       "words": "Exasperate",
+       "at": 0,
+       "gives": "RILE",
+       "note": "to exasperate somebody is to rile them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plans to annoy people once the coming month is over.",
+     "walkthrough": "No word defines the answer, as old Times clues sometimes allowed; it means feverish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -762,9 +797,9 @@
    },
    "solution": "CALLUP",
    "annotationWithheld": {
-    "why": "Clue held as 'And (two words) (4,2)': the clue is cut short, leaving nothing to define or build CALL UP",
+    "why": "Held as 'And (two words)': the clue is cut short, leaving nothing to define or build the answer, and no page image exists.",
     "clue": "And (two words)",
-    "recheck": "the page scan is now shown"
+    "answer": "CALLUP"
    }
   },
   {
@@ -896,7 +931,56 @@
     "text": "The secret passenger phonetically has lost his way",
     "enumeration": "4"
    },
-   "solution": "STOA"
+   "solution": "STOA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 34,
+       "note": "something lost is no longer there, so letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "STOAWAY",
+       "indicators": [
+        {
+         "text": "phonetically",
+         "at": 21,
+         "note": "phonetically means going by sound, so the spelling may change"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The secret passenger",
+         "at": 0,
+         "gives": "STOWAWAY",
+         "note": "a stowaway travels hidden, without paying"
+        }
+       ]
+      },
+      {
+       "words": "his way",
+       "at": 43,
+       "gives": "WAY",
+       "note": "way is used as it stands, with 'his' pointing back to the traveller"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in hiding cannot find the right road.",
+     "walkthrough": "No word defines the answer, as old Times clues sometimes allowed; it is a covered colonnade in ancient Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 26,
