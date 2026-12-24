@@ -831,9 +831,10 @@ POOL_STARTED_US=0        # when the interval since the last checkpoint began
 POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
 POOL_LAUNCHED_US=0
 POOL_PSI_SINCE_US=0      # when the launch first held for memory pressure, this stretch (pool_launch)
+POOL_PSI_FILE=/proc/pressure/memory
 POOL_DONE=0             # runs finished since the checkpoint
 POOL_FIXING=0            # 1 while a fix run of commit_puzzle, in this shell, holds it
-POOL_LANES="${CT_LAND_LANES:-3}"  # landings at once: each is one python of the checks (~1 core, a few hundred MB)
+POOL_LANES="${CT_LAND_LANES:-5}"  # landings at once: each is one python of the checks at a time, ~30 s in all
 declare -A POOL_LANDING=()  # pid -> "run" or "turn" (a bag out of turns), with " again" for a second try: each of POOL_RUNS that lands a finished run
 declare -A POOL_CLOUD=()  # pid -> 1 for each of POOL_RUNS that files what a cloud session wrote (cloud_land): python, no session here
 declare -A POOL_ENDED=()  # pid -> 1 for each of POOL_RUNS whose end pool_mark has counted
@@ -843,7 +844,9 @@ POOL_NEW_WORK=0          # 1 when new work landed and the tree waits to move for
 POOL_REPLANNED_US=0      # when the queue was last re-read and re-ordered
 POOL_REPLAN_DUE=0        # 1 after a reload (reload_burn, reexec_load) or an abandoned re-plan: due again sooner
 POOL_REPLAN_MIN_SECS="${POOL_REPLAN_MIN_SECS:-600}"  # but not within this long of the last start
-POOL_POLL_SECS=5         # how often pool_reap looks for an adopted run's end
+POOL_POLL_SECS=5         # how often pool_reap looks for an adopted run's end, and for a lane or slot a run gave up without ending
+POOL_TURN_SECS=10        # the longest it waits before run_pool's loop has its turn: what comes home from the cloud, a held launch
+POOL_FOOT_SHORT=0        # 1 while the disk's floor holds the width at 0 (footprint_hold)
 POOL_NAP=""              # the sleep it waits that out with
 POOL_RESUMING=0          # 1 when run_pool picks up a pool a re-exec carried over
 POOL_YIELD=0             # 1 when a tail pool stopped for the main queue (pool_yield_due)
@@ -852,12 +855,24 @@ POOL_YIELD_CHECK_US=0    # when pool_yield_due last read the meter
 POOL_YIELD_SECS=120
 
 # Whether pid $1 of POOL_RUNS is a claude session at work: a run that has not ended, or a landing at its fix run.
-# A finished run waiting to be landed is none, nor is a landing's or a cloud result's python.
+# A finished run waiting to be landed is none, nor one at its second look's calls (pool_ask_looks), nor is a
+# landing's or a cloud result's python.
 pool_session() {
   local f="/tmp/ct-prereset-${POOL_RUNS[$1]}"
   [ -z "${POOL_CLOUD[$1]:-}" ] || return 1
   if [ -n "${POOL_LANDING[$1]:-}" ]; then [ -e "$f.land.fix" ]; return; fi
-  [ ! -s "$f.rc" ] && kill -0 "$1" 2>/dev/null
+  [ ! -s "$f.rc" ] && [ ! -e "$f.look" ] && kill -0 "$1" 2>/dev/null
+}
+# The last thing a run does: the second look's calls its landing will want (tools/second_look.py --ask), one short
+# call a puzzle that has such clues. A call waits for its start behind the machine's other work, up to 5 minutes
+# (12-24: 251 s), and made in the landing it kept a lane and the tree's moves waiting. Here it keeps neither, nor a
+# slot (pool_session), and an exec adopts the run as any other. The landing judges the replies.
+pool_ask_looks() {   # id
+  local f="/tmp/ct-prereset-$1" ids
+  : >"$f.look"
+  mapfile -t ids < <(worker_bag_ids "$RUNS/$1.sid")
+  python3 tools/second_look.py --ask "$f.asked" "${ids[@]}" >/dev/null 2>&1 || true
+  rm -f "$f.look"
 }
 # How many sessions are running, which is what the width bounds.
 pool_live() {
@@ -1039,6 +1054,19 @@ pool_launch() {
     pool_refuse "$id" quickset && return 1
   # A finished fill the media disk's absence kept (worker_apply's 4) is applied now, before any model call.
   pool_fill_kept "$id" && return 1
+  # Memory pressure gate: while the machine is refaulting file cache (PSI some
+  # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
+  # a stuck reading cannot stall the burn: worker count is untouched, launches
+  # are just spaced out while it hurts.
+  # The hold is a status, not a wait (2: nothing was launched, the caller goes on with its turn and asks again
+  # at the next), so minutes of it keep neither finished work nor the cloud's results waiting (12-24: 44 of
+  # them, while this shell slept here). The bound counts from the first hold, across those returns.
+  if awk -v max="${POOL_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); hot = a[2] > max } END { exit !hot }' "$POOL_PSI_FILE" 2>/dev/null; then
+    [ "$POOL_PSI_SINCE_US" != 0 ] || POOL_PSI_SINCE_US=${EPOCHREALTIME/[.,]/}
+    [ $(( (${EPOCHREALTIME/[.,]/} - POOL_PSI_SINCE_US) / 1000000 )) -ge "${POOL_PSI_MAX_SECS:-300}" ] || return 2
+  else
+    POOL_PSI_SINCE_US=0
+  fi
   # A run whose filing compares the answers with the blog posts cached on the media disk
   # (apply_solution's last check, and annotate_check's own, every annotate run of a blog series)
   # is not bought while the disk is missing: the run could not file it, and nothing is saved
@@ -1047,20 +1075,7 @@ pool_launch() {
   [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
     python3 tools/prereset_plan.py --media-held "$id" 2>/dev/null &&
     { echo "  [$id] skipped: its filing compares the answers with blog posts on the media disk, which is away"; return 1; }
-  # Memory pressure gate: while the machine is refaulting file cache (PSI some
-  # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
-  # a stuck reading cannot stall the burn: worker count is untouched, launches
-  # are just spaced out while it hurts.
-  # A finished run, or a landing that ended, is seen to first (status 2: nothing was launched, the caller
-  # reaps and asks again), so a hold of minutes never keeps finished work waiting.
-  # The bound counts from the first hold of this stretch, across those returns.
-  while awk -v max="${POOL_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); exit !(a[2] > max) }' /proc/pressure/memory 2>/dev/null; do
-    [ "$POOL_PSI_SINCE_US" != 0 ] || POOL_PSI_SINCE_US=${EPOCHREALTIME/[.,]/}
-    [ -z "$(pool_finished)" ] || return 2
-    [ $(( (${EPOCHREALTIME/[.,]/} - POOL_PSI_SINCE_US) / 1000000 )) -lt "${POOL_PSI_MAX_SECS:-300}" ] || break
-    sleep 10
-  done
-  POOL_PSI_SINCE_US=0
+  POOL_PSI_SINCE_US=0   # a launch is made: the next hold counts from its own start
   wait_us=$(( POOL_LAUNCHED_US + POOL_LAUNCH_GAP_US - ${EPOCHREALTIME/[.,]/} ))
   [ "$wait_us" -gt 0 ] && sleep "$(printf '%d.%06d' $((wait_us / 1000000)) $((wait_us % 1000000)))"
   local again=""
@@ -1083,14 +1098,18 @@ pool_launch() {
   [ -s "$RUNS/$id.bag" ] && prompt=$(bag_prompt "$RUNS/$id.bag" "$id")
   # The run leaves its status in a file too, for a shell that re-execed while
   # it ran and so cannot wait for it (pool_reap).
-  rm -f "/tmp/ct-prereset-$id.rc" "/tmp/ct-prereset-$id.apply"
+  rm -f "/tmp/ct-prereset-$id".{rc,apply,look,asked}
   # A solving run applies its own fill when it ends (worker_apply: the applier's check, ~10 s and more
   # of python, with the second look inside it), here in its own subshell and not in the pool's
   # shell; its git steps hold the index lock (restore_puzzle, worker_withdraw). The status goes in a
   # file, written before the .rc one, and solve_applied acts on it: the queue and the ledgers stay with
   # the pool's shell. A run that failed is not applied (handle_failed_run keeps its fill as it did).
   { run_claude "$id" "$prompt" "$fill"; rc=$?
-    [ "$rc" -eq 0 ] && [ -n "$fill" ] && [ "$DRY_RUN" != 1 ] && { pool_apply_fill "$id"; echo "$?" >"/tmp/ct-prereset-$id.apply"; }
+    if [ "$rc" -eq 0 ] && [ "$DRY_RUN" != 1 ]; then
+      applied=0
+      [ -z "$fill" ] || { pool_apply_fill "$id"; applied=$?; echo "$applied" >"/tmp/ct-prereset-$id.apply"; }
+      [ "$applied" -ne 0 ] || pool_ask_looks "$id"
+    fi
     echo "$rc" >"/tmp/ct-prereset-$id.rc"; exit "$rc"; } &
   [ -n "$fill" ] && POOL_SOLVING[$!]=1
   POOL_RUNS[$!]="$id"
@@ -1273,9 +1292,9 @@ pool_finished() {
 
 # Wait until something ends, and see to it: a finished run goes to its landing, a failed one is noted for a
 # retry, a landing hands back what it did. Returns too when a session ended and no lane is free for it:
-# its slot is.
+# its slot is; and after POOL_TURN_SECS, whatever ends or not: the loop has other work than what ends here.
 pool_reap() {
-  local pid id rc p before
+  local pid id rc p before since=${EPOCHREALTIME/[.,]/}
   local -a mine
   before=$(pool_live)
   while :; do
@@ -1286,17 +1305,17 @@ pool_reap() {
     pool_mark
     [ "$(pool_live)" -ge "$before" ] || return
     reload_due && return
+    [ $(( ${EPOCHREALTIME/[.,]/} - since )) -lt $(( POOL_TURN_SECS * 1000000 )) ] || return
     mine=()
     for p in "${!POOL_RUNS[@]}"; do
       [ -n "${POOL_ADOPTED[$p]:-}" ] || pool_over "$p" || mine+=("$p")
     done
     # Everything ended and waits for the tree to move: run_pool's.
     [ ${#mine[@]} -gt 0 ] || [ ${#POOL_ADOPTED[@]} -gt 0 ] || return
-    # An adopted run's end is looked for every POOL_POLL_SECS: a sleep is waited for beside the rest.
-    if [ ${#POOL_ADOPTED[@]} -gt 0 ]; then
-      { [ -n "$POOL_NAP" ] && kill -0 "$POOL_NAP" 2>/dev/null; } || { sleep "$POOL_POLL_SECS" 9>&- & POOL_NAP=$!; }
-      mine+=("$POOL_NAP")
-    fi
+    # An adopted run's end is looked for every POOL_POLL_SECS, as is a run's step that is no end (its
+    # session over, its second look to come): a sleep is waited for beside the rest.
+    { [ -n "$POOL_NAP" ] && kill -0 "$POOL_NAP" 2>/dev/null; } || { sleep "$POOL_POLL_SECS" >/dev/null 2>&1 9>&- & POOL_NAP=$!; }
+    mine+=("$POOL_NAP")
     wait -n -p pid "${mine[@]}" 2>/dev/null
     # No pid: a USR1 (or HUP) ended the wait, and reload_due sends it back to run_pool (reload_burn), or
     # one finished between the look and the wait, and the next look finds it.
@@ -1347,6 +1366,7 @@ pool_land_job() {   # id what mode
   local f="/tmp/ct-prereset-$1.land" rc
   POOL_LANDER="$1"
   WORKER_TURN_LIMIT=""
+  WORKER_ASKED="/tmp/ct-prereset-$1.asked"
   case "$3" in turn*) WORKER_TURN_LIMIT=1 ;; esac
   finish_puzzle "$1" "$2"; rc=$?
   # Whole or not there: without it the landing counts as killed.
@@ -1362,7 +1382,7 @@ pool_landed() {   # pid
   [ ! -s "$f.out" ] || cat "$f.out"
   if [ -s "$f" ]; then
     { read -r rc; read -r again; read -r requeue; } <"$f"
-    rm -f "$f" "$f".{out,fix,tmp,base}
+    rm -f "$f" "$f".{out,fix,tmp,base} "/tmp/ct-prereset-$id.asked"
     for a in $again; do pool_cold_forget "$a"; done
     finished_puzzle "$id" "$what" "$rc" "$again" "$requeue"
     # A bag out of turns is a failure of the wave as well, judged now that what it finished is in.
@@ -1497,6 +1517,7 @@ pool_replan() {
       POOL_REPLAN_DUE=1   # the reload must not push the next one an hour off
       break
     fi
+    cloud_tick 0
     pool_topup
     # Not past the budget: the turn must come back round to the check above. Nor past an order that
     # is ready: the pool launches off the old one until it is taken.
@@ -1685,10 +1706,10 @@ pool_topup() {
   footprint_hold
   case "${wide:-}" in ''|*[!0-9]*) return ;; esac
   # As run_pool fills: a finished run waiting to be landed holds no slot, up to twice the width in all.
-  while [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
+  while [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
         pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
-    [ $? -ne 2 ] || break   # held for memory with a finished run waiting: it is reaped first
+    [ $? -ne 2 ] || break   # held for memory
     at=$((at + 1))
   done
 }
@@ -1963,6 +1984,16 @@ footprint_hold() {
   esac
   FOOT_LANE=1 LOOK_WIDTH=1
   case "${wide:-}" in ''|*[!0-9]*) return 0 ;; esac
+  # The floor's 0 is no planner's width, so it does not stand until the next checkpoint (12-24: a dip kept the
+  # pool at 0 for 10 minutes, a re-plan among them): over the floor again, the width is asked for at once.
+  if [ "$cap" = 0 ]; then
+    [ "$POOL_FOOT_SHORT" = 1 ] || echo "--- the disk is under its free-space floor: no run starts until it is over it ---"
+    POOL_FOOT_SHORT=1
+  elif [ "$POOL_FOOT_SHORT" = 1 ]; then
+    POOL_FOOT_SHORT=0
+    wide=$(wave_width)
+    echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued ---"
+  fi
   [ "$wide" -le "$cap" ] || wide=$cap
 }
 trim_tick() {
@@ -1973,6 +2004,19 @@ trim_tick() {
   [ ! -f tools/transcript_prune.py ] || nice -n 19 python3 tools/transcript_prune.py --finished </dev/null 9>&- &
 }
 
+# The nap at width 0, POOL_CHECK_SECS long, ended early by what the pool can go on with: a reload, a result
+# home from the cloud, or the disk over its floor again.
+pool_nap() {
+  local until=$(( EPOCHSECONDS + POOL_CHECK_SECS )) dir
+  while [ "$EPOCHSECONDS" -lt "$until" ]; do
+    ! reload_due || return 0
+    if [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ]; then
+      for dir in "$CLOUD_DIR"/in/*/; do [ ! -s "$dir/base" ] || return 0; done
+    fi
+    [ "$POOL_FOOT_SHORT" = 0 ] || [ "$(python3 tools/footprint.py burn 2>/dev/null)" = 0 ] || return 0
+    sleep "$POOL_TURN_SECS"
+  done
+}
 pool_sync_due() {
   [ $(( ${EPOCHREALTIME/[.,]/} - POOL_SYNCED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ]
 }
@@ -2049,8 +2093,9 @@ run_pool() {
     local launched=0 tried=0 launch_rc=0
     # The width bounds the runs RUNNING: a finished run waiting for a landing lane, and a landing,
     # hold no claude session, so they hold no slot. Up to twice the width may be held in all, so a
-    # long backlog of landings still stops the launching.
-    while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
+    # long backlog of landings still stops the launching. What came home from the cloud is held to a
+    # number of its own (CLOUD_HOLD_MAX), so it never takes the place of a run here.
+    while [ "$stop" = 0 ] && [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
           [ "$at" -lt "${#queue[@]}" ] && ! pool_pressed && ! reload_due; do
       # A reload asked (reload_due) is taken at the loop top: 12-10 a long run of skips never got there,
       # and the reload that would have dropped them waited for the skips to end.
@@ -2062,7 +2107,7 @@ run_pool() {
       # waiting behind 8 skips and each skip a python start). What ended meanwhile is
       # seen to at once (pool_finished), then the loop goes on past the skips.
       pool_launch "${queue[$at]}"; launch_rc=$?
-      [ "$launch_rc" -ne 2 ] || break   # held for memory with a finished run waiting: reaped first, then asked again
+      [ "$launch_rc" -ne 2 ] || break   # held for memory: asked again next turn
       if [ "$launch_rc" -eq 0 ]; then
         launched=$((launched + 1))
         at=$((at + 1))
@@ -2080,6 +2125,9 @@ run_pool() {
       [ ${#WAVE_FAILED_IDS[@]} -eq 0 ] &&
         [ $(( ${EPOCHREALTIME/[.,]/} - POOL_STARTED_US )) -lt $(( POOL_CHECK_SECS * 1000000 )) ] &&
         continue
+    elif [ "$launch_rc" = 2 ]; then
+      sleep "$POOL_TURN_SECS"   # held for memory with nothing in flight to wait for
+      continue
     else
       # Nothing in flight and a reload asked (the launch loop above left for it): the loop top takes it.
       [ "$stop" != 0 ] || ! reload_due || continue
@@ -2091,7 +2139,7 @@ run_pool() {
           echo "--- paused: ${nap_why:-no run fits right now}; looks again every $(( POOL_CHECK_SECS / 60 )) min ---"
         NAP_SAID=1
         NAP_WHY=$nap_why
-        sleep "$POOL_CHECK_SECS"
+        pool_nap
         wide=$(wave_width)
         if [ "$wide" != 0 ]; then
           NAP_SAID=0
@@ -2135,7 +2183,7 @@ SHELL_SUM=$(shell_sum)
 # The state the main sequence and run_pool carry across the exec.
 REEXEC_VARS=(queue at requeued resumed WAVE_FAILED_IDS WAVE_WHAT POOL_TMPL
   POOL_REORDER POOL_PLANNED POOL_RUNS POOL_SOLVING POOL_CLOUD POOL_ENDED POOL_RUN_US POOL_MARK_US POOL_STARTED_US
-  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_BEFORE wide
+  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_BEFORE POOL_FOOT_SHORT wide
   resets_in RESET_AT STOP_AT POOL_PHASE fields field_i burn_stopped
   SHAPE_RULE_OF SHAPE_SWEPT ROUND_LAUNCHED BURN_ROUND annotate_stopped)
 reexec_self() {

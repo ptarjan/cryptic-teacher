@@ -2,6 +2,8 @@
 """A blind second solve of a cold-solved puzzle's cryptic and double definitions.
 
     python3 tools/second_look.py ID            # the puzzle's file, as the worker left it
+    python3 tools/second_look.py --ask FILE ID ...   # only make the calls ID's look will want; their replies go to FILE
+    python3 tools/second_look.py ID --asked FILE     # the look, a call FILE already holds not made again
     python3 tools/second_look.py ID --sweep    # the same for a published puzzle (logged as the sweep's)
     python3 tools/second_look.py ID ID ... --sweep   # a bag: one call for the lights of several puzzles
     python3 tools/second_look.py --report      # lights looked at, flagged, re-solved, changed (old -> new), off this tree's files
@@ -35,6 +37,11 @@ written and logged as if it had its own call. A reply missing for a light leaves
 only that light unlooked; a failed call leaves every puzzle in the bag unlooked.
 The live hook on a new solve stays one puzzle a call.
 
+The burn makes the live call before the puzzle's turn to land (--ask): a call can
+wait minutes for its start, and a landing that waited held its lane. The look itself
+is still the landing's (--asked): it works out its text from the puzzle as it stands
+then, and only a call about that very text counts as made (asked()).
+
 A call that fails, is slow or comes back unparseable is logged and the puzzle
 ships as it is; the light stays unlooked. The log is one JSON line per puzzle in
 .second_look.jsonl (checked, flagged, changed old -> new, cost).
@@ -57,6 +64,7 @@ import sys
 import tempfile
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import claude_call
@@ -70,6 +78,7 @@ SURE_MAX = 70          # flagged at this much surety or less
 TIMEOUT = int(os.environ.get("CT_SECOND_LOOK_TIMEOUT") or 420)   # a call of up to TIMEOUT_LIGHTS lights
 TIMEOUT_LIGHTS = 10    # past this many lights a call gets TIMEOUT_EXTRA seconds more for each
 TIMEOUT_EXTRA = 10
+ASK_AT_ONCE = 3       # calls of one ask_ahead side by side
 BAG_LIGHTS = 41        # the lights a sweep's bag is filled up to (prereset_plan.second_look_bags)
 
 # Verbatim from the trial (/tmp/defcheck.2/run.py SYS_BLIND).
@@ -186,6 +195,52 @@ def call_claude(text):
                            input=text, capture_output=True, text=True, cwd=cwd, env=env,
                            timeout=call_timeout(text), check=False)
     return claude_call.json_reply(r)
+
+
+def ask_ahead(pids, path, ask=call_claude):
+    """Make the calls the looks at `pids` will want, one a puzzle, and leave each one's text and reply (or why it
+    failed) in `path`. No puzzle's file is touched. One that cannot be read, or has no light to look at, has none."""
+    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    texts = []
+    for pid in pids:
+        try:
+            puzzle = settle(read_puzzle_file(resolve_puzzle(pid)))[0]
+            entries = definition_lights(puzzle)
+        except (Exception, SystemExit) as x:   # the look itself says what is wrong with it
+            print(f"second_look: {pid}: {type(x).__name__}: {x}", file=sys.stderr)
+            continue
+        if entries:
+            texts.append(prompt_text(puzzle, entries))
+
+    def call(text):
+        try:
+            reply, cost = ask(text)
+        except Exception as x:
+            return {"text": text, "failed": f"{type(x).__name__}: {str(x)[:200]}"}
+        return {"text": text, "reply": reply, "cost": cost}
+
+    if texts:
+        with ThreadPoolExecutor(ASK_AT_ONCE) as pool:
+            calls = list(pool.map(call, texts))
+        Path(f"{path}.tmp").write_text(json.dumps(calls))
+        os.replace(f"{path}.tmp", path)
+
+
+def asked(path, ask=call_claude):
+    """`ask`, but a call ask_ahead made about the same text is answered, or fails, as it did then."""
+    try:
+        made = {c["text"]: c for c in json.loads(Path(path).read_text())}
+    except (OSError, ValueError, LookupError, TypeError):
+        made = {}
+
+    def answer(text):
+        call = made.get(text)
+        if call is None:
+            return ask(text)
+        if "reply" not in call:
+            raise RuntimeError(call.get("failed"))
+        return call["reply"], call.get("cost")
+    return answer
 
 
 def look_bag(puzzles, ask=call_claude):
@@ -380,6 +435,13 @@ def main(argv):
     if argv[:1] == ["--switch"]:
         print(switch_path())
         return 0
+    if argv[:1] == ["--ask"] and len(argv) > 2:
+        ask_ahead(argv[2:], argv[1])
+        return 0
+    ask = call_claude
+    if argv[1:2] == ["--asked"] and len(argv) == 3:
+        ask = asked(argv[2])
+        argv = argv[:1]
     sweep = "--sweep" in argv
     pids = [a for a in argv if a != "--sweep"]
     if not pids or any(a.startswith("-") for a in pids) or (len(pids) > 1 and not sweep):
@@ -387,7 +449,7 @@ def main(argv):
         return 2
     reps, flagged, call_failed = {}, {}, False
     try:
-        flagged, call_failed = second_look_bag(pids, via="sweep" if sweep else "live", reps_out=reps)
+        flagged, call_failed = second_look_bag(pids, via="sweep" if sweep else "live", ask=ask, reps_out=reps)
     except Exception as x:   # whatever goes wrong here, the puzzles ship
         print(f"second_look: {' '.join(pids)}: {type(x).__name__}: {x}", file=sys.stderr)
         call_failed = True

@@ -64,6 +64,7 @@ burn_model() { echo opus; }
 pool_mark() { :; }
 discard_puzzle() { echo "discard $1" >>"$d/calls"; }
 pool_apply_fill() { echo "applied $1 by $(cat "$RUNS/$1.by") $(cat "$RUNS/$1.fill") $(cat "tools/_ann_$1.json")" >>"$d/calls"; return "$(cat "$d/apply-rc")"; }
+pool_ask_looks() { echo "$1" >>"$d/looked"; }   # the second look's calls, made before the run ends
 echo 0 >"$d/apply-rc"
 settle_bg() { local n; for n in $(seq 100); do compgen -G "$CLOUD_DIR/$1" >/dev/null && return 0; sleep 0.1; done; return 1; }
 log_of() { grep -c "\"event\": \"$1\".*\"$2\"" "$CLOUD_DIR/log.jsonl" 2>/dev/null; }
@@ -140,6 +141,7 @@ check "marked as the cloud's: no session of this machine's width" 1 "${POOL_CLOU
 wait "$pid"; rc=$?
 check "it ends as the cloud's run did, the fill applied" "0 0 0" "$rc $(cat "/tmp/ct-prereset-$P-5.rc" "/tmp/ct-prereset-$P-5.apply" | xargs)"
 check "with its author, fill, hints and rows" "graft $P-5 applied $P-5 by claude-opus-5-6 FILL ANN" "$(xargs <"$d/calls")"
+check "its second look's calls are made in the same run" "$P-5" "$(cat "$d/looked")"
 check "and the records a local solve leaves" "solve high its last words" \
   "$(worker_kind "$RUNS/$P-5.sid") $(cat "$RUNS/$P-5.effort") $(cat "/tmp/ct-prereset-$P-5.txt")"
 cloud_tick 0
@@ -155,6 +157,7 @@ check "and it counts as landed" 1 "$(log_of landed "$P-5")"
 echo 1 >"$d/apply-rc"
 result "$P-6" 0; cloud_tick 0; wait "${!POOL_RUNS[@]}"; POOL_RUNS=()
 check "the applier's refusal reaches the pool" 1 "$(cat "/tmp/ct-prereset-$P-6.apply")"
+check "a refused fill has no second look" "$P-5" "$(cat "$d/looked")"
 cloud_leased "$P-6"; check "a refused one is free at once" 1 $?
 check "and counts as not landed" "1 0" "$(log_of not-landed "$P-6") $(log_of '^landed' "$P-6")"
 result "$P-7" 1; : >"$d/calls"; cloud_tick 0; wait "${!POOL_RUNS[@]}"; rc=$?; POOL_RUNS=()
@@ -204,6 +207,24 @@ bag_result 1 "Error: Reached max turns (50)" "$P-14" "$P-15"
 cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"
 check "a bag at its turn limit ships what it finished, its status kept" "1 hints $P-14 $P-14 $P-15" "$(cat "/tmp/ct-prereset-$P-14.rc") $(cat "$d/calls")"
 POOL_RUNS=(); cloud_tick 0
+
+# --- how many at once --------------------------------------------------------------
+for n in 21 22 23; do echo '{}' >"puzzles/$P/2000/$P-$n.json"; done
+git add -A && git commit -qm "three more"
+for n in 21 22 23; do result "$P-$n" 0; done
+touch -d "-3 min" "$CLOUD_DIR/in/$P-22/base"; touch -d "-2 min" "$CLOUD_DIR/in/$P-23/base"
+CLOUD_LAND_MAX=1 CLOUD_HOLD_MAX=2
+pool_apply_fill() { until [ -e "$d/go" ]; do sleep 0.05; done; }
+cloud_tick 0 >/dev/null; cloud_tick 0 >/dev/null
+check "one is applied at a time, the longest home first" "$P-22" "${POOL_RUNS[*]}"
+: >"/tmp/ct-prereset-$P-22.look"
+cloud_tick 0 >/dev/null
+check "one at its second look leaves its place to the next" "$P-22 $P-23" "$(printf '%s\n' "${POOL_RUNS[@]}" | sort | xargs)"
+: >"/tmp/ct-prereset-$P-23.look"
+cloud_tick 0 >/dev/null
+check "but the pool holds only so many in all" 2 "${#POOL_RUNS[@]}"
+: >"$d/go"; wait "${!POOL_RUNS[@]}"; POOL_RUNS=(); CLOUD_LAND_MAX=0
+rm -f "/tmp/ct-prereset-$P-22.look" "/tmp/ct-prereset-$P-23.look"; cloud_tick 0 >/dev/null
 
 # --- given back --------------------------------------------------------------------
 queue=(done "$P-4" "$P-1") at=1

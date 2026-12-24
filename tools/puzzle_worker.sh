@@ -17,7 +17,8 @@
 # and WORKER_WRAP (a command prefix such as "nice -n 19" or "timeout 90m", or
 # empty), has CLAUDE_HEADLESS and alert() defined and tools/claude_session.sh
 # sourced, and runs from the repo root. It may define on_fix_run, called
-# with 1 and 0 around a validation-fix run.
+# with 1 and 0 around a validation-fix run. It may set WORKER_ASKED, the file the
+# second look's calls were made into ahead of worker_finish (second_look.py --ask).
 #
 # A bag is one conversation that annotates the missing clues of several tail
 # puzzles at once (tools/prereset_plan.py bag_of): the caller names its puzzles,
@@ -1821,7 +1822,7 @@ _worker_finish() {
   # holds the puzzle: it ships as it was. Each light is looked at once
   # (solutions.looked, in the file); the log is .second_look.jsonl.
   local flagged=""
-  flagged=$(python3 tools/second_look.py "$id" 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
+  flagged=$(python3 tools/second_look.py "$id" ${WORKER_ASKED:+--asked "$WORKER_ASKED"} 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
   if [ -n "$flagged" ]; then
     # shellcheck disable=SC2086 # $flagged is a list of entry ids
     worker_look_reopen "$id" $flagged && return 2

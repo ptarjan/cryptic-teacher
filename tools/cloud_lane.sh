@@ -17,7 +17,8 @@ CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
 CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time to the next pick after one that sent nothing
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
-CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~10 s a puzzle, no model
+CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~30 s and ~400 MB a puzzle, no model
+CLOUD_HOLD_MAX="${CLOUD_HOLD_MAX:-24}"       # results the pool holds in all: applied, at their second look, waiting for a lane
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0
 CLOUD_POLL_PID=""
 CLOUD_PICKING=""              # the batch whose pick runs beside the pool
@@ -105,7 +106,7 @@ cloud_land() {   # the id the result came under
   fi
   id="${keep[0]}" rec="$RUNS/${keep[0]}" run="/tmp/ct-prereset-${keep[0]}"
   worker_forget "$rec.sid"
-  rm -f "$run".{txt,rc,apply,verdict,resume,resumed}
+  rm -f "$run".{txt,rc,apply,verdict,resume,resumed,look,asked}
   for part in "${keep[@]}"; do rm -f "tools/_ann_$part.json" "tools/_withdrawn_$part.txt" "tools/_withdrawn_$part.grant"; done
   for part in model effort by; do
     rm -f "$rec.$part"
@@ -135,11 +136,13 @@ cloud_land() {   # the id the result came under
     if [ "$kind" = solve ]; then
       if [ "$rc" -eq 0 ]; then
         python3 tools/own_rows.py graft "$id" "$in/rows"
-        pool_apply_fill "$id"; echo "$?" >"$run.apply"
+        pool_apply_fill "$id"; applied=$?; echo "$applied" >"$run.apply"
+        [ "$applied" -ne 0 ] || pool_ask_looks "$id"
       fi
     # A bag stopped by its turn limit ships what it finished (handle_failed_run), as at home.
     elif [ "$rc" -eq 0 ] || { [ "$kind" = bag ] && grep -q "Reached max turns" "$run.txt"; }; then
       python3 tools/cloud_burn.py hints "$in" "${keep[@]}"
+      pool_ask_looks "$id"
     fi
     echo "$rc" >"$run.rc"; exit "$rc"; } &
   [ "$kind" != solve ] || POOL_SOLVING[$!]=1
@@ -214,18 +217,26 @@ cloud_picked() {
 
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
 cloud_tick() {   # stop
-  local now=${EPOCHREALTIME/[.,]/} want=0 busy=0 dir line out
+  local now=${EPOCHREALTIME/[.,]/} want=0 busy=0 held=0 dir line out run
+  local -a home
   [ -d "$CLOUD_DIR" ] && [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
   for dir in "$CLOUD_DIR"/in/*/; do
-    cloud_landed "$(basename "$dir")" || busy=$((busy + 1))
+    dir="${dir%/}"
+    cloud_landed "${dir##*/}" && continue
+    held=$((held + 1))
+    # Past its apply once it is at its second look, has ended, or is being landed.
+    read -r _ run <"$dir/landing"
+    run="/tmp/ct-prereset-$run"
+    [ -e "$run.look" ] || [ -e "$run.rc" ] || [ -e "$run.land.base" ] || busy=$((busy + 1))
   done
   [ "${1:-0}" = 0 ] || return 0
   cloud_requeue
-  for dir in "$CLOUD_DIR"/in/*/; do
-    [ "$busy" -lt "$CLOUD_LAND_MAX" ] || break
+  mapfile -t home < <(ls -tr "$CLOUD_DIR"/in/*/base 2>/dev/null)   # the longest home first
+  for dir in "${home[@]%/base}"; do
+    [ "$busy" -lt "$CLOUD_LAND_MAX" ] && [ "$held" -lt "$CLOUD_HOLD_MAX" ] || break
     [ -s "$dir/base" ] && [ ! -e "$dir/landing" ] || continue
-    cloud_land "$(basename "$dir")"
-    busy=$((busy + 1))
+    cloud_land "${dir##*/}"
+    busy=$((busy + 1)) held=$((held + 1))
   done
   cloud_picked
   [ ! -s "$CLOUD_DIR/batches" ] || read -r want _ <"$CLOUD_DIR/batches"

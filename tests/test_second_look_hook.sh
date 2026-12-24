@@ -63,6 +63,14 @@ check "after the validator" \
   "$(grep -n '^python3 tools/validate_annotations.py\|^python3 tools/second_look.py' "$calls" | cut -d: -f2 | cut -d' ' -f2 | tr '\n' ' ')" \
   "tools/validate_annotations.py tools/second_look.py "
 
+echo "the calls made ahead of the landing are named to the look"
+check "none named, none passed" "$(grep '^python3 tools/second_look.py' "$calls")" "python3 tools/second_look.py $id"
+reset
+WORKER_ASKED="$d/asked"
+_worker_finish "$id" Annotate "$d/$id.sid" "$out" >"$d/said"
+check "the look is given the file" "$(grep '^python3 tools/second_look.py' "$calls")" "python3 tools/second_look.py $id --asked $d/asked"
+unset WORKER_ASKED
+
 echo "a failed call ships the puzzle"
 reset
 LOOK=1

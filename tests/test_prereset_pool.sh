@@ -54,6 +54,7 @@ RELOAD_ASKED=0      # the script sets it at its top level; reload_due reads it
 EXHAUSTED=99        # the script exports it at its top level; pool_topup_room compares the weekly meter to it
 RESET_AT=0 LANDING_FILE="$tree/landing"   # the script sets them at its top level; weekly_read records the landing in them
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
+POOL_PSI_FILE=/dev/null     # the machine's own memory pressure is not the test's
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
 COLD_HELD_TTL=600
 declare -A COLD_HELD=() COLD_HELD_AT=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
@@ -70,7 +71,7 @@ for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drai
           pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_adopted_done pool_nothing_due \
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
-          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due; do
+          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
   eval "$block"
@@ -225,6 +226,10 @@ python3() {
       echo "hints $2" >>"$EVENTS" ;;
     tools/own_rows.py) : ;;
     tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools below answer
+    # The second look's calls, made as a run ends: for LOOK_ID one that waits until another puzzle has landed.
+    tools/second_look.py) [ "$2" = --ask ] || return 1
+      echo "look ${*:4}" >>"$EVENTS"
+      [ "$4" != "${LOOK_ID:-}" ] || until grep -q "^ok " "$EVENTS"; do sleep 0.05; done ;;
     tools/clues_only.py) return 1 ;;   # implausible: no clue list here is
     *) echo "unexpected python3 $*" >&2; return 1 ;;
   esac
@@ -473,6 +478,7 @@ ready_replan() {
   queue=(a1 a2 a3) at=0
   pool_topup() { :; }
   pool_finished() { echo 1; }
+  cloud_tick() { echo "cloud turn"; }
   pool_reap() { echo reaped; until [ -e "$f.done" ]; do sleep 0.05; done; sleep 0.1; }   # f: pool_replan's own
   RELOAD_ASKED=0 POOL_PLANNED=0 PLAN_REVERSE=1 POOL_PLAN_SECS=60 POOL_PLAN_POLL=0.1 pool_replan
   echo "queue=${queue[*]}"
@@ -480,6 +486,7 @@ ready_replan() {
 ready=$(ready_replan 2>/dev/null)
 check "an order that is ready is taken before another finished run is seen to" "1 queue=a3 a2 a1" \
   "$(( $(printf '%s\n' "$ready" | grep -c '^reaped') <= 1 )) $(printf '%s\n' "$ready" | grep '^queue=')"
+check "the cloud's results are seen to while a re-plan runs" 1 "$(( $(printf '%s\n' "$ready" | grep -c '^cloud turn') > 0 ))"
 # A reload asked (USR1/HUP) while the planner runs abandons the re-plan at once, instead of
 # waiting out POOL_PLAN_SECS with old code (reload_due holds while POOL_PLAN_BUSY): the planner is
 # killed, the queue keeps its order, and the busy mark is cleared for run_pool's reload.
@@ -637,28 +644,91 @@ check "the oldest finished first, none past the lanes or while the tree waits to
   "old old none new none b none" "$(lane_pick 2>/dev/null | xargs)"
 
 # The width counts sessions: a run going, and a landing only at its fix run; not a finished run in
-# line, a landing's checks or a cloud result's.
+# line or at its second look's calls, a landing's checks or a cloud result's.
 eval "$(sed -n '/^on_fix_run() {/,/^}/p' "$SCRIPT")"
 sessions() (
   POOL_RUNS=() POOL_LANDING=() POOL_CLOUD=() POOL_ADOPTED=() POOL_ENDED=() POOL_FIXING=0 POOL_LANDER=""
   local id pids=()
-  for id in srun sland scloud sended; do
+  for id in srun sland scloud sended slook; do
     sleep 30 >/dev/null & pids+=("$!")
     POOL_RUNS[$!]="pooltest-$$-$id"
   done
   POOL_LANDING[${pids[1]}]=run POOL_CLOUD[${pids[2]}]=1
   echo 0 >"/tmp/ct-prereset-pooltest-$$-sended.rc"
+  : >"/tmp/ct-prereset-pooltest-$$-slook.look"
   pool_live
   ( POOL_LANDER="pooltest-$$-sland"; on_fix_run 1 ); pool_live
   ( POOL_LANDER="pooltest-$$-sland"; on_fix_run 0 ); pool_live
-  # the average: the run that ended counts for the stretch it ended in, then no more
+  # the average: a session that ended (one run over, one at its second look) counts for the stretch it ended in, then no more
   for id in 1 2; do
     POOL_RUN_US=0 POOL_MARK_US=$(( ${EPOCHREALTIME/[.,]/} - 10000000 )); pool_mark
     echo $(( (POOL_RUN_US + 5000000) / 10000000 ))
   done
   kill "${pids[@]}" 2>/dev/null
 )
-check "the width counts the sessions running" "1 2 1 2 1" "$(sessions 2>/dev/null | xargs)"
+check "the width counts the sessions running" "1 2 1 3 1" "$(sessions 2>/dev/null | xargs)"
+
+# --- what waits holds nothing up ----------------------------------------------------
+# A run at its second look's calls keeps neither its slot nor a landing lane: with one of each, the next
+# puzzle runs and lands while the first still waits for its call.
+slow_look() (
+  wave_width() { echo 1; }
+  finish_puzzle() { WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""; echo "land $1 $WORKER_ASKED" >>"$EVENTS"; }
+  LOOK_ID="pooltest-$$-w1" POOL_LANES=1 POOL_POLL_SECS=0.2 POOL_SYNC_SECS=3600
+  : >"$EVENTS"; queue=("pooltest-$$-w1" "pooltest-$$-w2") at=0
+  run_pool "Annotate" "Annotate @ in @PATH@" 0 >/dev/null 2>&1
+  awk '$1 == "look" || $1 == "land" || $1 == "start" { sub(/.*-/, "", $2); printf "%s-%s ", $1, $2 }' "$EVENTS"
+  grep -c "^land pooltest-$$-w1 /tmp/ct-prereset-pooltest-$$-w1.asked$" "$EVENTS"
+)
+check "a run waiting for its second look holds neither the slot nor the lane, and its landing is given the replies" \
+  "start-w1 look-w1 start-w2 look-w2 land-w2 land-w1 1" "$(slow_look)"
+# The loop has its turn though nothing ended.
+idle_turn() (
+  POOL_RUNS=() POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() POOL_TURN_SECS=1 POOL_POLL_SECS=0.2 RELOAD_ASKED=0
+  local t0=$SECONDS a
+  sleep 30 >/dev/null & a=$!
+  POOL_RUNS[$a]="pooltest-$$-idle"
+  pool_reap
+  echo "${#POOL_RUNS[@]} $((SECONDS - t0 < 20))"
+  kill "$a" 2>/dev/null
+)
+check "with nothing ending, pool_reap gives the loop its turn" "1 1" "$(idle_turn 2>/dev/null)"
+# Memory pressure holds a launch without holding this shell, for POOL_PSI_MAX_SECS a launch.
+held_launch() (
+  local id="pooltest-$$-psi" t0=$SECONDS
+  queue=("$id") at=0 POOL_RUNS=() POOL_TMPL="Annotate @" POOL_PSI_FILE="$tree/psi" POOL_PSI_SINCE_US=0
+  echo "some avg10=4.20 avg60=1.00 avg300=1.00 total=5" >"$POOL_PSI_FILE"
+  pool_launch "$id" >/dev/null 2>&1; echo "held $? ${#POOL_RUNS[@]} $((POOL_PSI_SINCE_US > 0)) $((SECONDS - t0 < 9))"
+  POOL_PSI_SINCE_US=$(( ${EPOCHREALTIME/[.,]/} - 301 * 1000000 ))
+  pool_launch "$id" >/dev/null 2>&1; echo "bound $? ${#POOL_RUNS[@]} $POOL_PSI_SINCE_US"
+  pool_launch "$id" >/dev/null 2>&1; echo "next $?"
+  echo "some avg10=0.90 avg60=1.00 avg300=1.00 total=5" >"$POOL_PSI_FILE"
+  pool_launch "$id" >/dev/null 2>&1; echo "calm $? ${#POOL_RUNS[@]} $POOL_PSI_SINCE_US"
+  wait "${!POOL_RUNS[@]}"
+)
+check "a launch held for memory comes back at once, one goes after the bound, all once it is calm" \
+  "held 2 0 1 1|bound 0 1 0|next 2|calm 0 2 0" "$(held_launch 2>/dev/null | paste -sd'|')"
+# The disk's floor holds the width at 0 and gives it back the moment it lifts, asked for afresh.
+floor_width() (
+  eval "$(sed -n '/^footprint_hold() {/,/^}/p' "$SCRIPT")"
+  python3() { cat "$tree/floor"; }
+  wave_width() { echo asked >>"$EVENTS"; echo 9; }
+  cd "$REPO" || exit; : >"$EVENTS"
+  wide=12 POOL_FOOT_SHORT=0 queue=(a) at=0 POOL_RUNS=()
+  for f in 16 0 0 16 16 4; do echo "$f" >"$tree/floor"; footprint_hold >>"$tree/floor-said"; echo "$wide"; done
+  grep -c asked "$EVENTS"; grep -c 'under its free-space floor' "$tree/floor-said"
+)
+check "the width under the disk's floor is 0, and is asked for once when it lifts" "12 0 0 9 9 4 1 1" "$(floor_width 2>/dev/null | xargs)"
+# The nap at width 0 ends for a result home from the cloud, or the floor lifted.
+nap() (
+  POOL_CHECK_SECS=60 POOL_TURN_SECS=1 CLOUD_DIR="$tree/nap" RELOAD_ASKED=0 POOL_FOOT_SHORT=1
+  local t0=$SECONDS
+  python3() { echo "$FLOOR"; }
+  mkdir -p "$CLOUD_DIR/in"; pool_nap; echo $((SECONDS - t0 < 30))
+)
+check "the nap ends when the disk is over its floor" 1 "$(FLOOR=16 nap)"
+mkdir -p "$tree/nap/in/x"; echo b >"$tree/nap/in/x/base"
+check "and for a result home from the cloud" 1 "$(FLOOR=0 nap)"
 
 # What a landing hands back reaches the queue of the pool's shell, and what it said the log in one piece.
 eval "real_$(sed -n '/^finished_puzzle() {/,/^}/p' "$SCRIPT")"
@@ -717,6 +787,8 @@ declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the scrip
 COLD_HELD_TTL=600
 declare -A COLD_HELD=() COLD_HELD_AT=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
 REFUSED_WHY=""
+POOL_PSI_FILE=/dev/null
+pool_ask_looks() { :; }     # the second look's calls are tested above
 pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \

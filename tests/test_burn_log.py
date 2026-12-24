@@ -63,6 +63,9 @@ check(bare(run(["width 0 (cap: memory 9, cpu —, load —, quota pace 0) · wee
                  "overnight cap 0 to his wake Mon 07:00 Pacific; was 1"])),
       ["── waiting: nothing may start right now · held by overnight cap 0 · weekly 50% used"],
       "a waiting line names its limit")
+check(bare(run(["width 0 (cap: memory 15, cpu —, load —, disk floor 0, quota pace rush) · 15 in flight · 237 committed last hour"])),
+      ["── waiting: nothing may start right now · the disk is under its free-space floor"],
+      "a width of 0 the disk's floor set says so, not that memory allows 15")
 check(len(run([WIDTH, WIDTH])), 1,"the same width twice says nothing new")
 RUSH = ("width 15 (cap: memory 15, cpu —, load —, quota pace rush) · weekly 6% now, 140.0h to its reset; "
         "bridge 2.1 pts/h; cores unread; memory 6.2 GB available less 4 GB kept free, 250 MB a run, "

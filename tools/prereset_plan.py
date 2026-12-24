@@ -1840,7 +1840,9 @@ def width(arg=None, floor=1):
     # The width width_for starts from when there is no pace (rushing always has one).
     hold = None if rushing or runs_needed is not None else (current or DEFAULT_WIDTH)
     named = "".join(f"{c}, " for c in named_caps(w, runs_needed, night, hold, rushing))
-    if top is not None and w == top:
+    if full:
+        named += "disk floor 0, "
+    elif top is not None and w == top:
         named += f"ceiling {top}, "
     print(f"width {w} (cap: memory {dash(mem)}, cpu {dash(cpu)}, load {dash(busy)}, "
           f"{f'pressure {held}, ' if held is not None and held <= w else ''}{named}"
@@ -2209,6 +2211,20 @@ def width_self_test():
                 print(f"FAIL width() with the meter unread said {said!r} "
                       "(want 'pace unknown 7, quota pace —' in its caps)", file=sys.stderr)
                 bad += 1
+            # The disk's floor is a 0 with a reason of its own, whatever the other caps allow.
+            short, footprint.disk_short = footprint.disk_short, lambda: True
+            err = io.StringIO()
+            try:
+                with contextlib.redirect_stderr(err):
+                    floored = width("7", 0)
+            finally:
+                footprint.disk_short = short
+            said = next((ln for ln in err.getvalue().splitlines() if ln.startswith("width ")), "")
+            if floored != 0 or "disk floor 0, quota pace" not in said:
+                print(f"FAIL width() under the disk's floor = {floored!r}, said {said!r}", file=sys.stderr)
+                bad += 1
+            with contextlib.redirect_stderr(io.StringIO()):
+                got = width("7")
             if not isinstance(got, int) or got < 1:
                 print(f"FAIL width() with the meter unread = {got!r} (want a positive int)",
                       file=sys.stderr)

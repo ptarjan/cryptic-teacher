@@ -96,6 +96,34 @@ again, _ = S.look(copy.deepcopy(base), ask)
 second, rep = S.look(again, ask)
 check("a second look finds nothing left to ask", len(ask.calls) == 1 and rep["eligible"] == 0)
 
+# A call made ahead (--ask) answers the look about the very text it was made on, and no other.
+import tempfile
+_files = {"t-1": base, "t-2": again}   # t-2 has no light left
+_was = fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle
+fetch_puzzle.resolve_puzzle = lambda pid: pid if pid in _files else (_ for _ in ()).throw(SystemExit("no such puzzle"))
+fetch_puzzle.read_puzzle_file = lambda path: copy.deepcopy(_files[path])
+with tempfile.TemporaryDirectory() as tmp:
+    kept = os.path.join(tmp, "asked")
+    ahead, late = asker(("PARENTAL", 60), ("JUMP", 90)), asker(("LEAP", 99), ("LEAP", 99))
+    S.ask_ahead(["t-2", "gone"], kept, ahead)
+    check("nothing to ask, or no puzzle: no call and no file", not ahead.calls and not os.path.exists(kept))
+    S.ask_ahead(["t-1", "t-2"], kept, ahead)
+    check("the call made ahead shows what the look's own shows", ahead.calls == [text])
+    out, rep = S.look(copy.deepcopy(base), S.asked(kept, late))
+    check("its reply is the look's, no second call", not late.calls and rep["flagged"] == ["12-across"]
+          and out == flags(("PARENTAL", 60), ("JUMP", 90))[1] and rep["cost"] == 0.01)
+    changed = copy.deepcopy(base)
+    next(e for e in changed["entries"] if entry_id(e) == "12-across")["clue"]["text"] = "mended since"
+    S.look(changed, S.asked(kept, late))
+    check("a clue changed since is asked about afresh", len(late.calls) == 1 and "mended since" in late.calls[0])
+    S.look(copy.deepcopy(base), S.asked(os.path.join(tmp, "none"), late))
+    check("with no such file the look makes its own call", len(late.calls) == 2)
+    S.ask_ahead(["t-1"], kept, boom)
+    shipped, rep = S.look(copy.deepcopy(base), S.asked(kept, late))
+    check("a call that failed ahead is a failed call: the puzzle ships as it was, not asked twice",
+          shipped == base and "TimeoutError" in rep["failed"] and len(late.calls) == 2)
+fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _was
+
 # A bag: the lights of several puzzles in ONE call, the lines numbered on across them,
 # the replies split back by puzzle.
 def other(pid):
