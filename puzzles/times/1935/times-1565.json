@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -309,14 +310,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Put on your money hall and get half back",
+    "text": "Put on your money early and get half back",
     "enumeration": "7"
    },
    "solution": "BETIMES",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Put on your money hall and get half back', gives BET + IMES (SEMI, half, turned back) but 'hall and get' leaves no definition of BETIMES (early); the OCR text looks garbled and no scan or reprint is available",
-    "clue": "Put on your money hall and get half back",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "early",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and get",
+       "at": 24,
+       "note": "these words add what comes next to what you already have"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put on your money",
+       "at": 0,
+       "gives": "BET",
+       "note": "to put your money on something is to bet"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 37,
+         "note": "back tells you to read a piece from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half",
+         "at": 32,
+         "gives": "SEMI",
+         "note": "semi is a prefix meaning half, as in semicircle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Place a wager in good time and recover fifty per cent of your stake.",
+     "walkthrough": "'Get half back' sounds like a partial refund. The definition sits in the middle of the clue, between the two parts of the wordplay.",
+     "definitionFit": "It is an old adverb meaning in good time, before it is too late."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -744,24 +793,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 8,
-       "note": "the word is to appear in a French form, so its letters are recast as a French place name"
-      }
-     ],
      "parts": [
       {
        "words": "Incomes",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Earnings in a town in France.",
-     "walkthrough": "'in' asks for the letters of INCOMES recast as a place name in northern France on the Belgian border.",
-     "definitionFit": "A town in the Nord region of France on the River Lys, also known historically as Commynes."
+     "surface": "What people earn in a provincial place in France.",
+     "walkthrough": "The town lies on the River Lys, on the border with Belgium.",
+     "definitionFit": "It is a place in northern France, on the Belgian border near Lille."
     },
     "features": {
      "aptDefinition": false,
