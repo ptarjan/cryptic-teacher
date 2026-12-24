@@ -40,7 +40,7 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
 - In `walkthrough`, never write "jokingly", "somehow", "close enough" or "if you squint" in your own voice (refused): say what the pun does ("the pawnbroker is called 'uncle'"), not that it is a joke.
 - When `source.retrievedFrom` is `newspaper` or `book`, clues are OCR and a letter can
   be misread ("judge" for "fudge"). If the answer and wordplay need a word a letter or
-  two off, give `"printedClue": ["<clue as printed, no count>", "OCR misread: <what the wordplay needs>"]`
+  two off, give `"printedClue": ["<the clue corrected to what the paper printed, no count>", "OCR misread: <what the wordplay needs>"]`
   (refused beyond 3 letters changed; the evidence is a sentence, 25+ characters, not the bare word:
   `"OCR misread: the feed reads 'car' where the wordplay needs 'tar'"`). Quote only words the clue holds, side by side (never skip a word inside a quote): a word you repaired
   ('few' read as 'five') is not in it, so give `printedClue` before the first check. A clue missing is `null`; one shown on two lights is withheld.

@@ -804,7 +804,7 @@ DATA = TOOLS / "data"
 # keyed "<ID>/<entry id>"; printedClue's row opens with the clue as shown,
 # answerTypo's with the letters the paper printed.
 FILED = {
-    "printedClue": ("source_clue_wrong", '["<clue as printed, no count>", "<evidence>"]',
+    "printedClue": ("source_clue_wrong", '["<the clue corrected to what the paper printed, no count>", "<evidence>"]',
                     '["Fudge the issue", "OCR misread: the anagram needs fudge"]'),
     "setterError": ("setter_error", '["<fodder words as printed>", "<letters the anagram should give>", "<evidence>"]',
                     '["skis Elf oil", "KISSOFLIFE", "the page prints Elf oil: one F short, one L over"]'),

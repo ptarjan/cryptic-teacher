@@ -169,7 +169,9 @@ def declared(quoted, clue, evidence):
     for found in (_anchored(absent, toks, said, clue, evidence), _run_swap(quoted, absent, toks, clue)):
         if found:
             return found
-    runs = [r for r in re.findall(r"'([^']{2,20})'", evidence) if clue.count(r) == 1]
+    # a run the quote itself uses is no debris ("drops 'be' after 'may'" must not make 'may' into 'be')
+    runs = [r for r in re.findall(r"'([^']{2,20})'", evidence) if clue.count(r) == 1
+            and not said & {w.casefold() for w in WORD.findall(r)}]
     if len(absent) == 1 and len(runs) == 1:
         (w,) = absent.values()
         return clue.replace(runs[0], w), [(runs[0], w)]
@@ -249,6 +251,69 @@ def _run_swap(quoted, absent, toks, clue):
     return clue[:s] + w + clue[e:], [(clue[s:e], w)]
 
 
+#: A dropped word is at most this long ('to', 'can'), and the quote's other words, at least this many,
+#: are one run of the clue's: enough that the run is not there by chance.
+DROPPED_MAX = 3
+DROPPED_MIN_MATCHED = 4
+#: A run the evidence puts in quotes; an apostrophe inside a word ("man's") opens or closes none.
+EVIDENCE_QUOTED = re.compile(r"""(?<!\w)['‘"“](.+?)['’"”](?!\w)""")
+
+
+def _words(text):
+    return [t.casefold().replace("’", "'").strip("'") for t in WORD.findall(text)]
+
+
+def _starts(run, words):
+    return [i for i in range(len(words) - len(run) + 1) if words[i:i + len(run)] == run]
+
+
+def _put_back(quoted, clue, evidence):
+    """(`clue` with the one short word, or possessive 's, that the scan dropped put back from the
+    quote that holds it, that word), or None. The quote is a run of the clue's words plus exactly
+    that, with words matching on both sides, the run being there exactly once; and the model's
+    evidence says so (the word in quotes, or 'possessive' for an 's), so a word the model added,
+    skipped or moved by its own slip is not one. Two quotes asking for two clues is no mend."""
+    named = {w for r in EVIDENCE_QUOTED.findall(evidence) for w in _words(r)}
+    toks = [(m.group(), m.start(), m.end()) for m in WORD.finditer(clue)]
+    have = _words(clue)
+    found = {}
+    for q in quoted:
+        qt = list(WORD.finditer(q))
+        want = _words(q)
+        if _starts(want, have):
+            continue
+        for m in range(1, len(want) - 1):
+            word = qt[m].group()
+            if word[-2:] in ("'s", "’s") and (want[m] in named or "possessive" in evidence.casefold()):
+                run = want[:m] + [want[m][:-2]] + want[m + 1:]
+                if len(run) > DROPPED_MIN_MATCHED:
+                    for i in _starts(run, have):
+                        end = toks[i + m][2]
+                        found[clue[:end] + word[-2:] + clue[end:]] = (i, word)
+            run = want[:m] + want[m + 1:]
+            if not (word.isalpha() and len(word) <= DROPPED_MAX and want[m] in named
+                    and len(run) >= DROPPED_MIN_MATCHED):
+                continue
+            for i in _starts(run, have):
+                left, right = toks[i + m - 1][2], toks[i + m][1]
+                gap = clue[left:right]
+                before, after = q[qt[m - 1].end():qt[m].start()], q[qt[m].end():qt[m + 1].start()]
+                # the clue keeps its own punctuation; the quote's comes in only at a bare space
+                if after == gap:
+                    put = before + word + gap
+                elif before == gap:
+                    put = gap + word + after
+                elif not gap.strip():
+                    put = before + word + after
+                else:
+                    continue
+                found.setdefault(clue[:left] + put + clue[right:], (i, word))
+    if len(found) != 1:      # none, or two places for it (the run twice in the clue)
+        return None
+    (new, (_, word)), = found.items()
+    return new, word
+
+
 def mend(a, shown, source_ocr):
     """printedClue [clue as printed, evidence] for model-shape annotation `a` against the clue as
     shown, or None. Only an OCR'd source (a printed word read wrong), never one that has a printedClue
@@ -264,6 +329,12 @@ def mend(a, shown, source_ocr):
     if not new:
         new, pairs = repaired(quotes(a), shown)
         why = "; ".join(EVIDENCE.format(c=c, q=q) for c, q in pairs)
+    if pc:      # the word the scan dropped, after any misprint beside it is mended
+        defs = a["def"] if isinstance(a.get("def"), list) else []
+        put = _put_back(quotes(a) + [d for d in defs if isinstance(d, str)], new or shown, pc[1])
+        if put:
+            new, word = put
+            why = pc[1] if len(pc[1]) >= 25 else f"OCR misread: the text lacks {word!r}, which the quote of it has"
     if not new:
         return None
     if V.clue_row_problems(shown, new, why) or V.ocr_misread_edits(shown, new) > V.OCR_MISREAD_EDITS:

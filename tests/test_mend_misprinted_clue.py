@@ -136,4 +136,50 @@ check("a bare number in the window is not debris",
 check("a quote the clue holds as written needs no window",
       M.repaired(["Master with nItalian's enthusiasm"], "Master with nItalian's enthusiasm?")[0] is None)
 
+# one short word (or a possessive 's) the scan dropped: the model quotes it restored, gives the clue as
+# scanned as printedClue and names the word in its evidence (telegraph-7742, 7719, 8473)
+def _dropped(clue, printed, evidence, d=None, wp=None):
+    a = {"def": d or printed, "printedClue": [clue, evidence]}
+    if wp is not False:
+        a["wp"] = wp or f"cd([{a['def']}])"
+    else:
+        del a["def"]
+        a["def"] = d
+    row = M.mend(a, clue, True)
+    return row and row[0]
+
+
+for name, printed, gone, kw, evidence in [
+        ("'be' before a bracket", "If hopes were dupes fears may be (Clough)", " be", {},
+         "OCR misread: the feed drops 'be' after 'may', which Clough's line has before its missing word"),
+        ("'of' in a definition", "A Varsity fellow or someone of importance for the present", " of",
+         {"d": "someone of importance for the present", "wp": "[A Varsity fellow]DON + [or]"},
+         "OCR misread: the feed reads 'someone importance' where the grammar needs 'of' between those words"),
+        ("'in' in the second of two definitions", "Salt-water flatfish to be found in Bucks", " in",
+         {"d": ["Salt-water flatfish", "to be found in Bucks"], "wp": False},
+         "OCR misread: the feed reads 'found Bucks' where the grammar needs 'in' between those words"),
+        ("a possessive 's", "Thou art not so unkind as man's ingratitude: thy tooth is not so- (A…)", "'s", {},
+         "OCR misread: the feed reads 'man ingratitude' where Shakespeare's line has the possessive"),
+        ("'to'", "Entertaining it is quite enough to forfeit all claim to a 13 across", " to enough", {},
+         "OCR misread: the feed has lost the word 'to' that the sentence needs between 'enough' and 'forfeit'"),
+        ("'can'", "The most candid of critics one can possibly face", " can", {},
+         "OCR misread: the feed has lost a short verb, such as 'can', that the sentence needs after 'one'")]:
+    scanned = printed.replace(" to forfeit", " forfeit") if gone == " to enough" else printed.replace(gone, "", 1)
+    check(f"a dropped word is put back: {name}", _dropped(scanned, printed, evidence, **kw) == printed)
+printed = "Some great misfortune to portend, no can match a friend (Swift)"
+check("a dropped ', no' beside a misprinted word", _dropped(
+    "Some great misfortune to ported can match a friend (Swift)", printed,
+    "OCR misread: the feed reads 'ported' where Swift's couplet has 'portend, no' before the missing word") == printed)
+TO = "OCR misread: the feed has lost the word 'to' that the sentence needs"
+check("a skipped clue word is the model's slip", _dropped(
+    "It is quite enough to forfeit all claim today", "It is quite enough forfeit all claim today", TO) is None)
+check("a reordered quote is not mended", _dropped(
+    "It is quite enough forfeit all claim today", "It is enough quite to forfeit all claim today", TO) is None)
+check("two possible windows are not mended", _dropped(
+    "He is quite enough forfeit all, she is quite enough forfeit all", "is quite enough to forfeit all", TO) is None)
+check("a short quote is not mended", _dropped("Quite enough forfeit all", "enough to forfeit all", TO) is None)
+check("a word the evidence does not name is not put in", _dropped(
+    "It is quite enough forfeit all claim today", "It is quite enough to forfeit all claim today",
+    "OCR misread: the feed has lost a word that the sentence needs") is None)
+
 raise SystemExit(fails > 0)
