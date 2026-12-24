@@ -15,8 +15,72 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "1-across": "PERFORMANCE",
+   "2-down": "EVIL",
+   "3-down": "FAILURE",
+   "5-down": "ACADEMY",
+   "6-down": "CHIN",
+   "8-across": "RIDINGHABIT",
+   "10-down": "STOREKEEPER",
+   "12-across": "NEWT",
+   "14-down": "SNIPE",
+   "15-across": "SMELTER",
+   "15-down": "SMOKE",
+   "16-across": "ENEMY",
+   "18-across": "PECK",
+   "19-across": "SPOKE",
+   "19-down": "STUNTED",
+   "20-down": "ECHIDNA",
+   "21-across": "ENTENTE",
+   "25-down": "TROT",
+   "26-down": "ANON"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "RAGS",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "THERMOMETER",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "TENTPEGGING",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HEEL",
+    "sure": 93,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "OARS",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SOLO",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ANTE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +94,46 @@
     "text": "The execution which is perforce interrupted by a man",
     "enumeration": "11"
    },
-   "solution": "PERFORMANCE"
+   "solution": "PERFORMANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The execution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 32,
+       "note": "to be interrupted is to be broken into partway through, so one piece is split by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perforce",
+       "at": 23
+      },
+      {
+       "words": "a man",
+       "at": 47,
+       "gives": "MAN",
+       "note": "a man is simply MAN, the article adding nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hanging or beheading has to stop because some fellow barges in.",
+     "walkthrough": "'The execution' suggests a scaffold, but here it is the carrying out of a task or a piece of music.",
+     "definitionFit": "To execute a task or a piece of music is to carry it out, so the noun names the doing of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "execution"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +147,39 @@
     "text": "A torn veil is something to be eschewed",
     "enumeration": "4"
    },
-   "solution": "EVIL"
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something to be eschewed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "torn",
+       "at": 2,
+       "note": "torn means ripped to pieces, so the letters are pulled apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "veil",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged piece of face-covering is best avoided by the well dressed.",
+     "definitionFit": "To eschew is to shun, and wickedness is what the virtuous are told to shun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +194,41 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FAILURE"
+   "solution": "FAILURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What results if a rule is broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is broken",
+       "at": 23,
+       "note": "something broken is in pieces, so the letters are to be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if a rule",
+       "at": 13
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Disregarding the regulations is said to lead to a bad outcome.",
+     "walkthrough": "The clue reads as a plain warning about regulations, and that warning also serves as the definition; the wordplay is only its last five words.",
+     "definitionFit": "Breaking a rule means not keeping to it, and that lapse or its bad outcome is what the noun describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 4,
@@ -70,8 +239,31 @@
    },
    "length": 4,
    "clue": {
-    "text": "They make poor wear but are suitable for cleaning states",
+    "text": "They make poor wear but are suitable for cleaning slates",
     "enumeration": "4"
+   },
+   "solution": "RAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make poor wear",
+      "at": 0,
+      "meaning": "tattered old clothes, the dress of a beggar"
+     },
+     {
+      "text": "are suitable for cleaning slates",
+      "at": 24,
+      "meaning": "odd scraps of cloth, used to wipe chalk from a school writing slate"
+     }
+    ],
+    "explanation": {
+     "surface": "Some shabby garments are no good to dress in but handy for wiping a school slate.",
+     "walkthrough": "The copy we hold reads 'states'; a school slate, once written on in chalk, was wiped with a cloth.",
+     "definitionFit": "Tattered garments are poor things to dress in, and scraps of old cloth are what one wipes a slate with."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -86,7 +278,45 @@
     "text": "An airman takes a paper to school",
     "enumeration": "7"
    },
-   "solution": "ACADEMY"
+   "solution": "ACADEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An airman",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is short for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "paper",
+       "at": 18,
+       "gives": "DEMY",
+       "note": "demy is a traditional British size of paper, about 17 by 22 inches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the air force carries his newspaper or essay into class.",
+     "walkthrough": "'Paper' suggests a newspaper or an essay; it is an old size of sheet, known to printers.",
+     "definitionFit": "It is a place of instruction, often a grander name for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +330,40 @@
     "text": "The most likely part to be hit in punching",
     "enumeration": "4"
    },
-   "solution": "CHIN"
+   "solution": "CHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most likely part to be hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that what we want lies within the letters of the word that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "punching",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer's opponent aims for one particular target.",
+     "walkthrough": "The whole sentence is also true of boxing, where a blow to this spot often brings a knockout.",
+     "definitionFit": "It is the jutting part of the face, a favourite target for a boxer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 7,
@@ -113,6 +376,35 @@
    "clue": {
     "text": "It usually rises with the sun",
     "enumeration": "11"
+   },
+   "solution": "THERMOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It usually rises with the sun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It usually rises with the sun",
+       "at": 0,
+       "note": "think of a reading that goes up as the day gets warmer, not of someone getting out of bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some early riser gets out of bed at dawn every day.",
+     "walkthrough": "'Rises' suggests a lark or a farmer getting up at dawn; it is a column of mercury climbing as the day warms.",
+     "definitionFit": "Its mercury climbs as sunshine warms the air, so its reading goes up through the morning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rises"
+    }
    }
   },
   {
@@ -133,7 +425,35 @@
      }
     ]
    },
-   "solution": "RIDINGHABIT"
+   "solution": "RIDINGHABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it acquired at the equestrian academy or the outfitter's?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it acquired at the equestrian academy or the outfitter's",
+       "at": 0,
+       "note": "one word is taken two ways: a practice picked up through lessons on horseback, or a costume bought in a shop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to go to a horse school or a clothes shop to get something.",
+     "walkthrough": "The question turns on 'acquired': one acquires a custom by repeating it, but acquires clothes by paying for them.",
+     "definitionFit": "It is the costume a horsewoman buys from a clothes shop, and could equally be a regular practice of going on horseback."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "acquired"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,6 +466,41 @@
    "clue": {
     "text": "The left over speech which recalled the rule of kings",
     "enumeration": "11"
+   },
+   "solution": "RESTORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which recalled the rule of kings",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left over",
+       "at": 4,
+       "gives": "REST",
+       "note": "what is left over is the rest, the remainder"
+      },
+      {
+       "words": "speech",
+       "at": 14,
+       "gives": "ORATION",
+       "note": "an oration is a formal speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unused address reminded its hearers of the days of monarchy.",
+     "walkthrough": "'Recalled' looks like 'remembered', but here it means 'called back': in 1660 Charles II returned to the English throne after the years of Cromwell's republic.",
+     "definitionFit": "In 1660 England brought its monarchy back under Charles II, after eleven years without a king."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
    }
   },
   {
@@ -165,6 +520,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TENTPEGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thumping job for campers",
+      "at": 0,
+      "meaning": "hammering in the stakes that hold down the canvas"
+     },
+     {
+      "text": "this cavalry exercise",
+      "at": 28,
+      "meaning": "a mounted sport in which a galloping rider spears a small wooden stake in the ground with a lance"
+     }
+    ],
+    "explanation": {
+     "surface": "Holidaymakers under canvas are given a huge task fit for mounted soldiers.",
+     "walkthrough": "'Thumping' looks like slang for 'very big'; it is literal, the blows of a mallet.",
+     "definitionFit": "Campers hammer stakes to secure their canvas, and lancers at the gallop try to spear a stake out of the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thumping"
+    }
    }
   },
   {
@@ -185,7 +565,35 @@
      }
     ]
    },
-   "solution": "STOREKEEPER"
+   "solution": "STOREKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He minds his own business, so to say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He minds his own business, so to say",
+       "at": 0,
+       "note": "take minding as looking after, and business as a trading concern with a counter and customers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A discreet man never pries into other people's affairs.",
+     "walkthrough": "The idiom means not being nosy; taken word by word, it describes a man who looks after the shop he owns.",
+     "definitionFit": "He looks after a shop of his own, which is literally minding a business."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "minds"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,8 +604,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "Lean on one side, but probably all! quite fleshy",
+    "text": "Lean on one side, but probably still quite fleshy",
     "enumeration": "4"
+   },
+   "solution": "HEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean on one side",
+      "at": 0,
+      "meaning": "to tilt over, as a ship does in a strong wind"
+     },
+     {
+      "text": "probably still quite fleshy",
+      "at": 22,
+      "meaning": "the rounded back part of the foot, which is usually well padded"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is thin down one side yet plump elsewhere.",
+     "walkthrough": "'Lean' looks like the opposite of 'fleshy', but it is a verb here: to tip over. The copy we hold prints 'all!' for 'still'.",
+     "definitionFit": "A ship that tilts does this, and the back of the foot is a padded, fleshy part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lean"
+    }
    }
   },
   {
@@ -212,7 +645,40 @@
     "text": "The amphibian that went wrong",
     "enumeration": "4"
    },
-   "solution": "NEWT"
+   "solution": "NEWT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The amphibian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 24,
+       "note": "wrong means not in the right order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "went",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pond creature strayed from the proper path.",
+     "walkthrough": "'Went wrong' reads as one phrase, but only its second word is the instruction.",
+     "definitionFit": "It is a small tailed creature that lives both in water and on land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "went"
+    }
+   }
   },
   {
    "number": 13,
@@ -225,6 +691,39 @@
    "clue": {
     "text": "Dogs confuse the starter",
     "enumeration": "7"
+   },
+   "solution": "RATTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confuse",
+       "at": 5,
+       "note": "to confuse is to muddle or jumble, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "starter",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hounds running loose bewilder the official who begins the race.",
+     "definitionFit": "Terriers and others kept to catch rats go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -239,7 +738,30 @@
     "text": "The game is to take shots from concealment",
     "enumeration": "5"
    },
-   "solution": "SNIPE"
+   "solution": "SNIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The game",
+      "at": 0,
+      "meaning": "a long-billed wading bird that is hunted for sport"
+     },
+     {
+      "text": "to take shots from concealment",
+      "at": 12,
+      "meaning": "to fire at people from a hiding place"
+     }
+    ],
+    "explanation": {
+     "surface": "The aim of some sport is to fire at others from a hiding place.",
+     "walkthrough": "'Game' suggests a pastime with rules; it is game in the hunter's sense, a bird that is shot.",
+     "definitionFit": "The first is a marsh bird shot for sport; the second is what a hidden marksman does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 15,
@@ -253,7 +775,35 @@
     "text": "He produces pigs for the founder's use",
     "enumeration": "7"
    },
-   "solution": "SMELTER"
+   "solution": "SMELTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He produces pigs for the founder's use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He produces pigs for the founder's use",
+       "at": 0,
+       "note": "the pigs are blocks of crude iron, and a founder is someone who casts metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer rears swine for the man who set up the establishment.",
+     "walkthrough": "A 'pig' is a block of crude iron run from the furnace, and a 'founder' melts such blocks to cast them, so no farmyard is involved.",
+     "definitionFit": "He melts ore to give crude iron blocks, called pigs, which a foundry then casts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pigs"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,7 +817,35 @@
     "text": "What pipe-dreams end in?",
     "enumeration": "5"
    },
-   "solution": "SMOKE"
+   "solution": "SMOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What pipe-dreams end in?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What pipe-dreams end in",
+       "at": 0,
+       "note": "take the pipe literally, as the kind filled with tobacco or opium, and ask what comes out of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what becomes of idle fantasies.",
+     "walkthrough": "A pipe-dream is a vain hope, named after the visions of opium smokers. To go up in this is also to come to nothing.",
+     "definitionFit": "It is what a lit pipe gives off, and plans that come to nothing are said to go up in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pipe-dreams"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,7 +859,40 @@
     "text": "No friend from the Yemen",
     "enumeration": "5"
    },
-   "solution": "ENEMY"
+   "solution": "ENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 10,
+       "note": "from says the answer is made out of the letters that come next, in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yemen",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostile person comes from an Arabian country.",
+     "walkthrough": "The signal is a light one: 'from' says only that the answer is made out of the country's letters.",
+     "definitionFit": "Someone who is no friend is a foe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,6 +905,35 @@
    "clue": {
     "text": "They are quite legitimately pulled in races",
     "enumeration": "4"
+   },
+   "solution": "OARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are quite legitimately pulled in races",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are quite legitimately pulled in races",
+       "at": 0,
+       "note": "think of races on the water, where pulling is how the crew makes the boat go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some horses are held back in races without breaking any rules.",
+     "walkthrough": "To 'pull' a horse is to hold it back so that it loses, which is cheating; in a boat race, pulling is the whole point.",
+     "definitionFit": "Rowers pull on them in a boat race, and nobody calls that cheating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pulled"
+    }
    }
   },
   {
@@ -308,7 +948,31 @@
     "text": "How does a bird eat so much grain?",
     "enumeration": "4"
    },
-   "solution": "PECK"
+   "solution": "PECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How does a bird eat",
+      "at": 0,
+      "meaning": "to take food with quick jabs of the beak"
+     },
+     {
+      "text": "so much grain",
+      "at": 20,
+      "meaning": "an old dry measure, a quarter of a bushel or two gallons"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone marvels at the amount of corn a small bird can put away.",
+     "walkthrough": "It reads as one question about appetite; cut it after 'eat', and 'so much grain' is a quantity.",
+     "definitionFit": "A bird takes food by jabbing with its beak, and grain was once sold by this measure, a quarter of a bushel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "much"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +986,31 @@
     "text": "Subject on which the wheelwright lectured?",
     "enumeration": "5"
    },
-   "solution": "SPOKE"
+   "solution": "SPOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject on which the wheelwright",
+      "at": 0,
+      "meaning": "a bar joining hub to rim, a natural topic for someone who makes wheels"
+     },
+     {
+      "text": "lectured",
+      "at": 33,
+      "meaning": "gave a talk, in the past tense"
+     }
+    ],
+    "explanation": {
+     "surface": "A craftsman gives a talk about his trade.",
+     "walkthrough": "One word is both the wheelwright's topic and what he did about it.",
+     "definitionFit": "A wheelwright would talk about the bars between hub and rim, and to have lectured is to have talked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,10 +1021,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Knock\" out little Edward: his growth is then checked!",
+    "text": "Knock out little Edward: his growth is then checked!",
     "enumeration": "7"
    },
-   "solution": "STUNTED"
+   "solution": "STUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his growth is then checked!",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knock out",
+       "at": 0,
+       "gives": "STUN",
+       "note": "to stun someone is to knock them senseless"
+      },
+      {
+       "words": "little Edward",
+       "at": 10,
+       "gives": "TED",
+       "note": "Ted is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy is struck unconscious and never gets any taller.",
+     "walkthrough": "'Little' describes the name and not the boy: it asks for a short form of Edward.",
+     "definitionFit": "Growth that is checked is held back, leaving someone smaller than they should be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1073,39 @@
     "text": "An animal wrongly chained",
     "enumeration": "7"
    },
-   "solution": "ECHIDNA"
+   "solution": "ECHIDNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 10,
+       "note": "wrongly means not as it should be, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chained",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some poor beast has been tied up without good reason.",
+     "definitionFit": "It is the spiny anteater of Australia and New Guinea, a mammal that lays eggs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chained"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1119,33 @@
     "text": "French alliance",
     "enumeration": "7"
    },
-   "solution": "ENTENTE"
+   "solution": "ENTENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French alliance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French alliance",
+       "at": 0,
+       "note": "it is the word for an alliance that is French, as well as the pact France made with Britain in 1904"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is nearly a plain definition: 'French' covers both the language the word comes from and a party to the pact of 1904, called 'Cordiale'.",
+     "definitionFit": "It is a word borrowed from French for a friendly understanding between states, such as that of France and Britain in 1904."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,6 +1158,64 @@
    "clue": {
     "text": "Clue, for example, composed about nothing might run to several lines",
     "enumeration": "7"
+   },
+   "solution": "ECLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might run to several lines",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 19,
+         "note": "composed means put together, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clue",
+         "at": 0
+        },
+        {
+         "words": "for example",
+         "at": 6,
+         "gives": "EG",
+         "note": "EG is short for the Latin exempli gratia, meaning for example"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 34,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword setter with no subject can still go on at length.",
+     "walkthrough": "'Lines' suggests a long-winded crossword clue; they are lines of verse.",
+     "definitionFit": "It is a short pastoral poem, such as those of Virgil, so it is made up of lines of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -390,6 +1229,44 @@
    "clue": {
     "text": "Nero's lost his head and become quite a lovable little fellow!",
     "enumeration": "4"
+   },
+   "solution": "EROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite a lovable little fellow!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost his head",
+       "at": 7,
+       "note": "to lose one's head is to be without the top part, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nero's",
+       "at": 0
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Roman emperor panics and turns into a sweet little chap.",
+     "walkthrough": "The 's of 'Nero's' reads as 'has', but its letter is needed too.",
+     "definitionFit": "He is the Greek god of love, often pictured as a small winged boy, so 'lovable' is a play on his job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -403,6 +1280,35 @@
    "clue": {
     "text": "When played it calls for a good hand",
     "enumeration": "4"
+   },
+   "solution": "SOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When played it calls for a good hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When played it calls for a good hand",
+       "at": 0,
+       "note": "hand can be the cards one holds, or the applause a musician gets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some game or tune needs a skilful hand to play it.",
+     "walkthrough": "It is a form of whist in which one player may take on the rest, so good cards are needed; it is also a musician's turn alone, which earns applause.",
+     "definitionFit": "In this kind of whist a bidder needs strong cards, and a musician playing alone hopes for applause."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -417,7 +1323,42 @@
     "text": "A jog that might become legally wrong",
     "enumeration": "4"
    },
-   "solution": "TROT"
+   "solution": "TROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A jog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might become",
+       "at": 11,
+       "note": "might become says one thing can turn into another, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legally wrong",
+       "at": 24,
+       "gives": "TORT",
+       "note": "a tort is a wrong in civil law, such as negligence or libel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going for a gentle run could turn out to be against the law.",
+     "walkthrough": "'Legally wrong' stands for a lawyer's noun, a civil wrong for which one can be sued.",
+     "definitionFit": "It is a steady pace between a walk and a run, as of a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "legally"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,6 +1371,31 @@
    "clue": {
     "text": "Stake, but certainly not post",
     "enumeration": "4"
+   },
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stake",
+      "at": 0,
+      "meaning": "the money a poker player puts in before the cards are dealt"
+     },
+     {
+      "text": "certainly not post",
+      "at": 11,
+      "meaning": "a Latin word for before, the opposite of post, meaning after"
+     }
+    ],
+    "explanation": {
+     "surface": "A pole in the ground is definitely not to be called a post.",
+     "walkthrough": "'Stake' and 'post' look like two wooden poles; one is a bet, and the other is Latin for 'after'.",
+     "definitionFit": "In poker it is a stake put up before the deal, and in Latin it means before, while post means after."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -444,7 +1410,44 @@
     "text": "Presently the church dignitary must lose his head",
     "enumeration": "4"
    },
-   "solution": "ANON"
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "must lose his head",
+       "at": 31,
+       "note": "to lose one's head is to be without the top part, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the church dignitary",
+       "at": 10,
+       "gives": "CANON",
+       "note": "a canon is a member of the clergy attached to a cathedral"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is shortly to be beheaded.",
+     "definitionFit": "It is an old word for soon, familiar from Shakespeare, and 'presently' has the same sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,6 +1466,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NORTHRIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fox's colleague",
+       "at": 0,
+       "gives": "NORTH",
+       "note": "Lord North shared power with Charles James Fox in the British coalition government of 1783"
+      },
+      {
+       "words": "travelling by horse",
+       "at": 16,
+       "gives": "RIDING",
+       "note": "to go on horseback is to ride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fox's friend is out on horseback in the English countryside.",
+     "walkthrough": "'Fox' and 'horse' suggest a hunt, but Fox is a politician, Charles James Fox, who formed a government with an old opponent in 1783.",
+     "definitionFit": "Yorkshire, a large county in the north of England, was split into three parts called ridings, and this was one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fox's"
+    }
    }
   },
   {
@@ -482,6 +1520,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODSTRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the station",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GOOD STRAINS",
+     "parts": [
+      {
+       "words": "What cattle breeders look for",
+       "at": 0,
+       "note": "breeders want sound bloodlines in their animals; move the gap between the words by one letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ranchers search for something on a big Australian farm.",
+     "walkthrough": "'Station' suggests an Australian cattle farm; it is a railway station.",
+     "definitionFit": "They carry freight rather than passengers, and may be seen on the railway at a station."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "station"
+    }
    }
   }
  ]
