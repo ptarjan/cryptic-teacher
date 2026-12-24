@@ -1016,6 +1016,9 @@ worker_reopen() {   # id run-file-copy entry...
     discard_puzzle "$id"
     return 1
   fi
+  # The scan of a clue the run corrected is asked to be read again, as when a run ships: once the row is
+  # committed no later run counts as having filed it.
+  python3 tools/annotate_check.py --reread "$id" || true
   local specs
   puzzle_specs "$id" specs
   index_lock

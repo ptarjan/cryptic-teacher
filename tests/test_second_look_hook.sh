@@ -81,6 +81,9 @@ check "the clues it corrected and the slips it filed" \
   "$(cd "$d/ran.rows/kept/tools/data" && find . -type f | sort | tr '\n' ' ')" "./setter_error.json ./source_clue_wrong/zz.json "
 check "before the file is judged" \
   "$(grep 'own_rows.py graft\|reopen_answers.py' "$calls" | cut -d' ' -f2 | tr '\n' ' ')" "tools/own_rows.py tools/reopen_answers.py "
+check "and the misread scan is asked for before the commit" \
+  "$(grep 'annotate_check.py --reread\|^STAGE\|^COMMIT' "$calls" | cut -d' ' -f1-3 | tr '\n' '|')" \
+  "python3 tools/annotate_check.py --reread|STAGE $id|COMMIT Reopen $id|"
 rm -rf "$d/ran.rows"
 
 echo "a failed call ships the puzzle"
