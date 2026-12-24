@@ -3765,12 +3765,18 @@ def held_rows_cached(root, cache_path=None):
         saved = {}
     kept, rows = {}, []
     for path in clues_only.files(root):
-        st = path.stat()
+        try:
+            st = path.stat()
+        except FileNotFoundError:
+            continue  # filed or removed since the listing
         hit = saved.get(str(path))
         if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
             row = hit[2]
         else:
-            row = _held_row(json.loads(path.read_text(encoding="utf-8")))
+            record = clues_only.read_path(path)
+            if record is None:
+                continue
+            row = _held_row(record)
         kept[str(path)] = [st.st_mtime_ns, st.st_size, row]
         if row:
             rows.append(row)
@@ -3797,13 +3803,15 @@ def clues_only_rows(filed=(), cache_path=None, index=None):
     pass), a puzzle whose clues are a held puzzle's is left out (clues_only.copy_of):
     its solve would be paid for and then refused at filing as a copy (book-11052
     and times-23059). It is judged here, not in the row cache: a puzzle filed
-    since makes a copy of one that was not. The record stays in clues_only/."""
+    since makes a copy of one that was not. The record stays in clues_only/.
+    A row whose record is gone by then (filed or removed since the listing) is left out."""
     filed = set(filed)
     rows = [r for r in held_rows_cached(held_dir(), cache_path) if r["id"] not in filed]
     if index is None:
         return rows
     import clues_only
-    return [r for r in rows if not clues_only.copy_of(clues_only.read(r["id"], held_dir()), index)]
+    held = ((r, clues_only.read(r["id"], held_dir())) for r in rows)
+    return [r for r, record in held if record and not clues_only.copy_of(record, index)]
 
 
 def clues_only_rows_of(ids):

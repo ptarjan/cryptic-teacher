@@ -61,9 +61,18 @@ def find(pid, root=None):
     return path if path.is_file() else None
 
 
+def read_path(path):
+    """The record in `path`, or None when it is gone: a held file is filed or removed
+    while queues are reading the folder."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+
+
 def read(pid, root=None):
-    path = find(pid, root)
-    return json.loads(path.read_text(encoding="utf-8")) if path else None
+    """The held record of `pid`, or None: not held, or gone since it was listed (read_path)."""
+    return read_path(path_for(pid, root))
 
 
 def files(root=None):
@@ -726,8 +735,8 @@ def solvable(root=None, index=None):
     also passes the clue `index` (fetch_puzzle.clue_index()), and a record whose
     clues are a held puzzle's (copy_of) is left out: its solve would be refused
     at filing. The file stays."""
-    records = (json.loads(path.read_text(encoding="utf-8")) for path in files(root))
-    return [r for r in records if cold_solvable(r) and not (index is not None and copy_of(r, index))]
+    records = (read_path(path) for path in files(root))
+    return [r for r in records if r and cold_solvable(r) and not (index is not None and copy_of(r, index))]
 
 
 def promote(record, answers, **bounds):

@@ -64,7 +64,11 @@ def main(argv=None):
         if path is None and not held:
             missing.append(pid)
             continue
-        puzzle, moved = apply(read_puzzle_file(path) if path else clues_only.read(pid), rows[pid])
+        record = read_puzzle_file(path) if path else clues_only.read(pid)
+        if record is None:
+            missing.append(pid)
+            continue
+        puzzle, moved = apply(record, rows[pid])
         if not moved:
             same.append(pid)
             continue

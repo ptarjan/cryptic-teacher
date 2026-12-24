@@ -21,6 +21,8 @@ os.chdir(Path(__file__).resolve().parent.parent)
 import _path  # puts tools/ on sys.path
 import blog_store
 import budget
+import clue_index
+import clues_only
 import code_reach
 import fetch_puzzle
 import indicator_cover
@@ -218,6 +220,31 @@ finally:
         setattr(prereset_plan, name, was)
 check("the order left before the rows are read holds every id once", sorted(left or []), sorted(given))
 check("with the cut-offs first, then the hand requests", (left or [])[:2], ["cryptic-1", "cryptic-2"])
+
+# --- a held record filed or removed between the listing and the read drops out ---
+folder = tmp / "clues_only" / "book"
+folder.mkdir(parents=True)
+kept_path, gone_path = folder / "book-1.json", folder / "book-2.json"
+kept_path.write_text(json.dumps({"id": "book-1", "series": "book", "clues": {}}), encoding="utf-8")
+held = {name: getattr(prereset_plan, name) for name in ("held_dir", "held_rows_cached", "_held_row")}
+files_of, cold = clues_only.files, clues_only.cold_solvable
+try:
+    prereset_plan.held_dir = lambda: tmp / "clues_only"
+    prereset_plan.held_rows_cached = lambda *a: [{"id": "book-1"}, {"id": "book-2"}]
+    check("the planner leaves out the row whose record is gone, not the rest",
+          [r["id"] for r in prereset_plan.clues_only_rows(index=clue_index.ClueIndex())], ["book-1"])
+    check("a record that is gone reads as none", clues_only.read("book-2", tmp / "clues_only"), None)
+    prereset_plan.held_rows_cached = held["held_rows_cached"]
+    clues_only.files = lambda root=None: [kept_path, gone_path]
+    clues_only.cold_solvable = lambda record: True
+    prereset_plan._held_row = lambda record: {"id": record["id"]}
+    check("nor does listing the held rows stop on it",
+          prereset_plan.held_rows_cached(tmp / "clues_only", tmp / "held-rows.json"), [{"id": "book-1"}])
+    check("nor the solve queue", [r["id"] for r in clues_only.solvable(tmp / "clues_only")], ["book-1"])
+finally:
+    clues_only.files, clues_only.cold_solvable = files_of, cold
+    for name, was in held.items():
+        setattr(prereset_plan, name, was)
 
 if fails:
     sys.exit("test_plan_rows FAILED:\n  " + "\n  ".join(fails))
