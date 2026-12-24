@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -831,10 +832,32 @@
     "enumeration": "8"
    },
    "solution": "MANITOBA",
-   "annotationWithheld": {
-    "why": "'The main boat for part of Canada' (8): the letters of 'main boat' rearrange to the answer and 'part of Canada' defines it, but the clue prints no anagram indicator",
-    "clue": "The main boat for part of Canada",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Canada",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "main boat",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The principal vessel is set aside for use in one Canadian region.",
+     "walkthrough": "Setters of this period sometimes printed an anagram with nothing to announce it. 'Main boat' has eight letters, the length asked for, and that is the only clue to its role.",
+     "definitionFit": "It is one of the prairie provinces, lying between Saskatchewan and Ontario."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -1119,41 +1142,10 @@
     "enumeration": "4"
    },
    "solution": "MUCH",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "This is a lot to expect",
-      "at": 0,
-      "note": "the definition is a whole sentence, where the answer is only the word for a large amount"
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 24,
-       "note": "'from' can mean made out of, so new material is formed by rearranging what is supplied"
-      }
-     ],
-     "parts": [
-      {
-       "words": "a friend",
-       "at": 29,
-       "gives": "CHUM",
-       "note": "a chum is an informal word for a friend"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Someone feels that a pal is being asked for too great a favour.",
-     "walkthrough": "'From' reads as 'on the part of'; here it has to mean 'made out of'.",
-     "definitionFit": "It means a large quantity, and a demand described as 'a bit' of this is an unreasonable one."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "from"
-    }
+   "annotationWithheld": {
+    "why": "'This is a lot to expect from a friend' (4): 'a lot' defines the answer and its letters are those of CHUM (friend) rearranged, but CHUM is a synonym not printed in the clue, no word signals an anagram ('from' cannot), and no reversal or cycling of CHUM gives the answer",
+    "clue": "This is a lot to expect from a friend",
+    "answer": "MUCH"
    }
   },
   {
