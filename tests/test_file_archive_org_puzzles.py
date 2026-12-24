@@ -10955,6 +10955,18 @@ check("run_on_foot: the first run-on line under a heading", 4987, f.run_on_foot(
 check("run_on_foot: the Quickie band over it", 4930, f.run_on_foot(_roc + _rob + _roq, _rog))
 check("run_on_foot: the cryptic alone has none", None, f.run_on_foot(_roc, _rog))
 check("run_on_foot: a run-on line under no heading is the cryptic's own", None, f.run_on_foot(_roq, _rog))
+# tele_numbered_found: the numbered window's heading over the cryptic's lists, the Quick's ACROSS having taken the title.
+_nt = (3176, 4472, 3313, 4513)
+_nh = [(3340, 3440, 3480, 3480, "ACROSS"), (3832, 3435, 3940, 3478, "DOWN")]
+_nl = [(3154, 4193, 3450, 4230, "29 Not only published"), (3192, 3811, 3600, 3850, "normally decorative (7)"),
+       (2262, 3771, 3100, 3810, "as a good note on which to end")]
+check("tele_numbered_found: an ACROSS with DOWN on its row, its box from where the lines under it start",
+      [(3154, 3440, 3480, 3480)], f.tele_numbered_found(_nh + _nl, 10232, _nt))
+check("tele_numbered_found: a lone ACROSS with no caption is no heading", [], f.tele_numbered_found(_nh[:1], 10232, _nt))
+# QUICK_DROPPED: a default window refused as the Quick set keeps no reading, so the window the readers settled on stands.
+check("verdict_refused_blank: the Quick set's refusal keeps no reading", True, f.verdict_refused_blank({"cause": "quick-set"}, None))
+check("ring_refused: the ringed window is still not tried for the Quick set", False,
+      f.ring_refused({"cause": "quick-set"}, None, [], None, f.GALE_TELEGRAPH))
 print(out)
 lines = out.splitlines()
 if fails or "FAILS 0" not in lines or any(ln.startswith("FAILS ") and ln[6:7] in "123456789" for ln in lines):

@@ -10350,30 +10350,51 @@ def tele_numbered_hit(d, img, hit):
 
 
 def tele_numbered_found(words, number, box, held=()):
-    """[box] of the heading rows "No. N ACROSS" (N `number`) one reader's `words` of the numbered band hold over title box `box` by more
-    than its height, a Quick caption standing under them. `held`: the page's own caption boxes (tele_page_captions) for a band that
-    ends at the title box's top and so never holds the caption its heading row shares (the 1999-2000 weekday's "Quick Crossword"
-    stands level with the Quick's ACROSS, a few px under the box's top: 22 of 22 refused Quick sets, 12-11)."""
+    """[box] of the heading rows of the cryptic's lists one reader's `words` of the numbered band hold over title box `box` by more
+    than its height: the "No. N ACROSS" rows (N `number`), else the ACROSS heading words of tele_pair_heads. A box starts where the
+    lines under it start (list_left): the crop's left edge follows the box's. `held`: the page's own caption boxes
+    (tele_page_captions) for a band that ends at the title box's top and so never holds the caption its heading row shares (the
+    1999-2000 weekday's "Quick Crossword" stands level with the Quick's ACROSS, a few px under the box's top: 22 of 22 refused Quick
+    sets, 12-11)."""
     lines = printed_lines(words)
     quick = quick_captions(lines) + list(held)
-    found = [b for n, b in tele_numbered_heads(lines, quick) if n == number and box[1] - b[3] > box[3] - box[1]]
+
+    def over(boxes):
+        return [b for b in boxes if box[1] - b[3] > box[3] - box[1]]
+
     # The page prints two clue lists, each under its own ACROSS/DOWN pair: with no "No. N ACROSS" row, the cryptic's pair is the
-    # one standing over the Quick's caption and not under one (the 1999-2000 weekday prints "Crossword No N" a row over its pair).
-    return found or [b for b in tele_pair_heads(lines, quick) if box[1] - b[3] > box[3] - box[1]]
+    # one standing over the Quick's and not under one (the 1999-2000 weekday prints "Crossword No N" a row over its pair).
+    heads = over([b for n, b in tele_numbered_heads(lines, quick) if n == number]) or over(tele_pair_heads(lines, quick))
+    return [(list_left(words, b, box[1]), *b[1:]) for b in heads]
+
+
+def list_left(words, head, foot):
+    """The left of the clue column under heading box `head`: where the leftmost line of `words` crossing under its left edge
+    starts, down to `foot`; `head`'s own left with none. The heading stands centred or indented over its list, and the gutter
+    beside it may hold a rule the ink walk (tele_left_edge) stops short of: 1950-10-02 and 1958-10-11, the crop from the
+    ACROSS word cut every clue number off the first column."""
+    return min([w[0] for w in words if head[3] <= w[1] < foot and w[0] < head[0] < w[2]] + [head[0]])
 
 
 def tele_pair_heads(lines, quick=()):
-    """[box] of the cryptic's ACROSS heading words of printed `lines`, a Quick caption in `quick` standing under them and none over
-    (the Quick's own heading lies under its caption): an ACROSS word (ACROSS_LINE) of no Quick caption's line. The 1999-2000
-    weekday prints it beside its DOWN, on a row of its own under "Crossword No N" (a pair, in one line or two); the 1965-76 page
-    prints it alone over the Quick's caption, its DOWN list under it."""
+    """[box] of the cryptic's ACROSS heading words of printed `lines` (ACROSS_LINE, on no Quick caption's row and under none): one
+    with a Quick caption in `quick` standing under it, or a DOWN heading on its own row to its right (the 1950s-60s lists over the
+    grid, the Quick's ACROSS alone in the column beside it, and its caption not always read: 1958-10-11). The 1999-2000 weekday
+    prints it beside its DOWN, on a row of its own under "Crossword No N"; the 1965-76 page prints it alone over the Quick's
+    caption, its DOWN list under it."""
+    words = [w for ws in lines for w in ws]
+    downs = [w for w in words if TELE_DOWN_WORD.match(w[4])]
     heads = []
-    for ws in lines:
-        for w in ws:
-            box = tuple(w[:4])
-            if ACROSS_LINE.match(w[4]) and quick and not on_quick_row_or_under(box, quick):
-                heads.append(box)
+    for w in words:
+        box = tuple(w[:4])
+        if ACROSS_LINE.match(w[4]) and not on_quick_row_or_under(box, quick) \
+                and (quick or any(d[0] > box[2] and d[1] < box[3] and d[3] > box[1] for d in downs)):
+            heads.append(box)
     return heads
+
+
+#: A word that is a clue list's DOWN heading and nothing else.
+TELE_DOWN_WORD = re.compile(r"^\W*D[O0]WN\W*$", re.IGNORECASE)
 
 
 def tele_page_words(d, hit):
@@ -25720,12 +25741,13 @@ def vlm_boxes_reach(img, wins, columns, d, hit, tight=False):
     return [edge_reach(windows, box, vlm.PAD) if box else box for box in boxes]
 
 
-def verdict_refused_blank(verdict, puzzle):
-    """Whether the layout's own window `verdict` parsed nothing ("no reading parses", no puzzle): the page has no reading of
-    that window to keep, so a window that parsed (poor as it is) is the page's reading, and the one the VLM is shown first
-    (ALT_PARSED: 2003-07-03's plain window read 19 clues of 38 lights while the layout's window refused; the VLM pass read
-    the layout's again and the page stayed refused)."""
-    return puzzle is None and verdict.get("cause") == "no-reading-parses"
+def verdict_refused_blank(verdict, puzzle, causes=("no-reading-parses", "quick-set")):
+    """Whether the layout's own window `verdict` gave no reading to keep (refused for one of `causes`, no puzzle): it parsed nothing
+    ("no reading parses") or only the Quick's list ("quick-set"), so a window that parsed (poor as it is) is the page's reading, and
+    the one the VLM is shown first (ALT_PARSED: 2003-07-03's plain window read 19 clues of 38 lights while the layout's window
+    refused; the VLM pass read the layout's again and the page stayed refused. QUICK_DROPPED: the VLM pass dropped the "numbered"
+    window's cryptic it was handed first for the layout's Quick set: Telegraph 1950-10-02 34 lights, refused)."""
+    return puzzle is None and verdict.get("cause") in causes
 
 
 #: HANG_BLANK (r353: 109 of 130 Gale Times 1930-49 rows held for 1-3 blank lights show it in their cached windows): a clue
@@ -27905,7 +27927,7 @@ RING_REFUSED = "Gale clues-above page refused no reading parses, its clue column
 def ring_refused(verdict, puzzle, alts, first, paper):
     """RING_REFUSED: whether the default read `verdict` (no `puzzle`) of a clues-above `paper`'s page was refused for its lists
     ("no reading parses", not the Quick set's refusal) and the ringed window stands neither in `alts` nor as `first`."""
-    return verdict_refused_blank(verdict, puzzle) and clues_above_page(paper) \
+    return verdict_refused_blank(verdict, puzzle, ("no-reading-parses",)) and clues_above_page(paper) \
         and (RING_ALT, None) not in alts and first != (RING_ALT, None)
 
 
