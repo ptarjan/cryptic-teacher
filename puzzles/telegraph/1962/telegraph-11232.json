@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "40 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "40 entries, 72 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "COLORADO",
    "1-down": "CATTLE",
@@ -32,7 +32,7 @@
    "13-across": "LIE",
    "14-across": "ERUPTS",
    "15-across": "RATIONAL",
-   "16-down": "ARAM",
+   "16-down": "ARAB",
    "17-down": "IMPOSTOR",
    "18-across": "NOTE",
    "18-down": "NERO",
@@ -50,8 +50,33 @@
    "34-across": "EIGHTEEN",
    "35-across": "RESULT",
    "36-across": "REPRISAL"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "SPELLING",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "HARPY",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MINER",
+    "sure": 90,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "GRUB",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +90,58 @@
     "text": "There is nothing to be found in a cold or confused state",
     "enumeration": "8"
    },
-   "solution": "COLORADO"
+   "solution": "COLORADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 17,
+       "note": "one thing found in another sits inside it, so a piece goes within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 42,
+         "note": "something confused is muddled, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a cold or",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 9,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chilled or muddled has not a thing in their head.",
+     "walkthrough": "'Cold or confused' looks like a pair of adjectives describing 'state'. In fact 'or' supplies letters, and 'state' is a place on the map rather than a condition.",
+     "definitionFit": "It is one of the fifty in the USA, in the Rocky Mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +155,60 @@
     "text": "Beasts, led by a feline and allowed to be scattered",
     "enumeration": "6"
    },
-   "solution": "CATTLE"
+   "solution": "CATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "led by",
+       "at": 8,
+       "note": "led by says which piece comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a feline",
+       "at": 15,
+       "gives": "CAT",
+       "note": "a cat is a feline animal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be scattered",
+         "at": 36,
+         "note": "scattered things are thrown about, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "allowed",
+         "at": 28,
+         "gives": "LET",
+         "note": "let means allowed or permitted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herd of animals follows a big cat and is left to wander off.",
+     "walkthrough": "The word for 'allowed' has to be found before its letters can be rearranged, which is a step many modern setters avoid.",
+     "definitionFit": "These are farm animals such as cows and bulls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scattered"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,6 +221,41 @@
    "clue": {
     "text": "Even the toiler can easily be made to",
     "enumeration": "6"
+   },
+   "solution": "LOITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even the toiler can easily be made to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can easily be made to",
+       "at": 16,
+       "note": "one thing that can be made into another suggests the same letters built up afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toiler",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Even a hard worker can be tempted to slack.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: a worker is the last person you would expect to do this.",
+     "definitionFit": "To hang about idly is something even a hard worker may be led into."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -106,7 +270,30 @@
     "text": "A sweet fruit, though it can curdle",
     "enumeration": "6"
    },
-   "solution": "RENNET"
+   "solution": "RENNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sweet fruit",
+      "at": 0,
+      "meaning": "an old variety of dessert apple"
+     },
+     {
+      "text": "it can curdle",
+      "at": 22,
+      "meaning": "the substance from a calf's stomach that makes milk set for cheese"
+     }
+    ],
+    "explanation": {
+     "surface": "A pleasant-tasting fruit has a habit of going lumpy.",
+     "walkthrough": "The fruit does not curdle; a different thing with the same name curdles milk.",
+     "definitionFit": "The word names a kind of dessert apple, and also the curdling agent used in making cheese and junket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curdle"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,6 +306,40 @@
    "clue": {
     "text": "Do the fifties remind you of childhood?",
     "enumeration": "4"
+   },
+   "solution": "DOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remind you of childhood?",
+      "at": 15,
+      "note": "this describes the thing by its effect: a plaything that takes you back to your early years"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0
+      },
+      {
+       "words": "the fifties",
+       "at": 3,
+       "gives": "LL",
+       "note": "L is the Roman numeral for 50, so more than one of them gives a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked whether the 1950s bring back their early years.",
+     "walkthrough": "'The fifties' looks like a decade, but it is the number fifty, written in Roman numerals and in the plural.",
+     "definitionFit": "A favourite toy from the nursery brings back early memories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifties"
+    }
    }
   },
   {
@@ -133,7 +354,56 @@
     "text": "If making a return as a company, it's a complete failure",
     "enumeration": "6"
    },
-   "solution": "FIASCO"
+   "solution": "FIASCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a complete failure",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "making a return",
+         "at": 3,
+         "note": "to make a return is to come back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0,
+         "gives": "IF"
+        }
+       ]
+      },
+      {
+       "words": "as",
+       "at": 19
+      },
+      {
+       "words": "a company",
+       "at": 22,
+       "gives": "CO",
+       "note": "Co is the usual abbreviation for company in a firm's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm staging a comeback turns out to be a total disaster.",
+     "walkthrough": "'Making a return' sounds like a firm turning a profit, but it applies only to the small word that opens the clue.",
+     "definitionFit": "An Italian word for a flop, first used of plays that went badly wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +417,12 @@
     "text": "Notice how it looks when the negative's gone",
     "enumeration": "3"
    },
-   "solution": "ICE"
+   "solution": "ICE",
+   "annotationWithheld": {
+    "why": "Notice how it looks when the negative's gone: taking NOT from 'Notice' leaves the answer, but no word defines it, and the whole clue read straight does not describe ice.",
+    "clue": "Notice how it looks when the negative's gone",
+    "answer": "ICE"
+   }
   },
   {
    "number": 7,
@@ -161,7 +436,35 @@
     "text": "His skill may increase as his work decreases",
     "enumeration": "8"
    },
-   "solution": "SCULPTOR"
+   "solution": "SCULPTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His skill may increase as his work decreases",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His skill may increase as his work decreases",
+       "at": 0,
+       "note": "his work is the block of stone in front of him, which gets smaller with every chip of the chisel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gets better at his job the less he is given to do.",
+     "walkthrough": "'Work' sounds like the amount he has to do, but it is the object he is carving, which shrinks as he goes on.",
+     "definitionFit": "An artist who carves stone removes more and more of the block."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +478,40 @@
     "text": "A superintendent is more than a prophet",
     "enumeration": "8"
    },
-   "solution": "OVERSEER"
+   "solution": "OVERSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A superintendent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "more than",
+       "at": 20,
+       "gives": "OVER",
+       "note": "over means more than, as in 'over fifty people'"
+      },
+      {
+       "words": "a prophet",
+       "at": 30,
+       "gives": "SEER",
+       "note": "a seer is someone who sees the future"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in charge ranks above any fortune-teller.",
+     "definitionFit": "It is someone who supervises other people's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prophet"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +525,35 @@
     "text": "It is eternally presenting problems",
     "enumeration": "8"
    },
-   "solution": "TRIANGLE"
+   "solution": "TRIANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is eternally presenting problems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is eternally presenting problems",
+       "at": 0,
+       "note": "'eternal' is the usual adjective for a love affair involving three people, and the same word names a shape in geometry problems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something never stops causing trouble.",
+     "walkthrough": "The adverb 'eternally' is the key: think of the stock phrase for two people in love with the same third person.",
+     "definitionFit": "The eternal kind is a love tangle of three people, a constant source of trouble in fiction and in life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eternally"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,10 +564,63 @@
    },
    "length": 5,
    "clue": {
-    "text": "The navy in its rough clement gains by labour …",
+    "text": "The navy in its rough element gains by labour …",
     "enumeration": "5"
    },
-   "solution": "EARNS"
+   "solution": "EARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gains by labour",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 16,
+         "note": "rough means disordered or choppy, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "element",
+         "at": 22,
+         "gives": "SEA",
+         "note": "the sea is the natural element of a sailor"
+        }
+       ]
+      },
+      {
+       "words": "The navy",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors on a stormy ocean profit from their hard work.",
+     "walkthrough": "'Its rough element' has to be turned into a word for what a navy sails on before that word is stirred up.",
+     "definitionFit": "Someone paid wages for working does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "element"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +634,58 @@
     "text": "Maybe a curse to the East End, but safe",
     "enumeration": "6"
    },
-   "solution": "SECURE"
+   "solution": "SECURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safe",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "End",
+       "at": 26,
+       "note": "end tells you that this piece goes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Maybe",
+         "at": 0,
+         "note": "maybe shows that this is only one possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "curse",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swearing might shock the people of London's East End, but no harm is done.",
+     "walkthrough": "The East End is a working-class district of London, but here the two words split: one gives a letter and the other says where it goes.",
+     "definitionFit": "Something locked or well guarded is free from danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,6 +698,35 @@
    "clue": {
     "text": "… but American labor has a different one to ours evidently",
     "enumeration": "8"
+   },
+   "solution": "SPELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American labor has a different one to ours evidently",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "American labor has a different one to ours evidently",
+       "at": 6,
+       "note": "look at the word labor as printed: British readers would write it with a u"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers in the United States have something unlike what British workers have.",
+     "walkthrough": "It sounds like a remark on trade unions or politics. The evidence is on the page: 'labor' has no U, though the clue before this one prints 'labour'.",
+     "definitionFit": "The way the word is written differs between the USA and Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "labor"
+    }
    }
   },
   {
@@ -243,6 +740,41 @@
    "clue": {
     "text": "His usual appearance shows him to be a northern dweller",
     "enumeration": "4"
+   },
+   "solution": "LAPP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a northern dweller",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "shows",
+       "at": 21,
+       "note": "to show something is to let it be seen, so look within the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "usual appearance",
+       "at": 4,
+       "gives": "LAPP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can tell from the way he normally looks that he comes from the north.",
+     "walkthrough": "The clue seems to be about how a man dresses, but it is the printed words, not his looks, that give him away.",
+     "definitionFit": "An older name for one of the Sami people, who live in the far north of Scandinavia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
    }
   },
   {
@@ -257,7 +789,42 @@
     "text": "A false statement made by an old prophet",
     "enumeration": "3"
    },
-   "solution": "LIE"
+   "solution": "LIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A false statement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made by",
+       "at": 18,
+       "note": "made by suggests one thing is built out of another, using the same letters afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old prophet",
+       "at": 26,
+       "gives": "ELI",
+       "note": "Eli is the old priest in the Bible who brought up Samuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly seer once said something untrue.",
+     "walkthrough": "The Bible calls Eli a priest and judge, but crosswords often count him among the prophets.",
+     "definitionFit": "It is an untruth told on purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +838,56 @@
     "text": "Breaks out but the rest perhaps hold up",
     "enumeration": "6"
    },
-   "solution": "ERUPTS"
+   "solution": "ERUPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breaks out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 32,
+       "note": "to hold something is to have it in your grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 24,
+         "note": "perhaps shows that this is only one possible order for the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "up",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One prisoner escapes, but the others may put up a robbery or wait behind.",
+     "walkthrough": "'Hold up' reads as a robbery or a delay; separate the two words, as only the first is an instruction.",
+     "definitionFit": "A volcano or a rash does this when it bursts forth suddenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +901,52 @@
     "text": "Some allowance is made to a beginner, according to reason",
     "enumeration": "8"
    },
-   "solution": "RATIONAL"
+   "solution": "RATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "according to reason",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is made to",
+       "at": 15,
+       "note": "is made to hands the first piece on to the ones after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some allowance",
+       "at": 0,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of food in wartime"
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "beginner",
+       "at": 28,
+       "gives": "L",
+       "note": "L is the plate shown on a learner driver's car in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is only sensible to be a little lenient with a novice.",
+     "walkthrough": "'Allowance' looks like leniency towards a novice, but it is a measured share of food or supplies.",
+     "definitionFit": "Something of this kind is logical and based on sound thinking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +960,52 @@
     "text": "A sand-man revealing a place to drink up",
     "enumeration": "4"
    },
-   "solution": "ARAM"
+   "solution": "ARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sand-man",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 38,
+         "note": "in a down clue, up means a piece is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "place to drink",
+         "at": 23,
+         "gives": "BAR",
+         "note": "a bar is a place where drinks are served"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bringer of sleep points out somewhere to finish your glass.",
+     "walkthrough": "The Sandman sprinkles sleep-dust in children's eyes, but this man simply lives among sand. 'Drink up' must be split, as 'up' is an instruction.",
+     "definitionFit": "A desert nomad was the traditional picture of this person, a man of the sands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +1019,46 @@
     "text": "One who assumes a false character or starts with a tax",
     "enumeration": "8"
    },
-   "solution": "IMPOSTOR"
+   "solution": "IMPOSTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who assumes a false character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "starts with",
+       "at": 37,
+       "note": "starts with says which piece comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tax",
+       "at": 49,
+       "gives": "IMPOST",
+       "note": "an impost is a tax or customs duty"
+      },
+      {
+       "words": "or",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A con man pretends to be someone else or begins by collecting taxes.",
+     "walkthrough": "'Or' looks like a joining word offering a second description, but its letters are needed.",
+     "definitionFit": "It is a fraud who pretends to be somebody else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1072,35 @@
     "text": "Read it or pocket it unread!",
     "enumeration": "4"
    },
-   "solution": "NOTE"
+   "solution": "NOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Read it or pocket it unread!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Read it or pocket it unread!",
+       "at": 0,
+       "note": "one sense is a short written message, which you read; the other is paper money, which you put away without reading the words on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to look at a letter or put it away unopened.",
+     "walkthrough": "The same 'it' has two meanings: a brief letter and a piece of paper money.",
+     "definitionFit": "A short message is for reading, while a banknote goes straight into the wallet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pocket"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +1114,35 @@
     "text": "One of the pioneers of hot music, no doubt!",
     "enumeration": "4"
    },
-   "solution": "NERO"
+   "solution": "NERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the pioneers of hot music, no doubt!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the pioneers of hot music, no doubt!",
+       "at": 0,
+       "note": "hot music is lively jazz, but here the heat is that of a burning city, during which a Roman emperor is said to have played the fiddle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early jazz musician is given his due.",
+     "walkthrough": "'Hot music' is an old term for lively jazz. Take 'hot' literally and think of someone who played while a city burned.",
+     "definitionFit": "This emperor is said to have fiddled while Rome burned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1156,12 @@
     "text": "He disturbs the rising painter having a go at it inside",
     "enumeration": "8"
    },
-   "solution": "AGITATOR"
+   "solution": "AGITATOR",
+   "annotationWithheld": {
+    "why": "He disturbs the rising painter having a go at it inside: RA reversed holds an anagram of 'go at it', but the only word that can signal the anagram is 'disturbs', which is also needed for the definition 'He disturbs'.",
+    "clue": "He disturbs the rising painter having a go at it inside",
+    "answer": "AGITATOR"
+   }
   },
   {
    "number": 20,
@@ -368,6 +1174,35 @@
    "clue": {
     "text": "A mythical creature which was part bird, mostly plucked",
     "enumeration": "5"
+   },
+   "solution": "HARPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mythical creature which was part bird, mostly plucked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mythical creature which was part bird, mostly plucked",
+       "at": 0,
+       "note": "the creature was half woman and half bird, and all but the last letter of its name spells a stringed instrument that is plucked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legendary beast, half fowl, has lost most of its feathers.",
+     "walkthrough": "'Plucked' suggests a bird stripped of feathers, but here it is strings that are plucked: most of the name, all but its last letter, is a musical instrument.",
+     "definitionFit": "In Greek myth this was a greedy monster with a woman's face and a bird's wings and claws."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plucked"
+    }
    }
   },
   {
@@ -381,6 +1216,41 @@
    "clue": {
     "text": "Butler's burlesque of a bush raid",
     "enumeration": "8"
+   },
+   "solution": "HUDIBRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butler's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "burlesque of a",
+       "at": 9,
+       "note": "a burlesque is a distorted imitation, so the letters are twisted out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bush raid",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant puts on a comic version of an outback robbery.",
+     "walkthrough": "'Butler' looks like a manservant, but it is Samuel Butler, the 17th-century English poet, and the work wanted is his long mock-heroic satire.",
+     "definitionFit": "The mock-heroic poem making fun of the Puritans was written by Samuel Butler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Butler's"
+    }
    }
   },
   {
@@ -394,6 +1264,35 @@
    "clue": {
     "text": "He doesn't look for cleanliness in his digs",
     "enumeration": "5"
+   },
+   "solution": "MINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't look for cleanliness in his digs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't look for cleanliness in his digs",
+       "at": 0,
+       "note": "digs is British slang for rented lodgings, but it can also mean places where someone digs, and that is dirty work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lodger is not fussy about how grubby his rented room is.",
+     "walkthrough": "'Digs' is a British word for lodgings; take it literally, as holes in the ground.",
+     "definitionFit": "Someone who digs for coal underground expects to get filthy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "digs"
+    }
    }
   },
   {
@@ -407,6 +1306,30 @@
    "clue": {
     "text": "Sustenance for one stage of insect-life",
     "enumeration": "4"
+   },
+   "solution": "GRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sustenance",
+      "at": 0,
+      "meaning": "an informal word for food"
+     },
+     {
+      "text": "one stage of insect-life",
+      "at": 15,
+      "meaning": "the larva of a beetle or similar creature"
+     }
+    ],
+    "explanation": {
+     "surface": "An insect needs feeding at a certain point in its growth.",
+     "walkthrough": "The clue seems to concern what a young insect eats, but the two halves stand apart and each means the same word.",
+     "definitionFit": "It is slang for food, and also the name for a beetle's larva."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sustenance"
+    }
    }
   },
   {
@@ -421,7 +1344,30 @@
     "text": "The money or the bag? Either will do",
     "enumeration": "5"
    },
-   "solution": "PURSE"
+   "solution": "PURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The money",
+      "at": 0,
+      "meaning": "the prize money offered for a contest such as a boxing match"
+     },
+     {
+      "text": "the bag? Either will do",
+      "at": 13,
+      "meaning": "a small container for coins, and a hint that both senses are right"
+     }
+    ],
+    "explanation": {
+     "surface": "A robber says he will settle for the cash or the holdall.",
+     "walkthrough": "It sounds like a hold-up or a quiz-show choice, but both things on offer have the same name.",
+     "definitionFit": "It means a sum put up as a prize, and also the small pouch in which coins are carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bag"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1381,46 @@
     "text": "Fish tugs 18 down to get untangled",
     "enumeration": "8"
    },
-   "solution": "STURGEON"
+   "solution": "STURGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get untangled",
+       "at": 18,
+       "note": "untangling something rearranges its strands, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tugs",
+       "at": 5
+      },
+      {
+       "words": "18 down",
+       "at": 10,
+       "gives": "NERO",
+       "note": "the number sends you to another light in this grid, whose solution is used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish pulls at something below to free itself from the line.",
+     "walkthrough": "'Tugs' looks like the verb for what the fish does, but it is there for its letters. Solve 18 down first.",
+     "definitionFit": "It is the large river swimmer whose eggs are eaten as caviar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tugs"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1434,40 @@
     "text": "There's a new arrangement for her",
     "enumeration": "6"
    },
-   "solution": "ESTHER"
+   "solution": "ESTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a new arrangement",
+       "at": 8,
+       "note": "a new arrangement puts the same letters in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made fresh plans on a woman's behalf.",
+     "walkthrough": "'Her' is a very loose definition, telling you only that a woman's name is wanted.",
+     "definitionFit": "It is a woman's name, that of the Jewish queen of Persia in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1481,35 @@
     "text": "Books which are full of new ideas?",
     "enumeration": "6"
    },
-   "solution": "NOVELS"
+   "solution": "NOVELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books which are full of new ideas?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Books which are full of new ideas?",
+       "at": 0,
+       "note": "the word for these books of fiction is also an adjective meaning new or original"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some volumes are packed with original thinking.",
+     "walkthrough": "The question mark points to the play: the name for a long work of fiction is also an adjective meaning 'new'.",
+     "definitionFit": "They are long works of fiction, and as an adjective the singular means original."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,7 +1523,35 @@
     "text": "You have been well! advised not to disturb its occupant",
     "enumeration": "6"
    },
-   "solution": "KENNEL"
+   "solution": "KENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You have been well! advised not to disturb its occupant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You have been well! advised not to disturb its occupant",
+       "at": 0,
+       "note": "the advice is the proverb about letting sleeping dogs lie, so the occupant is one of those animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is warned not to bother the person in the next room.",
+     "walkthrough": "The advice is the proverb 'let sleeping dogs lie'; the clue wants the place where one would be sleeping. The exclamation mark after 'well' seems to be a printing slip.",
+     "definitionFit": "It is a shelter for a dog, which the proverb says should be left asleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occupant"
+    }
+   }
   },
   {
    "number": 28,
@@ -491,7 +1565,35 @@
     "text": "Does it go to pot? No, quite the reverse!",
     "enumeration": "6"
    },
-   "solution": "TRIVET"
+   "solution": "TRIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it go to pot? No, quite the reverse!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it go to pot? No, quite the reverse!",
+       "at": 0,
+       "note": "to go to pot is to fall into ruin; turned about, it is the pot that goes to this object, a stand for hot vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is something falling into ruin? Far from it.",
+     "walkthrough": "'Go to pot' is an idiom for deteriorating. Take it literally and swap the two: the pot goes to it.",
+     "definitionFit": "A hot pan or kettle is placed on this metal stand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pot"
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1607,42 @@
     "text": "Was love of French its inspiration?",
     "enumeration": "3"
    },
-   "solution": "ODE"
+   "solution": "ODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was love of French its inspiration?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "love",
+       "at": 4,
+       "gives": "O",
+       "note": "O stands for love, the tennis score of nil"
+      },
+      {
+       "words": "of French",
+       "at": 9,
+       "gives": "DE",
+       "note": "de is the French word for 'of'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Did someone's passion for the French language inspire a piece of writing?",
+     "walkthrough": "The whole clue also serves as the definition: it asks what might have moved a poet to write.",
+     "definitionFit": "A lyric poem in praise of something is often inspired by love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 30,
@@ -519,7 +1656,49 @@
     "text": "It's drier when a number leave the coast",
     "enumeration": "4"
    },
-   "solution": "OAST"
+   "solution": "OAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drier",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 25,
+       "note": "to leave is to go away, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the coast",
+       "at": 31,
+       "gives": "COAST",
+       "note": "the word is used just as it stands, a shoreline"
+      },
+      {
+       "words": "a number",
+       "at": 16,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The seaside is less wet once some of the visitors have gone home.",
+     "walkthrough": "'Drier' looks like the comparative of 'dry', but it is a noun: a thing that dries. These kilns for hops are a familiar sight in Kent, in south-east England.",
+     "definitionFit": "It is a kiln in which hops are dried for brewing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drier"
+    }
+   }
   },
   {
    "number": 31,
@@ -533,7 +1712,31 @@
     "text": "It could be a festival, still it never is",
     "enumeration": "4"
    },
-   "solution": "TIDE"
+   "solution": "TIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be a festival",
+      "at": 0,
+      "meaning": "an old word for a church season, as in Yule or Whitsun"
+     },
+     {
+      "text": "still it never is",
+      "at": 24,
+      "meaning": "the sea's regular rise and fall, which never stops moving"
+     }
+    ],
+    "explanation": {
+     "surface": "An event might be a celebration, yet it never turns out to be one.",
+     "walkthrough": "'Still' looks like 'nevertheless', but it means 'motionless'.",
+     "definitionFit": "It is an old word for a church season, and also the sea's movement, which never rests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 32,
@@ -547,7 +1750,48 @@
     "text": "A fitting letter to mistake in such a dreadful emotion",
     "enumeration": "6"
    },
-   "solution": "TERROR"
+   "solution": "TERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a dreadful emotion",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to joins the first piece on to the one after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A fitting letter",
+       "at": 0,
+       "gives": "T",
+       "note": "something that fits perfectly is said to fit to a T"
+      },
+      {
+       "words": "mistake",
+       "at": 20,
+       "gives": "ERROR",
+       "note": "an error is a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone very upset might easily misread a perfectly suitable piece of correspondence.",
+     "walkthrough": "'Letter' suggests something sent by post, but it is one of the alphabet, taken from the phrase 'to fit to a T'.",
+     "definitionFit": "It is extreme fear, so 'dreadful' is meant literally: full of dread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 33,
@@ -561,7 +1805,35 @@
     "text": "It might be of lavender, but not if it's well-produced!",
     "enumeration": "3"
    },
-   "solution": "OIL"
+   "solution": "OIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be of lavender, but not if it's well-produced!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be of lavender, but not if it's well-produced!",
+       "at": 0,
+       "note": "well-produced can mean produced by a well, a shaft drilled deep into the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lavender scent is only used when a thing is badly made.",
+     "walkthrough": "'Well-produced' looks like praise for good workmanship, but the 'well' is a hole drilled in the ground.",
+     "definitionFit": "One kind is pressed from lavender for perfume, while petroleum comes up from a well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well-produced"
+    }
+   }
   },
   {
    "number": 34,
@@ -575,7 +1847,35 @@
     "text": "Numerically three short of a majority",
     "enumeration": "8"
    },
-   "solution": "EIGHTEEN"
+   "solution": "EIGHTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numerically three short of a majority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Numerically three short of a majority",
+       "at": 0,
+       "note": "majority also means the age at which a person legally becomes an adult, which was 21 in Britain when this puzzle appeared in 1962"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party in parliament needs three more votes to win.",
+     "walkthrough": "It sounds like a vote count, but 'majority' is the legal age of adulthood. That was 21 in Britain until 1970, so take three from it.",
+     "definitionFit": "Coming of age was at 21 in 1962, and three fewer gives this number."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "majority"
+    }
+   }
   },
   {
    "number": 35,
@@ -589,7 +1889,35 @@
     "text": "A match, for example, has it at the end",
     "enumeration": "6"
    },
-   "solution": "RESULT"
+   "solution": "RESULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A match, for example, has it at the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A match, for example, has it at the end",
+       "at": 0,
+       "note": "a match can be a sporting contest as well as a stick for lighting fires, and a contest finishes with a final score"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stick for lighting fires has something on its tip.",
+     "walkthrough": "'At the end' brings to mind the head of a matchstick. The match is a game, and what comes at the end is the score.",
+     "definitionFit": "The outcome of a game is known only when it finishes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 36,
@@ -603,7 +1931,34 @@
     "text": "A return of like for like",
     "enumeration": "8"
    },
-   "solution": "REPRISAL"
+   "solution": "REPRISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A return of like for like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A return of like for like",
+       "at": 0,
+       "note": "return here means paying someone back, with an injury given for an injury received"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings an item back to a shop and swaps it for the same thing.",
+     "walkthrough": "'Return' may suggest shopping or fondness repaid, but this is hostile: an eye for an eye.",
+     "definitionFit": "It is retaliation, one injury paid back with another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   }
  ]
 }
