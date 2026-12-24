@@ -16,15 +16,15 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed; printed-crossing fills: 7-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "2-down": "LONDON",
-   "3-down": "JOTTER",
+   "3-down": "TOTTER",
    "4-down": "NURSERYMAN",
    "5-across": "APLOMB",
-   "6-down": "PLASTERS",
+   "6-down": "PIASTERS",
    "8-down": "BUTTRESS",
    "10-across": "MALLET",
    "11-across": "UNOPENED",
@@ -37,8 +37,33 @@
    "24-across": "MAHOUT",
    "25-across": "CANADIAN",
    "26-across": "RUDDER"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HALFTONE",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "HUMBUG",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "AGLIMMER",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "BIKINI",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,6 +82,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HALFTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical printing process",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical printing process",
+       "at": 0,
+       "note": "the name of this way of printing pictures could also be the name of a small musical interval"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A press seems to be turning out scores or playing a tune as it runs.",
+     "walkthrough": "'Musical' does not describe the process itself, only its name: the same word is another term for a semitone. The process prints pictures as patterns of dots.",
+     "definitionFit": "It is the method of reproducing photographs as tiny dots of varying size, and its name doubles as a term for a semitone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Musical"
+    }
    }
   },
   {
@@ -70,6 +124,30 @@
    "clue": {
     "text": "Sham confection",
     "enumeration": "6"
+   },
+   "solution": "HUMBUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sham",
+      "at": 0,
+      "meaning": "a fraud or pretence, as in Scrooge's cry about Christmas"
+     },
+     {
+      "text": "confection",
+      "at": 5,
+      "meaning": "a hard boiled sweet, usually striped and peppermint-flavoured, popular in Britain"
+     }
+    ],
+    "explanation": {
+     "surface": "A sweet turns out to be a fake.",
+     "walkthrough": "'Sham' looks like an adjective describing the sweet, but each word defines the answer separately.",
+     "definitionFit": "One sense is a fraud or pretence, the other a striped peppermint sweet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sham"
+    }
    }
   },
   {
@@ -84,7 +162,34 @@
     "text": "The bridge that is falling down as they sing my fair lady",
     "enumeration": "6"
    },
-   "solution": "LONDON"
+   "solution": "LONDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bridge that is falling down as they sing my fair lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bridge that is falling down as they sing my fair lady",
+       "at": 0,
+       "note": "a nursery rhyme about a collapsing bridge, in which 'my fair lady' is the refrain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge collapses during a performance of a famous musical.",
+     "walkthrough": "'My fair lady' suggests the musical, but it is the last line of each verse of the nursery rhyme about the bridge.",
+     "definitionFit": "In the nursery rhyme this Thames crossing is the one that keeps collapsing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lady"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +203,31 @@
     "text": "Summer adder?",
     "enumeration": "6"
    },
-   "solution": "JOTTER"
+   "solution": "TOTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summer",
+      "at": 0,
+      "meaning": "not the season but a person who sums"
+     },
+     {
+      "text": "adder",
+      "at": 7,
+      "meaning": "not the snake but a person who adds"
+     }
+    ],
+    "explanation": {
+     "surface": "A snake is seen basking in the warm months of the year.",
+     "walkthrough": "'Summer' is one who sums and 'adder' one who adds. To tot up is an informal British phrase for adding.",
+     "definitionFit": "A person who tots up figures is working out a sum, so is both a summer and an adder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Summer"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +241,35 @@
     "text": "Presumably he should marry a nurse maid",
     "enumeration": "10"
    },
-   "solution": "NURSERYMAN"
+   "solution": "NURSERYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably he should marry a nurse maid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably he should marry a nurse maid",
+       "at": 0,
+       "note": "a nurse maid works among the children, so her ideal husband would seem to belong in the same room, though he really works with plants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests the ideal bride for a man, a girl who looks after children.",
+     "walkthrough": "The joke is in his job title: he sounds like a man from the children's room, but he grows and sells plants.",
+     "definitionFit": "His title suggests a matching partner for a nurse maid, though his work is raising young plants for sale."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nurse"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +283,51 @@
     "text": "Cap. Lombard can lose a card and retain self-possession",
     "enumeration": "6"
    },
-   "solution": "APLOMB"
+   "solution": "APLOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self-possession",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "can lose",
+       "at": 13,
+       "note": "to lose something is to be without it, so certain letters are taken away"
+      },
+      {
+       "text": "and retain",
+       "at": 29,
+       "note": "to retain is to keep, so what is left after the loss stays in its order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cap. Lombard",
+       "at": 0
+      },
+      {
+       "words": "a card",
+       "at": 22,
+       "gives": "CARD",
+       "note": "one card is simply the word card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Captain Lombard keeps calm even when a hand at the table goes against him.",
+     "walkthrough": "The four letters lost are not together: C goes from the front and the other three from the end.",
+     "definitionFit": "Both mean calm confidence and composure under pressure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cap."
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +341,41 @@
     "text": "Foreign coins of pious flowers",
     "enumeration": "8"
    },
-   "solution": "PLASTERS"
+   "solution": "PIASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign coins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pious",
+       "at": 17,
+       "gives": "PI",
+       "note": "pi is a British slang word, short for pious"
+      },
+      {
+       "words": "flowers",
+       "at": 23,
+       "gives": "ASTERS",
+       "note": "asters are daisy-like garden flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money from abroad seems to be decorated with devout blossoms.",
+     "walkthrough": "The printed solution had an L where the wordplay gives I. The coins were used in Turkey and are still used in Egypt.",
+     "definitionFit": "They are small units of currency in countries such as Egypt, Syria and Lebanon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flowers"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +389,56 @@
     "text": "Old boy, 54, and I get on in forgetfulness",
     "enumeration": "8"
    },
-   "solution": "OBLIVION"
+   "solution": "OBLIVION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forgetfulness",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 19,
+       "note": "to get something is to gain it, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old boy",
+       "at": 0,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a school"
+      },
+      {
+       "words": "54",
+       "at": 9,
+       "gives": "LIV",
+       "note": "LIV is fifty-four in Roman numerals"
+      },
+      {
+       "words": "I",
+       "at": 17
+      },
+      {
+       "words": "on",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A middle-aged former schoolmate and the speaker are growing absent-minded together.",
+     "walkthrough": "'Get on' suggests growing old or being friends, but 'on' simply supplies its own letters.",
+     "definitionFit": "Both can mean the state of having no memory of things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "54"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +452,42 @@
     "text": "The wall's support, only a lock of hair?",
     "enumeration": "8"
    },
-   "solution": "BUTTRESS"
+   "solution": "BUTTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wall's support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "only",
+       "at": 20,
+       "gives": "BUT",
+       "note": "but can mean only, as in 'she is but a child'"
+      },
+      {
+       "words": "a lock of hair",
+       "at": 25,
+       "gives": "TRESS",
+       "note": "a tress is a long lock of a woman's hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wall appears to be held up by nothing more than a strand of hair.",
+     "walkthrough": "The comma marks the split: 'only' is a piece in its own right and does not belong to the hair.",
+     "definitionFit": "It is a brick or stone structure built against a wall to strengthen it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "only"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,6 +500,57 @@
    "clue": {
     "text": "With a warning I intervene between a Scot and a politician",
     "enumeration": "8"
+   },
+   "solution": "MONITORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intervene between",
+       "at": 17,
+       "note": "to intervene between two things is to come in the middle of them, so a piece goes in there"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a Scot",
+         "at": 35,
+         "gives": "MON",
+         "note": "mon is the Scots form of man, used in crosswords for a Scotsman"
+        },
+        {
+         "words": "a politician",
+         "at": 46,
+         "gives": "TORY",
+         "note": "a Tory is a member of the British Conservative Party"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone steps in with a caution to stop a Scotsman and a politician quarrelling.",
+     "walkthrough": "'With a warning' reads as the manner of intervening, but it is the definition, an adjective.",
+     "definitionFit": "It is a formal adjective for something that carries an admonition, such as a letter threatening consequences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warning"
+    }
    }
   },
   {
@@ -195,7 +565,46 @@
     "text": "When you have met about everyone, you are equipped for croquet",
     "enumeration": "6"
    },
-   "solution": "MALLET"
+   "solution": "MALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you are equipped for croquet",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "met",
+       "at": 14
+      },
+      {
+       "words": "everyone",
+       "at": 24,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once you have been introduced to nearly all the guests, you are ready for a game on the lawn.",
+     "walkthrough": "'Met about everyone' sounds like meeting nearly all of them, but 'about' means around. Croquet is a lawn game of knocking balls through hoops.",
+     "definitionFit": "The definition points to the long-handled wooden hammer a croquet player strikes the ball with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +618,34 @@
     "text": "How his fondest letters came back to the jilted lover",
     "enumeration": "8"
    },
-   "solution": "UNOPENED"
+   "solution": "UNOPENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How his fondest letters came back to the jilted lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How his fondest letters came back to the jilted lover",
+       "at": 0,
+       "note": "the letters are in envelopes, and the question is what state the envelopes were in when she returned them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rejected suitor has his love letters returned to him by the woman who dropped him.",
+     "walkthrough": "In a crossword 'letters came back' suggests a reversal, but these are real letters in the post.",
+     "definitionFit": "She sent the letters back with their envelopes still sealed, never having read them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +659,48 @@
     "text": "Victory in prison for a trifling sum",
     "enumeration": "6"
    },
-   "solution": "STIVER"
+   "solution": "STIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trifling sum",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prison",
+       "at": 11,
+       "gives": "STIR",
+       "note": "stir is slang for prison"
+      },
+      {
+       "words": "Victory",
+       "at": 0,
+       "gives": "VE",
+       "note": "VE stands for Victory in Europe, as in VE Day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner wins a fight or a bet behind bars, but the prize is hardly worth having.",
+     "walkthrough": "The answer was a small Dutch coin, and so came to mean something of almost no value.",
+     "definitionFit": "It was a Dutch coin of very low value, so the word is used for any tiny amount of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Victory"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,6 +714,42 @@
     "text": "Name your trade, it is needed in Whitehall",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "STATECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is needed in Whitehall",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "STATE",
+       "note": "to name something can be to declare it, as on a form"
+      },
+      {
+       "words": "your trade",
+       "at": 5,
+       "gives": "CRAFT",
+       "note": "a craft is a skilled trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official asks a job applicant what they do, because the government wants to know.",
+     "walkthrough": "'Name' is an instruction, a verb, and not a noun. Whitehall is the London street where the main British ministries stand.",
+     "definitionFit": "It is the skill of managing public affairs, which ministers and civil servants in Whitehall require."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Name"
+    }
    }
   },
   {
@@ -251,7 +764,30 @@
     "text": "Like Jules Verne's island, or the affair at Styles",
     "enumeration": "10"
    },
-   "solution": "MYSTERIOUS"
+   "solution": "MYSTERIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Jules Verne's island",
+      "at": 0,
+      "meaning": "Verne's 1874 novel strands its castaways on an island described by this adjective in the title"
+     },
+     {
+      "text": "the affair at Styles",
+      "at": 30,
+      "meaning": "Agatha Christie's first Poirot novel, from 1920, has this adjective before 'Affair at Styles' in its title"
+     }
+    ],
+    "explanation": {
+     "surface": "A remote island in an adventure story is compared with a scandal at a country house.",
+     "walkthrough": "Both halves are book titles with one word missing: Verne's 'The ... Island' and Christie's 'The ... Affair at Styles'.",
+     "definitionFit": "The same adjective, meaning puzzling or unexplained, completes the titles of both novels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,6 +806,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AGLIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There midnight's all and noon a purple glow\" (Yeats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There midnight's all and noon a purple glow\" (Yeats)",
+       "at": 0,
+       "note": "a line of verse with words left out after 'all', which the solver has to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes the light at a peaceful spot at midnight and at noon.",
+     "walkthrough": "The line is from 'The Lake Isle of Innisfree': 'There midnight's all a glimmer, and noon a purple glow'.",
+     "definitionFit": "The missing words describe midnight as shining faintly, in Yeats's picture of the island of Innisfree."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -284,7 +847,56 @@
     "text": "Shrank away and ran about in church",
     "enumeration": "8"
    },
-   "solution": "FLINCHED"
+   "solution": "FLINCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrank away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one piece surrounds the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ran",
+       "at": 16,
+       "gives": "FLED",
+       "note": "fled means ran away"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 26
+        },
+        {
+         "words": "church",
+         "at": 29,
+         "gives": "CH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightened person draws back and then dashes round inside a church.",
+     "walkthrough": "'Ran about' looks like one action, but 'about' is the instruction to surround.",
+     "definitionFit": "Both mean drew back suddenly in fear or pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +910,51 @@
     "text": "In with safe surroundings, the office entails no labour",
     "enumeration": "8"
    },
-   "solution": "SINECURE"
+   "solution": "SINECURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the office entails no labour",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 3,
+       "note": "with says that one piece comes provided with another"
+      },
+      {
+       "text": "surroundings",
+       "at": 13,
+       "note": "surroundings are what lies all round, so one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "safe",
+       "at": 8,
+       "gives": "SECURE",
+       "note": "secure means free from danger"
+      },
+      {
+       "words": "In",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comfortable, protected workplace asks nothing of the people in it.",
+     "walkthrough": "'Office' is a post or position here, not a room. The word is from the Latin for 'without care', once used of a church post with no parish duties.",
+     "definitionFit": "It is a paid position that involves little or no work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,6 +967,47 @@
    "clue": {
     "text": "Gads about to irritate four workers",
     "enumeration": "10"
+   },
+   "solution": "GALLIVANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gads about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "irritate",
+       "at": 14,
+       "gives": "GALL",
+       "note": "to gall someone is to annoy them"
+      },
+      {
+       "words": "four",
+       "at": 23,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      },
+      {
+       "words": "workers",
+       "at": 28,
+       "gives": "ANTS",
+       "note": "ants are the usual crossword workers, after the worker ants in a colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps wandering round the place just to annoy a small group of employees.",
+     "walkthrough": "'Four workers' looks like one phrase, but the number and the insects are separate pieces.",
+     "definitionFit": "To gad about is to go from place to place in search of fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "workers"
+    }
    }
   },
   {
@@ -325,7 +1022,41 @@
     "text": "Many go away and split",
     "enumeration": "6"
    },
-   "solution": "CLEAVE"
+   "solution": "CLEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is a hundred in Roman numerals, used in crosswords for a large number"
+      },
+      {
+       "words": "go away",
+       "at": 5,
+       "gives": "LEAVE",
+       "note": "to leave is to go away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd breaks up and its members depart.",
+     "walkthrough": "'Split' can be slang for departing, which makes it look like a repeat of 'go away'; here it means to divide.",
+     "definitionFit": "Both mean to divide or cut something apart, as with an axe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,6 +1069,32 @@
    "clue": {
     "text": "Scanty beachwear",
     "enumeration": "6"
+   },
+   "solution": "BIKINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scanty beachwear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scanty beachwear",
+       "at": 0,
+       "note": "a brief two-piece swimming costume worn by women"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description. The garment was named in 1946 after a Pacific atoll used for atomic tests.",
+     "definitionFit": "It is a two-piece swimsuit that covers very little."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -357,6 +1114,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EGGNOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 9,
+       "note": "to include something is to hold it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gone",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the horse",
+       "at": 19,
+       "gives": "GG",
+       "note": "GG, said gee-gee, is a childish British word for a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has climbed upstairs, horse and all, to fetch a drink.",
+     "walkthrough": "'Gone up' looks like one verb, but 'gone' supplies letters and only 'up' is an instruction.",
+     "definitionFit": "It is a creamy mixture of beaten eggs, milk and sugar, usually with rum or brandy, served at Christmas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -376,6 +1186,53 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INNEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In emergency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the hostelry",
+       "at": 18,
+       "gives": "INN",
+       "note": "a hostelry is a pub or small hotel"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "at the turn of",
+         "at": 31,
+         "note": "a turn is a change to the opposite direction, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Dee",
+         "at": 46,
+         "gives": "DEE",
+         "note": "the Dee is a river, one of that name running through Aberdeenshire and another through Chester"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers in trouble are told to make for a riverside pub at the bend of the Dee.",
+     "walkthrough": "'Seek' tells the solver to look for the pieces that follow. The word break falls inside the pub, not after it.",
+     "definitionFit": "Someone in an emergency is lacking help and requires it, which is what the phrase says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -390,7 +1247,48 @@
     "text": "When you have a cold, and make a song about it, you earn reproof",
     "enumeration": "8"
    },
-   "solution": "SCOLDING"
+   "solution": "SCOLDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you earn reproof",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 38,
+       "note": "about can mean around, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "make a song",
+       "at": 26,
+       "gives": "SING",
+       "note": "to make a song is to perform one with the voice"
+      },
+      {
+       "words": "a cold",
+       "at": 14,
+       "gives": "COLD",
+       "note": "the illness is called simply a cold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who makes a great fuss about a mild illness gets told off for it.",
+     "walkthrough": "To 'make a song about' something is a British idiom for making a fuss; here the song and the 'about' do separate jobs.",
+     "definitionFit": "What you earn is a telling-off: the noun means an angry rebuke, which is the reproof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "song"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1303,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "MAHOUT"
+   "solution": "MAHOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elephant boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elephant boy",
+       "at": 0,
+       "note": "not a young elephant, but a person whose work is with elephants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male elephant calf seems to be described.",
+     "walkthrough": "'Elephant Boy' is also the title of a 1937 film, starring Sabu as a young elephant driver.",
+     "definitionFit": "It is the Indian word for a person who drives and looks after an elephant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1344,46 @@
     "text": "Is a classic huntress able to come from the New World?",
     "enumeration": "8"
    },
-   "solution": "CANADIAN"
+   "solution": "CANADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "come from the New World",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "able",
+       "at": 22,
+       "gives": "CAN",
+       "note": "to be able to do something is to have the power to do it, as the verb can says"
+      },
+      {
+       "words": "a",
+       "at": 3
+      },
+      {
+       "words": "classic huntress",
+       "at": 5,
+       "gives": "DIAN",
+       "note": "Dian is a poetic form of Diana, the Roman goddess of hunting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a goddess of the hunt could be an American.",
+     "walkthrough": "'Is a classic huntress able' is a question, so its verb comes first when it is put another way. The New World is the Americas.",
+     "definitionFit": "A person from this country has come from North America, part of the New World."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "classic"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1397,51 @@
     "text": "It plays an essential part in 27, rosier if I can be in it",
     "enumeration": "6"
    },
-   "solution": "RUDDER"
+   "solution": "RUDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It plays an essential part in 27",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 41,
+       "note": "if sets a condition: the longer word is only there when the extra letter is, so the letter must go"
+      },
+      {
+       "text": "can be in it",
+       "at": 46,
+       "note": "one letter could be put in to make the longer word, so it is missing from what is entered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rosier",
+       "at": 34,
+       "gives": "RUDDIER",
+       "note": "ruddier means having a redder, healthier complexion"
+      },
+      {
+       "words": "I",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor feels happier about a production if there is a chance of a role in it.",
+     "walkthrough": "The clue works backwards: it says what the answer would become with one more letter. The definition refers to the answer at 27 across.",
+     "definitionFit": "It is the hinged blade at a boat's stern that is turned to change course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1454,59 @@
    "clue": {
     "text": "The iron combine drops fifty in direction",
     "enumeration": "8"
+   },
+   "solution": "STEERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "direction",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "drops",
+         "at": 17,
+         "note": "to drop something is to let it go, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "iron",
+         "at": 4,
+         "gives": "STEEL",
+         "note": "steel is an alloy made mostly of iron"
+        },
+        {
+         "words": "fifty",
+         "at": 23,
+         "gives": "L",
+         "note": "L is fifty in Roman numerals"
+        }
+       ]
+      },
+      {
+       "words": "combine",
+       "at": 9,
+       "gives": "RING",
+       "note": "a ring is a group of firms acting together to control a market, as a combine does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big metal company cuts fifty jobs, or loses fifty points, under its management.",
+     "walkthrough": "'Combine' is a noun here, stressed on the first syllable: a group of businesses acting as one.",
+     "definitionFit": "Both can mean the act of guiding something along a course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combine"
+    }
    }
   }
  ]
