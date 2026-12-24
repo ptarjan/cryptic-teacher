@@ -16,16 +16,91 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 4 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 4 answers the paper printed",
   "printed": {
    "2-down": "ENIGMA",
    "4-down": "VILLAIN",
    "6-down": "ENTERITIS",
    "14-across": "PAIN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PRESERVE",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "PLIGHT",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "TEMPER",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "INITIALS",
+    "sure": 97,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "EDGE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "STICKERS",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "SKIRMISH",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "TAKEOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "FAST",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "AMENDS",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CIRCA",
+    "sure": 94,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "SLIPS",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DIVISION",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SPHINX",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,7 +114,30 @@
     "text": "Pickle, perhaps, specially for game",
     "enumeration": "8"
    },
-   "solution": "PRESERVE"
+   "solution": "PRESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pickle, perhaps",
+      "at": 0,
+      "meaning": "to keep food from going off, for instance in vinegar"
+     },
+     {
+      "text": "specially for game",
+      "at": 17,
+      "meaning": "a stretch of land set aside for animals or birds that are to be hunted"
+     }
+    ],
+    "explanation": {
+     "surface": "A jar of pickle is being saved for eating with venison or pheasant.",
+     "walkthrough": "'Game' sits beside 'pickle' like something on a plate, but it is the live kind, kept on a private estate for shooting.",
+     "definitionFit": "Pickling is one way to stop food spoiling, and land reserved for hunted animals is a game reserve by another name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 1,
@@ -53,7 +151,31 @@
     "text": "A sorry state, but showing promise",
     "enumeration": "6"
    },
-   "solution": "PLIGHT"
+   "solution": "PLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sorry state",
+      "at": 0,
+      "meaning": "a difficult or unhappy situation"
+     },
+     {
+      "text": "showing promise",
+      "at": 19,
+      "meaning": "an old word for a solemn pledge, as in giving one's troth at a wedding"
+     }
+    ],
+    "explanation": {
+     "surface": "Things look bad at present, yet there are hopeful signs.",
+     "walkthrough": "'Showing promise' sounds like having potential; here the promise is a vow, as in the old marriage service.",
+     "definitionFit": "One sense is a sad predicament; the other, now mostly heard with 'troth', is to pledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "promise"
+    }
+   }
   },
   {
    "number": 2,
@@ -67,7 +189,40 @@
     "text": "Game in the form of puzzle",
     "enumeration": "6"
    },
-   "solution": "ENIGMA"
+   "solution": "ENIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "puzzle",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the form of",
+       "at": 8,
+       "note": "the form of something is its shape or arrangement, so these letters take a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Game in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is playing a pastime that is really a brain-teaser.",
+     "walkthrough": "'Game' looks like the definition, with 'in' a mere joining word; both are needed for their letters.",
+     "definitionFit": "Both words describe a mystery that is hard to work out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 3,
@@ -81,7 +236,45 @@
     "text": "Examining some money in great detail",
     "enumeration": "5"
    },
-   "solution": "EYING"
+   "solution": "EYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examining",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 10,
+       "note": "some means only a part, so just a portion of the text is wanted"
+      },
+      {
+       "text": "detail",
+       "at": 30,
+       "note": "a detail is a small part picked out of a larger whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money in great",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An auditor or a coin collector pores over a pile of cash.",
+     "walkthrough": "'In great detail' reads as one phrase about how thorough the inspection is; break it up, because 'great' belongs with the words before it.",
+     "definitionFit": "To look something over closely is to run your gaze across it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "detail"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,7 +288,48 @@
     "text": "It's useless shielding a bad crook",
     "enumeration": "7"
    },
-   "solution": "VILLAIN"
+   "solution": "VILLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crook",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shielding",
+       "at": 13,
+       "note": "shielding means protecting by surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's useless",
+       "at": 0,
+       "gives": "VAIN",
+       "note": "a vain attempt is a useless one"
+      },
+      {
+       "words": "a bad",
+       "at": 23,
+       "gives": "ILL",
+       "note": "ill means bad, as in ill luck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no point in protecting a hardened criminal.",
+     "walkthrough": "'A bad crook' reads as one phrase, but 'bad' is part of the wordplay and only 'crook' defines the answer.",
+     "definitionFit": "Each is a word for a wicked person or criminal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 5,
@@ -108,6 +342,31 @@
    "clue": {
     "text": "Paddy is moderate",
     "enumeration": "6"
+   },
+   "solution": "TEMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paddy",
+      "at": 0,
+      "meaning": "an informal British word for a fit of rage"
+     },
+     {
+      "text": "moderate",
+      "at": 9,
+      "meaning": "a verb here: to soften or make less extreme"
+     }
+    ],
+    "explanation": {
+     "surface": "An Irishman called Paddy holds middle-of-the-road views.",
+     "walkthrough": "Paddy looks like a man's name, but in British slang a paddy is a tantrum; 'moderate' is a verb, not an adjective.",
+     "definitionFit": "A paddy is an outburst of anger, and to moderate something is to tone it down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Paddy"
+    }
    }
   },
   {
@@ -122,7 +381,39 @@
     "text": "Come in, It is not an infectious disease",
     "enumeration": "9"
    },
-   "solution": "ENTERITIS"
+   "solution": "ENTERITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not an infectious disease",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Come in",
+       "at": 0,
+       "gives": "ENTER",
+       "note": "to enter is to come in"
+      },
+      {
+       "words": "It is",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient reassures a nervous visitor at the door that nothing is catching.",
+     "walkthrough": "The visitor's invitation supplies most of the letters. The definition only says what the illness is not: it names an inflammation of the bowel.",
+     "definitionFit": "It is an inflammation of the intestine, a condition rather than the name of any one catching illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,6 +426,48 @@
    "clue": {
     "text": "Newspapers containing long-range forecasts",
     "enumeration": "8"
+   },
+   "solution": "PRESAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forecasts",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 11,
+       "note": "containing means holding inside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Newspapers",
+       "at": 0,
+       "gives": "PRESS",
+       "note": "the press is a collective name for newspapers"
+      },
+      {
+       "words": "long-range",
+       "at": 22,
+       "gives": "AGE",
+       "note": "an age is a long span of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The daily papers carry predictions of the weather months ahead.",
+     "walkthrough": "'Long-range forecasts' is a set phrase from weather reports; separate it, as only 'forecasts' is the definition.",
+     "definitionFit": "To foretell a coming event is to give a sign or prediction of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long-range"
+    }
    }
   },
   {
@@ -148,6 +481,41 @@
    "clue": {
     "text": "Don't forget about a person in society",
     "enumeration": "8"
+   },
+   "solution": "REMEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't forget",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "a person in society",
+       "at": 19,
+       "gives": "MEMBER",
+       "note": "someone who belongs to a society or club is a member of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reminder to keep some fashionable socialite in mind.",
+     "walkthrough": "'Society' suggests the fashionable world, but any club will do. 'Forget about' is also a false pairing: 'about' stands on its own.",
+     "definitionFit": "Telling someone not to forget is the same as telling them to keep it in mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "society"
+    }
    }
   },
   {
@@ -162,7 +530,35 @@
     "text": "Writes one's first letters",
     "enumeration": "8"
    },
-   "solution": "INITIALS"
+   "solution": "INITIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writes one's first letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writes one's first letters",
+       "at": 0,
+       "note": "the letters are not a child's earliest efforts or early correspondence, but those that begin a person's names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is just learning to write, or is sending off some early correspondence.",
+     "walkthrough": "'First letters' suggests a beginner's alphabet or early mail; it means the ones that start each of your names, written to approve a document.",
+     "definitionFit": "To sign a document in brief is to put down only the letters that begin your names."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,6 +571,41 @@
    "clue": {
     "text": "Master-switch for the current",
     "enumeration": "6"
+   },
+   "solution": "STREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the current",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "switch",
+       "at": 7,
+       "note": "to switch things is to swap them about, so these letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Master",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One main control turns the electricity on and off.",
+     "walkthrough": "Everything points to electricity, but the current is of water, and 'switch' is an instruction rather than a device.",
+     "definitionFit": "A current is a flow of water, as in a brook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -188,6 +619,30 @@
    "clue": {
     "text": "Snick a boundary?",
     "enumeration": "4"
+   },
+   "solution": "EDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snick",
+      "at": 0,
+      "meaning": "in cricket, to hit the ball lightly off the side of the bat"
+     },
+     {
+      "text": "a boundary",
+      "at": 6,
+      "meaning": "the outer limit of something"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer gets four runs from a faint touch of the bat.",
+     "walkthrough": "Both words belong to cricket, where a boundary is a hit worth four or six runs; here it is simply a border.",
+     "definitionFit": "A snick in cricket is a thin deflection off the bat's side, and a boundary is a border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boundary"
+    }
    }
   },
   {
@@ -208,7 +663,40 @@
      }
     ]
    },
-   "solution": "HOMEGUARD"
+   "solution": "HOMEGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wartime volunteers",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organisation of",
+       "at": 11,
+       "note": "organisation means arranging, so these letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rough-made",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hastily assembled body of civilians helps in the war.",
+     "walkthrough": "'Organisation' seems to belong to the definition, but it is the signal. The volunteers were Britain's part-time defence force of 1940-44, the subject of the sitcom Dad's Army.",
+     "definitionFit": "This was Britain's Second World War force of part-time local defenders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organisation"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,6 +709,41 @@
    "clue": {
     "text": "The true figure is in this region",
     "enumeration": "5"
+   },
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this region",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "true",
+       "at": 4,
+       "gives": "REAL",
+       "note": "real means true or genuine"
+      },
+      {
+       "words": "figure",
+       "at": 9,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The correct statistic lies somewhere within this range.",
+     "walkthrough": "'In this region' sounds like 'approximately', as with an estimate; the region is a territory, and the figure is a Roman one.",
+     "definitionFit": "A region can be a kingdom or domain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "region"
+    }
    }
   },
   {
@@ -235,7 +758,42 @@
     "text": "Father is not out to cause distress",
     "enumeration": "4"
    },
-   "solution": "PAIN"
+   "solution": "PAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to cause distress",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      },
+      {
+       "words": "not out",
+       "at": 10,
+       "gives": "IN",
+       "note": "someone who is not out is in, at home or still batting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad does not mean to upset anybody.",
+     "walkthrough": "'Not out to' reads as 'not intending to'; stop after 'out' and it simply says where he is.",
+     "definitionFit": "As a verb it means to hurt or upset someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,6 +806,61 @@
    "clue": {
     "text": "Love a girl, one not otherwise engaged",
     "enumeration": "9"
+   },
+   "solution": "ADORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "DORA",
+       "note": "Dora is a girl's name"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "otherwise engaged",
+         "at": 21,
+         "note": "otherwise engaged means employed in a different way, so these letters are used in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "not",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a young man: fall for someone who is not already spoken for.",
+     "walkthrough": "'Not otherwise engaged' reads as 'free to marry', and 'Love' as an instruction; it is a noun, and 'not' is there for its letters.",
+     "definitionFit": "Both are nouns for deep devotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engaged"
+    }
    }
   },
   {
@@ -261,6 +874,52 @@
    "clue": {
     "text": "Taking from the meter change is going rather too far",
     "enumeration": "7"
+   },
+   "solution": "EXTREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going rather too far",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Taking from",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex is Latin for from or out of"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 22,
+         "note": "change means alter, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meter",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes beyond what is decent by stealing coins from a parking meter.",
+     "walkthrough": "The 'change' looks like coins in a parking or gas meter, but it is an instruction.",
+     "definitionFit": "Something that goes beyond reasonable limits is excessive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -274,6 +933,35 @@
    "clue": {
     "text": "Labels difficult to get rid of?",
     "enumeration": "8"
+   },
+   "solution": "STICKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labels difficult to get rid of?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Labels difficult to get rid of?",
+       "at": 0,
+       "note": "think of labels with glue on the back, and of what glue does when you try to peel them away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been given names or descriptions that are hard to shake off.",
+     "walkthrough": "Labels can be reputations that cling to a person; these cling in the literal way.",
+     "definitionFit": "Gummed labels are made to adhere, so they are hard to peel off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Labels"
+    }
    }
   },
   {
@@ -287,6 +975,34 @@
    "clue": {
     "text": "Small party conflict",
     "enumeration": "8"
+   },
+   "solution": "SKIRMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small party conflict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Small party conflict",
+       "at": 0,
+       "note": "a party can be a detachment of soldiers, so this is fighting between little groups of troops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor political party is squabbling, or guests fall out at a modest get-together.",
+     "walkthrough": "'Party' suggests politics or a celebration, but it is a military one, as in 'raiding party'.",
+     "definitionFit": "It is a minor fight, typically between small detachments of troops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -306,6 +1022,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Date",
+      "at": 0,
+      "meaning": "a verb here: to escort someone for an evening"
+     },
+     {
+      "text": "remove",
+      "at": 9,
+      "meaning": "to extract, as a dentist does with a tooth"
+     }
+    ],
+    "explanation": {
+     "surface": "An instruction about a calendar entry that has to go.",
+     "walkthrough": "'Date' looks like a noun, a day or a fruit; read it as a verb with romance in mind.",
+     "definitionFit": "To date someone is to escort them for an evening, and to remove a thing is to extract it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Date"
+    }
    }
   },
   {
@@ -319,6 +1059,56 @@
    "clue": {
     "text": "Spell it out to me",
     "enumeration": "4"
+   },
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to can mean up against, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 9,
+         "note": "out can mean wrong or in disorder, so the letters it goes with do not stay as they are"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a thing explained in very simple words.",
+     "walkthrough": "'Spell it out' is a set phrase, but the first word stands alone: a spell is a period.",
+     "definitionFit": "A spell is a period, as in a spell of dry weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spell"
+    }
    }
   },
   {
@@ -332,6 +1122,30 @@
    "clue": {
     "text": "Refuse to eat quickly",
     "enumeration": "4"
+   },
+   "solution": "FAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse to eat",
+      "at": 0,
+      "meaning": "to go without food by choice"
+     },
+     {
+      "text": "quickly",
+      "at": 14,
+      "meaning": "at speed, used as an adverb"
+     }
+    ],
+    "explanation": {
+     "surface": "A child will not gobble down a meal.",
+     "walkthrough": "'Eat quickly' goes together naturally; cut between the two words to find a pair of definitions.",
+     "definitionFit": "Going without food by choice is one sense, and at speed is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quickly"
+    }
    }
   },
   {
@@ -345,6 +1159,45 @@
    "clue": {
     "text": "Rubens, for example, puts himself out",
     "enumeration": "7"
+   },
+   "solution": "FLEMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubens, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 21,
+       "note": "to put is to place, so these letters are to be set in position"
+      },
+      {
+       "text": "out",
+       "at": 34,
+       "note": "out can mean wrong or in disorder, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "himself",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great painter goes to a lot of trouble for others.",
+     "walkthrough": "A painter's trade or name seems wanted; it is where Peter Paul Rubens came from that matters.",
+     "definitionFit": "Rubens worked in Antwerp, in Flanders, and is an example of a painter from there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puts"
+    }
    }
   },
   {
@@ -358,6 +1211,40 @@
    "clue": {
     "text": "Persia may give approval",
     "enumeration": "6"
+   },
+   "solution": "PRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "approval",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may give",
+       "at": 7,
+       "note": "may give means can produce, so these letters can be turned into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Persia",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old Iranian government might agree to a proposal.",
+     "walkthrough": "The country is here only for its letters; no knowledge of Iran is needed.",
+     "definitionFit": "Approval that is spoken or written is commendation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Persia"
+    }
    }
   },
   {
@@ -371,6 +1258,30 @@
    "clue": {
     "text": "Improves compensation",
     "enumeration": "6"
+   },
+   "solution": "AMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improves",
+      "at": 0,
+      "meaning": "makes better, or corrects a text or law"
+     },
+     {
+      "text": "compensation",
+      "at": 9,
+      "meaning": "what you make to someone when you put right a wrong"
+     }
+    ],
+    "explanation": {
+     "surface": "A payment for damages is raised to a better figure.",
+     "walkthrough": "'Improves' seems to act on 'compensation', but the two are separate definitions, a verb and a noun.",
+     "definitionFit": "To improve a text is to correct it, and compensation is what is made to someone who has been wronged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compensation"
+    }
    }
   },
   {
@@ -384,6 +1295,35 @@
    "clue": {
     "text": "It's about time",
     "enumeration": "5"
+   },
+   "solution": "CIRCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's about time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's about time",
+       "at": 0,
+       "note": "the word wanted means about, and is used only with dates and times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impatient person says that something is long overdue.",
+     "walkthrough": "The everyday phrase means 'not before time'. Taken literally, it describes a Latin word put before an uncertain date, often shortened to 'c.'",
+     "definitionFit": "This Latin word means 'about' and goes in front of approximate dates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -397,6 +1337,44 @@
    "clue": {
     "text": "Mortals involved with me in deep turmoil",
     "enumeration": "9"
+   },
+   "solution": "MAELSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deep turmoil",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 8,
+       "note": "involved can mean complicated or tangled, so these letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mortals",
+       "at": 0
+      },
+      {
+       "words": "me",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Other people and I are caught up in serious trouble.",
+     "walkthrough": "'Involved with me' sounds like a relationship; 'involved' has its other sense, tangled. 'Deep' hints at the sea.",
+     "definitionFit": "It is a great whirlpool, and so any state of violent confusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -410,6 +1388,31 @@
    "clue": {
     "text": "Female undergarments, possibly bloomers",
     "enumeration": "5"
+   },
+   "solution": "SLIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female undergarments",
+      "at": 0,
+      "meaning": "light garments worn beneath a dress or skirt"
+     },
+     {
+      "text": "possibly bloomers",
+      "at": 22,
+      "meaning": "a bloomer is an old British slang word for a mistake"
+     }
+    ],
+    "explanation": {
+     "surface": "A lady's underwear drawer may hold some old-fashioned baggy knickers.",
+     "walkthrough": "Bloomers are baggy knickers, so the clue seems to be all about underwear; in British slang a bloomer is also a blunder.",
+     "definitionFit": "One sense is light garments worn beneath a dress; the other is small mistakes, or bloomers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
    }
   },
   {
@@ -423,6 +1426,43 @@
    "clue": {
     "text": "To extract information is illegal, we hear",
     "enumeration": "6"
+   },
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To extract information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ELICIT",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 35,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illegal",
+       "at": 26,
+       "gives": "ILLICIT",
+       "note": "illicit means illegal or forbidden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that prying facts out of people is against the law.",
+     "walkthrough": "'We hear' reads as 'so we are told', reporting a rumour about the law.",
+     "definitionFit": "To draw facts or a reply out of someone is to extract them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -436,6 +1476,34 @@
    "clue": {
     "text": "It may strengthen or weaken an army",
     "enumeration": "8"
+   },
+   "solution": "DIVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may strengthen or weaken an army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may strengthen or weaken an army",
+       "at": 0,
+       "note": "one word covers both a large body of troops, which adds strength, and disagreement in the ranks, which saps it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unnamed factor could help or harm a fighting force.",
+     "walkthrough": "The clue seems to contradict itself, but each verb fits a different sense of the same word.",
+     "definitionFit": "A fresh unit of thousands of soldiers strengthens an army, while a split in its ranks weakens it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "strengthen"
+    }
    }
   },
   {
@@ -449,6 +1517,35 @@
    "clue": {
     "text": "Ancient Greeks were riddled by it-and sometimes died of it",
     "enumeration": "6"
+   },
+   "solution": "SPHINX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient Greeks were riddled by it-and sometimes died of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ancient Greeks were riddled by it-and sometimes died of it",
+       "at": 0,
+       "note": "'riddled' here means that they were asked riddles, and a wrong reply was fatal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deadly disease swept through the population of classical Greece.",
+     "walkthrough": "It sounds like a plague. In the myth a monster outside Thebes put a riddle to travellers and killed those who failed, until Oedipus solved it.",
+     "definitionFit": "The monster of Thebes asked travellers a riddle and killed those who could not solve it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "riddled"
+    }
    }
   },
   {
@@ -462,6 +1559,48 @@
    "clue": {
     "text": "Hurries after a number and gives punishment",
     "enumeration": "8"
+   },
+   "solution": "CHASTENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gives punishment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after means following, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a number",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "Hurries",
+       "at": 0,
+       "gives": "HASTENS",
+       "note": "hastens means hurries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chases several culprits and makes them pay for it.",
+     "walkthrough": "'A number' reads as 'several people' being chased, but it is one particular number in Roman form.",
+     "definitionFit": "To punish someone in order to correct them is to discipline them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   }
  ]
