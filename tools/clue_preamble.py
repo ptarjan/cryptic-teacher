@@ -175,10 +175,18 @@ def top_over(boxes, heading, window, med):
     edge a line off the run's; the note is the one run that reads as a sentence. None (no lines) where a clue opens over the heading
     (a second list stands there, and its lines run on), or where two runs read as sentences (news text, not the setter's) or a run follows the note closely (its rest, perhaps)."""
     wx0, wx1 = window
-    keep = [w for w in boxes if wx0 - 5 <= w[0] < wx1 and w[3] > w[1]
+    # The note stands flush with the clue block's left edge (a neighbouring article's lines level with the heading do not).
+    # What a neighbouring feature prints left of that edge (a sudoku's letters beside an Independent on Sunday column) is cut
+    # before the boxes are joined into rows, as full_width cuts it: joined, each line of the note started at the letter.
+    left = clue_left(boxes, heading, med)
+    if left is None:
+        return []
+    keep = [w for w in boxes if max(wx0 - 5, left - WIDE_LEFT * med) <= w[0] < wx1 and w[3] > w[1]
             and not (w[2] >= wx1 - 0.5 * med and w[2] - w[0] < CRUMB * med)]
     over = [w for w in keep if w[3] <= heading[0] + 0.3 * med]
-    if openers(over, med):
+    # A number a word-level reader boxes mid-line ("all the 13 letters"), a word hard on its left, opens no clue.
+    if any(not any(v is not o and 0 <= o[0] - v[2] <= med and abs((v[1] + v[3]) / 2 - (o[1] + o[3]) / 2) <= 0.5 * med
+                   for v in over) for o in openers(over, med)):
         return []
     runs, run = [], []
     for w in sorted(rows_of(over), key=lambda r: r[1]):
@@ -194,11 +202,7 @@ def top_over(boxes, heading, window, med):
             run = []
         run.append(w)
     runs.append(run)
-    # The note stands flush with the clue block's left edge (a neighbouring article's lines level with the heading do not).
-    left = clue_left(boxes, heading, med)
-    if left is None:
-        return []
-    notes = [r for r in runs if r and abs(r[0][0] - left) <= WIDE_LEFT * med
+    notes =[r for r in runs if r and abs(r[0][0] - left) <= WIDE_LEFT * med
              and sentence(gp.joined([(w[1], w[1], w[4].strip()) for w in r]))]
     if len(notes) != 1:
         return []
@@ -308,6 +312,11 @@ def preamble(readers, grid_windows):
     if not got or len(got) * 2 <= len(texts):
         return None
     text = gp.vote([t for t, _ in got], [f for _, f in got])
+    if not text:
+        # The vote takes the first reading's spacing as the base: one that runs words together ("the13lettersnotindicated")
+        # lines up with no other, so a failed vote is taken again with the reading of most words first.
+        spaced = sorted(got, key=lambda g: -len(g[0].split()))
+        text = gp.vote([t for t, _ in spaced], [f for _, f in spaced])
     if not text or not sentence(text) or COUNTS_NOTE.search(text) or ADVERT.search(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
             or gp.CAPITAL_INSIDE.search(text) or gp.COMMA_CAPITAL.search(text) or gp.HANGING.search(text) \
             or gp.AMBIGUOUS.search(text):

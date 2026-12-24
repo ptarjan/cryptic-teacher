@@ -195,5 +195,26 @@ check("a note off the clue column is not read", got == [], got)
 check("an advert line is no note", bool(cp.ADVERT.search("You would like to receive additional offers and information sent by Independent Print Limited")))
 check("a setter's note is no advert", not cp.ADVERT.search("Throughout the clues B means the same - but it usually doesn't"))
 
+# 9. Independent on Sunday Beelzebub 1000 (19 April 2009): a sudoku's letters stand left of the clue column, level with the
+#    note's lines, the note's count ("13 letters") is a box of its own in a word-level reading, Tesseract's heading stands a
+#    line clear of the note, and the first RapidOCR model runs the words together.
+EN9 = [(1374, 1871, 1659, 1896, "Solvers should replace all"), (1376, 1899, 1671, 1921, "the 13 letters not indicated"),
+       (1374, 1923, 1655, 1951, "in wordplay with a single"), (1374, 1949, 1546, 1977, "different letter.")]
+CH9 = [(*w[:4], t) for w, t in zip(EN9, ("Solversshould replace all", "the13lettersnotindicated", "in wordplaywith a single",
+                                        "different letter."))]
+T9 = []
+for (x0, y0, x1, y1, t) in EN9:
+    ws = t.split()
+    step = (x1 - x0) / len(ws)
+    T9 += [(int(x0 + i * step), y0 + 2, int(x0 + (i + 1) * step - 6), y1 - 4, w) for i, w in enumerate(ws)]
+SIDE9 = [(981, 1867 + 27 * i, 997, 1890 + 27 * i, t) for i, t in enumerate("GNS")]
+UNDER9 = [(1375, 2007, 1464, 2026, "ACROSS")] + [(1376, 2034 + 26 * i, 1700, 2056 + 26 * i, f"{i + 1} Extra message attached (4)")
+                                               for i in range(5)]
+H9 = [[(2007, 2026, 1375, 1464, "ACROSS")]]
+over9 = {k: (v + SIDE9 + UNDER9, H9) for k, v in (("ch", CH9), ("en5", EN9), ("times", T9))}
+want9 = "Solvers should replace all the 13 letters not indicated in wordplay with a single different letter."
+got9 = cp.preamble(over9, [(976, 1753, 1753, 1795)])
+check("a note beside a sudoku, a line clear of the heading", got9 == want9, got9)
+
 print("FAILED" if fails else "all passed")
 sys.exit(1 if fails else 0)
