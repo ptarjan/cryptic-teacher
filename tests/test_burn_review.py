@@ -9,8 +9,10 @@ import json
 import os
 import pathlib
 import sys
+import tempfile
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
+os.environ["CT_CLOUD_DIR"] = tempfile.mkdtemp()   # no live batches in the money
 import burn_review as B
 
 fails = 0

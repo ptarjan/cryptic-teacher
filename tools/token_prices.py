@@ -2,6 +2,7 @@
 """What a model's tokens cost: the one price table, for the audits' dollars and the burn's pace.
 
     cost(model, usage)    # dollars, None for a model with no row
+    total_cost(model, usage)  # the same for a whole session's summed usage
     weight(model, usage)  # the same dollars in units of an uncached $5/MTok input token;
                           # a model with no row is priced as its family's current one, as Opus if none
     price(model)          # the row ($/MTok: input, output, cache read, 5-minute write, 1-hour write), or None
@@ -79,6 +80,18 @@ def cost(model, usage):
     """The dollars a message's usage cost, None when the model has no row."""
     row = price(model)
     return None if row is None else _dollars(model, row, usage)
+
+
+def total_cost(model, usage):
+    """The dollars a whole session's summed usage cost, None when the model has no row. A long prompt's rate is per
+    request, which a total cannot show, so the total is priced at the base row."""
+    row = price(model)
+    if row is None:
+        return None
+    cc = usage.get("cache_creation") or {}
+    return ((usage.get("input_tokens") or 0) * row[0] + (usage.get("output_tokens") or 0) * row[1]
+            + (usage.get("cache_read_input_tokens") or 0) * row[2] + (cc.get("ephemeral_5m_input_tokens") or 0) * row[3]
+            + (cc.get("ephemeral_1h_input_tokens") or 0) * row[4]) / 1e6
 
 
 def weight(model, usage):

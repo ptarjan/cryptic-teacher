@@ -582,6 +582,55 @@ def results(ref):
     return out
 
 
+USAGE = re.compile(r"^Cloud-Usage: (\S+) input=(\d+) cache_read=(\d+) cache_5m=(\d+) cache_1h=(\d+) output=(\d+)", re.M)
+USAGE_KEYS = ("input", "cache_read", "cache_5m", "cache_1h", "output")
+
+
+def batch_report(ref):
+    """What the report commit at `ref` says the session cost, and the clues each of its results hints:
+    {"at": its time, "usage": [{model, input, cache_read, cache_5m, cache_1h, output}], "clues": {pid: n}}.
+    None when there is no such ref or its tip is no report."""
+    try:
+        at, _, message = git("log", "-1", "--format=%ct%n%B", ref, "--").partition("\n")
+        if "\nCloud-Report: " not in message:
+            return None
+        anns = []   # (pid, blob): a solo run's ann.json, a bag's ann/<pid>.json
+        for lead, listed in results(ref).items():
+            for rel, (_mode, blob) in listed.items():
+                if rel == "ann.json":
+                    anns.append((lead, blob))
+                elif rel.startswith("ann/") and rel.endswith(".json"):
+                    anns.append((rel[4:-5], blob))
+        got = subprocess.run(["git", "-C", str(REPO), "cat-file", "--batch"], capture_output=True, check=True,
+                             input="".join(blob + "\n" for _, blob in anns).encode(), timeout=300).stdout
+    except subprocess.CalledProcessError:
+        return None
+    clues, pos = {}, 0
+    for pid, _ in anns:
+        end = got.index(b"\n", pos)
+        size = int(got[pos:end].split()[-1])
+        data, pos = got[end + 1:end + 1 + size], end + size + 2
+        with contextlib.suppress(ValueError, AttributeError):
+            clues[pid] = sum(isinstance(v, dict) for v in json.loads(data).values())
+    usage = [{"model": m[1], **dict(zip(USAGE_KEYS, map(int, m.groups()[1:])))} for m in USAGE.finditer(message)]
+    return {"at": int(at), "usage": usage, "clues": clues}
+
+
+def record_usage(batch):
+    """The report of `batch` into the log, which outlives its branch (tools/burn_cloud.py reads it). True when
+    there was one."""
+    report = batch_report(REF + batch)
+    if report:
+        log("usage", batch, **report)
+    return bool(report)
+
+
+def fetch_batch(batch):
+    # --refmap= : the commit a session cloned is fetched without moving this repo's origin/master.
+    git("fetch", "-q", "--no-write-fetch-head", "--refmap=", "origin",
+        f"+refs/heads/{BRANCH}{batch}:{REF + batch}", "refs/heads/master")
+
+
 def take_result(batch, job, listed):
     """One pushed result home, or its puzzles back in the queue. Returns what became of it."""
     import failed_inputs
@@ -625,6 +674,11 @@ def poll(now=None):
         sha, ref = heads.get(batch), REF + batch
         if rec.get("closed"):
             if now - rec["closed"] > KEEP_BRANCH_S:
+                if not rec.get("usage"):   # a report that came after the batch was closed
+                    with contextlib.suppress(subprocess.CalledProcessError):
+                        if sha:
+                            fetch_batch(batch)
+                        record_usage(batch)
                 if sha:
                     git("push", "-q", "origin", f":refs/heads/{BRANCH}{batch}")
                 subprocess.run(["git", "-C", str(REPO), "update-ref", "-d", ref], capture_output=True, check=False)
@@ -632,9 +686,7 @@ def poll(now=None):
             continue
         got = set(rec.get("got", ()))
         if sha and sha != rec.get("sha"):
-            # --refmap= : the commit a session cloned is fetched without moving this repo's origin/master.
-            git("fetch", "-q", "--no-write-fetch-head", "--refmap=", "origin",
-                f"+refs/heads/{BRANCH}{batch}:{ref}", "refs/heads/master")
+            fetch_batch(batch)
             lent = {j["ids"][0]: j for j in jobs_of(rec)}
             for pid, listed in results(ref).items():
                 if pid in lent and pid not in got:
@@ -643,12 +695,15 @@ def poll(now=None):
                     if what != "home":
                         print(f"cloud: [{' '.join(lent[pid]['ids'])}] of batch {batch} is not taken: {what}")
         done = bool(sha) and "\nCloud-Report: " in git("log", "-1", "--format=%B", ref)
+        recorded = done and not rec.get("usage") and record_usage(batch)
         with locked():
             # Read again: a pick or a send may have written it since.
             rec = batches().get(batch)
             if rec is None:
                 continue
             rec.update(sha=sha, got=sorted(got))
+            if recorded:
+                rec["usage"] = True
             if done or now > rec["until"]:
                 freed = _give_back(batch, [p for p in rec["ids"] if p not in got],
                                    "not in the batch's report" if done else "its lease ended")

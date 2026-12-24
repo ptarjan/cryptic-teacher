@@ -38,6 +38,9 @@ A bag's puzzles are judged one by one, and one that `master` changed since is dr
 leases that keep two machines off one puzzle are described in `tools/cloud_burn.py`. The branch is
 deleted some hours after its report.
 
+**What it cost.** `poll` writes the report's `Cloud-Usage` totals to the state folder's `log.jsonl`, which
+outlives the branch. The daily review prices them beside home's sessions (`tools/burn_cloud.py`).
+
 ## Running batches
 
 ```sh

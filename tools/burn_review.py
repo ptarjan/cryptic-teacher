@@ -11,7 +11,13 @@ even when the burn did no work or the review itself broke: `status` is "ok",
 "no-work" or "error" (with `error`).
 
 A row holds, for the 24h ending now:
-  puzzles, clues, usd, usd_per_clue, usd_per_puzzle   from the annotate cost ledger
+  puzzles, clues, usd, usd_per_clue, usd_per_puzzle   home and cloud together; a home run of a puzzle the cloud
+                   had landed costs money but counts no puzzle or clue again
+  home             the same five from the annotate cost ledger (home sessions)
+  cloud            the same five from the cloud batches (tools/burn_cloud.py: a batch has one total, so a refused
+                   puzzle's cost is its share of the batch; its puzzles are those landed or waiting to be), with
+                   batches, and silent_batches / silent_puzzles: those that left no usage and are in no number
+                   Rows from before these two keys hold home alone in the five.
   width_hours      {width: hours}                     from the status lines in .prereset.log and, for
                    the width and its limit, its sidecar .prereset.log.width (burn_log.py)
   cap_hours        {cap: hours}  memory, pressure, overnight, quota, load, cpu,
@@ -23,7 +29,7 @@ A row holds, for the 24h ending now:
   ranked           ONE list in "puzzles lost per day", biggest first:
                      width loss  = hours at width 1 x (free_rate - the done/h reported
                                    at width 1), split by the cap named at the time
-                     retry loss  = post_fail_usd / usd_per_puzzle
+                     retry loss  = post_fail_usd / home usd_per_puzzle
                    causes in tools/data/annotate_no_lever.json are not in it
   resets_left      "N of M manual resets left" from the last status line
 
@@ -37,13 +43,14 @@ as unlogged hours rather than as width.
                    closing turn, other no-tool turns, refused tool calls, key names; plus estimated
                    live sessions against the planned width, and skips against starts in the log
   waste.nothing    the share of the day's spend that changed nothing on the site, by class (tools/burn_nothing.py: a repeat
-                   run whose work did not land, a "no change" answer, output thrown away, a run cut off); above NOTHING_MAX it is
-                   the waste item `nothing`, raised like any other, and the digest always says the share
+                   run whose work did not land, a "no change" answer, output thrown away, a run cut off, a cloud puzzle
+                   that did not land), together and for home and cloud; above NOTHING_MAX (together or home) it is the
+                   waste item `nothing`, raised like any other, and the digest always says the shares
   waste_raise      the item the day's wake named (None when everything is in hand)
 
 The wake (wake.sh -q, no inference unless the room is already running) fires when the new
 row, against the previous ok row, shows: a new top item in `ranked`, $/clue up more than
-COST_RISE, width-1 hours over WIDTH1_MAX, or status error/no-work; and EVERY day there is a
+COST_RISE (together, home or cloud), width-1 hours over WIDTH1_MAX, or status error/no-work; and EVERY day there is a
 waste item not already in hand. That is the top of `waste` whose key is not marked in the
 items file (BURN_WASTE_ITEMS, default ~/.cache/cryptic-burn-waste-items.json, seeded from
 tools/data/burn_waste_seed.json), so steady waste is raised once, not daily, and an item marked
@@ -250,8 +257,17 @@ def read_no_lever():
 
 # ---- the day's money and causes (from the existing ledgers) -----------------
 
+def side(puzzles, clues, usd, priced_usd, priced_puzzles, priced_clues):
+    """One side's five numbers; the rates are over what has a price."""
+    return {"puzzles": puzzles, "clues": clues, "usd": None if usd is None else round(usd, 2),
+            "usd_per_clue": round(priced_usd / priced_clues, 5) if priced_clues else None,
+            "usd_per_puzzle": round(priced_usd / priced_puzzles, 4) if priced_puzzles else None}
+
+
 def money(start, end):
+    """The window's five numbers together, with `home` and `cloud` apart."""
     import annotate_ledger as led
+    import burn_cloud
     rows = [r for r in led.read_all() if start <= led.parse(r["end"]) <= end]
     p = sum(r.get("puzzles") or 0 for r in rows)
     c = sum(r.get("clues") or 0 for r in rows)
@@ -259,9 +275,24 @@ def money(start, end):
     priced = [r for r in rows if r.get("cost") is not None]
     usd = sum(r["cost"] for r in priced)
     pp, pc = (sum(r.get(k) or 0 for r in priced) for k in ("puzzles", "clues"))
-    return {"puzzles": p, "clues": c, "usd": round(usd, 2) if len(priced) == len(rows) else None,
-            "usd_per_clue": round(usd / pc, 5) if pc else None,
-            "usd_per_puzzle": round(usd / pp, 4) if pp else None}
+    home = side(p, c, usd if len(priced) == len(rows) else None, usd, pp, pc)
+    got = burn_cloud.money(burn_cloud.load(), start.timestamp(), end.timestamp())
+    cloud = dict(side(*(got[k] for k in ("puzzles", "clues", "usd", "priced_usd", "priced_puzzles", "priced_clues"))),
+                 **{k: got[k] for k in ("batches", "silent_batches", "silent_puzzles")})
+    known = home["usd"] is not None and got["usd"] is not None
+    both = side(p + got["puzzles"], c + got["clues"], usd + got["priced_usd"] if known else None,
+                usd + got["priced_usd"], pp + got["priced_puzzles"], pc + got["priced_clues"])
+    return dict(both, home=home, cloud=cloud, priced=[usd + got["priced_usd"], pp + got["priced_puzzles"],
+                                                      pc + got["priced_clues"]])
+
+
+def drop_repeats(row, repeats):
+    """A home run of a puzzle the cloud had landed: its money stays, its puzzle and clues are not counted twice."""
+    usd, puzzles, clues = row.pop("priced")
+    n, c = repeats.get("puzzles", 0), repeats.get("clues", 0)
+    if n:
+        row.update(side(max(row["puzzles"] - n, 0), max(row["clues"] - c, 0), row["usd"], usd,
+                        max(puzzles - n, 0), max(clues - c, 0)))
 
 
 def retry_causes(start, end):
@@ -374,7 +405,7 @@ def build_row(now, log_path):
                resets_left=last_resets(lines, start))
     row.update(money(start, now))
     causes = retry_causes(start, now)
-    items, dropped = retry_losses(causes, row["usd_per_puzzle"], read_no_lever())
+    items, dropped = retry_losses(causes, row["home"]["usd_per_puzzle"], read_no_lever())
     row["top_causes"] = causes[:KEEP_CAUSES]
     row["no_lever_dropped"] = dropped
     row["ranked"] = rank(width_losses(log) + items)[:KEEP_RANKED]
@@ -385,6 +416,7 @@ def build_row(now, log_path):
         traceback.print_exc()
         row["waste"] = None
         row["waste_error"] = "".join(traceback.format_exception_only(type(exc), exc)).strip()[:300]
+    drop_repeats(row, ((row["waste"] or {}).get("nothing") or {}).get("cloud_repeats") or {})
     if not row["puzzles"]:
         row["status"] = "no-work"
     return row
@@ -417,6 +449,30 @@ def write_rows(rows, path=None):
     os.replace(tmp, path)
 
 
+def cost_pairs(row, prev):
+    """[(name, new, old)] to compare $/clue over, like with like: a row from before cloud was counted is home's."""
+    if "home" not in row:
+        return [("", row, prev)]
+    if "home" not in prev:
+        return [("home ", row["home"], prev)]
+    return [("", row, prev), ("home ", row["home"], prev["home"]), ("cloud ", row["cloud"], prev["cloud"])]
+
+
+def sides_text(row):
+    if "home" not in row:
+        return ""
+
+    def one(name):
+        s = row[name]
+        usd, each, clue = s["usd"], s["usd_per_puzzle"], s["usd_per_clue"]
+        return (f"{name} {s['puzzles']} puzzles {'cost unknown' if usd is None else f'${usd:.2f}'} "
+                f"({'?' if each is None else f'${each:.3f}'}/puzzle, {'?' if clue is None else f'${clue:.4f}'}/clue)")
+    silent = row["cloud"]
+    return (f" Of which {one('home')}; {one('cloud')}."
+            + (f" {silent['silent_batches']} cloud batches ({silent['silent_puzzles']} puzzles) left no usage and are "
+               "not in these numbers." if silent["silent_batches"] else ""))
+
+
 def trips(row, prev):
     """Reasons to wake the room, from the new row and the previous ok row (None if none)."""
     out = []
@@ -425,8 +481,10 @@ def trips(row, prev):
         return out
     if row.get("top_key") and prev and prev.get("top_key") and row["top_key"] != prev["top_key"]:
         out.append("new top item")
-    if prev and prev.get("usd_per_clue") and row.get("usd_per_clue") and row["usd_per_clue"] > prev["usd_per_clue"] * (1 + COST_RISE):
-        out.append(f"$/clue {prev['usd_per_clue']:.4f} -> {row['usd_per_clue']:.4f} (+{row['usd_per_clue'] / prev['usd_per_clue'] - 1:.0%})")
+    for name, new, old in cost_pairs(row, prev) if prev else []:
+        was, now = old.get("usd_per_clue"), new.get("usd_per_clue")
+        if was and now and now > was * (1 + COST_RISE):
+            out.append(f"{name}$/clue {was:.4f} -> {now:.4f} (+{now / was - 1:.0%})")
     if (row.get("width1_hours") or 0) > WIDTH1_MAX:
         out.append(f"{row['width1_hours']:.1f}h at width 1 (limit {WIDTH1_MAX:g}h)")
     return out
@@ -457,12 +515,15 @@ def digest(row, reasons, raised=None):
         tail = (f" {row['puzzles']} puzzles, {row['clues']} clues, "
                 f"{'cost unknown' if usd is None else f'${usd:.2f}'} ({'?' if rate is None else f'${rate:.4f}'}/clue), "
                 f"{row['width1_hours']:.1f}h at width 1.")
+        tail += sides_text(row)
         tail += (f" Top of the ranked list: {top['label']} = {top['puzzles_lost']:g} puzzles lost/day."
                  if top else " Nothing ranked.")
         nothing = (row.get("waste") or {}).get("nothing")
         if nothing and nothing.get("usd"):
+            apart = "".join(f", {s} {nothing[s]['nothing_share']:.1%}" for s in ("home", "cloud") if s in nothing)
             tail += (f" Spend that changed nothing on the site: {nothing['nothing_share']:.1%} "
-                     f"({nothing['nothing_calls']} of {nothing['calls']} sessions, ${nothing['nothing_usd']:.2f}).")
+                     f"({nothing['nothing_calls']} of {nothing['calls']} sessions or cloud puzzles, "
+                     f"${nothing['nothing_usd']:.2f}{apart}).")
     if raised and row.get("waste"):
         tail += waste_text(raised, row["waste"])
     return head + tail + f" Full row in {LEDGER}."

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""What share of the burn's model spend changed nothing on the site, by class, from its session transcripts.
+"""What share of the burn's model spend changed nothing on the site, by class, from its session transcripts and
+its cloud batches.
 
     python3 tools/burn_nothing.py                   # the 24h ending now
     python3 tools/burn_nothing.py --since 2026-12-10T07:00:00+00:00 --json
@@ -26,12 +27,23 @@ itself: it was killed (a restart, a pause, a limit):
     cut_off          a run that ended mid-work (killed at a restart, pause or limit) without a final answer
   other              sessions of no class above (a cold solve, a second look): not counted either way
 
+Cloud batches leave no transcript here; tools/burn_cloud.py gives one unit a puzzle sent, priced at its share of
+the batch's total (a refused puzzle costs that share too):
+
+  first_hints        landed
+  not_landed, moved, not_back   changed nothing: refused by home's checks, changed meanwhile, no result home
+  pending            no verdict yet: not counted either way
+
+A home run of a puzzle the cloud had already landed is judged as a later run of it (repeat, second_run). The
+shares are given together and for `home` and `cloud` apart.
+
 What landed is read from origin/master: a commit under a subject in LANDING that changes the puzzle's file (a batch's
 subject names no id, so the files say which). Each run claims one such commit of its own, the earliest unclaimed one
 authored within COMMIT_LAG after the run ended, so two runs need two commits to have both landed. A later run whose
 commit is still waiting its turn counts as a repeat until the commit lands.
 
-`nothing_share` is the changed-nothing classes' share of the window's spend. A merge loss (the replayed side kept) and
+`nothing_share` is the changed-nothing classes' share of the window's spend (the waste item is raised when the
+share together, or home's, is over NOTHING_MAX). A merge loss (the replayed side kept) and
 a thrown-away commit are not in a transcript: the burn log's lines say so ("json_merge: ... kept the replayed side"),
 and the repeat class is where their cost shows.
 
@@ -48,6 +60,7 @@ import subprocess
 import sys
 
 import annotate_audit as audit
+import burn_cloud
 import token_prices
 from turn_cost import CLAUDE_DIR
 
@@ -56,7 +69,8 @@ GLOB = "projects/*prereset*/*.jsonl"
 SOLO = re.compile(r"Annotate the crossword (\S+) in this repo")
 CHECK_ERRORS = re.compile(r"\b[1-9]\d* ERROR|\bSTOPPED\b")
 VALUE = ("first_hints", "reopened", "second_run", "redo_failing", "redo_passing")
-NOTHING = ("repeat", "no_change", "thrown_invalid", "cut_off")
+NOTHING = ("repeat", "no_change", "thrown_invalid", "cut_off", "not_landed", "moved", "not_back")
+UNCOUNTED = ("other", "pending")   # neither value nor waste
 REPO = pathlib.Path(__file__).resolve().parent.parent
 # The subjects under which an annotate run's work reaches master (tools/puzzle_worker.sh): its hints, a reopening
 # (which carries the hints that validated), or a wait for the preamble.
@@ -173,13 +187,31 @@ def follows_reopen(commits, start):
     return bool(before) and before[-1].startswith("Reopen ")
 
 
-def classify(sessions, landings):
+def classify(sessions, landings, cloud=(), repeats=None):
     """[(class, usd)] for the sessions [{start, end, usd, first_user, ...}] in start order; `landings` as
-    parse_landings gives them."""
-    done, landed, claimed = set(), set(), set()
+    parse_landings gives them, `cloud` as burn_cloud.landed does. Into `repeats` goes the clue count of each home
+    run of a puzzle the cloud had landed."""
+    done, landed, claimed, had = set(), set(), set(), {}
     out = []
+    cloud = sorted(cloud, key=lambda c: c[2])
+
+    def cloud_until(t):
+        # What the cloud landed by now: it holds the puzzle's first hints, and the commit that landed it is its own.
+        while cloud and cloud[0][2] <= t:
+            pid, sent, at, clues = cloud.pop(0)
+            done.add(pid)
+            landed.add(pid)
+            had[pid] = clues
+            own = max((i for i, (when, _) in enumerate(landings.get(pid, []))
+                       if (pid, i) not in claimed and sent - CLOCK_SLACK <= when <= at + CLOCK_SLACK), default=None)
+            if own is not None:
+                claimed.add((pid, own))
+
     for s in sorted(sessions, key=lambda s: s["start"]):
+        cloud_until(s["start"].timestamp())
         job, pid = kind_of(s["first_user"])
+        if job == "annotate" and pid in had and repeats is not None:
+            repeats.append(had[pid])
         if job == "other":
             out.append(("other", s["usd"]))
             continue
@@ -212,7 +244,9 @@ def classify(sessions, landings):
 
 
 def analyse(start, end=None):
-    """{class: {calls, usd}}, plus nothing_share, for the burn's sessions that began in [start, end)."""
+    """{classes: {class: {calls, usd}}, nothing_share, ...} for the burn's home sessions that began in [start, end)
+    and its cloud batches that reported in it, together, with `home` and `cloud` apart. A cloud "call" is one
+    puzzle sent. `cloud_repeats` counts the home runs in the window of puzzles the cloud had landed."""
     floor = start.timestamp() - 86400
     sessions = []
     for path in CLAUDE_DIR.glob(GLOB):
@@ -225,7 +259,17 @@ def analyse(start, end=None):
         if s and s["start"] >= start and (end is None or s["start"] < end):
             sessions.append(s)
     # From a day before the window: the Reopen that a run at its start answers is older than the run.
-    return summarise(classify(sessions, landings_since(start - datetime.timedelta(days=1))))
+    since = start - datetime.timedelta(days=1)
+    batches = burn_cloud.load()
+    repeats = []
+    home = classify(sessions, landings_since(since), burn_cloud.landed(batches, since.timestamp()), repeats)
+    until = (end or datetime.datetime.now(datetime.timezone.utc)).timestamp()
+    cloud = burn_cloud.classified(batches, start.timestamp(), until)
+    return dict(combine(home, cloud), cloud_repeats={"puzzles": len(repeats), "clues": sum(repeats)})
+
+
+def combine(home, cloud):
+    return dict(summarise(home + cloud), home=summarise(home), cloud=summarise(cloud))
 
 
 def summarise(classified):
@@ -237,9 +281,9 @@ def summarise(classified):
             continue
         classes[cls]["calls"] += 1
         classes[cls]["usd"] += usd
-    total = sum(c["usd"] for k, c in classes.items() if k != "other")
+    total = sum(c["usd"] for k, c in classes.items() if k not in UNCOUNTED)
     nothing = sum(classes[k]["usd"] for k in NOTHING if k in classes)
-    calls = sum(c["calls"] for k, c in classes.items() if k != "other")
+    calls = sum(c["calls"] for k, c in classes.items() if k not in UNCOUNTED)
     nothing_calls = sum(classes[k]["calls"] for k in NOTHING if k in classes)
     return {"classes": {k: {"calls": v["calls"], "usd": round(v["usd"], 2)} for k, v in classes.items()},
             "usd": round(total, 2), "calls": calls, "nothing_usd": round(nothing, 2), "nothing_calls": nothing_calls,
@@ -247,16 +291,19 @@ def summarise(classified):
 
 
 def item(res):
-    """The review's waste item for a window whose changed-nothing share is above NOTHING_MAX, else None."""
-    share = res["nothing_share"]
+    """The review's waste item for a window whose changed-nothing share is above NOTHING_MAX, else None. Home's
+    own share over it raises it too: cloud spend must not water it down."""
+    share = max(res["nothing_share"], (res.get("home") or {}).get("nothing_share", 0.0))
     if share <= NOTHING_MAX:
         return None
     parts = ", ".join(f"{k} {res['classes'][k]['calls']} calls ${res['classes'][k]['usd']:.2f}"
                       for k in NOTHING if k in res["classes"])
+    sides = "".join(f"; {side} {res[side]['nothing_share']:.1%} of ${res[side]['usd']:.2f}"
+                    for side in ("home", "cloud") if res.get(side))
     return {"key": "nothing", "label": "model calls that changed nothing on the site",
             "spend_share": share, "wall_share": 0.0, "weight": share,
-            "evidence": f"{res['nothing_calls']} of {res['calls']} sessions, ${res['nothing_usd']:.2f} of ${res['usd']:.2f} "
-                        f"({parts}); tools/burn_nothing.py has the split"}
+            "evidence": f"{res['nothing_calls']} of {res['calls']} sessions and cloud puzzles, ${res['nothing_usd']:.2f} of "
+                        f"${res['usd']:.2f} ({parts}){sides}; tools/burn_nothing.py has the split"}
 
 
 def main(argv=None):
@@ -271,12 +318,13 @@ def main(argv=None):
     if args.json:
         print(json.dumps(res, indent=1))
         return 0
-    print(f"{res['calls']} sessions, ${res['usd']:.2f}; changed nothing: {res['nothing_calls']} sessions, "
-          f"${res['nothing_usd']:.2f} ({res['nothing_share']:.1%})")
-    if res["unpriced"]:
-        print(f"{res['unpriced']} more sessions ran a model tools/token_prices.py has no row for: cost unknown, left out")
-    for k, v in sorted(res["classes"].items(), key=lambda kv: -kv[1]["usd"]):
-        print(f"  {k:<15} {v['calls']:>5} calls  {v['usd'] * 100:>8.0f} cents")
+    for side, r in (("together", res), ("home", res["home"]), ("cloud", res["cloud"])):
+        print(f"{side}: {r['calls']} sessions or cloud puzzles, ${r['usd']:.2f}; changed nothing: {r['nothing_calls']}, "
+              f"${r['nothing_usd']:.2f} ({r['nothing_share']:.1%})")
+        if r["unpriced"]:
+            print(f"  {r['unpriced']} more ran a model tools/token_prices.py has no row for: cost unknown, left out")
+        for k, v in sorted(r["classes"].items(), key=lambda kv: -kv[1]["usd"]):
+            print(f"  {k:<15} {v['calls']:>5} calls  {v['usd'] * 100:>8.0f} cents")
     return 0
 
 
