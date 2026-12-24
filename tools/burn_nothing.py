@@ -6,21 +6,30 @@
 
 Owner 12-10: "Make sure the burn is not wasteful at all. As we get near the end it should only spend when
 it provides value." Every session of the burn (a transcript under projects/*prereset*/) is put in one class,
-from its own records (no model call, arithmetic over what the CLI wrote), and priced at the bill the CLI
-recorded (cost-state), else at list price (token_prices.PRICES). A session with no cost-state record never
-exited by itself: it was killed (a restart, a pause, a limit):
+from its own records and what git says landed (no model call), and priced at the bill the CLI recorded
+(cost-state), else at list price (token_prices.PRICES). A session with no cost-state record never exited by
+itself: it was killed (a restart, a pause, a limit):
 
   value classes (the site changed)
     first_hints      an annotate run whose file passed its check and whose puzzle no earlier session of the window had done
+    reopened         the solve a "Reopen <id> <clue>..." commit asked for (an answer with no parse was blanked, to be
+                     solved once more), with work of its own landed
+    second_run       a later run of a puzzle, with no Reopen, where it and an earlier run each landed work
     redo_failing     a shape-rule or blog redo that wrote: a hint that failed a rule or its blog is mended
     redo_passing     a field backfill that wrote: hints that already passed gain a field (the rule's tightening, paid once)
   classes that changed nothing
-    repeat           an annotate run for a puzzle an earlier session of the window already annotated (the 12-10 restart
-                     bug: the batch held the first run's files and the reset dropped them)
+    repeat           a later annotate run of a puzzle where this run landed nothing, or no earlier run did (the 12-10
+                     restart bug: the batch held the first run's files and the reset dropped them, so one of the two
+                     paid runs bought nothing, even when the second one landed)
     no_change        a run that ended having written no annotation file ("produced no change")
     thrown_invalid   a run that wrote and whose last check still failed: its output is discarded
     cut_off          a run that ended mid-work (killed at a restart, pause or limit) without a final answer
   other              sessions of no class above (a cold solve, a second look): not counted either way
+
+What landed is read from origin/master: a commit under a subject in LANDING that changes the puzzle's file (a batch's
+subject names no id, so the files say which). Each run claims one such commit of its own, the earliest unclaimed one
+authored within COMMIT_LAG after the run ended, so two runs need two commits to have both landed. A later run whose
+commit is still waiting its turn counts as a repeat until the commit lands.
 
 `nothing_share` is the changed-nothing classes' share of the window's spend. A merge loss (the replayed side kept) and
 a thrown-away commit are not in a transcript: the burn log's lines say so ("json_merge: ... kept the replayed side"),
@@ -33,7 +42,9 @@ import argparse
 import collections
 import datetime
 import json
+import pathlib
 import re
+import subprocess
 import sys
 
 import annotate_audit as audit
@@ -44,13 +55,19 @@ NOTHING_MAX = 0.03      # the share of spend that may change nothing before the 
 GLOB = "projects/*prereset*/*.jsonl"
 SOLO = re.compile(r"Annotate the crossword (\S+) in this repo")
 CHECK_ERRORS = re.compile(r"\b[1-9]\d* ERROR|\bSTOPPED\b")
-VALUE = ("first_hints", "redo_failing", "redo_passing")
+VALUE = ("first_hints", "reopened", "second_run", "redo_failing", "redo_passing")
 NOTHING = ("repeat", "no_change", "thrown_invalid", "cut_off")
+REPO = pathlib.Path(__file__).resolve().parent.parent
+# The subjects under which an annotate run's work reaches master (tools/puzzle_worker.sh): its hints, a reopening
+# (which carries the hints that validated), or a wait for the preamble.
+LANDING = ("Annotate ", "Reopen ", "Await the preamble ")
+COMMIT_LAG = 2 * 3600       # seconds a run's commit may trail the run (batched commits wait their turn)
+CLOCK_SLACK = 60            # a commit's time is in whole seconds, a transcript's is not
 
 
 def read(path):
-    """One transcript's facts: {start, usd, first_user, wrote, checked, last_check_failed, ended}, or None."""
-    first_user, start = None, None
+    """One transcript's facts: {start, end, usd, first_user, wrote, checked, last_check_failed, ended}, or None."""
+    first_user, start, end = None, None, None
     turns, calls, checks = {}, {}, {}
     wrote = exited = False
     billed = None
@@ -72,7 +89,8 @@ def read(path):
                 continue
             if not rec.get("timestamp"):
                 continue
-            start = start or audit.parse_ts(rec["timestamp"])
+            end = audit.parse_ts(rec["timestamp"])
+            start = start or end
             msg = rec.get("message") or {}
             kind = rec.get("type")
             content = msg.get("content")
@@ -108,7 +126,7 @@ def read(path):
     usd = None if None in costs else sum(costs)   # a model with no price row: unknown, not $0
     if isinstance(billed, (int, float)) and billed > 0:
         usd = float(billed)
-    return {"start": start, "usd": usd, "first_user": first_user.strip(), "wrote": wrote,
+    return {"start": start, "end": end, "usd": usd, "first_user": first_user.strip(), "wrote": wrote,
             "checked": last_check is not None, "last_check_failed": bool(last_check and CHECK_ERRORS.search(last_check)),
             "ended": exited}
 
@@ -129,9 +147,36 @@ def kind_of(first_user):
     return "other", None
 
 
-def classify(sessions):
-    """[(class, usd)] for the sessions [{start, usd, first_user, ...}] in start order."""
-    done = set()
+def parse_landings(log):
+    """{id: [(author time, subject)] oldest first} from git's "%x00%at%x09%s" records with their file names."""
+    out = collections.defaultdict(list)
+    for block in log.split("\0")[1:]:
+        head, *paths = block.strip().split("\n")
+        at, subject = head.split("\t", 1)
+        if subject.startswith(LANDING):
+            for path in paths:
+                if path.endswith(".json"):
+                    out[pathlib.PurePosixPath(path).stem].append((int(at), subject))
+    return {pid: sorted(commits) for pid, commits in out.items()}
+
+
+def landings_since(since):
+    """parse_landings of the puzzle commits on origin/master since `since`."""
+    cmd = ["git", "log", f"--since={since.isoformat()}", "--format=%x00%at%x09%s", "--name-only",
+           "origin/master", "--", "puzzles"]
+    return parse_landings(subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, check=True).stdout)
+
+
+def follows_reopen(commits, start):
+    """Was the last of `commits` made before `start` a Reopen: is this run the solve it asked for?"""
+    before = [subject for at, subject in commits if at <= start]
+    return bool(before) and before[-1].startswith("Reopen ")
+
+
+def classify(sessions, landings):
+    """[(class, usd)] for the sessions [{start, end, usd, first_user, ...}] in start order; `landings` as
+    parse_landings gives them."""
+    done, landed, claimed = set(), set(), set()
     out = []
     for s in sorted(sessions, key=lambda s: s["start"]):
         job, pid = kind_of(s["first_user"])
@@ -145,8 +190,19 @@ def classify(sessions):
         elif s["checked"] and s["last_check_failed"]:
             cls = "thrown_invalid"
         elif job == "annotate":
-            cls = "repeat" if pid in done else "first_hints"
+            commits, finished = landings.get(pid, []), s["end"].timestamp()
+            own = next((i for i, (at, _) in enumerate(commits)
+                        if (pid, i) not in claimed and finished - CLOCK_SLACK <= at <= finished + COMMIT_LAG), None)
+            if own is not None and follows_reopen(commits, s["start"].timestamp()):
+                cls = "reopened"
+            elif pid not in done:
+                cls = "first_hints"
+            else:
+                cls = "second_run" if own is not None and pid in landed else "repeat"
             done.add(pid)
+            if own is not None:
+                claimed.add((pid, own))
+                landed.add(pid)
         elif job == "bag":
             cls = "first_hints"
         else:
@@ -168,7 +224,8 @@ def analyse(start, end=None):
         s = read(path)
         if s and s["start"] >= start and (end is None or s["start"] < end):
             sessions.append(s)
-    return summarise(classify(sessions))
+    # From a day before the window: the Reopen that a run at its start answers is older than the run.
+    return summarise(classify(sessions, landings_since(start - datetime.timedelta(days=1))))
 
 
 def summarise(classified):

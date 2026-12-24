@@ -39,7 +39,8 @@ T0 = datetime.datetime(2026, 12, 10, 20, 0, tzinfo=datetime.timezone.utc)
 
 
 def sess(minute, prompt, usd=0.30, wrote=True, ended=True, failed=False):
-    return {"start": T0 + datetime.timedelta(minutes=minute), "usd": usd, "first_user": prompt, "wrote": wrote,
+    return {"start": T0 + datetime.timedelta(minutes=minute), "end": T0 + datetime.timedelta(minutes=minute + 2),
+            "usd": usd, "first_user": prompt, "wrote": wrote,
             "checked": True, "last_check_failed": failed, "ended": ended}
 
 
@@ -53,9 +54,9 @@ sessions = [
     sess(34, "In this repo, add the missing `features` to every annotated clue in x.json"),   # a field backfill
     sess(35, "Some other prompt"),                                              # not the burn's work
 ]
-got = [c for c, _ in N.classify(sessions)]
+got = [c for c, _ in N.classify(sessions, {})]
 check(got, ["first_hints", "repeat", "no_change", "thrown_invalid", "cut_off", "redo_passing", "other"], "classes")
-res = N.summarise(N.classify(sessions))
+res = N.summarise(N.classify(sessions, {}))
 check(res["calls"], 6, "sessions counted, others left out")
 check(res["nothing_calls"], 4, "four of the six changed nothing")
 check(res["nothing_share"], round(4 / 6, 4), "the share of spend that changed nothing")
@@ -63,7 +64,37 @@ check(N.item(res)["key"], "nothing", "a share over NOTHING_MAX is a waste item")
 check(N.item(N.summarise([("first_hints", 10.0), ("repeat", 0.2)])), None, "a small share raises nothing")
 # A repeat is only a repeat of a run that finished a good file: a first run thrown away does not make the second one a repeat.
 again = [sess(0, SOLO.format("x-1", "x-1"), failed=True), sess(5, SOLO.format("x-1", "x-1"))]
-check([c for c, _ in N.classify(again)], ["thrown_invalid", "first_hints"], "a retry of a refused run is first hints")
+check([c for c, _ in N.classify(again, {})], ["thrown_invalid", "first_hints"], "a retry of a refused run is first hints")
+
+# ---- what landed decides whether a later run was waste --------------------------------------------------------
+
+
+def commit(minute, subject, *ids):
+    at = int((T0 + datetime.timedelta(minutes=minute)).timestamp())
+    return "".join([f"\0{at}\t{subject}\n\n", *(f"puzzles/x/2000/{i}.json\n" for i in ids)])
+
+
+def classes(minutes, *commits):
+    runs = [sess(m, SOLO.format("y-1", "y-1")) for m in minutes]
+    return [c for c, _ in N.classify(runs, N.parse_landings("".join(reversed(commits))))]
+
+
+check(classes([0, 10], commit(4, "Reopen y-1 3-down", "y-1"), commit(20, "Annotate y-1", "y-1")),
+      ["first_hints", "reopened"], "the solve a reopening asked for, landed")
+check(classes([10], commit(-60, "Reopen y-1 3-down", "y-1"), commit(20, "Annotate y-1", "y-1")),
+      ["reopened"], "a reopening from before the window")
+check(classes([0, 10], commit(4, "Reopen y-1 3-down", "y-1")), ["first_hints", "repeat"],
+      "a reopened solve that landed nothing")
+check(classes([0, 10], commit(4, "Annotate y-1", "y-1"), commit(20, "Update y-1", "y-1")),
+      ["first_hints", "repeat"], "nothing of the second run landed: another job's commit is not its work")
+check(classes([0, 10], commit(80, "Annotate 2 puzzles", "y-1", "y-2"), commit(100, "Annotate 7 puzzles", "y-1")),
+      ["first_hints", "second_run"], "both runs landed, in batches that name no id")
+check(classes([0, 10], commit(14, "Annotate y-1", "y-1")), ["first_hints", "repeat"],
+      "one commit for two runs: the first run's work was dropped")
+check(classes([0, 200], commit(204, "Annotate y-1", "y-1")), ["first_hints", "repeat"],
+      "the first run never landed, so the second is the cost of that, though it landed")
+check(classes([0, 200, 400], commit(204, "Annotate y-1", "y-1"), commit(404, "Annotate y-1", "y-1")),
+      ["first_hints", "repeat", "second_run"], "one dropped run is charged once")
 
 # ---- one transcript ------------------------------------------------------------------------------------------
 tr = tmp / "s.jsonl"

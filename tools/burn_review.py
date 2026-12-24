@@ -37,7 +37,7 @@ as unlogged hours rather than as width.
                    closing turn, other no-tool turns, refused tool calls, key names; plus estimated
                    live sessions against the planned width, and skips against starts in the log
   waste.nothing    the share of the day's spend that changed nothing on the site, by class (tools/burn_nothing.py: a repeat
-                   of a puzzle done, a "no change" answer, output thrown away, a run cut off); above NOTHING_MAX it is
+                   run whose work did not land, a "no change" answer, output thrown away, a run cut off); above NOTHING_MAX it is
                    the waste item `nothing`, raised like any other, and the digest always says the share
   waste_raise      the item the day's wake named (None when everything is in hand)
 
