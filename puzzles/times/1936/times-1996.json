@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,7 +71,6 @@
      "definitionFit": "The rhyme's speaker cannot say why the man is disliked, so the name stands for someone disliked without any reason."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "physician"
     }
@@ -131,7 +131,6 @@
      "definitionFit": "A bin for refuse is the place where household waste is put."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "writer"
     }
@@ -173,7 +172,6 @@
      "definitionFit": "There is no definition; the rearranged letters give a sweet made from cocoa."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -233,7 +231,6 @@
      "definitionFit": "An ounce is a tiny weight, so it stands for a very small amount."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tell"
     }
@@ -274,7 +271,6 @@
      "definitionFit": "The Fabian Society is a British socialist group named after the cautious Roman general."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -314,7 +310,6 @@
      "definitionFit": "Idle people who lie about doing nothing are the opposite of industrious ants."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -333,10 +328,46 @@
     "enumeration": "4"
    },
    "solution": "WINS",
-   "annotationWithheld": {
-    "why": "'Politician prevails without weight' for WINS: W for weight and 'prevails' are there, but no reading of 'Politician' gives INS and 'without' cannot put W at the front; the clue looks garbled",
-    "clue": "Politician prevails without weight",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prevails",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 20,
+       "note": "without means lacking, so something is taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Politician",
+       "at": 0,
+       "gives": "WINSTON",
+       "note": "Winston Churchill, the British statesman, is known by his first name alone"
+      },
+      {
+       "words": "weight",
+       "at": 28,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician succeeds although nobody thinks them important.",
+     "walkthrough": "'Without weight' sounds like a lack of influence, but it is an instruction to subtract. Churchill had been a prominent British politician for decades.",
+     "definitionFit": "To prevail is to come out on top, to be the victor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -352,10 +383,33 @@
     "enumeration": "5"
    },
    "solution": "INFRA",
-   "annotationWithheld": {
-    "why": "'A red beneath lies one's notice' for INFRA: 'beneath' and 'red' (infra-red) fit, but 'lies one's notice' reads as part of another clue spliced in by the OCR; no scan",
-    "clue": "A red beneath lies one's notice",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A red beneath lies one's notice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A red beneath lies one's notice",
+       "at": 0,
+       "note": "a Latin word for 'below': put it before 'red' for a radiation the eye cannot see, or before 'dig' for something not worth one's attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist lurks somewhere below, unworthy of anyone's attention.",
+     "walkthrough": "The word order is inverted: take it as a red that lies beneath one's notice. The red is a kind of light, not a communist.",
+     "definitionFit": "It is Latin for 'below', used with 'red' for invisible rays and with 'dig' for what is below one's dignity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -393,7 +447,6 @@
      "definitionFit": "A salver is a serving tray, a flat dish on which letters or drinks are presented."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -433,7 +486,6 @@
      "definitionFit": "An early motor vehicle powered by a boiler and engine, like the Stanley cars of the early 1900s."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -452,9 +504,9 @@
    },
    "solution": "SPOON",
    "annotationWithheld": {
-    "why": "'First one may get song a silver and last a wooden one' for SPOON: the stray word 'song' (from 23-across) sits inside the clue, so the clue as held is garbled; no scan",
+    "why": "Held as 'First one may get song a silver and last a wooden one': the stray word 'song' (from 23-across) sits inside the clue, dropping it changes over 3 letters, and there is no scan or reprint to show the printed text",
     "clue": "First one may get song a silver and last a wooden one",
-    "recheck": "the page scan is now shown"
+    "answer": "SPOON"
    }
   },
   {
@@ -471,9 +523,9 @@
    },
    "solution": "BOUNTIFUL",
    "annotationWithheld": {
-    "why": "'Lady like Queen' for BOUNTIFUL: 'Lady' points to Lady Bountiful but 'like Queen' gives nothing as held; the clue looks cut short (perhaps Queen Anne's Bounty); no scan",
+    "why": "Held as 'Lady like Queen': 'Lady' points to Lady Bountiful, but 'like Queen' is cut short (perhaps Queen Anne, for Queen Anne's Bounty), and there is no scan or reprint to give the missing words",
     "clue": "Lady like Queen",
-    "recheck": "the page scan is now shown"
+    "answer": "BOUNTIFUL"
    }
   },
   {
@@ -510,7 +562,6 @@
      "definitionFit": "The Australian throwing stick curves through the air and comes back to the thrower."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -556,7 +607,6 @@
      "definitionFit": "The agave is a succulent with spiky leaves, the source of tequila and sisal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "plant"
     }
@@ -574,7 +624,47 @@
     "text": "Noble in New York? Not quite",
     "enumeration": "6"
    },
-   "solution": "NEARLY"
+   "solution": "NEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not quite",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 9,
+       "gives": "NY"
+      },
+      {
+       "words": "Noble",
+       "at": 0,
+       "gives": "EARL",
+       "note": "an earl is a British nobleman, ranking below a marquess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an American city has an aristocrat, and is told not exactly.",
+     "walkthrough": "'Not quite?' reads as the reply to the question before it, but it stands apart as the definition.",
+     "definitionFit": "Both say that something falls just short: almost, but not completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quite"
+    }
+   }
   },
   {
    "number": 15,
@@ -611,7 +701,6 @@
      "definitionFit": "Tough and hard like tanned hide is what this adjective describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -631,9 +720,9 @@
    },
    "solution": "CROCUSES",
    "annotationWithheld": {
-    "why": "'Some of those that popular physician have nothing to do with the case' for CROCUSES: words from 1-across are spliced in and no reading gives CROCUSES; garbled, no scan",
+    "why": "Held as 'Some of those that popular physician have nothing to do with the case': the stray words 'popular physician' (from 1-across) are run into a quotation from The Mikado about the flowers that bloom in the spring, and there is no scan or reprint to show the printed text",
     "clue": "Some of those that popular physician have nothing to do with the case",
-    "recheck": "the page scan is now shown"
+    "answer": "CROCUSES"
    }
   },
   {
@@ -671,7 +760,6 @@
      "definitionFit": "A sedimentary rock formed of compacted grains of quartz, unlike the sugary stick sold at resorts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "rock"
@@ -690,7 +778,35 @@
     "text": "There should be just enough to go round",
     "enumeration": "8"
    },
-   "solution": "DIAMETER"
+   "solution": "DIAMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There should be just enough to go round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There should be just enough to go round",
+       "at": 0,
+       "note": "think of 'round' as a circular shape, and of the length that reaches exactly from one side of it to the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host hopes the food will stretch to give everybody a share.",
+     "walkthrough": "'Enough to go round' suggests sharing out portions; here 'round' is geometrical, and the question is what length fits a circle.",
+     "definitionFit": "This straight line through the centre is just long enough to span a circle, and it fixes the circle's size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 19,
@@ -706,9 +822,9 @@
    },
    "solution": "CLEMATIS",
    "annotationWithheld": {
-    "why": "'Calm site for' for CLEMATIS: CALM SITE rearranges to the answer but no anagram indicator or definition survives; the clue looks cut short; no scan",
+    "why": "Held as 'Calm site for': the letters of 'Calm site' rearrange to the answer, but the clue breaks off after 'for', so the words that define it are missing, and there is no scan or reprint to give them",
     "clue": "Calm site for",
-    "recheck": "the page scan is now shown"
+    "answer": "CLEMATIS"
    }
   },
   {
@@ -754,7 +870,6 @@
      "definitionFit": "A fairground stall where you throw at a target is a game played for amusement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bird"
     }
@@ -791,7 +906,6 @@
      "definitionFit": "One sense is the Nobel-winning novelist Anatole; the other is the European country across the Channel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Literary"
     }
@@ -810,9 +924,40 @@
     "enumeration": "7"
    },
    "solution": "EASTERN",
-   "annotationWithheld": {
-    "why": "'Little more than 22' for EASTERN: the answer is 22-down ASTERN with an E added, but no clue word defines the answer; as held the clue is wordplay with no definition and no device covers it",
-    "clue": "Little more than 22"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 7,
+       "note": "more than means exceeding, so an extra piece is joined on to what is there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little",
+       "at": 0,
+       "gives": "E",
+       "note": "little asks for only a small addition, a single letter; the crossing letters settle which one"
+      },
+      {
+       "words": "22",
+       "at": 17,
+       "gives": "ASTERN",
+       "note": "the number sends you to the solution of 22 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quantity comes to slightly over twenty-two.",
+     "walkthrough": "The number is another clue's place in the grid, not a quantity. No word here defines the answer, a freedom that Times setters of the 1930s allowed themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "22"
+    }
    }
   },
   {
@@ -827,7 +972,40 @@
     "text": "Where the dicky is, as a bird would say",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the dicky is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 20
+      },
+      {
+       "words": "a bird would say",
+       "at": 23,
+       "gives": "TERN",
+       "note": "a tern is a seabird; 'say' offers it as one example of a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird explains, in its own words, where another little bird has got to.",
+     "walkthrough": "'Dicky' beside 'bird' suggests the nursery dicky bird. It is the dicky seat, an old British name for the folding outside seat at the back of a car.",
+     "definitionFit": "The dicky seat of an old car is at the rear, behind the main body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dicky"
+    }
+   }
   },
   {
    "number": 23,
@@ -860,7 +1038,6 @@
      "definitionFit": "A haul of fish is what an angler lands; a round sung by several voices is also so called."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bag"
     }
@@ -880,9 +1057,9 @@
    },
    "solution": "TRUCK",
    "annotationWithheld": {
-    "why": "'Dealings of trans' for TRUCK: 'Dealings' gives truck (barter) but 'of trans' is cut short (perhaps 'or transport'); no scan",
+    "why": "Held as 'Dealings of trans': 'Dealings' gives the barter sense of the answer, but the clue breaks off in the middle of a word (perhaps 'transport'), and there is no scan or reprint to give the rest",
     "clue": "Dealings of trans",
-    "recheck": "the page scan is now shown"
+    "answer": "TRUCK"
    }
   },
   {
@@ -899,9 +1076,9 @@
    },
    "solution": "MOSSROSES",
    "annotationWithheld": {
-    "why": "'Flowers unlike wooden one' for MOSSROSES: 'wooden one' belongs to 10-across and no reading of the rest gives the answer; garbled, no scan",
+    "why": "Held as 'Flowers unlike wooden one': the stray words 'wooden one' (from 10-across) stand where the clue's own ending should be (perhaps a rolling stone, which gathers no moss), and there is no scan or reprint to show the printed text",
     "clue": "Flowers unlike wooden one",
-    "recheck": "the page scan is now shown"
+    "answer": "MOSSROSES"
    }
   },
   {
@@ -948,7 +1125,6 @@
      "definitionFit": "The roach is a freshwater fish of the carp family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "beetle"
     }
@@ -968,9 +1144,9 @@
    },
    "solution": "SOUBRETTE",
    "annotationWithheld": {
-    "why": "'Brute's toe (anag anno.)' for SOUBRETTE: BRUTES TOE rearranges to the answer but 'anno.' is garbled and no definition survives; no scan",
+    "why": "Held as 'Brute's toe (anag anno.)': the letters of 'Brute's toe' rearrange to the answer, but the stray word 'anno.' has no job, dropping it changes over 3 letters, and there is no scan or reprint to show the printed text",
     "clue": "Brute's toe (anag anno.)",
-    "recheck": "the page scan is now shown"
+    "answer": "SOUBRETTE"
    }
   },
   {
@@ -987,9 +1163,9 @@
    },
    "solution": "ALONE",
    "annotationWithheld": {
-    "why": "'You would look flier singular thus' for ALONE: 'flier' belongs to 12-across and the rest gives no parse; garbled, no scan",
+    "why": "Held as 'You would look flier singular thus': the stray word 'flier' (from 12-across) sits inside the clue, dropping it changes over 3 letters, and there is no scan or reprint to show the printed text",
     "clue": "You would look flier singular thus",
-    "recheck": "the page scan is now shown"
+    "answer": "ALONE"
    }
   },
   {
@@ -1027,7 +1203,6 @@
      "definitionFit": "A wooden frame for oxen is a standard image of a burden or servitude."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "white's"
@@ -1077,7 +1252,6 @@
      "definitionFit": "Haricot is the French word for the kidney bean, whose green pods are a common vegetable."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
