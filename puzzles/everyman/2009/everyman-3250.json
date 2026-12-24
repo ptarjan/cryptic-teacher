@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,7 +63,6 @@
      "definitionFit": "The semicolon is a punctuation symbol, a dot over a comma, separating clauses."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Cosmo"
     }
@@ -130,7 +130,6 @@
      "definitionFit": "Salad Days is a long-running 1954 British stage musical by Julian Slade."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "western"
     }
@@ -190,7 +189,6 @@
      "definitionFit": "A macaw is a large brightly coloured tropical American parrot."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "mimic"
     }
@@ -265,7 +263,6 @@
      "definitionFit": "The phrase is an aside introducing an afterthought, an idiom equivalent to incidentally."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "knockout"
     }
@@ -336,7 +333,6 @@
      "definitionFit": "To light upon something is to discover or notice it by chance, an idiom for spotting it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "comic"
     }
@@ -384,7 +380,6 @@
      "definitionFit": "In British slang a nonce is a paedophile or other sex offender, the lowest rank in prison."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "prison"
     }
@@ -446,7 +441,6 @@
      "definitionFit": "To calve is for a cow, whale or elephant to produce young, a specific sense of giving birth."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "litter"
     }
@@ -506,7 +500,6 @@
      "definitionFit": "The idiom means regardless of the weather or conditions, i.e. in any event whatsoever."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "rhinoceros"
@@ -566,7 +559,6 @@
      "definitionFit": "Le Touquet-Paris-Plage is a fashionable French holiday town, so a resort."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "beans"
     }
@@ -617,7 +609,6 @@
      "definitionFit": "Eased means lessened or abated, a synonym for died down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "opener"
     }
@@ -694,7 +685,6 @@
      "definitionFit": "A locum is a stand-in doctor or vet, providing relief cover for a colleague."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Relief"
     }
@@ -735,7 +725,6 @@
      "definitionFit": "Gunsmiths make and sell firearms (irons, in slang) and ammunition such as musket balls."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "irons"
@@ -788,7 +777,6 @@
      "definitionFit": "The idiom means completely or perfectly, as in 'that suits me' this way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Trafford"
@@ -834,7 +822,6 @@
      "definitionFit": "An ascot is a broad cravat-style neck scarf, named after the racecourse."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Caledonian"
     }
@@ -890,7 +877,6 @@
      "definitionFit": "Leslie Charteris was the thriller novelist who created Simon Templar, the Saint."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "house"
     }
@@ -946,7 +932,6 @@
      "definitionFit": "A platitude is a banal, overused saying, a commonplace remark."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "rein"
     }
@@ -979,52 +964,61 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
      "indicators": [
       {
        "text": "brought round",
-       "note": "the girl is brought round from the end to the front of the other pieces"
+       "at": 35,
+       "note": "something brought round others surrounds them, so one piece encloses the rest"
       }
      ],
      "parts": [
       {
        "words": "girl",
+       "at": 30,
        "gives": "APRIL",
-       "note": "a girl's name"
+       "note": "April is a girl's name"
       },
       {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "most of",
-         "note": "most but not all means the final letter is dropped"
-        }
-       ],
+       "op": "charade",
        "parts": [
         {
-         "words": "food",
-         "note": "taken as written before docking"
+         "words": "left",
+         "at": 12,
+         "gives": "L"
         },
         {
-         "gives": "D"
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "most of",
+           "at": 17,
+           "note": "having most of something means not quite all of it, so the final letter is lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "food",
+           "at": 25,
+           "note": "the word is used as printed, before it is cut short"
+          },
+          {
+           "gives": "D"
+          }
+         ]
         }
        ]
-      },
-      {
-       "words": "left",
-       "gives": "L",
-       "note": "standard abbreviation for left"
       }
      ]
     },
     "explanation": {
-     "surface": "A prankster's target is left with most of the food a girl brought along.",
-     "definitionFit": "An April fool is someone tricked by a prank on the first of April."
+     "surface": "Someone taken in by a prank abandoned nearly all the meal a girl had delivered.",
+     "walkthrough": "'Left' looks like a verb, as if the victim abandoned the meal, but it is only a direction. 'Brought round' suggests a delivery, yet here it means wrapped about.",
+     "definitionFit": "Someone tricked by a prank on the first of April is given this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "girl"
+     "misdirectedWord": "left"
     }
    }
   },
@@ -1091,7 +1085,6 @@
      "definitionFit": "En passant is French for in passing, used in English for an incidental remark."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Peasants"
     }
@@ -1138,7 +1131,6 @@
      "definitionFit": "A stationer is a retailer of paper, pens and office supplies."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "burst"
     }
@@ -1197,7 +1189,6 @@
      "definitionFit": "Beer on tap flows from the keg on demand, so the idiom means readily accessible."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "described"
     }
@@ -1277,7 +1268,6 @@
      "definitionFit": "The phrase is a tired saying that all kinds of people exist, a stock cliché."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "trots"
     }
@@ -1328,7 +1318,6 @@
      "definitionFit": "To impel is to drive or urge onward, a synonym for propelling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "member"
     }
@@ -1401,7 +1390,6 @@
      "definitionFit": "Salop is the traditional abbreviation and former official name of Shropshire, an English county."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "lad"
     }
@@ -1468,7 +1456,6 @@
      "definitionFit": "A rondo is a musical form whose main theme returns repeatedly, much like a rotating schedule."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "party"
     }
@@ -1505,7 +1492,6 @@
      "definitionFit": "A portfolio is both a document carrying case and the collection of assets an investor holds."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "case"
@@ -1559,7 +1545,6 @@
      "definitionFit": "Ionia was the ancient Greek-settled coastal region of western Anatolia."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "invading"
     }
@@ -1608,7 +1593,6 @@
      "definitionFit": "Franz Liszt was the 19th-century Hungarian piano virtuoso and composer."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "record"
@@ -1687,7 +1671,6 @@
      "definitionFit": "A train that has pulled out has departed from the platform."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Burundi"
     }
