@@ -32,13 +32,18 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "36 entries, 90 crossings, 0 conflicts, 31-across left blank (its definition is mid-clue)",
-  "partial": [
-   "31-across"
-  ]
+  "check": "36 entries, 90 crossings, 0 conflicts",
+  "looked": {
+   "24-across": {
+    "answer": "LICK",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -2057,10 +2062,52 @@
     "text": "Fellow working on grammar has the same recurring beat",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Fellow working on grammar has the same recurring beat",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "DONAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow working on grammar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the same",
+       "at": 30,
+       "gives": "DO",
+       "note": "do is the written abbreviation of ditto, meaning the same as before"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recurring",
+         "at": 39,
+         "note": "recurring is taken as running back again, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beat",
+         "at": 49,
+         "gives": "TAN",
+         "note": "to tan someone, or tan their hide, is to thrash them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic toiling over a grammar book keeps hearing one rhythm again and again.",
+     "walkthrough": "'Fellow' tempts you to start with a don, and 'at' could be 'working on', but that would leave the second half of the clue idle. The same recurring beat is no rhythm: it is a thrashing.",
+     "definitionFit": "Aelius Donatus was a Roman scholar whose Latin textbook was so standard that the English short form of his name came to mean any primer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
    }
   },
   {
