@@ -40,6 +40,7 @@ from fix_shape_indicators import (
     r_role_swap, r_role_move, r_ind_trade, r_shared_indicator, r_unindicated_move, r_unindicated_spare,
     r_hidden_link, r_hidden_possessive, r_swapped_pair, r_misplaced_indicator, r_shared_charade,
     r_split_shared_indicator, r_double_indicator, r_ana_double_indicator, r_link_indicator, r_link_hidden_pad, r_shared_paired_ends,
+    r_compound_in,
 )
 from fix_shape_container import (
     r_container_inside, r_nested_container, r_container_cut, r_extremes_outer, r_extremes_pair, r_pool_gap,
@@ -176,7 +177,8 @@ def _first(*fns):
 
 
 def _unindicated_bare(n, p, c):
-    return _first(r_unindicated_move, r_unindicated_spare, r_hidden_link, r_container_gap, r_hidden_possessive)(n, p, c) \
+    return _first(r_compound_in, r_unindicated_move, r_unindicated_spare, r_hidden_link, r_container_gap,
+                  r_hidden_possessive)(n, p, c) \
         or r_unindicated_move(n, p, c, V.unindicated_ops) or r_unindicated_spare(n, p, c, V.unindicated_ops)
 
 

@@ -129,7 +129,7 @@ from fix_shape_indicators import (
     _unindicated_fits, _owner_any, _op_spans, _unindicated_swap, r_unindicated_move, _claimed,
     r_unindicated_spare, HIDDEN_LINKS, r_hidden_link, r_hidden_possessive, r_swapped_pair, _misplaced_keys,
     _lex_types, _fits_charade, r_misplaced_indicator, _fold_link_word, r_shared_charade,
-    r_split_shared_indicator,
+    r_split_shared_indicator, r_compound_in,
 )
 from fix_shape_container import (
     _literal_pool, _inside_reading, r_container_inside, _holder_nest, r_nested_container, BOTH_ENDS,

@@ -504,6 +504,36 @@ def r_unindicated_spare(node, parent, ctx, count=None):
     return None
 
 
+def r_compound_in(node, parent, ctx):
+    """noIndicator: a bare container one of whose pieces is quoted as one clue word that is "in" beside the letters
+    it gives ("[indeed]DEED", "[herein]HERE"): the word says both, so the leaf keeps "deed" and the container gets
+    ins<in>. Only where the letters left are exactly what the leaf gives, and one leaf of the container reads so."""
+    if parent is not None:
+        return None
+    done = False
+    for op, _ in walk(node):
+        if op.get("op") != "container" or op.get("indicators") or op.get("unchecked"):
+            continue
+        found = []
+        for x, _ in walk(op):
+            word, gives = x.get("words"), W.letters(x.get("gives") or "")
+            if not (leaf(x) and word and gives and isinstance(x.get("at"), int) and word.isalpha()):
+                continue
+            upper = word.upper()
+            if upper == "IN" + gives:
+                found.append((x, word[2:], x["at"] + 2, word[:2], x["at"]))
+            elif upper == gives + "IN":
+                found.append((x, word[:-2], x["at"], word[-2:], x["at"] + len(word) - 2))
+        if len(found) != 1:
+            continue
+        x, rest, rest_at, said, said_at = found[0]
+        x["words"], x["at"] = rest, rest_at
+        op["indicators"] = [{"text": said, "at": said_at,
+                             "note": f"'{said}{rest}' splits as '{said} {rest}': something goes inside"}]
+        done = True
+    return node if done else None
+
+
 #: Words that say "the letters sit inside what follows" and nothing else: the one an unindicated
 #: hidden word borrows when it stands right before the hidden leaf ("wheels in delivery truck").
 HIDDEN_LINKS = ("in", "within", "from", "of", "by", "inside", "among", "amongst", "amid", "found in",

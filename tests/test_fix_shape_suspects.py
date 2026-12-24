@@ -935,5 +935,26 @@ rudge = {"op": "container", "indicators": [{"text": "Lacking", "at": 0, "note": 
 msgs = V.shape_warnings("1A", {"wordplay": rudge, "definitions": []}, "Lacking gravity this Dickensian would be uncouth", "RUDGE")
 check("a cut word on ins is told the clue runs backwards", any("runs backwards" in m for m in msgs))
 
+# noIndicator: one clue word says both "in" and the piece beside it (canberra-870706, metro-10146)
+def compound(word, gives, at, op=None):
+    return {"op": "container", "parts": [{"words": word, "gives": gives, "at": at},
+                                         {"words": "it", "gives": "IT", "at": 0}], **(op or {})}
+
+for word, gives, answer, rest, said, rest_at, said_at in (("indeed", "DEED", "DEITED", "deed", "in", 12, 10),
+                                                          ("herein", "HERE", "HEITRE", "here", "in", 10, 14)):
+    new, used = F.repair_tree(compound(word, gives, 10), f"it is put {word}", answer, UBS)
+    op = new["indicators"][0] if new.get("indicators") else {}
+    check(f"{word}: the leaf keeps '{rest}' and the container gets ins<in>", used == ["unindicatedBare"]
+          and (new["parts"][0]["words"], new["parts"][0]["at"]) == (rest, rest_at)
+          and (op.get("text"), op.get("at")) == (said, said_at))
+for why, t in (("the word's other letters are not what the leaf gives", compound("indeed", "DEE", 10)),
+               ("the container already has its indicator", compound("indeed", "DEED", 10, {"indicators": [{"text": "holds"}]})),
+               ("an unchecked container", compound("indeed", "DEED", 10, {"unchecked": True})),
+               ("two leaves read so", {"op": "container", "parts": [{"words": "indeed", "gives": "DEED", "at": 0},
+                                                                    {"words": "inward", "gives": "WARD", "at": 7}]}),
+               ("a charade, not a container", compound("indeed", "DEED", 10, {"op": "charade"}))):
+    was = copy.deepcopy(t)
+    check(f"left alone: {why}", F.r_compound_in(t, None, None) is None and t == was)
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)
