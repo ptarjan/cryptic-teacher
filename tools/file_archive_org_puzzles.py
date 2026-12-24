@@ -27408,8 +27408,8 @@ def listed_answers(sol, entries):
     enums = trove_solution_ocr.light_enums(entries)
 
     def is_word(light, w):
-        number, direction = light.split("-")
-        return worded(w, enums.get((int(number), direction)))
+        number, way = light.split("-")
+        return worded(w, enums.get((int(number), way)))
 
     answers = listed_solution.agreed([listed_solution.fitting(list_runs(t), lengths) for t in texts], is_word)
     answers = listed_solution.checked(answers, entries, is_word)
