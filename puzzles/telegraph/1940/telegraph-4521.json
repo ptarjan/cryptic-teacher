@@ -15,8 +15,146 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "40 entries, 82 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "STUFFED",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "BLUSH",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CUTOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "AUDIT",
+    "sure": 96,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "MONTREAL",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "UPTODATE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "HEIFER",
+    "sure": 99,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "HOUSETOP",
+    "sure": 95,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "AEGIS",
+    "sure": 95,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SCRAPE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "GELATINE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SETS",
+    "sure": 95,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SWERVE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TUNDRA",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SAWDUST",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "TUTTI",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "TIRED",
+    "sure": 85,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SOPHIST",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "OBSERVE",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "HEIRESS",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "BEER",
+    "sure": 94,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "OLDER",
+    "sure": 96,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "ENRAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "34-down": {
+    "answer": "GAGE",
+    "sure": 94,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "GODSPEED",
+    "sure": 97,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "DETECTOR",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +167,57 @@
    "clue": {
     "text": "Fish from the end of 10 down",
     "enumeration": "4"
+   },
+   "solution": "TOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from means made out of, so the letters it introduces are raw material for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 10,
+         "note": "the end of something is its closing part, so only the final letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "10 down",
+         "at": 21,
+         "gives": "HOUSETOP",
+         "note": "the answer to that clue supplies the letters"
+        },
+        {
+         "gives": "HOUS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is angling from the far end of a place named elsewhere.",
+     "walkthrough": "Half of the other answer is needed, its final four letters, and the signal to rearrange them is no more than 'from'.",
+     "definitionFit": "It is a small shark found in European waters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {
@@ -42,6 +231,35 @@
    "clue": {
     "text": "This kind of animal is harmless possibly just in case",
     "enumeration": "7"
+   },
+   "solution": "STUFFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This kind of animal is harmless possibly just in case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This kind of animal is harmless possibly just in case",
+       "at": 0,
+       "note": "take the last words literally: the creature is inside a case, the glass sort found in a museum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature is probably safe, but one should take precautions.",
+     "walkthrough": "'Just in case' looks like a phrase about being careful. The animal is really in a glass display case, and has been past biting for some time.",
+     "definitionFit": "A creature preserved by a taxidermist is dead, so it can do no harm, and is often shown in a glass case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -55,6 +273,53 @@
    "clue": {
     "text": "When she's about fifty she has no rival",
     "enumeration": "7"
+   },
+   "solution": "PEERESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "When",
+       "at": 0,
+       "note": "when sets a condition: the longer word is what you would have if the condition were met"
+      },
+      {
+       "text": "'s about",
+       "at": 8,
+       "note": "being about something is standing round it, so the inner piece must come out to leave what stands round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she has no rival",
+       "at": 23,
+       "gives": "PEERLESS",
+       "note": "peerless means without equal"
+      },
+      {
+       "words": "fifty",
+       "at": 17,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman approaching her fiftieth birthday is at the height of her powers.",
+     "walkthrough": "The clue says what the answer would become with a Roman numeral inside it, so work back from the longer word. 'About' is not 'roughly' here.",
+     "definitionFit": "The clue defines her only as a female; this one is a noblewoman, such as a duchess or countess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -68,6 +333,57 @@
    "clue": {
     "text": "Game to have one vehicle back and another forward at",
     "enumeration": "8"
+   },
+   "solution": "BACCARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means facing the other way, so what it goes with is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one vehicle",
+         "at": 13,
+         "gives": "CAB",
+         "note": "a cab is a taxi"
+        }
+       ]
+      },
+      {
+       "words": "another forward",
+       "at": 34,
+       "gives": "CAR",
+       "note": "a car is a second vehicle, and this one is read in the normal direction"
+      },
+      {
+       "words": "at",
+       "at": 50
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motoring game needs one vehicle reversing while a second drives ahead.",
+     "walkthrough": "The surface suggests parking manoeuvres, but 'back' and 'forward' are instructions about which way to read each vehicle.",
+     "definitionFit": "It is a card game played for money in casinos."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -81,6 +397,35 @@
    "clue": {
     "text": "This puts the best of faces beyond the pale",
     "enumeration": "5"
+   },
+   "solution": "BLUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This puts the best of faces beyond the pale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This puts the best of faces beyond the pale",
+       "at": 0,
+       "note": "take 'pale' as a complexion: something carries even a fine face past that state by adding colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes even the most respectable people socially unacceptable.",
+     "walkthrough": "'Beyond the pale' is an idiom for unacceptable behaviour. Here 'pale' is simply a lack of colour in the cheeks.",
+     "definitionFit": "A rush of colour to the cheeks means a face is no longer pale."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pale"
+    }
    }
   },
   {
@@ -100,6 +445,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What dressmaker has to do",
+      "at": 0,
+      "meaning": "to shape pieces of cloth with scissors, following a pattern"
+     },
+     {
+      "text": "eliminate",
+      "at": 29,
+      "meaning": "to remove something or stop doing it, as with sugar from a diet"
+     }
+    ],
+    "explanation": {
+     "surface": "A person who sews is under orders to get rid of something.",
+     "walkthrough": "The 'is' is an equals sign between two meanings, not part of an order to the dressmaker.",
+     "definitionFit": "Scissors remove the shapes of a dress from the cloth, and a person giving something up removes it from their life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eliminate"
+    }
    }
   },
   {
@@ -113,6 +482,35 @@
    "clue": {
     "text": "People doing this have to look after their figures",
     "enumeration": "5"
+   },
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People doing this have to look after their figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People doing this have to look after their figures",
+       "at": 0,
+       "note": "take the figures as numbers in account books, not as body shapes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slimmers must watch their waistlines.",
+     "walkthrough": "The clue seems to be about dieting or keeping fit, but the figures are in a company's accounts.",
+     "definitionFit": "Checking a company's accounts means taking great care over the numbers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
    }
   },
   {
@@ -126,6 +524,40 @@
    "clue": {
     "text": "No cat comes from this London district",
     "enumeration": "5"
+   },
+   "solution": "ACTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this London district",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes from",
+       "at": 7,
+       "note": "comes from means is made out of, so the letters beside it are rebuilt as something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No cat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One part of London is curiously without native felines.",
+     "definitionFit": "It is a district in the west of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cat"
+    }
    }
   },
   {
@@ -139,6 +571,35 @@
    "clue": {
     "text": "Half of this Canadian town does actually exist!",
     "enumeration": "8"
+   },
+   "solution": "MONTREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half of this Canadian town does actually exist!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half of this Canadian town does actually exist!",
+       "at": 0,
+       "note": "read it as being about the name on the map: four of its eight letters make a word for something that truly exists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that part of a town in Canada is not imaginary.",
+     "walkthrough": "The town is all there on the map; it is the second half of its name that says it exists. The first half gets no separate clue.",
+     "definitionFit": "It is the largest city of Quebec, and its name ends in a word meaning genuine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Half"
+    }
    }
   },
   {
@@ -152,6 +613,31 @@
    "clue": {
     "text": "As modern as an Arab climbing a palm",
     "enumeration": "8"
+   },
+   "solution": "UPTODATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As modern",
+      "at": 0,
+      "meaning": "in line with the latest fashion or information"
+     },
+     {
+      "text": "as an Arab climbing a palm",
+      "at": 10,
+      "meaning": "a person going aloft for the fruit of a desert tree"
+     }
+    ],
+    "explanation": {
+     "surface": "A man scaling a desert tree is held up as the height of modernity.",
+     "walkthrough": "The palm is the kind that bears sweet brown fruit, so the climber's destination can be described in three words that also mean modern.",
+     "definitionFit": "Something current is this; so, by a pun on the fruit tree, is someone climbing a palm to its fruit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "palm"
+    }
    }
   },
   {
@@ -165,6 +651,34 @@
    "clue": {
     "text": "If central, it's an animal",
     "enumeration": "6"
+   },
+   "solution": "HEIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If central, it's an animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If central, it's an animal",
+       "at": 0,
+       "note": "take the first word as a word on the page rather than a condition: it stands at the very middle of the animal's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in a central position would turn out to be a beast.",
+     "walkthrough": "'If' looks like a condition. It is really the pair of letters at the centre of the answer; the letters on either side are not clued separately.",
+     "definitionFit": "It is a young cow that has not yet had a calf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "If"
+    }
    }
   },
   {
@@ -178,6 +692,33 @@
    "clue": {
     "text": "Not the place to impart secrets",
     "enumeration": "8"
+   },
+   "solution": "HOUSETOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the place to impart secrets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the place to impart secrets",
+       "at": 0,
+       "note": "think of the old saying about shouting news from high up, where the whole street can hear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned against sharing confidences in a certain spot.",
+     "walkthrough": "The clue leans on the saying, from the Bible, about proclaiming a thing from the roofs: that is how to make it public.",
+     "definitionFit": "News proclaimed from a roof reaches everybody, so it is a poor place for a confidence."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -189,8 +730,41 @@
    },
    "length": 10,
    "clue": {
-    "text": "Taxing us he becomes very ti rin",
+    "text": "Taxing us he becomes very tiring",
     "enumeration": "10"
+   },
+   "solution": "EXHAUSTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very tiring",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 13,
+       "note": "becomes means turns into, so the letters it follows change into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Taxing us he",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He grows weary from making demands on us.",
+     "definitionFit": "Something that uses up all your strength leaves you worn out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Taxing"
+    }
    }
   },
   {
@@ -204,6 +778,34 @@
    "clue": {
     "text": "Classical protection is finished",
     "enumeration": "5"
+   },
+   "solution": "AEGIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical protection is finished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Classical protection is finished",
+       "at": 0,
+       "note": "the protection is the shield of Zeus and Athena, and its name finishes with the clue's own word 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient monuments are no longer being looked after.",
+     "walkthrough": "'Is finished' looks like 'is over', but it seems to say how the word ends. The first three letters are not clued separately.",
+     "definitionFit": "In Greek myth it was the shield carried by Zeus and Athena, and it now means protection in general."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
    }
   },
   {
@@ -217,6 +819,31 @@
    "clue": {
     "text": "Rabbits make it, but the black sheep gets into it",
     "enumeration": "6"
+   },
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rabbits make it",
+      "at": 0,
+      "meaning": "a shallow hollow left in the ground by an animal digging"
+     },
+     {
+      "text": "but the black sheep gets into it",
+      "at": 17,
+      "meaning": "an awkward situation, of the kind the bad member of a family is always landing in"
+     }
+    ],
+    "explanation": {
+     "surface": "A disreputable sheep keeps climbing into a hole dug by rabbits.",
+     "walkthrough": "The 'black sheep' is not an animal but the disgrace of the family, and what that person gets into is trouble.",
+     "definitionFit": "Rabbits dig shallow hollows in the earth, and a troublemaker lands in an awkward predicament."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheep"
+    }
    }
   },
   {
@@ -230,6 +857,36 @@
    "clue": {
     "text": "Injure a claim to be two",
     "enumeration": "6"
+   },
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Injure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PAIR",
+     "parts": [
+      {
+       "words": "a claim to be two",
+       "at": 7,
+       "note": "what a person might say on announcing that they were a couple all by themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone damages an assertion about being two years old.",
+     "walkthrough": "'Two' looks like an age; it is a number of people, and the claim is made in the first person.",
+     "definitionFit": "To damage something, such as health or eyesight, is to make it work less well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "two"
+    }
    }
   },
   {
@@ -241,8 +898,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "A tongue is in-eluded in this jelly",
+    "text": "A tongue is included in this jelly",
     "enumeration": "8"
+   },
+   "solution": "GELATINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tongue is included in this jelly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tongue is included in this jelly",
+       "at": 0,
+       "note": "take the tongue as a language: the name of an ancient one is found inside the name of the jelly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold meat dish has a piece of tongue set in it.",
+     "walkthrough": "Tongue in jelly is a real cold dish, but this tongue is the language of ancient Rome. The letters on either side are not clued separately.",
+     "definitionFit": "It is the setting agent, made from animal bones and skin, that forms a jelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tongue"
+    }
    }
   },
   {
@@ -256,6 +942,35 @@
    "clue": {
     "text": "Game collections?",
     "enumeration": "4"
+   },
+   "solution": "SETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game collections?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Game collections?",
+       "at": 0,
+       "note": "think of tennis, where games are gathered into larger groups on the way to winning a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like cupboards full of board games, or a hoard of shot pheasants.",
+     "walkthrough": "'Game' could be birds or a pastime; here it is the unit of scoring in tennis, and six or more of them are collected at a time.",
+     "definitionFit": "In tennis, a player who wins enough games takes one of these, so each is a collection of games."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Game"
+    }
    }
   },
   {
@@ -269,6 +984,34 @@
    "clue": {
     "text": "A deviation from the straight path",
     "enumeration": "6"
+   },
+   "solution": "SWERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A deviation from the straight path",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A deviation from the straight path",
+       "at": 0,
+       "note": "a plain description of a sudden turn to one side, such as a driver makes to avoid something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has strayed from an honest way of life.",
+     "walkthrough": "The surface hints at moral lapses, but the straight path is an actual line of travel.",
+     "definitionFit": "A driver who turns suddenly aside to avoid an obstacle leaves the straight line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "straight"
+    }
    }
   },
   {
@@ -282,6 +1025,35 @@
    "clue": {
     "text": "One of the wonders of Russia, even the Russians themselves can't get over it in summer",
     "enumeration": "6"
+   },
+   "solution": "TUNDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the wonders of Russia, even the Russians themselves can't get over it in summer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the wonders of Russia, even the Russians themselves can't get over it in summer",
+       "at": 0,
+       "note": "take 'get over' as travel across: think of northern ground that is frozen in winter and a bog when it thaws"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian marvel is so amazing that even the locals never stop being astonished.",
+     "walkthrough": "'Can't get over it' seems to mean 'are amazed by it'. It means they cannot cross it, because the thaw turns the ground to marsh.",
+     "definitionFit": "The treeless Arctic plain of northern Russia thaws into swamp in summer and is then hard to cross."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -295,6 +1067,54 @@
    "clue": {
     "text": "Mixed part of 37 across provides the rest",
     "enumeration": "3"
+   },
+   "solution": "ETC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rest",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed",
+       "at": 0,
+       "note": "mixed means jumbled together, so the letters it governs change their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 6,
+         "note": "part of means only a portion is wanted, so a run is taken from inside something longer"
+        }
+       ],
+       "parts": [
+        {
+         "words": "37 across",
+         "at": 14,
+         "gives": "DETECTOR",
+         "note": "the answer to that clue supplies the text"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A portion of another entry, stirred up, supplies what is missing.",
+     "walkthrough": "The clue sends you to another light, so this one has to wait until that is solved.",
+     "definitionFit": "The Latin abbreviation at the end of a list stands for 'and the other things'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -308,6 +1128,35 @@
    "clue": {
     "text": "This is finer than shaving",
     "enumeration": "7"
+   },
+   "solution": "SAWDUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is finer than shaving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is finer than shaving",
+       "at": 0,
+       "note": "think of a carpenter's workshop, not a bathroom: a shaving is a curl of wood, and a different tool leaves something much finer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found a better pastime than using a razor.",
+     "walkthrough": "'Finer' seems to mean better and 'shaving' a morning chore; they mean smaller in grain and a sliver of wood.",
+     "definitionFit": "The powder left by cutting timber has smaller particles than the curls a plane makes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shaving"
+    }
    }
   },
   {
@@ -321,6 +1170,33 @@
    "clue": {
     "text": "Musical direction",
     "enumeration": "5"
+   },
+   "solution": "TUTTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical direction",
+       "at": 0,
+       "note": "a direction here is an instruction printed in a score, usually in Italian"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description. The word is Italian, and tells the whole orchestra or choir to perform together.",
+     "definitionFit": "It is an Italian instruction in a score, telling all the performers to play together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -334,6 +1210,43 @@
    "clue": {
     "text": "What to do to the sick reversal for your own sake",
     "enumeration": "5"
+   },
+   "solution": "REPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to do to the sick reversal for your own sake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversal",
+       "at": 23,
+       "note": "a reversal is a turning round, so what it goes with is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sick",
+       "at": 14,
+       "gives": "LEPER",
+       "note": "a leper is a person with leprosy, once shunned for fear of infection"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Harsh advice on keeping away from ill people to protect yourself.",
+     "walkthrough": "The whole clue also describes the answer: people once drove away sufferers from leprosy, wrongly fearing they would easily catch it.",
+     "definitionFit": "To drive someone away is the self-protective act that the clue recommends towards an infectious person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reversal"
+    }
    }
   },
   {
@@ -347,6 +1260,34 @@
    "clue": {
     "text": "11 across work makes one this",
     "enumeration": "5"
+   },
+   "solution": "TIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "11 across work makes one this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "11 across work makes one this",
+       "at": 0,
+       "note": "put the other entry's answer in front of 'work' and ask how such work leaves a person feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doing a certain sort of job has a predictable effect on a person.",
+     "walkthrough": "The number stands for an adjective, so nothing can be made of this until that light is solved.",
+     "definitionFit": "Work that uses up all your energy leaves you weary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -360,6 +1301,33 @@
    "clue": {
     "text": "His arguments are fallacious",
     "enumeration": "7"
+   },
+   "solution": "SOPHIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His arguments are fallacious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His arguments are fallacious",
+       "at": 0,
+       "note": "a straight description of a person who reasons cleverly but falsely, after a class of teachers in ancient Greece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man keeps losing debates because his logic is bad.",
+     "walkthrough": "The clue is a plain description. The Greek teachers of rhetoric were accused by Plato of preferring clever argument to truth.",
+     "definitionFit": "The word is used of anyone who reasons with clever but misleading logic."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -373,6 +1341,35 @@
    "clue": {
     "text": "The looker on can this, but he who waits may have to last part",
     "enumeration": "7"
+   },
+   "solution": "OBSERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The looker on can this, but he who waits may have to last part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The looker on can this, but he who waits may have to last part",
+       "at": 0,
+       "note": "a spectator does the whole word; a waiter in a restaurant does only what its last five letters say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bystander has an easy time, while a patient man must hold out to the end.",
+     "walkthrough": "'He who waits' is a waiter bringing food, and 'last part' means the final section of the answer. Its first two letters are not clued separately.",
+     "definitionFit": "An onlooker is there to watch what happens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "waits"
+    }
    }
   },
   {
@@ -386,6 +1383,35 @@
    "clue": {
     "text": "She'll gain pounds and pounds some day",
     "enumeration": "7"
+   },
+   "solution": "HEIRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She'll gain pounds and pounds some day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She'll gain pounds and pounds some day",
+       "at": 0,
+       "note": "take the pounds as British money, not weight, and ask what sort of woman can expect a fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is destined to grow very fat.",
+     "walkthrough": "The surface is about putting on weight, but these pounds are sterling and arrive when a rich relative dies.",
+     "definitionFit": "A woman due to inherit a fortune will receive a great deal of money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pounds"
+    }
    }
   },
   {
@@ -399,6 +1425,12 @@
    "clue": {
     "text": "The end of 4 across",
     "enumeration": "3"
+   },
+   "solution": "RAT",
+   "annotationWithheld": {
+    "why": "'The end of 4 across': the words only point to the last three letters of BACCARAT, and no word of the clue as held defines RAT",
+    "clue": "The end of 4 across",
+    "answer": "RAT"
    }
   },
   {
@@ -412,6 +1444,50 @@
    "clue": {
     "text": "Very eager to have a snug place in art",
     "enumeration": "6"
+   },
+   "solution": "ARDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very eager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 11,
+       "note": "to have something is to hold it, so one piece is held by another"
+      },
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "art",
+       "at": 35
+      },
+      {
+       "words": "a snug place",
+       "at": 19,
+       "gives": "DEN",
+       "note": "a den is a cosy private room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs for a comfortable position in the art world.",
+     "definitionFit": "A person burning with enthusiasm is passionately keen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -425,6 +1501,35 @@
    "clue": {
     "text": "A double-barrelled name is no evidence of capacity for this",
     "enumeration": "4"
+   },
+   "solution": "BEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A double-barrelled name is no evidence of capacity for this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A double-barrelled name is no evidence of capacity for this",
+       "at": 0,
+       "note": "take the barrels as wooden casks and the capacity as how much a person can drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having a grand hyphenated surname does not prove that a person is able.",
+     "walkthrough": "In Britain a double-barrelled name is a hyphenated surname, often thought upper-class. The pun is on the barrels in which a pub's drink is kept.",
+     "definitionFit": "It is an alcoholic drink stored in barrels, and a drinker is said to have a capacity for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "double-barrelled"
+    }
    }
   },
   {
@@ -438,6 +1543,39 @@
    "clue": {
     "text": "Very unsafe from prior cause",
     "enumeration": "10"
+   },
+   "solution": "PRECARIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very unsafe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 12,
+       "note": "from means made out of, so the letters that follow are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prior cause",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A danger has arisen because of something that happened earlier.",
+     "definitionFit": "Something likely to fall or collapse at any moment is dangerously insecure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
    }
   },
   {
@@ -451,6 +1589,42 @@
    "clue": {
     "text": "Turn a bird to this river",
     "enumeration": "5"
+   },
+   "solution": "RHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this river",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Turn",
+       "at": 0,
+       "note": "to turn something is to change it into something else, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 5,
+       "gives": "HERON",
+       "note": "a heron is a long-legged wading bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody steers a bird towards the water.",
+     "walkthrough": "The bird is not in the clue by name, so it has to be found before its letters can be rearranged. A wader suits a clue about a river.",
+     "definitionFit": "It flows from Switzerland through Lyon to the Mediterranean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -464,6 +1638,12 @@
    "clue": {
     "text": "Part of an Inca's text",
     "enumeration": "5"
+   },
+   "solution": "CASTE",
+   "annotationWithheld": {
+    "why": "'Part of an Inca's text': the answer CASTE is hidden in 'Inca's text' and 'Part of' signals that, but no word of the clue as held defines it",
+    "clue": "Part of an Inca's text",
+    "answer": "CASTE"
    }
   },
   {
@@ -477,6 +1657,34 @@
    "clue": {
     "text": "We shall all be this next Sunday",
     "enumeration": "5"
+   },
+   "solution": "OLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We shall all be this next Sunday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We shall all be this next Sunday",
+       "at": 0,
+       "note": "ask what is certain to be true of every person after a few more days have passed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone has the same plans for the coming weekend.",
+     "walkthrough": "It sounds as if something special happens on Sunday, but any future day would do: time passes for everybody.",
+     "definitionFit": "By next Sunday some days will have passed, so everyone's age will have increased."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -490,6 +1698,33 @@
    "clue": {
     "text": "Anger",
     "enumeration": "6"
+   },
+   "solution": "ENRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anger",
+       "at": 0,
+       "note": "a one-word clue with no trick: read it as a verb, to make someone furious"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Anger' looks like a noun, but the answer needs it as a verb.",
+     "definitionFit": "Both verbs mean to make someone furious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anger"
+    }
    }
   },
   {
@@ -503,6 +1738,35 @@
    "clue": {
     "text": "This is eaten when green",
     "enumeration": "4"
+   },
+   "solution": "GAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is eaten when green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is eaten when green",
+       "at": 0,
+       "note": "the colour is part of a fruit's name, not a sign that it is unripe: put 'green' in front of the answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody eats fruit before it is ripe.",
+     "walkthrough": "'Green' suggests unripe, but it is the first half of the name of a sweet greenish plum.",
+     "definitionFit": "With the colour in front, it names a kind of plum; the short form is also used for the fruit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -522,6 +1786,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GODSPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wish to the parting guest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wish to the parting guest",
+       "at": 0,
+       "note": "a plain description of an old farewell, said to someone setting out on a journey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host says something kind at the door as a visitor leaves.",
+     "walkthrough": "The clue echoes Pope's line in his Homer, 'Welcome the coming, speed the parting guest', which holds part of the answer.",
+     "definitionFit": "It is an old expression of good luck to a traveller, asking heaven to prosper the journey."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -535,6 +1826,53 @@
    "clue": {
     "text": "See in your mind's eye two plants, one mixed",
     "enumeration": "8"
+   },
+   "solution": "ENVISAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See in your mind's eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "one mixed",
+         "at": 35,
+         "note": "one mixed means that just one of the pair has its letters jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two plants",
+         "at": 23,
+         "gives": "VINE",
+         "note": "a vine is a climbing plant, the first of the pair"
+        }
+       ]
+      },
+      {
+       "words": "two plants",
+       "at": 23,
+       "gives": "SAGE",
+       "note": "sage is a herb, the second of the pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Picture a pair of plants, one of them a hybrid.",
+     "walkthrough": "'Mixed' suggests a flower border, but it applies to the spelling of only one of the plants.",
+     "definitionFit": "To picture something mentally is to see it without using your eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
@@ -548,6 +1886,35 @@
    "clue": {
     "text": "This spots things",
     "enumeration": "8"
+   },
+   "solution": "DETECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This spots things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This spots things",
+       "at": 0,
+       "note": "to spot is to notice here, so think of a device that finds what is there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is leaving marks all over the place.",
+     "walkthrough": "'Spots' suggests stains or splashes, but it is the verb meaning notices.",
+     "definitionFit": "A device such as one for metal or smoke notices the presence of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spots"
+    }
    }
   }
  ]
