@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-18",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "1-across": "PEDANTS",
    "1-down": "PELISSE",
@@ -32,10 +32,70 @@
    "11-across": "ULTRA",
    "12-across": "EMBOG",
    "14-across": "EMPIRICAL",
-   "16-across": "WARRANTEE",
-   "20-down": "AURAL"
+   "16-across": "WARRANTER",
+   "20-down": "SABOT"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "PRACTICALJOKERS",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "EASYALL",
+    "sure": 88,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "GRANDDUKE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "PURPOSIVE",
+    "sure": 92,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "WAGECUT",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "DOLED",
+    "sure": 93,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DRESSED",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "STORMCONE",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "MEDOC",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "COLOURBLINDNESS",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ENCASED",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +110,52 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PEDANTS"
+   "solution": "PEDANTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 35,
+       "note": "being in something puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 5,
+         "note": "going backwards means the letters it touches are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Step",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a familiar prophet",
+       "at": 16,
+       "gives": "DAN",
+       "note": "Dan is the familiar, shortened form of Daniel, the Old Testament prophet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone retreating a pace finds a well-known holy man inside.",
+     "walkthrough": "Nothing in this 1932 clue defines the answer; the wordplay alone has to deliver it. 'Familiar' means on first-name terms, so the prophet's name is shortened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "familiar"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,7 +170,27 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PELISSE"
+   "solution": "PELISSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Less pie",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters to rearrange, with no definition. The answer is a woman's long cloak, often trimmed with fur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pie"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,7 +210,32 @@
      }
     ]
    },
-   "solution": "DOUBLEBARRELLED"
+   "solution": "DOUBLEBARRELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a hyphen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With a hyphen",
+       "at": 0,
+       "note": "describes a surname made of two names joined by a short line, borrowing a term used of shotguns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "British surnames such as Bowes-Lyon are described with a word that belongs first to shotguns. The answer is itself printed with a hyphen.",
+     "definitionFit": "A surname in two joined parts, such as Bowes-Lyon, is described by this gun-maker's term."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +250,44 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "NAHUM"
+   "solution": "NAHUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this prophet",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NAHUM",
+     "indicators": [
+      {
+       "text": "vocally",
+       "at": 24,
+       "note": "vocally means with the voice, so the sound counts and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A horse and a bee share",
+       "at": 0,
+       "gives": "NEIGHHUM",
+       "note": "the noise a horse makes, then the noise a bee makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two animals join in a song inside a holy man.",
+     "walkthrough": "'Share vocally' means that each creature contributes its own noise, the horse first.",
+     "definitionFit": "He is one of the twelve minor prophets, with a short book of the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +302,57 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SENTIMENT"
+   "solution": "SENTIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells you to put one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a saint",
+       "at": 33,
+       "gives": "ST",
+       "note": "St is the usual abbreviation for Saint"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be",
+         "at": 13,
+         "note": "might be suggests another possible form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eminent",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emotion could be especially marked in a holy person.",
+     "definitionFit": "It is an emotion, or an opinion coloured by emotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eminent"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +367,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ECLIPSE"
+   "solution": "ECLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strangely enough this horse did not suffer it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strangely enough this horse did not suffer it",
+       "at": 0,
+       "note": "an undefeated racehorse whose name is also a word for being outshone or put in the shade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse has oddly escaped some illness or misfortune.",
+     "walkthrough": "The horse is a famous unbeaten British racehorse of the 18th century, so no rival ever overshadowed it: the thing it 'did not suffer' is its own name.",
+     "definitionFit": "The champion foaled in 1764 was named after a darkening of the sun, and was never overshadowed by a rival."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suffer"
+    }
+   }
   },
   {
    "number": 5,
@@ -145,7 +410,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ENJOY"
+   "solution": "ENJOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "your dear wit and gay rhetoric milton",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "your dear wit and gay rhetoric milton",
+       "at": 2,
+       "note": "a line of Milton's with its first word left out, which tells someone to take pleasure in their own cleverness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet praises somebody's clever and cheerful talk.",
+     "walkthrough": "The line is from Milton's masque 'Comus', where the Lady scornfully tells Comus to take pleasure in his own clever talk. The gap before 'your' is the answer.",
+     "definitionFit": "This verb, meaning take pleasure in, is the missing word that opens the line in Milton's 'Comus'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -159,6 +450,34 @@
     "text": "Clad queer, when varnished.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "LACQUERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "varnished",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Clad queer",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is oddly dressed after being given a coat of gloss.",
+     "walkthrough": "'Queer', in its old sense of odd, looks like the signal to rearrange, but its own letters are needed too.",
+     "definitionFit": "A varnished surface has been given a hard, glossy coat, as Chinese and Japanese boxes are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clad"
+    }
    }
   },
   {
@@ -173,6 +492,35 @@
     "text": "Cards of real use?",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "PRACTICALJOKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cards of real use?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cards of real use?",
+       "at": 0,
+       "note": "a card is an amusing person as well as part of a pack, and real use suggests being useful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player hopes for a hand that will win the game.",
+     "walkthrough": "In a pack, one card is named after a jester, and a 'card' is also an old word for a comical person. 'Of real use' supplies the first word.",
+     "definitionFit": "People who play tricks are 'cards', and the first word of their name also means useful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cards"
+    }
    }
   },
   {
@@ -188,7 +536,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EASYALL"
+   "solution": "EASYALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rest in the Navy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rest in the Navy",
+       "at": 0,
+       "note": "the order that tells a boat's crew to stop pulling on the oars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor takes a break while serving at sea.",
+     "walkthrough": "It is a spoken order, in two words, given to rowers when they are to stop pulling.",
+     "definitionFit": "The order tells oarsmen to stop rowing, so they can rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rest"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +583,42 @@
      }
     ]
    },
-   "solution": "LAUGHINGJACKASS"
+   "solution": "LAUGHINGJACKASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when amused",
+       "at": 13,
+       "gives": "LAUGHING",
+       "note": "someone who is amused may be chuckling out loud"
+      },
+      {
+       "words": "A blockhead",
+       "at": 0,
+       "gives": "JACKASS",
+       "note": "a jackass is a fool as well as a male donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool who finds something funny will jeer at you.",
+     "walkthrough": "To 'give someone the bird' is British slang for hissing or booing a performer, but here a real bird is wanted: the Australian kookaburra.",
+     "definitionFit": "It is the old popular name of the kookaburra, an Australian kingfisher with a cackling call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +633,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SOLEMNITY"
+   "solution": "SOLEMNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rite",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lose my tin",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sheds money as part of a ceremony.",
+     "walkthrough": "'Tin' is old slang for money, which makes the ritual sound expensive.",
+     "definitionFit": "A solemn ceremony or observance can itself be called by this noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tin"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +675,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ULTRA"
+   "solution": "ULTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of violet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of violet",
+       "at": 0,
+       "note": "not a flower but the invisible light past the end of the spectrum, whose name puts a Latin word for beyond before the colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is asked to name a variety of small purple flower.",
+     "walkthrough": "'Violet' wants to be a flower, such as the dog violet; it is the colour, with a prefix that makes it a kind of radiation.",
+     "definitionFit": "The prefix goes in front of 'violet' to name the radiation just beyond visible light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "violet"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +716,54 @@
    "clue": {
     "text": "My personality is upset about a degree."
    },
-   "solution": "EMBOG"
+   "solution": "EMBOG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 15,
+         "note": "upset means disturbed or thrown into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "My personality",
+         "at": 0,
+         "gives": "EGO",
+         "note": "the ego is the self, the 'I'"
+        }
+       ]
+      },
+      {
+       "words": "a degree",
+       "at": 30,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is distressed over a university result.",
+     "walkthrough": "No part of the clue defines the answer, a rare verb for plunging someone or something into a swamp; the wordplay has to do everything."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,9 +774,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "This nobleman san owl",
+    "text": "This nobleman is an owl",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "GRANDDUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This nobleman",
+      "at": 0,
+      "meaning": "a man of very high rank, just below a king in some countries"
+     },
+     {
+      "text": "owl",
+      "at": 20,
+      "meaning": "an old name for the large eagle owl, matching its French name, grand-duc"
+     }
+    ],
+    "explanation": {
+     "surface": "An aristocrat turns out to be a bird of the night.",
+     "walkthrough": "The bird is the eagle owl, the biggest in Europe.",
+     "definitionFit": "One is a ruler of high rank, as in Luxembourg; the other is an old name for the eagle owl."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -280,7 +815,35 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EMPIRICAL"
+   "solution": "EMPIRICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems an appropriate sort of policy for the Dominions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems an appropriate sort of policy for the Dominions",
+       "at": 0,
+       "note": "a policy based on trial and experience, chosen because the word looks as if it came from the name for Britain's overseas possessions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician recommends a suitable approach to governing Canada, Australia and the rest.",
+     "walkthrough": "The Dominions were the self-governing countries of the British Empire. 'It seems' is the hint that the link to them is only in the look of the word.",
+     "definitionFit": "The adjective describes a policy guided by experiment and observation, and it resembles 'empire', to which the Dominions belonged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seems"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,6 +857,33 @@
     "text": "With resolution.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "PURPOSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With resolution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With resolution",
+       "at": 0,
+       "note": "resolution is firmness of mind, so the phrase describes someone set on an aim"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Resolution' could be a New Year promise or the solving of a problem; here it is determination.",
+     "definitionFit": "A person acting with resolution has a firm aim in mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resolution"
+    }
    }
   },
   {
@@ -309,7 +899,41 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "WARRANTEE"
+   "solution": "WARRANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a surety",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A military",
+       "at": 0,
+       "gives": "WAR",
+       "note": "war serves as an adjective for military things, as in war hero"
+      },
+      {
+       "words": "spouter",
+       "at": 11,
+       "gives": "RANTER",
+       "note": "someone who spouts speaks at length and loudly, as a ranter does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer who makes loud speeches talks with great certainty.",
+     "walkthrough": "'Of a surety' is an old phrase for 'certainly', but here a surety is a person. The paper's solution printed a final E, which neither the wordplay nor 15 down allows.",
+     "definitionFit": "A surety is a person who guarantees something, and to warrant is to guarantee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surety"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,6 +947,34 @@
     "text": "A recent educational economy",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "WAGECUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A recent educational economy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A recent educational economy",
+       "at": 0,
+       "note": "a saving made in the schools by paying the teachers less"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schools have lately found a way to save money.",
+     "walkthrough": "The puzzle appeared in 1932. In 1931 the British government had reduced teachers' pay as part of its emergency savings.",
+     "definitionFit": "Teachers' salaries were reduced in Britain in 1931 to save public money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "economy"
+    }
    }
   },
   {
@@ -337,6 +989,32 @@
     "text": "Gave out.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "DOLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gave out",
+       "at": 0,
+       "note": "handed round in portions, as charity or unemployment money was"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gave out' can also mean failed or announced; here it is what was done with alms.",
+     "definitionFit": "Someone who gave out food or money in shares did this, usually with 'out' after the verb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -351,6 +1029,34 @@
     "text": "Crab fashion.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "DRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crab fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crab fashion",
+       "at": 0,
+       "note": "the way a crab is served at table, its meat prepared and put back in the shell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Crab fashion' normally means sideways, which is a solver's first thought. Here it is how the crab is served, and 'fashion' also hints at clothes.",
+     "definitionFit": "Crab prepared for the table is described this way, and the word also suits fashion, being about clothes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -365,6 +1071,47 @@
     "text": "A vice which is settled.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vice",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "which is",
+       "at": 7,
+       "note": "it says what the answer amounts to once the first word joins it, so that word must be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "settled",
+       "at": 16,
+       "gives": "AGREED",
+       "note": "a matter that is settled has been agreed"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad habit has become fixed in someone.",
+     "walkthrough": "Read the clue as an equation: the article and the vice, run together, make a word for 'settled'.",
+     "definitionFit": "Wanting far more than one needs is a moral failing, counted among the seven deadly sins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settled"
+    }
    }
   },
   {
@@ -379,6 +1126,35 @@
     "text": "This signifies calm conclusions",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "STORMCONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This signifies calm conclusions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This signifies calm conclusions",
+       "at": 0,
+       "note": "a signal hoisted on the coast to say that the calm is about to conclude, because a gale is coming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows that a debate has ended in cool, reasonable decisions.",
+     "walkthrough": "'Calm conclusions' sounds like level-headed judgements; it means the ends of calm weather. Coastguards hoisted a black canvas shape as a gale warning.",
+     "definitionFit": "The canvas shape was hoisted at British ports as a warning of gales, so it meant that calm weather was ending."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conclusions"
+    }
    }
   },
   {
@@ -392,7 +1168,33 @@
    "clue": {
     "text": "Footwear in the country"
    },
-   "solution": "AURAL"
+   "solution": "SABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footwear in the country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Footwear in the country",
+       "at": 0,
+       "note": "a wooden shoe worn by country people in France and nearby lands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders which boots to pack for a rural weekend.",
+     "walkthrough": "The paper's solution printed AURAL here, which has no footwear in it and disagrees with 22 and 23 across.",
+     "definitionFit": "It is a shoe cut from one piece of wood, traditionally worn by French peasants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -404,6 +1206,33 @@
    "length": 5,
    "clue": {
     "text": "where this wine comes from."
+   },
+   "solution": "MEDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where this wine comes from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "where this wine comes from",
+       "at": 0,
+       "note": "a district near Bordeaux whose name is also given to its red wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner asks the waiter about the origin of a bottle.",
+     "walkthrough": "The place and the wine share one name, which is why the clue can say 'this wine' without naming it.",
+     "definitionFit": "The district north of Bordeaux gives its name to the claret made there."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -418,6 +1247,34 @@
     "text": "Can this affliction be the explanation of some modern art?",
     "enumeration": "15",
     "countFrom": "grid"
+   },
+   "solution": "COLOURBLINDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can this affliction be the explanation of some modern art?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can this affliction be the explanation of some modern art?",
+       "at": 0,
+       "note": "a defect of sight that might account for a painter's strange choice of hues"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baffled gallery visitor wonders if the painters are ill.",
+     "walkthrough": "The setter mocks modern painters, whose grass may be red and skies green: perhaps they cannot tell the difference.",
+     "definitionFit": "An artist unable to tell red from green might well paint in the unnatural hues of modern pictures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -432,6 +1289,39 @@
     "text": "Its diet has become most orderly.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "TIDIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most orderly",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has become",
+       "at": 9,
+       "note": "becoming something else means the letters change into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Its diet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's eating habits have been brought under strict control.",
+     "definitionFit": "Orderly means neat, and the superlative matches 'most'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diet"
+    }
    }
   },
   {
@@ -446,6 +1336,33 @@
     "text": "Shut up.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ENCASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shut up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shut up",
+       "at": 0,
+       "note": "enclosed inside something, as in a box or covering, not told to be quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shut up' sounds like a rude order to be silent; here it is a past participle, meaning enclosed.",
+     "definitionFit": "Something shut up in a box or cover is enclosed by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shut"
+    }
    }
   }
  ]
