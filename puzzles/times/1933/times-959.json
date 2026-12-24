@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -641,10 +642,33 @@
     "text": "Seats on account."
    },
    "solution": "ASSET",
-   "annotationWithheld": {
-    "why": "'Seats on account.' as held: ASSET is an anagram of 'Seats', but no word signals an anagram; 'on account' has to be the definition, leaving none for it.",
-    "clue": "Seats on account.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on account",
+      "at": 6,
+      "note": "this describes where the thing is found, among the entries in a firm's books"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Seats",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone books places to sit and will pay later.",
+     "walkthrough": "'On account' sounds like buying on credit, but it points to an entry in the books.",
+     "definitionFit": "It is something of value listed in a firm's books, on the opposite side from the liabilities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
