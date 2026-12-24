@@ -17,8 +17,8 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-22",
-  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed, 24-down left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "PHOEBE",
    "1-down": "PARTHIAN",
@@ -49,6 +49,9 @@
    "28-across": "FALCONRY",
    "29-across": "SKATES"
   },
+  "partial": [
+   "24-down"
+  ],
   "reopened": {
    "9-down": "WIDDICOMBEFAIR"
   },
@@ -56,7 +59,8 @@
    "9-down": {
     "answer": "WIDDECOMBEFAIR",
     "sure": 98,
-    "flag": true
+    "flag": true,
+    "now": "WIDDICOMBEFAIR"
    },
    "22-down": {
     "answer": "RELIEF",
@@ -65,6 +69,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -78,7 +85,49 @@
     "text": "Crazy hope, to be a goddess",
     "enumeration": "6"
    },
-   "solution": "PHOEBE"
+   "solution": "PHOEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a goddess",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Crazy",
+         "at": 0,
+         "note": "crazy means wildly disordered, so the letters it touches are thrown out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hope",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "be",
+       "at": 15,
+       "gives": "BE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nurses a mad ambition to become divine.",
+     "definitionFit": "In Greek myth she is a Titaness, linked with the oracle at Delphi and later with the moon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "be"
+    }
+   }
   },
   {
    "number": 1,
@@ -89,10 +138,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "He'd evangel — his pursuer, like a st",
+    "text": "He'd engage his pursuer, like a shot",
     "enumeration": "8"
    },
-   "solution": "PARTHIAN"
+   "solution": "PARTHIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'd engage his pursuer, like a shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He'd engage his pursuer, like a shot",
+       "at": 0,
+       "note": "these ancient horsemen fired backwards while riding away, and a certain kind of shot is still named after them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man on the run would turn and fight without a moment's hesitation.",
+     "walkthrough": "'Like a shot' reads as 'at once', but it also points to the phrase for a hostile remark made on leaving, named after these archers.",
+     "definitionFit": "He was a mounted archer of ancient Persia, famous for shooting at pursuers while retreating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +182,31 @@
    "clue": {
     "text": "No chicken, Father William"
    },
-   "solution": "OLDSTER"
+   "solution": "OLDSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No chicken",
+      "at": 0,
+      "meaning": "'no chicken', or 'no spring chicken', is said of someone who is past their youth"
+     },
+     {
+      "text": "Father William",
+      "at": 12,
+      "meaning": "in Lewis Carroll's comic poem, he is told by a young man that his hair has become very white"
+     }
+    ],
+    "explanation": {
+     "surface": "A priest called William is told he is not a coward.",
+     "walkthrough": "Carroll's poem in Alice's Adventures in Wonderland begins 'You are old, Father William'.",
+     "definitionFit": "Both describe an elderly person: one by a saying about lost youth, one by a white-haired character."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chicken"
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +220,54 @@
     "text": "Sound writer, ever poetic. One of Silver's men?",
     "enumeration": "9"
    },
-   "solution": "BUCCANEER"
+   "solution": "BUCCANEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Silver's men",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "BUCCAN",
+       "indicators": [
+        {
+         "text": "Sound",
+         "at": 0,
+         "note": "sound tells us to go by what the ear hears rather than by the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 6,
+         "gives": "BUCHAN",
+         "note": "John Buchan was the Scottish author of The Thirty-Nine Steps"
+        }
+       ]
+      },
+      {
+       "words": "ever poetic",
+       "at": 14,
+       "gives": "EER",
+       "note": "e'er is the shortened form of 'ever' used in verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable author, always lyrical, may be in Silver's crew.",
+     "walkthrough": "'Sound' looks like praise meaning reliable. Silver is Long John Silver, the ship's cook who leads the mutiny in Stevenson's Treasure Island.",
+     "definitionFit": "Long John Silver's followers in Treasure Island are pirates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +281,34 @@
     "text": "Of these political economy is a dismal example",
     "enumeration": "8"
    },
-   "solution": "SCIENCES"
+   "solution": "SCIENCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of these political economy is a dismal example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of these political economy is a dismal example",
+       "at": 0,
+       "note": "Thomas Carlyle's famous gibe gave economics a gloomy nickname, and 'these' are the branches of knowledge he classed it with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sourly holds up economics as a poor specimen of its kind.",
+     "walkthrough": "Carlyle, the Victorian essayist, called political economy 'the dismal science'; 'dismal' is quoting him, not adding an insult.",
+     "definitionFit": "Economics is one of the disciplines so described, and it is the one Carlyle nicknamed dismal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dismal"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +322,35 @@
     "text": "Cassius was so intriguing",
     "enumeration": "14"
    },
-   "solution": "CONSPIRATORIAL"
+   "solution": "CONSPIRATORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cassius was so intriguing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cassius was so intriguing",
+       "at": 0,
+       "note": "'intriguing' can mean plotting, and Cassius was a leader of the plot to kill Julius Caesar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody found Cassius a truly fascinating man.",
+     "walkthrough": "'Intriguing' looks like 'fascinating', but here it is what a plotter does. Cassius plots against Caesar in Shakespeare's play.",
+     "definitionFit": "It describes someone engaged in a secret plot, as Cassius was against Caesar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "intriguing"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +364,35 @@
     "text": "A worker in dialect ?",
     "enumeration": "5"
    },
-   "solution": "EMMET"
+   "solution": "EMMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A worker in dialect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A worker in dialect",
+       "at": 0,
+       "note": "the worker is an insect, and 'in dialect' says that the word for it is a regional one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar studies regional speech for a living.",
+     "walkthrough": "'Worker' is a crossword favourite for an ant. This is an old English dialect name for one, still used in Cornwall, also for tourists.",
+     "definitionFit": "It is a regional English word for an ant, an insect whose colonies are full of workers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +406,44 @@
     "text": "Reindeer can bear a disapproving shout, it's said",
     "enumeration": "7"
    },
-   "solution": "CARIBOU"
+   "solution": "CARIBOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reindeer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CARIBOU",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 40,
+       "note": "it's said means the words are to be spoken, and taken by ear instead of by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can bear a disapproving shout",
+       "at": 9,
+       "gives": "CARRYBOO",
+       "note": "to bear is to carry, and a disapproving shout from an audience is a boo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reindeer supposedly does not mind being jeered.",
+     "walkthrough": "'Can bear' suggests tolerating the noise, but it means physically holding something up.",
+     "definitionFit": "It is the North American name for the same species of deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bear"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +457,40 @@
     "text": "Fusible alloy retailed with hesitation",
     "enumeration": "6"
    },
-   "solution": "SOLDER"
+   "solution": "SOLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fusible alloy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "retailed",
+       "at": 14,
+       "gives": "SOLD",
+       "note": "goods that have been retailed have been exchanged for money in a shop"
+      },
+      {
+       "words": "hesitation",
+       "at": 28,
+       "gives": "ER",
+       "note": "er is a sound made by a speaker who pauses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper was reluctant to part with some easily melted metal.",
+     "definitionFit": "It is a metal mixture, often tin and lead, that is melted to join other metals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hesitation"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,6 +509,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WIDDICOMBEFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The destination of P Gurney and others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The destination of P Gurney and others",
+       "at": 0,
+       "note": "Peter Gurney is one of the riders listed in a Devon folk song, all crowded on Tom Pearce's grey mare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travel list shows where Gurney's party is heading.",
+     "walkthrough": "In the Devon folk song the passengers include Bill Brewer, Jan Stewer, Peter Gurney and 'Old Uncle Tom Cobley and all'; 'and others' hints at that ending.",
+     "definitionFit": "It is the event in a Dartmoor village to which the song's crowd wants to ride."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
    }
   },
   {
@@ -222,7 +551,40 @@
     "text": "New edition of a Russian battle",
     "enumeration": "9"
    },
-   "solution": "REDACTION"
+   "solution": "REDACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New edition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Russian",
+       "at": 17,
+       "gives": "RED",
+       "note": "Red was a common nickname for a Soviet citizen, from the colour of communism"
+      },
+      {
+       "words": "battle",
+       "at": 25,
+       "gives": "ACTION",
+       "note": "an action is a military engagement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history of some clash on the Eastern Front has been republished.",
+     "definitionFit": "It is the preparing of a text for publication, and also the revised version that results."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edition"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +598,35 @@
     "text": "It can be drawn and pointed",
     "enumeration": "5"
    },
-   "solution": "MORAL"
+   "solution": "MORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be drawn and pointed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can be drawn and pointed",
+       "at": 0,
+       "note": "neither verb is physical here: people draw a lesson from a story, and a story can be told to point one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sword or pistol is pulled out and aimed at somebody.",
+     "walkthrough": "A weapon is the natural first thought. To 'point' a lesson is an old phrase, as in Samuel Johnson's line about a tale told to 'adorn' as well.",
+     "definitionFit": "It is the lesson of a fable, which readers draw out and storytellers point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawn"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +640,35 @@
     "text": "One of the overheads of a decorator? Quite the opposite",
     "enumeration": "7"
    },
-   "solution": "HATBAND"
+   "solution": "HATBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the overheads of a decorator? Quite the opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the overheads of a decorator? Quite the opposite",
+       "at": 0,
+       "note": "turn the phrase round: not an overhead of a decorator, but a decorator of something worn over the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter and decorator is totting up the running costs of the business.",
+     "walkthrough": "'Overheads' looks like business expenses. Swapping the two nouns gives a decorator of an overhead, the overhead being what sits on the head.",
+     "definitionFit": "It is a ribbon round headgear, so it decorates something that goes overhead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overheads"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +682,41 @@
     "text": "Fit to be drunk by the River Board",
     "enumeration": "7"
    },
-   "solution": "POTABLE"
+   "solution": "POTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit to be drunk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 23,
+       "gives": "PO",
+       "note": "the Po is the longest river in Italy"
+      },
+      {
+       "words": "Board",
+       "at": 29,
+       "gives": "TABLE",
+       "note": "a board is an old word for the furniture at which meals are served, as in 'bed and board'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The water authority finds its supply safe to swallow.",
+     "walkthrough": "'River Board' looks like one body, the kind of authority that once managed British rivers; split it into two separate words.",
+     "definitionFit": "It describes water that is safe for people to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +730,30 @@
     "text": "Consent to take the same case, for instance",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consent",
+      "at": 0,
+      "meaning": "to say yes to a proposal"
+     },
+     {
+      "text": "to take the same case, for instance",
+      "at": 8,
+      "meaning": "a grammar term: an adjective does this with its noun in languages such as Latin, matching its case, number and gender"
+     }
+    ],
+    "explanation": {
+     "surface": "A second lawyer is willing to accept an identical brief.",
+     "walkthrough": "The 'case' is grammatical, such as nominative or accusative, rather than legal; 'for instance' is there because number and gender can match too.",
+     "definitionFit": "The first sense is to say yes; the second is what words do in grammar when their forms match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +767,34 @@
     "text": "A Herculean labour, dragging up this monster",
     "enumeration": "8"
    },
-   "solution": "CERBERUS"
+   "solution": "CERBERUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Herculean labour, dragging up this monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Herculean labour, dragging up this monster",
+       "at": 0,
+       "note": "take 'Herculean' literally: the last of the twelve labours of Hercules was to haul a beast up from the underworld"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hauling some huge brute to the surface is exhausting work.",
+     "walkthrough": "'Herculean labour' usually just means a very hard task, but here it is one of the actual twelve.",
+     "definitionFit": "He is the many-headed dog guarding Hades, whom Hercules had to bring up to the living world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Herculean"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +808,35 @@
     "text": "The bank gives protection",
     "enumeration": "9"
    },
-   "solution": "EARTHWORK"
+   "solution": "EARTHWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bank gives protection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bank gives protection",
+       "at": 0,
+       "note": "the bank is a raised mound of soil, built as a defence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial institution keeps its customers' money safe.",
+     "walkthrough": "The financial bank is the decoy; this one is a military fortification.",
+     "definitionFit": "It is a bank of soil raised as a fortification."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +850,57 @@
     "text": "Right in Neasden, possibly, the battlefield ?",
     "enumeration": "8"
    },
-   "solution": "ARDENNES"
+   "solution": "ARDENNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the battlefield",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells us that one piece goes among the letters of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 18,
+         "note": "possibly suggests that the letters might be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Neasden",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The site of some old battle may lie right inside a London suburb.",
+     "walkthrough": "Neasden is a suburb in north-west London, not known for battles. The real place is the forested region where the Battle of the Bulge was fought.",
+     "definitionFit": "This wooded region of Belgium, Luxembourg and France saw heavy fighting in both world wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +914,40 @@
     "text": "To trim in a different way, make insertion",
     "enumeration": "8"
    },
-   "solution": "INTROMIT"
+   "solution": "INTROMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make insertion",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a different way",
+       "at": 11,
+       "note": "a different way means another arrangement, so the letters are to be set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To trim in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shorten a garment by some new method, by letting in a piece of cloth.",
+     "walkthrough": "The tempting split is 'in a different way' as the signal, but the letters need 'in' as well, so the signal is only the last three words.",
+     "definitionFit": "It is a formal verb from the Latin for sending inside, meaning to put in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trim"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +961,50 @@
     "text": "Frantically warn Henry of an Arctic cetacean",
     "enumeration": "7"
    },
-   "solution": "NARWHAL"
+   "solution": "NARWHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Arctic cetacean",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Frantically",
+         "at": 0,
+         "note": "frantically means in a wild, disordered way, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "warn",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "Henry",
+       "at": 17,
+       "gives": "HAL",
+       "note": "Hal is a familiar form of Henry, as with Shakespeare's Prince Hal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urgently alerts Henry to a whale from the far north.",
+     "definitionFit": "It is a small whale of Arctic seas, whose male has a long spiral tusk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Henry"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +1018,48 @@
     "text": "Spinner of gold? There's nonsense for a start!",
     "enumeration": "5"
    },
-   "solution": "ROTOR"
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spinner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for a start",
+       "at": 34,
+       "note": "for a start tells us which piece comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nonsense",
+       "at": 25,
+       "gives": "ROT",
+       "note": "rot is an informal British word for rubbish or foolish talk"
+      },
+      {
+       "words": "gold",
+       "at": 11,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold or golden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the fairy tale of a person who spins gold.",
+     "walkthrough": "'Spinner of gold' suggests Rumpelstiltskin, the fairy-tale dwarf, but the definition stops after the first word.",
+     "definitionFit": "It is the part of a machine that turns round, such as a helicopter's whirling blades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spinner"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,10 +1070,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "No first-class traveller, he? 22",
+    "text": "No first-class traveller, he?",
     "enumeration": "7"
    },
-   "solution": "TOURIST"
+   "solution": "TOURIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No first-class traveller, he?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No first-class traveller, he?",
+       "at": 0,
+       "note": "the word for a holidaymaker was also the name of the cheap class on ships and aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sneering at a man who is a poor sort of traveller.",
+     "walkthrough": "'First-class' can be praise or a ticket; the answer names both a sightseer and the cheaper class of travel.",
+     "definitionFit": "He is a holiday traveller, and the class named after him is below first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first-class"
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1115,33 @@
     "text": "For which Bernardo received much thanks",
     "enumeration": "6"
    },
-   "solution": "RELIEF"
+   "solution": "RELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For which Bernardo received much thanks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For which Bernardo received much thanks",
+       "at": 0,
+       "note": "Bernardo is a sentry in the opening scene of Hamlet, thanked by the man whose watch he takes over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bernardo was warmly thanked for some kindness.",
+     "walkthrough": "The phrase 'much thanks' is Shakespeare's: Francisco, coming off guard at Elsinore, says 'For this relief much thanks'.",
+     "definitionFit": "It is what a sentry gets when a colleague arrives to take over his watch."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1155,35 @@
     "text": "A drum may give rise to such suffering",
     "enumeration": "7"
    },
-   "solution": "EARACHE"
+   "solution": "EARACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drum may give rise to such suffering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A drum may give rise to such suffering",
+       "at": 0,
+       "note": "the drum need not be an instrument: there is one inside the head, and it can hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is tormented by a neighbour's percussion practice.",
+     "walkthrough": "A noisy drummer is the first picture, but the drum is part of the body.",
+     "definitionFit": "It is a pain that can come from trouble with the eardrum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drum"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1197,53 @@
     "text": "Odd, taking this objet d'art to America",
     "enumeration": "5"
    },
-   "solution": "CURIO"
+   "solution": "CURIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this objet d'art",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 5,
+       "note": "taking means that the longer word is made up by absorbing the one we want"
+      },
+      {
+       "text": "to",
+       "at": 29,
+       "note": "to says that the piece we want is joined on to another, which must therefore come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Odd",
+       "at": 0,
+       "gives": "CURIOUS",
+       "note": "something odd is strange, or arousing interest"
+      },
+      {
+       "words": "America",
+       "at": 32,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange to carry a work of art across the Atlantic.",
+     "walkthrough": "The clue runs the sum forwards: take 'this' and join it to 'America' and you have a word for 'odd'. The definition therefore sits in the middle.",
+     "definitionFit": "It is a rare or unusual small object of the kind collectors prize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Odd"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,10 +1254,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Provide fresh accommodation for her returning to the TIMES river",
+    "text": "Provide fresh accommodation for her returning to the river",
     "enumeration": "7"
    },
-   "solution": "REHOUSE"
+   "solution": "REHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide fresh accommodation for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 36,
+         "note": "returning means going back, so what it touches is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "her",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "the river",
+       "at": 49,
+       "gives": "OUSE",
+       "note": "the Ouse is the name of several English rivers, one of which flows through York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is coming back to the waterside and needs a new home there.",
+     "definitionFit": "It means to move people into new homes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1314,35 @@
     "text": "In heavenly vein, this",
     "enumeration": "5"
    },
-   "solution": "ICHOR"
+   "solution": "ICHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In heavenly vein, this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In heavenly vein, this",
+       "at": 0,
+       "note": "take 'vein' as a blood vessel and 'heavenly' as belonging to the gods, then ask what flows there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is written in a sublime, celestial style.",
+     "walkthrough": "'In heavenly vein' sounds like a remark about mood or style, but the vein is a real one, belonging to a Greek god.",
+     "definitionFit": "In Greek myth it is the fluid that runs in the gods' veins in place of blood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vein"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,10 +1353,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Like bellicose Artiope",
+    "text": "Like bellicose Antiope",
     "enumeration": "9"
    },
-   "solution": "AMAZONIAN"
+   "solution": "AMAZONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like bellicose Antiope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like bellicose Antiope",
+       "at": 0,
+       "note": "Antiope was one of the warrior women of Greek legend, so the clue asks for the adjective for her people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is as warlike as a figure from Greek legend.",
+     "walkthrough": "Greek myth has two women called Antiope; 'bellicose' picks out the fighter, sister of Hippolyta, rather than the mother of Amphion and Zethus.",
+     "definitionFit": "It describes the nation of female warriors to which this Antiope belonged."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -471,10 +1393,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "The. Laird of Balmawhapple's method of hunting?",
+    "text": "The Laird of Balmawhapple's method of hunting?",
     "enumeration": "8"
    },
-   "solution": "FALCONRY"
+   "solution": "FALCONRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Laird of Balmawhapple's method of hunting?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Laird of Balmawhapple's method of hunting?",
+       "at": 0,
+       "note": "the laird is a character in Walter Scott's novel Waverley, and his surname suggests a sport with trained birds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish landowner has his own way of catching game.",
+     "walkthrough": "In Scott's Waverley the Laird of Balmawhapple is a Mr Falconer, so the setter playfully credits him with the sport his surname describes.",
+     "definitionFit": "It is hunting with trained birds of prey, apt for a man whose surname is Falconer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "method"
+    }
+   }
   },
   {
    "number": 29,
@@ -488,7 +1438,35 @@
     "text": "Fishes on ice",
     "enumeration": "6"
    },
-   "solution": "SKATES"
+   "solution": "SKATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishes on ice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fishes on ice",
+       "at": 0,
+       "note": "one word covers both ideas: flat relatives of the ray, and the bladed footwear used on a rink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The day's catch lies chilled on a fishmonger's slab.",
+     "walkthrough": "The picture is a fishmonger's display, but 'on ice' also points to what people wear, or do, at a rink.",
+     "definitionFit": "They are flat sea fish related to rays, and also bladed boots for gliding over ice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ice"
+    }
+   }
   }
  ]
 }
