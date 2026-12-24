@@ -15,8 +15,109 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 11 answers the paper printed",
+  "printed": {
+   "1-across": "PLEASURE",
+   "2-down": "ENCORE",
+   "4-down": "RHENISH",
+   "8-down": "ESSAYIST",
+   "21-down": "LAMBETH",
+   "22-down": "ADROIT",
+   "23-down": "INTERN",
+   "24-across": "ORBIT",
+   "25-across": "WIMBLEDON",
+   "27-across": "REBATE",
+   "30-across": "SHERATON"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PORTER",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SORRY",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "IMMUNE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "MORSECODE",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "UMBRELLA",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "RECORDER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "EARLYBIRD",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "EMERY",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "BACH",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "DEVOURED",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PROBABLE",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "EARRING",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "GOWN",
+    "sure": 93,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "LOSER",
+    "sure": 77,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SEASHORE",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "DIESEL",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +131,54 @@
     "text": "Meadows in unspoilt surroundings may well give it",
     "enumeration": "8"
    },
-   "solution": "PLEASURE"
+   "solution": "PLEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meadows in unspoilt surroundings may well give it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that one piece sits inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 20,
+       "note": "surroundings are what encloses something, so this piece forms the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unspoilt",
+       "at": 11,
+       "gives": "PURE",
+       "note": "pure means unspoilt, free from contamination"
+      },
+      {
+       "words": "Meadows",
+       "at": 0,
+       "gives": "LEAS",
+       "note": "leas are meadows, in a mostly poetic word"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Fields in untouched countryside are a delight to visit.",
+     "walkthrough": "The whole clue serves twice, as a recipe for the letters and as a picture of something enjoyable.",
+     "definitionFit": "Unspoilt countryside is a source of enjoyment and delight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surroundings"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +191,31 @@
    "clue": {
     "text": "He seems just the right fellow to carry his drink",
     "enumeration": "6"
+   },
+   "solution": "PORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems just the right fellow to carry",
+      "at": 0,
+      "meaning": "a man whose job is moving luggage, at a station or hotel"
+     },
+     {
+      "text": "his drink",
+      "at": 40,
+      "meaning": "a dark brown beer, said to be named after the London workmen who liked it"
+     }
+    ],
+    "explanation": {
+     "surface": "A man can hold his alcohol well.",
+     "walkthrough": "'Carry his drink' sounds like staying sober; split it, and one man carries bags while the drink is a dark beer.",
+     "definitionFit": "One is a person employed to carry luggage, and the other is a dark beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carry"
+    }
    }
   },
   {
@@ -57,7 +230,59 @@
     "text": "Once more the doctor leaves in confusion",
     "enumeration": "6"
    },
-   "solution": "ENCORE"
+   "solution": "ENCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once more the doctor leaves in confusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in confusion",
+       "at": 28,
+       "note": "in confusion means in disorder, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 21,
+         "note": "leaves means goes away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Once more",
+         "at": 0
+        },
+        {
+         "words": "the doctor",
+         "at": 10,
+         "gives": "MO",
+         "note": "MO is the abbreviation for medical officer, an army doctor"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A flustered doctor walks out yet again.",
+     "walkthrough": "'Once more' does double service: it supplies the letters and it also says what an audience means by the shout.",
+     "definitionFit": "It is the call for a performer to do something again, from the French for 'again'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,6 +295,30 @@
    "clue": {
     "text": "Regretful for being shabby maybe",
     "enumeration": "5"
+   },
+   "solution": "SORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regretful",
+      "at": 0,
+      "meaning": "feeling remorse, as when apologising"
+     },
+     {
+      "text": "shabby maybe",
+      "at": 20,
+      "meaning": "in a wretched or pitiful condition, as in 'a ... state'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone apologises for turning up in worn-out clothes.",
+     "walkthrough": "It reads as an apology for poor clothes, but the two ends each define the same word.",
+     "definitionFit": "The word means apologetic, and before a noun it means wretched, as of someone's state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shabby"
+    }
    }
   },
   {
@@ -84,7 +333,34 @@
     "text": "A wine of a river is included",
     "enumeration": "7"
    },
-   "solution": "RECKONS"
+   "solution": "RHENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wine of a river is included",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wine of a river is included",
+       "at": 0,
+       "note": "the wine is a German one named after its river, through an old adjective for that river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riverside restaurant includes wine in the price.",
+     "walkthrough": "The river is the Rhine. The adjective formed from it is also an old name for its wine, as in Shakespeare's Hamlet. 'Is' can also be seen among the answer's letters.",
+     "definitionFit": "It means 'of the Rhine', and is the old name for hock, the white wine from there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "included"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,6 +373,35 @@
    "clue": {
     "text": "One might be rendered so after a jab, so to speak",
     "enumeration": "6"
+   },
+   "solution": "IMMUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might be rendered so after a jab, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might be rendered so after a jab, so to speak",
+       "at": 0,
+       "note": "the jab is a doctor's injection, not a boxer's punch, and the clue asks for the state it leaves you in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer is left senseless by a quick punch.",
+     "walkthrough": "A 'jab' that renders you something suggests a punch and unconsciousness; in Britain it is also the everyday word for a vaccination.",
+     "definitionFit": "A vaccination protects the patient against a disease."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jab"
+    }
    }
   },
   {
@@ -116,6 +421,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MORSECODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pretty dotty method of communication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pretty dotty method of communication",
+       "at": 0,
+       "note": "'dotty' is meant literally, full of dots, instead of its usual sense of slightly mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a rather crazy way of getting messages across.",
+     "walkthrough": "'Dotty' is British slang for eccentric; here it means made of dots, with dashes for company.",
+     "definitionFit": "The telegraph alphabet sends messages as dots and dashes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dotty"
+    }
    }
   },
   {
@@ -129,6 +463,35 @@
    "clue": {
     "text": "A put-up job, blow making it a job to put up!",
     "enumeration": "8"
+   },
+   "solution": "UMBRELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A put-up job, blow making it a job to put up!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A put-up job, blow making it a job to put up!",
+       "at": 0,
+       "note": "the object is put up in the rain, and the blow is a strong wind that makes opening it hard work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked scheme has been spoilt by a sudden setback.",
+     "walkthrough": "'A put-up job' is a British phrase for a pre-arranged fraud, and 'blow' looks like a misfortune; both turn out to be about bad weather.",
+     "definitionFit": "It is put up against the rain, and a gale makes that difficult."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -143,7 +506,40 @@
     "text": "Can he make alterations to his composition? Yes, as it's corrected",
     "enumeration": "8"
    },
-   "solution": "ESSAYIST"
+   "solution": "ESSAYIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can he make alterations to his composition?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrected",
+       "at": 57,
+       "note": "corrected means altered to put things right, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes, as it's",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer asks whether he may revise a piece that has been marked.",
+     "walkthrough": "'Yes, as it's corrected' looks like the reply to the question, but it holds the letters.",
+     "definitionFit": "The composition is a short piece of prose, and he is its writer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,6 +552,35 @@
    "clue": {
     "text": "Does it play an official tune?",
     "enumeration": "8"
+   },
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it play an official tune?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it play an official tune?",
+       "at": 0,
+       "note": "one word names both a woodwind instrument and a legal official, a part-time judge in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a device plays the national anthem.",
+     "walkthrough": "'Official' is the hint to the second meaning: in England and Wales a barrister or solicitor who sits as a part-time judge has the same title as the instrument.",
+     "definitionFit": "It is a simple woodwind instrument, and also the title of an English part-time judge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "official"
+    }
    }
   },
   {
@@ -169,6 +594,48 @@
    "clue": {
     "text": "Endeavours to hold a note for the races",
     "enumeration": "6"
+   },
+   "solution": "TRIBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the races",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 11,
+       "note": "to hold is to have something in one's grasp, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Endeavours",
+       "at": 0,
+       "gives": "TRIES",
+       "note": "tries means endeavours, makes an attempt"
+      },
+      {
+       "words": "a note",
+       "at": 19,
+       "gives": "B",
+       "note": "B is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to keep some paper money for a day at the racecourse.",
+     "walkthrough": "'The races' suggests horses and betting, but these are races of people.",
+     "definitionFit": "Both words can describe peoples, groups sharing a common ancestry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "races"
+    }
    }
   },
   {
@@ -182,6 +649,41 @@
    "clue": {
     "text": "A lurking-place of thieves in the Middle East",
     "enumeration": "4"
+   },
+   "solution": "ADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Middle East",
+      "at": 27,
+      "note": "the definition gives only the region where this port is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "lurking-place of thieves",
+       "at": 2,
+       "gives": "DEN",
+       "note": "a den is a hideout, as in the phrase 'den of thieves'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Robbers hide out somewhere in Arabia.",
+     "walkthrough": "The picture recalls Ali Baba's cave, but the place wanted is a real port, a British colony when this puzzle appeared.",
+     "definitionFit": "It is a port in Yemen, on the southern coast of Arabia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thieves"
+    }
    }
   },
   {
@@ -201,6 +703,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EARLYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be a lark to be up first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be a lark to be up first",
+       "at": 0,
+       "note": "a lark is a bit of fun and also a songster known for rising at dawn; the clue wants the name for anyone who gets up before the rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being the first one out of bed could be good fun.",
+     "walkthrough": "'A lark' reads as a bit of fun, but it is also the creature that sings at dawn, and people who rise at that hour are called larks.",
+     "definitionFit": "The phrase names a person who rises before others, and a lark is a literal example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lark"
+    }
    }
   },
   {
@@ -214,6 +745,35 @@
    "clue": {
     "text": "The sort of paper on which to make a rough note?",
     "enumeration": "5"
+   },
+   "solution": "EMERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of paper on which to make a rough note?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of paper on which to make a rough note?",
+       "at": 0,
+       "note": "the paper itself is rough to the touch, being coated with abrasive grit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants scrap paper for jotting something down.",
+     "walkthrough": "'Rough' looks like a hasty draft on scrap paper; here it describes the gritty surface of the paper, used for smoothing and polishing.",
+     "definitionFit": "This abrasive mineral powder is glued to paper for sanding, which makes its surface rough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -227,6 +787,30 @@
    "clue": {
     "text": "He composed something endearing in Welsh",
     "enumeration": "4"
+   },
+   "solution": "BACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He composed",
+      "at": 0,
+      "meaning": "a man who wrote music, here a German master of the Baroque"
+     },
+     {
+      "text": "something endearing in Welsh",
+      "at": 12,
+      "meaning": "a Welsh term of affection, literally 'little', used like 'dear'"
+     }
+    ],
+    "explanation": {
+     "surface": "A songwriter produced a tender piece in the Welsh language.",
+     "walkthrough": "It reads as one statement about a Welsh love song; cut it after 'composed'. The Welsh word is often added after a name, as English speakers add 'dear'.",
+     "definitionFit": "Johann Sebastian wrote music, and the same spelling is a Welsh word meaning 'dear' or 'little one'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endearing"
+    }
    }
   },
   {
@@ -240,6 +824,58 @@
    "clue": {
     "text": "Is art to be reformed, the French too? But Greek was his medium",
     "enumeration": "9"
+   },
+   "solution": "ARISTOTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek was his medium",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "too",
+       "at": 34,
+       "note": "too means as well, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "be reformed",
+         "at": 10,
+         "note": "be reformed means be made into a new shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is art to",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 23,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks if painting, French painting included, needs reform, though the artist preferred Greek.",
+     "walkthrough": "'Medium' looks like an artist's material, such as oils; it is the language in which a philosopher wrote.",
+     "definitionFit": "The ancient philosopher wrote and taught in Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "medium"
+    }
    }
   },
   {
@@ -253,6 +889,45 @@
    "clue": {
     "text": "Being led astray and so on they may well! be in the soup",
     "enumeration": "7"
+   },
+   "solution": "NOODLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they may well! be in the soup",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "astray",
+       "at": 10,
+       "note": "astray means off the proper path, so the letters wander out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "led",
+       "at": 6
+      },
+      {
+       "words": "so on",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who are misled in various ways are likely to end up in trouble.",
+     "walkthrough": "'In the soup' is a British idiom for being in trouble; take it literally and it is food in a bowl.",
+     "definitionFit": "Strips of pasta are a common ingredient of soup."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soup"
+    }
    }
   },
   {
@@ -266,6 +941,33 @@
    "clue": {
     "text": "It's swallowed up",
     "enumeration": "8"
+   },
+   "solution": "DEVOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's swallowed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's swallowed up",
+       "at": 0,
+       "note": "the clue is close to a plain definition: gulped down greedily, as food is, or engulfed, as by flames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been engulfed and has vanished.",
+     "walkthrough": "There is no trick in the letters; the clue is almost a straight definition, and the difficulty lies in how little it says.",
+     "definitionFit": "Food eaten greedily has been gulped down and is gone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -279,6 +981,35 @@
    "clue": {
     "text": "He has more than a possible chance of a place in the race",
     "enumeration": "8"
+   },
+   "solution": "PROBABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has more than a possible chance of a place in the race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has more than a possible chance of a place in the race",
+       "at": 0,
+       "note": "on the scale of likelihood he stands one step above a 'possible', as a likely starter or team choice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner has a decent hope of finishing among the leaders.",
+     "walkthrough": "In British sport, trial matches pit the likely choices against the 'Possibles'. That contrast is the point of 'more than a possible'.",
+     "definitionFit": "As a noun it means a likely runner or selection, ranked above a possible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "possible"
+    }
    }
   },
   {
@@ -290,7 +1021,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Shouldn't there be another to match? It a all depends",
+    "text": "Shouldn't there be another to match? It all depends",
     "enumeration": "3-4",
     "separators": [
      {
@@ -298,6 +1029,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EARRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shouldn't there be another to match? It all depends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shouldn't there be another to match? It all depends",
+       "at": 0,
+       "note": "'depends' has its old literal sense, hangs down, and the object is normally one of a matching pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unsure whether a second matching item is needed.",
+     "walkthrough": "'It all depends' sounds like a shrug, but to depend originally meant to hang down, from the Latin for hanging.",
+     "definitionFit": "This piece of jewellery usually comes in a pair and dangles from the lobe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depends"
+    }
    }
   },
   {
@@ -311,6 +1071,35 @@
    "clue": {
     "text": "It is worn in court and worn out",
     "enumeration": "4"
+   },
+   "solution": "GOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is worn in court and worn out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is worn in court and worn out",
+       "at": 0,
+       "note": "'worn out' means worn when going out for the evening, and in court it is what a barrister wears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment has become threadbare from use in court.",
+     "walkthrough": "'Worn out' looks like threadbare; read it as worn on an evening out.",
+     "definitionFit": "Barristers wear one in court, and women wear one to a formal evening."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -324,6 +1113,42 @@
    "clue": {
     "text": "It can be 17 down or put back in the boat-yard",
     "enumeration": "4"
+   },
+   "solution": "LEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be 17 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put back",
+       "at": 21,
+       "note": "put back tells you to set the piece down backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in the boat-yard",
+       "at": 30,
+       "gives": "KEEL",
+       "note": "a keel, the spine of a ship's hull, is something found in a boat-yard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may be returned to the place where boats are built.",
+     "walkthrough": "The definition leans on the answer at 17 down, so solve that first. 'Put back' sounds like returning an object to its place.",
+     "definitionFit": "This onion-like vegetable, the national emblem of Wales, is something you can eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -338,7 +1163,52 @@
     "text": "A famous 8 down with the possibility to make a bit of capital",
     "enumeration": "7"
    },
-   "solution": "LAMBETH"
+   "solution": "LAMBETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of capital",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A famous 8 down",
+       "at": 0,
+       "gives": "LAMB",
+       "note": "Charles Lamb was a famous English essayist, author of the Essays of Elia"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibility to make",
+         "at": 25,
+         "note": "a possibility to make something suggests the letters could form a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known writer has the chance to earn some money.",
+     "walkthrough": "'Make a bit of capital' suggests earning money, but the capital is London. The definition begins at 'a bit'.",
+     "definitionFit": "It is a district and borough of London, so a part of the capital."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 22,
@@ -352,7 +1222,40 @@
     "text": "Dextrous? It's a right one has in Paris",
     "enumeration": "6"
    },
-   "solution": "ADROIT"
+   "solution": "ADROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dextrous?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "right one has in Paris",
+       "at": 17,
+       "gives": "DROIT",
+       "note": "droit is the French word for a right, something one is entitled to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone skilful enjoys a legal privilege in the French capital.",
+     "walkthrough": "Clue and answer share a history: 'dextrous' comes from the Latin for the right hand, and the answer from the French for 'right'.",
+     "definitionFit": "Both words mean skilful, clever with the hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 23,
@@ -366,7 +1269,30 @@
     "text": "Control the freedom of an American houseman?",
     "enumeration": "6"
    },
-   "solution": "INTERN"
+   "solution": "INTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control the freedom of",
+      "at": 0,
+      "meaning": "to confine someone, especially an enemy alien in wartime"
+     },
+     {
+      "text": "an American houseman?",
+      "at": 23,
+      "meaning": "a houseman is the British term for a newly qualified doctor working in a hospital, and the United States has its own word"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tries to limit the liberty of an American servant.",
+     "walkthrough": "'Houseman' may suggest a domestic servant; in Britain it was a junior hospital doctor, and the clue wants the American title.",
+     "definitionFit": "As a verb it means to detain, and as a noun it is an American junior hospital doctor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "houseman"
+    }
+   }
   },
   {
    "number": 24,
@@ -380,7 +1306,41 @@
     "text": "Did Maj. Gagarin go into it fully, or just a little?",
     "enumeration": "5"
    },
-   "solution": "ORBIT"
+   "solution": "ORBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Maj. Gagarin go into it fully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 35,
+       "gives": "OR"
+      },
+      {
+       "words": "just a little",
+       "at": 38,
+       "gives": "BIT",
+       "note": "a bit is a small amount, just a little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how thoroughly the cosmonaut discussed a subject.",
+     "walkthrough": "'Go into it fully' sounds like explaining in detail; Yuri Gagarin, the first man in space in April 1961, went into it literally. 'Or' supplies its own letters.",
+     "definitionFit": "Gagarin's spacecraft made one circuit of the Earth in 1961."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,7 +1354,40 @@
     "text": "Mind elbow in it, though you're more likely to be foot-faulted here",
     "enumeration": "9"
    },
-   "solution": "WIMBLEDON"
+   "solution": "WIMBLEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "though you're more likely to be foot-faulted here",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 11,
+       "note": "in it says that these letters are all to be found in the place wanted, though not in this order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mind elbow",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player is warned about elbows, though feet cause more trouble.",
+     "walkthrough": "The signal is a loose one: the letters are simply said to be 'in it'. A foot fault is a tennis server's error of stepping on or over the baseline.",
+     "definitionFit": "The London tennis championships are held there, and a foot fault is a serving error in tennis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "elbow"
+    }
+   }
   },
   {
    "number": 26,
@@ -407,6 +1400,35 @@
    "clue": {
     "text": "He cannot claim again when separated",
     "enumeration": "5"
+   },
+   "solution": "LOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He cannot claim again when separated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He cannot claim again when separated",
+       "at": 0,
+       "note": "'when separated' is an instruction about 'again': split it into two words, 'a gain', which this man cannot claim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divorced man is unable to make a second claim.",
+     "walkthrough": "'When separated' suggests a broken marriage, but it is the word 'again' that must be separated, into 'a gain'.",
+     "definitionFit": "Someone who comes off worse has no gain to claim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "separated"
+    }
    }
   },
   {
@@ -421,7 +1443,35 @@
     "text": "When you're over-taxed, it may ease things — eventually!",
     "enumeration": "6"
    },
-   "solution": "REBATE"
+   "solution": "REBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When you're over-taxed, it may ease things — eventually!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When you're over-taxed, it may ease things — eventually!",
+       "at": 0,
+       "note": "'over-taxed' means having paid the revenue too much, not being exhausted, and the clue asks for what comes back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worn out by work will find relief in the end.",
+     "walkthrough": "'Over-taxed' looks like exhausted; take it as a matter of money. 'Eventually' is a dig at how slowly the tax office pays up.",
+     "definitionFit": "It is a refund of money, such as tax paid in excess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over-taxed"
+    }
+   }
   },
   {
    "number": 28,
@@ -434,6 +1484,35 @@
    "clue": {
     "text": "It is washed frequently, yet the water is never fresh",
     "enumeration": "8"
+   },
+   "solution": "SEASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is washed frequently, yet the water is never fresh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is washed frequently, yet the water is never fresh",
+       "at": 0,
+       "note": "'fresh' is the opposite of salt here, and the washing is done by the tides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is cleaned again and again in the same dirty water.",
+     "walkthrough": "'Never fresh' suggests stale, dirty washing water; the water is salt.",
+     "definitionFit": "Waves and tides wash over the beach with salt water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
    }
   },
   {
@@ -447,6 +1526,34 @@
    "clue": {
     "text": "Not even the youngest railway enthusiast would call this engine a puff-puff",
     "enumeration": "6"
+   },
+   "solution": "DIESEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not even the youngest railway enthusiast would call this engine a puff-puff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not even the youngest railway enthusiast would call this engine a puff-puff",
+       "at": 0,
+       "note": "puff-puff is a small child's name for a steam train, so the engine wanted is one that runs without steam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child who loves trains refuses to use a baby word.",
+     "walkthrough": "'Puff-puff' is old British nursery talk for a steam locomotive. In 1961 British railways were replacing steam with this kind of engine.",
+     "definitionFit": "A locomotive burning oil in its cylinders gives off no puffs of steam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puff-puff"
+    }
    }
   },
   {
@@ -461,7 +1568,35 @@
     "text": "If a seat in the house wasn't his, it was not for want of skill",
     "enumeration": "8"
    },
-   "solution": "SHERATON"
+   "solution": "SHERATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If a seat in the house wasn't his, it was not for want of skill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If a seat in the house wasn't his, it was not for want of skill",
+       "at": 0,
+       "note": "the seat is a chair and the house is a home, so the man wanted was skilled at making furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An able politician failed to win election to Parliament.",
+     "walkthrough": "'A seat in the house' suggests a place in the House of Commons; it is a chair in someone's home. Thomas, the man wanted, was an English furniture designer of the late 1700s.",
+     "definitionFit": "Thomas was a celebrated English designer of chairs and other furniture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
+   }
   }
  ]
 }
