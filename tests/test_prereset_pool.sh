@@ -293,7 +293,7 @@ python3() {
         shift 2; for id in "$@"; do echo "hints $id" >>"$EVENTS"; done; return 0
       fi
       echo "hints $2" >>"$EVENTS" ;;
-    tools/own_rows.py) : ;;
+    tools/own_rows.py | tools/kept_fill.py) : ;;
     tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools below answer
     # The second look's calls, made as a run ends: for LOOK_ID one that waits until another puzzle has landed.
     tools/second_look.py) [ "$2" = --ask ] || return 1
@@ -1015,7 +1015,7 @@ python3() {
     tools/annotate_check.py) return 1 ;;   # --nothing-due: there is work
     tools/unit_queue.py) return 1 ;;   # the nightly is annotating none of these
     tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools answer
-    tools/clues_only.py|tools/clue_answer_fit.py|tools/grid_halfturn.py|tools/quick_set_held.py|tools/solutions_wanted.py) return 0 ;;   # no check refuses
+    tools/clues_only.py|tools/clue_answer_fit.py|tools/grid_halfturn.py|tools/quick_set_held.py|tools/solutions_wanted.py|tools/kept_fill.py) return 0 ;;   # no check refuses
     # the window: none is held; --media-held: the media disk is there
     tools/prereset_plan.py) [ "$2" = --cold-held-many ] ;;
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;

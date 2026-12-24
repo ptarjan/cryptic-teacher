@@ -241,15 +241,31 @@ check "worker_annotate removes it before a new session" \
 echo "the next solve starts from a withdrawn run's kept fill (genius-185, 12-21), and the cold hold lets it"
 export CT_MAIN_CHECKOUT="$d/reuse"
 mkdir -p "$d/reuse" "$d/bin" "$d/runs"
+# A numbered id with a puzzle file in a scratch corpus: the mark is a digest of its clues.
+rm -f "tools/_ann_$id.json"
+id=zzwithdraw-1
+mkdir -p "$d/puzzles/zzwithdraw/2025"
+clue_file() {   # clue text
+  printf '{"entries": [{"number": 1, "direction": "across", "clue": {"text": "%s"}}]}' "$1" \
+    >"$d/puzzles/zzwithdraw/2025/$id.json"
+}
+clue_file "Grass"
+scratch='import sys; sys.path.insert(0, "tools"); import pathlib, puzzle_paths; puzzle_paths.PUZZLE_DIR = pathlib.Path(sys.argv.pop(1))'
+eval "$(declare -f python3 | sed '1s/python3/stub_python3/')"
+python3() {
+  [ "$1" = tools/kept_fill.py ] || { stub_python3 "$@"; return; }
+  shift
+  command python3 -c "$scratch"$'\n''import kept_fill; sys.exit(kept_fill.main(sys.argv[1:]))' "$d/puzzles" "$@"
+}
 reset
 fill_text='{"1-across": {"answer": "LAWN"}}'
 echo "$fill_text" >"$d/fill"
 other=zz-unsolved-test
 hold() {   # which of the two the hold keeps waiting, then whether the launch's last look holds the kept one
-  command python3 -c 'import sys; sys.path.insert(0, "tools"); import prereset_plan as p
+  command python3 -c "$scratch"$'\n''import prereset_plan as p
 rows = [{"id": i, "hasSolutions": False} for i in sys.argv[1:]]
 p.unsolved = lambda pid: True   # no file is filed under either id: both lack answers
-print(" ".join(sorted(p.cold_hold(rows))), p.cold_held_id(sys.argv[1]))' "$id" "$other" 2>/dev/null
+print(" ".join(sorted(p.cold_hold(rows))), p.cold_held_id(sys.argv[1]))' "$d/puzzles" "$id" "$other" 2>/dev/null
 }
 check "before any withdrawal both are held" "$(hold)" "$other $id True"
 worker_withdraw "$id" "the grid cannot be stored" "$d/fill" >/dev/null
@@ -276,6 +292,13 @@ solve_run() {   # a fresh solving conversation, by the real worker_annotate (the
 solve_run
 check "the run finds the kept fill where it writes its own" "$(cat "$d/seen" 2>/dev/null)" "$fill_text"
 check "and is told not to solve it again" "$(grep -c 'Do not solve it again' "$d/argv")" 1
+clue_file "Meadow"
+solve_run
+check "a corrected clue starts the run afresh and keeps the fill file" \
+  "$(grep -c 'Do not solve it again' "$d/argv") $([ -s "$d/seen" ] && echo seeded || echo blank) $(cat "$d/reuse/.failed_fills/$id.json")" \
+  "0 blank $fill_text"
+check "and the hold keeps it again" "$(hold)" "$other $id True"
+clue_file "Grass"
 rm -f "$d/reuse/.failed_fills/$id.reuse"
 solve_run
 check "a fill kept for audit alone (a refused one) is not reused" \

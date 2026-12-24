@@ -104,7 +104,7 @@ worker_runs() {   # job -> its record directory, made if missing
 }
 worker_forget() {   # sidfile
   local rec="${1%.sid}"
-  rm -rf "$rec.sid" "$rec.tree" "$rec.fill" "$rec.aside" "$rec.mended" "$rec.bag" "$rec.turns" "$rec.deferred"
+  rm -rf "$rec.sid" "$rec.tree" "$rec.fill" "$rec.aside" "$rec.mended" "$rec.bag" "$rec.turns" "$rec.deferred" "$rec.clues"
 }
 # Whether sid file $1's record holds a finished fill that worker_apply could not
 # check because the media disk was away (it returned 4): the fill is applied
@@ -393,6 +393,8 @@ worker_annotate() {   # id log sidfile task [note] [fill]
       sess=(--session-id "$sid")
       echo "$sid${kind:+ $kind}" >"$sidfile"
       pwd -P >"${sidfile%.sid}.tree"
+      # The clues this solve begins on: a fill it leaves answers those (tools/kept_fill.py mark).
+      [ -z "$fill" ] || python3 tools/kept_fill.py digest "$id" >"${sidfile%.sid}.clues" 2>/dev/null || true
     fi
   fi
   [ "$kind" = solve ] || tools="$tools,WebSearch,WebFetch"
@@ -631,7 +633,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   worker_keep_fill "$id" "$fill"
   # Answers no grid held are mended, not solved again, if the puzzle comes due (failed_inputs.GRID_REFUSED).
   [ ! -s "$fill" ] || ! grep -qE "no single grid holds these answers|the answers fit no single grid" "$verdict" ||
-    : >"${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
+    worker_mark_fill "$id" "$fill"
   # A fill the applier refused is its verdict on the puzzle. No fill at all
   # means the CLI stopped, and its last line says whether that was transient.
   # A puzzle answered meanwhile (the run read an older file) is no verdict on the puzzle: nothing to record.
@@ -1406,10 +1408,14 @@ worker_keep_fill() {   # id fill
 }
 
 # Whether puzzle $1 holds a withdrawn run's fill: the next solve starts from it
-# (worker_annotate), so a solve already paid for is not bought again.
+# (worker_annotate), so a solve already paid for is not bought again. Only while
+# the clues and grid are those it answered (tools/kept_fill.py).
 worker_kept_fill() {   # id
-  local d="${CT_MAIN_CHECKOUT:-.}/.failed_fills"
-  [ -e "$d/$1.reuse" ] && [ -s "$d/$1.json" ]
+  [ -e "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$1.reuse" ] && python3 tools/kept_fill.py ok "$1"
+}
+# Mark the kept fill of puzzle $1 for that, $2 the run's fill file.
+worker_mark_fill() {   # id fill
+  python3 tools/kept_fill.py mark "$1" "${2%.fill}.clues" || true
 }
 
 # Undo everything a withdrawn run wrote for puzzle $1 ($2: why, from
@@ -1422,7 +1428,7 @@ worker_withdraw() {   # id why [fill]
   local kept=""
   worker_keep_fill "$1" "${3:-}"
   if [ -s "${3:-}" ]; then
-    : >"${CT_MAIN_CHECKOUT:-.}/.failed_fills/$1.reuse"
+    worker_mark_fill "$1" "$3"
     kept=" (its fill is kept at .failed_fills/$1.json, and the next solve starts from it)"
   fi
   discard_puzzle "$1"

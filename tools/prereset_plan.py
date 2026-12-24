@@ -4537,11 +4537,10 @@ def cold_start_row(row, solve_blocked=()):
 
 
 def kept_fill(pid):
-    """Whether a withdrawn run's fill waits for `pid` (tools/puzzle_worker.sh worker_kept_fill, the same two files):
+    """Whether a withdrawn run's fill waits for `pid` (tools/kept_fill.py, as tools/puzzle_worker.sh asks it):
     its next run starts from that fill, so it is no cold solve and the hold does not keep it."""
-    d = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO) / ".failed_fills"
-    fill = d / f"{pid}.json"
-    return (d / f"{pid}.reuse").exists() and fill.is_file() and fill.stat().st_size > 0
+    import kept_fill as fills
+    return fills.kept(pid)
 
 
 def cold_hold(rows, asked=(), solve_blocked=()):
@@ -4554,7 +4553,7 @@ def cold_hold(rows, asked=(), solve_blocked=()):
     (waiting_ids), the launch (--cold-held) and the nightly picker (daily_update.sh)."""
     import solutions_wanted
     asked = set(asked)
-    # kept_fill last: it stats the disk, and only the few thousand rows that lack answers need it.
+    # kept_fill last: it looks on the disk, and only the few thousand rows that lack answers need it.
     held = [r for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked) and not kept_fill(r["id"])]
     let_go = solutions_wanted.released(held)
     return {r["id"] for r in held if r["id"] not in let_go}

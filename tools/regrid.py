@@ -22,8 +22,9 @@ import sys
 
 import clues_only
 import failed_inputs
+import kept_fill
 
-KEPT = failed_inputs.LEDGER.parent / ".failed_fills"
+KEPT = kept_fill.folder()
 
 
 def refused(data):
@@ -54,7 +55,10 @@ def main():
         held = data["solve"].get(pid, {}).get("hold")
         print(f"{pid}: {why or 'fits'}{' (held)' if held and not why else ''}", flush=True)
         if args.release and not why and not held:
-            (KEPT / f"{pid}.reuse").touch()
+            # A mark already there keeps the clues its fill answered.
+            marked = KEPT / f"{pid}.reuse"
+            if not marked.is_file() or not marked.read_text(encoding="utf-8").strip():
+                kept_fill.mark(pid)
             subprocess.run([sys.executable, failed_inputs.__file__, "clear", "solve", pid], check=True)
     return 0
 

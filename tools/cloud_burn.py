@@ -289,6 +289,7 @@ def home_only(pid):
     """Why `pid` must be hinted at home, or None when a cloud run has all that a home run would: the repo."""
     import annotate_check
     import corroborate
+    import kept_fill
     import puzzle_paths
     from fetch_puzzle import read_puzzle_file
 
@@ -299,7 +300,7 @@ def home_only(pid):
     puzzle = read_puzzle_file(path)
     if puzzle.get("preamble") and "preambleGrants" not in puzzle:
         return "its preamble is read, and that committed, before a run"
-    if (Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO) / ".failed_fills" / f"{pid}.reuse").exists():
+    if kept_fill.kept(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.needs_posts(pid):
         return "its answers are compared with the blog posts cached at home"
