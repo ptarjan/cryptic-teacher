@@ -4467,8 +4467,9 @@ def window_feet(wins, grid, above=None, left=None, right=None, clues=False):
 
 
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
-    """laid_columns' clue columns. Where SUB_FOOT ran lines on over a cut, they are taken so only if the reading's text is what it
-    was without with lines run on and nothing else changed (keeps_lines); else the columns laid without."""
+    """laid_columns' clue columns. Where SUB_FOOT ran lines on over a cut, they are taken so only as the columns laid without with
+    lines run on: a line that is none of those is left out (run_on_only), and the text must then keep all of the other's
+    (keeps_lines); else the columns laid without."""
     args = (lines, grid, third, margin, above, left, split, lead, right, strip)
     laid, sliced = laid_columns(*args), SUB_SLICED.get()
     if not sliced:
@@ -4478,17 +4479,44 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
         without = laid_columns(*args)
     finally:
         SUB_SLICED.set(sliced)
+    laid = run_on_only(without, laid)
     return laid if keeps_lines(column_text(without), column_text(laid)) else without
 
 
+def run_on_only(without, laid):
+    """`laid`'s columns with only the lines that are `without`'s, as they were or run on, each of those once. A word that leaves
+    its sub-column for its line can take with it the white space that ended that column above the list printed beside it, and
+    the list's lines came in (telegraph-8038's Quick crossword). A count closes a clue, so a run-on that brings one is taken only
+    where the line under it opens the next: elsewhere it is another row's, and cut the clue off there (telegraph-8074's 4 Down)."""
+    spare = collections.Counter(line[4] for col in without for line in col)
+    was_of = {}
+    for whole in (True, False):
+        for col in laid:
+            for line in col:
+                if id(line) in was_of:
+                    continue
+                was = line[4] if whole else max((o for o in spare if spare[o] and o and line[4].startswith(o + " ")), key=len, default=None)
+                if was is not None and spare[was]:
+                    spare[was] -= 1
+                    was_of[id(line)] = was
+    out = [[line for line in col if id(line) in was_of] for col in laid]
+    for col in out:
+        for k, (line, under) in enumerate(zip(col, col[1:])):
+            if (_COUNT_END.search(line[4]) and not _COUNT_END.search(was_of[id(line)])
+                    and not (_OPENING_NUMBER.match(under[4]) or clue_text.heading_of(under[4]))):
+                col[k] = (*line[:4], was_of[id(line)])
+    return out
+
+
 def keeps_lines(old, new):
-    """Whether the column text `new` is `old` with lines run on and nothing else: each line of `old` inside one of its lines, each
-    of its lines opening as one of `old`'s, the headings the same lines in the same order. A column the run-on took for a page's
-    prose, or out of it, is not that: it loses lines, or brings in the list printed beside."""
+    """Whether the column text `new` is `old` with lines run on: each line of `old` inside one of its lines, its lines opening as
+    lines of `old` in `old`'s order, the headings the same lines. A column the run-on took for a page's prose, or out of it, is
+    not that."""
     olds, news = old.split("\n"), new.split("\n")
+    after = iter(olds)  # each `any` takes up where the last one stopped
     return ([o for o in olds if clue_text.heading_of(o)] == [n for n in news if clue_text.heading_of(n)]
             and all(any(o in n for n in news) for o in olds)
-            and all(not n or any(o and n.startswith(o) for o in olds) for n in news))
+            and all(any(n == o or o and n.startswith(o + " ") for o in after) for n in news if n))
 
 
 def laid_columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):

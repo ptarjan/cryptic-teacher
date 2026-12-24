@@ -46,6 +46,15 @@ def test_a_run_on_that_loses_a_line_is_not_taken():
     assert not fa.keeps_lines("DOWN\n1 Fish takes", "DOWN\n1 Fish takes\n13Flower"), "the list beside brought in"
 
 
+def test_a_count_run_on_is_taken_only_where_the_next_clue_follows():
+    without = [[(0, 0, 9, 9, "4 which might become alive"), (10, 9, 19, 9, "concerning"), (20, 0, 29, 9, "muddle has been going"),
+                (30, 0, 39, 9, "5 The French")]]
+    laid = [[(0, 0, 9, 9, "4 which might become alive on (1)"), (10, 9, 19, 9, "concerning"), (20, 0, 29, 9, "muddle has been going on (7)"),
+             (30, 0, 39, 9, "5 The French")]]
+    assert [line[4] for line in fa.run_on_only(without, laid)[0]] == [
+        "4 which might become alive", "concerning", "muddle has been going on (7)", "5 The French"]
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
