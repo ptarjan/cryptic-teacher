@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "BARMAID",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SACK",
+    "sure": 93,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "MINERALWATERS",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EARTH",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "ARMYGREATCOAT",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ROAD",
+    "sure": 82,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CRAMP",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "BATH",
+    "sure": 93,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "DISENGAGEMENT",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "SPINNER",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CUTUP",
+    "sure": 94,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "LAWN",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ACES",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "PERMANENT",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,51 @@
    "clue": {
     "text": "Over-big American hat",
     "enumeration": "5"
+   },
+   "solution": "GIBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Over",
+         "at": 0,
+         "note": "over can mean turned over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "big",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "American",
+       "at": 9,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States, so it stands for American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hat from the United States is several sizes too large.",
+     "walkthrough": "'Over-big' looks like a single description of size; the hyphen hides a break between an instruction and the word it acts on.",
+     "definitionFit": "A gibus is a collapsible opera hat, named after the Frenchman who made it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Over"
+    }
    }
   },
   {
@@ -42,6 +165,40 @@
    "clue": {
     "text": "Drops at Go (anag) (on to its stomach?)",
     "enumeration": "9"
+   },
+   "solution": "GASTROPOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on to its stomach?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 13,
+       "note": "anag is short for anagram, the setter's plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drops at Go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player falls flat as soon as the game starts.",
+     "walkthrough": "The setter simply prints the label 'anag'. The definition plays on the Greek roots of the answer, stomach and foot.",
+     "definitionFit": "A snail or slug belongs to this class, whose name means stomach-foot because it creeps on its underside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Drops"
+    }
    }
   },
   {
@@ -55,6 +212,31 @@
    "clue": {
     "text": "A lady barrister? She's put many into jug!",
     "enumeration": "7"
+   },
+   "solution": "BARMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lady barrister?",
+      "at": 0,
+      "meaning": "read it as a woman whose work is at the bar, though not the one in court"
+     },
+     {
+      "text": "She's put many into jug!",
+      "at": 18,
+      "meaning": "jug is slang for prison, but it is also a vessel for beer"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman lawyer has sent plenty of criminals to prison.",
+     "walkthrough": "'Barrister' and 'jug', British slang for prison, build a courtroom; the bar is in a pub and the jug holds beer.",
+     "definitionFit": "She works at the bar of a pub, where she has poured many pints into a jug."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jug"
+    }
    }
   },
   {
@@ -68,6 +250,30 @@
    "clue": {
     "text": "It might be useful for carrying off plunder",
     "enumeration": "4"
+   },
+   "solution": "SACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be useful for carrying off",
+      "at": 0,
+      "meaning": "a large bag of coarse cloth, handy for taking things away"
+     },
+     {
+      "text": "plunder",
+      "at": 36,
+      "meaning": "to loot a captured town"
+     }
+    ],
+    "explanation": {
+     "surface": "A robber could use this to take away the loot.",
+     "walkthrough": "It reads as one description of a burglar's bag; 'plunder' at the end is a second meaning in its own right.",
+     "definitionFit": "It is a big bag for taking goods away, and as a verb it means to pillage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plunder"
+    }
    }
   },
   {
@@ -81,6 +287,47 @@
    "clue": {
     "text": "A fellow to perform and his line is obviously music",
     "enumeration": "9"
+   },
+   "solution": "MANDOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obviously music",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a male person"
+      },
+      {
+       "words": "to perform",
+       "at": 9,
+       "gives": "DO",
+       "note": "to perform a task is to carry it out"
+      },
+      {
+       "words": "his line",
+       "at": 24,
+       "gives": "LINE",
+       "note": "the clue prints this word itself, and 'his' only ties it to the fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer has plainly made music his profession.",
+     "walkthrough": "'Line' looks like the fellow's trade but simply goes in as it stands. The definition is loose: it names music where the answer is an instrument that makes it.",
+     "definitionFit": "The instrument, usually spelt without the final E, is plucked to make music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -100,6 +347,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MINERALWATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well that is where these drinks should come from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Well that is where these drinks should come from",
+       "at": 0,
+       "note": "the first word looks like a casual opening, but it can be a noun: a spring or shaft in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody remarks on the proper source of the drinks.",
+     "walkthrough": "'Well' seems to be chat, as if a comma were missing after it. Take it as the hole in the ground and the drinks explain themselves.",
+     "definitionFit": "Such drinks rise naturally from a well or spring, with salts dissolved in them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -113,6 +389,46 @@
    "clue": {
     "text": "Not any more a hundred into one",
     "enumeration": "4"
+   },
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not any more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 23,
+       "note": "into means going inside, so one piece is put within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 28
+      },
+      {
+       "words": "a hundred",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can fit a hundred things into a single space these days.",
+     "walkthrough": "It reads like a remark about division that no longer works; the first three words stand alone.",
+     "definitionFit": "Something that was so in former times, but is so no longer, was true once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -126,6 +442,34 @@
    "clue": {
     "text": "Induct with all due ceremony",
     "enumeration": "7"
+   },
+   "solution": "INSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Induct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN STATE",
+     "parts": [
+      {
+       "words": "with all due ceremony",
+       "at": 7,
+       "note": "a phrase for doing something with full pomp, as a monarch travels or a dead leader lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be admitted to office with full formality.",
+     "walkthrough": "The clue flows as one instruction, but only its first word defines the answer; the rest describes it cut into two words.",
+     "definitionFit": "Both verbs mean to place someone formally in an office or position."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -139,6 +483,31 @@
    "clue": {
     "text": "The current means of escape for the world",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The current means of escape",
+      "at": 0,
+      "meaning": "in electrical wiring, the connection that lets a stray flow run safely into the ground"
+     },
+     {
+      "text": "the world",
+      "at": 32,
+      "meaning": "the planet we live on"
+     }
+    ],
+    "explanation": {
+     "surface": "Everyone on the planet has one present way of getting away.",
+     "walkthrough": "'Current' looks like 'present-day', but it is electricity. British wiring calls this safety connection the earth, where Americans say 'ground'.",
+     "definitionFit": "An electrical earth lets current escape to the ground, and the planet is our world."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -152,6 +521,46 @@
    "clue": {
     "text": "A race between two Poles and old Arab",
     "enumeration": "7"
+   },
+   "solution": "SARACEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old Arab",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 7,
+       "note": "between two things means standing in the gap with one on each side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two Poles",
+       "at": 15,
+       "gives": "SN",
+       "note": "S and N are the abbreviations for the South and North Poles"
+      },
+      {
+       "words": "A race",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men from Warsaw run against each other, with an elderly Arab looking on.",
+     "walkthrough": "The capital in 'Poles' suggests people from Poland; these are the ones at the ends of the Earth.",
+     "definitionFit": "It was the medieval European name for an Arab or Muslim, especially at the time of the Crusades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -165,6 +574,36 @@
    "clue": {
     "text": "One who charges a hypodermic syringe?",
     "enumeration": "7"
+   },
+   "solution": "ACCUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who charges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A CC USER",
+     "parts": [
+      {
+       "words": "a hypodermic syringe",
+       "at": 16,
+       "note": "a syringe is marked in cubic centimetres, abbreviated cc, so it can be called a thing that employs them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse fills a syringe ready for an injection.",
+     "walkthrough": "'Charges' looks like filling the syringe with its dose, but it is the legal sort of charging.",
+     "definitionFit": "To charge somebody is to allege that they committed an offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
    }
   },
   {
@@ -184,6 +623,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ARMYGREATCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top garment, of uniform cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top garment, of uniform cut",
+       "at": 0,
+       "note": "top can mean worn over everything else, and uniform can be a soldier's dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A first-rate piece of clothing has been evenly tailored.",
+     "walkthrough": "'Uniform' looks like an adjective meaning even; it is the noun, what soldiers wear.",
+     "definitionFit": "It is a heavy outer layer, worn on top of the rest and cut in military style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -197,6 +665,34 @@
    "clue": {
     "text": "Walker takes to it maybe",
     "enumeration": "4"
+   },
+   "solution": "ROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walker takes to it maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Walker takes to it maybe",
+       "at": 0,
+       "note": "to take to something can mean to grow fond of it, or to set out upon it, as a traveller on foot does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who walks might come to enjoy it.",
+     "walkthrough": "'Takes to it' sounds like developing a liking; here it is the start of a journey on foot.",
+     "definitionFit": "To take to the road is to set off on a journey, as a walker may."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -210,6 +706,30 @@
    "clue": {
     "text": "Restraint that can be extremely painful",
     "enumeration": "5"
+   },
+   "solution": "CRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restraint",
+      "at": 0,
+      "meaning": "something that confines or holds back, like the metal clamp a mason uses"
+     },
+     {
+      "text": "that can be extremely painful",
+      "at": 10,
+      "meaning": "a sudden tightening of a muscle, as swimmers and runners know"
+     }
+    ],
+    "explanation": {
+     "surface": "Being held back or tied up can hurt a great deal.",
+     "walkthrough": "It reads as one statement about being restrained; the painful thing is a separate meaning, a muscle seizing up.",
+     "definitionFit": "To cramp someone is to restrict them, and a muscular cramp is a sharply painful spasm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Restraint"
+    }
    }
   },
   {
@@ -223,6 +743,35 @@
    "clue": {
     "text": "This chap is cheeky!",
     "enumeration": "4"
+   },
+   "solution": "BATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This chap is cheeky!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This chap is cheeky!",
+       "at": 0,
+       "note": "a chap can also be the jaw or cheek of a pig, and one English city gives its name to that dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellow is being impudent.",
+     "walkthrough": "'Chap' looks like a man. A Bath chap is a British dish of cured pig's cheek, named after the city in Somerset, so it is cheeky in the literal sense.",
+     "definitionFit": "Put in front of 'chap', the city's name makes a dish of pig's cheek."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chap"
+    }
    }
   },
   {
@@ -234,8 +783,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Naval installation in 4 public vehicle gets overheated",
+    "text": "Naval installation in a public vehicle gets overheated",
     "enumeration": "5"
+   },
+   "solution": "BURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets overheated",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "installation in",
+       "at": 6,
+       "note": "installing is fitting one thing inside another, so one piece is set within the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a public vehicle",
+       "at": 22,
+       "gives": "BUS",
+       "note": "a bus carries members of the public"
+      },
+      {
+       "words": "Naval",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the abbreviation for Royal Navy, the British sea force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Equipment from the fleet is running too hot aboard a bus.",
+     "walkthrough": "'Naval installation' looks like a dockyard or base; split the phrase, and 'installation' says where to fit the naval letters.",
+     "definitionFit": "Something left too long on the heat is scorched, as food in a pan is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "installation"
+    }
    }
   },
   {
@@ -247,8 +838,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Where the film extra makes a be- ginning",
+    "text": "Where the film extra makes a beginning",
     "enumeration": "5"
+   },
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beginning",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON SET",
+     "parts": [
+      {
+       "words": "Where the film extra",
+       "at": 0,
+       "note": "the place where a member of the crowd in a picture does the job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor performer gets a first break in the movies.",
+     "walkthrough": "The surface is about starting a career; the first part only asks where such a performer works.",
+     "definitionFit": "It is the start of something, such as winter or an illness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +887,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOUBLEGANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ghosts",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "G.G.",
+       "at": 0,
+       "gives": "DOUBLEG",
+       "note": "the same letter is printed twice, so say what you see: a pair of that letter"
+      },
+      {
+       "words": "annoys",
+       "at": 5,
+       "gives": "ANGERS",
+       "note": "to annoy someone is to make them cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is upsetting the spirits that haunt the place.",
+     "walkthrough": "'G.G.' looks like a child's word for a horse, but describe the letters instead. The answer is the English form of the German 'doppelganger'.",
+     "definitionFit": "A doubleganger is an apparition of a living person, the English version of doppelganger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "G.G."
+    }
    }
   },
   {
@@ -281,6 +935,53 @@
    "clue": {
     "text": "Songs from withered up French town",
     "enumeration": "9"
+   },
+   "solution": "SERENADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "withered",
+       "at": 11,
+       "gives": "SERE",
+       "note": "sere is a literary word for dried up"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 20,
+         "note": "in a down clue up means towards the top, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French town",
+         "at": 23,
+         "gives": "SEDAN",
+         "note": "Sedan is a town in north-east France, known for the battle of 1870"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Music comes from a dried-up old town in France.",
+     "walkthrough": "'Withered up' looks like one phrase, but the two words do separate jobs.",
+     "definitionFit": "They are songs traditionally performed at night beneath a lover's window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -294,6 +995,30 @@
    "clue": {
     "text": "Detachment that, according to some, could solve the European military situation",
     "enumeration": "13"
+   },
+   "solution": "DISENGAGEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detachment",
+      "at": 0,
+      "meaning": "the state of being separated or uninvolved"
+     },
+     {
+      "text": "that, according to some, could solve the European military situation",
+      "at": 11,
+      "meaning": "in the Cold War some politicians proposed that both sides pull their forces back from central Europe"
+     }
+    ],
+    "explanation": {
+     "surface": "Some people think one body of troops could settle Europe's military problems.",
+     "walkthrough": "Beside 'military', 'Detachment' looks like a unit of soldiers; it means separation. The clue dates from 1962, when a mutual withdrawal of forces was a live proposal.",
+     "definitionFit": "Being uninvolved is one sense; the other is the pulling back of opposing armies, urged during the Cold War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Detachment"
+    }
    }
   },
   {
@@ -307,6 +1032,35 @@
    "clue": {
     "text": "His yarn may be verbally entertaining or materially useful",
     "enumeration": "7"
+   },
+   "solution": "SPINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His yarn may be verbally entertaining or materially useful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His yarn may be verbally entertaining or materially useful",
+       "at": 0,
+       "note": "a yarn is a tale and also a thread, and 'materially' hints at cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's stories may amuse people or do them some practical good.",
+     "walkthrough": "'Materially' looks like 'to a real extent', but it points to fabric: one man tells tales, the other makes thread.",
+     "definitionFit": "One spins a yarn by telling a tale, or spins yarn by twisting fibres into thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "materially"
+    }
    }
   },
   {
@@ -318,8 +1072,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Skill must be raised and few are indisposed to toil",
+    "text": "Skill must be raised and five are indisposed to toil",
     "enumeration": "7"
+   },
+   "solution": "TRAVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "toil",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "must be raised",
+         "at": 6,
+         "note": "in a down clue raising sends letters up the grid, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Skill",
+         "at": 0,
+         "gives": "ART",
+         "note": "art can mean skill, as in the art of conversation"
+        }
+       ]
+      },
+      {
+       "words": "five",
+       "at": 25,
+       "gives": "V",
+       "note": "V is the Roman numeral for 5"
+      },
+      {
+       "words": "are indisposed",
+       "at": 30,
+       "gives": "AIL",
+       "note": "to be indisposed is to be unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Standards need to improve, and five people do not feel like working.",
+     "walkthrough": "'Indisposed to toil' sounds like being unwilling to work; break it after 'indisposed', which here means unwell.",
+     "definitionFit": "It is a literary word for hard and painful labour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indisposed"
+    }
    }
   },
   {
@@ -333,6 +1140,41 @@
    "clue": {
     "text": "A feature of ups and downs in teaching or preaching",
     "enumeration": "4"
+   },
+   "solution": "CHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A feature of ups and downs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in tells you to look inside the words that come next for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teaching or preaching",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schoolmasters and clergymen both have their good days and bad days.",
+     "walkthrough": "'Feature' is a part of the face. The run of letters can be found in 'teaching' and again in 'preaching'.",
+     "definitionFit": "It is a facial feature, held up in good spirits and dropped in bad ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -352,6 +1194,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How one might feel if such a stroke gave a catch?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How one might feel if such a stroke gave a catch?",
+       "at": 0,
+       "note": "a batsman in cricket is out if a fielder catches the ball, so a slicing shot that sends it into the air is a sad mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman wonders how he would feel if his shot were caught.",
+     "walkthrough": "In cricket a cut is a slicing shot. Played in the air it goes up to a fielder, and the batsman, out caught, is upset.",
+     "definitionFit": "To be cut up is to be upset, as a batsman is when a cut goes up and is caught."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stroke"
+    }
    }
   },
   {
@@ -365,6 +1236,55 @@
    "clue": {
     "text": "He has a battered hat for open country",
     "enumeration": "5"
+   },
+   "solution": "HEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open country",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 3,
+       "note": "to have something is to hold it alongside, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "battered",
+         "at": 9,
+         "note": "battered means knocked out of shape, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man keeps a shabby old hat to wear on country walks.",
+     "definitionFit": "A heath is a stretch of open, uncultivated land, often covered in heather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "battered"
+    }
    }
   },
   {
@@ -378,6 +1298,30 @@
    "clue": {
     "text": "Material for a gardener to cut",
     "enumeration": "4"
+   },
+   "solution": "LAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0,
+      "meaning": "a fine linen or cotton fabric, once used for bishops' sleeves"
+     },
+     {
+      "text": "for a gardener to cut",
+      "at": 9,
+      "meaning": "an area of grass that needs regular mowing"
+     }
+    ],
+    "explanation": {
+     "surface": "A gardener has been given some cloth to snip.",
+     "walkthrough": "'Material' and 'cut' suggest dressmaking; the gardener's cutting is done with a mower.",
+     "definitionFit": "It is a fine linen or cotton cloth, and also the grass that a gardener mows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -391,6 +1335,51 @@
    "clue": {
     "text": "Past get-up a citizen of old was proud to wear",
     "enumeration": "4"
+   },
+   "solution": "TOGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "citizen of old was proud to wear",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 9,
+         "note": "in a down clue up means towards the top, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Past get",
+         "at": 0,
+         "gives": "GOT",
+         "note": "this asks for the past tense of the verb 'get'"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from long ago took pride in an old-fashioned outfit.",
+     "walkthrough": "'Get-up' looks like an outfit, which suits the answer; divide it at the hyphen, and 'Past' is about grammar.",
+     "definitionFit": "It was the robe that marked a Roman citizen, who was entitled to wear it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get-up"
+    }
    }
   },
   {
@@ -404,6 +1393,35 @@
    "clue": {
     "text": "Excellent service pilots?",
     "enumeration": "4"
+   },
+   "solution": "ACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excellent service pilots?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Excellent service pilots?",
+       "at": 0,
+       "note": "the service may be the air force, or the stroke that starts a point in tennis; one word covers the best of each"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The air force has some very fine flyers.",
+     "walkthrough": "'Service' is the armed forces on the surface, but it also suggests tennis, where an unreturned serve has the same name as a top fighter pilot.",
+     "definitionFit": "Fighter pilots with many victories are aces, and so are unreturnable serves in tennis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -417,6 +1435,41 @@
    "clue": {
     "text": "Half score well read men, strong bands for muscle too",
     "enumeration": "7"
+   },
+   "solution": "TENDONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong bands for muscle too",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Half score",
+       "at": 0,
+       "gives": "TEN",
+       "note": "a score is twenty, so half of it is this number"
+      },
+      {
+       "words": "well read men",
+       "at": 11,
+       "gives": "DONS",
+       "note": "dons are university teachers, especially at Oxford and Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half the scholars achieve something, and they have powerful muscles as well.",
+     "walkthrough": "'Half score' reads like some people getting points, but 'score' is the old word for twenty.",
+     "definitionFit": "These are the tough cords of tissue that attach muscle to bone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -430,6 +1483,42 @@
    "clue": {
     "text": "A fruity alternative to a Somerset town",
     "enumeration": "7"
+   },
+   "solution": "ORCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fruity",
+      "at": 0,
+      "note": "the adjective stands on its own here, short for 'a fruity place'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alternative",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "words": "Somerset town",
+       "at": 26,
+       "gives": "CHARD",
+       "note": "Chard is a town in Somerset, a county in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tired of a town in the west of England seeks a more flavoursome place.",
+     "walkthrough": "The definition is only an adjective, but the whole clue helps it: land full of fruit trees is a pleasant change from a town.",
+     "definitionFit": "Land planted with apple, pear or cherry trees is a fruity place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {
@@ -443,6 +1532,31 @@
    "clue": {
     "text": "In this way lie the sleepers; for all time",
     "enumeration": "9"
+   },
+   "solution": "PERMANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this way lie the sleepers",
+      "at": 0,
+      "meaning": "sleepers are the British name for the beams under railway lines, and the track they lie in is a certain kind of 'way'"
+     },
+     {
+      "text": "for all time",
+      "at": 30,
+      "meaning": "lasting without end"
+     }
+    ],
+    "explanation": {
+     "surface": "People lie asleep in this position for ever, as though in their graves.",
+     "walkthrough": "'Sleepers' look like people at rest. In Britain they are the beams under the rails (American 'ties'), and the finished track is called the permanent way.",
+     "definitionFit": "The permanent way is the railway track with its sleepers, and something everlasting endures for all time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sleepers"
+    }
    }
   },
   {
@@ -456,6 +1570,42 @@
    "clue": {
     "text": "Singular items, either way",
     "enumeration": "5"
+   },
+   "solution": "SOLOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singular items",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "either way",
+       "at": 16,
+       "note": "either way says the word reads the same from left to right and from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Singular items",
+       "at": 0,
+       "gives": "SOLOS",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are unusual objects, whichever way you look at them.",
+     "walkthrough": "'Singular' suggests strange or remarkable; here it is about being performed by one person.",
+     "definitionFit": "Each is an item on a musical programme performed by a single person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singular"
+    }
    }
   }
  ]
