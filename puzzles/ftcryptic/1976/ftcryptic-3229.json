@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "GHOST",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "REGISTRAR",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "NATIVEWIT",
+    "sure": 93,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "LOSEHEART",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LIVE",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EYELOTION",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "RENTFREE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "AIRHOSTESS",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ANGLE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "DIVINER",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "KEEPER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -44,10 +107,35 @@
      }
     ]
    },
+   "solution": "GOFORA",
    "group": [
     "1-across",
     "4-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pop off",
+      "at": 0,
+      "meaning": "a slang way of saying to die"
+     },
+     {
+      "text": "get a drink",
+      "at": 11,
+      "meaning": "to head out for a glass of ale, taking the slang phrase at its word: the Staffordshire brewing town gave its name to a strong beer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone slips out for a quick drink.",
+     "walkthrough": "'Pop off' reads as a quick exit to the pub, but it is slang for dying. The phrase was RAF slang for being killed, and one story traces it to a trip out for a beer.",
+     "definitionFit": "It is British slang for being killed or ruined, and taken literally it means heading out for a beer named after a brewing town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pop"
+    }
+   }
   },
   {
    "number": 1,
@@ -58,8 +146,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Writer getting no credit or 2 spirit",
+    "text": "Writer getting no credit or a spirit",
     "enumeration": "5"
+   },
+   "solution": "GHOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer getting no credit",
+      "at": 0,
+      "meaning": "one who writes a book that is published under someone else's name"
+     },
+     {
+      "text": "a spirit",
+      "at": 28,
+      "meaning": "an apparition of a dead person"
+     }
+    ],
+    "explanation": {
+     "surface": "An author is denied both recognition and a stiff drink.",
+     "walkthrough": "'Spirit' suggests a drink, but it is one that haunts. The unnamed writer is the kind who produces a celebrity's memoirs.",
+     "definitionFit": "An author who writes under another's name is called this, and so is an apparition that haunts a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -73,6 +185,40 @@
    "clue": {
     "text": "Broken leg a fan ascribed to Spanish political party",
     "enumeration": "7"
+   },
+   "solution": "FALANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish political party",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters are to be put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leg a fan",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supporter's fractured limb is blamed on politicians in Spain.",
+     "walkthrough": "The answer was the fascist movement founded in 1933 that became the only legal party under Franco.",
+     "definitionFit": "This fascist movement was the only legal party in Spain under Franco."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fan"
+    }
    }
   },
   {
@@ -86,6 +232,31 @@
    "clue": {
     "text": "Man with the Rolls is a hospital doctor",
     "enumeration": "9"
+   },
+   "solution": "REGISTRAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man with the Rolls",
+      "at": 0,
+      "meaning": "an official who keeps the rolls, the lists of names and records"
+     },
+     {
+      "text": "hospital doctor",
+      "at": 24,
+      "meaning": "in Britain, a middle-ranking doctor training to be a specialist"
+     }
+    ],
+    "explanation": {
+     "surface": "A medic at the hospital drives a very expensive car.",
+     "walkthrough": "'The Rolls' looks like a Rolls-Royce car, but the rolls are official lists of names, and this man keeps them.",
+     "definitionFit": "One is an official who keeps lists of names; the other is a British doctor ranking below a consultant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rolls"
+    }
    }
   },
   {
@@ -98,7 +269,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "BURTON"
   },
   {
    "number": 5,
@@ -111,6 +283,48 @@
    "clue": {
     "text": "Hindrance at Lake Success being without a tenant",
     "enumeration": "5"
+   },
+   "solution": "UNLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without a tenant",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 10,
+       "note": "at means beside, so one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lake Success",
+       "at": 13,
+       "gives": "UN",
+       "note": "the UN had its temporary headquarters at Lake Success, New York, from 1946 to 1951"
+      },
+      {
+       "words": "Hindrance",
+       "at": 0,
+       "gives": "LET",
+       "note": "a let is an old word for an obstacle, as in 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble at a lakeside property is that nobody is renting it.",
+     "walkthrough": "Lake Success is a village on Long Island, New York, where the United Nations met before its Manhattan building was ready.",
+     "definitionFit": "A property that nobody is renting has no occupier paying for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Success"
+    }
    }
   },
   {
@@ -124,6 +338,41 @@
    "clue": {
     "text": "Change of course was in front until brought down",
     "enumeration": "7"
+   },
+   "solution": "TACKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brought down",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change of course",
+       "at": 0,
+       "gives": "TACK",
+       "note": "a tack is a sailing boat's change of direction"
+      },
+      {
+       "words": "was in front",
+       "at": 17,
+       "gives": "LED",
+       "note": "to be in front is to lead, so was in front is led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner who swerved into the lead was then felled.",
+     "walkthrough": "The change of course is a sailing one, made by turning the boat's bow through the wind. The bringing down is done in football or rugby.",
+     "definitionFit": "A rugby player running with the ball is stopped and felled this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -143,6 +392,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NATIVEWIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intelligence of an oyster catcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Intelligence of an oyster catcher",
+       "at": 0,
+       "note": "an oyster reared in British beds goes by another name, one that also means inborn, so the brains needed to catch it can be described with that word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A black and white wading bird shows how clever it is.",
+     "walkthrough": "The oystercatcher is a shore bird, but the clue prints two words: this is someone who catches oysters. British oysters, such as those from Whitstable, are called natives.",
+     "definitionFit": "It means inborn common sense, and since British oysters are called natives, an oyster gatherer's cleverness could be described that way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catcher"
+    }
    }
   },
   {
@@ -156,6 +434,54 @@
    "clue": {
     "text": "Artistic pastiche takes officer 50 years",
     "enumeration": "7"
+   },
+   "solution": "COLLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistic pastiche",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 18,
+       "note": "takes means picks up, so the first piece has the others added after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "officer",
+       "at": 24,
+       "gives": "COL",
+       "note": "Col is the abbreviation for Colonel, an army officer"
+      },
+      {
+       "words": "50",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "years",
+       "at": 35,
+       "gives": "AGE",
+       "note": "an age is a long stretch of years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A work of imitation art occupies an army man for half a century.",
+     "walkthrough": "'50 years' looks like one span of time, but the number and the years are separate pieces.",
+     "definitionFit": "Both are works of art put together from bits and pieces taken from elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "years"
+    }
    }
   },
   {
@@ -169,6 +495,48 @@
    "clue": {
     "text": "Calm down accountant entering consolation tournament",
     "enumeration": "7"
+   },
+   "solution": "PLACATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calm down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 21,
+       "note": "entering means going in, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "consolation tournament",
+       "at": 30,
+       "gives": "PLATE",
+       "note": "a plate is a secondary competition for those knocked out early from the main one"
+      },
+      {
+       "words": "accountant",
+       "at": 10,
+       "gives": "CA",
+       "note": "CA stands for Chartered Accountant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous bookkeeper is soothed as they join a contest for early losers.",
+     "walkthrough": "In sport, teams beaten in the first rounds of a cup may play on for a lesser trophy, the plate.",
+     "definitionFit": "To soothe someone who is angry is to make them less agitated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Calm"
+    }
    }
   },
   {
@@ -188,6 +556,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSEHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become too discouraged",
+      "at": 0,
+      "meaning": "to give up hope or courage"
+     },
+     {
+      "text": "fall in love",
+      "at": 26,
+      "meaning": "to give one's affections to somebody, usually said with 'one's' in the middle of the phrase"
+     }
+    ],
+    "explanation": {
+     "surface": "A person is so disheartened that romance is no longer possible.",
+     "walkthrough": "The clue reads as one sad story, but each half is a separate meaning. The romantic sense usually has 'one's' in the middle.",
+     "definitionFit": "To despair is to run out of courage, and to be smitten is to give away one's affections to another person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
    }
   },
   {
@@ -211,6 +603,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ATONESPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the job",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Makes up",
+       "at": 0,
+       "gives": "ATONES",
+       "note": "to make up for a wrong is to atone, so makes up is atones"
+      },
+      {
+       "words": "correspondence",
+       "at": 9,
+       "gives": "POST",
+       "note": "letters that are sent and delivered are post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee invents letters while at work.",
+     "walkthrough": "'Makes up' suggests inventing, but it is making amends. The six letters of that word are split differently in the answer.",
+     "definitionFit": "Someone on duty is in the place where they are meant to be working."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Makes"
+    }
    }
   },
   {
@@ -224,6 +651,30 @@
    "clue": {
     "text": "Experience not recorded",
     "enumeration": "4"
+   },
+   "solution": "LIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experience",
+      "at": 0,
+      "meaning": "a verb: to go through something, as in 'to experience a nightmare'"
+     },
+     {
+      "text": "not recorded",
+      "at": 11,
+      "meaning": "said of a broadcast that goes out as it happens"
+     }
+    ],
+    "explanation": {
+     "surface": "Something that happened to a person was never written down.",
+     "walkthrough": "'Experience' looks like a noun but is a verb, and 'recorded' is about taping a programme, not about keeping notes.",
+     "definitionFit": "One can go through a nightmare or a dream, and a broadcast shown as it happens has not been taped beforehand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recorded"
+    }
    }
   },
   {
@@ -237,6 +688,42 @@
    "clue": {
     "text": "Poles ever ready with derisive remark",
     "enumeration": "5"
+   },
+   "solution": "SNEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "derisive remark",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poles",
+       "at": 0,
+       "gives": "SN",
+       "note": "S and N are the abbreviations for the South and North poles"
+      },
+      {
+       "words": "ever",
+       "at": 6,
+       "gives": "EER",
+       "note": "e'er is the poetic short form of ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Warsaw always have a mocking comment to hand.",
+     "walkthrough": "'Poles' are the ends of the Earth, not people from Poland. Ever Ready was also a British make of battery, which has poles of its own.",
+     "definitionFit": "A mocking comment is made with scorn or contempt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -256,6 +743,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHEERSILK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not diluted",
+       "at": 9,
+       "gives": "SHEER",
+       "note": "undiluted means pure or utter, which is sheer"
+      },
+      {
+       "words": "counsel",
+       "at": 24,
+       "gives": "SILK",
+       "note": "a silk is a senior British barrister, a King's or Queen's Counsel, named after the silk gown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Evidence was put before the court without being watered down by the barrister.",
+     "walkthrough": "'Material' suggests legal evidence, but it is cloth. In Britain a senior barrister is named after the gown they wear.",
+     "definitionFit": "It is a fine, see-through fabric used for scarves and blouses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
    }
   },
   {
@@ -275,6 +804,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EYESDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opening words at bingo",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Observers",
+       "at": 0,
+       "gives": "EYES",
+       "note": "eyes are what observe, so they are observers"
+      },
+      {
+       "words": "depressed",
+       "at": 10,
+       "gives": "DOWN",
+       "note": "down is an informal word for feeling sad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Onlookers are made gloomy by the first call of a bingo session.",
+     "walkthrough": "In British bingo halls the caller says this to tell players to look at their cards because the game is starting.",
+     "definitionFit": "The bingo caller announces the start of a game with this phrase, telling players to look at their cards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Observers"
+    }
    }
   },
   {
@@ -294,6 +858,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EYELOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This could bring a sight better relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This could bring a sight better relief",
+       "at": 0,
+       "note": "'a sight better' usually means 'much better', but here the sight is a person's vision, and what brings it relief is a soothing liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something promises to ease a pain much more effectively.",
+     "walkthrough": "'A sight better' is informal English for 'a great deal better'; take 'sight' as vision and the relief comes from a bottle at the chemist's.",
+     "definitionFit": "It is a soothing liquid used to bathe sore or tired organs of vision."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sight"
+    }
    }
   },
   {
@@ -313,6 +906,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RENTFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letting payment become tearless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Letting payment become tearless",
+       "at": 0,
+       "note": "a letting payment is what a tenant hands over, and the same word also means a rip or tear, so being 'tearless' is being without it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paying the landlord no longer makes anyone cry.",
+     "walkthrough": "'Tearless' suggests dry eyes, but the tear is a rip in cloth, and the word for such a rip is also the word for a tenant's payment.",
+     "definitionFit": "A tenant who pays the landlord nothing lives like this, and cloth with no rip in it could be described the same way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tearless"
+    }
    }
   },
   {
@@ -326,6 +948,42 @@
    "clue": {
     "text": "Can town in Herts produce such merchandise?",
     "enumeration": "7"
+   },
+   "solution": "TINWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such merchandise",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0,
+       "gives": "TIN",
+       "note": "a can is a metal container, or tin"
+      },
+      {
+       "words": "town in Herts",
+       "at": 4,
+       "gives": "WARE",
+       "note": "Ware is a town in Hertfordshire, a county north of London; Herts is its short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a Hertfordshire place is able to manufacture certain goods.",
+     "walkthrough": "'Can' looks like the verb that opens a question, but it is the metal container. 'Such' points back to it, so the goods are made of that metal.",
+     "definitionFit": "These are goods made of the metal used for cans, which is what 'such' points back to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Can"
+    }
    }
   },
   {
@@ -339,6 +997,45 @@
    "clue": {
     "text": "Bird to be sorry for is beheaded",
     "enumeration": "5"
+   },
+   "solution": "EGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is beheaded",
+       "at": 21,
+       "note": "to behead is to cut off the head, so a word loses its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be sorry for",
+       "at": 5,
+       "gives": "REGRET",
+       "note": "to be sorry for something is to regret it"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pitiable bird has its head chopped off.",
+     "walkthrough": "'To be sorry for' suggests pitying the bird, but it means feeling remorse about something.",
+     "definitionFit": "This is a white wading member of the heron family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sorry"
+    }
    }
   },
   {
@@ -352,6 +1049,35 @@
    "clue": {
     "text": "Way out deserter takes part of rigging",
     "enumeration": "7"
+   },
+   "solution": "RATLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of rigging",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RAT LINE",
+     "parts": [
+      {
+       "words": "Way out deserter takes",
+       "at": 0,
+       "note": "a deserter is a rat, and the route by which one gets away is a line, as in 'line of escape'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor jumping ship climbs down some of the ropes.",
+     "walkthrough": "A rat is a deserter because rats are said to leave a sinking ship. The rigging part is one of the small ropes that form a ladder up a ship's shrouds.",
+     "definitionFit": "It is one of the short ropes tied across a ship's shrouds to make a ladder for sailors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
    }
   },
   {
@@ -365,6 +1091,63 @@
    "clue": {
     "text": "A lot of fish obtained on credit by a non-starter",
     "enumeration": "4"
+   },
+   "solution": "CRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of fish obtained",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 33,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 26,
+       "gives": "CR",
+       "note": "CR is the abbreviation for credit used in accounts"
+      },
+      {
+       "words": "a",
+       "at": 36,
+       "gives": "A"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 42,
+         "note": "the starter of a word is the letter it begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "non",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who never gets going buys a big haul of fish without paying yet.",
+     "walkthrough": "'Non-starter' looks like a hopeless case; split it at the hyphen and it asks for the starter of 'non'. The answer is an old measure for landed herring, about 37 gallons.",
+     "definitionFit": "It is a measure of fresh herrings as landed, about 37 gallons, so it is a large quantity of catch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "non-starter"
+    }
    }
   },
   {
@@ -384,6 +1167,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRHOSTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flighty girl in uniform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flighty girl in uniform",
+       "at": 0,
+       "note": "'flighty' is to be taken literally, as having to do with flights, and the uniform is the one worn at work on a plane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fickle young woman is wearing a uniform.",
+     "walkthrough": "'Flighty' normally means fickle, but here it means spending the working day on flights. The clue is from 1976, when cabin crew were called this and spoken of as girls.",
+     "definitionFit": "A member of the cabin crew wears a uniform and works on flights."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flighty"
+    }
    }
   },
   {
@@ -397,6 +1209,29 @@
    "clue": {
     "text": "Point of view of early invader",
     "enumeration": "5"
+   },
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Point of view",
+      "at": 0,
+      "meaning": "the slant from which a subject is approached"
+     },
+     {
+      "text": "early invader",
+      "at": 17,
+      "meaning": "a member of a Germanic people who settled in Britain in the fifth century"
+     }
+    ],
+    "explanation": {
+     "surface": "History is seen through the eyes of someone who attacked long ago.",
+     "walkthrough": "The invader belonged to one of the peoples who came to Britain with the Saxons and Jutes, and who gave England its name.",
+     "definitionFit": "A journalist's slant on a story is one sense; the other is a member of the Germanic people who gave England its name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -410,6 +1245,42 @@
    "clue": {
     "text": "Used to make old Bob shut up",
     "enumeration": "5"
+   },
+   "solution": "SPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old Bob",
+       "at": 13,
+       "gives": "S",
+       "note": "a bob was a shilling, a British coin before decimal money in 1971, and S is its abbreviation"
+      },
+      {
+       "words": "shut up",
+       "at": 21,
+       "gives": "PENT",
+       "note": "shut up means confined, or pent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had a habit of silencing an elderly man called Robert.",
+     "walkthrough": "'Used to' looks like a past habit, but 'Used' stands alone. The capital B disguises a bob, slang for a shilling, the British coin dropped with decimal money in 1971.",
+     "definitionFit": "Money that has been paid out, or energy that has gone, has been consumed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -423,6 +1294,64 @@
    "clue": {
     "text": "Spanish gent kept out of sight by a student on leave",
     "enumeration": "7"
+   },
+   "solution": "HIDALGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish gent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 31,
+       "note": "by means next to, so the pieces stand side by side"
+      },
+      {
+       "text": "on",
+       "at": 44,
+       "note": "on here means attached to, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kept out of sight",
+       "at": 13,
+       "gives": "HID",
+       "note": "kept out of sight means concealed, or hid"
+      },
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      },
+      {
+       "words": "student",
+       "at": 36,
+       "gives": "L",
+       "note": "L stands for learner, as on the L-plates of a British learner driver"
+      },
+      {
+       "words": "leave",
+       "at": 47,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holidaying student conceals a gentleman from Spain.",
+     "walkthrough": "'On leave' looks like a holiday, but 'leave' is a plain verb of departure.",
+     "definitionFit": "In Spain this was the title of a member of the lower nobility."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -436,6 +1365,29 @@
    "clue": {
     "text": "More heavenly kind of prophet",
     "enumeration": "7"
+   },
+   "solution": "DIVINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More heavenly",
+      "at": 0,
+      "meaning": "a comparative: closer to a god, or more delightful"
+     },
+     {
+      "text": "kind of prophet",
+      "at": 14,
+      "meaning": "a person who foretells things or finds what is hidden, such as water underground"
+     }
+    ],
+    "explanation": {
+     "surface": "One sort of prophet is holier than the others.",
+     "walkthrough": "The first half is an adjective with a comparative ending; the second is a person, where the same ending means 'one who does it'.",
+     "definitionFit": "One sense is a comparative meaning more godlike; the other is someone who foresees the future or senses hidden water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -449,6 +1401,31 @@
    "clue": {
     "text": "Cricketer who doesn't go off",
     "enumeration": "6"
+   },
+   "solution": "KEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricketer",
+      "at": 0,
+      "meaning": "the player who crouches behind the wicket to catch the ball"
+     },
+     {
+      "text": "who doesn't go off",
+      "at": 10,
+      "meaning": "one that stays fresh, as food does when it has not gone bad"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket player stays on the field throughout.",
+     "walkthrough": "'Go off' suggests leaving the pitch, but it is what milk does when it turns sour. The cricketer is the one who stands behind the wicket with gloves on.",
+     "definitionFit": "The gloved player behind the stumps has this name, and something that stays fresh and does not turn sour could be called the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -462,6 +1439,41 @@
    "clue": {
     "text": "Order during depression",
     "enumeration": "6"
+   },
+   "solution": "INDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "during",
+       "at": 6,
+       "gives": "IN",
+       "note": "during means in the course of, or in"
+      },
+      {
+       "words": "depression",
+       "at": 13,
+       "gives": "DENT",
+       "note": "a depression in a surface is a dent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods are requested at a time of economic slump.",
+     "walkthrough": "'Depression' suggests an economic slump, but it is a hollow in a surface. The answer is a British business word for an official requisition for goods.",
+     "definitionFit": "In British business and military use, it is an official requisition for goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   }
  ]
