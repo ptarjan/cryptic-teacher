@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "MIDDLEMAN",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "PUTOUT",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PARTERRE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "AIRLINER",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SWEETMEAT",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CORVETTE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "RETORT",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FAIRISLE",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "BANANA",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "REPORT",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "BATTLE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,83 @@
    "clue": {
     "text": "A sea of endless black swirls round about it",
     "enumeration": "6"
+   },
+   "solution": "BALTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 30,
+       "note": "round tells us that one piece encircles another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swirls",
+         "at": 23,
+         "note": "swirling is turning about in confusion, so letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endless",
+           "at": 9,
+           "note": "something endless lacks its end, so a final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "black",
+           "at": 17
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 36,
+         "note": "to turn about is to face the other way, so letters here run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dark waters eddy without end around some spot in the ocean.",
+     "walkthrough": "'Round about' reads as one idiom in the surface, but each word gives a separate instruction.",
+     "definitionFit": "This is the sea in northern Europe between Sweden and Poland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -42,6 +182,40 @@
    "clue": {
     "text": "Some schoolboys are familiar with the top half and are to make ready",
     "enumeration": "7"
+   },
+   "solution": "PREPARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make ready",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Some schoolboys are familiar with the top half",
+       "at": 0,
+       "gives": "PREP",
+       "note": "prep is homework, or the junior private school itself, both well known to some British schoolboys"
+      },
+      {
+       "words": "are",
+       "at": 51,
+       "gives": "ARE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain pupils know the upper part of something and are getting set.",
+     "walkthrough": "'The top half' is the upper part of the answer as it is written downwards in the grid.",
+     "definitionFit": "To get something set up beforehand is to make it ready."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -55,6 +229,34 @@
    "clue": {
     "text": "Between the producer and you he doubtless gets his cut",
     "enumeration": "9"
+   },
+   "solution": "MIDDLEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Between the producer and you he doubtless gets his cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Between the producer and you he doubtless gets his cut",
+       "at": 0,
+       "note": "think of commerce: goods travel from maker to buyer, and a trader on the way takes a share of the price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone standing between a producer and the public seems sure to be cut.",
+     "walkthrough": "'Producer' suggests the theatre or films and 'cut' an injury or an edit; here the one makes goods and the other is a share of the profit.",
+     "definitionFit": "An intermediary buys from the maker, sells to the consumer and keeps a share of the money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -68,6 +270,49 @@
    "clue": {
     "text": "Stop, the side-street is wrecked",
     "enumeration": "6"
+   },
+   "solution": "DESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 25,
+         "note": "something wrecked is broken up, so the letters are smashed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "side",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "street",
+       "at": 15,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is warned to halt because the little road ahead is in ruins.",
+     "definitionFit": "Both verbs mean to cease doing something, as in a legal 'cease and' order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    }
    }
   },
   {
@@ -87,6 +332,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disconcerted",
+      "at": 0,
+      "meaning": "this sense is upset or annoyed by some inconvenience"
+     },
+     {
+      "text": "as puss might well be at night",
+      "at": 13,
+      "meaning": "a household cat is traditionally sent outdoors at bedtime"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is as upset as a cat might be in the dark.",
+     "walkthrough": "The surface makes the cat an example of being upset; the second half is really the householder's bedtime chore.",
+     "definitionFit": "Someone annoyed by an inconvenience feels this way, and a cat ejected from the house for the night has had it done to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Disconcerted"
+    }
    }
   },
   {
@@ -100,6 +370,30 @@
    "clue": {
     "text": "Ground for the gardener and the theatre-goer",
     "enumeration": "8"
+   },
+   "solution": "PARTERRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ground for the gardener",
+      "at": 0,
+      "meaning": "a level area of a formal garden laid out in flower beds"
+     },
+     {
+      "text": "the theatre-goer",
+      "at": 28,
+      "meaning": "'Ground' carries over: the part of a theatre's ground floor behind the orchestra seats"
+     }
+    ],
+    "explanation": {
+     "surface": "One plot of land pleases both a plant lover and a lover of plays.",
+     "walkthrough": "'Ground' serves both people: earth for one, the ground floor of the auditorium for the other.",
+     "definitionFit": "The French word, literally 'on the ground', names both a formal arrangement of flower beds and an area of theatre seating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ground"
+    }
    }
   },
   {
@@ -113,6 +407,49 @@
    "clue": {
     "text": "Add 'em together, as the Red Indian might put it!",
     "enumeration": "5"
+   },
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as the Red Indian might put it",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 8,
+       "note": "together tells us that the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Add",
+       "at": 0,
+       "gives": "TOT",
+       "note": "to tot, usually 'tot up', is to add"
+      },
+      {
+       "words": "'em",
+       "at": 4,
+       "gives": "EM",
+       "note": "'em is them with its opening letters dropped in speech, giving EM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a companion to do a sum, in the speech of a Native American.",
+     "walkthrough": "'Red Indian' is a dated term, now considered offensive, for a Native American. 'Put it' suggests speech, but the thing is a carved emblem that is put up.",
+     "definitionFit": "Some Native American peoples adopted a natural object or animal as a clan emblem, carving it on poles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -126,6 +463,57 @@
    "clue": {
     "text": "Haphazardly puts airs on, being on a higher plane of course",
     "enumeration": "8"
+   },
+   "solution": "UPSTAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being on a higher plane of course",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on tells us that one piece is tacked on to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Haphazardly",
+         "at": 0,
+         "note": "haphazardly means in no particular order, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "puts",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "airs",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone affects superiority now and then, thinking themselves above everybody else.",
+     "walkthrough": "'On a higher plane' sounds spiritual or snobbish, but it is simply the next floor of a house.",
+     "definitionFit": "The upper floor of a house is literally a higher level than the ground floor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plane"
+    }
    }
   },
   {
@@ -145,6 +533,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instruction to, ventilate the flying-boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An instruction to, ventilate the flying-boat",
+       "at": 0,
+       "note": "split at its hyphen, the word becomes an order to let a breeze through a large passenger ship; whole, it is a craft that flies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crew of a seaplane are told to let in some fresh air.",
+     "walkthrough": "'Flying-boat' does not mean a seaplane here: it is a playful name for a passenger aircraft, whose second half is a big ship.",
+     "definitionFit": "A large passenger aircraft is a 'boat' that flies, and its two halves together sound like a command to freshen a ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flying-boat"
+    }
    }
   },
   {
@@ -158,6 +575,42 @@
    "clue": {
     "text": "Express disapproval yet seemingly all in favour of the match",
     "enumeration": "7"
+   },
+   "solution": "PROTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express disapproval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "yet seemingly all in favour of",
+       "at": 20,
+       "gives": "PRO",
+       "note": "pro means in favour of, as in 'pros and cons'"
+      },
+      {
+       "words": "match",
+       "at": 55,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic complains about a game while appearing to support it.",
+     "walkthrough": "The contradiction is the point: the word for objecting breaks into two parts that sound like support for a big cricket match.",
+     "definitionFit": "To object publicly is to express disapproval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -171,6 +624,54 @@
    "clue": {
     "text": "It's not so hot when the favourite is backed 500-1 on!",
     "enumeration": "5"
+   },
+   "solution": "TEPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not so hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 38,
+         "note": "backed can mean turned back, so letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "favourite",
+         "at": 25,
+         "gives": "PET",
+         "note": "a pet is a favourite, as in 'teacher's pet'"
+        }
+       ]
+      },
+      {
+       "words": "500-1 on",
+       "at": 45,
+       "gives": "ID",
+       "note": "in betting, 'on' turns the odds round, so 500-1 on is 1 to 500: I and D in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is little excitement in betting on a horse at ridiculously short odds.",
+     "walkthrough": "'Backed' suggests a bet on a horse, and the odds look like mere colour, but the figures are Roman numerals.",
+     "definitionFit": "Something lukewarm is only slightly warm, so it is not so hot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "backed"
+    }
    }
   },
   {
@@ -184,6 +685,35 @@
    "clue": {
     "text": "A confection which is not sold with the beef",
     "enumeration": "9"
+   },
+   "solution": "SWEETMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A confection which is not sold with the beef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A confection which is not sold with the beef",
+       "at": 0,
+       "note": "the name ends in what a butcher sells, yet the thing itself comes from a confectioner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper finds that a sugary treat does not come with the joint.",
+     "walkthrough": "The mention of beef hints at the second half of the word, which once meant food of any kind.",
+     "definitionFit": "It is an old word for a sugary treat such as candied fruit, despite sounding like something from the butcher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beef"
+    }
    }
   },
   {
@@ -197,6 +727,34 @@
    "clue": {
     "text": "We should unite!",
     "enumeration": "3"
+   },
+   "solution": "WED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unite",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WE D",
+     "parts": [
+      {
+       "words": "We should",
+       "at": 0,
+       "note": "shorten this as in speech, then ignore the apostrophe and close the gap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges two parties to join forces.",
+     "definitionFit": "To marry two people is to join them together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "should"
+    }
    }
   },
   {
@@ -210,6 +768,35 @@
    "clue": {
     "text": "She's an escort for sailors",
     "enumeration": "8"
+   },
+   "solution": "CORVETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's an escort for sailors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's an escort for sailors",
+       "at": 0,
+       "note": "ships are traditionally called 'she', and some small warships accompany convoys to protect them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman keeps seamen company, perhaps for a fee.",
+     "walkthrough": "'She' is a vessel, not a woman, and her escort duty is guarding convoys, as in the Second World War.",
+     "definitionFit": "This small, fast warship was used to protect convoys of merchant ships."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "escort"
+    }
    }
   },
   {
@@ -223,6 +810,31 @@
    "clue": {
     "text": "The sort of answer one might expect from a distiller?",
     "enumeration": "6"
+   },
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of answer",
+      "at": 0,
+      "meaning": "a sharp or witty reply"
+     },
+     {
+      "text": "one might expect from a distiller",
+      "at": 19,
+      "meaning": "a glass vessel with a long bent neck, used for distilling liquids"
+     }
+    ],
+    "explanation": {
+     "surface": "A whisky maker is asked a question and replies in character.",
+     "walkthrough": "The clue reads as one question about how a whisky maker talks; the equipment is what matters.",
+     "definitionFit": "It is a quick, sharp reply, and also the long-necked vessel in which liquids are distilled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "distiller"
+    }
    }
   },
   {
@@ -236,6 +848,43 @@
    "clue": {
     "text": "One way to startle a wild fiery Celt",
     "enumeration": "9"
+   },
+   "solution": "ELECTRIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way to startle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 21,
+       "note": "wild means out of control, so letters run loose into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fiery",
+       "at": 26
+      },
+      {
+       "words": "Celt",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a method of alarming a hot-tempered Scot or Welsh person.",
+     "definitionFit": "To give someone a sudden thrill or shock is one way to startle them, whether or not a current is involved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
    }
   },
   {
@@ -249,6 +898,46 @@
    "clue": {
     "text": "At one time she would have been almost aristocratic",
     "enumeration": "8"
+   },
+   "solution": "PATRICIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At one time she would have been",
+      "at": 0,
+      "note": "she is a woman identified by her first name, which once marked noble birth"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 32,
+       "note": "almost means not quite all, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aristocratic",
+       "at": 39,
+       "gives": "PATRICIAN",
+       "note": "patrician means aristocratic, from the noble class of ancient Rome"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of former days came close to belonging to the nobility.",
+     "walkthrough": "'At one time' points to ancient Rome, where the name belonged to women of the noble class.",
+     "definitionFit": "This woman's name is Latin for 'noblewoman', so in Roman times its bearer would have been of high birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "she"
+    }
    }
   },
   {
@@ -262,6 +951,38 @@
    "clue": {
     "text": "A short foot near the stern",
     "enumeration": "3"
+   },
+   "solution": "AFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near the stern",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "short foot",
+       "at": 2,
+       "gives": "FT",
+       "note": "FT is the shortened form of foot, the measure of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's stubby foot is resting at the back of the boat.",
+     "definitionFit": "On a ship, this is the direction towards the rear, where the stern is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -281,6 +1002,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAIRISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of jumper perhaps",
+      "at": 0,
+      "meaning": "a sweater knitted in bands of coloured geometric patterns"
+     },
+     {
+      "text": "but noticeably insular",
+      "at": 24,
+      "meaning": "insular means of an island, and here the name comes from one in Shetland"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete who leaps has a rather narrow outlook.",
+     "walkthrough": "'Jumper' is British for a sweater, not an athlete, and 'insular' is literal: the pattern is named after a small Shetland island north of Scotland.",
+     "definitionFit": "The patterned knitwear takes its name from the Scottish island where it was first made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "insular"
+    }
    }
   },
   {
@@ -294,6 +1040,50 @@
    "clue": {
     "text": "It would be extremely hard to have this fish in place of pig",
     "enumeration": "3"
+   },
+   "solution": "EEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would be extremely hard to have this fish in place of pig",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in says that the fish lies inside another piece, so what surrounds it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "extremely hard",
+       "at": 12,
+       "gives": "STEELY",
+       "note": "steely means as hard as steel"
+      },
+      {
+       "words": "place of pig",
+       "at": 48,
+       "gives": "STY",
+       "note": "a pig is kept in a sty"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A diner would find it tough to be served fish instead of pork.",
+     "walkthrough": "'In place of' looks like 'instead of', but it divides: the fish is in the 'place of pig', and the result is a word for 'extremely hard'.",
+     "definitionFit": "It is a long, snakelike fish, the one that makes a pig's home 'extremely hard' when put inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -307,6 +1097,35 @@
    "clue": {
     "text": "Forbidden fruit perhaps, since prohibition is half of it",
     "enumeration": "6"
+   },
+   "solution": "BANANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbidden fruit perhaps, since prohibition is half of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forbidden fruit perhaps, since prohibition is half of it",
+       "at": 0,
+       "note": "one half of this tropical fruit's name is a three-letter word for a prohibition, so it might be called forbidden"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The apple of Eden owes half its appeal to being off limits.",
+     "walkthrough": "'Forbidden fruit' suggests Eden's apple, but it is the spelling that does the forbidding. The clue explains only the first half of the word.",
+     "definitionFit": "It is a long yellow tropical fruit whose name opens with an official veto."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Forbidden"
+    }
    }
   },
   {
@@ -320,6 +1139,12 @@
    "clue": {
     "text": "Webbing can't take to the air!",
     "enumeration": "3"
+   },
+   "solution": "EBB",
+   "annotationWithheld": {
+    "why": "Webbing can't take to the air! (3): WEBBING without WING gives EBB, but no word of the clue defines it",
+    "clue": "Webbing can't take to the air!",
+    "answer": "EBB"
    }
   },
   {
@@ -339,6 +1164,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLOTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get round it",
+       "at": 27,
+       "note": "to get round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but",
+       "at": 23,
+       "gives": "BUT"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 17,
+         "note": "maybe says that the order is uncertain, so letters may be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "loot",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief is told to wreck the stolen goods or else find a way of avoiding them.",
+     "walkthrough": "'But' looks like a mere conjunction, yet it supplies letters.",
+     "definitionFit": "To obliterate something is to destroy it or wipe it from view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -352,6 +1228,40 @@
    "clue": {
     "text": "One pair permit a decorative accessory",
     "enumeration": "8"
+   },
+   "solution": "BRACELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a decorative accessory",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One pair",
+       "at": 0,
+       "gives": "BRACE",
+       "note": "a brace is a pair, as of pheasants"
+      },
+      {
+       "words": "permit",
+       "at": 9,
+       "gives": "LET",
+       "note": "to let is to permit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple allow someone to wear an ornament.",
+     "definitionFit": "It is a piece of jewellery worn round the wrist, so it is an ornamental extra to an outfit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pair"
+    }
    }
   },
   {
@@ -365,6 +1275,35 @@
    "clue": {
     "text": "An item of explosive news?",
     "enumeration": "6"
+   },
+   "solution": "REPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An item of explosive news",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An item of explosive news",
+       "at": 0,
+       "note": "one word covers both a journalist's story and the bang of a gun going off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensational story is about to appear in the papers.",
+     "walkthrough": "'Explosive' looks like 'sensational', but it also points to the noise of a gun or a bomb.",
+     "definitionFit": "The word means a journalist's account of events, and also the sound of an explosion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "explosive"
+    }
    }
   },
   {
@@ -378,6 +1317,47 @@
    "clue": {
     "text": "Harangue from one in commerce",
     "enumeration": "6"
+   },
+   "solution": "TIRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harangue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commerce",
+       "at": 21,
+       "gives": "TRADE",
+       "note": "trade is commerce, the buying and selling of goods"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business person delivers an angry lecture.",
+     "definitionFit": "Both are long, angry speeches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -391,6 +1371,40 @@
    "clue": {
     "text": "The doctor often does it before the writer",
     "enumeration": "9"
+   },
+   "solution": "PRESCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The doctor often does it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 25,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before, as in 'pre-war'"
+      },
+      {
+       "words": "writer",
+       "at": 36,
+       "gives": "SCRIBE",
+       "note": "a scribe is a writer, especially a copyist of manuscripts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician regularly performs some act in front of an author.",
+     "definitionFit": "Ordering medicines for patients is a routine part of a physician's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -404,6 +1418,40 @@
    "clue": {
     "text": "Fish parts making the whole",
     "enumeration": "5"
+   },
+   "solution": "SPRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making the whole",
+       "at": 11,
+       "note": "separate bits are being assembled into something complete, so letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parts",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pieces of a fish are put together to form the entire creature.",
+     "walkthrough": "'Fish parts' looks like one phrase, such as fins and tails, but 'Fish' stands alone as the definition.",
+     "definitionFit": "This is a small sea fish of the herring family, the one Jack ate in the nursery rhyme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
    }
   },
   {
@@ -417,6 +1465,43 @@
    "clue": {
     "text": "It does the rounds whichever way it starts",
     "enumeration": "5"
+   },
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It does the rounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "whichever way it starts",
+       "at": 19,
+       "note": "beginning from either end gives the same result, so the word reads alike forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It does the rounds",
+       "at": 0,
+       "gives": "ROTOR",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delivery van makes its usual tour, no matter which direction it sets off in.",
+     "walkthrough": "'Does the rounds' suggests a doctor or a postman, but this is a machine part that goes round and round.",
+     "definitionFit": "It is the revolving part of a motor or helicopter, so it literally goes round."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rounds"
+    }
    }
   },
   {
@@ -430,6 +1515,49 @@
    "clue": {
     "text": "Brief accounts about very French lady who can take part",
     "enumeration": "7"
+   },
+   "solution": "ACTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady who can take part",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brief accounts",
+       "at": 0,
+       "gives": "ACS",
+       "note": "AC is short for account, so several are ACS"
+      },
+      {
+       "words": "very French",
+       "at": 21,
+       "gives": "TRES",
+       "note": "the French word for very is très"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Short stories describe a typically Parisian woman who is able to join in.",
+     "walkthrough": "'Very French' looks like a description of the lady, but it asks for the word a French speaker would use. The 'part' is a role on stage.",
+     "definitionFit": "She is a woman who performs on stage or screen, where she takes a part in a play or film."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -443,6 +1571,58 @@
    "clue": {
     "text": "Showing great insight for turning in money",
     "enumeration": "8"
+   },
+   "solution": "PROFOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing great insight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 37,
+       "gives": "POUND",
+       "note": "the pound is the British unit of money"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 26,
+         "note": "turning means going the other way, so letters are taken from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was very wise to hand over the cash.",
+     "walkthrough": "'Turning in' looks like one phrase, 'handing over', but the two words give separate instructions.",
+     "definitionFit": "A deep thinker or remark reveals great insight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -456,6 +1636,35 @@
    "clue": {
     "text": "Where Harold fell in it",
     "enumeration": "6"
+   },
+   "solution": "BATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Harold fell in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Harold fell in it",
+       "at": 0,
+       "note": "King Harold died in 1066 in the fight against William of Normandy, and the Sussex town on that site is named after the event"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Harold tumbled into something nasty at a certain spot.",
+     "walkthrough": "Harold is the English king killed at Hastings in 1066. One word answers both 'where' (a town in Sussex, England) and 'in it' (the fighting).",
+     "definitionFit": "The Sussex town that grew up where the king was killed takes its name from the fighting in which he died."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fell"
+    }
    }
   }
  ]

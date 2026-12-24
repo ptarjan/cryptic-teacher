@@ -15,8 +15,111 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 70 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "STEELED",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "BELLHOP",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "CAKING",
+    "sure": 80,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CAPANDGOWN",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "NATURAL",
+    "sure": 95,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "PARTTIME",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PLENTY",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FAREWELL",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HONORARY",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "MOLE",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ASCRIPTION",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "EXODUS",
+    "sure": 99,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "DOGGEREL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "OPENSEA",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "HAIR",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DECAMPED",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "GREASING",
+    "sure": 95,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "ENVY",
+    "sure": 88,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "CAVERN",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +132,63 @@
    "clue": {
     "text": "To have peace about a disturbed road is apparently an absurdity",
     "enumeration": "7"
+   },
+   "solution": "PARADOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apparently an absurdity",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "To have",
+       "at": 0,
+       "note": "having something can mean holding it within, so one piece is held by another"
+      },
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peace",
+       "at": 8,
+       "gives": "PAX",
+       "note": "pax is the Latin word for peace"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a disturbed",
+         "at": 20,
+         "note": "something disturbed has been put out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Expecting quiet beside a road full of upheaval seems a ridiculous hope.",
+     "walkthrough": "'About' reads as 'concerning', but it means 'around' here. 'Apparently' matters in the definition: the absurdity may turn out to hold a truth.",
+     "definitionFit": "Such a statement seems to contradict itself, yet may prove true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -42,6 +202,31 @@
    "clue": {
     "text": "Hardened, like reinforced concrete?",
     "enumeration": "7"
+   },
+   "solution": "STEELED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardened",
+      "at": 0,
+      "meaning": "braced in mind, as someone prepares for bad news"
+     },
+     {
+      "text": "like reinforced concrete",
+      "at": 10,
+      "meaning": "strengthened with metal bars set inside it"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has become as tough as a modern building material.",
+     "walkthrough": "The comma seems to add a comparison, but each side defines the word separately: one for a person's nerve, one for a building's metal bars.",
+     "definitionFit": "A person who has braced their nerves is hardened; concrete is reinforced by putting metal rods in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hardened"
+    }
    }
   },
   {
@@ -55,6 +240,40 @@
    "clue": {
     "text": "A form of life that has its rough side",
     "enumeration": "4"
+   },
+   "solution": "FILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that has its rough side",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A form of",
+       "at": 0,
+       "note": "a form of something is another version of it, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "life",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some living creature is not always gentle.",
+     "walkthrough": "'A form of life' suggests an animal or plant, but the thing with the rough side is a workshop or manicure tool.",
+     "definitionFit": "The tool has a ridged, abrasive surface for smoothing metal, wood or nails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "life"
+    }
    }
   },
   {
@@ -74,6 +293,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BELLHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A page out of some American story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A page out of some American story",
+       "at": 0,
+       "note": "a page can be a uniformed boy who runs errands, and a story can be a floor of a building such as a hotel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaf has been torn from a piece of fiction from the United States.",
+     "walkthrough": "Nothing here is printed on paper. American spelling gives a building's floor as 'story', and the page is an employee who carries luggage there.",
+     "definitionFit": "This is the American name for a hotel porter, called a page in Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "page"
+    }
    }
   },
   {
@@ -87,6 +335,34 @@
    "clue": {
     "text": "It's cement and gravel this that makes concrete",
     "enumeration": "6"
+   },
+   "solution": "CAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's cement and gravel this that makes concrete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's cement and gravel this that makes concrete",
+       "at": 0,
+       "note": "'this' is a verb ending in -ing: what cement and gravel do as they set into one solid mass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains the recipe for a common building material.",
+     "walkthrough": "Put the answer in place of 'this' and the sentence reads as a description of the mixture setting.",
+     "definitionFit": "Cement and gravel become concrete by hardening together into a solid lump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -110,6 +386,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAPANDGOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material possessions one gets by degrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material possessions one gets by degrees",
+       "at": 0,
+       "note": "material can mean cloth, and degrees can be the awards a university gives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody slowly builds up their worldly wealth.",
+     "walkthrough": "'By degrees' looks like 'gradually', and 'material' like 'worldly'. Think of fabric, and of university awards.",
+     "definitionFit": "Graduates wear this academic dress, made of cloth, when they receive their university awards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degrees"
+    }
    }
   },
   {
@@ -129,6 +434,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEELROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Part of a boat",
+       "at": 0,
+       "gives": "KEEL",
+       "note": "the keel is the long timber or plate along the bottom of a boat"
+      },
+      {
+       "words": "what to do with the boat",
+       "at": 19,
+       "gives": "ROW",
+       "note": "to row a boat is to move it with oars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer has lyrics about a vessel and how to handle it.",
+     "walkthrough": "The song is a traditional one from Tyneside in north-east England, 'Weel may the keel row'; a keel there was a coal barge.",
+     "definitionFit": "It is the title of a traditional Tyneside folk tune about a coal barge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -142,6 +482,35 @@
    "clue": {
     "text": "The key of the right answer here is white",
     "enumeration": "7"
+   },
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The key of the right answer here is white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The key of the right answer here is white",
+       "at": 0,
+       "note": "the key is one on a piano, where the white ones play notes that are neither sharp nor flat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The correct solution is explained by a colour code.",
+     "walkthrough": "'Key' suggests a list of solutions, but it belongs to a piano, where sharps and flats are mostly on the black ones.",
+     "definitionFit": "In music it is a note neither sharp nor flat, generally played on a white piano key."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -161,6 +530,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PARTTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What an actor puts in, even when fully occupied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What an actor puts in, even when fully occupied",
+       "at": 0,
+       "note": "an actor's role is a part, so the hours given to it can be named after that, however busy the actor is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer gives everything to the job, even on the busiest days.",
+     "walkthrough": "The pun is on the actor's role. The usual term describes someone who is not fully occupied, which is the contradiction in 'even when'.",
+     "definitionFit": "Hours spent on a stage role could be called this, though the term normally means less than full working hours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occupied"
+    }
    }
   },
   {
@@ -174,6 +572,34 @@
    "clue": {
     "text": "There is quite enough, though partly on loan",
     "enumeration": "6"
+   },
+   "solution": "PLENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is quite enough, though partly on loan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is quite enough, though partly on loan",
+       "at": 0,
+       "note": "the word means an ample supply, and the four letters in its middle spell a word for 'on loan'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supplies are sufficient, although some of them are borrowed.",
+     "walkthrough": "'Partly' is about the answer's own letters: take off the first and last, and what remains means 'given for a time'.",
+     "definitionFit": "An ample supply is quite enough for anyone's needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partly"
+    }
    }
   },
   {
@@ -187,6 +613,30 @@
    "clue": {
     "text": "Bye, bye! Get along nicely!",
     "enumeration": "8"
+   },
+   "solution": "FAREWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bye, bye",
+      "at": 0,
+      "meaning": "words said on parting"
+     },
+     {
+      "text": "Get along nicely",
+      "at": 10,
+      "meaning": "to prosper or do all right, when the answer is split into two words"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is cheerfully sent on their way.",
+     "walkthrough": "'Get along' sounds like 'be off', carrying on from the goodbye, but it means to thrive. Split the answer into two words for this half.",
+     "definitionFit": "The first is a parting word; the second, as two words, means to prosper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "along"
+    }
    }
   },
   {
@@ -200,6 +650,34 @@
    "clue": {
     "text": "Work in this capacity must be its own reward",
     "enumeration": "8"
+   },
+   "solution": "HONORARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work in this capacity must be its own reward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work in this capacity must be its own reward",
+       "at": 0,
+       "note": "a job that has to be its own reward is one that brings no wages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moralist praises the satisfaction to be found in labour.",
+     "walkthrough": "The proverb says that virtue is its own reward. Here the phrase is meant literally: there is no other reward, because nobody is paid.",
+     "definitionFit": "A post of this kind, such as a club secretary's, is unpaid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reward"
+    }
    }
   },
   {
@@ -213,6 +691,35 @@
    "clue": {
     "text": "Does this Thames tributary go underground anywhere?",
     "enumeration": "4"
+   },
+   "solution": "MOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this Thames tributary go underground anywhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this Thames tributary go underground anywhere",
+       "at": 0,
+       "note": "the river shares its name with a small animal that lives in tunnels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geographer asks whether a river ever flows below the surface.",
+     "walkthrough": "The river runs through Surrey, south of London, to join the Thames. Its name is also that of a burrowing animal, hence the question.",
+     "definitionFit": "It is a river in Surrey that joins the Thames, and its animal namesake burrows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -226,6 +733,41 @@
    "clue": {
     "text": "Fellows over half Methuselah's age make good",
     "enumeration": "4"
+   },
+   "solution": "MEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make good",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellows",
+       "at": 0,
+       "gives": "MEN",
+       "note": "fellows are men"
+      },
+      {
+       "words": "over half Methuselah's age",
+       "at": 8,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a little over half of 969, the age the Bible gives Methuselah"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People past the middle of a very long life succeed at last.",
+     "walkthrough": "Methuselah is the longest-lived man in the Bible, dying at 969. Half of that is about 484, so 500 is just over half.",
+     "definitionFit": "To make good something damaged is to repair it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fellows"
+    }
    }
   },
   {
@@ -239,6 +781,12 @@
    "clue": {
     "text": "In beings it amounts to what we 26 across",
     "enumeration": "4"
+   },
+   "solution": "LONG",
+   "annotationWithheld": {
+    "why": "In beings it amounts to what we 26 across (4): the wordplay is LONG put in BEINGS to give BELONGINGS (what we own), which uses every word, and no word of the clue defines LONG",
+    "clue": "In beings it amounts to what we 26 across",
+    "answer": "LONG"
    }
   },
   {
@@ -252,6 +800,45 @@
    "clue": {
     "text": "This may cause some trouble in down",
     "enumeration": "3"
+   },
+   "solution": "ADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may cause some trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that the letters wanted lie inside a longer word, here at its beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "down",
+       "at": 31,
+       "gives": "ADOWN",
+       "note": "adown is an old poetic form of down"
+      },
+      {
+       "gives": "WN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is going to upset matters in a lower place.",
+     "walkthrough": "The longer word is not printed: 'down' has to be replaced by its old poetic form first.",
+     "definitionFit": "It means fuss or bother, which is a kind of trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -265,6 +852,34 @@
    "clue": {
     "text": "Expression or formula for assigning",
     "enumeration": "10"
+   },
+   "solution": "ASCRIPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression or formula for assigning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expression or formula for assigning",
+       "at": 0,
+       "note": "a form of words that credits something to someone, as when a preacher ends by giving praise to God"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mathematician has worked out how to share things.",
+     "walkthrough": "'Formula' suggests algebra, but it is a set form of words. In church it is the text giving glory to God at the end of a sermon.",
+     "definitionFit": "It is the act of attributing something to someone, or the set words that do so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "formula"
+    }
    }
   },
   {
@@ -278,6 +893,34 @@
    "clue": {
     "text": "Particularly from Egypt this is going out",
     "enumeration": "6"
+   },
+   "solution": "EXODUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particularly from Egypt this is going out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Particularly from Egypt this is going out",
+       "at": 0,
+       "note": "a mass departure, the best known being that of the Israelites led by Moses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some export is being sent abroad, mostly by the Egyptians.",
+     "walkthrough": "'Going out' is a noun here, a departure. The Bible's second book tells of the one from Egypt.",
+     "definitionFit": "It is a mass departure, above all that of the Israelites under Moses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -297,6 +940,36 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PIGSWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food refuse",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PIGS WILL",
+     "parts": [
+      {
+       "words": "Tells one just who will use up the",
+       "at": 0,
+       "note": "divided after its fourth letter, the answer replies to 'who will?' by naming some farm animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice names the person who must finish the leftovers.",
+     "walkthrough": "'Refuse' is the noun, meaning rubbish. Moving the break by one letter turns the answer into a reply about who will eat it.",
+     "definitionFit": "Kitchen scraps and waste food are fed to farm animals under this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "refuse"
+    }
    }
   },
   {
@@ -310,6 +983,42 @@
    "clue": {
     "text": "Reversing nine letters is but small thing",
     "enumeration": "4"
+   },
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but small thing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reversing",
+       "at": 0,
+       "note": "reversing means going backwards, so what it points at is read from the other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nine letters",
+       "at": 10,
+       "gives": "ATOI",
+       "note": "the alphabet's first nine letters run from A to I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undoing a handful of correspondence is no great task.",
+     "walkthrough": "The nine letters are of the alphabet, not the post, and are given as a range instead of being written out.",
+     "definitionFit": "The name of a Greek letter is used for a very small amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -323,6 +1032,42 @@
    "clue": {
     "text": "Give a bad expression to wind up",
     "enumeration": "4"
+   },
+   "solution": "LEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give a bad expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 30,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind",
+       "at": 25,
+       "gives": "REEL",
+       "note": "to wind a line or thread is to reel it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finishes a speech with a badly chosen phrase.",
+     "walkthrough": "'Wind up' looks like 'finish', and 'expression' like a phrase. The expression is on a face.",
+     "definitionFit": "It is to look at someone in an unpleasant, lustful way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -336,6 +1081,35 @@
    "clue": {
     "text": "A bank started this example of indifferent lines",
     "enumeration": "8"
+   },
+   "solution": "DOGGEREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bank started this example of indifferent lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bank started this example of indifferent lines",
+       "at": 0,
+       "note": "the lines are of poor verse, and the word for them starts with the name of a sandbank in the North Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial house was the first to run a mediocre transport service.",
+     "walkthrough": "The bank is Dogger, a large sandbank in the North Sea off England, known to British listeners from the radio shipping forecast. The lines are of poetry.",
+     "definitionFit": "It is badly written, trivial verse, so its lines are indifferent ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
    }
   },
   {
@@ -355,6 +1129,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gateway to it is the Harbour mouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The gateway to it is the Harbour mouth",
+       "at": 0,
+       "note": "a ship leaving through the harbour mouth reaches the wide water beyond"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is given directions to a place by the port.",
+     "walkthrough": "Read it from the ship's side: the harbour mouth is the way out, not the way in.",
+     "definitionFit": "Beyond the harbour mouth lies the wide expanse of water away from land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gateway"
+    }
    }
   },
   {
@@ -369,6 +1171,41 @@
     "text": "You won't get blood from a stone, but get rain from this you can",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "GRANITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You won't get blood from a stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from this you can",
+       "at": 47,
+       "note": "saying that one thing can be got from another tells us its letters can be made into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "get rain",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stone will yield no blood, but it may produce a shower.",
+     "walkthrough": "The proverb about blood and a stone means you cannot get help from someone who has none to give. Here it only points to a hard rock.",
+     "definitionFit": "It is a very hard stone, from which no blood could be drawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rain"
+    }
    }
   },
   {
@@ -382,6 +1219,60 @@
    "clue": {
     "text": "A confused animal in the heather has somewhere to sleep",
     "enumeration": "7"
+   },
+   "solution": "LODGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhere to sleep",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the heather",
+       "at": 21,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 2,
+         "note": "something confused is out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "animal",
+         "at": 11,
+         "gives": "DOG",
+         "note": "a dog is an animal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered beast finds a bed on the moor.",
+     "walkthrough": "The animal is not printed: work out which one it is before muddling its letters.",
+     "definitionFit": "It is temporary accommodation, a place to spend the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -395,6 +1286,44 @@
    "clue": {
     "text": "This tree you have as a sound invitation to have one",
     "enumeration": "6"
+   },
+   "solution": "WATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This tree you have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WATTLE",
+     "indicators": [
+      {
+       "text": "as a sound",
+       "at": 19,
+       "note": "as a sound means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "invitation to have one",
+       "at": 30,
+       "gives": "WHATLL",
+       "note": "'What'll you have?' is what someone buying drinks asks, and its first word is the one needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host kindly offers you a tree.",
+     "walkthrough": "The invitation is the one heard in a pub, where 'What'll you have?' offers someone a drink.",
+     "definitionFit": "It is an Australian acacia, a tree with yellow flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -408,6 +1337,40 @@
    "clue": {
     "text": "If you get hold of a catalogue of plants the list will give you this",
     "enumeration": "7"
+   },
+   "solution": "THISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you get hold of a catalogue of plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will give you this",
+       "at": 50,
+       "note": "if one thing will give you another, its letters can be made into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the list",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener is told how useful a printed plant guide would be.",
+     "walkthrough": "'The list' seems to mean the catalogue, but its letters are what matter. The definition only says that a plant is wanted.",
+     "definitionFit": "It is a prickly wild plant, Scotland's emblem, so a catalogue of plants would include it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "list"
+    }
    }
   },
   {
@@ -421,6 +1384,52 @@
    "clue": {
     "text": "Not a rare animal, there's even one in a Hampshire village",
     "enumeration": "7"
+   },
+   "solution": "LIONESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a rare animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there's even",
+       "at": 19,
+       "note": "there's says that something is present, here within something else"
+      },
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Hampshire village",
+       "at": 39,
+       "gives": "LISS",
+       "note": "Liss is a village in Hampshire, a county in southern England"
+      },
+      {
+       "words": "one",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The creature is so common that you may meet it in the English countryside.",
+     "walkthrough": "The village is Liss, in the southern English county of Hampshire. The 'one' found there is the number spelt out.",
+     "definitionFit": "It is a female big cat, a familiar animal in any zoo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -434,6 +1443,40 @@
    "clue": {
     "text": "Admit of now",
     "enumeration": "3"
+   },
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of can mean 'made from', so the answer is made from the letters that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "now",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to the present day.",
+     "walkthrough": "The small word 'of' does the work here, in its sense of 'made out of'.",
+     "definitionFit": "To admit a fault is to confess it, as in the phrase with 'up'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -447,6 +1490,35 @@
    "clue": {
     "text": "A general cut in this would naturally mean less per head",
     "enumeration": "4"
+   },
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A general cut in this would naturally mean less per head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A general cut in this would naturally mean less per head",
+       "at": 0,
+       "note": "the cut is made with scissors, and 'per head' is about actual heads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An economist warns that reduced spending will leave everyone with a smaller share.",
+     "walkthrough": "'Cut' and 'per head' sound like government spending. Take both literally and think of the barber.",
+     "definitionFit": "If everyone had it cut, there would be less of it on each head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -460,6 +1532,34 @@
    "clue": {
     "text": "What the Boy Scouts did when their country week-end was over",
     "enumeration": "8"
+   },
+   "solution": "DECAMPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Boy Scouts did when their country week-end was over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Boy Scouts did when their country week-end was over",
+       "at": 0,
+       "note": "Scouts spend a country week-end in tents, which have to be packed up at the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some boys return home after a trip to the countryside.",
+     "walkthrough": "The word is now mostly used of people who leave suddenly or secretly. Here it has its original sense of taking down the tents.",
+     "definitionFit": "They took down their tents and left the site."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -473,6 +1573,34 @@
    "clue": {
     "text": "A method of last part of it working parts",
     "enumeration": "8"
+   },
+   "solution": "GREASING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A method of last part of it working parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A method of last part of it working parts",
+       "at": 0,
+       "note": "'it' is the answer itself: its last six letters make a word for 'making smoother', which goes in place of 'last part of it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic's manual describes how the end of a machine operates.",
+     "walkthrough": "The clue refers to its own answer. Replace 'last part of it' with the answer's last six letters and the clue reads as a plain description.",
+     "definitionFit": "Applying a lubricant helps the moving parts of a machine run smoothly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -486,6 +1614,34 @@
    "clue": {
     "text": "The feeling of a pauper for those who 10 across divided?",
     "enumeration": "4"
+   },
+   "solution": "ENVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The feeling of a pauper for those who 10 across divided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The feeling of a pauper for those who 10 across divided",
+       "at": 0,
+       "note": "the answer at 10 across, divided into two words, means to prosper, so this is how the poor feel about the prosperous"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor person has strong emotions about others who have parted.",
+     "walkthrough": "'Divided' is an instruction to split the other answer into two words, not a statement about people being apart.",
+     "definitionFit": "It is the resentful longing felt by someone poor towards people who are doing well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -499,6 +1655,61 @@
    "clue": {
     "text": "Italian town as is twice reversed",
     "enumeration": "6"
+   },
+   "solution": "ASSISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 13
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 19,
+         "note": "twice means that the piece is used two times over"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "reversed",
+           "at": 25,
+           "note": "reversed means the letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "is",
+           "at": 16
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Italy has been turned round two times.",
+     "walkthrough": "Only one of the two little words is turned and repeated; the other is used once as it stands.",
+     "definitionFit": "This hill town in Umbria is the birthplace of Saint Francis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {
@@ -512,6 +1723,56 @@
    "clue": {
     "text": "He writes, but not about broken lives",
     "enumeration": "8"
+   },
+   "solution": "NOVELIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He writes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not",
+       "at": 15
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 25,
+         "note": "something broken is in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lives",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author avoids tragic life stories.",
+     "walkthrough": "'Not about' reads as one phrase, telling us what the author avoids; separate the two words.",
+     "definitionFit": "Someone who writes long works of fiction for a living fits this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -525,6 +1786,35 @@
    "clue": {
     "text": "This proves sometimes that the sea can be boring",
     "enumeration": "6"
+   },
+   "solution": "CAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This proves sometimes that the sea can be boring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This proves sometimes that the sea can be boring",
+       "at": 0,
+       "note": "to bore can be to make a hole, as waves do in the rock of a cliff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary traveller finds an ocean voyage dull.",
+     "walkthrough": "'Boring' is not 'dull' but 'making a hole'. 'Sometimes' is there because not every such hollow is made by the sea.",
+     "definitionFit": "It is a large hollow in rock, sometimes worn into a cliff by the waves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
    }
   }
  ]
