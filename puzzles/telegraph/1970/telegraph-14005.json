@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BRASSSECTION",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TURNOFF",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BALANCESHEET",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "ABANDON",
+    "sure": 99,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "TREATINSTORE",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "MOORAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "HEADFIRST",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ADDARIDER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "RINGLET",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "MARCH",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RENTACT",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "DELIVER",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PAIDTHERATES",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +108,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRASSSECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the orchestra",
+      "at": 0,
+      "meaning": "trumpets, trombones, horns and tubas sit together as one group of players"
+     },
+     {
+      "text": "where the money is",
+      "at": 22,
+      "meaning": "'brass' is British slang for money, so this is the department that holds the cash"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders which of the musicians are the well-paid ones.",
+     "walkthrough": "The second half depends on 'brass' as British slang for cash.",
+     "definitionFit": "Trumpets and trombones form one group of players, and slang for cash turns the same name into a department full of money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "money"
+    }
    }
   },
   {
@@ -48,6 +146,69 @@
    "clue": {
     "text": "He's a good man in tattered robe, but lacks modesty",
     "enumeration": "7"
+   },
+   "solution": "BOASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacks modesty",
+      "at": 38,
+      "note": "the definition runs on from 'He's': the answer is a person who lacks modesty"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tattered",
+         "at": 19,
+         "note": "tattered means torn to pieces, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "robe",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5,
+         "gives": "A"
+        },
+        {
+         "words": "good man",
+         "at": 7,
+         "gives": "ST",
+         "note": "ST is the abbreviation for saint"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous fellow dressed in rags is nevertheless rather vain.",
+     "walkthrough": "The definition is a verb phrase and the answer a noun, so take 'He' from the start of the clue with it.",
+     "definitionFit": "Someone without modesty brags about their own achievements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tattered"
+    }
    }
   },
   {
@@ -61,6 +222,40 @@
    "clue": {
     "text": "An Italian who wrote in moderately slow time",
     "enumeration": "7"
+   },
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in moderately slow time",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "AN"
+      },
+      {
+       "words": "Italian who wrote",
+       "at": 3,
+       "gives": "DANTE",
+       "note": "Dante was the Italian poet who wrote the Divine Comedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author from Italy took their time over each book.",
+     "walkthrough": "'Wrote in moderately slow time' runs together as one action, but the clue divides after 'wrote', and 'time' is musical tempo.",
+     "definitionFit": "It is the musical direction for a piece played at a walking pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -74,6 +269,40 @@
    "clue": {
     "text": "She cleans out for the steward",
     "enumeration": "9"
+   },
+   "solution": "SENESCHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the steward",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 11,
+       "note": "out can mean wrong or out of place, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She cleans",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman does the tidying on behalf of the steward.",
+     "walkthrough": "'Cleans out' reads as one verb, but 'out' is separate and works on the two words before it.",
+     "definitionFit": "This was the official who ran the household of a medieval lord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -87,6 +316,59 @@
    "clue": {
     "text": "Quietly goes into some unusually well-known place of course",
     "enumeration": "5"
+   },
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well-known place of course",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes into",
+       "at": 8,
+       "note": "goes into says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 23,
+         "note": "unusually means not in the normal way, so the letters are in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Quietly",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, the musical direction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slips without fuss into a remarkably famous spot, naturally.",
+     "walkthrough": "'Of course' looks like 'naturally', but the course is a racecourse. The town in Surrey, England, is where the Derby is run.",
+     "definitionFit": "This English town is famous for its racecourse, the home of the Derby."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -106,6 +388,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave the highway",
+      "at": 0,
+      "meaning": "to take a side road or an exit"
+     },
+     {
+      "text": "stop running",
+      "at": 22,
+      "meaning": "to make a tap, an engine or a machine cease working"
+     }
+    ],
+    "explanation": {
+     "surface": "A jogger is told to get off the road and take a rest.",
+     "walkthrough": "'Running' suggests a person on foot, but here it is water from a tap or a working engine.",
+     "definitionFit": "Drivers do this when they take an exit, and you do it to a tap or an engine to stop it running."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -125,6 +431,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "its natural environment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 17,
+       "note": "within says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or",
+       "at": 24,
+       "gives": "OR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "formation",
+         "at": 7,
+         "note": "a formation is an arrangement, so the letters are arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A pine",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of conifers stands in the wild, or near it.",
+     "walkthrough": "'Its' in the definition refers back to the pine, a tree that grows outdoors.",
+     "definitionFit": "A pine tree naturally grows outdoors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "formation"
+    }
    }
   },
   {
@@ -144,6 +501,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BALANCESHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summary of the tightrope walker's financial position?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Summary of the tightrope walker's financial position",
+       "at": 0,
+       "note": "a statement of what is owned and owed, whose name begins with the skill a tightrope walker needs most"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus performer on the high wire gets a report on their money.",
+     "walkthrough": "The accountant's term is straightforward; the tightrope walker is there because staying on the wire depends on its first word.",
+     "definitionFit": "Accountants use this statement to sum up assets and debts, and its first word is the wire-walker's special skill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
    }
   },
   {
@@ -157,6 +543,33 @@
    "clue": {
     "text": "Never pray more; all remorse\" (Othello)",
     "enumeration": "7"
+   },
+   "solution": "ABANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Never pray more; all remorse\" (Othello)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Never pray more; all remorse",
+       "at": 0,
+       "note": "a line from Shakespeare's Othello with one word left out between 'more;' and 'all': the missing verb tells Iago to give up all pity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Othello angrily tells Iago that he is past praying and past pity.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The line is from Act 3, Scene 3, and the gap falls just before 'all remorse'.",
+     "definitionFit": "Othello tells Iago to give up all pity, and this is the verb Shakespeare uses for giving it up."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -170,6 +583,57 @@
    "clue": {
     "text": "Fresh rag sent round for an artist",
     "enumeration": "7"
+   },
+   "solution": "SARGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an artist",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 15,
+       "note": "round says that one piece goes about another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sent",
+       "at": 10,
+       "gives": "SENT"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Fresh",
+         "at": 0,
+         "note": "fresh can mean new, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rag",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is supplied with a clean cloth.",
+     "walkthrough": "John Singer of that surname was an American portrait painter who worked in London.",
+     "definitionFit": "John Singer of this name painted celebrated society portraits such as Madame X."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -193,6 +657,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TREATINSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A present to come later?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A present to come later",
+       "at": 0,
+       "note": "the present is a gift or something enjoyable, and it is being kept for the future"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something belonging to now is, oddly, not due until the future.",
+     "walkthrough": "'Present' beside 'later' suggests time, but it is a gift.",
+     "definitionFit": "Something enjoyable that is still waiting for you is a gift due in the future."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -206,6 +699,47 @@
    "clue": {
     "text": "Comes and shows some inclination at first",
     "enumeration": "7"
+   },
+   "solution": "ATTENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 36,
+       "note": "first tells you that the piece beside it goes to the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 33,
+       "gives": "AT"
+      },
+      {
+       "words": "shows some inclination",
+       "at": 10,
+       "gives": "TENDS",
+       "note": "tends means is inclined to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody turns up and seems keen, at least to begin with.",
+     "walkthrough": "'At first' looks like one phrase meaning 'initially'. Split it: 'at' is a piece, and 'first' says where it goes.",
+     "definitionFit": "Someone who comes to a meeting or a class is present at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -219,6 +753,35 @@
    "clue": {
     "text": "What the skipper was charged for his tie?",
     "enumeration": "7"
+   },
+   "solution": "MOORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the skipper was charged for his tie?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the skipper was charged for his tie",
+       "at": 0,
+       "note": "a skipper ties up a boat, so the tie is a rope to the quay and the charge is a harbour fee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captain is billed for a piece of neckwear.",
+     "walkthrough": "The tie looks like clothing, but a skipper's tie is what holds the boat to the quay.",
+     "definitionFit": "It is the fee a harbour asks for letting a boat tie up there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tie"
+    }
    }
   },
   {
@@ -232,6 +795,48 @@
    "clue": {
     "text": "Cut the ends away from 20 down",
     "enumeration": "5"
+   },
+   "solution": "CARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the ends away from",
+       "at": 4,
+       "note": "taking the ends away from a word removes its first and last letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "20 down",
+       "at": 23,
+       "gives": "SCARVES",
+       "note": "the answer at 20 down, which is a word for items of neckwear"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to trim both ends off something.",
+     "walkthrough": "'Cut' looks like the instruction to remove letters, but it is the definition; 'the ends away from' does the trimming.",
+     "definitionFit": "To cut a roast joint into slices, or to cut a figure in wood, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -251,6 +856,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEADFIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precipitate",
+      "at": 0,
+      "meaning": "here an adjective meaning rash or hasty"
+     },
+     {
+      "text": "way in which the staff file out of school assembly",
+      "at": 12,
+      "meaning": "the teachers leave in order of rank, with the principal leading the line"
+     }
+    ],
+    "explanation": {
+     "surface": "Teachers hurry out of the school hall in an unseemly rush.",
+     "walkthrough": "In a British school the 'head' is the head teacher, who would lead the procession out.",
+     "definitionFit": "A precipitate act is a rash plunge, and teachers leaving in order of rank would have the principal leading."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Precipitate"
+    }
    }
   },
   {
@@ -274,6 +904,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADDARIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a judicial recommendation",
+      "at": 0,
+      "meaning": "a jury may attach a further comment or recommendation to its verdict"
+     },
+     {
+      "text": "put someone on a horse",
+      "at": 34,
+      "meaning": "to supply a mount with a person on its back"
+     }
+    ],
+    "explanation": {
+     "surface": "A judge advises that somebody should be helped into the saddle.",
+     "walkthrough": "In law, the extra comment that a jury attaches to its verdict has the same name as a person on horseback.",
+     "definitionFit": "A jury's extra recommendation on its verdict shares its name with a jockey, whom you would put on a horse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -287,6 +941,48 @@
    "clue": {
     "text": "Old measure unceremoniously pushed outside, like coal",
     "enumeration": "9"
+   },
+   "solution": "SHOVELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like coal",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 35,
+       "note": "outside says that one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unceremoniously pushed",
+       "at": 12,
+       "gives": "SHOVED",
+       "note": "shoved means pushed roughly"
+      },
+      {
+       "words": "Old measure",
+       "at": 0,
+       "gives": "ELL",
+       "note": "an ell is an old unit of length for cloth, 45 inches in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outdated measuring device is rudely thrown out of doors, as if it were fuel.",
+     "walkthrough": "'Pushed outside' reads as one action, but 'pushed' gives letters and 'outside' says where they stand.",
+     "definitionFit": "Coal is moved by the spadeful into a cellar or a furnace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -300,6 +996,63 @@
    "clue": {
     "text": "She died of love, shattered hope and rising trouble!",
     "enumeration": "7"
+   },
+   "solution": "OPHELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She died of love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shattered",
+         "at": 18,
+         "note": "shattered means broken into pieces, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hope",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 37,
+         "note": "in a down clue, rising means the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trouble",
+         "at": 44,
+         "gives": "AIL",
+         "note": "ail is a verb meaning to trouble, as in 'what ails you?'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is killed by heartbreak as her hopes collapse and her problems grow.",
+     "walkthrough": "The surface is close to her story: in Shakespeare's Hamlet she goes mad and drowns.",
+     "definitionFit": "In Hamlet she loses the prince's affection, goes mad and drowns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -313,6 +1066,39 @@
    "clue": {
     "text": "A decent arrangement carried out",
     "enumeration": "7"
+   },
+   "solution": "ENACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carried out",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 9,
+       "note": "an arrangement is a way of ordering things, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A decent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fair deal was put into effect.",
+     "definitionFit": "Something carried out has been put into practice, as when a scene is performed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
    }
   },
   {
@@ -326,6 +1112,42 @@
    "clue": {
     "text": "An excerpt from the letter I sent up",
     "enumeration": "5"
+   },
+   "solution": "RISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An excerpt from",
+       "at": 0,
+       "note": "An excerpt from says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "letter I sent",
+       "at": 20,
+       "gives": "RISEN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer has submitted a passage from their own correspondence.",
+     "walkthrough": "'Sent up' looks like one phrase, and in a down clue 'up' might signal a reversal. This is an across clue, and 'up' alone is the definition.",
+     "definitionFit": "Someone who is up has got out of bed, and the sun is up once it is above the horizon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -339,6 +1161,35 @@
    "clue": {
     "text": "A lock that isn't straight",
     "enumeration": "7"
+   },
+   "solution": "RINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lock that isn't straight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lock that isn't straight",
+       "at": 0,
+       "note": "the lock is a lock of hair, and hair that isn't straight is curly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A door fastening has been fitted crookedly.",
+     "walkthrough": "'Lock' suggests a door, but it is a lock of hair.",
+     "definitionFit": "A lock of hair that isn't straight is a curl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lock"
+    }
    }
   },
   {
@@ -352,6 +1203,48 @@
    "clue": {
     "text": "Causes alarm about five items of neckwear",
     "enumeration": "7"
+   },
+   "solution": "SCARVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "items of neckwear",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Causes alarm",
+       "at": 0,
+       "gives": "SCARES",
+       "note": "scares means frightens"
+      },
+      {
+       "words": "five",
+       "at": 19,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes people nervous over a handful of ties.",
+     "walkthrough": "'About five items' reads as a rough count, but 'about' places one piece around another and 'five' belongs to the wordplay.",
+     "definitionFit": "These are strips of cloth worn round the neck, often for warmth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -365,6 +1258,40 @@
    "clue": {
     "text": "Old tribe I hamper anew",
     "enumeration": "7"
+   },
+   "solution": "EPHRAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old tribe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anew",
+       "at": 19,
+       "note": "anew means over again in a different way, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I hamper",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is once more getting in the way of an ancient people.",
+     "walkthrough": "'Hamper' is only there for its letters.",
+     "definitionFit": "This was one of the twelve tribes of ancient Israel, descended from a son of Joseph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hamper"
+    }
    }
   },
   {
@@ -378,6 +1305,30 @@
    "clue": {
     "text": "An advance that comes only once a year",
     "enumeration": "5"
+   },
+   "solution": "MARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An advance",
+      "at": 0,
+      "meaning": "soldiers moving forward on foot"
+     },
+     {
+      "text": "that comes only once a year",
+      "at": 11,
+      "meaning": "a month, which comes round every twelve months"
+     }
+    ],
+    "explanation": {
+     "surface": "A payment ahead of time is made just once every twelve months.",
+     "walkthrough": "'Advance' suggests a sum of money, but it is a movement of troops.",
+     "definitionFit": "Troops moving forward make one, and the third month of the year comes round only once in twelve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
    }
   },
   {
@@ -397,6 +1348,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RENTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Legal remedy for occupational tears?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Legal remedy for occupational tears",
+       "at": 0,
+       "note": "tears are rips in cloth, and another word for a rip also means what an occupier pays a landlord; the remedy is a law passed by Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The law offers comfort to people whose jobs make them cry.",
+     "walkthrough": "'Tears' rhymes with 'bears', not 'fears', and 'occupational' is about occupying a home, not about work. British laws of this name protected tenants.",
+     "definitionFit": "This British law protected tenants, the occupiers of homes, against unfair charges and eviction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tears"
+    }
    }
   },
   {
@@ -410,6 +1390,53 @@
    "clue": {
     "text": "Renegades allowed back to make a communications satellite",
     "enumeration": "7"
+   },
+   "solution": "TELSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a communications satellite",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 18,
+       "note": "back tells you to read the letters in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Renegades",
+         "at": 0,
+         "gives": "RATS",
+         "note": "rats are people who desert their side"
+        },
+        {
+         "words": "allowed",
+         "at": 10,
+         "gives": "LET",
+         "note": "let means permitted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traitors are readmitted so that they can build a spacecraft.",
+     "walkthrough": "'Allowed back' reads as one phrase, but 'back' turns both pieces together.",
+     "definitionFit": "Launched in 1962, it relayed the first live television pictures across the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -423,6 +1450,30 @@
    "clue": {
     "text": "What tradesmen may do for a small charge, or free",
     "enumeration": "7"
+   },
+   "solution": "DELIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What tradesmen may do for a small charge",
+      "at": 0,
+      "meaning": "shops may bring goods to your door for a fee"
+     },
+     {
+      "text": "free",
+      "at": 45,
+      "meaning": "a verb here, meaning to set at liberty or rescue"
+     }
+    ],
+    "explanation": {
+     "surface": "Shopkeepers may do a job cheaply, or even for nothing.",
+     "walkthrough": "'Free' seems to mean 'at no cost', in contrast to the small charge. It is a verb, as in 'free us from evil'.",
+     "definitionFit": "Shops bring goods to your home for a fee, and to free people from danger is to rescue them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -446,6 +1497,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PAIDTHERATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave the workers their due",
+      "at": 0,
+      "meaning": "the employer handed over wages at the agreed scale"
+     },
+     {
+      "text": "met municipal demands",
+      "at": 31,
+      "meaning": "the householder settled the bill for local property tax, which British councils called rates"
+     }
+    ],
+    "explanation": {
+     "surface": "A good employer treats the staff fairly and keeps the town council happy.",
+     "walkthrough": "Rates were the British local property tax, and a rate is also a scale of wages.",
+     "definitionFit": "Workers' due is wages at the going scale, and the municipal demand was the local property tax bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "demands"
+    }
    }
   }
  ]

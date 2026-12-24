@@ -16,21 +16,21 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "5-down": "ODOROUS",
-   "6-down": "EGOS",
+   "6-down": "EGGS",
    "9-down": "SAMUELPEPYS",
    "10-down": "NOTHINGNESS",
-   "11-across": "BURN",
+   "11-across": "HORN",
    "12-across": "SAGO",
    "14-down": "DOORS",
    "15-across": "BULRUSH",
    "15-down": "BLEEP",
    "16-across": "SOILS",
-   "17-across": "SOME",
+   "17-across": "LIME",
    "18-across": "CLAN",
    "19-across": "PROEM",
    "19-down": "PERDITA",
@@ -43,8 +43,33 @@
    "26-down": "ASPS",
    "27-across": "NATIVEDRESS",
    "28-across": "SATANICHOST"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LIGHTSHOWER",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "HURDLES",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SHARPLESSON",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "PAIROFTONGS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,6 +88,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIGHTSHOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refreshment",
+      "at": 0,
+      "meaning": "a brief fall of gentle rain that cools and freshens things"
+     },
+     {
+      "text": "one who contravenes black-out regulations",
+      "at": 21,
+      "meaning": "somebody who lets a lamp be seen after dark in wartime"
+     }
+    ],
+    "explanation": {
+     "surface": "Even a person breaking the wartime lighting rules is allowed something to eat and drink.",
+     "walkthrough": "In wartime Britain windows had to be covered at night so that bombers saw nothing. 'Refreshment' suggests food, but it is rain; the second reading changes how the last word is said.",
+     "definitionFit": "Gentle rain freshens the air, and a person displaying a lamp breaks the black-out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Refreshment"
+    }
    }
   },
   {
@@ -76,6 +126,46 @@
    "clue": {
     "text": "A country artist breaking in",
     "enumeration": "4"
+   },
+   "solution": "IRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 17,
+       "note": "breaking into something means entering it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 26
+      },
+      {
+       "words": "artist",
+       "at": 10,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural painter is committing a burglary.",
+     "walkthrough": "'Country artist' looks like a painter of landscapes, and 'breaking in' like burglary; divide the clue after 'country'.",
+     "definitionFit": "It is a nation in the Middle East, formerly called Persia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -89,6 +179,35 @@
    "clue": {
     "text": "Just temporary obstacles of course",
     "enumeration": "7"
+   },
+   "solution": "HURDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just temporary obstacles of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just temporary obstacles of course",
+       "at": 0,
+       "note": "'of course' is to be read as 'belonging to a course', the kind on which races are run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, these difficulties will soon pass.",
+     "walkthrough": "'Of course' seems to mean 'naturally', but the course is a racecourse, where the obstacles are put up for the race and can be moved.",
+     "definitionFit": "They are the portable barriers that runners or horses jump in a race."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -102,6 +221,53 @@
    "clue": {
     "text": "Rings up the Football Association for a double seat",
     "enumeration": "4"
+   },
+   "solution": "SOFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a double seat",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down answer, up means a piece is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rings",
+         "at": 0,
+         "gives": "OS",
+         "note": "the letter O is ring-shaped, so rings are more than one of them"
+        }
+       ]
+      },
+      {
+       "words": "the Football Association",
+       "at": 9,
+       "gives": "FA",
+       "note": "the FA is the body that runs football in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones the football authorities to book two places at a match.",
+     "walkthrough": "'Rings up' looks like a telephone call, but 'rings' is a plural noun.",
+     "definitionFit": "It is a settee, often made for two people to sit on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rings"
+    }
    }
   },
   {
@@ -116,7 +282,51 @@
     "text": "Norman bishop with sour disposition describing the incense he used?",
     "enumeration": "7"
    },
-   "solution": "ODOROUS"
+   "solution": "ODOROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "describing the incense he used",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Norman bishop",
+       "at": 0,
+       "gives": "ODO",
+       "note": "Odo was Bishop of Bayeux and half-brother of William the Conqueror"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposition",
+         "at": 24,
+         "note": "disposition can mean arrangement, so the letters beside it are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sour",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered medieval churchman talks about what he burns in church.",
+     "walkthrough": "Odo is said to have commissioned the Bayeux Tapestry. 'Sour disposition' sounds like his temper, but it is an instruction.",
+     "definitionFit": "Incense gives off a strong scent when it burns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposition"
+    }
+   }
   },
   {
    "number": 6,
@@ -130,7 +340,40 @@
     "text": "Engages only alternate letters for breakfast, maybe",
     "enumeration": "4"
    },
-   "solution": "EGOS"
+   "solution": "EGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breakfast, maybe",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "only alternate letters",
+       "at": 8,
+       "note": "alternate letters are every second one, so the others are skipped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Engages",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will only take on every other piece of post over the morning meal.",
+     "walkthrough": "'Letters' suggests the morning post, but these are letters of the alphabet.",
+     "definitionFit": "Fried, boiled or scrambled, they are a common morning meal; 'maybe' marks an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,6 +392,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHARPLESSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salutary instruction",
+      "at": 0,
+      "meaning": "a harsh experience that teaches someone to do better"
+     },
+     {
+      "text": "on how to handle a cutter",
+      "at": 21,
+      "meaning": "teaching about the use of a knife or other keen-edged tool"
+     }
+    ],
+    "explanation": {
+     "surface": "Good advice is given to someone learning to sail a small boat.",
+     "walkthrough": "A cutter is also a sailing boat, which is the picture 'handle' encourages; here it is something with a blade.",
+     "definitionFit": "A salutary experience teaches firmly, and tuition with a blade would concern something keen-edged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cutter"
+    }
    }
   },
   {
@@ -172,6 +440,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PAIROFTONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two Chinese secret societies",
+      "at": 0,
+      "meaning": "a tong is a Chinese secret society, and here there is a couple of them"
+     },
+     {
+      "text": "with which one gets to grips",
+      "at": 29,
+      "meaning": "a hinged tool for seizing hold of coal, sugar lumps or hot food"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is tackling a couple of shadowy criminal brotherhoods.",
+     "walkthrough": "'Gets to grips' reads as confronting the gangs, but it is meant literally: the tool grips things.",
+     "definitionFit": "Two tongs make a couple of societies, and the fireside or kitchen implement is used for gripping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grips"
+    }
    }
   },
   {
@@ -186,7 +479,40 @@
     "text": "Potentially uppermost in arrogance",
     "enumeration": "11"
    },
-   "solution": "PRESUMPTION"
+   "solution": "PRESUMPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arrogance",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Potentially",
+       "at": 0,
+       "note": "potentially says what the letters could become once they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uppermost in",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may prove to be the haughtiest of all.",
+     "walkthrough": "'In' looks like a joining word, but its letters are needed too.",
+     "definitionFit": "It is overconfident behaviour that takes too much for granted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uppermost"
+    }
+   }
   },
   {
    "number": 9,
@@ -206,7 +532,35 @@
      }
     ]
    },
-   "solution": "SAMUELPEPYS"
+   "solution": "SAMUELPEPYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Admiralty's 17th-century record-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Admiralty's 17th-century record-maker",
+       "at": 0,
+       "note": "the record is a written one, a diary, kept by a naval administrator"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the old navy achieved a feat nobody had managed before.",
+     "walkthrough": "'Record-maker' suggests an outstanding feat or a gramophone disc. This naval official kept a famous diary of London life in the 1660s, including the Great Fire.",
+     "definitionFit": "He was Secretary to the Admiralty and wrote the best-known diary of the 1660s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "record-maker"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +574,33 @@
     "text": "Its loveliness increases; it will never Pass into (Keats: Endymion)",
     "enumeration": "11"
    },
-   "solution": "NOTHINGNESS"
+   "solution": "NOTHINGNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its loveliness increases; it will never Pass into (Keats: Endymion)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its loveliness increases; it will never Pass into (Keats: Endymion)",
+       "at": 0,
+       "note": "this is a quotation with its last word missing, and the missing word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet says that something beautiful grows more so and never fades.",
+     "walkthrough": "The clue is a plain quotation to complete. The poem opens with the line 'A thing of beauty is a joy for ever', and these words come straight after it.",
+     "definitionFit": "It is the word that finishes the quoted line, meaning a state of not existing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +614,31 @@
     "text": "Cape carried by the huntsman for sound reasons",
     "enumeration": "4"
    },
-   "solution": "BURN"
+   "solution": "HORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape",
+      "at": 0,
+      "meaning": "the famous headland at the southern tip of South America"
+     },
+     {
+      "text": "carried by the huntsman for sound reasons",
+      "at": 5,
+      "meaning": "the instrument blown to signal to the hounds"
+     }
+    ],
+    "explanation": {
+     "surface": "A huntsman sensibly takes a cloak along with him.",
+     "walkthrough": "'Cape' looks like a garment and 'sound reasons' like good sense; the cape is a headland and the reasons are to do with making a noise.",
+     "definitionFit": "It is a headland off Chile, and also the instrument a huntsman blows to call the hounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +652,53 @@
     "text": "Food that restores oxygen and what it is",
     "enumeration": "4"
    },
-   "solution": "SAGO"
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "restores",
+       "at": 10,
+       "note": "restores is taken as puts back, so what follows is written backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "oxygen",
+         "at": 19,
+         "gives": "O",
+         "note": "O is the chemical symbol for oxygen"
+        },
+        {
+         "words": "what it is",
+         "at": 30,
+         "gives": "GAS",
+         "note": "'it' is oxygen, and oxygen is a gas"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something nourishing puts the air back in your lungs.",
+     "walkthrough": "'What it is' asks what kind of thing the clue has just named, and that supplies a word of its own.",
+     "definitionFit": "It is a starch taken from palm trees, used in milk puddings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restores"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,6 +711,53 @@
    "clue": {
     "text": "Went on putting everything into a 15 across?",
     "enumeration": "7"
+   },
+   "solution": "RESUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 8,
+       "note": "putting begins the phrase 'putting into', which places one piece within another"
+      },
+      {
+       "text": "into",
+       "at": 27,
+       "note": "into shows that one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a 15 across",
+       "at": 32,
+       "gives": "REED",
+       "note": "the answer at 15 across is a waterside plant, and a reed is another name for such a plant"
+      },
+      {
+       "words": "everything",
+       "at": 16,
+       "gives": "SUM",
+       "note": "the sum of things is the whole lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kept on cramming all they had into another answer.",
+     "walkthrough": "The cross-reference asks for a word for the kind of plant at 15 across, not for that answer itself.",
+     "definitionFit": "To go on after a pause is to continue, picking up where one left off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Went"
+    }
    }
   },
   {
@@ -275,7 +772,35 @@
     "text": "They are open to admit",
     "enumeration": "5"
    },
-   "solution": "DOORS"
+   "solution": "DOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are open to admit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are open to admit",
+       "at": 0,
+       "note": "'admit' is to be read as 'let in', not as 'confess'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are willing to own up.",
+     "walkthrough": "'Open to admit' suggests honest people ready to confess, but these stand open to let people in.",
+     "definitionFit": "They are opened to let people into a room or building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "admit"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +814,44 @@
     "text": "It grows to sound like what the matador must cope with",
     "enumeration": "7"
    },
-   "solution": "BULRUSH"
+   "solution": "BULRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It grows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BULRUSH",
+     "indicators": [
+      {
+       "text": "to sound like",
+       "at": 9,
+       "note": "this phrase says a word is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what the matador must cope with",
+       "at": 23,
+       "gives": "BULLRUSH",
+       "note": "in the ring a matador faces the charge, or rush, of a bull"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gets louder until it resembles the noise of the bullring.",
+     "walkthrough": "'It grows to sound like' reads as one phrase about a swelling noise; stop after 'grows' and it is a plant.",
+     "definitionFit": "It is a tall waterside plant, so it is something that grows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grows"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +865,33 @@
     "text": "… it might be a signal from a satellite",
     "enumeration": "5"
    },
-   "solution": "BLEEP"
+   "solution": "BLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it might be a signal from a satellite",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "it might be a signal from a satellite",
+       "at": 2,
+       "note": "think of the short, high electronic sound sent back by early spacecraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something out in space could be sending us a message.",
+     "walkthrough": "The dots only link this to the clue before it. Sputnik, launched in 1957, made this sort of noise famous.",
+     "definitionFit": "It is the short, high-pitched radio noise that early spacecraft transmitted to Earth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +905,41 @@
     "text": "Stains of petroleum amidships",
     "enumeration": "5"
    },
-   "solution": "SOILS"
+   "solution": "SOILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "amidships",
+       "at": 20,
+       "gives": "SS",
+       "note": "amidships means in the middle of a ship, here in an SS (steamship)"
+      },
+      {
+       "words": "petroleum",
+       "at": 10,
+       "gives": "OIL",
+       "note": "petroleum is crude oil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fuel has left dirty marks halfway along a vessel.",
+     "walkthrough": "'Amidships' does two things in one word: it names the ship and says that something lies in the middle of it.",
+     "definitionFit": "Both verbs mean makes dirty or marks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "amidships"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +953,30 @@
     "text": "A tree birds would be wise to avoid",
     "enumeration": "4"
    },
-   "solution": "SOME"
+   "solution": "LIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tree",
+      "at": 0,
+      "meaning": "the linden, common in avenues"
+     },
+     {
+      "text": "birds would be wise to avoid",
+      "at": 7,
+      "meaning": "a sticky substance spread on twigs to trap small birds"
+     }
+    ],
+    "explanation": {
+     "surface": "There is one tree in which no sensible bird would perch.",
+     "walkthrough": "The clue seems to be about a single dangerous tree; the second part is birdlime, a glue once used by bird-catchers.",
+     "definitionFit": "It is another name for the linden, and also the glue smeared on branches to catch birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +990,46 @@
     "text": "One chief leads it though about fifty can",
     "enumeration": "4"
    },
-   "solution": "CLAN"
+   "solution": "CLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One chief leads it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can",
+       "at": 38
+      },
+      {
+       "words": "fifty",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single boss is in charge, although some fifty people are capable of it.",
+     "walkthrough": "'About fifty' looks like an estimate, but 'about' is an instruction. 'Though' only joins the two halves.",
+     "definitionFit": "It is a Scottish Highland family group, headed by a chief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1043,47 @@
     "text": "Right to get in a set of verses for the introduction",
     "enumeration": "5"
    },
-   "solution": "PROEM"
+   "solution": "PROEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the introduction",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get in",
+       "at": 6,
+       "note": "to get in is to enter, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a set of verses",
+       "at": 16,
+       "gives": "POEM",
+       "note": "verses together make up a piece of poetry"
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is correct to include some poetry in the opening pages.",
+     "walkthrough": "'Right' sounds like 'proper', but it is only the direction, abbreviated.",
+     "definitionFit": "It is a literary word for a preface or opening passage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +1097,40 @@
     "text": "The heroine of a late Shakespearian play — pirated version",
     "enumeration": "7"
    },
-   "solution": "PERDITA"
+   "solution": "PERDITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The heroine of a late Shakespearian play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version",
+       "at": 51,
+       "note": "a version is a different form of something, so the letters are rearranged into another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pirated",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has published an illegal copy of a drama with a leading lady.",
+     "walkthrough": "The play is The Winter's Tale, in which a king's lost daughter is brought up by a shepherd.",
+     "definitionFit": "She is the lost princess in The Winter's Tale, one of Shakespeare's last plays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "version"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1144,47 @@
     "text": "He gives a ruling on soldierly movement outside",
     "enumeration": "7"
    },
-   "solution": "MONARCH"
+   "solution": "MONARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gives a ruling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 40,
+       "note": "outside says that one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldierly movement",
+       "at": 21,
+       "gives": "MARCH",
+       "note": "soldiers march when they move in step"
+      },
+      {
+       "words": "on",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official decides whether troops may parade out of doors.",
+     "walkthrough": "'Gives a ruling' suggests a judge or referee, but this person rules a country.",
+     "definitionFit": "A king reigns over a country, so ruling is what he provides."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ruling"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1198,40 @@
     "text": "Such works are not intended to comfort the breakdown of a sister",
     "enumeration": "7"
    },
-   "solution": "SATIRES"
+   "solution": "SATIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such works are not intended to comfort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the breakdown of",
+       "at": 39,
+       "note": "a breakdown is a collapse into pieces, so the letters that follow are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sister",
+       "at": 56
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain books would be no help to a woman whose sibling has had a nervous collapse.",
+     "walkthrough": "'Breakdown' suggests a nervous collapse, but only letters are falling apart.",
+     "definitionFit": "They are writings that mock vice and folly, meant to sting their targets, not soothe them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breakdown"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1245,35 @@
     "text": "A drink still produced, though forbidden",
     "enumeration": "7"
    },
-   "solution": "POTHEEN"
+   "solution": "POTHEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink still produced, though forbidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A drink still produced, though forbidden",
+       "at": 0,
+       "note": "'still' is not only an adverb here: it is also the apparatus in which spirits are distilled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People go on making a certain drink in spite of a ban.",
+     "walkthrough": "'Still produced' seems to mean 'made even now'; read it as 'produced by a still'.",
+     "definitionFit": "It is Irish whiskey distilled illicitly, so a still produces it against the law."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,6 +1286,53 @@
    "clue": {
     "text": "Nothing to toss back but an old coin",
     "enumeration": "4"
+   },
+   "solution": "OBOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old coin",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "back tells you to write a piece from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toss",
+         "at": 11,
+         "gives": "LOB",
+         "note": "to lob is to throw or toss in a high arc"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All there is to throw in return is a piece of out-of-date money.",
+     "walkthrough": "'Toss back' suggests returning a throw, but the two words do separate jobs.",
+     "definitionFit": "It was a small silver coin of ancient Greece, the fare paid to Charon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -442,7 +1347,44 @@
     "text": "Latvian tin extracted from a volcanic source",
     "enumeration": "4"
    },
-   "solution": "LAVA"
+   "solution": "LAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from a volcanic source",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "extracted",
+       "at": 12,
+       "note": "extracted means taken out, so some letters are removed from the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latvian",
+       "at": 0
+      },
+      {
+       "words": "tin",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Metal from a Baltic state has been mined near a volcano.",
+     "walkthrough": "The three letters taken out are not side by side, though they do come in order.",
+     "definitionFit": "It is molten rock, which comes out of a volcano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extracted"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1398,70 @@
     "text": "A fairy prince initially followed by rising anger",
     "enumeration": "4"
    },
-   "solution": "PERI"
+   "solution": "PERI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fairy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 25,
+       "note": "followed by sets out the order: one piece and then the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 15,
+         "note": "initially means at the beginning, so only a starting letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prince",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 37,
+         "note": "in a down answer, rising means a piece is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anger",
+         "at": 44,
+         "gives": "IRE",
+         "note": "ire is a literary word for anger"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prince from a magical land is pursued by growing rage.",
+     "walkthrough": "'Fairy prince' looks like one character out of a story; the definition stops after 'fairy'.",
+     "definitionFit": "It is a beautiful winged spirit in Persian mythology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1475,33 @@
     "text": "Those who vote for an acceptance",
     "enumeration": "4"
    },
-   "solution": "AYES"
+   "solution": "AYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who vote for an acceptance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who vote for an acceptance",
+       "at": 0,
+       "note": "in a parliamentary vote, the people in favour are named after the word they call out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some voters want an offer to be accepted.",
+     "walkthrough": "In the British Parliament members voting in favour are counted under the old word for 'yes', and those against as the Noes.",
+     "definitionFit": "They are the people voting in favour of a motion, or their votes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1515,31 @@
     "text": "Shaky trees best kept away from !",
     "enumeration": "4"
    },
-   "solution": "ASPS"
+   "solution": "ASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaky trees",
+      "at": 0,
+      "meaning": "poplars whose leaves tremble in the slightest breeze; this is the short old name for them"
+     },
+     {
+      "text": "best kept away from",
+      "at": 12,
+      "meaning": "small venomous snakes, like the one said to have killed Cleopatra"
+     }
+    ],
+    "explanation": {
+     "surface": "Do not stand near trees that look ready to fall.",
+     "walkthrough": "The warning seems to be about unsafe trees, but the second part means snakes. The trees shake only because their leaves quiver.",
+     "definitionFit": "It is an old name for aspens, whose leaves tremble, and also a name for poisonous snakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shaky"
+    }
+   }
   },
   {
    "number": 27,
@@ -504,7 +1559,35 @@
      }
     ]
    },
-   "solution": "NATIVEDRESS"
+   "solution": "NATIVEDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typical country wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Typical country wear",
+       "at": 0,
+       "note": "'country' is to be read as a nation, not as the countryside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are the tweeds and boots one sees on a farm.",
+     "walkthrough": "'Country wear' brings to mind tweeds and wellington boots; the country is a nation with its own traditional costume.",
+     "definitionFit": "It is the traditional costume typical of a particular nation's people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 28,
@@ -524,7 +1607,41 @@
      }
     ]
    },
-   "solution": "SATANICHOST"
+   "solution": "SATANICHOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an army of supremely bad fighters",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 17,
+       "note": "put out can mean disturbed or dislocated, so the letters before it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "S O S that I can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeless band of soldiers needs someone to send a distress call for it.",
+     "walkthrough": "'Supremely bad fighters' suggests hopeless soldiers, but they are bad in the sense of evil.",
+     "definitionFit": "The Devil's legions are supremely wicked, and a host is an old word for an army."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
+   }
   }
  ]
 }

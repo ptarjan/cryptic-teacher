@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "3-down": "TWEAKS",
    "4-down": "RECEDE",
@@ -43,8 +43,28 @@
    "26-down": "MARGIN",
    "27-across": "INGENERAL",
    "31-across": "BRANDLING"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "LITTER",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PEAKEDCAP",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ALLONEDGE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,6 +83,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PLATERACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kitchen accessory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 31,
+       "note": "to put one thing into another is to place it inside, so one piece is held by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bundle",
+       "at": 40,
+       "gives": "PACK",
+       "note": "a pack is a bundle of things tied together to be carried"
+      },
+      {
+       "words": "subsequently",
+       "at": 18,
+       "gives": "LATER",
+       "note": "later means subsequently, at some time afterwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some gadget from the kitchen is afterwards wrapped up with other things.",
+     "walkthrough": "The first three words run together as a gadget being packed away; stop after 'accessory' and the rest is an instruction.",
+     "definitionFit": "It is a frame that holds crockery upright to drain or be stored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bundle"
+    }
    }
   },
   {
@@ -77,7 +139,31 @@
     "text": "It may be carried on, though by-laws forbid it!",
     "enumeration": "6"
    },
-   "solution": "LITTER"
+   "solution": "LITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be carried on",
+      "at": 0,
+      "meaning": "a couch on poles, on which a passenger or a casualty was borne along"
+     },
+     {
+      "text": "though by-laws forbid it",
+      "at": 22,
+      "meaning": "rubbish dropped in the street, which local council rules prohibit"
+     }
+    ],
+    "explanation": {
+     "surface": "Some activity may continue even though the council's rules prohibit it.",
+     "walkthrough": "'Carried on' reads as 'continued'. Take it literally: 'it' is something a person may be carried on. By-laws are rules made by a British local council.",
+     "definitionFit": "One sense is a portable couch for a passenger, the other is rubbish dropped in public places."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +177,35 @@
     "text": "Gives the listener a painful jerk?",
     "enumeration": "6"
    },
-   "solution": "TWEAKS"
+   "solution": "TWEAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives the listener a painful jerk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gives the listener a painful jerk",
+       "at": 0,
+       "note": "the listener is not a person here but the part of the body that does the listening, and it is being sharply pulled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's audience is subjected to an unpleasant jolt.",
+     "walkthrough": "'Listener' looks like a member of an audience; it is an ear, the thing traditionally pulled to punish a child.",
+     "definitionFit": "To pinch and pull sharply, as one does to an ear or a nose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,7 +219,39 @@
     "text": "Odd decree to withdraw",
     "enumeration": "6"
    },
-   "solution": "RECEDE"
+   "solution": "RECEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdraw",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means strange or irregular, so the letters it applies to are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decree",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar official order tells people to pull back.",
+     "definitionFit": "To move back or away from a position, as a tide or an army does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decree"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,6 +264,49 @@
    "clue": {
     "text": "Don't bury them quickly in an open container!",
     "enumeration": "7"
+   },
+   "solution": "CREMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't bury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an open container",
+       "at": 27,
+       "gives": "CRATE",
+       "note": "a crate is a box, often slatted or without a lid"
+      },
+      {
+       "words": "them quickly",
+       "at": 11,
+       "gives": "EM",
+       "note": "said in a hurry, 'them' is clipped to 'em"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice against hastily interring people in a box with no lid.",
+     "walkthrough": "'Quickly' seems to describe the burying; it describes how the word 'them' is spoken.",
+     "definitionFit": "Reducing a body to ashes is the usual alternative to interment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "quickly"
+    }
    }
   },
   {
@@ -138,7 +327,57 @@
      }
     ]
    },
-   "solution": "WASTEAWAY"
+   "solution": "WASTEAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pine, perhaps",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around means on both sides of, so what it governs stands to the left and right of another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Desert",
+         "at": 0,
+         "gives": "WASTE",
+         "note": "a waste is a barren, empty region"
+        },
+        {
+         "words": "route",
+         "at": 7,
+         "gives": "WAY",
+         "note": "a way is a route or path"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A track through arid country skirts a tree, possibly a conifer.",
+     "walkthrough": "'Pine' looks like a tree beside the track; it is the verb, to languish.",
+     "definitionFit": "Someone who pines grows thin and weak, often from grief or longing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pine"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +391,57 @@
     "text": "Great commotion about some anaesthetic urban structure!",
     "enumeration": "9"
    },
-   "solution": "GASOMETER"
+   "solution": "GASOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anaesthetic urban structure",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "commotion",
+         "at": 6,
+         "note": "a commotion is an upheaval, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Great",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "some",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an uproar over a numbing piece of city architecture.",
+     "walkthrough": "'Some anaesthetic' wants to be a synonym for GAS, but 'some' supplies its own letters and 'anaesthetic' belongs to the definition. It is the large storage tank once common in British towns.",
+     "definitionFit": "It is a town landmark that stores gas, and gas is also what a dentist puts patients under with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "anaesthetic"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +461,35 @@
      }
     ]
    },
-   "solution": "FEELGREAT"
+   "solution": "FEELGREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What megalomaniacs do when in the pink of condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What megalomaniacs do when in the pink of condition",
+       "at": 0,
+       "note": "megalomaniacs have delusions of their own importance, and anyone in the pink is in excellent health; one phrase describes both states"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The habits of power-mad people when they are in excellent health.",
+     "walkthrough": "'In the pink' is British idiom for very well. The answer has an everyday sense for the healthy and a literal one for those who believe themselves mighty.",
+     "definitionFit": "People in perfect health say this of themselves, and the power-mad sense their own grandeur."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pink"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +503,35 @@
     "text": "The better half of France?",
     "enumeration": "6"
    },
-   "solution": "MADAME"
+   "solution": "MADAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The better half of France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The better half of France",
+       "at": 0,
+       "note": "'better half' is a familiar phrase for a wife, so this is how a married woman is addressed across the Channel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One part of France is superior to the other.",
+     "walkthrough": "It looks like geography, dividing the country in two; 'better half' is the affectionate phrase for one's wife.",
+     "definitionFit": "This is the French title for a married woman, somebody's 'better half'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +545,30 @@
     "text": "One who reaches out for the significance of 2 down, possibly",
     "enumeration": "9"
    },
-   "solution": "STRETCHER"
+   "solution": "STRETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who reaches out",
+      "at": 0,
+      "meaning": "a person extending an arm or the whole body"
+     },
+     {
+      "text": "the significance of 2 down, possibly",
+      "at": 24,
+      "meaning": "one meaning of the answer at 2 down is a portable bed for carrying the sick"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is grasping after the meaning of another clue.",
+     "walkthrough": "'Reaches out for' reads as a single phrase; 'for' only joins two definitions. 'Possibly' is there because the word at 2 down has other meanings.",
+     "definitionFit": "A person who extends their limbs does this, and the casualty's carrying-frame has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reaches"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +582,41 @@
     "text": "Casually walk a little way with a small loaf",
     "enumeration": "6"
    },
-   "solution": "STROLL"
+   "solution": "STROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Casually walk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a little way",
+       "at": 14,
+       "gives": "ST",
+       "note": "a way is a street, and 'little' asks for its abbreviation, ST"
+      },
+      {
+       "words": "a small loaf",
+       "at": 32,
+       "gives": "ROLL",
+       "note": "a roll is a small individual loaf of bread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ambles a short distance carrying some bread.",
+     "walkthrough": "'A little way' seems to be how far the walk goes, but it is a shortened street.",
+     "definitionFit": "It means to go on foot in a leisurely, unhurried manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +636,35 @@
      }
     ]
    },
-   "solution": "PEAKEDCAP"
+   "solution": "PEAKEDCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bus driver's top gear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bus driver's top gear",
+       "at": 0,
+       "note": "gear can be clothing as well as part of a transmission, and the top is where the head is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The highest ratio in the gearbox of a bus.",
+     "walkthrough": "The gearbox is a decoy: 'gear' is clothing and 'top' is the head. British bus drivers traditionally wore a uniform.",
+     "definitionFit": "It is uniform headgear with a stiff brim at the front, as bus crews once wore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +678,47 @@
     "text": "A life of anxiety followed by little hesitation",
     "enumeration": "6"
    },
-   "solution": "CAREER"
+   "solution": "CAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 18,
+       "note": "followed by means the next piece comes directly afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anxiety",
+       "at": 10,
+       "gives": "CARE",
+       "note": "care can mean worry or anxiety, as in 'free from care'"
+      },
+      {
+       "words": "little hesitation",
+       "at": 30,
+       "gives": "ER",
+       "note": "er is the short sound a speaker makes when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worries all their days and then pauses briefly.",
+     "definitionFit": "A person's working life, the course of their profession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "life"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,6 +737,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPORTSCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPORT SCAR",
+     "parts": [
+      {
+       "words": "proudly displayed by the German student who has fought a duel",
+       "at": 13,
+       "note": "duelling with swords was a pastime in German student fraternities, and the facial wound it left was worn as a badge of honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German student who has survived a duel shows off a speedy motor.",
+     "walkthrough": "Move the gap in the answer one letter to the left. German student fraternities fenced with sharp blades, and the cut left on the cheek was prized.",
+     "definitionFit": "It is a low, quick motor built for performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "displayed"
+    }
    }
   },
   {
@@ -286,6 +786,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JUSTCAUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worth fighting for",
+      "at": 19,
+      "note": "this describes the answer rather than naming it: it is something that merits a fight"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "JUST",
+       "note": "just can mean only, as in 'just a minute'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "kind of",
+         "at": 5,
+         "note": "kind of suggests a variety or version of something, so the letters appear in another form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sauce",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One condiment alone is so good that people should come to blows over it.",
+     "definitionFit": "A righteous reason for going to war is one that merits the struggle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sauce"
+    }
    }
   },
   {
@@ -306,7 +852,42 @@
      }
     ]
    },
-   "solution": "WELLSPENT"
+   "solution": "WELLSPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profitably employed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "H.G.",
+       "at": 20,
+       "gives": "WELLS",
+       "note": "H. G. Wells was the English author of The Time Machine and The War of the Worlds"
+      },
+      {
+       "words": "in prison",
+       "at": 24,
+       "gives": "PENT",
+       "note": "pent means shut up or confined, as in 'pent-up'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man known by his initials is given useful work while in jail.",
+     "walkthrough": "The gap in the answer falls one letter earlier than the join between the author and his confinement.",
+     "definitionFit": "Time or money used to good advantage is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "employed"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +901,42 @@
     "text": "At heart I feel it isn't easy to grasp",
     "enumeration": "3"
    },
-   "solution": "EEL"
+   "solution": "EEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "isn't easy to grasp",
+      "at": 19,
+      "note": "this describes the answer rather than naming it: it is something that slips through the fingers"
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "At heart",
+       "at": 0,
+       "note": "the heart of something is its centre, so only the central letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I feel it",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Deep down, I sense that this is hard to understand.",
+     "walkthrough": "'Grasp' reads as 'understand'; here it is a matter of keeping hold with the hands.",
+     "definitionFit": "This long, slimy fish is proverbially slippery, so hands cannot hold it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grasp"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +950,43 @@
     "text": "Classical character, the reverse of a mischief-making one",
     "enumeration": "3"
    },
-   "solution": "ETA"
+   "solution": "ETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the reverse of",
+       "at": 21,
+       "note": "the reverse of something is that thing turned back to front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mischief-making one",
+       "at": 36,
+       "gives": "ATE",
+       "note": "Ate was the Greek goddess of mischief and reckless folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure from antiquity is quite the opposite of a troublemaker.",
+     "walkthrough": "'Character' looks like a person from myth, and one does appear in the clue, but here it means a letter of the alphabet.",
+     "definitionFit": "It is a letter of the Greek alphabet, the seventh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +1000,51 @@
     "text": "A youngster left with a penny",
     "enumeration": "3"
    },
-   "solution": "LAD"
+   "solution": "LAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A youngster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with means accompanied by, so the next pieces join on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left",
+       "at": 12,
+       "gives": "L"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "penny",
+       "at": 24,
+       "gives": "D",
+       "note": "D stood for a penny in Britain's old money, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child has only one small coin remaining.",
+     "walkthrough": "D was the penny of British money before it went decimal in 1971.",
+     "definitionFit": "It is an informal word for a boy or young man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +1058,40 @@
     "text": "Discreet sort of red punt",
     "enumeration": "7"
    },
-   "solution": "PRUDENT"
+   "solution": "PRUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discreet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 9,
+       "note": "sort of suggests a rough version of something, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red punt",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crimson flat-bottomed boat manages not to attract attention.",
+     "definitionFit": "Someone careful and judicious, who avoids indiscretion, is both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "punt"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1105,46 @@
     "text": "Tree-lined promenade near San Francisco created by a limping lawyer",
     "enumeration": "7"
    },
-   "solution": "ALAMEDA"
+   "solution": "ALAMEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree-lined promenade near San Francisco",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 51
+      },
+      {
+       "words": "limping",
+       "at": 53,
+       "gives": "LAME",
+       "note": "lame means walking with difficulty, so limping"
+      },
+      {
+       "words": "lawyer",
+       "at": 61,
+       "gives": "DA",
+       "note": "a DA is a district attorney, an American public prosecutor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer with a bad leg lays out a shady walk in California.",
+     "walkthrough": "The definition gives two facts at once: the Spanish word for a shady public walk, and the Californian city of that name across the bay from San Francisco.",
+     "definitionFit": "It is a Spanish word for a walk shaded by poplars, and also a city on San Francisco Bay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lawyer"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1158,40 @@
     "text": "Put on a piece of bad drama",
     "enumeration": "3"
    },
-   "solution": "ADD"
+   "solution": "ADD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a piece of",
+       "at": 7,
+       "note": "a piece of something is only a part of it, so a run of letters is cut from the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bad drama",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre company stages part of a dreadful play.",
+     "walkthrough": "'Put on' looks like staging a play; it is doing a sum or attaching something extra.",
+     "definitionFit": "To put on something extra is to increase the total, as with weight or a surcharge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1205,47 @@
     "text": "One who hangs over a novice in peril",
     "enumeration": "7"
    },
-   "solution": "DANGLER"
+   "solution": "DANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who hangs over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peril",
+       "at": 31,
+       "gives": "DANGER",
+       "note": "danger is peril, exposure to harm"
+      },
+      {
+       "words": "a novice",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the letter on the plates a British learner driver must display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looms above a beginner who is at risk.",
+     "definitionFit": "Such a person is suspended loosely above something, perhaps from a rope or a ledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novice"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1259,32 @@
     "text": "\"Pleased with a —, tickled with a straw\" (Pope: An Essay on Man)",
     "enumeration": "6"
    },
-   "solution": "RATTLE"
+   "solution": "RATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Pleased with a —, tickled with a straw\" (Pope: An Essay on Man)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Pleased with a —, tickled with a straw\" (Pope: An Essay on Man)",
+       "at": 0,
+       "note": "a quotation with one word missing: Pope is describing a small child amused by simple toys"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the solver supplies the missing word. The line before it is 'Behold the child, by Nature's kindly law'.",
+     "definitionFit": "It is the noisy toy that amuses the baby in Pope's line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1298,47 @@
     "text": "A bird of the past in a mountain lament",
     "enumeration": "6"
    },
-   "solution": "BEMOAN"
+   "solution": "BEMOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lament",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mountain",
+       "at": 22,
+       "gives": "BEN",
+       "note": "ben is a Scottish word for a mountain, as in Ben Nevis"
+      },
+      {
+       "words": "A bird of the past",
+       "at": 0,
+       "gives": "MOA",
+       "note": "the moa was a huge flightless bird of New Zealand, now extinct"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mournful song of a vanished bird echoes among the peaks.",
+     "definitionFit": "To express grief or regret over something, as a mourner does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lament"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1352,46 @@
     "text": "Breakfast suggestion before going into California",
     "enumeration": "6"
    },
-   "solution": "CEREAL"
+   "solution": "CEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breakfast suggestion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going into",
+       "at": 28,
+       "note": "going into means entering, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "California",
+       "at": 39,
+       "gives": "CAL"
+      },
+      {
+       "words": "before",
+       "at": 21,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on what to eat in the morning ahead of a trip to the American west coast.",
+     "definitionFit": "Cornflakes or porridge would be a typical proposal for the morning meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1405,35 @@
     "text": "A space not occupied by impressive matter",
     "enumeration": "6"
    },
-   "solution": "MARGIN"
+   "solution": "MARGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A space not occupied by impressive matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A space not occupied by impressive matter",
+       "at": 0,
+       "note": "'impressive' is read as 'made by impression', which is how type marks paper, so this is the part of a page left without print"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An area contains nothing of any grandeur.",
+     "walkthrough": "'Impressive' looks like praise; it refers to the printing press, which makes its impression on the page.",
+     "definitionFit": "It is the blank strip at the edge of a page, beyond the printed text."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impressive"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1453,31 @@
      }
     ]
    },
-   "solution": "INGENERAL"
+   "solution": "INGENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not specifically",
+      "at": 0,
+      "meaning": "broadly, or for the most part, without going into detail"
+     },
+     {
+      "text": "where military command is vested",
+      "at": 17,
+      "meaning": "the authority over an army lies with a senior officer"
+     }
+    ],
+    "explanation": {
+     "surface": "It is vague where the authority over the army actually lies.",
+     "walkthrough": "The second definition takes the answer literally, with its second word as an army officer.",
+     "definitionFit": "One sense is 'on the whole'; the other says that authority resides with a high-ranking officer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "specifically"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,6 +1490,47 @@
    "clue": {
     "text": "I chase a rascal for fish",
     "enumeration": "6"
+   },
+   "solution": "SCAMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "chase",
+       "at": 2,
+       "note": "to chase is to run behind, so this piece comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rascal",
+       "at": 8,
+       "gives": "SCAMP",
+       "note": "a scamp is a mischievous person, a rascal"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker pursues a rogue in order to get some seafood.",
+     "walkthrough": "'Fish' is used loosely, as on a menu: these are shellfish.",
+     "definitionFit": "These large prawns, often fried in breadcrumbs, are sold as seafood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chase"
+    }
    }
   },
   {
@@ -516,6 +1554,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLONEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very jumpy",
+      "at": 0,
+      "meaning": "extremely nervous and tense"
+     },
+     {
+      "text": "because nobody is in",
+      "at": 11,
+      "meaning": "if no one is in the middle, everybody must be at the rim"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is nervous at finding the house empty.",
+     "walkthrough": "'Nobody is in' suggests an empty house. Take it as a matter of position: if nobody is inside, everybody is at the rim.",
+     "definitionFit": "It describes extreme nerves, and literally says that everyone is at the border rather than inside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -529,6 +1592,45 @@
    "clue": {
     "text": "A second letter conveyed away",
     "enumeration": "6"
+   },
+   "solution": "ABSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "away",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "second letter",
+       "at": 2,
+       "gives": "B",
+       "note": "B is the second letter of the alphabet"
+      },
+      {
+       "words": "conveyed",
+       "at": 16,
+       "gives": "SENT",
+       "note": "sent means conveyed or dispatched"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another piece of post was taken off somewhere.",
+     "walkthrough": "'Letter' looks like post; it is a letter of the alphabet.",
+     "definitionFit": "Someone who is not present, perhaps off school or work, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -543,7 +1645,42 @@
     "text": "What the angler may use for catching swordfish?",
     "enumeration": "9"
    },
-   "solution": "BRANDLING"
+   "solution": "BRANDLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the angler may use for catching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sword",
+       "at": 37,
+       "gives": "BRAND",
+       "note": "brand is an old, poetic word for a sword"
+      },
+      {
+       "words": "fish",
+       "at": 42,
+       "gives": "LING",
+       "note": "ling is a long sea fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler wonders what tackle would land a very large sea fish.",
+     "walkthrough": "'Swordfish' has to be cut into its two halves. The answer is a small striped worm, hardly a match for so big a catch.",
+     "definitionFit": "It is a red-striped worm that freshwater anglers put on the hook as bait."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swordfish"
+    }
+   }
   }
  ]
 }

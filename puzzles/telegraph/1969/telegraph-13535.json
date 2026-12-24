@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "PRESSEDFORMONEY",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TRUE",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PLEASURESTEAMER",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "CHEQUEREDCAREER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "FORWARD",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "POLO",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "PAYROLL",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DESERVE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,48 @@
    "clue": {
     "text": "Appointed place, in a legal document",
     "enumeration": "7"
+   },
+   "solution": "DEPUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appointed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means enclosed by, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a legal document",
+       "at": 20,
+       "gives": "DEED",
+       "note": "a deed is a signed legal document, such as one transferring property"
+      },
+      {
+       "words": "place",
+       "at": 10,
+       "gives": "PUT",
+       "note": "to place something is to put it somewhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A venue has been fixed and written into a contract.",
+     "walkthrough": "'Appointed place' looks like an agreed venue; split it, because 'place' is a verb here.",
+     "definitionFit": "Someone appointed to act for another has been given the job as their representative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -42,6 +132,40 @@
    "clue": {
     "text": "A candle out of the deanery",
     "enumeration": "7"
+   },
+   "solution": "DECANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the deanery",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean dislocated or not in place, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A candle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light has been removed from a clergyman's house.",
+     "walkthrough": "'Out of the' reads as one phrase, but it splits after 'out'. A deanery is the office or house of a dean, a senior cathedral cleric.",
+     "definitionFit": "This adjective describes anything belonging to a dean or a dean's office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -53,7 +177,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Did some evening work be cause feeling the pinch?",
+    "text": "Did some evening work because feeling the pinch?",
     "enumeration": "7,3,5",
     "separators": [
      {
@@ -65,6 +189,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRESSEDFORMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did some evening work",
+      "at": 0,
+      "meaning": "evening is making even: smoothing out creases with an iron, and doing it as paid work"
+     },
+     {
+      "text": "feeling the pinch?",
+      "at": 30,
+      "meaning": "short of cash"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone took a night job because cash was tight.",
+     "walkthrough": "'Evening' is not the time of day but the act of making something even, as an iron does to cloth.",
+     "definitionFit": "Ironing clothes for wages is evening work in the smoothing sense, and someone short of cash is feeling the pinch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "evening"
+    }
    }
   },
   {
@@ -78,6 +227,30 @@
    "clue": {
     "text": "Genuine equivalent of 18 down less six shillings",
     "enumeration": "4"
+   },
+   "solution": "TRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genuine",
+      "at": 0,
+      "meaning": "not false or counterfeit"
+     },
+     {
+      "text": "equivalent of 18 down less six shillings",
+      "at": 8,
+      "meaning": "take the Roman numeral VI and the S for shillings from the other answer, and what is left is REAL; a word equivalent to that is wanted"
+     }
+    ],
+    "explanation": {
+     "surface": "An authentic item is worth a little less than another one.",
+     "walkthrough": "The deletion gives REAL, not the answer itself: 'equivalent of' asks for a synonym. Shillings were British coins, twenty to the pound.",
+     "definitionFit": "Both halves ask for a word meaning authentic, the second by way of the synonym REAL."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shillings"
+    }
    }
   },
   {
@@ -91,6 +264,60 @@
    "clue": {
     "text": "Retrograde measure supported by a ruler in Surrey",
     "enumeration": "7"
+   },
+   "solution": "DORKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Surrey",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supported by",
+       "at": 19,
+       "note": "in a down answer, what supports a piece stands beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Retrograde",
+         "at": 0,
+         "note": "retrograde means moving backwards, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "measure",
+         "at": 11,
+         "gives": "ROD",
+         "note": "a rod is an old measure of length, five and a half yards"
+        }
+       ]
+      },
+      {
+       "words": "a ruler",
+       "at": 32,
+       "gives": "KING",
+       "note": "a king is a ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch in an English county backs a backward-looking law.",
+     "walkthrough": "Surrey is a county just south of London; the definition says only where the town is.",
+     "definitionFit": "This is a market town in Surrey, a county in south-east England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -104,6 +331,47 @@
    "clue": {
     "text": "Hurried round the edge but made a false move",
     "enumeration": "7"
+   },
+   "solution": "SLIPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made a false move",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "round means surrounding, so one piece encircles another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hurried",
+       "at": 0,
+       "gives": "SPED",
+       "note": "sped is the past tense of speed, to go fast"
+      },
+      {
+       "words": "the edge",
+       "at": 14,
+       "gives": "LIP",
+       "note": "a lip is the rim of something such as a cup or crater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rushed along a brink and took a wrong step.",
+     "definitionFit": "A false move can be a lost footing or a careless mistake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -117,6 +385,65 @@
    "clue": {
     "text": "Tragic actress not even held up by moral lapses",
     "enumeration": "7"
+   },
+   "solution": "SIDDONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tragic actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 24,
+       "note": "held means gripped, so one piece has another around it"
+      },
+      {
+       "text": "by",
+       "at": 32,
+       "note": "by introduces the piece that does the gripping"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moral lapses",
+       "at": 35,
+       "gives": "SINS",
+       "note": "sins are moral failings"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 29,
+         "note": "in a down answer, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not even",
+         "at": 15,
+         "gives": "ODD",
+         "note": "a number that is not even is odd"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading lady of tragedy is not hindered even by her own misdeeds.",
+     "walkthrough": "'Not even' looks like emphasis, but it is about numbers. Sarah Siddons (1755-1831) was the great British tragic actress of her day.",
+     "definitionFit": "Sarah, famous for her Lady Macbeth, was the leading tragic performer on the eighteenth-century London stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -130,6 +457,42 @@
    "clue": {
     "text": "One northern mother followed by devout Moslems",
     "enumeration": "4"
+   },
+   "solution": "IMAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "followed by devout Moslems",
+      "at": 20,
+      "note": "describes a person whom worshippers follow, so read it as 'one followed by devout Moslems'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "words": "northern mother",
+       "at": 4,
+       "gives": "MAM",
+       "note": "mam is a word for mother in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from the north has pious believers walking behind her.",
+     "walkthrough": "'Followed by' looks like an instruction to add more letters, but it belongs to the definition.",
+     "definitionFit": "The leader of prayers in a mosque is followed by the worshippers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
    }
   },
   {
@@ -149,6 +512,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLEASURESTEAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enjoyable craft?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enjoyable craft",
+       "at": 0,
+       "note": "craft here is a vessel, one that takes trippers out for fun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hobby such as pottery or weaving is good fun.",
+     "walkthrough": "'Craft' suggests a handicraft, but it is a boat, of the kind that took holidaymakers on day trips.",
+     "definitionFit": "A boat powered by its boilers and run for day trips is a craft meant for enjoyment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -162,6 +554,49 @@
    "clue": {
     "text": "Small river I'd indeed treated with scant respect",
     "enumeration": "7"
+   },
+   "solution": "DERIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "treated with scant respect",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 16,
+       "gives": "DEED",
+       "note": "indeed is split as 'in deed', so the other letters go in that word"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Small river",
+         "at": 0,
+         "gives": "R",
+         "note": "R is the map abbreviation for river; 'small' points to the short form"
+        },
+        {
+         "words": "I'd",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker confesses to having shown little regard for a stream.",
+     "definitionFit": "To mock or scoff at someone is to treat them with little respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
@@ -181,6 +616,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHEQUEREDCAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ups and downs of a professional chess-player?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ups and downs of a professional chess-player",
+       "at": 0,
+       "note": "a working life of mixed fortunes, described with a word that also suits the pattern of a chessboard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess professional has good spells and bad ones.",
+     "walkthrough": "A chessboard is marked in squares, so the usual phrase for a working life of mixed fortunes fits this player literally.",
+     "definitionFit": "Mixed fortunes in a working life get this name, and the squared board makes it literal for someone who earns a living at chess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chess-player"
+    }
    }
   },
   {
@@ -194,6 +658,12 @@
    "clue": {
     "text": "Only two quarters, naturally outstanding",
     "enumeration": "4"
+   },
+   "solution": "NESS",
+   "annotationWithheld": {
+    "why": "Only two quarters, naturally outstanding (4): NESS (a headland) fits the crossings N?S?, but 'Only two quarters' does not account for N, E, S and S, and NOSE fits as well, so no sound parse was found",
+    "clue": "Only two quarters, naturally outstanding",
+    "answer": "NESS"
    }
   },
   {
@@ -207,6 +677,58 @@
    "clue": {
     "text": "One left in a vessel to guide it?",
     "enumeration": "5"
+   },
+   "solution": "PILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to guide it?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means enclosed by, so the smaller part sits within the larger"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 12,
+       "gives": "POT",
+       "note": "a pot is a vessel for cooking or holding things"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "the Roman numeral for one is I"
+        },
+        {
+         "words": "left",
+         "at": 4,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single person remains aboard a ship to steer it.",
+     "walkthrough": "The whole clue also describes the answer: 'it' is the ship, though the wordplay needs a kitchen vessel.",
+     "definitionFit": "This is the person taken aboard to steer a ship through difficult water, so the job is to guide it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -220,6 +742,39 @@
    "clue": {
     "text": "No stranger to fresh dues",
     "enumeration": "4"
+   },
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No stranger to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh",
+       "at": 15,
+       "note": "fresh means new, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dues",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has often been asked to pay yet another subscription.",
+     "definitionFit": "If you are accustomed to something, you are no stranger to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    }
    }
   },
   {
@@ -233,6 +788,48 @@
    "clue": {
     "text": "Suave in manner, the Italian rends the firmament",
     "enumeration": "5"
+   },
+   "solution": "SILKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suave in manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "rends",
+       "at": 29,
+       "note": "rends means tears apart, so one piece splits another open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the firmament",
+       "at": 35,
+       "gives": "SKY",
+       "note": "the firmament is a literary word for the heavens"
+      },
+      {
+       "words": "the Italian",
+       "at": 17,
+       "gives": "IL",
+       "note": "il is an Italian word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smooth-mannered man from Italy tears the heavens apart.",
+     "walkthrough": "'The Italian' looks like a person, but it is the Italian for 'the'.",
+     "definitionFit": "A suave person's manner or voice is smooth, like the fabric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -246,6 +843,47 @@
    "clue": {
     "text": "A German flower, were one point rightly placed",
     "enumeration": "5"
+   },
+   "solution": "WESER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A German flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rightly placed",
+       "at": 32,
+       "note": "rightly placed means put into proper positions, so the letters need reordering"
+      }
+     ],
+     "parts": [
+      {
+       "words": "were",
+       "at": 17
+      },
+      {
+       "words": "one point",
+       "at": 22,
+       "gives": "S",
+       "note": "S, for south, is one point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom from Germany would look well if a single tip were set correctly.",
+     "walkthrough": "'Flower' wants to be a plant; here it is something that flows, a river.",
+     "definitionFit": "This river flows through Bremen in northern Germany to the North Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -259,6 +897,47 @@
    "clue": {
     "text": "The boy takes some fish, using a large spoon",
     "enumeration": "7"
+   },
+   "solution": "LADLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "using a large spoon",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 8,
+       "note": "takes means acquires, so the first piece has the next one joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The boy",
+       "at": 0,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      },
+      {
+       "words": "some fish",
+       "at": 14,
+       "gives": "LING",
+       "note": "ling is a long-bodied food fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster helps himself to a seafood dish with an oversized utensil.",
+     "definitionFit": "Serving soup or stew with a big deep spoon is described by this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -272,6 +951,47 @@
    "clue": {
     "text": "Are cast outside and given a clipping",
     "enumeration": "7"
+   },
+   "solution": "SHEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given a clipping",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 9,
+       "note": "outside means this piece goes around the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast",
+       "at": 4,
+       "gives": "SHED",
+       "note": "to cast something, as a snake does its skin, is to shed it"
+      },
+      {
+       "words": "Are",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are thrown out of doors and handed a piece cut from a newspaper.",
+     "walkthrough": "'Cast' looks like an instruction to shuffle letters, but it is a synonym here and 'Are' stays in order.",
+     "definitionFit": "A sheep given a clipping has had its fleece cut off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clipping"
+    }
    }
   },
   {
@@ -285,6 +1005,40 @@
    "clue": {
     "text": "Short definition of the raven or crake, possibly",
     "enumeration": "7"
+   },
+   "solution": "CROAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short definition of the raven",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 40,
+       "note": "possibly suggests other arrangements could be made, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or crake",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief dictionary entry might suit either of two birds.",
+     "walkthrough": "The clue seems to offer a choice of two birds, but 'or' belongs with the second one as raw letters.",
+     "definitionFit": "A raven's call is a deep hoarse sound, so one word can sum the bird up by its voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -304,6 +1058,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COME SUP",
+     "parts": [
+      {
+       "words": "an invitation to a late meal",
+       "at": 16,
+       "note": "to sup is to eat an evening meal, so these are words asking a guest to do that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone draws near and offers supper.",
+     "walkthrough": "Move the space in the answer one letter to the left and it becomes the invitation.",
+     "definitionFit": "Someone who walks over to you approaches, and so does a date that is drawing near."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Approaches"
+    }
    }
   },
   {
@@ -317,6 +1100,47 @@
    "clue": {
     "text": "A further check concerning passport stamp and tyro's letter",
     "enumeration": "7"
+   },
+   "solution": "REVISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A further check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "passport stamp",
+       "at": 27,
+       "gives": "VISA",
+       "note": "a visa is an entry permit stamped in a passport"
+      },
+      {
+       "words": "tyro's letter",
+       "at": 46,
+       "gives": "L",
+       "note": "a tyro is a beginner, and British learner drivers display an L on the car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials look again at a beginner's travel papers and correspondence.",
+     "walkthrough": "'Letter' is not something posted but a single character of the alphabet.",
+     "definitionFit": "Looking over a text again to correct it is a further check."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -330,6 +1154,54 @@
    "clue": {
     "text": "Without charge, is brought back a delightful flower",
     "enumeration": "7"
+   },
+   "solution": "FREESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delightful flower",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Without charge",
+       "at": 0,
+       "gives": "FREE",
+       "note": "something without charge costs nothing, so it is free"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought back",
+         "at": 19,
+         "note": "brought back means returned, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returns with a lovely bloom that cost nothing.",
+     "definitionFit": "This is a fragrant South African plant grown for its colourful blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -343,6 +1215,30 @@
    "clue": {
     "text": "Presumptuous attacker of game",
     "enumeration": "7"
+   },
+   "solution": "FORWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumptuous",
+      "at": 0,
+      "meaning": "too bold or familiar in manner"
+     },
+     {
+      "text": "attacker of game",
+      "at": 13,
+      "meaning": "a player in football or hockey whose job is to attack"
+     }
+    ],
+    "explanation": {
+     "surface": "An overconfident hunter goes after wild animals.",
+     "walkthrough": "'Game' suggests hunted animals, but it is a sport such as football.",
+     "definitionFit": "An overfamiliar person is presumptuous, and a football striker is an attacking player."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -356,6 +1252,40 @@
    "clue": {
     "text": "Musical instruction from an infernal poet",
     "enumeration": "7"
+   },
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 25
+      },
+      {
+       "words": "infernal poet",
+       "at": 28,
+       "gives": "DANTE",
+       "note": "Dante wrote the Inferno, a journey through Hell, so 'infernal' suits him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful versifier gives lessons in playing an instrument.",
+     "walkthrough": "'Infernal' reads as an insult, but it points to the Inferno, the poet's account of Hell.",
+     "definitionFit": "This Italian word on a score tells the player to go at a moderately slow, walking pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "infernal"
+    }
    }
   },
   {
@@ -369,6 +1299,48 @@
    "clue": {
     "text": "A musical morning in the Middle East",
     "enumeration": "4"
+   },
+   "solution": "MAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A musical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means enclosed by, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Middle East",
+       "at": 21,
+       "gives": "ME",
+       "note": "ME is the abbreviation for the Middle East"
+      },
+      {
+       "words": "morning",
+       "at": 10,
+       "gives": "AM",
+       "note": "a.m., from the Latin ante meridiem, marks the morning hours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The day begins with singing in Cairo or Beirut.",
+     "walkthrough": "'Musical' looks like an adjective for the morning, but it is a noun: a Broadway show of 1966 with songs by Jerry Herman.",
+     "definitionFit": "Jerry Herman's 1966 Broadway show, about an eccentric aunt, has this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "musical"
+    }
    }
   },
   {
@@ -382,6 +1354,39 @@
    "clue": {
     "text": "How to keep off a French green?",
     "enumeration": "5"
+   },
+   "solution": "AVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to keep off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "French green",
+       "at": 18,
+       "gives": "VERT",
+       "note": "vert is the French word for green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer or walker in France wonders how to stay away from the grass.",
+     "walkthrough": "'Keep off' and 'green' suggest a sign on a lawn, but the green is only a colour, wanted in French.",
+     "definitionFit": "To ward off a danger, or turn it aside, is to keep it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -395,6 +1400,47 @@
    "clue": {
     "text": "Go through some publication one in colour, apparently",
     "enumeration": "4"
+   },
+   "solution": "READ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go through some publication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means enclosed by, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour, apparently",
+       "at": 35,
+       "gives": "RED",
+       "note": "red is a colour; 'apparently' only plays on how a page appears to the eye"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "A",
+       "note": "one can stand for the indefinite article, a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leafs through a magazine that seems to be printed in colour.",
+     "definitionFit": "Going through a book or magazine means taking in its printed words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -408,6 +1454,30 @@
    "clue": {
     "text": "Famous old Venetian sport",
     "enumeration": "4"
+   },
+   "solution": "POLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous old Venetian",
+      "at": 0,
+      "meaning": "Marco, the medieval traveller from Venice who wrote of his journey to China"
+     },
+     {
+      "text": "sport",
+      "at": 20,
+      "meaning": "a team game played on horseback with long mallets"
+     }
+    ],
+    "explanation": {
+     "surface": "Venice once had a celebrated traditional game.",
+     "walkthrough": "The clue reads as one phrase about a Venetian pastime; cut it before 'sport'.",
+     "definitionFit": "Marco was the Venetian traveller who reached China, and the sport is played on horseback with mallets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Venetian"
+    }
    }
   },
   {
@@ -421,6 +1491,41 @@
    "clue": {
     "text": "Secures the return of a sub-machine gun",
     "enumeration": "4"
+   },
+   "solution": "NETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the return of",
+       "at": 8,
+       "note": "the return of something is its coming back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sub-machine gun",
+       "at": 22,
+       "gives": "STEN",
+       "note": "a Sten is a British sub-machine gun of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manages to get a weapon handed back.",
+     "definitionFit": "To catch or gain something, such as a fish or a profit, is to secure it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -440,6 +1545,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SENIORSTATESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fully-fledged ones",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developed into",
+       "at": 18,
+       "note": "developed into means changed to become something else, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten semi-senators",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten half-trained politicians matured into complete ones.",
+     "walkthrough": "'Ones' refers back to the senators: the complete version of a half-senator is a veteran politician.",
+     "definitionFit": "Fully-fledged senators would be experienced, respected elder politicians."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "semi-senators"
+    }
    }
   },
   {
@@ -451,7 +1591,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "270On which those who are employed appear…",
+    "text": "On which those who are employed appear…",
     "enumeration": "3-4",
     "separators": [
      {
@@ -459,6 +1599,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PAYROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which those who are employed appear…",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which those who are employed appear",
+       "at": 0,
+       "note": "the list of a firm's workers and what each is due in wages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers turn up on some kind of stage or platform.",
+     "walkthrough": "'Appear' suggests performers on a stage, but here it means to be listed. The dots only run the sentence on into the next clue.",
+     "definitionFit": "An employer's list of staff and their wages is where every employee's name appears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appear"
+    }
    }
   },
   {
@@ -472,6 +1640,33 @@
    "clue": {
     "text": "… to be worthy of reward",
     "enumeration": "7"
+   },
+   "solution": "DESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… to be worthy of reward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "to be worthy of reward",
+       "at": 2,
+       "note": "to have earned something by what you have done; the phrase is read quite straight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people on the staff seem to have earned some recognition.",
+     "walkthrough": "There is no trick beyond the dots, which carry on the sentence from the clue before; read alone, it is a plain definition.",
+     "definitionFit": "Being worthy of a reward means having earned it by merit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
