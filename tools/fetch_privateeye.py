@@ -85,15 +85,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import fetch_common  # the walk and refresh loop the daily fetchers share
+import fetch_common  # the save, walk and refresh the daily fetchers share
 import provenance
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import puzzle_paths
 import series as series_meta
 from fetch_puzzle import (read_puzzle_view, enumeration_separators, grade_model_fill, has_words,
-                          http_bytes, merge_annotations, print_grade, puzzle_files,
-                          puzzle_path, read_puzzle_file, still_worth_refreshing,
-                          write_puzzle_file)
+                          http_bytes, print_grade, puzzle_files, puzzle_path,
+                          read_puzzle_file, write_puzzle_file)
 from groups import entry_id
 from json_merge import write_atomic
 
@@ -1007,12 +1006,7 @@ def fetch_number(num, out_dir, dry_run=False, issue=None):
         print(f"[dry-run] {puzzle['id']}: {puz['title']} by {puz['author']}, "
               f"{len(puzzle['entries'])} entries, scrambled={puz['scrambled']}")
         return puzzle
-    is_new = old_puzzle is None
-    if not is_new:
-        merge_annotations(puzzle, old_puzzle)
-    write_puzzle_file(path, puzzle, generator="tools/fetch_privateeye.py")
-    print(("fetched " if is_new else "refreshed ") + puzzle["id"])
-    return puzzle
+    return fetch_common.save(puzzle, path, generator="tools/fetch_privateeye.py")
 
 
 def refresh_unsolved():
@@ -1037,19 +1031,9 @@ def refresh_unsolved():
     in place, so nothing is ever cleared except the annotations on entries a
     model got wrong, exactly as grade_model_fill does for the other papers'
     refresh_unsolved."""
-    pending = []
-    for path in puzzle_files(SERIES):
-        p = read_puzzle_view(path)
-        if p.get("series") != SERIES:
-            continue
-        if provenance.solution_detail(p).get("blog") == "fifteensquared":
-            continue
-        # A Cyclops old enough is never getting a fifteensquared write-up, so
-        # it is not searched for. See still_worth_refreshing in fetch_puzzle.py
-        # for the cutoff and why it lives there once.
-        if not still_worth_refreshing(p):
-            continue
-        pending.append(p["number"])
+    pending = fetch_common.pending_numbers(
+        SERIES, puzzle_files, read_puzzle_view,
+        lambda p: provenance.solution_detail(p).get("blog") != "fifteensquared")
 
     def one(num):
         path = out_path(puzzle_paths.PUZZLE_DIR, num)

@@ -20,6 +20,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import fetch_common
 import fetch_observer as obs
+import fetch_privateeye as pe
 import fetch_puzzle
 
 failures = []
@@ -127,6 +128,45 @@ check("observer no arguments", run(obs), run(obs, "-h"))
 check("observer unknown", refused(obs, "--bogus"), "Don't understand argument: --bogus")
 check("observer --number alone", refused(obs, "--number"),
       "--number needs a puzzle number, e.g. --number 4097")
+
+# ---------- Private Eye ----------
+
+eye = Path(tempfile.mkdtemp())
+EYE_OUT = ("--out", str(eye))
+head = bytearray(0x34)
+head[2:14], head[0x2C], head[0x2D], head[0x2E] = b"ACROSS&DOWN\0", 3, 1, 1
+PUZ = bytes(head) + b"DDD---" + b"Eye 9/8\0Cyclops\0\0Pet (3)\0\0"
+
+
+def eye_page(url):
+    if url == pe.INDEX_URL:
+        return b'<a href="/pictures/crossword/download/9.puz">'
+    if url == pe.PUZ_URL.format(num=9):
+        return PUZ
+    raise gone(url)
+
+
+pe.http_bytes = eye_page
+pe.cover_date = lambda num, title: None
+pe.fetch_fifteensquared_post = lambda num: None
+NO_POST = "  no fifteensquared post found for Cyclops 9 (not blogged yet) — solution: null"
+
+check("eye --latest, new", run(pe, "--latest", *EYE_OUT), (0, [NO_POST, "fetched cyclops-9"]))
+check("eye generator", written[-1], ("cyclops-9", "tools/fetch_privateeye.py"))
+check("eye --latest, held", run(pe, "--latest", *EYE_OUT), (3, ["up-to-date cyclops-9"]))
+check("eye number, held", run(pe, "9", *EYE_OUT), (0, ["done: 0 fetched, 1 already present, 0 unavailable"]))
+check("eye --extend", run(pe, "--extend", "1", *EYE_OUT),
+      (0, ["skip 8: HTTP 404", "done: 0 fetched, 0 already present, 1 unavailable"]))
+held_eye = eye / "cyclops-9.json"
+puzzle = json.loads(held_eye.read_text())
+puzzle["date"] = date.today().isoformat()
+held_eye.write_text(json.dumps(puzzle))
+pe.puzzle_files = lambda *series: [held_eye]
+pe.read_puzzle_view = fetch_puzzle.read_puzzle_file
+pe.puzzle_path = lambda series, num: eye / f"{series}-{num}.json"
+check("eye --refresh-unsolved", run(pe, "--refresh-unsolved"),
+      (0, [NO_POST, "9: solutions still withheld",
+           "refresh-unsolved: 0/1 puzzle(s) gained solutions"]))
 
 if failures:
     print("\n".join(failures))
