@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "2-down": "ENTHUSE",
    "3-down": "TEMPTRESS",
@@ -37,8 +37,33 @@
    "22-down": "OWNED",
    "23-across": "ROLLERS",
    "25-across": "YORKER"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "HONEYBEAR",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "NOTHINGON",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "CONVICTION",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "UNITED",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +77,48 @@
     "text": "Ways to get round little children's demands",
     "enumeration": "6"
    },
-   "solution": "SWEETS"
+   "solution": "SWEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "children's demands",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get round",
+       "at": 5,
+       "note": "getting round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ways",
+       "at": 0,
+       "gives": "STS",
+       "note": "ways are streets, and ST is the abbreviation for street, here in the plural"
+      },
+      {
+       "words": "little",
+       "at": 18,
+       "gives": "WEE",
+       "note": "wee is a Scottish word for little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent looks for tactics to avoid giving in to small children.",
+     "walkthrough": "'Get round' sounds like dodging and 'little' seems to describe the children, but 'little' belongs to the wordplay and the definition starts after it.",
+     "definitionFit": "Youngsters are always pestering for confectionery, so it is a typical thing they ask for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Ways"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,6 +131,46 @@
    "clue": {
     "text": "Jan's confused with love for a girl",
     "enumeration": "5"
+   },
+   "solution": "SONJA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 6,
+       "note": "confused means muddled up, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jan's",
+       "at": 0
+      },
+      {
+       "words": "love",
+       "at": 20,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jan cannot work out how he or she feels about a young woman.",
+     "walkthrough": "'Love' looks like the emotion, but in tennis it is a score of zero.",
+     "definitionFit": "It is a female first name, a Scandinavian and German form of Sonia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -79,7 +185,51 @@
     "text": "Appear very interested, then change occupation",
     "enumeration": "7"
    },
-   "solution": "ENTHUSE"
+   "solution": "ENTHUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appear very interested",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 29,
+         "note": "to change is to alter, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "then",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "occupation",
+       "at": 36,
+       "gives": "USE",
+       "note": "the occupation of a place, such as a room, is its use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems keen on a job and then leaves it for another.",
+     "walkthrough": "'Change occupation' reads as switching jobs, but the two words do separate work, and 'occupation' is the act of occupying something.",
+     "definitionFit": "To gush about something is to show great keenness for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occupation"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +243,41 @@
     "text": "A temporary switch for Eve, for example",
     "enumeration": "9"
    },
-   "solution": "TEMPTRESS"
+   "solution": "TEMPTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eve, for example",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A temporary",
+       "at": 0,
+       "gives": "TEMP",
+       "note": "a temporary worker is known as a temp"
+      },
+      {
+       "words": "switch",
+       "at": 12,
+       "gives": "TRESS",
+       "note": "a switch is a length of hair, often false, worn to add to one's own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eve is one person who might be swapped in for a short time.",
+     "walkthrough": "'Switch' suggests a swap or an electrical control; here it is a hairpiece, an uncommon sense.",
+     "definitionFit": "In the Bible Eve lured Adam into eating the forbidden fruit, so she is an example of a woman who entices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switch"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +291,55 @@
     "text": "What you shouldn't do with a thousand fish around",
     "enumeration": "6"
    },
-   "solution": "FAMISH"
+   "solution": "FAMISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you shouldn't do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 43,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 38
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 27
+        },
+        {
+         "words": "thousand",
+         "at": 29,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on how not to treat a huge shoal of fish in your care.",
+     "walkthrough": "The definition is loose alone; it gains sense from the whole clue, since fish in your care should be fed.",
+     "definitionFit": "The verb means to starve someone, which is something nobody ought to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +352,40 @@
    "clue": {
     "text": "Put oil on an eel that has been prepared",
     "enumeration": "5"
+   },
+   "solution": "ANELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put oil on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that has been prepared",
+       "at": 18,
+       "note": "something prepared has been worked on and made ready, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an eel",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook dresses a ready-to-cook eel with oil.",
+     "walkthrough": "The kitchen scene hides an old church word: the oil is holy oil, given to the dying.",
+     "definitionFit": "This archaic verb means to anoint, especially in the last rites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prepared"
+    }
    }
   },
   {
@@ -134,7 +400,36 @@
     "text": "Irreverent profession of virtue",
     "enumeration": "7"
    },
-   "solution": "IMPIOUS"
+   "solution": "IMPIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irreverent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PIOUS",
+     "parts": [
+      {
+       "words": "profession of virtue",
+       "at": 11,
+       "note": "to profess is to declare, so this is what someone claiming to be devout would say about himself or herself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous line of work is not taken seriously.",
+     "walkthrough": "'Profession' looks like a career, but it is a declaration. The claim to be devout, run together, turns into its own opposite.",
+     "definitionFit": "Both words describe someone who shows no respect for sacred things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "profession"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +449,35 @@
      }
     ]
    },
-   "solution": "HONEYBEAR"
+   "solution": "HONEYBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hirsute one going for a comb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hirsute one going for a comb",
+       "at": 0,
+       "note": "the hairy one is an animal, and the comb is the wax store in a bees' nest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shaggy person sets off to fetch something to tidy their hair.",
+     "walkthrough": "'Comb' next to 'hirsute' suggests grooming; the comb is the kind bees fill, raided by a furry animal.",
+     "definitionFit": "This furry animal, also called the kinkajou or sun bear, raids bees' nests for food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comb"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +491,40 @@
     "text": "Perhaps to many a branch of medicine",
     "enumeration": "7"
    },
-   "solution": "ANATOMY"
+   "solution": "ANATOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "branch of medicine",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to many a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many people might regard something as a field of medical work.",
+     "walkthrough": "The 'a' before 'branch' belongs to the fodder, not to the definition.",
+     "definitionFit": "The study of the body's structure is one of the medical sciences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Perhaps"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,6 +537,40 @@
    "clue": {
     "text": "Instrument of the past or present, maybe",
     "enumeration": "7"
+   },
+   "solution": "SERPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument of the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 35,
+       "note": "maybe suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "present",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an instrument is ancient or modern.",
+     "walkthrough": "'Past or present' reads as one phrase about time, but the definition ends at 'past' and 'present' is only a set of letters.",
+     "definitionFit": "This was a bass wind instrument with a snaking wooden tube, used in church bands until the 19th century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -201,7 +591,35 @@
      }
     ]
    },
-   "solution": "BALLPOINT"
+   "solution": "BALLPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Today's most popular writer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Today's most popular writer?",
+       "at": 0,
+       "note": "the writer is a thing that writes, not a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which author sells the most books at present?",
+     "walkthrough": "'Writer' suggests a best-selling novelist; it is the pen in most people's pockets.",
+     "definitionFit": "The cheap pen with a tiny rolling tip is what most people now write with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +633,59 @@
     "text": "Protection on landing for party backing American commerce",
     "enumeration": "10"
    },
-   "solution": "BALUSTRADE"
+   "solution": "BALUSTRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protection on landing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 32,
+         "note": "backing can mean going backwards, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 26,
+         "gives": "LAB",
+         "note": "Lab is short for Labour, a British political party"
+        }
+       ]
+      },
+      {
+       "words": "American",
+       "at": 40,
+       "gives": "US"
+      },
+      {
+       "words": "commerce",
+       "at": 49,
+       "gives": "TRADE",
+       "note": "commerce is the business of buying and selling, or trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party that supports American business is kept safe as it touches down.",
+     "walkthrough": "'Landing' suggests an aircraft or an invasion, but it is the floor at the top of a flight of stairs.",
+     "definitionFit": "The row of posts and rail beside a staircase stops people falling from the upper floor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landing"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +698,46 @@
    "clue": {
     "text": "Ring New York Times? It will be expensive",
     "enumeration": "4"
+   },
+   "solution": "ONYX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will be expensive",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "words": "New York",
+       "at": 5,
+       "gives": "NY"
+      },
+      {
+       "words": "Times",
+       "at": 14,
+       "gives": "X",
+       "note": "times is the multiplication sign, which looks like an X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-distance call to an American newspaper will cost a lot.",
+     "walkthrough": "The New York Times looks like one newspaper and 'Ring' like a phone call; split the paper's name and read 'Times' as arithmetic.",
+     "definitionFit": "It is a banded stone used in jewellery and ornaments, so an item made of it may be costly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -242,7 +752,35 @@
     "text": "You can't do better than master this",
     "enumeration": "5"
    },
-   "solution": "PIECE"
+   "solution": "PIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can't do better than master this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can't do better than master this",
+       "at": 0,
+       "note": "put 'master' in front of the word wanted and you name an artist's finest work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Learning this skill thoroughly is the best anyone can achieve.",
+     "walkthrough": "'Master' looks like a verb, to become expert; it is really the first half of a longer word for a supreme achievement.",
+     "definitionFit": "Joined to 'master', it makes the name for a supreme work, which cannot be bettered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +794,56 @@
     "text": "Inoffensive sort of actor in play",
     "enumeration": "9"
    },
-   "solution": "PLACATORY"
+   "solution": "PLACATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inoffensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "play",
+       "at": 29
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 12,
+         "note": "to sort is to arrange, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "actor",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mild-mannered performer appears on stage.",
+     "walkthrough": "'Sort of actor' reads as a type of performer, but 'sort' is an instruction to arrange.",
+     "definitionFit": "Words meant to soothe or appease people are chosen so as not to upset anyone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +857,35 @@
     "text": "They call out at court",
     "enumeration": "8"
    },
-   "solution": "LINESMEN"
+   "solution": "LINESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They call out at court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They call out at court",
+       "at": 0,
+       "note": "the court is for tennis, and 'out' is the very word these officials call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ushers shout for the next witness in a courthouse.",
+     "walkthrough": "'Call out' looks like shouting in a court of law; at tennis, 'out' is what is shouted when a ball misses the court.",
+     "definitionFit": "These tennis officials watch the edges of the court and announce when a ball is out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,6 +904,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTHINGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barely",
+      "at": 0,
+      "meaning": "in a bare state, wearing no clothes"
+     },
+     {
+      "text": "without commitments",
+      "at": 7,
+      "meaning": "having an empty diary, with no engagements planned"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has hardly any obligations to worry about.",
+     "walkthrough": "'Barely' normally means 'hardly'; here it is taken literally, as 'in a bare way'.",
+     "definitionFit": "A naked person wears no clothes, and a person with a free diary has no plans."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barely"
+    }
    }
   },
   {
@@ -303,7 +943,51 @@
     "text": "The Scot has his brief moment of masculine glory",
     "enumeration": "8"
    },
-   "solution": "MACHISMO"
+   "solution": "MACHISMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "masculine glory",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 9,
+       "note": "having something means it is attached, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Scot",
+       "at": 0,
+       "gives": "MAC",
+       "note": "Mac is a nickname for a Scotsman, from the start of many Scottish surnames"
+      },
+      {
+       "words": "his",
+       "at": 13
+      },
+      {
+       "words": "brief moment",
+       "at": 17,
+       "gives": "MO",
+       "note": "mo is a shortened form of moment, as in 'half a mo'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman briefly enjoys being the manly hero.",
+     "definitionFit": "It is showy pride in being manly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brief"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +1001,35 @@
     "text": "He visits halls and barracks",
     "enumeration": "7"
    },
-   "solution": "HECKLER"
+   "solution": "HECKLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He visits halls and barracks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He visits halls and barracks",
+       "at": 0,
+       "note": "'barracks' is a verb here, meaning shouts abuse at a speaker or performer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man tours public halls and army quarters.",
+     "walkthrough": "'Barracks' looks like soldiers' housing, a noun paired with 'halls'; it is what he does when he gets there. To barrack is British for to jeer.",
+     "definitionFit": "A person who goes to meetings or shows and interrupts with jeers fits both verbs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barracks"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +1043,30 @@
     "text": "Building a tug?",
     "enumeration": "5"
    },
-   "solution": "TOWER"
+   "solution": "TOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building",
+      "at": 0,
+      "meaning": "a tall, narrow structure, such as the one at Pisa"
+     },
+     {
+      "text": "a tug",
+      "at": 9,
+      "meaning": "a boat that pulls other vessels along"
+     }
+    ],
+    "explanation": {
+     "surface": "Shipyard workers are constructing a small harbour boat.",
+     "walkthrough": "'Building' looks like a verb, constructing; it is a noun. The second half says the word differently, to rhyme with 'lower'.",
+     "definitionFit": "One sense is a tall structure, and the other is a vessel that pulls ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Building"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +1080,34 @@
     "text": "Lacking means of entry?",
     "enumeration": "7"
    },
-   "solution": "WITHOUT"
+   "solution": "WITHOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking means of entry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lacking means of entry?",
+       "at": 0,
+       "note": "besides the plain sense of 'lacking', split the word in two and it describes a place that has an exit but no way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is locked outside and has no key.",
+     "walkthrough": "'Lacking' defines the answer alone; the question mark invites you to split the word and find a place with only an exit.",
+     "definitionFit": "The word means not having, and its two halves suggest possessing an exit only."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1121,38 @@
     "text": "Mineral in crystal clear form",
     "enumeration": "4"
    },
-   "solution": "TALC"
+   "solution": "TALC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means the letters are contained inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crystal clear form",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mineral appears as a perfectly transparent crystal.",
+     "definitionFit": "It is a very soft natural substance, ground up to make a powder for the skin."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1166,29 @@
     "text": "Firm belief may lead to imprisonment",
     "enumeration": "10"
    },
-   "solution": "CONVICTION"
+   "solution": "CONVICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Firm belief",
+      "at": 0,
+      "meaning": "a strongly held opinion"
+     },
+     {
+      "text": "may lead to imprisonment",
+      "at": 12,
+      "meaning": "a guilty verdict in court, which can end in a jail term"
+     }
+    ],
+    "explanation": {
+     "surface": "People can be jailed for holding strong views.",
+     "walkthrough": "It reads as one sentence about prisoners of conscience; cut it after 'belief' and the second part is about a court's verdict.",
+     "definitionFit": "One sense is a strongly held opinion, and the other is a guilty verdict, which can bring a jail sentence."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -386,6 +1201,48 @@
    "clue": {
     "text": "Cut the number in custody",
     "enumeration": "5"
+   },
+   "solution": "CARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "custody",
+       "at": 18,
+       "gives": "CARE",
+       "note": "a child in someone's custody is in that person's care"
+      },
+      {
+       "words": "the number",
+       "at": 4,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fewer people should be held in prison.",
+     "walkthrough": "'Cut the number' reads as 'reduce the total', but 'Cut' alone is the definition.",
+     "definitionFit": "To slice meat at the table is to cut it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -400,7 +1257,30 @@
     "text": "Had conceded",
     "enumeration": "5"
    },
-   "solution": "OWNED"
+   "solution": "OWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had",
+      "at": 0,
+      "meaning": "possessed, as property"
+     },
+     {
+      "text": "conceded",
+      "at": 4,
+      "meaning": "admitted, as in confessing that something is true"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone had given in.",
+     "walkthrough": "'Had' looks like a helper to 'conceded'; each word stands alone.",
+     "definitionFit": "One sense is possessed, and the other is the older sense of admitted, as in 'owned up'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Had"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1294,35 @@
     "text": "They take no end of towels",
     "enumeration": "7"
    },
-   "solution": "ROLLERS"
+   "solution": "ROLLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They take no end of towels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They take no end of towels",
+       "at": 0,
+       "note": "the towels are loops of cloth, joined up so that they have no end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thieves or guests carry off a huge number of towels.",
+     "walkthrough": "'No end of' usually means 'a great many'; here it is literal, because the towel hung in old public washrooms is a continuous loop.",
+     "definitionFit": "These bars hold the endless loops of towelling found in washrooms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,6 +1335,41 @@
    "clue": {
     "text": "Stranded silver ring",
     "enumeration": "7"
+   },
+   "solution": "AGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stranded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "silver",
+       "at": 9,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "ring",
+       "at": 16,
+       "gives": "ROUND",
+       "note": "to ring something is to be round it, or encircle it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of silver jewellery has been left behind.",
+     "walkthrough": "'Stranded' looks like a description of twisted metal; its nautical sense is the one wanted.",
+     "definitionFit": "A ship stuck on a beach or sandbank is stranded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stranded"
+    }
    }
   },
   {
@@ -441,7 +1384,35 @@
     "text": "A high-pitched delivery",
     "enumeration": "6"
    },
-   "solution": "YORKER"
+   "solution": "YORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high-pitched delivery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A high-pitched delivery",
+       "at": 0,
+       "note": "in cricket a delivery is a ball bowled, and it is pitched where it bounces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a speech in a squeaky voice.",
+     "walkthrough": "'High-pitched delivery' suggests a shrill voice; it is a cricket ball pitched well up, landing at the batsman's feet.",
+     "definitionFit": "This cricket ball is bowled so far up the pitch that it bounces right by the batsman's feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1426,30 @@
     "text": "Joined a football club",
     "enumeration": "6"
    },
-   "solution": "UNITED"
+   "solution": "UNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined",
+      "at": 0,
+      "meaning": "brought together as one"
+     },
+     {
+      "text": "a football club",
+      "at": 7,
+      "meaning": "a short name used by fans of sides such as Manchester or Leeds"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone signed up with a soccer team.",
+     "walkthrough": "'Joined' looks like the act of becoming a member; it stands alone, meaning combined.",
+     "definitionFit": "Things made into one are joined, and many British soccer teams, such as Manchester's, carry the word in their names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joined"
+    }
+   }
   }
  ]
 }
