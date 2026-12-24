@@ -13,7 +13,8 @@ busy while
   paused ones not), or
 - its 3D engines are more than GPU_3D percent busy, summed over every
   process but VLM_SERVERS (llama-server's CUDA work shows there as 3D) and
-  Python scripts in NOT_GAME_DIRS (another room's image render is no game;
+  programs and Python scripts in NOT_GAME_DIRS (another room's image render
+  or speech server is no game;
   the VLM it displaces says so itself, and reads that ask no VLM go on).
 
 desktop_probe.ps1 reads these, and the desktop's free memory (free_mb), over ssh at low priority, at most once every

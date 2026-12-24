@@ -67,6 +67,7 @@ try:
     check("the probe script is told the VLM's process names", True,
           "$Vlm = 'llama-server', 'llama-swap'" in script and "-Name $Vlm" in script)
     check("the probe script leaves out Python scripts in folders that hold no games", True, "$NotGameDirs | Where-Object { $c.IndexOf($_" in script)
+    check("the probe script leaves out programs run from folders that hold no games", True, "$NotGameDirs | Where-Object { $p.StartsWith($_, 'OrdinalIgnoreCase') }) } | ForEach-Object { \"pid_" in script)
     check("the probe fits the one cmd line it rides on", True, len(sent[0][-1]) < 8191)
     check("the probe script looks for VLC windows", True, "Get-Process -Name vlc" in script and "MainWindowTitle" in script)
     check("the probe script counts programs the video decoder works for", True, "engtype_VideoDecode" in script)
