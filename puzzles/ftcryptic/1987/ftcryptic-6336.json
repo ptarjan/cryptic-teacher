@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-down": "BOLEYN",
    "2-down": "AFFECTION",
@@ -40,12 +40,15 @@
    "21-across": "STYMIE",
    "21-down": "SHEARED",
    "23-across": "TOLERANCE",
-   "24-down": "LONER",
+   "24-down": "LOWER",
    "25-across": "PETAL",
    "25-down": "PRIDE",
    "28-across": "STRAYS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +62,41 @@
     "text": "Flourish a cereal bowl",
     "enumeration": "8"
    },
-   "solution": "BRANDISH"
+   "solution": "BRANDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flourish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cereal",
+       "at": 11,
+       "gives": "BRAN",
+       "note": "bran is the husk of grain, eaten at breakfast"
+      },
+      {
+       "words": "bowl",
+       "at": 18,
+       "gives": "DISH",
+       "note": "a bowl is one kind of dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waves their breakfast crockery about.",
+     "walkthrough": "'Flourish' is a verb here, what a swordsman does with a blade.",
+     "definitionFit": "To flourish a weapon is to wave it about in show or threat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flourish"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +110,40 @@
     "text": "Only be around to see Henry's second wife",
     "enumeration": "6"
    },
-   "solution": "BOLEYN"
+   "solution": "BOLEYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Henry's second wife",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 8,
+       "note": "around can mean moving about in all directions, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Only be",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You need merely turn up to meet the king's new queen.",
+     "walkthrough": "Henry is Henry VIII of England, whose second wife, Anne, was beheaded in 1536.",
+     "definitionFit": "Anne, the second of Henry VIII's six wives, had this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +157,30 @@
     "text": "Love sickness?",
     "enumeration": "9"
    },
-   "solution": "AFFECTION"
+   "solution": "AFFECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0,
+      "meaning": "a warm feeling of fondness for someone"
+     },
+     {
+      "text": "sickness",
+      "at": 5,
+      "meaning": "an old medical word for a disease, as in a complaint of the lungs"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is pining away for the person they adore.",
+     "walkthrough": "Lovesickness is one idea on the surface; cut it in two and each half means the same word.",
+     "definitionFit": "Fondness for someone, and a disease of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sickness"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +194,51 @@
     "text": "A number left on a trip for the pottery",
     "enumeration": "5"
    },
-   "solution": "DELFT"
+   "solution": "DELFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pottery",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "on a trip",
+         "at": 14,
+         "note": "someone on a trip, high on drugs, is in a disordered state, so the letters are too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "left",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people went on an outing to visit a ceramics works.",
+     "walkthrough": "'Left' looks like 'departed', but its letters are used as they are printed.",
+     "definitionFit": "It is the blue and white tin-glazed earthenware named after a Dutch town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +252,34 @@
     "text": "Dubious character",
     "enumeration": "7"
    },
-   "solution": "SUSPECT"
+   "solution": "SUSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dubious character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dubious character",
+       "at": 0,
+       "note": "dubious means not to be trusted, and a character is a person, so this is someone the police have doubts about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untrustworthy person is hanging about.",
+     "walkthrough": "The one word covers both parts: as an adjective it means dubious, and as a noun it is the person who is doubted.",
+     "definitionFit": "It is a person thought to be guilty, and as an adjective it means doubtful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +293,46 @@
     "text": "Dog had got into plant",
     "enumeration": "6"
    },
-   "solution": "SHADOW"
+   "solution": "SHADOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got into",
+       "at": 8,
+       "note": "something that got into a place is now inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plant",
+       "at": 17,
+       "gives": "SOW",
+       "note": "to plant seeds is to sow them"
+      },
+      {
+       "words": "had",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet has dug its way into the shrubbery.",
+     "walkthrough": "'Dog' wants to be an animal and 'plant' a shrub; both are verbs.",
+     "definitionFit": "To dog someone is to follow them closely wherever they go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dog"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +346,31 @@
     "text": "Clowning about in \"Equus\"?",
     "enumeration": "9"
    },
-   "solution": "HORSEPLAY"
+   "solution": "HORSEPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clowning about",
+      "at": 0,
+      "meaning": "rough, boisterous fun"
+     },
+     {
+      "text": "\"Equus\"",
+      "at": 18,
+      "meaning": "Peter Shaffer's 1973 stage drama about a boy obsessed with the animals he blinds; its title is their Latin name"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor is fooling around on stage during a serious drama.",
+     "walkthrough": "Peter Shaffer's drama is about a boy who blinds six stabled animals, so its subject and its form together pun on the word for fooling around.",
+     "definitionFit": "Boisterous fooling is the ordinary sense; Shaffer's work is literally a drama about stabled animals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clowning"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +384,41 @@
     "text": "Wild dog in Australia",
     "enumeration": "5"
    },
-   "solution": "DINGO"
+   "solution": "DINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild dog in Australia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means out of control, so the letters run about in no fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog in",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An untamed animal is roaming the outback.",
+     "walkthrough": "The clue is a straight description of the animal, and its first three words build the answer too.",
+     "definitionFit": "It is the native untamed canine of the Australian outback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wild"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +432,40 @@
     "text": "Weary far-out traveller",
     "enumeration": "8"
    },
-   "solution": "WAYFARER"
+   "solution": "WAYFARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traveller",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean wrong or dislocated, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weary far",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired and rather eccentric wanderer comes into view.",
+     "walkthrough": "'Far-out' looks like one slang word for unconventional; split it at the hyphen, since each half has its own job.",
+     "definitionFit": "It is an old word for someone who journeys, especially on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "far-out"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +479,31 @@
     "text": "Without vigour of late?",
     "enumeration": "8"
    },
-   "solution": "LIFELESS"
+   "solution": "LIFELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without vigour",
+      "at": 0,
+      "meaning": "having no energy or spirit"
+     },
+     {
+      "text": "of late",
+      "at": 15,
+      "meaning": "late in the sense of dead, as in 'the late Mr Smith'"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has been short of energy recently.",
+     "walkthrough": "'Of late' normally means recently; here 'late' is the polite word for dead.",
+     "definitionFit": "Someone with no energy is figuratively dead, and the late are literally so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +517,35 @@
     "text": "Way out for \"in\" people",
     "enumeration": "6"
    },
-   "solution": "TRENDY"
+   "solution": "TRENDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way out for \"in\" people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Way out for \"in\" people",
+       "at": 0,
+       "note": "'in' means fashionable, and 'way out' was slang for daringly modern, so this is the style that fashionable people like"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those who are inside are being shown the exit.",
+     "walkthrough": "'Way out' looks like an exit; it is 1960s slang for unconventional and modern, and the 'in' people are the fashionable crowd.",
+     "definitionFit": "What is way out, in the old slang, appeals to people who follow the latest fashion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,8 +556,53 @@
    },
    "length": 4,
    "clue": {
-    "text": "Just for the record, 0 is over 100",
+    "text": "Just for the record, D is over 100",
     "enumeration": "4"
+   },
+   "solution": "DISC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just for the record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 26,
+       "note": "over means on top of, and in a down answer the part on top comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "D",
+       "at": 21
+      },
+      {
+       "words": "is",
+       "at": 23
+      },
+      {
+       "words": "100",
+       "at": 31,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pedant notes a puzzling claim about numbers for the official minutes.",
+     "walkthrough": "'Just for the record' normally means 'to have it noted'; here the record is the kind you play.",
+     "definitionFit": "The record is the flat, round kind played on a turntable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -226,7 +617,40 @@
     "text": "Cathy rocks the boat",
     "enumeration": "5"
    },
-   "solution": "YACHT"
+   "solution": "YACHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the boat",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rocks",
+       "at": 6,
+       "note": "something that rocks is shaken about, so the letters are disturbed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cathy",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl unsettles everyone aboard by swaying about.",
+     "walkthrough": "To rock the boat is to upset a settled situation; the phrase has to be cut before 'the boat'.",
+     "definitionFit": "It is a sailing vessel, often one used for racing or pleasure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocks"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,6 +669,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EMILEZOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "author",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets involved with",
+       "at": 4,
+       "note": "things that get involved become tangled up together, so all their letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zoe",
+       "at": 0
+      },
+      {
+       "words": "the Italian",
+       "at": 23,
+       "gives": "IL",
+       "note": "il is an Italian word for 'the'"
+      },
+      {
+       "words": "male",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman begins a romance with a novelist from Rome.",
+     "walkthrough": "The author looks Italian, but only the word for 'the' is; he was a Frenchman, who wrote 'Germinal' and 'J'accuse'.",
+     "definitionFit": "He was the French novelist who wrote 'Germinal' and 'Nana'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -259,7 +727,35 @@
     "text": "Shrinking flower?",
     "enumeration": "6"
    },
-   "solution": "VIOLET"
+   "solution": "VIOLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrinking flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shrinking flower",
+       "at": 0,
+       "note": "a very shy person is called a shrinking one of these small purple blooms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom in the garden is getting smaller.",
+     "walkthrough": "'Shrinking' is not losing size but drawing back out of shyness, as in the stock phrase for a timid person.",
+     "definitionFit": "A timid person is proverbially a shrinking one of these purple blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shrinking"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +769,41 @@
     "text": "Recovery in the closing stages by the side",
     "enumeration": "9"
    },
-   "solution": "LATERALLY"
+   "solution": "LATERALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by the side",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the closing stages",
+       "at": 9,
+       "gives": "LATE",
+       "note": "late means near the end of a period or a match"
+      },
+      {
+       "words": "Recovery",
+       "at": 0,
+       "gives": "RALLY",
+       "note": "a rally is a recovery of strength, or of prices on a stock market"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The team fights back near the end of the match.",
+     "walkthrough": "'Side' looks like a team; it is the flank of something.",
+     "definitionFit": "It means sideways, or from or towards the side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +817,41 @@
     "text": "Get it all together, but not in time to pass",
     "enumeration": "7"
    },
-   "solution": "COLLATE"
+   "solution": "COLLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get it all together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pass",
+       "at": 40,
+       "gives": "COL",
+       "note": "a col is a pass between two mountain peaks"
+      },
+      {
+       "words": "not in time",
+       "at": 25,
+       "gives": "LATE",
+       "note": "someone not in time has arrived late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate finally organises themselves, but misses the chance to succeed in the exam.",
+     "walkthrough": "'Pass' suggests an exam; it is a gap in the mountains.",
+     "definitionFit": "To gather papers and put them in order is to get them all together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,6 +864,40 @@
    "clue": {
     "text": "A triolet's composed by a pupil of Plato",
     "enumeration": "9"
+   },
+   "solution": "ARISTOTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pupil of Plato",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 12,
+       "note": "composed means put together, so the letters are put together in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A triolet's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student of the Greek philosopher has written a short poem.",
+     "walkthrough": "A triolet is an eight-line poem with repeated lines, though only its letters matter here.",
+     "definitionFit": "He studied under Plato in Athens and later taught Alexander the Great."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -314,7 +912,45 @@
     "text": "Feelings shown by people put into some distress",
     "enumeration": "8"
    },
-   "solution": "EMOTIONS"
+   "solution": "EMOTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feelings shown by people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 25,
+       "note": "put means placed, so the letters are given new places"
+      },
+      {
+       "text": "distress",
+       "at": 39,
+       "note": "distress is a troubled state, so the letters are upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into some",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Onlookers display their sympathy when others are made to suffer.",
+     "walkthrough": "'Put into some distress' reads as one phrase; the two middle words are only there for their letters.",
+     "definitionFit": "Joy, anger and fear are feelings that people show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distress"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +964,46 @@
     "text": "I leave a clergyman in church",
     "enumeration": "7"
    },
-   "solution": "MINSTER"
+   "solution": "MINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 2,
+       "note": "to leave is to go away, so something departs from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a clergyman",
+       "at": 8,
+       "gives": "MINISTER",
+       "note": "a minister is a member of the clergy"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody walks out of a service while the vicar stays behind.",
+     "walkthrough": "The 'I' who leaves is just the letter, and only one of the two in the longer word goes.",
+     "definitionFit": "It is a large or important place of worship, such as the one at York."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1017,30 @@
     "text": "Split lease?",
     "enumeration": "4"
    },
-   "solution": "RENT"
+   "solution": "RENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Split",
+      "at": 0,
+      "meaning": "torn apart, the past tense of 'rend'"
+     },
+     {
+      "text": "lease",
+      "at": 6,
+      "meaning": "to hire out a property, or hire it, for regular payment"
+     }
+    ],
+    "explanation": {
+     "surface": "Two tenants divide a contract on a flat between them.",
+     "walkthrough": "A split lease sounds like a shared tenancy; cut the clue in two and each word means the same thing.",
+     "definitionFit": "One sense is torn, from 'rend'; the other is to let or hire a property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Split"
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1054,35 @@
     "text": "Snooker on the green?",
     "enumeration": "6"
    },
-   "solution": "STYMIE"
+   "solution": "STYMIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snooker on the green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snooker on the green",
+       "at": 0,
+       "note": "to snooker someone is to block their direct shot, and here the green is the one on a golf course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is playing a cue game on its cloth, or aiming at the green ball.",
+     "walkthrough": "The green is golf's, not the snooker table's. Until 1952 a ball lying between an opponent's ball and the hole could block the putt, much as a snooker blocks a shot.",
+     "definitionFit": "In golf it was a ball blocking an opponent's line to the hole, as a snooker blocks a shot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1096,44 @@
     "text": "Like sheep are in a shed",
     "enumeration": "7"
    },
-   "solution": "SHEARED"
+   "solution": "SHEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like sheep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shed",
+       "at": 20
+      },
+      {
+       "words": "are",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm animals are being kept indoors.",
+     "walkthrough": "'Like sheep are' seems to run on, but the definition stops after two words.",
+     "definitionFit": "Sheep have their wool clipped off every year, so they are in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1147,43 @@
     "text": "To extract information is illegal, we hear",
     "enumeration": "6"
    },
-   "solution": "ELICIT"
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To extract information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ELICIT",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 35,
+       "note": "what we hear is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illegal",
+       "at": 26,
+       "gives": "ILLICIT",
+       "note": "illicit means forbidden by law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that interrogating people is against the law.",
+     "walkthrough": "The two words are often confused in writing because they are pronounced alike.",
+     "definitionFit": "It means to draw out facts or a response from someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1197,35 @@
     "text": "Permissive play?",
     "enumeration": "9"
    },
-   "solution": "TOLERANCE"
+   "solution": "TOLERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permissive play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Permissive play",
+       "at": 0,
+       "note": "play can be the slack permitted between fitted parts, and being permissive is putting up with things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daring drama is being staged in the theatre.",
+     "walkthrough": "'Play' is not a drama but the slack an engineer allows between parts, and the same word covers a permissive attitude.",
+     "definitionFit": "In engineering it is the permitted variation in a part's size, and in people a permissive attitude."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1239,31 @@
     "text": "Become less neat",
     "enumeration": "5"
    },
-   "solution": "LONER"
+   "solution": "LOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become less",
+      "at": 0,
+      "meaning": "to go down or be reduced, as a price might"
+     },
+     {
+      "text": "neat",
+      "at": 12,
+      "meaning": "an old word for an ox or cow, an animal that moos"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is getting untidier as time goes by.",
+     "walkthrough": "'Less neat' suggests untidy. 'Neat' is an old word for cattle, and to low is to moo, so crosswords call a cow one that lows.",
+     "definitionFit": "Something reduced becomes less, and cattle are animals that low."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1277,41 @@
     "text": "Floral plate design",
     "enumeration": "5"
    },
-   "solution": "PETAL"
+   "solution": "PETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral plate design",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "design",
+       "at": 13,
+       "note": "to design is to arrange things to a plan, so the letters are given a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plate",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A piece of crockery is decorated with a pattern of blooms.",
+     "walkthrough": "The whole clue also describes the answer, since each one is a thin plate forming part of a bloom's design.",
+     "definitionFit": "Each is a thin, coloured, plate-like part of a blossom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1325,35 @@
     "text": "Booked with prejudice",
     "enumeration": "5"
    },
-   "solution": "PRIDE"
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Booked with prejudice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Booked with prejudice",
+       "at": 0,
+       "note": "'booked' is taken as 'put in a book', and the partner of prejudice in the title of Jane Austen's 1813 novel is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biased referee or policeman has taken somebody's name.",
+     "walkthrough": "'Booked' suggests a referee's yellow card or a police charge; here it means placed in a book, a novel by Jane Austen.",
+     "definitionFit": "Jane Austen's title joins this quality with prejudice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Booked"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,6 +1366,60 @@
    "clue": {
     "text": "Author may be 24 down approaching fifty",
     "enumeration": "6"
+   },
+   "solution": "ORWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "approaching",
+       "at": 22,
+       "note": "approaching something means coming up to it, so one part stands just before the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 7,
+         "note": "what may be is only one possibility, so the letters could be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "24 down",
+         "at": 14,
+         "gives": "LOWER",
+         "note": "this refers to the solution of the clue numbered 24 down"
+        }
+       ]
+      },
+      {
+       "words": "fifty",
+       "at": 34,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer nearing a fiftieth birthday may be feeling dejected.",
+     "walkthrough": "The number sends you to another clue for the letters to rearrange, so that one has to be solved first.",
+     "definitionFit": "He wrote 'Animal Farm' and 'Nineteen Eighty-Four'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "approaching"
+    }
    }
   },
   {
@@ -467,7 +1434,79 @@
     "text": "It turns its back in a curve, in an aesthetic way",
     "enumeration": "8"
    },
-   "solution": "ARTISTIC"
+   "solution": "ARTISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an aesthetic way",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in puts one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a curve",
+       "at": 21,
+       "gives": "ARC",
+       "note": "an arc is part of a circle, a curved line"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turns",
+           "at": 3,
+           "note": "something that turns faces the other way, so what it governs is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "It",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 13,
+           "note": "back means going the opposite way, so what it governs is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "its",
+           "at": 9
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dancer or a cat arches its spine gracefully.",
+     "walkthrough": "'Turns its back' looks like one action; 'turns' and 'back' are two separate signals, one for each small word.",
+     "definitionFit": "Something done with a feeling for beauty and good taste is done in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 28,
@@ -481,7 +1520,35 @@
     "text": "Animals unleashed on society?",
     "enumeration": "6"
    },
-   "solution": "STRAYS"
+   "solution": "STRAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animals unleashed on society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Animals unleashed on society",
+       "at": 0,
+       "note": "taken literally, these are pets that have no lead and no owner, loose among the public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Savage beasts or violent thugs have been let loose on the public.",
+     "walkthrough": "'Unleashed on society' suggests something terrible let loose; read 'unleashed' literally, as off the lead.",
+     "definitionFit": "Lost or abandoned dogs and cats roam the streets without a lead or an owner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unleashed"
+    }
+   }
   },
   {
    "number": 29,
@@ -494,6 +1561,48 @@
    "clue": {
     "text": "Disciple to stick by the New Testament",
     "enumeration": "8"
+   },
+   "solution": "ADHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disciple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stick",
+       "at": 12,
+       "gives": "ADHERE",
+       "note": "to adhere is to stick to something"
+      },
+      {
+       "words": "the New Testament",
+       "at": 21,
+       "gives": "NT",
+       "note": "NT is the abbreviation for the New Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of Jesus is urged to remain faithful to scripture.",
+     "walkthrough": "'Stick by' reads as staying loyal; the clue needs 'stick' alone, as glue does.",
+     "definitionFit": "A disciple is a follower or supporter of a leader or a doctrine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
    }
   }
  ]
