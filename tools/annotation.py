@@ -514,6 +514,8 @@ def _restate_re(gives, words):
 
 
 _RESTATE_CACHE = {}
+#: The same forms with any letters and any words: what this does not match, no pair's own pattern matches.
+_RESTATE_ANY = re.compile(r"(?i)^(?:" + "|".join(p.replace("{G}", ".*").replace("{W}", ".*") for p in _RESTATE) + r")$")
 
 
 def restates_abbreviation(leaf):
@@ -525,10 +527,12 @@ def restates_abbreviation(leaf):
     note = leaf.get("note") if isinstance(leaf, dict) else None
     if not note or not is_abbreviation(leaf):
         return False
+    text = re.sub(r"\s+", " ", note).strip().rstrip(".!;:").strip()
+    if not _RESTATE_ANY.match(text):
+        return False  # most notes: a pair's own pattern takes ~2 ms to compile
     key = (leaf["gives"], leaf["words"])
     if key not in _RESTATE_CACHE:
         _RESTATE_CACHE[key] = _restate_re(*key)
-    text = re.sub(r"\s+", " ", note).strip().rstrip(".!;:").strip()
     return bool(_RESTATE_CACHE[key].match(text))
 
 

@@ -518,13 +518,17 @@ class LexiconWords:
     LOOKUPS_BEFORE_SET = 300
 
     def __init__(self, path, extra=("A", "I", "O")):
-        text = bytearray(b"\n" + "\n".join(extra).encode("utf-8") + b"\n")
-        with open(path, "rb") as f:
-            for line in f:
-                # A header line goes; every other line keeps its first column (what split("\t", 1)[0] gives).
-                if not line.startswith(b"#"):
-                    text += line.partition(b"\t")[0].rstrip(b"\n") + b"\n"
-        self._text = bytes(text)
+        def first_column():
+            """A header line goes; every other line keeps its first column (what split("\\t", 1)[0] gives)."""
+            text = bytearray()
+            with open(path, "rb") as f:
+                for line in f:
+                    if not line.startswith(b"#"):
+                        text += line.partition(b"\t")[0].rstrip(b"\n") + b"\n"
+            return bytes(text)
+        # Every write of a puzzle asks this, and the loop over 190,000 lines is ~0.15 CPU s: kept between processes.
+        words = lean_tables.cached("lexicon_column", (path, __file__), first_column)
+        self._text = b"\n" + "\n".join(extra).encode("utf-8") + b"\n" + words
         self._set = None
         self._asked = 0
 

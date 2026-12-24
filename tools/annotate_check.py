@@ -72,6 +72,7 @@ were not applied at all (STOPPED), so the puzzle file is as it was.
 """
 import yield_cpu  # a nice-19 burn's session yields too
 import check_slot  # run as the program, waits for a slot before the heavy imports below
+import regex_cache  # before the heavy imports: their patterns come compiled
 import contextlib
 import io
 import json
@@ -80,7 +81,9 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
+import traceback
 from pathlib import Path
 from annotate_audit import HOOK_CLEAN, HOOK_REPORT, rule_name, validator_templates
 import annotation
@@ -110,6 +113,7 @@ import series
 import style_profile
 import validate_annotations
 import web_clue_proof
+import validate_committed
 import validate_definition
 import validate_features
 from validate_walkthrough import walkthrough_hedges
@@ -136,17 +140,53 @@ STOP_NOW = ("Stop now: end your turn with one short line (a cold solve: its "
 RUN_COMPLETE = "[run-complete %s]"
 
 
-def run(args):
-    """A step that has to be a subprocess, with its output kept.
+def run_apply(args):
+    """(exit status, output) of `apply_annotations.py args`, as a process of its own: what it does to the modules'
+    state, or a crash in it, never reaches this one. Forked from this process, which has loaded every module and
+    table the apply loads: starting Python on them again was a third of a CPU second a check (12-24)."""
+    if not (hasattr(os, "fork") and sys.platform == "linux"):
+        p = subprocess.run([sys.executable, str(TOOLS / "apply_annotations.py"), *args],
+                           capture_output=True, text=True, cwd=ROOT)
+        return p.returncode, (p.stdout + p.stderr).strip()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        pid = os.fork()
+        if not pid:
+            _apply_child(args, out, err)
+        status = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+        said = []
+        for f in (out, err):
+            f.seek(0)
+            said.append(f.read().decode("utf-8", "replace"))
+    return status, "".join(said).strip()
 
-    A missing binary comes back as a step that did not happen and says so,
-    rather than as a traceback that loses every result already gathered.
-    """
+
+def _apply_child(args, out, err):
+    """run_apply()'s child: the apply on its own stdout and stderr, then the end of the process as Python ends one
+    (a SystemExit's message on stderr and 1, a traceback and 1). Never returns."""
+    status = 1
     try:
-        p = subprocess.run(args, capture_output=True, text=True, cwd=ROOT)
-    except FileNotFoundError:
-        return None, f"{args[0]} is not on PATH, so this step did not run"
-    return p.returncode, (p.stdout + p.stderr).strip()
+        os.dup2(out.fileno(), 1)
+        os.dup2(err.fileno(), 2)
+        os.chdir(ROOT)
+        sys.stdout = open(1, "w", encoding="utf-8", closefd=False)
+        sys.stderr = open(2, "w", encoding="utf-8", errors="backslashreplace", closefd=False)
+        sys.argv = [str(TOOLS / "apply_annotations.py"), *args]
+        try:
+            status = apply_annotations.main(args)
+        except SystemExit as end:
+            status = end.code
+            if status is not None and not isinstance(status, int):
+                print(status, file=sys.stderr)
+                status = 1
+        except BaseException:
+            traceback.print_exc()
+            status = 1
+        sys.stdout.flush()
+        sys.stderr.flush()
+    finally:
+        os._exit((status or 0) & 0xFF)
 
 
 def blog_of(puzzle):
@@ -2521,6 +2561,12 @@ def main(argv):
         return 0
     if argv[1:2] == ["--withdraw"]:
         return withdraw(resolve_puzzle(argv[0]), argv[2:])
+    with validate_committed.steady_head():
+        return check(argv)
+
+
+def check(argv):
+    """main() for a puzzle id: mend its _ann file, apply it, and report what the validator says; the exit status."""
     by = []
     if "--partial" in argv:   # a bag run: write the clues that pass, report the rest
         argv.remove("--partial")
@@ -2707,8 +2753,7 @@ def main(argv):
                   'aptDefinition true or false): '
                   + "; ".join(f"{eid} {' and '.join(ks)}" for eid, ks in bare.items()) + "\n")
             issues.append(f"{len(bare)} clue(s) with flags not answered")
-        rc, out = run([sys.executable, str(TOOLS / "apply_annotations.py"),
-                       stem, str(pending), "--no-validate", *by])
+        rc, out = run_apply([stem, str(pending), "--no-validate", *by])
         print(out)
         if rc == downloads.DEFERRED_RC:   # apply met the share away or a refused file: nothing was saved
             why = downloads.STOP_REFUSED if downloads.REFUSED_LINE in out else downloads.STOP_NOW

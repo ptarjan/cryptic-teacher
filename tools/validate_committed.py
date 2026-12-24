@@ -3,6 +3,7 @@
 Moved out of validate_annotations.py unchanged; that module re-exports every name here.
 """
 
+import contextlib
 import difflib
 import json
 import re
@@ -290,22 +291,47 @@ def committed_entries(path):
     return None if was is None else {entry_id(e): e for e in was.get("entries", [])}
 
 
+#: {path under ROOT: its text at HEAD, None for one not there} while steady_head() holds, else None.
+_steady = None
+
+
+@contextlib.contextmanager
+def steady_head():
+    """Hold HEAD's files as first read, for a check of one puzzle: it asks for the same file up to nine times and
+    commits nothing itself. Not for a process that commits between its questions."""
+    global _steady
+    was, _steady = _steady, {}
+    try:
+        yield
+    finally:
+        _steady = was
+
+
+def _at_head(rel):
+    """The text of `rel` (a path under ROOT) as HEAD has it, None when it is not there."""
+    if _steady is not None and rel in _steady:
+        return _steady[rel]
+    shown = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True, check=False)
+    text = None if shown.returncode else shown.stdout
+    if _steady is not None:
+        _steady[rel] = text
+    return text
+
+
 def committed_top(path):
-    """The puzzle as HEAD has it, or None when it is not committed."""
+    """The puzzle as HEAD has it, or None when it is not committed. Parsed at each call: callers change it."""
     try:
         rel = path.resolve().relative_to(ROOT)
     except ValueError:
         return None
-    shown = subprocess.run(["git", "show", f"HEAD:{rel.as_posix()}"], cwd=ROOT,
-                           capture_output=True, text=True, check=False)
-    return None if shown.returncode else json.loads(shown.stdout)
+    text = _at_head(rel.as_posix())
+    return None if text is None else json.loads(text)
 
 
 def committed_clue_row(pid, eid):
     """Light `eid`'s source_clue_wrong row [served, printed, why] as HEAD has it, or None."""
-    shown = subprocess.run(["git", "show", f"HEAD:tools/data/source_clue_wrong/{sharded_table.shard_of(pid)}.json"],
-                           cwd=ROOT, capture_output=True, text=True, check=False)
-    return None if shown.returncode else json.loads(shown.stdout).get(f"{pid}/{eid}")
+    text = _at_head(f"tools/data/source_clue_wrong/{sharded_table.shard_of(pid)}.json")
+    return None if text is None else json.loads(text).get(f"{pid}/{eid}")
 
 
 def check_hand_filed_unchanged(puzzle, path, errors):

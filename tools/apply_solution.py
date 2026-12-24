@@ -48,6 +48,7 @@ dropped; the fill is written back and the patch deleted. Fixing a few entries is
 Write of that file and a re-run, never a script (the runs' shell refuses inline
 scripts holding quotes and braces). `--patch FILE` merges any other file the same way.
 """
+import regex_cache  # before the heavy imports: their patterns come compiled
 import argparse
 import datetime
 import json

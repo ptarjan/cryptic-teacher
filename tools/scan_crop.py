@@ -42,9 +42,15 @@ import sys
 import time
 import downloads
 import edition_commit
-import file_archive_org_puzzles as filer
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from ocr_clues import reader_key
 
+#: Where the filer (file_archive_org_puzzles) keeps its editions and its crops: its CACHE and CROPS. Named here because
+#: every view of a scanned puzzle asks for a crop, nearly always one cut or missed before, and loading the filer for two
+#: paths costs half a CPU second (12-24). The filer's CROPS is part of every scan's code key, so it cannot import this
+#: one; test_scan_crop.py holds the two equal.
+CACHE = downloads.ARCHIVE_ORG
+CROPS = pathlib.Path(os.path.expanduser("~/.cache/archive_org_crops"))
 
 
 #: Seconds a "no verdict filed this id" answer stands (the ledgers grow as the filer runs).
@@ -242,7 +248,7 @@ def clue_box(d, number, crops, wanted=None):
     rapid = crops / "rapid"
     pattern = f"{d.name}_{number}.*.json"
     for fresh in (False, True):  # a name the kept listing lacks (or lost) is looked for by name, then in an old listing's new one
-        named = [rapid / f"{d.name}_{number}.{filer.reader_key('ch')}.json"] if fresh else []
+        named = [rapid / f"{d.name}_{number}.{reader_key('ch')}.json"] if fresh else []
         best = None
         for path in named + _rapid_matches(rapid, pattern, fresh):
             try:
@@ -287,7 +293,7 @@ def crop(pid, cache=None, crops=None, cut=True):
     by, the Gale page PDF the puzzle's docId names (gale_pdf) is cut instead (gale_crop).
     With `cut` false everything is looked for and nothing is written (can_crop): the
     path is where the crop would be."""
-    cache, crops = cache or filer.CACHE, crops or filer.CROPS
+    cache, crops = cache or CACHE, crops or CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     if not edition_commit.off_a_scan(puzzle):
         # A page filed by another reader (TLS, Jumbo, Mephisto) still has its Gale page, when its url names one.
@@ -355,6 +361,7 @@ def _reading_crop(pid, puzzle, cache, crops, cut):
     if not cut:
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
+    import file_archive_org_puzzles as filer  # only a cut reads the page
     img = filer.page(d, v["leaf"])
     chosen = box
     if box[2] is None:
@@ -374,10 +381,10 @@ def page_leaf(pid, cache=None):
     off it and a correction cites it, but it is no crop and the annotator is not shown it. NoCrop says why not
     (no verdict filed the id, the leaf is no longer cached)."""
     puzzle = read_puzzle_file(resolve_puzzle(pid))
-    if (puzzle.get("source") or {}).get("acquiredBy") != filer.TOOL:
+    if (puzzle.get("source") or {}).get("acquiredBy") != edition_commit.TOOL:
         raise NoCrop(f"{pid} was not filed off an archive.org scan")
     try:
-        d, v = verdict(pid, cache or filer.CACHE)
+        d, v = verdict(pid, cache or CACHE)
         leaf = d / f"leaf_{v['leaf']:04d}.jpg"
         if not leaf.exists():
             raise NoCrop(f"{leaf} is no longer cached")
@@ -622,7 +629,7 @@ def _tiles(page, region, out):
 
 def more_tiles(pid, crops=None):
     """The paths of `pid`'s tiles after the first (<id>.t2.png ...) a Gale page was cut into, in order."""
-    d = (crops or filer.CROPS) / "clues"
+    d = (crops or CROPS) / "clues"
     return sorted(d.glob(f"{pid}.t[0-9]*.png"), key=lambda p: int(p.stem.rsplit(".t", 1)[1]))
 
 
@@ -667,7 +674,7 @@ def has_gale_doc(puzzle):
 def from_pdf(pid, crops=None):
     """Whether `pid`'s cached crop is a cut of a Gale page PDF (gale_crop), not of a reading's window."""
     try:
-        return "gale" in json.loads(((crops or filer.CROPS) / "clues" / f"{pid}.box").read_text())
+        return "gale" in json.loads(((crops or CROPS) / "clues" / f"{pid}.box").read_text())
     except (OSError, ValueError, TypeError):
         return False
 
@@ -678,7 +685,7 @@ def source_held(pid, cache=None, crops=None):
     verdict memo (<pid>.json) names, in the edition's folder. False when the marker or memo is missing or unreadable, and while
     the share does not answer (nothing then says the page is gone, but nothing says it is there): the crop is not given up
     on a doubt. grid_ocr_cache.evict_crops evicts a clue crop only where this is true; the .json, .box and .miss stay."""
-    cache, crops = cache or filer.CACHE, crops or filer.CROPS
+    cache, crops = cache or CACHE, crops or CROPS
     import local_mirror
     if downloads.share_unreachable() or local_mirror.path():  # a partial copy cannot say the page is still there
         return False
@@ -700,7 +707,7 @@ def zoom(pid, fractions, crops=None, nth=""):
     """The path of the PNG of the region `fractions` (x0, y0, x1, y1, each 0-1 of the page) of `pid`'s Gale
     page PDF, at the scan's resolution (_cut); NoCrop says why not. `nth` names a later zoom of the same id in one
     call, which would else overwrite the first."""
-    crops = crops or filer.CROPS
+    crops = crops or CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     x0, y0, x1, y1 = fractions
     if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):

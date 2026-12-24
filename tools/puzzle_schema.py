@@ -32,7 +32,6 @@ import os
 import re
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -478,6 +477,7 @@ def main(argv):
         print(f"ENUM {problem}")
         failed += 1
     lap("enums and the file listing")
+    from concurrent.futures import ProcessPoolExecutor  # here: 15 ms every process that checks one puzzle would pay
     with ProcessPoolExecutor() as pool:
         for pid, problems in _checked(paths, pool):
             if problems:

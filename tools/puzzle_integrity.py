@@ -1826,22 +1826,22 @@ def printed_reference(pid, lid, texts, printed=None):
 
 def check_new_interleaved(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds another light's clue as a run of five words or more, a clue
-    number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (file_archive_org_puzzles.interleaved_clues: the lines of
+    number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (interleaved.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
     for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
     names a light (printed_reference)."""
     if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return
-    import file_archive_org_puzzles as fa
+    import interleaved
     was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
            if isinstance(e.get("clue"), dict)}
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in new.get("entries") or []
              if isinstance(e.get("clue"), dict) and (e.get("clue") or {}).get("text")}
-    found = dict(fa.interleaved_clues(texts))
+    found = dict(interleaved.interleaved_clues(texts))
     # A whole other clue at the start or end (clue_repair.edge_run_in): the short strays the five-word run
     # misses (independent-3174 3d, 138 17d, 2207 4d).
     import clue_repair
-    toks = {k: [m.group().lower() for m in fa.CLUE_TOKEN.finditer(t)] for k, t in texts.items()}
+    toks = {k: [m.group().lower() for m in interleaved.CLUE_TOKEN.finditer(t)] for k, t in texts.items()}
     for lid in texts:
         for other in texts:
             if lid != other and lid not in found and (edge := clue_repair.edge_run_in(toks[lid], toks[other])):

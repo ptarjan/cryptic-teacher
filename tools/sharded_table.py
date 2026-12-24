@@ -160,9 +160,12 @@ def update(name, changed, data=None):
     if not changed:
         return []
     with locked(data):
-        rows = load(name, data)
+        held = {p: _read(p) for p in files(name, data)}   # what load() reads, each file's own
+        rows = {}
+        for part in held.values():
+            rows.update(part)
         rows.update(changed)
-        return _save(name, {k: v for k, v in rows.items() if v is not None}, data)
+        return _save(name, {k: v for k, v in rows.items() if v is not None}, data, held)
 
 
 def changes(before, after):
@@ -178,9 +181,10 @@ def save(name, rows, data=None):
         return _save(name, rows, data)
 
 
-def _save(name, rows, data):
+def _save(name, rows, data, held=None):
     """Write table `name` as `rows`, the lock held: a shard whose rows are unchanged is
-    not touched, a shard with none left is removed. Returns the paths written."""
+    not touched, a shard with none left is removed. Returns the paths written. `held` ({path:
+    its rows}) is every file as the caller read it under this same lock, not read again."""
     from json_merge import dump_lines, write_atomic
     data = Path(data or DATA)
     if not sharded(name):
@@ -193,7 +197,8 @@ def _save(name, rows, data):
     written = []
     for shard, part in wanted.items():
         p = d / f"{shard}.json"
-        if not p.exists() or _read(p) != part:
+        was = held.get(p) if held is not None else _read(p) if p.exists() else None
+        if was != part:
             write_atomic(p, dump_lines(part))
             written.append(p)
     for p in d.glob("*.json"):

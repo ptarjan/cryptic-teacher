@@ -27,6 +27,7 @@ bag has ONE view and ONE annotations file:
          Fix a failing puzzle by Editing its part of FILE.
 """
 import check_slot  # first: waits for a slot before anything heavy loads
+import regex_cache  # before the heavy imports: their patterns come compiled
 import contextlib
 import io
 import json

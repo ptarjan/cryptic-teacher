@@ -77,7 +77,8 @@ def refused(pid, cache=cache):
 check("a puzzle not filed off a scan has none", "not filed off" in (refused("cryptic-29000") or ""))
 check("a puzzle the ledger never filed has none", "no verdict" in (refused("times-18844") or ""))
 
-filer.CACHE, filer.CROPS = cache, crops
+check("the crop paths are the filer's", (scan_crop.CACHE, scan_crop.CROPS) == (filer.CACHE, filer.CROPS))
+scan_crop.CACHE, scan_crop.CROPS = cache, crops
 key = ("times-18826", "7-down")
 V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", V.SCAN_READ + "the page prints it whole")
 check("a row read off the scan passes", V.scan_read(*key))
@@ -109,7 +110,7 @@ check("a page no longer cached fails the scan read", not V.scan_read(*key))
 (d / "leaf_gone.jpg").rename(d / "leaf_0015.jpg")
 reading.with_name("held-aside.json").rename(reading)  # the window's reading is back for the lookups below
 scan_crop._LISTINGS.clear()
-filer.CACHE = tmp / "nowhere"
+scan_crop.CACHE = tmp / "nowhere"
 check("a scan read with no scan to show fails", not V.scan_read(*key))
 # The id index: indexed lookups give what streaming the ledger gives, also after an append.
 os.environ["CT_LEDGER_INDEX_DIR"] = str(tmp / "index")

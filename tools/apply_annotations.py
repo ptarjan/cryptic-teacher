@@ -50,6 +50,7 @@ session there is no model to read, so say who it was:
     python3 tools/apply_annotations.py 30098 ann.json --by claude-opus-5-5
 """
 import yield_cpu  # a nice-19 burn's session yields too
+import regex_cache  # before the heavy imports: their patterns come compiled
 import annotate_rows
 import copy
 import json
@@ -79,7 +80,7 @@ import validate_cut_letters
 import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
-from fetch_puzzle import (WITHHELD, load_source_table, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
+from fetch_puzzle import (WITHHELD, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
                           source_clue, withheld_recorded, write_puzzle_file)
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
@@ -602,7 +603,7 @@ def cut_letter_gate(new, entry, entries, puzzle, was=None, relisted=None):
     pid = str((puzzle or {}).get("id", ""))
     answer = whole_answer(entry, entries)
     fodder = not ((puzzle or {}).get("preamble") or pid.startswith(("genius-", "listener-"))
-                  or new.get("setterError") or (pid, entry_id(entry)) in load_source_table("setter_error"))
+                  or new.get("setterError") or (pid, entry_id(entry)) in V.SETTER_ERROR)
     tree, done = validate_cut_letters.mended(wp, answer, fodder)
     found = validate_cut_letters.findings(tree, answer, fodder)
     why = validate_cut_letters.messages(found) if found else None

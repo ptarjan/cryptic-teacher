@@ -58,7 +58,6 @@ import sys
 import tempfile
 import time
 import unicodedata
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 import downloads
@@ -2079,6 +2078,7 @@ def extract(blogs, with_bigdave_records=False, jobs=None, keep_facts=False, repa
         # read so far, the work list) again in each worker's resident size, and
         # 11-14 the tree held ~1.95GB, two workers at ~510MB each. A spawned one
         # holds only the imports (~40MB) and what _work reads, file by file.
+        from concurrent.futures import ProcessPoolExecutor  # here: annotate_check loads this module, and starts no pool
         ex = ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("spawn"))
         parsed = _bounded_map(ex, _work, misses, (jobs or os.cpu_count() or 1) * 32)
     best, spool = {}, Spool()

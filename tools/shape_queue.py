@@ -1546,7 +1546,16 @@ def listed_for_run(puzzle):
     `check` applies the whole file again, and without its row the second apply took a redo of the
     prose (metaDraft) for "nothing changed" and put the old hint back (independent-4289 24d, 12-04)."""
     was = {i.partition("#")[2]: r.get("reason", "") for i, r in (head_rows(puzzle.get("id")) or {}).items()}
-    return {**_by_entry(puzzle, was), **listed(puzzle)}
+    return {**_by_entry(puzzle, was), **_by_entry(puzzle, _own_listed(puzzle.get("id")))}
+
+
+def _own_listed(pid):
+    """_listed_by_puzzle()'s map for one puzzle, off its own file: a run on one puzzle need not read every shard."""
+    try:
+        rs = read(file_of(pid))
+    except (OSError, ValueError):
+        rs = []
+    return {clue: r.get("reason", "") for r in rs for own, _, clue in (r["id"].partition("#"),) if own == pid}
 
 
 def locked():

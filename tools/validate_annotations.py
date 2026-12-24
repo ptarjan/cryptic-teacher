@@ -67,6 +67,7 @@ published puzzles before it is trusted. Exits non-zero if any check
 fails.
 """
 
+import regex_cache  # before the heavy imports: their patterns come compiled
 import ast
 import collections
 import copy

@@ -46,12 +46,12 @@ import json
 import os
 import pathlib
 import re
-import statistics
 import subprocess
 import sys
 import time
 import zlib
 
+import lean_tables
 import token_prices
 import wake_room
 from turn_cost import (
@@ -161,11 +161,15 @@ def load_templates(source):
 def validator_templates():
     """load_templates(validator_source()), read one validator file at a time: each file's syntax tree is
     dropped before the next is parsed (the whole text's tree was ~55 MB at once). load_templates reads
-    top-level functions only, so the files' templates are the joined text's, in the same order."""
-    out = []
-    for p in validator_files():
-        out += load_templates(p.read_text(encoding="utf-8"))
-    return out
+    top-level functions only, so the files' templates are the joined text's, in the same order.
+    Kept between processes while no validator file changes (lean_tables.cached): parsing them is ~0.35 CPU s, and
+    annotate_check names every line of every report it prints."""
+    def read():
+        out = []
+        for p in validator_files():
+            out += load_templates(p.read_text(encoding="utf-8"))
+        return out
+    return lean_tables.cached("validator_templates", (*validator_files(), __file__), read)
 
 
 # A message the validator no longer prints describes a check that has since
@@ -967,6 +971,7 @@ def sessions(since, templates, retired=(), kind="annotate", by="start"):
 
 def med(xs):
     xs = [x for x in xs if x is not None]
+    import statistics  # here: annotate_check loads this module for its rule names alone
     return statistics.median(xs) if xs else None
 
 

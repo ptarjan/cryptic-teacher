@@ -915,8 +915,9 @@ def known_wrong(puzzle):
     every write and not only on the one fetcher that reads the Guardian: a
     correction any tool can write back over is no correction."""
     import fetch_puzzle
-    fixes = {eid: (served, corrected) for (pid, eid), (served, corrected, _w)
-             in fetch_puzzle.SOURCE_ANSWER_WRONG.items() if pid == puzzle["id"]}
+    # Asked per light, so only this puzzle's shard is read (lean_tables.ShardRows).
+    held = {eid: fetch_puzzle.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) for eid in map(entry_id, puzzle["entries"])}
+    fixes = {eid: (row[0], row[1]) for eid, row in held.items() if row}
     if not any(entry_id(e) in fixes and e.get("solution") == fixes[entry_id(e)][0]
                for e in puzzle["entries"]):
         return puzzle

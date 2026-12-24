@@ -213,6 +213,7 @@ import puzzle_paths
 import downloads
 import edition_commit
 from edition_commit import filer_path, strayed
+from interleaved import CLUE_TOKEN, _HYPHEN_NUMBER, _REFERS, _STRAY_MARK, interleaved_clues
 from ocr_clues import (
     READERS,
     UPSCALE,
@@ -49495,9 +49496,6 @@ def spaces_collapsed(was, now):
     return bool(was and now and now != was and enumeration.collapse_spaces(was)[0] == now)
 
 
-#: A clue's words for corrects(): letters of any script ("Schönberg's"),
-#: figures, and a word's "'s".
-CLUE_TOKEN = re.compile(r"[^\W_]+(?:'[^\W_]+)?")
 #: Symbols no clue gains from a re-read: a reader's specks ('"*inside').
 SPECK_SYMBOLS = set("*~^|<>{}[]\\@#=+")
 
@@ -50547,47 +50545,6 @@ def run_on_lights(old, puzzle):
     return out
 
 
-#: INTERLEAVED_CLUES: a clue that holds another light's clue text as a run of this many words is two columns' lines laid
-#: as one (1932-02-15's 9a "Rebellion: it would 23A boat, scene of final impossible to settlement described, it
-#: except as 24To have done this with the enemy": 23a's and 24a's lines in it). No two clues of a puzzle share so long a run.
-INTERLEAVED_RUN = 5
-#: A clue number set in the middle of a clue's text: glued to the capitalised word it opens ("24To have", "6'Match"), or an
-#: across/down clue mark ("23A boat") not following a word that refers to a light ("see 23A", "with 9D").
-_EMBEDDED_NUMBER = re.compile(r"(?<=[A-Za-z,;:.?!)\"'])\s*\b\d{1,2}(?:['’]?(?=[A-Z][a-z]+)|[AD](?=\s+[a-z]))")
-#: A line-end hyphen, then the next column's clue number and its words: "Chan- 26It would be out of ...", "argy- 14R
-#: argument", "dis- 23 A Turner depic". A compound's hyphen has no space after it, and a number so placed names no
-#: light ("Across", "Down" after it is a reference).
-_HYPHEN_NUMBER = re.compile(r"[A-Za-z]-\s+\d{1,2}(?=[A-Za-z]|\s+[A-Za-z])(?!\s*(?:across|down|ac|dn)\b)", re.I)
-_REFERS = re.compile(r"(?:\b(?:see|with|and|or|to|of|from|like|by|in|for|plus|than|the|on|at|as|cf|also|in|is|are|"
-                     r"across|down|ac|dn)|[&,;])\s*$", re.I)
-
-
-#: A clue's count ("(5)", "(two words)") with two more words after it: no clue prints words after its count, so the words
-#: are another column's line (975-ish "(two notice a food short words). age at the end"). And a mark no clue prints: a control
-#: character or the VLM's "across the columns" note.
-_COUNT_THEN_WORDS = re.compile(r"\((?:\d+(?:[,\-\s]+\d+)*|(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+words?)\)[.,;:]?\s+"
-                               r"[A-Za-z]+\s+[A-Za-z]+")
-#: A parenthesis a count never holds (three words or more before its "words"), and a clue number after a
-#: sentence's end ("err. 3 A man who plays"): a neighbouring column's line between the words.
-_COUNT_WITH_WORDS = re.compile(r"\((?:[^()\s]+\s+){3,}words?\)"
-                               r"|[.?!]\s+\d{1,2}\s+(?!(?:Across|Down|across|down)\b)[A-Z][a-z]")
-_STRAY_MARK = re.compile(r"[\x00-\x08\x0b-\x1f]|across the columns", re.I)
-
-
-def shared_ends(a, b):
-    """Whether the words clues `a` and `b` share (INTERLEAVED_RUN or more) are only a tail both end on: a themed
-    puzzle's repeated phrase ("... for one on the 22", a setter's note), not a neighbour column's lines laid inside
-    a clue, which sit mid-clue or open it ("See A tennis court upsets ..." twice) or end one clue and not the other."""
-    tail = 0
-    while tail < min(len(a), len(b)) and a[-1 - tail] == b[-1 - tail]:
-        tail += 1
-    if tail < INTERLEAVED_RUN:
-        return False
-    run, rest_a, rest_b = INTERLEAVED_RUN, a[:len(a) - tail], b[:len(b) - tail]
-    ga = {tuple(rest_a[i:i + run]) for i in range(len(rest_a) - run + 1)}
-    return not ga & {tuple(rest_b[i:i + run]) for i in range(len(rest_b) - run + 1)}
-
-
 def flawed_lights(puzzle):
     """{light: why} of the clues puzzle_integrity says to file blank (Finding) when `puzzle`, as read, is written: the gate is asked
     of a dry-run write of a copy, so the writer's own mends have run, as they will. {} when the write would be refused for anything
@@ -50603,40 +50560,6 @@ def flawed_lights(puzzle):
     except Exception:  # a trial that cannot be judged blanks nothing
         return {}
     return {}
-
-
-def interleaved_clues(texts):
-    """{light: why} of the clues in `texts` ({light: clue text}) that hold another light's clue as a run of
-    INTERLEAVED_RUN words or more, or a clue number embedded in their text (INTERLEAVED_CLUES: the lines of
-    two neighbouring narrow columns laid as one clue). Equal texts are a puzzle's repeated clue, not a glue."""
-    toks = {k: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for k, t in texts.items()}
-    grams = {k: {tuple(v[i:i + INTERLEAVED_RUN]) for i in range(len(v) - INTERLEAVED_RUN + 1)} for k, v in toks.items()}
-    out = {}
-    for k, text in texts.items():
-        for o in texts:
-            if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]):
-                out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
-                break
-            if o != k and (edge := clue_repair.edge_run_in(toks[k], toks[o])):
-                out[k] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {o}'s clue"
-                break
-            if o != k and toks[o] != toks[k] and clue_repair.shares_blocks(toks[k], toks[o]) and not shared_ends(toks[k], toks[o]):
-                out[k] = f"holds {o}'s clue in pieces (a neighbouring column's line between its words)"
-                break
-        else:
-            m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")
-            if m:
-                out[k] = f"holds a column's line past its count or a stray mark: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
-                continue
-            m = _HYPHEN_NUMBER.search(text or "")
-            if m:
-                out[k] = f"holds a clue number after a line-end hyphen: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
-                continue
-            for m in _EMBEDDED_NUMBER.finditer(text or ""):
-                if m.start() and not _REFERS.search(text[:m.start()]) and not (text[:m.start()].strip() == ""):
-                    out[k] = f"holds a clue number inside its text: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
-                    break
-    return out
 
 
 def grid_count_over(held, now):
