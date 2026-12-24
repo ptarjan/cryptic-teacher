@@ -18,10 +18,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-09",
-  "check": "30 entries, 62 crossings, 0 conflicts, 7-down left blank (its definition is mid-clue)",
-  "partial": [
-   "7-down"
-  ],
+  "check": "30 entries, 62 crossings, 0 conflicts",
   "reopened": {
    "9-down": "BATHINGMACHINE"
   },
@@ -60,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -453,10 +451,57 @@
     "text": "Lunatics are this extreme in north/south divide",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "'Lunatics are this extreme in north/south divide': UTTER fits (NUTTERS is UTTER dividing N and S), but the definition 'extreme' sits in the middle of the clue, which the solve refuses, so the light is left blank",
-    "clue": "Lunatics are this extreme in north/south divide",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extreme",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "are this",
+       "at": 9,
+       "note": "'this' stands for the word to be entered, so the clue describes what it turns into once something is added"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says the entry sits inside the other letters, so those outer letters must come off to leave it"
+      },
+      {
+       "text": "divide",
+       "at": 41,
+       "note": "divide means a split, so the two abbreviations stand apart, one on each side of the entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lunatics",
+       "at": 0,
+       "gives": "NUTTERS",
+       "note": "nutters is British slang for mad people"
+      },
+      {
+       "words": "north/south",
+       "at": 29,
+       "gives": "NS",
+       "note": "N and S are the compass abbreviations for north and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The gap between the north and south of the country is so wide that only mad people go to such lengths.",
+     "walkthrough": "'This' is the entry itself: placed between the two compass points it would make the slang word for 'lunatics'. The definition is unusually in the middle of the clue, next to 'this'.",
+     "definitionFit": "Both adjectives mean complete or total, as in extreme or absolute misery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divide"
+    }
    }
   },
   {
