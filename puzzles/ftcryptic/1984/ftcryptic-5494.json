@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-down": "OBLIGE",
+   "2-down": "ADVISE",
+   "5-across": "STICKS",
+   "6-down": "TEETHING",
+   "8-down": "SATURATE",
+   "9-across": "LEVELLER",
+   "10-across": "TEASET",
+   "11-across": "GASLIGHT",
+   "12-across": "CHAFER",
+   "13-down": "UNERRINGLY",
+   "15-down": "CHIPMUNK",
+   "17-down": "FANCIFUL",
+   "18-across": "HOMEANDDRY",
+   "19-down": "CANNES",
+   "20-down": "ODESSA",
+   "21-down": "STODGE",
+   "22-across": "PIRACY",
+   "23-across": "GINANDIT",
+   "24-across": "UPLIFT",
+   "25-across": "AGONISED",
+   "26-across": "KRAALS",
+   "27-across": "EYESHADE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "ONANDOFF",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CASHFLOW",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "DOWNANDOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "UMBRELLA",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -39,6 +91,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONANDOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intermittent",
+      "at": 0,
+      "meaning": "happening from time to time, stopping and starting"
+     },
+     {
+      "text": "positions of switch",
+      "at": 13,
+      "meaning": "the two settings, for power flowing and power cut"
+     }
+    ],
+    "explanation": {
+     "surface": "A light switch keeps slipping between its settings.",
+     "walkthrough": "'Intermittent' seems to describe the switch; it is a separate definition, and the switch simply has two settings.",
+     "definitionFit": "Something intermittent comes and goes, and an electric switch has one setting for running and one for stopped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Intermittent"
+    }
    }
   },
   {
@@ -53,7 +129,30 @@
     "text": "Force to be kind ?",
     "enumeration": "6"
    },
-   "solution": "OBLIGE"
+   "solution": "OBLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0,
+      "meaning": "to compel somebody to do something"
+     },
+     {
+      "text": "be kind",
+      "at": 9,
+      "meaning": "to do somebody a favour"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being compelled to act nicely.",
+     "walkthrough": "The two halves pull in opposite directions: one word covers both compelling people and doing them a favour.",
+     "definitionFit": "The verb can mean to compel, as a contract does, or to do someone a favour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Force"
+    }
+   }
   },
   {
    "number": 2,
@@ -67,7 +166,40 @@
     "text": "I saved trouble and give counsel",
     "enumeration": "6"
    },
-   "solution": "ADVISE"
+   "solution": "ADVISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give counsel",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 8,
+       "note": "to trouble something is to disturb it, so these letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I saved",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of preventing bother and offering guidance.",
+     "walkthrough": "'Saved trouble' reads as one phrase; split it, since only the first of the two words supplies letters.",
+     "definitionFit": "To give counsel is to offer guidance or a recommendation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 3,
@@ -80,6 +212,40 @@
    "clue": {
     "text": "Girlish plaything is on a hill in London",
     "enumeration": "6"
+   },
+   "solution": "DOLLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hill in London",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girlish plaything",
+       "at": 0,
+       "gives": "DOLL",
+       "note": "a doll is a toy traditionally given to girls"
+      },
+      {
+       "words": "is",
+       "at": 18,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child's toy has been left on high ground in the capital.",
+     "walkthrough": "The name is completed by the word 'Hill': it is a district of north-west London with a station on the Jubilee line.",
+     "definitionFit": "It names a Hill in north-west London, a residential district in the borough of Brent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plaything"
+    }
    }
   },
   {
@@ -91,7 +257,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "\"Tomorrow to and pastures new\" (Milton)- new set of bowls ?",
+    "text": "\"Tomorrow to … and pastures new\" (Milton)- new set of bowls ?",
     "enumeration": "5,5",
     "separators": [
      {
@@ -99,6 +265,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRESHWOODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Tomorrow to … and pastures new\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "new",
+       "at": 43,
+       "gives": "FRESH",
+       "note": "fresh means new"
+      },
+      {
+       "words": "set of bowls",
+       "at": 47,
+       "gives": "WOODS",
+       "note": "in the British lawn game of bowls, the heavy balls are called woods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Milton's poetry is followed by a question about buying kit for a lawn game.",
+     "walkthrough": "The quotation is the last line of Milton's 'Lycidas', often misquoted with 'fields' in the gap.",
+     "definitionFit": "The two missing words complete the last line of Milton's elegy 'Lycidas'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowls"
+    }
    }
   },
   {
@@ -113,7 +314,30 @@
     "text": "Remains in the countryside",
     "enumeration": "6"
    },
-   "solution": "STICKS"
+   "solution": "STICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remains",
+      "at": 0,
+      "meaning": "stays put, as a thought does in the memory"
+     },
+     {
+      "text": "the countryside",
+      "at": 11,
+      "meaning": "an informal phrase for rural parts, far from any city"
+     }
+    ],
+    "explanation": {
+     "surface": "Ancient ruins or bones lie somewhere out among the fields.",
+     "walkthrough": "'Remains' looks like a noun, bones or ruins; read it as a verb.",
+     "definitionFit": "What stays put adheres, and people who live far from town are out in rural parts known by this plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Remains"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +351,41 @@
     "text": "Golfer's peg, object bringing trouble:",
     "enumeration": "8"
    },
-   "solution": "TEETHING"
+   "solution": "TEETHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bringing trouble",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Golfer's peg",
+       "at": 0,
+       "gives": "TEE",
+       "note": "a tee is the small peg on which a golfer sets the ball"
+      },
+      {
+       "words": "object",
+       "at": 14,
+       "gives": "THING",
+       "note": "an object is a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small piece of golf equipment is causing problems.",
+     "walkthrough": "The definition leans on the phrase for early difficulties in a new project, named after a baby's sore gums.",
+     "definitionFit": "A baby cutting its first molars suffers, and early setbacks in a project are called troubles of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,6 +404,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CASHFLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phrase suggestive of money like water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Phrase suggestive of money like water",
+       "at": 0,
+       "note": "people spend money like water; this is a business term that treats money as if it were a stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is recalling the saying about spending freely.",
+     "walkthrough": "The saying is 'to spend money like water'; the clue wants an accountant's term that pictures money moving as a river does.",
+     "definitionFit": "The accountant's term for funds coming in and going out pictures money running as a stream does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -160,7 +447,63 @@
     "text": "Dined after most of day, which is steep",
     "enumeration": "8"
    },
-   "solution": "SATURATE"
+   "solution": "SATURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steep",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 6,
+       "note": "after puts one piece later than the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 12,
+         "note": "having most of something means going without the rest, so the end is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 20,
+         "gives": "SATURDAY",
+         "note": "the day meant is Saturday"
+        },
+        {
+         "gives": "DAY"
+        }
+       ]
+      },
+      {
+       "words": "Dined",
+       "at": 0,
+       "gives": "ATE",
+       "note": "to have dined is to have eaten, so ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had a late dinner, and the bill was too high.",
+     "walkthrough": "'Steep' suggests a high price or a hillside; here it is a verb, as with tea.",
+     "definitionFit": "To steep something is to soak it thoroughly in liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steep"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +517,31 @@
     "text": "Revolutionary iron?",
     "enumeration": "8"
    },
-   "solution": "LEVELLER"
+   "solution": "LEVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionary",
+      "at": 0,
+      "meaning": "a member of the radical movement for equal rights in the English Civil War"
+     },
+     {
+      "text": "iron",
+      "at": 14,
+      "meaning": "the laundry tool, seen as a thing that makes cloth flat"
+     }
+    ],
+    "explanation": {
+     "surface": "A new kind of metal or golf club changes everything.",
+     "walkthrough": "'Revolutionary' looks like an adjective for the iron. It is a noun: a 1640s English radical who wanted political equality.",
+     "definitionFit": "The radicals of the English Civil War wanted equality, and a laundry appliance flattens out creases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Revolutionary"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +561,41 @@
      }
     ]
    },
-   "solution": "TEASET"
+   "solution": "TEASET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "China",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developed",
+       "at": 7,
+       "note": "something developed is worked into a new form, so these letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Estate",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders have put up a housing project in the Far East.",
+     "walkthrough": "The capital letter suggests the country, but this china is crockery.",
+     "definitionFit": "Cups, saucers and a pot are often made of china, and are called china as a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +615,41 @@
      }
     ]
    },
-   "solution": "GASLIGHT"
+   "solution": "GASLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fanny",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      },
+      {
+       "words": "an insult",
+       "at": 6,
+       "gives": "ASLIGHT",
+       "note": "a slight is an insult, and 'an' becomes 'a' in front of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned that a remark was offensive to a woman called Fanny.",
+     "walkthrough": "'Fanny by Gaslight' is a 1940 novel by Michael Sadleir, filmed in Britain in 1944; the question mark admits that the name only points to the title.",
+     "definitionFit": "Fanny is the heroine seen by this Victorian illumination in the title of Michael Sadleir's novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +663,30 @@
     "text": "Rubber beetle?",
     "enumeration": "6"
    },
-   "solution": "CHAFER"
+   "solution": "CHAFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubber",
+      "at": 0,
+      "meaning": "a thing that rubs, wearing the skin sore"
+     },
+     {
+      "text": "beetle",
+      "at": 7,
+      "meaning": "an insect such as the cockchafer, whose grubs eat roots"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rubber' looks like the material a toy insect is made of; here it is a thing that rubs.",
+     "definitionFit": "One that rubs the skin sore does this, and the name also belongs to a family of plant-eating insects."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rubber"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +700,61 @@
     "text": "Something missing in Ned Sherrin — repulsive exterior, and no mistake!",
     "enumeration": "10"
    },
-   "solution": "UNERRINGLY"
+   "solution": "UNERRINGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and no mistake",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "exterior",
+       "at": 45,
+       "note": "an exterior is an outer surface, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "repulsive",
+       "at": 35,
+       "gives": "UGLY",
+       "note": "ugly means repulsive to look at"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Something missing in",
+         "at": 0,
+         "note": "something missing means a stretch of letters has dropped out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ned Sherrin",
+         "at": 21
+        },
+        {
+         "gives": "EDSH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcaster is cruelly said to lack something and to look hideous.",
+     "walkthrough": "Ned Sherrin was a British broadcaster and producer, known for the satire show 'That Was The Week That Was'. The missing 'something' is one run of four letters.",
+     "definitionFit": "To do something with no mistake is to do it with perfect accuracy every time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exterior"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,6 +777,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOWNANDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unable to go the distance in the fight of life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unable to go the distance in the fight of life",
+       "at": 0,
+       "note": "a boxer who fails to go the distance has been floored and counted beyond ten; in life, the same words describe a destitute person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer cannot last all the rounds of his bout.",
+     "walkthrough": "The boxing picture is to be taken literally and figuratively at once: a floored fighter, and a person with no money or home.",
+     "definitionFit": "A knocked-out boxer is on the canvas and counted beyond ten, and a destitute person is beaten by life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fight"
+    }
    }
   },
   {
@@ -279,7 +820,48 @@
     "text": "Rodent gets large piece of bread about lunch-time, possibly",
     "enumeration": "8"
    },
-   "solution": "CHIPMUNK"
+   "solution": "CHIPMUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rodent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large piece of bread",
+       "at": 12,
+       "gives": "CHUNK",
+       "note": "a chunk is a thick piece, as of bread"
+      },
+      {
+       "words": "lunch-time, possibly",
+       "at": 39,
+       "gives": "IPM",
+       "note": "one o'clock in the afternoon is a likely hour for lunch; 1 PM is written with I for the figure one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small animal is given a hefty crust in the middle of the day.",
+     "walkthrough": "'About' looks like 'roughly', going with the time.",
+     "definitionFit": "It is a small striped member of the squirrel family, found mostly in North America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,6 +874,35 @@
    "clue": {
     "text": "A put-up job in descents?",
     "enumeration": "8"
+   },
+   "solution": "UMBRELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A put-up job in descents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A put-up job in descents",
+       "at": 0,
+       "note": "a put-up job is normally a prearranged fraud; here it is an article you literally put up when rain descends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crime has been secretly arranged in advance.",
+     "walkthrough": "A 'put-up job' is British slang for a crime or deception fixed in advance; take 'put up' literally, and think what is coming down.",
+     "definitionFit": "It is opened above the head when rain comes down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "put-up"
+    }
    }
   },
   {
@@ -303,10 +914,47 @@
    },
    "length": 8,
    "clue": {
-    "text": "Imaginative clue might he \"Who would have thought it? No room for more?\"",
+    "text": "Imaginative clue might be \"Who would have thought it? No room for more?\"",
     "enumeration": "8"
    },
-   "solution": "FANCIFUL"
+   "solution": "FANCIFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imaginative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FANCIFUL",
+     "indicators": [
+      {
+       "text": "clue might be",
+       "at": 12,
+       "note": "these words offer what follows as spoken remarks that suggest a word by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Who would have thought it? No room for more",
+       "at": 27,
+       "gives": "FANCYFULL",
+       "note": "'Fancy!' is a British exclamation of surprise, and full means having no space left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creative crossword clue is greeted with astonishment and a remark about lack of space.",
+     "walkthrough": "The two remarks are to be run together as speech. The spelling differs from the entry, which has I for Y and one L fewer.",
+     "definitionFit": "An imaginative idea is one led by whimsy more than by fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +978,34 @@
      }
     ]
    },
-   "solution": "HOMEANDDRY"
+   "solution": "HOMEANDDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not going out in the rain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not going out in the rain",
+       "at": 0,
+       "note": "a person who stays indoors in wet weather is in their own house and has not been soaked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decides to stay indoors because of the weather.",
+     "walkthrough": "The British idiom means safely successful; the clue takes its words literally, as a description of someone sheltering indoors.",
+     "definitionFit": "Anyone who stays in during a shower is in the house and not wet, the literal sense of a phrase for safe success."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1019,43 @@
     "text": "Resort of sound potential",
     "enumeration": "6"
    },
-   "solution": "CANNES"
+   "solution": "CANNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CANNES",
+     "indicators": [
+      {
+       "text": "of sound",
+       "at": 7,
+       "note": "these words point to how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "potential",
+       "at": 16,
+       "gives": "CAN",
+       "note": "'can' expresses what is possible, the ability to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday town has solid prospects.",
+     "walkthrough": "'Sound' looks like an adjective meaning solid. The French town is usually said in English like 'can', with its last letters silent.",
+     "definitionFit": "It is a seaside town on the French Riviera, known for its film festival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1069,53 @@
     "text": "Poem upset fool with file",
     "enumeration": "6"
    },
-   "solution": "ODESSA"
+   "solution": "ODESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "file",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poem",
+       "at": 0,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "upset can mean turned over, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fool",
+         "at": 11,
+         "gives": "ASS",
+         "note": "an ass is a foolish person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some verse has distressed an idiot who is holding a folder.",
+     "walkthrough": "The definition rests on Frederick Forsyth's 1972 thriller about a hunt for a Nazi war criminal, whose title ends with the word 'File'.",
+     "definitionFit": "Frederick Forsyth's 1972 thriller, later filmed, has this name before the word 'File' in its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,10 +1126,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Heavy stuff, for example, with turning up",
+    "text": "Heavy stuff, for example, with … turning up",
     "enumeration": "6"
    },
-   "solution": "STODGE"
+   "solution": "STODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning up",
+       "at": 33,
+       "note": "in a down clue, turning up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 13,
+         "gives": "EG"
+        },
+        {
+         "words": "…",
+         "at": 31,
+         "gives": "DOTS",
+         "note": "the printed row of points is to be named: they are dots"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weighty material appears, for instance, with a pause before it arrives.",
+     "walkthrough": "The three points look like a mere pause, but they supply letters: say what they are.",
+     "definitionFit": "It is an informal British word for filling, starchy food such as suet pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1188,40 @@
     "text": "Theft, maritime and literary, proper and Improper?",
     "enumeration": "6"
    },
-   "solution": "PIRACY"
+   "solution": "PIRACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theft, maritime and literary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "proper",
+       "at": 30,
+       "gives": "PI",
+       "note": "pi is British slang, short for pious, for someone virtuous"
+      },
+      {
+       "words": "Improper",
+       "at": 41,
+       "gives": "RACY",
+       "note": "racy means slightly indecent, as a risqué story is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stealing at sea and stealing from books are weighed up, some of it respectable and some not.",
+     "definitionFit": "Robbery at sea has this name, and so does the unauthorised copying of books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proper"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1245,56 @@
      }
     ]
    },
-   "solution": "GINANDIT"
+   "solution": "GINANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a snare",
+       "at": 9,
+       "gives": "GIN",
+       "note": "a gin is a trap for catching animals"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses head",
+         "at": 24,
+         "note": "to lose the head is to be without the front, so an opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raider",
+         "at": 17,
+         "gives": "BANDIT",
+         "note": "a bandit is an armed robber who raids"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol traps a robber, who then panics.",
+     "walkthrough": "'It' here is short for Italian vermouth, so the cocktail is the sweet cousin of a dry martini.",
+     "definitionFit": "The cocktail mixes a juniper spirit with Italian vermouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 24,
@@ -424,7 +1308,34 @@
     "text": "Elevation in shaft?",
     "enumeration": "6"
    },
-   "solution": "UPLIFT"
+   "solution": "UPLIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elevation in shaft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elevation in shaft",
+       "at": 0,
+       "note": "a shaft in a building holds the British lift (an American elevator), so think of the direction in which it raises people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British word for an elevator is 'lift', and 'Elevation' hints at which way it is travelling.",
+     "definitionFit": "Elevation means raising, and the shaft suggests the British word for an elevator, on its way to a higher floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shaft"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1349,45 @@
     "text": "It's painful to dine with sago, possibly",
     "enumeration": "8"
    },
-   "solution": "AGONISED"
+   "solution": "AGONISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painful",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 32,
+       "note": "possibly suggests one of several arrangements, so these letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dine",
+       "at": 16
+      },
+      {
+       "words": "sago",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating a starchy milk pudding can be an ordeal.",
+     "walkthrough": "Sago is a starch from palm trees, a pudding once dreaded in British school dinners.",
+     "definitionFit": "A painful cry or expression is one full of torment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +1401,40 @@
     "text": "A lark's loose in African homes",
     "enumeration": "6"
    },
-   "solution": "KRAALS"
+   "solution": "KRAALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African homes",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "loose",
+       "at": 9,
+       "note": "loose things are not fixed in place, so these letters are free to move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A lark's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A songbird has escaped and is flying about inside houses in Africa.",
+     "walkthrough": "The 's looks like 'is', but its S is needed among the letters.",
+     "definitionFit": "These are traditional southern African villages of huts, often enclosed by a fence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loose"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1454,40 @@
      }
     ]
    },
-   "solution": "EYESHADE"
+   "solution": "EYESHADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sun glass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look at",
+       "at": 11,
+       "gives": "EYE",
+       "note": "to eye something is to look at it"
+      },
+      {
+       "words": "the colour",
+       "at": 19,
+       "gives": "SHADE",
+       "note": "a shade is a particular colour or tint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is struck by the vivid tint of a pair of dark lenses.",
+     "definitionFit": "It is a visor or similar screen that protects the sight from glare, as dark lenses do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
+   }
   }
  ]
 }
