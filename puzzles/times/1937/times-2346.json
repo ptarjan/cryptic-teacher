@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -253,10 +254,32 @@
     "enumeration": "5"
    },
    "solution": "ULRIC",
-   "annotationWithheld": {
-    "why": "'I curl for him': ULRIC is an anagram of 'I curl', but no word is left to signal it, since 'curl' is already fodder and 'for' only links to the definition 'him'",
-    "clue": "I curl for him",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I curl",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does up their hair in curls to please a man.",
+     "walkthrough": "'Curl' looks like a hint to twist the letters, but it is needed for its own letters. Times setters of the 1930s often printed an anagram with nothing to announce it.",
+     "definitionFit": "The name is a male one, so a man who bears it can be called 'him'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curl"
+    }
    }
   },
   {
@@ -618,10 +641,32 @@
     "enumeration": "10"
    },
    "solution": "PENETRATES",
-   "annotationWithheld": {
-    "why": "'A pet enters': PENETRATES is an anagram of all three words, but no word signals it, and 'enters' would have to be both fodder and definition",
-    "clue": "A pet enters",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pet enters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A pet enters",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A household animal comes into the room.",
+     "walkthrough": "The three words do double service: they are all the letters, and read straight they describe the action. Times setters of the 1930s often printed an anagram with nothing to announce it.",
+     "definitionFit": "To go into a place is to pierce or pass inside it, which is what the animal is doing here."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
