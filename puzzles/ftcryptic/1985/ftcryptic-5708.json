@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-12",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 30-across",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "LIFELINE",
    "1-down": "LAWFUL",
@@ -44,8 +44,33 @@
    "26-down": "CLOVE",
    "27-across": "ONIONS",
    "28-across": "RECORDER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "FLINTS",
+    "sure": 90,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "CAMP",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ROBIN",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "YARN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +84,52 @@
     "text": "Half-lick of a cat that is on hand",
     "enumeration": "8"
    },
-   "solution": "LIFELINE"
+   "solution": "LIFELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is on hand",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half means only part of a word is wanted, here the opening two letters of four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lick",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "a cat",
+       "at": 13,
+       "gives": "FELINE",
+       "note": "any member of the cat family is a feline"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat gives a quick, half-hearted lick to somebody's hand.",
+     "walkthrough": "'On hand' suggests being available, but it is meant physically: palmists read this crease on the palm.",
+     "definitionFit": "In palmistry it is the crease across the palm said to foretell how long you will survive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +143,40 @@
     "text": "Just left? Ghastly!",
     "enumeration": "6"
    },
-   "solution": "LAWFUL"
+   "solution": "LAWFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "L"
+      },
+      {
+       "words": "Ghastly",
+       "at": 11,
+       "gives": "AWFUL",
+       "note": "awful means dreadful, as ghastly does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is dismayed to hear that a person has gone only a moment ago.",
+     "walkthrough": "'Just left' reads as 'departed a moment ago'; here 'just' means rightful.",
+     "definitionFit": "A just claim or ruler is one that is legitimate or rightful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,6 +189,31 @@
    "clue": {
     "text": "Former county that produced some bright sparks",
     "enumeration": "6"
+   },
+   "solution": "FLINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former county",
+      "at": 0,
+      "meaning": "the usual shortened form of a Welsh county's name, abolished in 1974"
+     },
+     {
+      "text": "that produced some bright sparks",
+      "at": 14,
+      "meaning": "hard stones struck against steel to light fires and fire old guns"
+     }
+    ],
+    "explanation": {
+     "surface": "A vanished county was the birthplace of several clever people.",
+     "walkthrough": "'Bright sparks' suggests clever people, but the sparks are literal. The county is in north-east Wales, its name shortened as Hants is for Hampshire.",
+     "definitionFit": "Flintshire was a Welsh county until 1974, and the stones give off sparks when struck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sparks"
+    }
    }
   },
   {
@@ -100,7 +228,40 @@
     "text": "Like some lines of early Rice ?",
     "enumeration": "5"
    },
-   "solution": "LYRIC"
+   "solution": "LYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 16,
+       "note": "of can mean belonging to or taken from, so the letters are part of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "early Rice",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some verses resemble the first works of the songwriter Tim Rice.",
+     "walkthrough": "Rice is Sir Tim Rice, who wrote the words for 'Evita' and 'Jesus Christ Superstar', so the clue as a whole fits its answer nicely.",
+     "definitionFit": "Lines of verse that express personal feeling in a songlike way are described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +275,35 @@
     "text": "Air-intake below bridge",
     "enumeration": "7"
    },
-   "solution": "NOSTRIL"
+   "solution": "NOSTRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air-intake below bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Air-intake below bridge",
+       "at": 0,
+       "note": "the bridge is the bony upper part of the nose, and air is drawn in lower down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ventilation opening sits under a road or river crossing.",
+     "walkthrough": "The picture is of engineering, but the bridge is the one that spectacles rest on.",
+     "definitionFit": "It is the opening under the bridge of the nose through which we breathe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +317,40 @@
     "text": "Foreman makes blunder right",
     "enumeration": "6"
    },
-   "solution": "GAFFER"
+   "solution": "GAFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blunder",
+       "at": 14,
+       "gives": "GAFFE",
+       "note": "a gaffe is an embarrassing mistake"
+      },
+      {
+       "words": "right",
+       "at": 22,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss on a site manages to make a mistake correctly.",
+     "walkthrough": "'Right' seems to say how the blunder was made, but it is only a letter to add.",
+     "definitionFit": "In British speech this is an informal name for the boss of a gang of workers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +364,56 @@
     "text": "This vegetable has a well-inverted sugar",
     "enumeration": "9"
    },
-   "solution": "ASPARAGUS"
+   "solution": "ASPARAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "words": "well",
+       "at": 21,
+       "gives": "SPA",
+       "note": "a spa is a mineral spring, which is one sense of well"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "inverted",
+         "at": 26,
+         "note": "inverted means turned upside down, so in a down clue the letters are read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sugar",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant contains a particular kind of sugar.",
+     "walkthrough": "Invert sugar is a real mixture of glucose and fructose, which makes 'well-inverted' look like chemistry; the hyphen joins two words with separate jobs.",
+     "definitionFit": "Its young shoots are eaten as a spring delicacy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well-inverted"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +427,53 @@
     "text": "After apartment ? Use craft and barge",
     "enumeration": "8"
    },
-   "solution": "FLATBOAT"
+   "solution": "FLATBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barge",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after tells you that one part comes later than the other in the answer"
+      },
+      {
+       "text": "Use",
+       "at": 18,
+       "note": "use is an instruction to put the next part to work, adding it on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apartment",
+       "at": 6,
+       "gives": "FLAT",
+       "note": "a flat is the British word for an apartment"
+      },
+      {
+       "words": "craft",
+       "at": 22,
+       "gives": "BOAT",
+       "note": "a boat is a craft that travels on water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wanting a home is advised to be cunning and push in.",
+     "walkthrough": "'Craft' and 'barge' suggest cunning and shoving, but both are vessels.",
+     "definitionFit": "It is a broad, shallow vessel for carrying goods on rivers, much like a barge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +487,40 @@
     "text": "Notes are tuned to vibrate sympathetically",
     "enumeration": "8"
    },
-   "solution": "RESONATE"
+   "solution": "RESONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vibrate sympathetically",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tuned",
+       "at": 10,
+       "note": "tuned means adjusted, so the letters are altered from the order in which they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notes are",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musical pitches are adjusted until they ring together.",
+     "walkthrough": "The whole clue stays on music, so 'tuned' looks like description when it is an instruction.",
+     "definitionFit": "A string does this when it sounds in response to another note of the same pitch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tuned"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +534,41 @@
     "text": "She serves in foreign war-sites",
     "enumeration": "8"
    },
-   "solution": "WAITRESS"
+   "solution": "WAITRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She serves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "foreign",
+       "at": 14,
+       "note": "foreign can mean strange or alien, so the letters appear in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "war-sites",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in the forces is posted to battlefields overseas.",
+     "walkthrough": "The battlefield picture makes 'serves' sound military; the service is at table.",
+     "definitionFit": "A woman who brings food to restaurant tables serves the customers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "serves"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +582,41 @@
     "text": "On board, recreation spreads out",
     "enumeration": "6"
    },
-   "solution": "SPLAYS"
+   "solution": "SPLAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spreads out",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "On board",
+       "at": 0,
+       "gives": "SS",
+       "note": "on board means in an SS, a steamship, so the next piece goes between the two letters"
+      },
+      {
+       "words": "recreation",
+       "at": 10,
+       "gives": "PLAY",
+       "note": "play is activity for amusement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leisure activities on a ship take up more and more room.",
+     "walkthrough": "Crosswords often treat 'on board' as being inside SS, the prefix to a steamship's name.",
+     "definitionFit": "To open something wide, such as the fingers or legs, is to extend it in different directions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,6 +629,30 @@
    "clue": {
     "text": "Gay settlement?",
     "enumeration": "4"
+   },
+   "solution": "CAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gay",
+      "at": 0,
+      "meaning": "an informal adjective for a man who is homosexual or showily effeminate in style"
+     },
+     {
+      "text": "settlement",
+      "at": 4,
+      "meaning": "a place where people live in tents or huts for a while"
+     }
+    ],
+    "explanation": {
+     "surface": "It suggests a village where homosexual people live.",
+     "walkthrough": "The two words look like one phrase; each defines the same word separately.",
+     "definitionFit": "It is an old slang adjective for homosexual, and a group of tents or huts where people settle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
    }
   },
   {
@@ -225,7 +667,77 @@
     "text": "Being unusually curt, I take a change of air. That is rash!",
     "enumeration": "9"
    },
-   "solution": "URTICARIA"
+   "solution": "URTICARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rash",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 24,
+       "note": "take means gain or pick up, so more letters are added on the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Being unusually",
+         "at": 0,
+         "note": "unusually means not in the normal way, so the letters stand in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "curt",
+         "at": 16
+        },
+        {
+         "words": "I",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change of",
+         "at": 31,
+         "note": "a change of something means it is altered, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone snappish goes away for fresh air, and is told it is a reckless move.",
+     "walkthrough": "'Rash' reads as reckless, but it is the noun, a skin complaint. Each half of the wordplay has its own shuffle.",
+     "definitionFit": "It is the medical name for hives or nettle-rash, an itchy skin eruption."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rash"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,6 +750,35 @@
    "clue": {
     "text": "Good fellow altogether, he",
     "enumeration": "5"
+   },
+   "solution": "ROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good fellow altogether, he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Good fellow altogether, he",
+       "at": 0,
+       "note": "altogether hints that the first two words be joined up as one, making the surname of a mischievous sprite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is praised as a thoroughly decent chap.",
+     "walkthrough": "The sprite is Puck, the prankster of English folklore and Shakespeare's 'A Midsummer Night's Dream', whose other name has 'Goodfellow' as its surname.",
+     "definitionFit": "It is the first name of the folklore sprite Goodfellow, also called Puck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "altogether"
+    }
    }
   },
   {
@@ -252,7 +793,35 @@
     "text": "Brotherhood ?",
     "enumeration": "4"
    },
-   "solution": "COWL"
+   "solution": "COWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brotherhood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brotherhood",
+       "at": 0,
+       "note": "cut the word in two and it describes the headgear of a monk, who is addressed as Brother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single word suggests fellowship among men.",
+     "walkthrough": "The word means a fellowship until it is split into 'brother' and 'hood'.",
+     "definitionFit": "A monk is a Brother, and this is the hooded garment he wears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brotherhood"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +835,40 @@
     "text": "Attitude of respect for Seb. Coe in a medley",
     "enumeration": "9"
    },
-   "solution": "OBEISANCE"
+   "solution": "OBEISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attitude of respect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "medley",
+       "at": 38,
+       "note": "a medley is a mixture, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seb. Coe in a",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spectators show their regard for a champion runner taking part in a mixed race.",
+     "walkthrough": "Sebastian Coe was the British middle-distance runner who won Olympic gold in 1980 and 1984. 'Attitude' is a posture of the body here.",
+     "definitionFit": "It is a bow or curtsy, a bodily posture showing deference."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Attitude"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,10 +879,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Summon worker for ahistorical cal procession",
+    "text": "Summon worker for a historical procession",
     "enumeration": "7"
    },
-   "solution": "PAGEANT"
+   "solution": "PAGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a historical procession",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Summon",
+       "at": 0,
+       "gives": "PAGE",
+       "note": "to page someone is to call them by name over a loudspeaker"
+      },
+      {
+       "words": "worker",
+       "at": 7,
+       "gives": "ANT",
+       "note": "an ant is a worker insect, a standard crossword sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is called up to join a parade in period costume.",
+     "walkthrough": "'Worker' suggests a person on the staff, but the crossword worker is usually an insect.",
+     "definitionFit": "It is a parade in costume, often showing scenes from the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +930,35 @@
     "text": "This sees the end of the stock",
     "enumeration": "8"
    },
-   "solution": "ABATTOIR"
+   "solution": "ABATTOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sees the end of the stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This sees the end of the stock",
+       "at": 0,
+       "note": "stock is livestock, farm animals, and their end is their death"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last goods on a shop's shelves are sold.",
+     "walkthrough": "It sounds like a shop's clearance sale, but the stock is cattle and sheep.",
+     "definitionFit": "It is a slaughterhouse, where farm animals meet their death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +972,35 @@
     "text": "Working as a Post-Impressionist?",
     "enumeration": "8"
    },
-   "solution": "STAMPING"
+   "solution": "STAMPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working as a Post-Impressionist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Working as a Post-Impressionist",
+       "at": 0,
+       "note": "post is taken as the mail, and an impression is a mark pressed onto paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is painting in the manner of Van Gogh or Cézanne.",
+     "walkthrough": "The art movement is a disguise: this person works for the Post Office and makes impressions on letters.",
+     "definitionFit": "Postal workers do this when they press an inked mark on letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Post-Impressionist"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +1014,35 @@
     "text": "Drumsticks are produced In it and for it",
     "enumeration": "7"
    },
-   "solution": "BATTERY"
+   "solution": "BATTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drumsticks are produced In it and for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drumsticks are produced In it and for it",
+       "at": 0,
+       "note": "drumsticks are both chicken legs, reared in a type of farm, and the beaters used on an orchestra's percussion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory both makes percussion beaters and uses them.",
+     "walkthrough": "'Drumsticks' has two senses at once: poultry legs come from birds kept in rows of cages, and wooden ones are made for the percussion section.",
+     "definitionFit": "The word names both a system of cages for hens and the percussion section of a band."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drumsticks"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,6 +1055,30 @@
    "clue": {
     "text": "Thread of the story",
     "enumeration": "4"
+   },
+   "solution": "YARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thread",
+      "at": 0,
+      "meaning": "spun fibre used for knitting or weaving"
+     },
+     {
+      "text": "story",
+      "at": 14,
+      "meaning": "a long, rambling tale, of the kind a sailor might spin"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is following the main line of a plot.",
+     "walkthrough": "'Thread of the story' is a familiar phrase for a plot line; split it and each noun defines the same word.",
+     "definitionFit": "It is spun fibre for knitting, and also a tale that someone spins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Thread"
+    }
    }
   },
   {
@@ -348,6 +1092,40 @@
    "clue": {
     "text": "Frame of southernwood",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 9,
+       "gives": "S"
+      },
+      {
+       "words": "wood",
+       "at": 17,
+       "gives": "ASH",
+       "note": "ash is a hard, pale timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frame has been made from an aromatic garden shrub.",
+     "walkthrough": "Southernwood is a real shrub, a kind of wormwood, so it looks like one word; the clue wants it cut in two.",
+     "definitionFit": "It is the frame holding the glass in a window that slides up and down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "southernwood"
+    }
    }
   },
   {
@@ -362,7 +1140,49 @@
     "text": "Number in water off Cowes keeping heads above water",
     "enumeration": "7"
    },
-   "solution": "SOLVENT"
+   "solution": "SOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keeping heads above water",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water off Cowes",
+       "at": 10,
+       "gives": "SOLENT",
+       "note": "the Solent is the strait between the Isle of Wight, where Cowes stands, and mainland England"
+      },
+      {
+       "words": "Number",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several swimmers near a seaside town are managing not to drown.",
+     "walkthrough": "Cowes is a yachting port on the Isle of Wight, off southern England. The swimming in the definition is only a figure of speech, about money.",
+     "definitionFit": "To keep your head above water is to manage to pay your debts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +1196,35 @@
     "text": "Of course, he is a driver's assistant",
     "enumeration": "6"
    },
-   "solution": "CADDIE"
+   "solution": "CADDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course, he is a driver's assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of course, he is a driver's assistant",
+       "at": 0,
+       "note": "the course is a golf course, and a driver is a golfer or the club used from the tee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, the man helps somebody who drives a vehicle.",
+     "walkthrough": "'Of course' reads as 'naturally', and 'driver' as someone at a wheel; both belong to golf.",
+     "definitionFit": "This person carries the clubs for a golfer going round the course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,7 +1238,40 @@
     "text": "Alcohol that makes ostler drunk",
     "enumeration": "6"
    },
-   "solution": "STEROL"
+   "solution": "STEROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alcohol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "drunk",
+       "at": 26,
+       "note": "drunk suggests staggering about, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ostler",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strong liquor leaves a stableman the worse for wear.",
+     "walkthrough": "An ostler looked after horses at an inn. The alcohol is a chemist's one, not something to drink.",
+     "definitionFit": "Chemically it is one of a group of solid alcohols, cholesterol being the best known."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alcohol"
+    }
+   }
   },
   {
    "number": 24,
@@ -403,6 +1284,60 @@
    "clue": {
     "text": "Modern fashion has house backing onto square",
     "enumeration": "5"
+   },
+   "solution": "TIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Modern fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "onto",
+       "at": 33,
+       "note": "onto means one part is attached to another that is already in place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "square",
+       "at": 38,
+       "gives": "T",
+       "note": "a T-square is a draughtsman's instrument, so T can stand for it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 25,
+         "note": "backing means going backwards, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "house",
+         "at": 19,
+         "gives": "SEMI",
+         "note": "a semi is a semi-detached house, one joined to a neighbour on one side"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Current taste favours a home whose rear faces a town square.",
+     "walkthrough": "'Backing onto' sounds like an estate agent's phrase, but its two words do separate jobs. A 'semi' is British shorthand for a semi-detached house.",
+     "definitionFit": "To move with modern fashion is to keep up with the present age and its ways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -417,7 +1352,40 @@
     "text": "Unwilling to make cattle run",
     "enumeration": "9"
    },
-   "solution": "RELUCTANT"
+   "solution": "RELUCTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unwilling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 13,
+       "note": "make can mean construct, so the letters given are material for building something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cattle run",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is not prepared to start a stampede.",
+     "walkthrough": "'Unwilling to make' reads as one phrase, but the definition stops after its first word.",
+     "definitionFit": "Someone who hesitates and would rather not do a thing is disinclined to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1399,41 @@
     "text": "Many adore a piece of garlic .",
     "enumeration": "5"
    },
-   "solution": "CLOVE"
+   "solution": "CLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a piece of garlic",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "adore",
+       "at": 5,
+       "gives": "LOVE",
+       "note": "to love is to adore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people are very fond of a bit of garlic.",
+     "walkthrough": "'Many' is a frequent crossword cue for one of the larger Roman numerals.",
+     "definitionFit": "A bulb of garlic divides into small segments, each called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,7 +1447,35 @@
     "text": "Artisans know these skinny types",
     "enumeration": "6"
    },
-   "solution": "ONIONS"
+   "solution": "ONIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artisans know these skinny types",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artisans know these skinny types",
+       "at": 0,
+       "note": "skinny is taken as having many skins, and to know these vegetables is an idiom for being good at your job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Craftsmen are acquainted with some very thin people.",
+     "walkthrough": "In British idiom, someone who 'knows their' these is an expert at their trade. 'Skinny' means layered with skins, not thin.",
+     "definitionFit": "They are vegetables with layers of papery skin, and skilled workers proverbially know them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skinny"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1489,30 @@
     "text": "Judge of a fipple-flute",
     "enumeration": "8"
    },
-   "solution": "RECORDER"
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0,
+      "meaning": "a barrister or solicitor who sits part-time in charge of an English criminal court"
+     },
+     {
+      "text": "a fipple-flute",
+      "at": 9,
+      "meaning": "a woodwind instrument blown through a plugged mouthpiece, the plug being the fipple"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is assessing the quality of a woodwind instrument.",
+     "walkthrough": "'Judge' looks like a critic at a music contest, but it is the legal office.",
+     "definitionFit": "In England it is a part-time judicial post, and it is also the simple woodwind many children learn at school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Judge"
+    }
+   }
   },
   {
    "number": 29,
@@ -472,6 +1525,48 @@
    "clue": {
     "text": "Football with different ending is rough and tough",
     "enumeration": "6"
+   },
+   "solution": "RUGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rough and tough",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "with different ending",
+       "at": 9,
+       "note": "a different ending means the last letter is exchanged for another one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Football",
+       "at": 0,
+       "gives": "RUGGER",
+       "note": "rugger is a British informal name for rugby football"
+      },
+      {
+       "gives": "R"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match that finishes in an unusual way is a violent affair.",
+     "walkthrough": "'Football' suggests soccer, but the game meant is rugby. The clue does not say what the new last letter is; the definition settles it.",
+     "definitionFit": "It describes a sturdy, craggy person or landscape, strong and uneven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ending"
+    }
    }
   },
   {
@@ -486,7 +1581,50 @@
     "text": "Dressed English leather. is so heavenly!",
     "enumeration": "8"
    },
-   "solution": "ETHEREAL"
+   "solution": "ETHEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so heavenly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 8,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Dressed",
+         "at": 0,
+         "note": "to dress something is to prepare or arrange it, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leather",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody swoons over a finely finished British hide.",
+     "walkthrough": "Dressed leather is hide that has been treated and finished, so the signal hides well in the picture.",
+     "definitionFit": "Something celestial or delicately unearthly belongs to the skies above."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dressed"
+    }
+   }
   }
  ]
 }

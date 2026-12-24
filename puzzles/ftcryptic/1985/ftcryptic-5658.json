@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 4-across",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "BIGAMY",
    "2-down": "GOLDSMITH",
@@ -43,8 +43,33 @@
    "29-across": "VACANCY",
    "30-across": "TUTELAGE",
    "31-across": "ORWELL"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "DASH",
+    "sure": 90,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "LEAVE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BLUEMURDER",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "CHAR",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,10 +80,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Large girl with two bus-bands?",
+    "text": "Large girl with two husbands?",
     "enumeration": "6"
    },
-   "solution": "BIGAMY"
+   "solution": "BIGAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with two husbands?",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Large",
+       "at": 0,
+       "gives": "BIG",
+       "note": "large means big"
+      },
+      {
+       "words": "girl",
+       "at": 6,
+       "gives": "AMY",
+       "note": "Amy is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sizeable young woman turns up with a pair of spouses.",
+     "walkthrough": "The clue runs on as a description of the girl, but her part is over once she has given her name; the rest is about the marriages.",
+     "definitionFit": "Being married to two spouses at once is the crime in question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Large"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,6 +137,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BACKDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yield to ultimatum",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dorsal",
+       "at": 0,
+       "gives": "BACK",
+       "note": "dorsal means of the back, as with a fish's dorsal fin"
+      },
+      {
+       "words": "feathers",
+       "at": 7,
+       "gives": "DOWN",
+       "note": "down is the soft, fine plumage of a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird's plumage gives way under a final threat.",
+     "definitionFit": "To yield when threatened is to withdraw from a position one had been holding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yield"
+    }
    }
   },
   {
@@ -91,7 +185,47 @@
     "text": "Writer or craftsman or slight little modification?",
     "enumeration": "9"
    },
-   "solution": "GOLDSMITH"
+   "solution": "GOLDSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer or craftsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 20,
+       "pick": 2,
+       "note": "or can mean alternatively, so the letters are offered in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slight",
+       "at": 23
+      },
+      {
+       "words": "little modification",
+       "at": 30,
+       "gives": "MOD",
+       "note": "'mod' is a short form of modification"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this an author, a skilled worker, or just a tiny adjustment?",
+     "walkthrough": "The first 'or' joins two meanings of the answer, the second is the signal. Its sense is helped by 'modification', which is itself needed for letters.",
+     "definitionFit": "Oliver wrote 'She Stoops to Conquer', and the craftsman makes jewellery from precious metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slight"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,6 +238,43 @@
    "clue": {
     "text": "Dual carriageway with tiny frozen hand?",
     "enumeration": "4"
+   },
+   "solution": "MIMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with tiny frozen hand?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Dual",
+       "at": 0,
+       "note": "dual means double, so the piece is used two times"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carriageway",
+       "at": 5,
+       "gives": "MI",
+       "note": "the M1 is the motorway from London to Leeds, its figure 1 written as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chilly little hand is seen on a main road.",
+     "walkthrough": "A dual carriageway is the British name for a divided highway, but here 'dual' is a separate instruction. The cold hand belongs to an opera heroine.",
+     "definitionFit": "She is the seamstress in Puccini's 'La bohème', to whom Rodolfo sings 'Your tiny hand is frozen'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dual"
+    }
    }
   },
   {
@@ -118,7 +289,40 @@
     "text": "Did it on a bend, which is extra",
     "enumeration": "8"
    },
-   "solution": "ADDITION"
+   "solution": "ADDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which is extra",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bend",
+       "at": 12,
+       "note": "to bend something is to twist it out of its original shape, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Did it on a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone managed a risky manoeuvre while driving round a corner.",
+     "walkthrough": "'On a bend' looks like one phrase about the road, but it splits: only 'bend' is the instruction.",
+     "definitionFit": "Something extra is a thing joined on to what was there already."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,10 +333,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "A month in a river to re duce tension",
+    "text": "A month in a river to reduce tension",
     "enumeration": "8"
    },
-   "solution": "DEMARCHE"
+   "solution": "DEMARCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to reduce tension",
+      "at": 19,
+      "note": "a loose definition: it gives the purpose of a diplomatic step and not the step itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "DEE",
+       "note": "the Dee is a river in Scotland, and another of the name runs through Wales"
+      },
+      {
+       "words": "month",
+       "at": 2,
+       "gives": "MARCH",
+       "note": "March is the third month of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone soaks in flowing water for weeks to relax.",
+     "walkthrough": "The definition tells you what such a step is for, not what it is, so expect a noun from the language of diplomacy.",
+     "definitionFit": "It is a diplomatic step or initiative, of the kind governments take to calm a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tension"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +393,31 @@
     "text": "Coward's present is significant",
     "enumeration": "10"
    },
-   "solution": "INDICATIVE"
+   "solution": "INDICATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coward's present",
+      "at": 0,
+      "meaning": "Noël Coward, the English playwright, called his first volume of memoirs 'Present ...', the name of a grammatical tense"
+     },
+     {
+      "text": "significant",
+      "at": 20,
+      "meaning": "serving as a sign of something"
+     }
+    ],
+    "explanation": {
+     "surface": "A gift from a timid person means a great deal.",
+     "walkthrough": "The coward is Noël Coward, the English playwright, whose 1937 autobiography has a tense of the verb as its title. 'Present' is that tense, not a gift.",
+     "definitionFit": "The word follows 'Present' in the title of Noël Coward's autobiography, and it also means serving as a sign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coward's"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +431,47 @@
     "text": "State where I had a small results house",
     "enumeration": "5"
    },
-   "solution": "IDAHO"
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "results",
+       "at": 26,
+       "note": "one thing results in another, so the next piece comes after this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I had a small",
+       "at": 12,
+       "gives": "IDA",
+       "note": "'I had' made small is the contraction I'd, and 'a' follows it"
+      },
+      {
+       "words": "house",
+       "at": 34,
+       "gives": "HO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls the modest home they once owned in America.",
+     "walkthrough": "'Small' looks as if it describes the house, but it can shorten 'I had' to its contracted form.",
+     "definitionFit": "It is one of the United States, in the north-west, with Boise as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +485,42 @@
     "text": "Mind us changing out of all our clothes?",
     "enumeration": "6"
    },
-   "solution": "NUDISM"
+   "solution": "NUDISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of all our clothes?",
+      "at": 17,
+      "note": "a loose definition: it describes the people who follow the practice, while the answer names the practice"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 8,
+       "note": "changing means becoming different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mind us",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People on a beach ask whether anyone objects to them undressing.",
+     "walkthrough": "'Changing' suggests swapping clothes, and 'Mind us' sounds like a polite question, but the two together are the wordplay.",
+     "definitionFit": "Going without any clothes is the practice of naturists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "changing"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,6 +533,48 @@
    "clue": {
     "text": "Note on \"L'amour \"that fits very well",
     "enumeration": "5"
+   },
+   "solution": "GLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that fits very well",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down answer, one piece placed on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      },
+      {
+       "words": "L'amour",
+       "at": 9,
+       "gives": "LOVE",
+       "note": "l'amour is French for love"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jotting about French romance happens to suit the case.",
+     "walkthrough": "The definition leans on the simile for a perfect fit, in which something fits 'like a' this.",
+     "definitionFit": "A garment for the hand is the proverbial example of a perfect fit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -201,7 +589,53 @@
     "text": "Cathartic medicine: beast of burden gets a look in",
     "enumeration": "7"
    },
-   "solution": "CALOMEL"
+   "solution": "CALOMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cathartic medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 36,
+       "note": "getting something here means taking it inside, so one piece receives another"
+      },
+      {
+       "text": "in",
+       "at": 48,
+       "note": "in shows that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beast of burden",
+       "at": 20,
+       "gives": "CAMEL",
+       "note": "a camel is used to carry loads across deserts"
+      },
+      {
+       "words": "a look",
+       "at": 41,
+       "gives": "LO",
+       "note": "'lo' is an old call meaning look or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pack animal is allowed a brief glimpse of the laxatives.",
+     "walkthrough": "'Gets a look in' is an idiom for being given a chance; here it is taken literally. The medicine is mercurous chloride, once widely used as a purgative.",
+     "definitionFit": "This mercury compound was formerly prescribed as a purgative, which is what cathartic means in medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 11,
@@ -215,7 +649,57 @@
     "text": "Region for lad distorted in mentality",
     "enumeration": "7"
    },
-   "solution": "MIDLAND"
+   "solution": "MIDLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mentality",
+       "at": 28,
+       "gives": "MIND",
+       "note": "a person's mentality is their mind"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distorted",
+         "at": 15,
+         "note": "something distorted is twisted out of shape, so its letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An area is set aside for a youth with a warped outlook.",
+     "definitionFit": "It describes the central part of a country, such as the English counties around Birmingham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distorted"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +712,31 @@
    "clue": {
     "text": "Sort of board between barrels?",
     "enumeration": "4"
+   },
+   "solution": "DASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of board",
+      "at": 0,
+      "meaning": "the word goes in front of 'board' to name the instrument panel of a car"
+     },
+     {
+      "text": "between barrels?",
+      "at": 14,
+      "meaning": "a double-barrelled surname has a short line joining its two halves"
+     }
+    ],
+    "explanation": {
+     "surface": "A plank seems to be wedged among some casks.",
+     "walkthrough": "The barrels are not casks but the two halves of a surname such as Smith-Jones, which the British call double-barrelled.",
+     "definitionFit": "Put before 'board' it makes a car's instrument panel; as a punctuation mark it is the line in a double-barrelled name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barrels"
+    }
    }
   },
   {
@@ -242,7 +751,59 @@
     "text": "Grasping article, not all of a piece, about the Channel Islands",
     "enumeration": "10"
    },
-   "solution": "AVARICIOUS"
+   "solution": "AVARICIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grasping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "A",
+       "note": "'a' is the indefinite article in grammar"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 38,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not all of a piece",
+         "at": 18,
+         "gives": "VARIOUS",
+         "note": "things that are not all of a piece are of different kinds, so various"
+        },
+        {
+         "words": "the Channel Islands",
+         "at": 44,
+         "gives": "CI",
+         "note": "CI is the abbreviation for the Channel Islands, off the coast of France"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disjointed newspaper report about Jersey and Guernsey shows greed.",
+     "walkthrough": "'Grasping article' sounds like a greedy piece of journalism, but the article is only a word of grammar.",
+     "definitionFit": "A grasping person is greedy for money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +817,60 @@
     "text": "Extraordinary fellows appearing in an antiseptic",
     "enumeration": "10"
    },
-   "solution": "PHENOMENAL"
+   "solution": "PHENOMENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extraordinary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 22,
+       "note": "appearing in means turning up inside, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "antiseptic",
+       "at": 38,
+       "gives": "PHENOL",
+       "note": "phenol, or carbolic acid, was an early surgical antiseptic"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fellows",
+         "at": 14,
+         "gives": "MEN",
+         "note": "fellows are men"
+        },
+        {
+         "words": "an",
+         "at": 35,
+         "gives": "A",
+         "note": "'an' is the same indefinite article as 'a', used here in its shorter form"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some remarkable chaps turn up in a bottle of disinfectant.",
+     "walkthrough": "The article is loosely handled: the clue has to say 'an' before a vowel, but only its usual form 'a' is wanted, and it goes in with the fellows.",
+     "definitionFit": "Both words describe something so remarkable that it is hard to believe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fellows"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +884,40 @@
     "text": "Burdensomeness of the wig?",
     "enumeration": "6"
    },
-   "solution": "WEIGHT"
+   "solution": "WEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burdensomeness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 15,
+       "note": "of can mean made from, as in a house of cards, so the letters that follow are the material to be rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wig",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge might complain of how heavy the hairpiece feels.",
+     "walkthrough": "The only signal is the small word 'of', in the sense 'made out of', which is easy to pass over.",
+     "definitionFit": "Something burdensome is heavy to carry, so this is its heaviness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +931,45 @@
     "text": "Almost paleface poet",
     "enumeration": "7"
    },
-   "solution": "WHITMAN"
+   "solution": "WHITMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poet",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite complete, so the word is one letter short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paleface",
+       "at": 7,
+       "gives": "WHITEMAN",
+       "note": "'paleface' is the term given to a white man in old Westerns"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse could nearly pass for a cowboy in a Western.",
+     "walkthrough": "'Almost' usually trims the last letter, but here the missing letter comes from the middle.",
+     "definitionFit": "Walt, the nineteenth-century American who wrote 'Leaves of Grass', is a famous example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +980,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cry at terminus or in S above ?",
+    "text": "Cry at terminus or in 8 above ?",
     "enumeration": "3,6",
     "separators": [
      {
@@ -304,7 +989,31 @@
      }
     ]
    },
-   "solution": "ALLCHANGE"
+   "solution": "ALLCHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry at terminus",
+      "at": 0,
+      "meaning": "what British railway staff call out when a train goes no further and passengers must get off"
+     },
+     {
+      "text": "in 8 above",
+      "at": 19,
+      "meaning": "a pointer to the answer at 8 down, a practice in which everybody undresses"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone weeps at the end of the line, or higher up the page.",
+     "walkthrough": "The cry is a shout, not weeping. British passengers hear it when a train ends its journey; the number sends you to another clue, where everyone is getting undressed.",
+     "definitionFit": "Railway staff shout it when a train terminates, and it fits a place where everybody takes their clothes off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cry"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +1027,34 @@
     "text": "Trifling, possibly, with affections?",
     "enumeration": "8"
    },
-   "solution": "FLIRTING"
+   "solution": "FLIRTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifling, possibly, with affections?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trifling, possibly, with affections?",
+       "at": 0,
+       "note": "to trifle with someone's affections is to show romantic interest without meaning it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is perhaps being careless with another person's feelings.",
+     "walkthrough": "'Trifling' could be an adjective meaning unimportant; here it is a verb, treating romance as a game.",
+     "definitionFit": "It is behaving amorously towards someone with no serious intention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trifling"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1068,58 @@
     "text": "Light in Greek letter left as a give-away",
     "enumeration": "8"
    },
-   "solution": "BETRAYAL"
+   "solution": "BETRAYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give-away",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in shows that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greek letter",
+         "at": 9,
+         "gives": "BETA",
+         "note": "beta is the second letter of the Greek alphabet"
+        },
+        {
+         "words": "Light",
+         "at": 0,
+         "gives": "RAY",
+         "note": "a ray is a beam of light"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 22,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lamp is hidden in correspondence from Athens, handed out free.",
+     "walkthrough": "A 'give-away' sounds like a free gift, but here it is the act of giving someone away to an enemy.",
+     "definitionFit": "To give someone away to their enemies is an act of treachery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "give-away"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1133,40 @@
     "text": "Pebbles on the beach (English variety)",
     "enumeration": "7"
    },
-   "solution": "SHINGLE"
+   "solution": "SHINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pebbles on the beach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 30,
+       "note": "a variety is a different form of something, so the letters are put into another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide notes which kind of stones cover the shore in this country.",
+     "walkthrough": "The bracket reads like a label saying which country's pebbles are meant, but it is the whole wordplay.",
+     "definitionFit": "Small rounded stones covering a seashore, as at Brighton, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1180,47 @@
     "text": "Outside a book, woman will develop",
     "enumeration": "6"
    },
-   "solution": "EVOLVE"
+   "solution": "EVOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "develop",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Outside",
+       "at": 0,
+       "note": "outside means one piece is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 16,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      },
+      {
+       "words": "a book",
+       "at": 8,
+       "gives": "VOL",
+       "note": "vol. is the abbreviation for volume, a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady will grow as a person once she stops reading.",
+     "definitionFit": "To develop gradually over time, as species do, is what this verb means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Outside"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1234,42 @@
     "text": "First two letters posted missing?",
     "enumeration": "6"
    },
-   "solution": "ABSENT"
+   "solution": "ABSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "missing?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First two letters",
+       "at": 0,
+       "gives": "AB",
+       "note": "A and B are the first two letters of the alphabet"
+      },
+      {
+       "words": "posted",
+       "at": 18,
+       "gives": "SENT",
+       "note": "in Britain, to post a letter is to mail it, so it has been sent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest pair of envelopes put in the mail never arrived.",
+     "walkthrough": "The letters belong to the alphabet, not the postbag, though 'posted' does its best to suggest otherwise.",
+     "definitionFit": "Someone missing is not present where they are expected to be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,6 +1282,30 @@
    "clue": {
     "text": "Permission to go could be French",
     "enumeration": "5"
+   },
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permission to go",
+      "at": 0,
+      "meaning": "authorised time off, as a soldier is given"
+     },
+     {
+      "text": "could be French",
+      "at": 17,
+      "meaning": "'French' goes in front of the word in a phrase for going away without asking"
+     }
+    ],
+    "explanation": {
+     "surface": "The authorisation to depart may be written in a foreign language.",
+     "walkthrough": "To take the French kind is an English idiom for being absent without permission, the opposite of the first meaning.",
+     "definitionFit": "It is authorised absence, and the French sort is a phrase for slipping off without asking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -406,6 +1325,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLUEMURDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry for aristocrat's blood?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cry for aristocrat's blood?",
+       "at": 0,
+       "note": "aristocrats are said to have blood of a certain colour, and to want someone's blood is to want them killed; the whole is also a phrase for a very loud scream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A revolutionary mob demands that a nobleman be put to death.",
+     "walkthrough": "To scream or cry this phrase is to make a great noise of alarm or protest. The clue takes its two words literally, as the killing of a nobleman.",
+     "definitionFit": "People who yell in alarm are said to scream this, and its words suggest a blue-blooded victim being killed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cry"
+    }
    }
   },
   {
@@ -420,7 +1368,41 @@
     "text": "A French seizure is Improper",
     "enumeration": "5"
    },
-   "solution": "UNFIT"
+   "solution": "UNFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improper",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A French",
+       "at": 0,
+       "gives": "UN",
+       "note": "the French word for 'a' is un"
+      },
+      {
+       "words": "seizure",
+       "at": 9,
+       "gives": "FIT",
+       "note": "a seizure is a fit, a sudden attack of illness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paris is accused of wrongly confiscating something.",
+     "walkthrough": "'A French' is a request for the French word meaning 'a', and the seizure is medical, not a confiscation.",
+     "definitionFit": "Both can mean not suitable for a purpose or occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seizure"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,6 +1415,35 @@
    "clue": {
     "text": "Fish to clean for tea",
     "enumeration": "4"
+   },
+   "solution": "CHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a freshwater relative of the trout and salmon"
+     },
+     {
+      "text": "to clean",
+      "at": 5,
+      "meaning": "to do housework for pay, as a British daily woman does"
+     },
+     {
+      "text": "tea",
+      "at": 18,
+      "meaning": "British slang for the drink, from the Chinese word for it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has to gut the catch before the evening meal.",
+     "walkthrough": "It reads as one kitchen chore, but there are three separate meanings: a swimmer, a verb for housework and a British slang word for the drink.",
+     "definitionFit": "It is a trout-like swimmer, a verb for doing paid housework, and slang for a cuppa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clean"
+    }
    }
   },
   {
@@ -444,8 +1455,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "Mark of Wilde's'beheading",
+    "text": "Mark of Wilde's beheading",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheading",
+       "at": 16,
+       "note": "beheading means cutting off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wilde's",
+       "at": 8,
+       "gives": "OSCAR",
+       "note": "Oscar is the first name of the Irish playwright Wilde"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An executioner leaves a trace of the playwright's gruesome end.",
+     "walkthrough": "It is only the writer's first name that loses its head.",
+     "definitionFit": "A healed wound leaves a lasting mark on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "beheading"
+    }
    }
   },
   {
@@ -460,7 +1511,43 @@
     "text": "Turkish title of three letters, we hear",
     "enumeration": "7"
    },
-   "solution": "EFFENDI"
+   "solution": "EFFENDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turkish title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EFFENDI",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 32,
+       "note": "we hear means the piece is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three letters",
+       "at": 17,
+       "gives": "FND",
+       "note": "the letters F, N and D, each called by its name in the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a dignitary in Istanbul has a very short title.",
+     "walkthrough": "The three letters are characters of the alphabet, not the length of the title; say their names one after another.",
+     "definitionFit": "It was a form of respectful address for officials and educated men in the Ottoman Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1561,30 @@
     "text": "Absence of mind means job will be available",
     "enumeration": "7"
    },
-   "solution": "VACANCY"
+   "solution": "VACANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absence of mind",
+      "at": 0,
+      "meaning": "a blank, empty-headed state, as in a vacant stare"
+     },
+     {
+      "text": "job will be available",
+      "at": 22,
+      "meaning": "a post that nobody holds, so an employer is looking for someone"
+     }
+    ],
+    "explanation": {
+     "surface": "Forgetfulness at work gets somebody sacked, leaving an opening.",
+     "walkthrough": "The second half is a sentence where the answer is a noun: it describes the situation the word names.",
+     "definitionFit": "It means empty-headedness, and also an unfilled post that someone can apply for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Absence"
+    }
+   }
   },
   {
    "number": 30,
@@ -488,7 +1598,51 @@
     "text": "Guardian's role, to show disapproval of false eagle",
     "enumeration": "8"
    },
-   "solution": "TUTELAGE"
+   "solution": "TUTELAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guardian's role",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to show disapproval of",
+       "at": 17,
+       "gives": "TUT",
+       "note": "to tut is to click the tongue in disapproval"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "false",
+         "at": 40,
+         "note": "false means not true to the original, so the letters are put in a wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eagle",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A watchman's duty is to frown on an imitation bird of prey.",
+     "definitionFit": "A guardian has charge and protection of a ward, which this word names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "false"
+    }
+   }
   },
   {
    "number": 31,
@@ -502,7 +1656,41 @@
     "text": "Writer or river or spring",
     "enumeration": "6"
    },
-   "solution": "ORWELL"
+   "solution": "ORWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer or river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 16,
+       "gives": "OR",
+       "note": "this 'or' is used for its own two letters"
+      },
+      {
+       "words": "spring",
+       "at": 19,
+       "gives": "WELL",
+       "note": "a spring of water is a well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list offers an author, a stream and a season.",
+     "walkthrough": "The first 'or' separates two meanings of the answer, while the second is part of it. The river runs through Suffolk in eastern England, and the author took his pen name from it.",
+     "definitionFit": "George is the author of 'Nineteen Eighty-Four', and the river flows past Ipswich in Suffolk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
+   }
   }
  ]
 }
