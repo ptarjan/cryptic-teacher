@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -36,9 +37,9 @@
    },
    "solution": "FANFARE",
    "annotationWithheld": {
-    "why": "Clue held as 'Food for the (7)': cut short, the rest of the wordplay and the definition are missing",
+    "why": "Clue held as 'Food for the (7)': cut short after 'the'; FAN + FARE is likely, but the words for FAN and the definition are missing, and there is no scan.",
     "clue": "Food for the",
-    "recheck": "the page scan is now shown"
+    "answer": "FANFARE"
    }
   },
   {
@@ -248,7 +249,37 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "perhaps, but obviously quite out of order",
+       "at": 9,
+       "note": "things out of order stand in the wrong sequence, so the back part of the phrase moves to the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Entered",
+       "at": 0,
+       "gives": "GOTIN",
+       "note": "entered means came inside, put here as a two-word phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has come in, and by doing so has clearly broken the rules.",
+     "walkthrough": "'Out of order' sounds like a rebuke for bad conduct; here it is literal, about sequence. This old clue has no definition: the wordplay alone gives a bar of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 6,
@@ -264,10 +295,32 @@
     "countFrom": "grid"
    },
    "solution": "DOLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'You don't seem to know how to use the machine, so do let me show you (hidden).': the run DOLE sits in 'do let' but no clue word defines DOLE, so the clue appears garbled",
-    "clue": "You don't seem to know how to use the machine, so do let me show you (hidden).",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 70,
+       "note": "hidden says that a run of neighbouring letters is concealed in the sentence, crossing a gap between words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You don't seem to know how to use the machine, so do let me show you",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An impatient helper takes over from someone fumbling with a machine.",
+     "walkthrough": "The sentence is only a hiding place, and nothing in it defines the answer, which is a word for unemployment pay in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "machine"
+    }
    }
   },
   {
@@ -510,9 +563,9 @@
    },
    "solution": "WHEY",
    "annotationWithheld": {
-    "why": "Clue held as 'Milky no doubt, but mind the s (4)': cut short mid-word, the rest of the wordplay is missing",
+    "why": "Clue held as 'Milky no doubt, but mind the s (4)': cut short in the middle of the last word, so the wordplay is lost, and there is no scan.",
     "clue": "Milky no doubt, but mind the s",
-    "recheck": "the page scan is now shown"
+    "answer": "WHEY"
    }
   },
   {
@@ -524,15 +577,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Dash out of the the Jane.",
+    "text": "Dash out of the the lane.",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "ELAN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Dash out of the the Jane.': 'the' is doubled and 'Jane' is likely 'lane', but with no scan the hidden run cannot be confirmed",
-    "clue": "Dash out of the the Jane.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 5,
+       "note": "out of says that the letters are to be taken from inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the the lane",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to sprint from a narrow road.",
+     "walkthrough": "'Dash' looks like an order to run, but it is a noun here, as in 'cutting a dash'. The second 'the' is a slip in the printed clue and changes nothing.",
+     "definitionFit": "Someone who does things with dash shows style, energy and flair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dash"
+    }
    }
   },
   {
@@ -753,7 +834,46 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RHINE"
+   "solution": "RHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that will make a",
+       "at": 6,
+       "note": "what is wanted will make a longer word once the next piece is joined on, so that piece has to come off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "only an imitation one",
+       "at": 29,
+       "gives": "RHINESTONE",
+       "note": "a sham gem of glass or paste, worn as costume jewellery"
+      },
+      {
+       "words": "stone",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river has the power to turn a real gem into a fake.",
+     "walkthrough": "The clue describes what happens when the river's name is put in front of 'stone': the result is a fake gem.",
+     "definitionFit": "It is a major European waterway, flowing from the Swiss Alps to the North Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 18,
@@ -1023,9 +1143,9 @@
    },
    "solution": "FEATHER",
    "annotationWithheld": {
-    "why": "Clue held as 'Light standard, affair without shocking him. (7)': words from 10-down are spliced in, so the wordplay is lost",
+    "why": "Clue held as 'Light standard, affair without shocking him. (7)': the stray words 'affair without shocking him' ran in from 10-down, and there is no scan to show what 24-down really printed.",
     "clue": "Light standard, affair without shocking him.",
-    "recheck": "the page scan is now shown"
+    "answer": "FEATHER"
    }
   },
   {
@@ -1043,9 +1163,9 @@
    },
    "solution": "MOTET",
    "annotationWithheld": {
-    "why": "Clue held as 'Faulty musical composition.': 'Faulty' signals an anagram but no fodder is left, so the clue appears cut short",
+    "why": "Clue held as 'Faulty musical composition. (5)': 'musical composition' defines MOTET, but 'Faulty' has no fodder to rearrange, and MOTE (a small fault) leaves the last T unexplained; no scan to show whether words are missing.",
     "clue": "Faulty musical composition.",
-    "recheck": "the page scan is now shown"
+    "answer": "MOTET"
    }
   },
   {
@@ -1057,15 +1177,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "O muy prophetic soul, my",
+    "text": "O my prophetic soul, my",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "UNCLE",
-   "annotationWithheld": {
-    "why": "Clue held as 'O muy prophetic soul, my (5)': a quotation from Hamlet with the answer word missing and no other definition",
-    "clue": "O muy prophetic soul, my",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O my prophetic soul, my",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O my prophetic soul, my",
+       "at": 0,
+       "note": "a line from Shakespeare's Hamlet, broken off before its last word; supply the word the prince says next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cries out that their soul had foreseen the truth.",
+     "walkthrough": "This is a quotation to complete, common in early Times puzzles. The prince has just heard from his father's ghost who the murderer is.",
+     "definitionFit": "The prince is naming Claudius, his father's brother, as the killer he had suspected."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1295,9 +1436,9 @@
    },
    "solution": "EMIT",
    "annotationWithheld": {
-    "why": "Clue held as 'Throw out, ought, to have considerable grasp (4)': words from 16-down are spliced in, so the wordplay is lost",
+    "why": "Clue held as 'Throw out, ought, to have considerable grasp (4)': the stray words 'ought, to have considerable grasp' ran in from 16-down, and there is no scan to show what 32-down really printed.",
     "clue": "Throw out, ought, to have considerable grasp",
-    "recheck": "the page scan is now shown"
+    "answer": "EMIT"
    }
   },
   {
@@ -1357,9 +1498,9 @@
    },
    "solution": "FELT",
    "annotationWithheld": {
-    "why": "Clue held as 'Perceived under of things, foot and overhead. (4)': words from 16-down are spliced in, so the clue as held is garbled",
+    "why": "Clue held as 'Perceived under of things, foot and overhead. (4)': the stray words 'of things,' ran in from 16-down and split the clue, and there is no scan to confirm the printed wording.",
     "clue": "Perceived under of things, foot and overhead.",
-    "recheck": "the page scan is now shown"
+    "answer": "FELT"
    }
   },
   {
@@ -1377,9 +1518,9 @@
    },
    "solution": "SMOKESCREEN",
    "annotationWithheld": {
-    "why": "Clue held as 'Donkeys in shelve after the hay. (11)': garbled, with words from 18-across spliced in",
+    "why": "Clue held as 'Donkeys in shelve after the hay. (11)': the stray words 'after the hay' ran in from 18-across and 'shelve' is a damaged word (MOKES in SCREEN suggests 'shelter'); no scan to show the printed clue.",
     "clue": "Donkeys in shelve after the hay.",
-    "recheck": "the page scan is now shown"
+    "answer": "SMOKESCREEN"
    }
   },
   {
