@@ -2384,7 +2384,25 @@ def vote(clue, others, keep_known=False, families=None, rates=None, clues=(), nu
         return clue, "no words"
     # A word parted from the next ("orig inallyby") may join its other
     # half once parted ("orig inally"): join_split again.
-    clue = split_joined(join_split(parted(clue, others), others), others)
+    clue = join_split(parted(clue, others), others)
+
+    def voted(text):
+        return _voted(text, others, keep_known, families, rates, clues, number, count, counted)
+    whole = voted(clue)
+    apart = split_joined(clue, others)
+    if apart != clue and whole[0] is not None:
+        # A split saves a word the vote would else lose: it overturns no
+        # refusal (the parted word may have been all that held a junk clue,
+        # and the print agree() re-lays reads it better), and stands only
+        # where the vote then holds two words in the one's place.
+        got = voted(apart)
+        if got[0] is not None and parts_held(clue, apart, got[0]):
+            return got
+    return whole
+
+
+def _voted(clue, others, keep_known, families, rates, clues, number, count, counted):
+    """vote() of `clue` as parted or left whole."""
     first = next(iter(tokens(clue)), "")
     others = [[number_glued(t, first, number) for t in theirs] for theirs in others]
     mine, spans = [], []  # spans: each token's (start, text) in the clue
@@ -3890,8 +3908,8 @@ def split_joined(clue, others):
                         and similar(w, x + y) > max(similar(w, x), similar(w, y))))]
             close += fits[:1]
             two.append(fits[:1] if exact else here)
-        if not close:
-            continue
+        if not close or not exact and any(min(len(x), len(y)) > 1 and is_word(x + y) for here in two for x, y in here):
+            continue  # two pieces that spell a word are that word broken over a line end ("con sideration")
         x, y = max(close, key=lambda t: (similar(w, t[0] + t[1]), close.count(t)))
         # A print breaks no word after one letter, so a one-letter word is a
         # word apart ("a part"): spelt so by the word's own letters, or two
@@ -3913,6 +3931,27 @@ def split_joined(clue, others):
     for k in reversed(cuts):
         clue = clue[:k] + " " + clue[k:]
     return clue
+
+
+def parts_held(clue, apart, text):
+    """Whether `text`, the vote of `apart` (`clue` with words parted by
+    split_joined), holds two known words, side by side, where each parted
+    word stood (a letter alone only "a" or "I")."""
+    def words(t):
+        return [w.lower() for w in marked(t) if w not in MARKS]
+    whole, parts, out = words(clue), words(apart), words(text)
+    pair = dict((i, j) for i, j in align(parts, out) if i is not None and j is not None)
+    i = 0
+    for w in whole:
+        if i < len(parts) and parts[i] == w:
+            i += 1
+            continue
+        j = pair.get(i)
+        if j is None or pair.get(i + 1) != j + 1 or not all(
+                v in ("a", "i") or len(v) > 1 and known(v) for v in out[j:j + 2]):
+            return False
+        i += 2
+    return True
 
 
 #: A word, the word before it, and a light's direction after them with no

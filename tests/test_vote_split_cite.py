@@ -22,6 +22,12 @@ assert voted("A fguretbat has nothing to show for it", "A figure tbst has nothin
 assert voted("what is inside may teachal! wrongly", "what is inside may teach all wrongly",
              "eh inside may teach all") == "what is inside may teach all wrongly"
 
+# A parted word stays parted only where the vote holds two known words there.
+assert ocr_clues.parts_held("a sgn may be", "a s gn may be", "a son may be") is False
+assert ocr_clues.parts_held("A fguretbat has it", "A fgure tbat has it", "A figure that has it") is True
+assert voted("As gay as a road-up sgn may be", "As gay as a road-up son may be",
+             "As gay as a road-up son may be") == "As gay as a road-up son may be"
+
 # A cited number two readings print is put back; one reading's, or a tie, is not.
 two = ["13 A number in 12 across (3)", "513 A number in 12 across (8)"]
 assert ocr_clues.cited_back("A number in across", two) == "A number in 12 across"
