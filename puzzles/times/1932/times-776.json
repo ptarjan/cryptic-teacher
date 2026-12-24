@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -363,10 +364,32 @@
     "countFrom": "grid"
    },
    "solution": "GENISTA",
-   "annotationWithheld": {
-    "why": "'Set a gin for the plant.': GENISTA is an anagram of 'Set a gin' and 'the plant' is the definition, but no word is left to signal the anagram ('Set' is fodder, 'for' only a link).",
-    "clue": "Set a gin for the plant.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plant",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Set a gin",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to lay a trap to catch the plant.",
+     "walkthrough": "A gin here is a snare, not a drink, but the phrase matters only for its letters. The plant is a shrub of the broom family.",
+     "definitionFit": "This is the botanical name of a group of yellow-flowered shrubs that includes dyer's greenweed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gin"
+    }
    }
   },
   {
@@ -1058,7 +1081,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FLAVOUR"
+   "solution": "FLAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a smack doesn't hurt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a smack doesn't hurt",
+       "at": 0,
+       "note": "a smack can be a slap, but it is also a taste, and that kind causes no pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slap is given so gently that it causes no pain.",
+     "walkthrough": "'Hurt' pushes you towards a slap; the painless smack is the one noticed by the tongue.",
+     "definitionFit": "A smack of something is a trace of its taste, which harms nobody."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smack"
+    }
+   }
   },
   {
    "number": 21,

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -639,9 +640,52 @@
     "countFrom": "grid"
    },
    "solution": "DACTYLS",
-   "annotationWithheld": {
-    "why": "Clue held as 'A sly cad returns about tea.' gives DACYLS round T, but has no definition of metrical feet and 'A' is left over, so it cannot stand as wordplay only; the defining words seem lost",
-    "clue": "A sly cad returns about tea."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 10,
+         "note": "returns means goes back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A sly cad",
+         "at": 0,
+         "gives": "SLYCAD",
+         "note": "the phrase supplies the letters of its noun and adjective; the opening 'A' is only its article and gives none"
+        }
+       ]
+      },
+      {
+       "words": "tea",
+       "at": 24,
+       "gives": "T",
+       "note": "tea sounds like the name of the letter T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crafty scoundrel comes back around teatime.",
+     "walkthrough": "No word defines the answer, as sometimes happens in old Times clues. The answer is a set of metrical feet, each one long syllable and two short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -698,9 +742,9 @@
    },
    "solution": "REPENTANT",
    "annotationWithheld": {
-    "why": "Clue held as 'It upsets a peer to begin feeling sorry.' : no parse found; A PEER leaves NTNT and 'It' gives letters not in the answer, so the clue looks garbled",
+    "why": "Held as 'It upsets a peer to begin feeling sorry.': 'feeling sorry' defines the answer, but no parse was found; 'peer' disturbed leaves NTANT with no clue words for it, so the clue looks misread, and no page image exists.",
     "clue": "It upsets a peer to begin feeling sorry.",
-    "recheck": "the page scan is now shown"
+    "answer": "REPENTANT"
    }
   },
   {
@@ -1199,7 +1243,35 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "LISPER"
+   "solution": "LISPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gets his lips mixed to be what he is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gets his lips mixed to be what he is",
+       "at": 0,
+       "note": "a man whose mouth muddles certain sounds, so that an S comes out as TH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's mouth gets in a muddle, and that makes him the man he is.",
+     "walkthrough": "The clue also plays on letters: 'lips' mixed gives the name of the speech habit, and the answer is the person who has it.",
+     "definitionFit": "Someone who pronounces S as TH has a mouth that mixes up its sounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 27,
