@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -109,9 +110,9 @@
    },
    "solution": "JORUMS",
    "annotationWithheld": {
-    "why": "Held as 'Joseph half full' and cut short: JO...S can come from 'Joseph' (Jos.), but the words giving RUM and any definition of a drinking bowl are missing, and no page image exists to supply them.",
+    "why": "Held as 'Joseph half full' and cut short: the words giving RUM and any definition of a drinking bowl are missing, and no page image exists to supply them.",
     "clue": "Joseph half full",
-    "recheck": "the page scan is now shown"
+    "answer": "JORUMS"
    }
   },
   {
@@ -404,7 +405,7 @@
    "annotationWithheld": {
     "why": "Held as 'Scene the pooted at Wimblecheapest seats in don.': words of 22 across ('expected at Wimbledon') are mixed into a clue about the cheapest seats, and no page image exists to separate them.",
     "clue": "Scene the pooted at Wimblecheapest seats in don.",
-    "recheck": "the page scan is now shown"
+    "answer": "THIRDS"
    }
   },
   {
@@ -421,9 +422,9 @@
    },
    "solution": "MANOFWAR",
    "annotationWithheld": {
-    "why": "Held as 'The wrong ship transit.': words are missing between 'ship' and 'transit', so the phrase that makes a warship the wrong one cannot be read, and no page image exists to supply it.",
+    "why": "Held as 'The wrong ship transit.': words are missing between 'ship' and 'transit', and no page image exists to supply them.",
     "clue": "The wrong ship transit.",
-    "recheck": "the page scan is now shown"
+    "answer": "MANOFWAR"
    }
   },
   {
@@ -495,9 +496,9 @@
    },
    "solution": "WORKINGTON",
    "annotationWithheld": {
-    "why": "Held as 'It does not' and cut short: whatever it does not do, and the description of the Cumbrian town, are missing, and no page image exists to supply them.",
+    "why": "Held as 'It does not' and cut short: whatever it does not do is missing, and no page image exists to supply it.",
     "clue": "It does not",
-    "recheck": "the page scan is now shown"
+    "answer": "WORKINGTON"
    }
   },
   {
@@ -512,7 +513,35 @@
     "text": "Practice at the bar is little more than just a calling.",
     "enumeration": "10"
    },
-   "solution": "ADVOCATION"
+   "solution": "ADVOCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practice at the bar is little more than just a calling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Practice at the bar is little more than just a calling",
+       "at": 0,
+       "note": "the bar is the one in a law court, where pleading is the practice; the word wanted is also only one letter longer than 'a calling' would be in other words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Working behind a bar is hardly a job, more a sense of mission.",
+     "walkthrough": "'Little more' is literal: a word for 'a calling', with its article, needs just one extra letter. No clue word names that letter.",
+     "definitionFit": "It is an old word for pleading, the work barristers do in court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 15,
@@ -581,7 +610,48 @@
     "text": "The money supply is in the bottom of a prison.",
     "enumeration": "8"
    },
-   "solution": "BASTILLE"
+   "solution": "BASTILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prison",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 17,
+       "note": "being in something means sitting within it, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bottom",
+       "at": 23,
+       "gives": "BASE",
+       "note": "the base of a thing is its bottom"
+      },
+      {
+       "words": "money supply",
+       "at": 4,
+       "gives": "TILL",
+       "note": "a till is the drawer where a shop keeps its cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash is stashed away in the depths of a jail.",
+     "walkthrough": "'Money supply' sounds like economics, but it is only the shop's cash drawer. The prison is the Paris one stormed in 1789.",
+     "definitionFit": "The Paris fortress stormed on 14 July 1789 was used as a state jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supply"
+    }
+   }
   },
   {
    "number": 18,
@@ -892,7 +962,30 @@
     "text": "Comparatively healthy engineer.",
     "enumeration": "6"
    },
-   "solution": "FITTER"
+   "solution": "FITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively healthy",
+      "at": 0,
+      "meaning": "'comparatively' asks for the comparative form of a word for being in good physical shape"
+     },
+     {
+      "text": "engineer",
+      "at": 22,
+      "meaning": "a mechanic who assembles or installs machinery"
+     }
+    ],
+    "explanation": {
+     "surface": "An engineer is in rather good health.",
+     "walkthrough": "'Comparatively' seems to mean 'fairly', but it is a grammatical instruction: take the comparative.",
+     "definitionFit": "In better shape than another person, and a tradesman who puts machinery together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comparatively"
+    }
+   }
   },
   {
    "number": 27,
@@ -906,7 +999,35 @@
     "text": "What a square deal cannot be.",
     "enumeration": "8"
    },
-   "solution": "ONESIDED"
+   "solution": "ONESIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a square deal cannot be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a square deal cannot be",
+       "at": 0,
+       "note": "a square deal is a fair one, so it cannot favour a single party; and a square figure has four edges, not a lone one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fair bargain has something it can never be.",
+     "walkthrough": "'Square' works twice: honest dealing, and the figure with four sides.",
+     "definitionFit": "A bargain that favours a single party is unfair, the opposite of a square deal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   }
  ]
 }
