@@ -37,6 +37,7 @@ import re
 import sys
 from pathlib import Path
 import provenance
+import known_grids
 import puzzle_paths
 
 TOOLS = Path(__file__).resolve().parent
@@ -45,8 +46,9 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 DIR = ROOT / "clues_only"
 DIRECTIONS = ("across", "down")
-# The derivation's search budget: the one acquire_book.py searches under.
-NODE_BUDGET = 8_000_000
+# The derivation's search budget. The answers of 68 refused book solves, searched to 60M nodes (12-24): 35 crossed in
+# one grid, 34 of those needing over 8M (acquire_book.py's budget for a list with no answers) and none over 26M.
+NODE_BUDGET = 40_000_000
 
 
 def path_for(pid, root=None):
@@ -207,6 +209,30 @@ def words_lost(record, clues, neighbours=()):
                if ocr_clues.is_word(w))
 
 
+def stray_light(record):
+    """(direction, index) of the one light that is no clue, or None: a page's footer or a caption read into
+    the list ("oi dee", "hotels"). It prints no count, no known grid has the list's lengths, and exactly one
+    has them without it. is_scrap judges the words alone and only a list's end, so it leaves these in, and
+    the solve then answers one clue fewer than the list holds (book-26049)."""
+    clues = record.get("clues") or {}
+    if "across" not in clues or "down" not in clues:
+        return None
+    dims = record["dimensions"]
+    lengths = {d: [light.get("length") for light in clues[d]] for d in DIRECTIONS}
+    if known_grids.matches(lengths["across"], lengths["down"], dims["cols"], dims["rows"]):
+        return None
+    found = []
+    for d in DIRECTIONS:
+        for i, light in enumerate(clues[d]):
+            clue = light.get("clue") or {}
+            if light.get("length") or clue.get("enumeration") or re.match(r"\s*see\b", clue.get("text") or "", re.I):
+                continue
+            rest = {**lengths, d: lengths[d][:i] + lengths[d][i + 1:]}
+            if len(known_grids.matches(rest["across"], rest["down"], dims["cols"], dims["rows"])) == 1:
+                found.append((d, i))
+    return found[0] if len(found) == 1 else None
+
+
 def digit_repair(record):
     """(direction, index, new length) when exactly one count's one-digit
     change makes the clue list a grid's (implausible_lengths), else None: the
@@ -308,6 +334,8 @@ def from_book(meta, across, down, generator, preamble=None):
     source.url), so the id and title are the ones the grid puzzle will carry.
     `preamble` is the setter's instructions the book prints above the clues."""
     clues, problems = lights_from_spec(across, down)
+    if stray := stray_light({"dimensions": {"cols": 15, "rows": 15}, "clues": clues}):
+        del clues[stray[0]][stray[1]]
     record = {key: meta[key] for key in ("id", "number", "series", "name", "setter",
                                          "date", "year") if meta.get(key)}
     record.update({**({"preamble": preamble} if preamble else {}),
@@ -355,7 +383,9 @@ def from_jigsaw(meta, clues, preamble, generator):
 def derive_grid(record, answers, max_nodes=NODE_BUDGET, max_black_run=None):
     """(grid rows, None) when exactly one grid holds these answers crossing,
     else (None, why). `answers` is {"across": [...], "down": [...]} in clue
-    order. No clue number goes in: the grid numbers the lights. `max_nodes`
+    order. No clue number goes in: the grid numbers the lights. The grids on file
+    that print these lengths are tried first (tools/known_grids.py): the one the
+    answers all cross in is the grid, with no search. `max_nodes`
     is the search's bound (tools/book_keys.py, whose answers are a book's own
     key, spends more than a model's guess is worth)."""
     spec, words = [], []
@@ -368,6 +398,11 @@ def derive_grid(record, answers, max_nodes=NODE_BUDGET, max_black_run=None):
             spec.append((None, direction, light.get("length") or len(word)))
             words.append(word)
     dims = record["dimensions"]
+    known = known_grids.matches([n for _, d, n in spec if d == "across"], [n for _, d, n in spec if d == "down"],
+                                dims["cols"], dims["rows"])
+    fit = [grid for grid in known if known_grids.clashes(grid, answers) == []]
+    if len(fit) == 1:
+        return list(fit[0]), None
     # A filer whose grids cap their block runs (`max_black_run`) is searched
     # under the cap first, and without it only when no capped grid fits.
     if max_black_run:

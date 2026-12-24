@@ -11,7 +11,8 @@ tools/data/setter_error.json, a clue the setter printed wrong, is an input of
 its puzzle). Each record also keeps the version of what refused it
 (code_version: the modules its reason names, else the kind's checkers, and
 any other puzzle the reason leans on, such as the neighbour a DATE refusal
-compares against), so a fix to that code or data makes the row due by itself,
+compares against; for answers no grid held, the known grid their solve was
+shown, GRID_REFUSED), so a fix to that code or data makes the row due by itself,
 in whichever tree reads the ledger once it holds the fix. `clear` is left for
 an item that succeeded, or a retry wanted for any other reason. There is no
 timer. A record made with --hold is released by `clear` alone.
@@ -374,6 +375,18 @@ def code_version(kind, pid, reason):
 WITHDRAWN = "the run withdrew its own work: it ran annotate_check.py --withdraw:"
 
 
+# tools/clues_only.py's refusal of a finished solve's answers, in promote and in fit_jigsaw.
+GRID_REFUSED = re.compile(r"no single grid holds these answers|the answers fit no single grid")
+
+
+def known_grid(pid):
+    """The one grid on file a clues-only puzzle's lengths name (tools/known_grids.py), as its line there, or None."""
+    import known_grids
+    record = clues_only.read(pid) if "-" in str(pid) else None
+    grid = known_grids.for_record(record) if record else None
+    return known_grids.encode(grid) if grid else None
+
+
 def withdrawn(kind, rec):
     return kind == "annotate" and (rec.get("reason") or "").startswith(WITHDRAWN)
 
@@ -391,6 +404,12 @@ def due(kind, pid, rec):
         return True
     if withdrawn(kind, rec):
         return False   # only its puzzle changing or `clear` (triage) releases it
+    if GRID_REFUSED.search(rec.get("reason") or ""):
+        # Paid answers no grid held. Another solve is bought for the grid it will be shown and for nothing else:
+        # 60 such book rows had come due on edits to the checkers and been solved and refused again on 12-24 alone.
+        # New search code is run on the answers already kept (tools/regrid.py), which releases what then fits.
+        grid = known_grid(pid)
+        return bool(grid) and grid != rec.get("grid")
     if "grid_halfturn" in (rec.get("reason") or ""):
         import grid_halfturn
         if grid_halfturn.as_printed(pid):   # a lopsided grid confirmed from the scan: listed ids only, no cooldown
@@ -516,6 +535,8 @@ def cmd_record(args):
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
         "reason": reason,
     }
+    if GRID_REFUSED.search(reason) and (grid := known_grid(args.id)):
+        data[kind][args.id]["grid"] = grid   # the grid this solve was shown: due() buys none on it again
     hold = args.hold or bool(old and old.get("hold"))
     if hold:
         data[kind][args.id]["hold"] = True

@@ -358,7 +358,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
         packet=""
       fi
       if worker_kept_fill "$id" && cp "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.json" "$fill"; then
-        packet+=$'\n\n'"An earlier run already solved this and then withdrew; its fill is at $fill. Do not solve it again: check it with tools/apply_solution.py, mend only what that refuses or what does not parse, then go on to the annotations. This replaces the cold pass."
+        packet+=$'\n\n'"An earlier run already solved this and then withdrew or was refused; its fill is at $fill. Do not solve it again: check it with tools/apply_solution.py, mend only what that refuses or what does not parse, then go on to the annotations. This replaces the cold pass."
       fi
       prompt="Solve the cryptic crossword $id cold first: its answers have not all been published, so there is no key. $how, writing your fill to $fill; WebSearch and WebFetch are refused in this run, and the puzzle file the task names does not exist until the solve is applied: call neither, and do not Read it before then. It ends by handing you this task: $prompt$packet"
     else
@@ -600,6 +600,9 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   # audit of what the solver answered (.failed_fills/<id>.json, gitignored).
   rm -f "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
   worker_keep_fill "$id" "$fill"
+  # Answers no grid held are mended, not solved again, if the puzzle comes due (failed_inputs.GRID_REFUSED).
+  [ ! -s "$fill" ] || ! grep -qE "no single grid holds these answers|the answers fit no single grid" "$verdict" ||
+    : >"${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
   # A fill the applier refused is its verdict on the puzzle. No fill at all
   # means the CLI stopped, and its last line says whether that was transient.
   # shellcheck disable=SC2086 # $judged is one flag or nothing

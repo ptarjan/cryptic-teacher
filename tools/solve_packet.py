@@ -17,6 +17,7 @@ Usage: python3 tools/solve_packet.py 30080
 import argparse
 
 import clues_only
+import known_grids
 import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
 from fetch_puzzle import read_puzzle_view, resolve_puzzle
@@ -164,6 +165,15 @@ def clues_only_packet(record):
               "grid. A light's length is its own cells: a linked clue's answer is "
               "split across its lights.")]
     lines += [""] + preamble_lines(record)
+    grid = known_grids.for_record(record)
+    cross = {}
+    if grid is not None:
+        lines += ["", ("These lengths are those of one grid already on file, so this is very likely the grid. The "
+                       "crossings below are read off it, by each clue's place in its list: \"2=D5.1\" is this answer's "
+                       "letter 2, the same square as letter 1 of down clue 5."), *("  " + row for row in grid)]
+        for a, k, d, n in known_grids.crossings(grid):
+            cross.setdefault(("across", a), []).append((k, f"{k + 1}=D{d + 1}.{n + 1}"))
+            cross.setdefault(("down", d), []).append((n, f"{n + 1}=A{a + 1}.{k + 1}"))
     for direction in clues_only.DIRECTIONS:
         lines.append(f"\n{direction.upper()}")
         for i, light in enumerate(record["clues"][direction], 1):
@@ -171,6 +181,8 @@ def clues_only_packet(record):
             count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
             length = f" [{light['length']} cells]" if light.get("length") else ""
             lines.append(f"  {i}. {clue.get('text', '')}{count}{length}")
+            if met := cross.get((direction, i - 1)):
+                lines.append("     crosses " + " ".join(text for _, text in sorted(met)))
     return "\n".join(lines)
 
 

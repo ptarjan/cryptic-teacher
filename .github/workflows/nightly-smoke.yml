@@ -158,7 +158,7 @@ jobs:
           last=$(gh api "repos/${{ github.repository }}/commits?path=tools/data/clue_joints.json&per_page=1" --jq '.[0].commit.message' 2>/dev/null \
             | sed -n 's/^Inputs: \([0-9a-f]\{40\}\)$/\1/p' | head -1)
           if [ -n "$last" ] && git fetch -q --no-tags --depth=1 origin "$last"; then
-            if git diff --quiet "$last" "$GITHUB_SHA" -- . ":(exclude)${outs[0]}" ":(exclude)${outs[1]}" ":(exclude)${outs[2]}" ":(exclude)${outs[3]}"; then
+            if git diff --quiet "$last" "$GITHUB_SHA" -- . ":(exclude)${outs[0]}" ":(exclude)${outs[1]}" ":(exclude)${outs[2]}" ":(exclude)${outs[3]}" ":(exclude)tools/data/known_grids"; then
               run=false
             fi
           fi
@@ -185,6 +185,9 @@ jobs:
       - name: build_fill_floors
         if: steps.plan.outputs.run == 'true'
         run: python3 tools/build_fill_floors.py
+      - name: known_grids
+        if: steps.plan.outputs.run == 'true'
+        run: python3 tools/known_grids.py build
       - name: difficulty_check
         if: steps.plan.outputs.run == 'true'
         run: python3 tools/difficulty_check.py --write
@@ -209,18 +212,20 @@ jobs:
           out="$RUNNER_TEMP/ratings-out"
           mkdir -p "$out"
           for f in $files; do cp "$f" "$out/$(basename "$f")"; done
+          cp -r tools/data/known_grids "$out/known_grids"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for n in $(seq 1 30); do
             if ! git fetch -q --no-tags --depth=1 origin master; then sleep 5; continue; fi
             git reset -q --hard origin/master
             for f in $files; do cp "$out/$(basename "$f")" "$f"; done
-            git add $files
+            rm -rf tools/data/known_grids && cp -r "$out/known_grids" tools/data/known_grids
+            git add $files tools/data/known_grids
             if git diff --cached --quiet; then
               echo "ratings: origin/master already holds these outputs; nothing changed"
               exit 0
             fi
-            git commit -q -m "Refresh the ratings measures (clue joints, fill floors, difficulty check, SNITCH report)" \
+            git commit -q -m "Refresh the ratings measures (clue joints, fill floors, difficulty check, SNITCH report, known grids)" \
               -m "Made by nightly-smoke.yml's ratings job." -m "Inputs: $GITHUB_SHA"
             if git push -q origin HEAD:refs/heads/master; then
               echo "ratings: pushed $(git rev-parse --short HEAD)"

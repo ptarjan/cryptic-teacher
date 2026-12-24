@@ -98,7 +98,9 @@ GRID_ORIGINS = {
                  "the grid data the source shipped",
     "reconstructed": "no diagram was available; the black squares were derived "
                      "from the clue list's numbers and lengths by "
-                     "tools/reconstruct_grid.py. A reconstruction that satisfies "
+                     "tools/reconstruct_grid.py, or are those of the one filed "
+                     "grid with the same lengths that its answers all cross in "
+                     "(tools/known_grids.py). A reconstruction that satisfies "
                      "every clue can still differ from the grid the paper "
                      "printed, so this is a claim about OUR geometry, not theirs",
     "authored": "the grid is ours — set here, not by a publisher",

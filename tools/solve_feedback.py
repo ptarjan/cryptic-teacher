@@ -116,8 +116,10 @@ def _length_problems(record, fill):
 
 def _clashes(record, fill, search=None):
     """(lines, found) for the crossings that disagree when the answers go in the
-    grid the clue lengths alone give; found False when lengths alone name no
+    grid the clue lengths alone give: the one on file that prints them
+    (tools/known_grids.py), else the one a search finds; found False when lengths alone name no
     one grid (several fit, or none), so no crossing can be named."""
+    import known_grids
     import reconstruct_grid
     spec = []
     for direction in ("across", "down"):
@@ -127,8 +129,10 @@ def _clashes(record, fill, search=None):
             part = len(_letters(given[i])) if i < len(given) else 0
             spec.append((None, direction, light.get("length") or part or None))
     dims = record["dimensions"]
-    grid, _why = reconstruct_grid.unique_grid(spec, cols=dims["cols"], rows=dims["rows"],
-                                              search=search)
+    known = known_grids.matches([n for _, d, n in spec if d == "across"], [n for _, d, n in spec if d == "down"],
+                                dims["cols"], dims["rows"])
+    grid = known[0] if len(known) == 1 else reconstruct_grid.unique_grid(
+        spec, cols=dims["cols"], rows=dims["rows"], search=search)[0]
     if grid is None:
         return [], False
     cells = reconstruct_grid.light_cells(grid)

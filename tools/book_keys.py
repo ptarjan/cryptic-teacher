@@ -620,9 +620,8 @@ def file_book(identifier, write=False, err=sys.stderr, root=None, text=None, cle
     return out
 
 
-#: The search bound for a clues-only puzzle's grid from the book's printed answers: five times the cold
-#: solve's (clues_only.NODE_BUDGET), a few minutes at most; a key that crosses finds its grid in far fewer
-#: nodes, so a search that spends it all is a key with a slip, left held.
+#: The search bound for a clues-only puzzle's grid from the book's printed answers, as wide as the cold solve's
+#: (clues_only.NODE_BUDGET): a key that crosses finds its grid in fewer nodes, so a search that spends it all is a key with a slip, left held.
 PROMOTE_NODES = 40_000_000
 #: Searches in flight at once.
 PROMOTE_JOBS = 8
