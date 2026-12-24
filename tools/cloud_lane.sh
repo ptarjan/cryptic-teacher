@@ -247,15 +247,24 @@ cloud_published() {
   echo "  [${ids[*]}] checked and published in the cloud"
 }
 
-# Land the result in/$1. A puzzle of it that master changed since the run read it: the result is about another
-# puzzle, so its part goes and the puzzle is the queue's again. The rest are landed as one run of the pool, a
-# bag's under the first of them.
+# Land the result in/$1, but for the puzzles master has already (cloud_burn.py there). A puzzle of it that master
+# changed since the run read it: the result is about another puzzle, so its part goes and the puzzle is the queue's
+# again. The rest are landed as one run of the pool, a bag's under the first of them.
 cloud_land() {   # the id the result came under
-  local in="$CLOUD_DIR/in/$1" kind id ids=() moved=() keep=() specs=() part changed
+  local in="$CLOUD_DIR/in/$1" kind id ids=() there=() moved=() keep=() specs=() part changed
   [ -s "$in/ids" ] || echo "$1" >"$in/ids"
   mapfile -t ids <"$in/ids"
   kind=$(cat "$in/kind" 2>/dev/null || echo solve)
-  for id in "${ids[@]}"; do CLOUD_BACK[$id]=1; specs+=("$(puzzle_spec "$id")"); done
+  for id in "${ids[@]}"; do CLOUD_BACK[$id]=1; done
+  # What master has answered or hinted already is settled here: not landed, not judged, not queued again.
+  mapfile -t there < <(python3 tools/cloud_burn.py there "$kind" "$(<"$in/base")" "${ids[@]}")
+  if [ ${#there[@]} -gt 0 ]; then
+    echo "  [${there[*]}] on master already: nothing of that result is landed"
+    for id in "${ids[@]}"; do [[ " ${there[*]} " == *" $id "* ]] || keep+=("$id"); done
+    [ ${#keep[@]} -gt 0 ] || return 0
+    ids=("${keep[@]}") keep=()
+  fi
+  for id in "${ids[@]}"; do specs+=("$(puzzle_spec "$id")"); done
   if changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}" 2>/dev/null); then
     for id in "${ids[@]}"; do
       case "$changed" in *"/$id.json"*) moved+=("$id") ;; *) keep+=("$id") ;; esac

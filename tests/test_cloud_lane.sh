@@ -6,6 +6,7 @@
 #   - one the pool started before its lease stood is given back, never run twice;
 #   - a result is landed as a run of the pool, judged by worker_apply's caller, and its lease ends after;
 #   - one our checks refuse ends as not landed, and one whose puzzle changed meanwhile is dropped;
+#   - one master has answered already is settled with no check, no record and no second run;
 #   - a bag is landed as one bagged run, without the puzzle of it that changed meanwhile;
 #   - a puzzle given back is next in the queue, once;
 #   - while the cloud takes work only home's puzzles start here, and every one when it does not;
@@ -37,6 +38,8 @@ cloud_burn.solves = lambda pid: True
 cloud_burn.cold_held = lambda ids: set()
 cloud_burn.apply_hints = lambda folder, pids: print("hints", folder.rpartition("/")[2], *pids, file=open("$d/calls", "a"))
 cloud_burn.refused_at_home = lambda ids: set()
+if sys.argv[1:2] == ["there"]:
+    cloud_burn.REPO = __import__("pathlib").Path("$d/repo")
 sys.exit(cloud_burn.main(sys.argv[1:]))
 EOF
 cat >"$d/cloud_worker" <<EOF
@@ -177,6 +180,18 @@ queue=(done "$P-4") at=1
 cloud_tick 0 >/dev/null
 check "a result on another puzzle than ours is dropped, the puzzle queued" " $P-8 $P-4" "${POOL_RUNS[*]} ${queue[*]:$at}"
 [ -e "$CLOUD_DIR/lease/$P-8" ]; check "and free" 1 $?
+
+# --- answered on master already -------------------------------------------------
+echo '{"entries": [{"solution": "A"}]}' >"puzzles/$P/2000/$P-10.json"; git add -A && git commit -qm "answered"
+result "$P-10" 0
+git rev-parse HEAD >"$CLOUD_DIR/master"
+queue=(done "$P-4") at=1 POOL_RUNS=()
+: >"$d/calls"
+cloud_tick 0 >/dev/null
+check "one master has answered is not landed, judged or queued" "  $P-4" "${POOL_RUNS[*]} $(cat "$d/calls") ${queue[*]:$at}"
+[ -e "$CLOUD_DIR/lease/$P-10" ] || [ -e "$CLOUD_DIR/in/$P-10" ]; check "its lease and result are gone" 1 $?
+check "and no failure is counted" "0 1" "$(log_of not-landed "$P-10") $(log_of moved "$P-10")"
+rm -f "$CLOUD_DIR/master"
 
 # --- one an earlier burn was landing ----------------------------------------------
 echo 0 >"$d/apply-rc"

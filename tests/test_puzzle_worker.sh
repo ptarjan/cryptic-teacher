@@ -120,6 +120,7 @@ flow() (   # mode: accepted | denied | refused | nofill | nohints | traceback | 
       tools/apply_solution.py)
         [ "$MODE" = deferred ] && { echo "deferred: media disk not mounted (/Volumes/Media)"; return 75; }
         [ "$MODE" = denied ] && { echo "deferred: permission denied on the media disk (/m/a.pdf) -- STOP NOW: x"; return 75; }
+        [ "$MODE" = answered ] && { echo "$2 already has published solutions — refusing to overwrite"; return 1; }
         [ "$MODE" = refused ] && { echo "REJECTED — 1 problem(s), nothing written:"; echo "  1-across: crossing disagrees"; return 1; }
         # azed-2578 and listener-4 as the burn's check printed them (12-03, 10-09)
         [ "$MODE" = mend-noans ] && { echo "REJECTED — 3 problem(s), nothing written:"; echo "  27-down: no answer given"; echo "  31-down: 'HYA' is 3 letters, grid wants 4"; echo "  27-down: no definition given"; return 1; }
@@ -172,6 +173,11 @@ check "the fill is applied from the committed puzzle, then the hints put back" \
 check "as the run's own session, where their author is read" "$(grep -c '^session sid-1$' <<<"$events")" "1"
 check "and accepted" "$(got applied)" "0"
 check "with nothing recorded or discarded" "$(grep -c 'failed_inputs\|^discard' <<<"$events")" "0"
+
+out=$(flow answered)
+events=$(cat "$stub/events")
+check "a fill for a puzzle answered meanwhile is rejected" "$(got applied)" "1"
+check "and is no verdict on the puzzle" "$(grep -c 'failed_inputs' <<<"$events")" "0"
 
 out=$(flow refused)
 events=$(cat "$stub/events")

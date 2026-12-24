@@ -19,6 +19,9 @@ runner writes "landed" in the same atomic push as the puzzles (tools/push_puzzle
 master exactly when the ledger says so. Home writes "home" for one it has waited WAIT_S for (the workflow is down), and
 lands it only once that stands. So no result lands twice, whoever stops when.
 
+A LEDGER HOME CANNOT READ OR WRITE settles nothing: its results wait, the runner's still, until a later poll can, and
+home says why in one line. Reading it writes no ref, since a send and a poll read it at once.
+
 The runner takes no result after its batch's `until`, MARGIN_S before the leases at home end. A published puzzle stays
 leased at home (cloud_burn.LANDED) until the tree there holds it, so it is not queued again before that.
 
@@ -44,7 +47,6 @@ from pathlib import Path
 import cloud_burn as cb
 
 BRANCH = "burn-landings"
-REF = "refs/cloud-landings/ledger"
 FILE = "landings.json"
 WORKFLOW = "cloud-landings.yml"
 #: How long a result waits for the runner before home takes it back: several of the runner's turns.
@@ -54,6 +56,8 @@ MARGIN_S = 900
 #: The workflow is started again when a result has waited this long, and not more often.
 NUDGE_S = 420
 TRIES = 6
+#: What reading or writing the ledger ends with when it cannot be done.
+UNSAID = (subprocess.SubprocessError, OSError, ValueError)
 
 
 def at_cloud():
@@ -72,13 +76,24 @@ def set_land(where):
 # --- the ledger -----------------------------------------------------------------
 
 def read():
-    """(the ledger, its commit); ({}, "") when there is no branch."""
-    said = cb.git("ls-remote", "origin", f"refs/heads/{BRANCH}").split()
-    if not said:
-        return {}, ""
-    cb.git("fetch", "-q", "--no-write-fetch-head", "--no-tags", "--refmap=", "origin", f"+refs/heads/{BRANCH}:{REF}")
-    sha = cb.git("rev-parse", REF).strip()
-    return json.loads(cb.git("show", f"{sha}:{FILE}")), sha
+    """(the ledger, its commit); ({}, "") when there is no branch. The commit is fetched into no ref: of two fetches
+    into one ref at once, git refuses one ("cannot lock ref")."""
+    for _ in range(TRIES):
+        said = cb.git("ls-remote", "origin", f"refs/heads/{BRANCH}").split()
+        if not said:
+            return {}, ""
+        cb.git("fetch", "-q", "--no-write-fetch-head", "--no-tags", "--refmap=", "origin", f"refs/heads/{BRANCH}")
+        if cb.have(said[0]):   # else it was written between the two, and the fetch brought the new one alone
+            return json.loads(cb.git("show", f"{said[0]}:{FILE}")), said[0]
+    raise ValueError(f"the branch {BRANCH} moved at each of {TRIES} looks")
+
+
+def unsaid(what, e):
+    """One line for the log: `what` could not be done, and what git said."""
+    said = getattr(e, "stderr", None) or str(e)
+    if isinstance(said, bytes):
+        said = said.decode("utf-8", "replace")
+    print(f"cloud: {what}: {' '.join(said.split())[-500:]}", flush=True)
 
 
 def _piped(args, text, **env):
@@ -140,8 +155,8 @@ def offer(batch, jobs, until):
     """A batch sent is the runner's to land. A failure is only said: nothing lands there then, and home's wait ends."""
     try:
         change(lambda ledger: ledger.setdefault(batch, {"jobs": jobs, "until": int(until) - MARGIN_S, "done": {}}))
-    except (subprocess.SubprocessError, ValueError) as e:
-        print(f"cloud: batch {batch} could not be offered to the landing workflow: {getattr(e, 'stderr', '') or e}")
+    except UNSAID as e:
+        unsaid(f"batch {batch} could not be offered to the landing workflow", e)
         return
     start_workflow()
 
@@ -158,15 +173,21 @@ def take_back(batch, leads):
 def sort_out(batch, rec, pushed, ledger, now):
     """What to do with the results a batch has pushed and home has not dealt with ({first id: its files}):
     ({first id the runner published: the ledger's word on it}, {first id home lands: why the runner left it, or ""},
-    how many still wait for the runner). `rec` is the batch's record, where it is noted since when each has waited."""
-    done = dict(ledger.get(batch, {}).get("done", {}))
+    how many still wait for the runner). `rec` is the batch's record, where it is noted since when each has waited.
+    A `ledger` of None could not be read: they all wait."""
     seen = rec.setdefault("seen", {})
     for lead in pushed:
         seen.setdefault(lead, int(now))
+    if ledger is None:
+        return {}, {}, len(pushed)
+    done = dict(ledger.get(batch, {}).get("done", {}))
     open_ = [lead for lead in pushed if lead not in done]
     late = [lead for lead in open_ if not at_cloud() or now - seen[lead] > WAIT_S or now > rec["until"]]
     if late:
-        done.update(take_back(batch, late))
+        try:
+            done.update(take_back(batch, late))
+        except UNSAID as e:   # nothing is home's until the ledger says so
+            unsaid(f"{len(late)} results of batch {batch} could not be taken back from the landing workflow", e)
     elif open_ and now - max(rec.get("nudged", 0), min(seen[lead] for lead in open_)) > NUDGE_S:
         rec["nudged"] = int(now)
         start_workflow()
@@ -176,13 +197,17 @@ def sort_out(batch, rec, pushed, ledger, now):
 
 
 def forget(batches):
-    """Batches home has closed leave the ledger, and any whose time ended a day ago."""
+    """Batches home has closed leave the ledger, and any whose time ended a day ago. One that stays for want of a write
+    goes with a later one of those."""
     old = time.time() - 86400
 
     def edit(ledger):
         for batch in [b for b, r in ledger.items() if b in batches or r["until"] < old]:
             del ledger[batch]
-    change(edit)
+    try:
+        change(edit)
+    except UNSAID as e:
+        unsaid("closed batches could not be struck off the ledger", e)
 
 
 # --- the runner -----------------------------------------------------------------

@@ -105,6 +105,11 @@ lands a result itself only after `home` stands there. It takes one back when the
 too long (`WAIT_S` in `tools/cloud_landings.py`), or when the setting is home again: a workflow that is down
 costs that wait and nothing else.
 
+**When master moved first.** A session reads `master`, which can be ahead of home's tree. Before home lands a result it
+looks at each puzzle on `master` as the last poll fetched it: one whose answers, or hints, are there already is settled
+with no check, no failure record and no second run (`cloud_burn.py there`). A ledger that cannot be read or written
+settles nothing: the runner's results wait for a later poll, and the log says what git said.
+
 **What home does after.** It reads the ledger at every poll, writes the landed rows, clears the puzzle's failures, asks
 for the scan of a misread clue again, and keeps the puzzle leased until its own tree has the published file.
 

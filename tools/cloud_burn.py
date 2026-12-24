@@ -6,6 +6,9 @@ Claude Code cloud sessions. Those run them with the burn's own worker (tools/clo
 run left to a branch of their own, claude/burn-<batch>, never master. Home lands them. The protocol a session
 follows is docs/cloud-workers.md.
 
+A session reads master, and master moves: a result whose puzzles master has already answered or hinted is not landed
+(there). Each poll fetches master, into no ref, and notes its commit in the file `master` of the state folder.
+
 THE JOBS of a batch are the runs the burn itself would start: a cold solve; the hints of a puzzle whose
 answers are held; or a bag, several puzzles with a few clues due in one session (tools/clue_bag.py chooses
 them, as at home). A bag is leased, sent, brought home and landed as one, under its first puzzle's id.
@@ -47,6 +50,7 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py free BATCH ID...        # give ids back
     cloud_burn.py settle OUTCOME ID...    # their results were landed or judged: their leases end
     cloud_burn.py hints DIR ID...         # put the hints of the result in DIR on the committed puzzles (apply_hints)
+    cloud_burn.py there KIND BASE ID...   # of a result's puzzles, settle and print those master has already (there)
     ids | cloud_burn.py home              # of a queue, what home may start: "all WHY", or "own UNREAD" and the ids
     ids | cloud_burn.py count             # of a queue, how many the cloud can do, and how many stay home for what
     cloud_burn.py leased ID               # exit 0 while ID is lent out, 3 when it is free (an ended lease is removed)
@@ -670,6 +674,50 @@ def git(*args, text=True):
                           timeout=300).stdout
 
 
+def have(commit):
+    """Whether this repo holds `commit`."""
+    return not subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", commit + "^{commit}"], capture_output=True,
+                              check=False).returncode
+
+
+def note_master(commit):
+    """Keep master as origin has it at `commit`, objects and all, for there(). No ref of this repo moves."""
+    import cloud_landings
+    try:
+        if not have(commit):
+            git("fetch", "-q", "--no-write-fetch-head", "--no-tags", "--refmap=", "origin", "refs/heads/master")
+        _replace(root() / "master", commit + "\n")
+    except cloud_landings.UNSAID as e:
+        cloud_landings.unsaid("master could not be fetched", e)
+
+
+def there(kind, base, pids):
+    """{puzzle: "landed" or "moved"} of those of a result's puzzles that master, at the last poll, already has what the
+    result would add to: nothing of it is to be landed, and nothing to run again. `kind` is the result's, `base` the
+    commit its run read. A solve's is there when no answer is owed: "landed" when a model's solve answered it, "moved"
+    when another source did. Hints are there, "landed", when the file changed since `base` and nothing on it is due."""
+    import annotate_check
+    import prereset_plan
+    import provenance
+    try:
+        master = (root() / "master").read_text().strip()
+    except OSError:
+        return {}
+    out = {}
+    for pid in pids:
+        try:
+            rel = git("ls-files", "--", f"puzzles/{pid.rpartition('-')[0]}/*/{pid}.json").split()[0]
+            puzzle = json.loads(git("show", f"{master}:{rel}"))
+            if kind == "solve":
+                if not prereset_plan.solve_owed(puzzle):
+                    out[pid] = "landed" if "model" in provenance.solution_detail(puzzle) else "moved"
+            elif git("rev-parse", f"{master}:{rel}") != git("rev-parse", f"{base}:{rel}") and annotate_check.nothing_due(puzzle):
+                out[pid] = "landed"
+        except UNREAD:   # not to be told: the landing's own checks judge it
+            pass
+    return out
+
+
 class Refused(Exception):
     """Why a result is not taken home."""
 
@@ -896,11 +944,17 @@ def poll(now=None):
         return
     ledger, over = {}, []
     if any(r.get("land") and not r.get("closed") for r in recs.values()):
-        ledger, _ = cloud_landings.read()
+        try:
+            ledger, _ = cloud_landings.read()
+        except cloud_landings.UNSAID as e:
+            cloud_landings.unsaid("the landing ledger could not be read, the runner's results wait", e)
+            ledger = None
     heads = {}
-    for row in git("ls-remote", "origin", f"refs/heads/{BRANCH}*").splitlines():
+    for row in git("ls-remote", "origin", f"refs/heads/{BRANCH}*", "refs/heads/master").splitlines():
         sha, _, ref = row.partition("\t")
         heads[ref.removeprefix("refs/heads/" + BRANCH)] = sha
+    if master := heads.pop("refs/heads/master", None):
+        note_master(master)
     for batch, rec in recs.items():
         sha, ref = heads.get(batch), REF + batch
         if rec.get("closed"):
@@ -1165,6 +1219,10 @@ def main(argv):
         settle(args[0], args[1:])
     elif cmd == "hints" and len(args) >= 2:
         apply_hints(args[0], args[1:])
+    elif cmd == "there" and len(args) >= 3:
+        for pid, outcome in there(args[0], args[1], args[2:]).items():
+            settle(outcome, [pid])
+            print(pid)
     elif cmd == "home" and not args:
         what, word, ids = home(sys.stdin.read().split())
         print(what, word)

@@ -6,9 +6,12 @@
 #   - one it left comes home and is landed there, as is every one when the setting goes back or the runner is silent;
 #   - of a runner's "landed" and home's taking back at once, only one stands, and home follows it;
 #   - the runner takes only jobs home lent, once, and none near the end of their leases;
-#   - what only home can check is said before anything is published.
+#   - what only home can check is said before anything is published;
+#   - a ledger that cannot be read or written takes no poll down and gives home nothing, and reading it writes no ref.
 #
 #     python3 tests/test_cloud_landings.py
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -60,6 +63,62 @@ class Ledger(t.Origin):
     def runner(self):
         """The runner's own state folder, for the length of a with."""
         return mock.patch.dict(os.environ, {"CT_CLOUD_DIR": str(self.dir / "runner" / "cloud")})
+
+    def broken(self, verb, stderr="error: cannot lock ref\nfatal: gone\n"):
+        """git failing at `verb` on the ledger's branch, in two lines."""
+        real = cb.git
+
+        def git(*args, **kw):
+            if args[0] == verb and any(cl.BRANCH in a for a in args):
+                raise subprocess.CalledProcessError(1, ["git", verb], stderr=stderr)
+            return real(*args, **kw)
+        return mock.patch.object(cb, "git", git)
+
+    def polled(self, **kw):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            cb.poll(**kw)
+        return said.getvalue()
+
+    def test_a_ledger_that_cannot_be_read_leaves_the_results_where_they_are(self):
+        self.offered("batch-a", "times-1")
+        self.push("batch-a", {"times-1": t.result(base=self.base)}, "all\n\nCloud-Report: cw-1")
+        later = time.time() + cl.WAIT_S + 5
+        with self.broken("fetch"):
+            self.assertIn("error: cannot lock ref fatal: gone", self.polled())
+            self.polled(now=later)
+        self.assertEqual((self.home(), cb.batches()["batch-a"].get("closed")), ([], None))
+        self.assertTrue(cb.holds("times-1", "batch-a"))
+        self.says("times-1", "landed")   # the runner had published it all along
+        self.polled(now=later)
+        self.assertEqual(self.home(), [])
+        self.assertEqual((cb.root() / "published").read_text(), "times-1\n")
+
+    def test_the_wait_runs_while_the_ledger_cannot_be_read(self):
+        self.offered("batch-a", "times-1")
+        self.push("batch-a", {"times-1": t.result(base=self.base)})
+        with self.broken("fetch"):
+            self.polled()
+        self.polled(now=time.time() + cl.WAIT_S + 5)
+        self.assertEqual(self.home(), ["times-1"])
+
+    def test_a_ledger_that_cannot_be_written_gives_home_nothing(self):
+        self.offered("batch-a", "times-1")
+        self.push("batch-a", {"times-1": t.result(base=self.base)})
+        later = time.time() + cl.WAIT_S + 5
+        self.polled()
+        with self.broken("push", "fatal: the remote hung up\n"):
+            self.assertIn("could not be taken back", self.polled(now=later))
+        self.assertEqual(self.home(), [])
+        self.polled(now=later)
+        self.assertEqual(self.home(), ["times-1"])
+
+    def test_reading_the_ledger_writes_no_ref(self):
+        self.offered("batch-a", "times-1")
+        self.says("times-1", "home")   # written again, then read
+        refs = self.git("for-each-ref")
+        self.assertEqual(cl.read()[0]["batch-a"]["done"]["times-1"]["what"], "home")
+        self.assertEqual(self.git("for-each-ref"), refs)
 
     def test_off_is_the_default(self):
         self.assertFalse(cl.at_cloud())

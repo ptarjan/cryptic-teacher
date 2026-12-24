@@ -594,6 +594,49 @@ class Origin(Case):
         return self.git("ls-remote", "origin", f"refs/heads/{cb.BRANCH}*").split()
 
 
+class There(Origin):
+    """What master has already of a result's puzzles."""
+
+    def file(self, pid, **entry):
+        path = self.repo / "puzzles" / "times" / "1900" / f"{pid}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"id": pid, "entries": [{"number": 1, "direction": "across", **entry}]}))
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "files")
+        return self.git("rev-parse", "HEAD").strip()
+
+    def master(self, **files):
+        """Master as another has moved it, and this tree left where it was."""
+        here = self.git("rev-parse", "HEAD").strip()
+        for name, entry in files.items():
+            self.file(name.replace("_", "-"), **entry)
+        there = self.commit()
+        self.git("push", "-q", "origin", f"{there}:refs/heads/master")
+        self.git("reset", "-q", "--hard", here)
+        cb.note_master(there)
+
+    def test_answers_and_hints_master_has_are_not_landed(self):
+        for pid in ("times-1", "times-2", "times-3", "times-4"):
+            self.file(pid)
+        base = self.commit()
+        self.assertEqual(cb.there("solve", base, ["times-1"]), {})   # no poll has noted master
+        self.master(times_1={"solution": "A"}, times_4={"solution": "A"})
+        self.assertEqual(cb.there("solve", base, ["times-1", "times-2", "times-9"]), {"times-1": "moved"})
+        with mock.patch.object(annotate_check, "nothing_due", lambda puzzle: True):
+            self.assertEqual(cb.there("hint", base, ["times-3", "times-4"]), {"times-4": "landed"})
+        with mock.patch.object(annotate_check, "nothing_due", lambda puzzle: False):
+            self.assertEqual(cb.there("hint", base, ["times-4"]), {})
+        path = self.repo / "puzzles" / "times" / "1900" / "times-1.json"
+        self.assertNotIn("solution", path.read_text())   # this tree is as it was
+
+    def test_a_poll_notes_master(self):
+        self.lend("batch-a", "times-1")
+        cb.poll()
+        self.assertEqual((cb.root() / "master").read_text().strip(), self.base.decode())
+
+
 class Unpushed(Origin):
     def test_only_what_master_does_not_hold_yet(self):
         def commit(name, text):

@@ -605,6 +605,8 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
     : >"${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
   # A fill the applier refused is its verdict on the puzzle. No fill at all
   # means the CLI stopped, and its last line says whether that was transient.
+  # A puzzle answered meanwhile (the run read an older file) is no verdict on the puzzle: nothing to record.
+  ! grep -q "already has published solutions" "$verdict" || return 1
   # shellcheck disable=SC2086 # $judged is one flag or nothing
   python3 tools/failed_inputs.py record solve "$id" $judged \
     --reason "${noreason:-$(worker_verdict_line "$said")}" || return 2
