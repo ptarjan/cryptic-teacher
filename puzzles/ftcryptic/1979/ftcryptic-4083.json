@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "CASCADE",
    "1-down": "CHAMBER",
@@ -44,8 +44,23 @@
    "23-across": "GARROTTER",
    "25-across": "CARNATION",
    "27-across": "TREBLED"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "BATED",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "EAGLE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,48 @@
     "text": "Fall with rotter in case",
     "enumeration": "7"
    },
-   "solution": "CASCADE"
+   "solution": "CASCADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece inside another, as a thing goes into a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "case",
+       "at": 20,
+       "gives": "CASE",
+       "note": "a case is a box or piece of luggage, spelt out as printed"
+      },
+      {
+       "words": "rotter",
+       "at": 10,
+       "gives": "CAD",
+       "note": "a cad is a dishonourable man, a rotter in dated British slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bounder takes a tumble while shut up in a trunk.",
+     "walkthrough": "'In case' looks like the everyday phrase meaning 'as a precaution'; here the two words do separate jobs.",
+     "definitionFit": "Water that tumbles down over rocks does this; the word is both noun and verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +129,58 @@
     "text": "Room to provide convex surface on road around top of hill",
     "enumeration": "7"
    },
-   "solution": "CHAMBER"
+   "solution": "CHAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 39,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "convex surface on road",
+       "at": 16,
+       "gives": "CAMBER",
+       "note": "camber is the slight arch across a road that lets rain drain off"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 46,
+         "note": "the top of a word in a down clue is where it begins, so its opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hill",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers have space to lay a curved carriageway round a summit.",
+     "walkthrough": "'Room' looks like space to do something, but it is a room in a building.",
+     "definitionFit": "A formal or old word for a room, as in a bedroom or a judge's private office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Room"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +200,12 @@
      }
     ]
    },
-   "solution": "SCREWDOWN"
+   "solution": "SCREWDOWN",
+   "annotationWithheld": {
+    "why": "'Fasten prison on treeless upland': DOWN is the treeless upland and 'Fasten' the definition, but SCREW is slang for a prison officer, not a prison, so a word such as 'officer' seems to be missing after 'prison' and no scan can confirm it",
+    "clue": "Fasten prison on treeless upland",
+    "answer": "SCREWDOWN"
+   }
   },
   {
    "number": 3,
@@ -107,7 +219,48 @@
     "text": "Cleric in drink is muddled",
     "enumeration": "5"
    },
-   "solution": "ADDLE"
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muddled",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in puts one piece inside another, as a thing goes into a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "Cleric",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is the abbreviation for Doctor of Divinity, a degree held by senior clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman who has been at the bottle cannot think straight.",
+     "walkthrough": "The answer is better known as a verb, but it is an adjective too, as in 'addle-brained'.",
+     "definitionFit": "As an adjective it means confused, as in 'addle-headed'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +280,41 @@
      }
     ]
    },
-   "solution": "EASYGOING"
+   "solution": "EASYGOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Placid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "midshipman",
+       "at": 7,
+       "gives": "EASY",
+       "note": "Jack Easy is the hero of Captain Marryat's 1836 novel 'Mr Midshipman Easy'"
+      },
+      {
+       "words": "gets moving",
+       "at": 18,
+       "gives": "GOING",
+       "note": "someone who gets moving gets going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A calm young naval officer sets off.",
+     "walkthrough": "'Midshipman' calls for one particular fictional sailor, from a Victorian sea story once widely read in Britain.",
+     "definitionFit": "A relaxed, tolerant person is hard to ruffle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "midshipman"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +328,41 @@
     "text": "Live spell to entrance",
     "enumeration": "7"
    },
-   "solution": "BECHARM"
+   "solution": "BECHARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Live",
+       "at": 0,
+       "gives": "BE",
+       "note": "to live is to be, to exist"
+      },
+      {
+       "words": "spell",
+       "at": 5,
+       "gives": "CHARM",
+       "note": "a spell is a magic charm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lives through a period leading up to going in at a door.",
+     "walkthrough": "'Entrance' looks like a way in, but it is the verb, stressed on the second syllable: to put into a trance.",
+     "definitionFit": "To put someone under a spell is to enchant or delight them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entrance"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,6 +375,30 @@
    "clue": {
     "text": "Blunted as breath may be",
     "enumeration": "5"
+   },
+   "solution": "BATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blunted",
+      "at": 0,
+      "meaning": "an old sense: made less sharp, as Shakespeare used it of a scythe's edge"
+     },
+     {
+      "text": "as breath may be",
+      "at": 8,
+      "meaning": "in the set phrase for waiting anxiously, how one's breath is held"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's breathing has lost its edge.",
+     "walkthrough": "The word survives mostly in one phrase about waiting in suspense; the sense of dulling a blade is archaic.",
+     "definitionFit": "Dulled in edge, and restrained like the breath of someone in suspense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blunted"
+    }
    }
   },
   {
@@ -168,7 +413,41 @@
     "text": "Policeman studies board",
     "enumeration": "9"
    },
-   "solution": "CONSTABLE"
+   "solution": "CONSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Policeman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "studies",
+       "at": 10,
+       "gives": "CONS",
+       "note": "to con is an old verb meaning to study or learn, so someone who studies cons"
+      },
+      {
+       "words": "board",
+       "at": 18,
+       "gives": "TABLE",
+       "note": "a board can be a table, especially one laid for a meal, as in 'bed and board'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer looks closely at a notice on the wall.",
+     "walkthrough": "To con meaning to study is rare outside crosswords, where it is common.",
+     "definitionFit": "This is the lowest rank of officer in a British police force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +461,52 @@
     "text": "A company taking sailors fruit from a tree",
     "enumeration": "5"
    },
-   "solution": "ACORN"
+   "solution": "ACORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit from a tree",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 10,
+       "note": "taking means acquiring, so what comes earlier gains what comes later on its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "company",
+       "at": 2,
+       "gives": "CO"
+      },
+      {
+       "words": "sailors",
+       "at": 17,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy, Britain's sailors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business picks up some crew members and helps itself to an orchard's produce.",
+     "walkthrough": "'Taking' seems to govern the fruit as well as the sailors, but the definition starts afresh at 'fruit'.",
+     "definitionFit": "It is the nut of the oak, and botanically a nut is a kind of fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +520,40 @@
     "text": "Wrongly claimed it could be a physical examination",
     "enumeration": "7"
    },
-   "solution": "MEDICAL"
+   "solution": "MEDICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could be a physical examination",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongly",
+       "at": 0,
+       "note": "wrongly means not in the correct way, so the letters are not in their correct order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "claimed",
+       "at": 8,
+       "note": "this word supplies the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falsely said that a check-up might be on the way.",
+     "definitionFit": "As a noun, it is a check-up by a doctor, often needed for a job or insurance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "claimed"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,6 +566,41 @@
    "clue": {
     "text": "Pungent airman to expel",
     "enumeration": "5"
+   },
+   "solution": "ACRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "airman",
+       "at": 8,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "to expel",
+       "at": 15,
+       "gives": "RID",
+       "note": "to rid a place of something is to drive it out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smelly member of the air force is about to be thrown out.",
+     "walkthrough": "'Pungent' looks like a description of the airman, but the definition stops before him.",
+     "definitionFit": "A sharp, bitter smell or taste, like that of smoke, stings the nose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "airman"
+    }
    }
   },
   {
@@ -223,7 +615,46 @@
     "text": "Furniture producer underwent an examination in timber",
     "enumeration": "9"
    },
-   "solution": "SATINWOOD"
+   "solution": "SATINWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furniture producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "underwent an examination",
+       "at": 19,
+       "gives": "SAT",
+       "note": "in British usage a candidate who took an exam sat it"
+      },
+      {
+       "words": "in",
+       "at": 44,
+       "gives": "IN"
+      },
+      {
+       "words": "timber",
+       "at": 47,
+       "gives": "WOOD",
+       "note": "timber is wood used for building and carpentry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cabinet-maker is put through a test on the subject of wood.",
+     "walkthrough": "'Furniture producer' suggests a person or a firm; it is the material the furniture is made from.",
+     "definitionFit": "It is a glossy, yellowish tropical timber prized by cabinet-makers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +674,30 @@
      }
     ]
    },
-   "solution": "BOWLEGGED"
+   "solution": "BOWLEGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cabriole as furniture may be",
+      "at": 0,
+      "meaning": "a cabriole leg on a chair or table curves outwards at the top, then in towards the foot"
+     },
+     {
+      "text": "deformed as humans may be",
+      "at": 33,
+      "meaning": "of a person, having knees that stay apart when the ankles are together"
+     }
+    ],
+    "explanation": {
+     "surface": "Curvy antique chairs are compared with people whose limbs have grown out of shape.",
+     "walkthrough": "Cabriole is a term from antique furniture, typical of Queen Anne chairs; both halves describe the same outward curve.",
+     "definitionFit": "Curving outwards at the knee describes both a style of chair support and a human posture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cabriole"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +711,30 @@
     "text": "Note often supplied by doctors",
     "enumeration": "5"
    },
-   "solution": "TONIC"
+   "solution": "TONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0,
+      "meaning": "in music, the first degree of a scale, the keynote"
+     },
+     {
+      "text": "often supplied by doctors",
+      "at": 5,
+      "meaning": "a medicine given to restore strength"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient comes away from the surgery with a sick note.",
+     "walkthrough": "The surface points to a certificate for time off work; the note is a musical one, and the doctor hands over a bottle.",
+     "definitionFit": "The keynote of a scale and a pick-me-up medicine share one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +748,48 @@
     "text": "Sleeping-place for Pole in part of plant",
     "enumeration": "5"
    },
-   "solution": "ROOST"
+   "solution": "ROOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping-place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece inside another, as a thing goes into a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of plant",
+       "at": 27,
+       "gives": "ROOT",
+       "note": "the root is the part of a plant that grows underground"
+      },
+      {
+       "words": "Pole",
+       "at": 19,
+       "gives": "S",
+       "note": "S is the abbreviation for south, one of the earth's two poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Warsaw finds somewhere to bed down in a corner of a factory.",
+     "walkthrough": "The capital letter makes 'Pole' look like a person from Poland; it is a pole of the earth.",
+     "definitionFit": "Birds settle on a perch for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +809,47 @@
      }
     ]
    },
-   "solution": "TOWELRAIL"
+   "solution": "TOWELRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support for driers",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pull along",
+       "at": 0,
+       "gives": "TOW",
+       "note": "to tow something is to pull it along behind"
+      },
+      {
+       "words": "the Spanish",
+       "at": 11,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "words": "bird",
+       "at": 23,
+       "gives": "RAIL",
+       "note": "a rail is a wading bird related to the coot and the crake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drags a flamenco-loving fowl over to help people doing the washing-up.",
+     "walkthrough": "'The Spanish bird' looks like one creature; split it after 'Spanish'. The driers are cloths, not people or machines.",
+     "definitionFit": "Bathroom cloths that dry you hang on this bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "driers"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +863,45 @@
     "text": "I left political party that's niggardly",
     "enumeration": "9"
    },
-   "solution": "ILLIBERAL"
+   "solution": "ILLIBERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "niggardly",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      },
+      {
+       "words": "left",
+       "at": 2,
+       "gives": "L"
+      },
+      {
+       "words": "political party",
+       "at": 7,
+       "gives": "LIBERAL",
+       "note": "the Liberal Party was a British political party, the third largest when this puzzle appeared in 1979"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member explains quitting a political movement because it was too mean.",
+     "walkthrough": "'Left' looks like a verb, someone walking out of the party; it is just the direction, abbreviated.",
+     "definitionFit": "Someone mean with money is ungenerous, the opposite of open-handed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +921,41 @@
      }
     ]
    },
-   "solution": "LONGRANGE"
+   "solution": "LONGRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of weather-forecast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "extended",
+       "at": 39,
+       "gives": "LONG",
+       "note": "something extended is long"
+      },
+      {
+       "words": "stretch of open country",
+       "at": 48,
+       "gives": "RANGE",
+       "note": "a range is a large area of open land, as where cattle graze in the American West"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather report covers a wide expanse of countryside.",
+     "walkthrough": "'Extended stretch' reads as one phrase, but each word belongs to a different piece.",
+     "definitionFit": "This kind of forecast looks weeks or months ahead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extended"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,7 +975,41 @@
      }
     ]
    },
-   "solution": "RIGHTHAND"
+   "solution": "RIGHTHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offside",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accurate",
+       "at": 0,
+       "gives": "RIGHT",
+       "note": "something accurate is correct, or right"
+      },
+      {
+       "words": "worker",
+       "at": 9,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A precise employee may have strayed beyond the last defender in a football match.",
+     "walkthrough": "'Offside' suggests football, but in Britain it is also the side of a car nearest the middle of the road, where the driver sits.",
+     "definitionFit": "British traffic keeps to the left, so a vehicle's offside is this one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offside"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +1023,42 @@
     "text": "Orchestral transport one must get on to be fashionable",
     "enumeration": "9"
    },
-   "solution": "BANDWAGON"
+   "solution": "BANDWAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one must get on to be fashionable",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Orchestral",
+       "at": 0,
+       "gives": "BAND",
+       "note": "an orchestra is a kind of band, and the word is used here to describe the vehicle"
+      },
+      {
+       "words": "transport",
+       "at": 11,
+       "gives": "WAGON",
+       "note": "a wagon is a vehicle for carrying loads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stylish people have to ride in the vehicle that carries the musicians.",
+     "walkthrough": "The first two words describe the original thing, a cart carrying musicians in a parade; the rest plays on the idiom for joining a popular trend.",
+     "definitionFit": "People who follow a trend are said to jump on this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 18,
@@ -379,7 +1078,41 @@
      }
     ]
    },
-   "solution": "BEARCAT"
+   "solution": "BEARCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Panda",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to tolerate",
+       "at": 9,
+       "gives": "BEAR",
+       "note": "to tolerate something is to bear it"
+      },
+      {
+       "words": "the whip",
+       "at": 21,
+       "gives": "CAT",
+       "note": "the cat is short for the cat-o'-nine-tails, a whip once used for flogging in the navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A zoo animal will have to put up with being lashed.",
+     "walkthrough": "The panda meant is the small red one from the Himalayas, not the black-and-white giant.",
+     "definitionFit": "It is another name for the red or lesser panda."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whip"
+    }
+   }
   },
   {
    "number": 19,
@@ -392,6 +1125,31 @@
    "clue": {
     "text": "Large bird bringing pleasure to those well under par",
     "enumeration": "5"
+   },
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large bird",
+      "at": 0,
+      "meaning": "a big bird of prey with a hooked beak"
+     },
+     {
+      "text": "bringing pleasure to those well under par",
+      "at": 11,
+      "meaning": "in golf, a score of two strokes fewer than par on a hole"
+     }
+    ],
+    "explanation": {
+     "surface": "A big bird cheers up people who are feeling poorly.",
+     "walkthrough": "'Under par' usually means unwell, but on a golf course being under par is good news.",
+     "definitionFit": "The big bird of prey shares its name with a golfer's two-under score on a hole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "par"
+    }
    }
   },
   {
@@ -406,7 +1164,42 @@
     "text": "Partly overheard rumour using this?",
     "enumeration": "7"
    },
-   "solution": "EARDRUM"
+   "solution": "EARDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "using this",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Partly",
+       "at": 0,
+       "note": "Partly says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "overheard rumour",
+       "at": 7,
+       "gives": "EARDRUM",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody only caught half of a piece of gossip.",
+     "walkthrough": "The whole clue adds to the definition: gossip that is overheard has to reach the listener by way of 'this'.",
+     "definitionFit": "It is the membrane that vibrates when sound arrives, so anything overheard is heard by using it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Partly"
+    }
+   }
   },
   {
    "number": 21,
@@ -420,7 +1213,45 @@
     "text": "Dismay a quiet friend",
     "enumeration": "5"
    },
-   "solution": "APPAL"
+   "solution": "APPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "gives": "A"
+      },
+      {
+       "words": "quiet",
+       "at": 9,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, played quietly"
+      },
+      {
+       "words": "friend",
+       "at": 15,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone upsets a companion who says little.",
+     "definitionFit": "To dismay someone deeply is to shock or horrify them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
+   }
   },
   {
    "number": 22,
@@ -433,6 +1264,40 @@
    "clue": {
     "text": "Unadulterated eastern soup",
     "enumeration": "5"
+   },
+   "solution": "PUREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soup",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unadulterated",
+       "at": 0,
+       "gives": "PURE",
+       "note": "something unadulterated is pure, with nothing mixed in"
+      },
+      {
+       "words": "eastern",
+       "at": 14,
+       "gives": "E",
+       "note": "E is the abbreviation for east or eastern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowl of authentic broth comes from the Orient.",
+     "definitionFit": "A thick soup can be made of vegetables or pulses reduced to a smooth pulp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eastern"
+    }
    }
   },
   {
@@ -447,7 +1312,53 @@
     "text": "Fish right in front of fish-eating carnivore and strangler",
     "enumeration": "9"
    },
-   "solution": "GARROTTER"
+   "solution": "GARROTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strangler",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 11,
+       "note": "in front of gives the order, with what comes earlier standing before what comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "GAR",
+       "note": "a gar is a long, slender fish with a beak-like snout"
+      },
+      {
+       "words": "right",
+       "at": 5,
+       "gives": "R"
+      },
+      {
+       "words": "fish-eating carnivore",
+       "at": 23,
+       "gives": "OTTER",
+       "note": "an otter is a river animal that lives mostly on fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish finds itself face to face with a hungry predator and a killer.",
+     "walkthrough": "'Right in front of' reads as one phrase meaning directly before; 'right' has to be split off for a job of its own.",
+     "definitionFit": "This killer chokes victims with a cord or wire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 23,
@@ -460,6 +1371,48 @@
    "clue": {
     "text": "Grate or grating around pole.",
     "enumeration": "5"
+   },
+   "solution": "GRIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 17,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grating",
+       "at": 9,
+       "gives": "GRID",
+       "note": "a grating is a grid, a framework of crossed bars"
+      },
+      {
+       "words": "pole",
+       "at": 24,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the earth's two poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Metal bars are fitted round the foot of a post.",
+     "walkthrough": "'Grate' and 'grating' look like two words for the same ironwork; the first is a verb, to rub harshly.",
+     "definitionFit": "To rub together with a harsh noise, as teeth do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grate"
+    }
    }
   },
   {
@@ -473,6 +1426,41 @@
    "clue": {
     "text": "Present from Her Majesty",
     "enumeration": "5"
+   },
+   "solution": "OFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from",
+       "at": 8,
+       "gives": "OFF",
+       "note": "off can mean from, as in 'I bought it off a friend'"
+      },
+      {
+       "words": "Her Majesty",
+       "at": 13,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, Queen Elizabeth II, who was on the throne when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Queen has sent somebody a gift.",
+     "walkthrough": "'Present' looks like a noun, a royal gift, but it is a verb.",
+     "definitionFit": "To hold something out for acceptance is to present or tender it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
    }
   },
   {
@@ -487,7 +1475,41 @@
     "text": "Flower given in motor race",
     "enumeration": "9"
    },
-   "solution": "CARNATION"
+   "solution": "CARNATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motor",
+       "at": 16,
+       "gives": "CAR",
+       "note": "a motor is a car, in slightly dated British usage"
+      },
+      {
+       "words": "race",
+       "at": 22,
+       "gives": "NATION",
+       "note": "a race can be a people, or nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is presented with a bloom at a grand prix.",
+     "walkthrough": "'Motor race' looks like one event, but it splits into a vehicle and a people.",
+     "definitionFit": "It is a kind of pink, often worn in a buttonhole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 26,
@@ -500,6 +1522,48 @@
    "clue": {
     "text": "Faculty for nosing out what's left in trade show",
     "enumeration": "5"
+   },
+   "solution": "FLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faculty for nosing out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in puts one piece inside another, as a thing goes into a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trade show",
+       "at": 38,
+       "gives": "FAIR",
+       "note": "a trade show is a fair, where firms display their goods"
+      },
+      {
+       "words": "what's left",
+       "at": 23,
+       "gives": "L",
+       "note": "L is the abbreviation for left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a talent for sniffing out the remaining bargains at an exhibition.",
+     "walkthrough": "'What's left' suggests leftovers; it is only the direction. The definition recalls an older sense, from French, of a keen sense of smell.",
+     "definitionFit": "The word first meant a hound's keen scent, then an instinct for finding things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -514,7 +1578,51 @@
     "text": "Soprano started dancing and made three times as much",
     "enumeration": "7"
    },
-   "solution": "TREBLED"
+   "solution": "TREBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made three times as much",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soprano",
+       "at": 0,
+       "gives": "TREBLE",
+       "note": "a treble is a high singing voice, especially a boy soprano"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "started",
+         "at": 8,
+         "note": "started points to how a word begins, so only its opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dancing",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer took up dance as well and saw her earnings soar.",
+     "walkthrough": "'Started dancing' reads as a new career; here it is an instruction about the word 'dancing'.",
+     "definitionFit": "To multiply something by three is to do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "started"
+    }
+   }
   },
   {
    "number": 28,
@@ -528,7 +1636,41 @@
     "text": "Dignity of nobleman upset in mad role",
     "enumeration": "7"
    },
-   "solution": "EARLDOM"
+   "solution": "EARLDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dignity of nobleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset in",
+       "at": 20,
+       "note": "to upset things is to knock them over and disturb them, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mad role",
+       "at": 29,
+       "note": "these two words supply the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord is embarrassed to be cast as a lunatic in a play.",
+     "walkthrough": "'Mad' often signals an anagram, but here it is part of the letters. 'Dignity' has its old sense of a high rank or title.",
+     "definitionFit": "This is the rank or title held by a British peer who stands between a viscount and a marquess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dignity"
+    }
+   }
   }
  ]
 }
