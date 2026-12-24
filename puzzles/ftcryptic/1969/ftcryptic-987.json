@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed; printed-crossing fills: 31-across, 9-across",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "OPIATE",
    "1-down": "OMISSION",
@@ -38,8 +38,43 @@
    "25-down": "BUFFET",
    "26-across": "LAUDANUM",
    "27-across": "ESCAPE"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "DISCOUNT",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "INTERN",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TREATS",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SEEDED",
+    "sure": 93,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "STANDOFF",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "THECLOTH",
+    "sure": 94,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +88,45 @@
     "text": "Little piece I consumed proved soporific",
     "enumeration": "6"
    },
-   "solution": "OPIATE"
+   "solution": "OPIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soporific",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little piece",
+       "at": 0,
+       "gives": "OP",
+       "note": "a piece of music is an opus, and 'Little' points to its short form, OP"
+      },
+      {
+       "words": "I",
+       "at": 13
+      },
+      {
+       "words": "consumed",
+       "at": 15,
+       "gives": "ATE",
+       "note": "consumed means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swallowed a small morsel and promptly dozed off.",
+     "walkthrough": "The 'piece' sounds like food because it is 'consumed', but it is a musical work.",
+     "definitionFit": "Both words, as adjectives, describe a drug that brings on sleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 1,
@@ -67,7 +140,42 @@
     "text": "No purpose is left out",
     "enumeration": "8"
    },
-   "solution": "OMISSION"
+   "solution": "OMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left out",
+      "at": 14,
+      "note": "the clue uses a participle, while the answer is the noun for something treated that way"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "O",
+       "note": "no is read as nought, written O"
+      },
+      {
+       "words": "purpose",
+       "at": 3,
+       "gives": "MISSION",
+       "note": "a mission is a purpose, as in a mission in life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every possible aim has been included.",
+     "walkthrough": "'No purpose is left out' reads as one statement that everything is covered; 'No' and 'purpose' are really separate pieces.",
+     "definitionFit": "It is a thing that has been missed or neglected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,7 +189,36 @@
     "text": "Where the batsman may prosper?",
     "enumeration": "8"
    },
-   "solution": "INCREASE"
+   "solution": "INCREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prosper",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CREASE",
+     "parts": [
+      {
+       "words": "Where the batsman may",
+       "at": 0,
+       "note": "in cricket the batsman stands within a marked line at the wicket, and that is where his runs are made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer wonders which ground will bring him plenty of runs.",
+     "walkthrough": "In cricket, the crease is the line marking the batsman's ground. Said as two words, the answer tells you where he stands.",
+     "definitionFit": "To prosper is to thrive and grow, as a business or a family does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +232,34 @@
     "text": "Attribute of forlorn maiden's husband",
     "enumeration": "8"
    },
-   "solution": "TATTERED"
+   "solution": "TATTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attribute of forlorn maiden's husband",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attribute of forlorn maiden's husband",
+       "at": 0,
+       "note": "in the nursery rhyme 'This Is the House That Jack Built', the man who marries the maiden all forlorn has ragged clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable young woman's spouse has one notable quality.",
+     "walkthrough": "It relies on the nursery rhyme 'This Is the House That Jack Built', in which the 'maiden all forlorn' is kissed by a man 'all ... and torn'.",
+     "definitionFit": "The man in the rhyme is described by this word, meaning ragged, along with 'torn'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Attribute"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,6 +272,30 @@
    "clue": {
     "text": "Ignore the reduction",
     "enumeration": "8"
+   },
+   "solution": "DISCOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignore",
+      "at": 0,
+      "meaning": "to disregard something, as when dismissing a rumour"
+     },
+     {
+      "text": "the reduction",
+      "at": 7,
+      "meaning": "an amount taken off a price"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged to pay no attention to a cut.",
+     "walkthrough": "It reads as one instruction; cut it after 'Ignore' and each half means the same word.",
+     "definitionFit": "The verb means to disregard, and the noun is money off a price."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ignore"
+    }
    }
   },
   {
@@ -121,6 +309,30 @@
    "clue": {
     "text": "Confine the young medico",
     "enumeration": "6"
+   },
+   "solution": "INTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confine",
+      "at": 0,
+      "meaning": "to hold someone captive, especially an enemy alien in wartime"
+     },
+     {
+      "text": "the young medico",
+      "at": 8,
+      "meaning": "a junior hospital doctor in training, chiefly an American term"
+     }
+    ],
+    "explanation": {
+     "surface": "An order is given to lock up a junior doctor.",
+     "walkthrough": "It reads as one order, but the command and the person it seems to be aimed at each mean the same word.",
+     "definitionFit": "The verb means to detain without trial, and the noun is a newly qualified doctor in a hospital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Confine"
+    }
    }
   },
   {
@@ -134,6 +346,47 @@
    "clue": {
     "text": "State manages nothing but cotton",
     "enumeration": "6"
+   },
+   "solution": "CALICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cotton",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "State",
+       "at": 0,
+       "gives": "CAL",
+       "note": "Cal is a short form of California, an American state"
+      },
+      {
+       "words": "manages",
+       "at": 6,
+       "gives": "IC",
+       "note": "IC stands for in charge, and someone who manages is in charge"
+      },
+      {
+       "words": "nothing",
+       "at": 14,
+       "gives": "O",
+       "note": "nothing is nought, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One country's government runs a single industry, the cotton trade.",
+     "walkthrough": "'Nothing but' looks like 'only'; take 'nothing' alone, as a zero.",
+     "definitionFit": "It is a plain woven fabric made from that fibre, named after an Indian port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -147,6 +400,41 @@
    "clue": {
     "text": "High-class fur can be employed",
     "enumeration": "6"
+   },
+   "solution": "USABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be employed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High-class",
+       "at": 0,
+       "gives": "U",
+       "note": "U means upper-class, from the mid-century British talk of 'U and non-U' manners"
+      },
+      {
+       "words": "fur",
+       "at": 11,
+       "gives": "SABLE",
+       "note": "sable is a costly dark fur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Expensive animal pelts have their practical purposes.",
+     "walkthrough": "'Employed' has nothing to do with jobs here: it means put to work as a tool is.",
+     "definitionFit": "If a thing can be employed, it is fit for service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
    }
   },
   {
@@ -160,6 +448,30 @@
    "clue": {
     "text": "Deals with the pleasure trips",
     "enumeration": "6"
+   },
+   "solution": "TREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deals with",
+      "at": 0,
+      "meaning": "handles a subject, or gives a patient medical care"
+     },
+     {
+      "text": "the pleasure trips",
+      "at": 11,
+      "meaning": "outings or special enjoyments, often paid for by somebody else"
+     }
+    ],
+    "explanation": {
+     "surface": "An agent handles bookings for holiday excursions.",
+     "walkthrough": "It reads as one job, a travel agent's; split it after 'with' and the verb and the noun share one word.",
+     "definitionFit": "As a verb it means handles, and as a noun it means enjoyable outings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deals"
+    }
    }
   },
   {
@@ -174,7 +486,44 @@
     "text": "Inflammatory activity can be seen, or so we hear",
     "enumeration": "6"
    },
-   "solution": "INCITE"
+   "solution": "INCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflammatory activity",
+      "at": 0,
+      "note": "the clue names the activity with a noun, while the answer is the verb for doing it"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INCITE",
+     "indicators": [
+      {
+       "text": "or so we hear",
+       "at": 35,
+       "note": "this says to go by the ear, so a phrase is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can be seen",
+       "at": 22,
+       "gives": "INSIGHT",
+       "note": "something that can be seen is in sight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are reports that visible unrest is being stirred up.",
+     "walkthrough": "'Inflammatory' may suggest a medical swelling; here it is the kind that inflames a crowd.",
+     "definitionFit": "To stir people up to violence or anger is to inflame them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inflammatory"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,6 +536,48 @@
    "clue": {
     "text": "Measure within condition of the star",
     "enumeration": "8"
+   },
+   "solution": "STELLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the star",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 8,
+       "note": "within means inside, so one piece sits in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "condition",
+       "at": 15,
+       "gives": "STATE",
+       "note": "a condition is a state, as in a state of disrepair"
+      },
+      {
+       "words": "Measure",
+       "at": 0,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone assesses how healthy a celebrity is.",
+     "walkthrough": "The 'star' is not a performer but a shape or a heavenly body.",
+     "definitionFit": "It is an adjective meaning star-shaped, from the Latin word stella."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -200,6 +591,35 @@
    "clue": {
     "text": "Picked out the best, but not necessarily in the garden",
     "enumeration": "6"
+   },
+   "solution": "SEEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picked out the best, but not necessarily in the garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Picked out the best, but not necessarily in the garden",
+       "at": 0,
+       "note": "tennis organisers pick out the best players and keep them apart in the draw; the same word describes a sown garden bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody chose the finest blooms, though perhaps from elsewhere.",
+     "walkthrough": "'Garden' suggests choosing flowers or vegetables; 'not necessarily' sends you to a sports tournament such as Wimbledon, where the best players are ranked before the draw.",
+     "definitionFit": "Tournament organisers rank the top players this way, and gardeners do it to lawns and beds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "garden"
+    }
    }
   },
   {
@@ -213,6 +633,42 @@
    "clue": {
     "text": "Two allowed to be decorative?",
     "enumeration": "8"
+   },
+   "solution": "BRACELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be decorative",
+      "at": 12,
+      "note": "the clue gives the purpose of the thing, while the answer is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two",
+       "at": 0,
+       "gives": "BRACE",
+       "note": "a brace is a pair, as in a brace of pheasants"
+      },
+      {
+       "words": "allowed",
+       "at": 4,
+       "gives": "LET",
+       "note": "allowed means let"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of people are given permission to look ornamental.",
+     "walkthrough": "The definition says only what the object is for: it is worn as an ornament.",
+     "definitionFit": "It is jewellery worn on the wrist, there purely as an ornament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Two"
+    }
    }
   },
   {
@@ -227,7 +683,49 @@
     "text": "Left-winger in expanding economy manifests lack of interest",
     "enumeration": "7"
    },
-   "solution": "BOREDOM"
+   "solution": "BOREDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of interest",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expanding economy",
+       "at": 15,
+       "gives": "BOOM",
+       "note": "a boom is a time of rapid economic growth"
+      },
+      {
+       "words": "Left-winger",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a socialist or communist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A socialist shows no enthusiasm for a time of economic growth.",
+     "walkthrough": "With an 'expanding economy' nearby, 'interest' suggests what a bank pays; it is simply attention.",
+     "definitionFit": "Someone who finds nothing to hold their attention feels this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,10 +745,47 @@
      }
     ]
    },
+   "solution": "BON",
    "group": [
     "13-across",
     "25-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "continental confectionery",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice as",
+       "at": 29,
+       "note": "twice means two times over, so one short word is written out and then written again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good",
+       "at": 38,
+       "gives": "BON",
+       "note": "good in French is 'bon'; 'continental' hints at the foreign language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether European sweets are doubly superior to others.",
+     "walkthrough": "'Twice as good' reads as a comparison of quality, but it is an instruction to repeat a word. 'Continental' does extra service by hinting that the word is French.",
+     "definitionFit": "It is a sweet with a French name, often chocolate with a soft filling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "twice"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +799,35 @@
     "text": "May be crossed in love, said Sheridan",
     "enumeration": "6"
    },
-   "solution": "OYSTER"
+   "solution": "OYSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be crossed in love, said Sheridan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May be crossed in love, said Sheridan",
+       "at": 0,
+       "note": "a line in Sheridan's play The Critic says that a certain shellfish may be disappointed in love"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright comments that romance can go wrong.",
+     "walkthrough": "This is a quotation to recognise: Richard Brinsley Sheridan was an 18th-century dramatist, and the line comes from his comedy The Critic. There is no letter play.",
+     "definitionFit": "In The Critic, this shellfish is what 'may be crossed in love'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "crossed"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,10 +847,35 @@
      }
     ]
    },
+   "solution": "RAG",
    "group": [
     "15-down",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gained by playful students, perhaps",
+      "at": 0,
+      "meaning": "a student ... is a run of pranks and stunts for charity"
+     },
+     {
+      "text": "holds only oddments",
+      "at": 41,
+      "meaning": "a container for scraps of cloth"
+     }
+    ],
+    "explanation": {
+     "surface": "Fun-loving undergraduates win a prize containing nothing but odds and ends.",
+     "walkthrough": "In Britain, students hold a 'rag', a week of stunts to collect money for charity. What they 'bag' there is their gain.",
+     "definitionFit": "One reading is the haul from a students' charity stunt; the other is a sack of cloth scraps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "playful"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +887,8 @@
    "length": 3,
    "clue": {
     "text": "See 15"
-   }
+   },
+   "solution": "BAG"
   },
   {
    "number": 17,
@@ -313,7 +902,40 @@
     "text": "A new lad appears from the old realm",
     "enumeration": "7"
    },
-   "solution": "DANELAW"
+   "solution": "DANELAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old realm",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 10,
+       "note": "appears suggests something turning up in a different guise, so the letters present themselves in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A new lad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man turns up from an ancient kingdom.",
+     "walkthrough": "'New' looks like the signal to rearrange, but its letters are needed in the mixture. The realm was the part of England under Viking rule from the ninth century.",
+     "definitionFit": "It was the area of northern and eastern England once ruled by the Danes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +949,43 @@
     "text": "Taking what sounds like a nap",
     "enumeration": "8"
    },
-   "solution": "WRESTING"
+   "solution": "WRESTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WRESTING",
+     "indicators": [
+      {
+       "text": "what sounds like",
+       "at": 7,
+       "note": "this says to go by the ear, so a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nap",
+       "at": 24,
+       "gives": "RESTING",
+       "note": "having a nap is resting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is apparently having a short sleep.",
+     "walkthrough": "'Taking a nap' runs together as one phrase, but 'Taking' stands alone as the definition.",
+     "definitionFit": "To pull something from another person's grasp by force is to take it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Taking"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +999,30 @@
     "text": "Rush in an effort to foil eaves droppers",
     "enumeration": "8"
    },
-   "solution": "SCRAMBLE"
+   "solution": "SCRAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rush",
+      "at": 0,
+      "meaning": "to hurry in a disorderly way"
+     },
+     {
+      "text": "in an effort to foil eaves droppers",
+      "at": 5,
+      "meaning": "to jumble a telephone or radio signal so that anyone listening in cannot understand it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hurries to stop people listening in.",
+     "walkthrough": "The second half says why the thing is done, not what it is: a telephone message is jumbled to keep it secret.",
+     "definitionFit": "One sense is to hurry in disorder, the other to make a phone call unintelligible to listeners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rush"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1036,40 @@
     "text": "Sad peers are somehow slandered",
     "enumeration": "8"
    },
-   "solution": "ASPERSED"
+   "solution": "ASPERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slandered",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are somehow",
+       "at": 10,
+       "note": "are somehow means exist in some other way, so the letters take up a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sad peers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unhappy members of the House of Lords have been defamed.",
+     "walkthrough": "'Peers' are members of the British nobility in the surface; here the word is only letters to rearrange.",
+     "definitionFit": "To cast aspersions on people is to damage their good name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peers"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1083,48 @@
     "text": "Former king holds high cards for famous three",
     "enumeration": "6"
    },
-   "solution": "GRACES"
+   "solution": "GRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "famous three",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 12,
+       "note": "holds means has in hand, so the first piece has the next one beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Former king",
+       "at": 0,
+       "gives": "GR",
+       "note": "GR is George Rex, the royal cipher of the British kings named George"
+      },
+      {
+       "words": "high cards",
+       "at": 18,
+       "gives": "ACES",
+       "note": "aces are the highest cards in many games"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deposed monarch has a winning poker hand of three.",
+     "walkthrough": "'Three' looks like three of a kind at cards, but it is a trio of goddesses.",
+     "definitionFit": "In Greek myth they were three sister goddesses of charm and beauty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "three"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1138,41 @@
     "text": "Crowded meal in the room",
     "enumeration": "6"
    },
-   "solution": "CLOSET"
+   "solution": "CLOSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "room",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crowded",
+       "at": 0,
+       "gives": "CLOSE",
+       "note": "crowded together means close, as in close ranks"
+      },
+      {
+       "words": "meal",
+       "at": 8,
+       "gives": "T",
+       "note": "tea is a light afternoon meal, and T stands for it because the letter's name sounds the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Too many diners are packed in to eat.",
+     "walkthrough": "The meal is a British one: tea, shortened to a single letter. The clue gives no separate signal for that shortening.",
+     "definitionFit": "It is an old word for a small private room, used for study or prayer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crowded"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1186,42 @@
     "text": "Hound consumed the poor man it seems",
     "enumeration": "6"
    },
-   "solution": "CURATE"
+   "solution": "CURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the poor man it seems",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hound",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a dog, usually a mongrel or a bad-tempered one"
+      },
+      {
+       "words": "consumed",
+       "at": 6,
+       "gives": "ATE",
+       "note": "consumed means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog has apparently devoured an unfortunate fellow.",
+     "walkthrough": "The 'poor man' is not the dog's victim. He is a junior clergyman, whose low pay was proverbial: 'as poor as a church mouse'.",
+     "definitionFit": "He is a junior parish clergyman, traditionally badly paid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1235,41 @@
     "text": "Pass over the Spanish music man",
     "enumeration": "6"
    },
-   "solution": "HANDEL"
+   "solution": "HANDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music man",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pass over",
+       "at": 0,
+       "gives": "HAND",
+       "note": "to pass something over to someone is to hand it to them"
+      },
+      {
+       "words": "the Spanish",
+       "at": 10,
+       "gives": "EL",
+       "note": "the Spanish word for 'the' is el"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests ignoring a musician from Spain.",
+     "walkthrough": "'Spanish' seems to describe the musician, but it belongs with 'the'. The man was born in Germany and worked in London.",
+     "definitionFit": "He was the composer of Messiah and the Water Music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1296,30 @@
     "text": "Rough way to provide refreshments?",
     "enumeration": "6"
    },
-   "solution": "BUFFET"
+   "solution": "BUFFET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rough",
+      "at": 0,
+      "meaning": "to knock someone about, as in 'rough up'"
+     },
+     {
+      "text": "way to provide refreshments",
+      "at": 6,
+      "meaning": "a meal set out for guests to serve themselves"
+     }
+    ],
+    "explanation": {
+     "surface": "The catering at this event leaves something to be desired.",
+     "walkthrough": "'Rough' looks like an adjective for the catering; it is a verb, to knock about. The two senses are pronounced differently.",
+     "definitionFit": "The verb means to batter, as wind does, and the noun is a self-service meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rough"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,10 +1330,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Archbishop gives a lead to this example of!",
+    "text": "Archbishop gives a lead to this example of 1",
     "enumeration": "8"
    },
-   "solution": "LAUDANUM"
+   "solution": "LAUDANUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archbishop gives a lead to this example of 1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Archbishop gives a lead to this example of 1",
+       "at": 0,
+       "note": "William Laud was Archbishop of Canterbury under Charles I, and his surname opens the name of a drug of the kind entered at 1 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior churchman sets an example for others to follow.",
+     "walkthrough": "The archbishop's surname gives only the first four letters ('a lead'); the clue has no wordplay for the rest, so the definition must do it. The '1' sends you to 1 across.",
+     "definitionFit": "It is a tincture of opium, once widely taken as a painkiller and sleeping draught."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1374,41 @@
     "text": "Points to the headland as the way to freedom",
     "enumeration": "6"
    },
-   "solution": "ESCAPE"
+   "solution": "ESCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the way to freedom",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "ES",
+       "note": "E and S are east and south, two points of the compass"
+      },
+      {
+       "words": "the headland",
+       "at": 10,
+       "gives": "CAPE",
+       "note": "a cape is a headland jutting into the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone indicates the promontory where a prisoner could get away.",
+     "walkthrough": "'Points' looks like a verb, a finger being aimed, but it is a plural noun: compass points.",
+     "definitionFit": "A prisoner's route out to liberty is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
+   }
   },
   {
    "number": 28,
@@ -485,6 +1427,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STANDOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0,
+      "meaning": "a rugby half-back who links the forwards and the backs, also called the fly-half"
+     },
+     {
+      "text": "who might be rather snooty",
+      "at": 7,
+      "meaning": "describes a person who is aloof and keeps others at a distance"
+     }
+    ],
+    "explanation": {
+     "surface": "A sportsman seems to think himself above everyone else.",
+     "walkthrough": "The player is in rugby, where this is another name for the fly-half. The second half is an adjective for a distant manner.",
+     "definitionFit": "One is a rugby position, the other an adjective for someone cold and aloof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Player"
+    }
    }
   },
   {
@@ -498,6 +1464,49 @@
    "clue": {
     "text": "Transport after the game when there's rain about?",
     "enumeration": "6"
+   },
+   "solution": "NIMBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when there's rain about",
+      "at": 25,
+      "note": "the clue gives the occasion on which the thing is seen, while the answer is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after sets the order: one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the game",
+       "at": 16,
+       "gives": "NIM",
+       "note": "nim is a game in which players take turns to remove counters from piles"
+      },
+      {
+       "words": "Transport",
+       "at": 0,
+       "gives": "BUS",
+       "note": "a bus is a form of public transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wet fans wonder how to get home from the match.",
+     "walkthrough": "The 'game' suggests a football match, but it is a mathematical game played with piles of counters.",
+     "definitionFit": "It is a dark rain cloud, so one is overhead in wet weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -517,6 +1526,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THECLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right material for 23",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Right material for 23",
+       "at": 0,
+       "note": "the solution at 23 down is a junior clergyman; clergy as a body share a name with woven fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found just the right fabric for a purpose.",
+     "walkthrough": "'Material' is both fabric and what a person is made of. The '23' sends you to 23 down, a junior clergyman.",
+     "definitionFit": "This phrase is a name for the clergy, and the noun in it also means fabric."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -531,7 +1569,39 @@
     "text": "Chaotically geared by consent",
     "enumeration": "6"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by consent",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Chaotically",
+       "at": 0,
+       "note": "chaotically means in a disorderly way, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "geared",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With everyone's approval, a machine has been set up in a muddle.",
+     "definitionFit": "Something settled by consent has been accepted by everyone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "geared"
+    }
+   }
   }
  ]
 }
