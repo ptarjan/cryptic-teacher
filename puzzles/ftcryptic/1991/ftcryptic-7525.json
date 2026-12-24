@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "1-across": "CASCADING",
    "1-down": "CODED",
@@ -35,8 +35,43 @@
    "26-across": "ASCOT",
    "27-across": "KENYA",
    "28-across": "GASMETERS"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "GIBBONS",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "POSER",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DEPRESSION",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "MAGISTRATE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "EVENING",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ASHEN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +85,66 @@
     "text": "Causing an accountant to give voice about a rogue's gushing",
     "enumeration": "9"
    },
-   "solution": "CASCADING"
+   "solution": "CASCADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gushing",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Causing",
+       "at": 0,
+       "note": "one thing causing another comes first and leads straight into it, so this piece stands in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an accountant",
+       "at": 8,
+       "gives": "CA",
+       "note": "CA is short for chartered accountant"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 36,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to give voice",
+         "at": 22,
+         "gives": "SING",
+         "note": "to sing is to use the voice"
+        },
+        {
+         "words": "a rogue's",
+         "at": 42,
+         "gives": "CAD",
+         "note": "a cad is a dishonourable man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A finance professional is driven to speak out over a scoundrel's effusive talk.",
+     "walkthrough": "'Gushing' suggests a flatterer's flow of words; the definition is about water. 'Give voice' is musical rather than a matter of opinion.",
+     "definitionFit": "Water gushing down a rock face pours in a rapid, falling stream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gushing"
+    }
+   }
   },
   {
    "number": 1,
@@ -64,7 +158,41 @@
     "text": "Paid for as received — a newsman made secret arrangements",
     "enumeration": "5"
    },
-   "solution": "CODED"
+   "solution": "CODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made secret arrangements",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Paid for as received",
+       "at": 0,
+       "gives": "COD",
+       "note": "goods settled up on arrival are sent COD, cash on delivery"
+      },
+      {
+       "words": "newsman",
+       "at": 25,
+       "gives": "ED",
+       "note": "ED is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist takes payment for goods on arrival and strikes a furtive deal.",
+     "walkthrough": "The 'secret arrangements' are not a shady deal but letters or signs arranged so that outsiders cannot read them.",
+     "definitionFit": "Someone who arranged a message in cipher, to keep it secret, did this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangements"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,6 +205,41 @@
    "clue": {
     "text": "Her poem as translated could well convey a message",
     "enumeration": "9"
+   },
+   "solution": "SEMAPHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could well convey a message",
+      "at": 23,
+      "note": "the clue describes what the system can do, rather than naming it with a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translated",
+       "at": 12,
+       "note": "translated means turned into another form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her poem as",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's verse, put into another language, may still get its meaning across.",
+     "walkthrough": "'As' looks like part of 'as translated', but its two letters are needed in the mixture.",
+     "definitionFit": "Signalling with flags held in set positions is a way to send words over a distance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translated"
+    }
    }
   },
   {
@@ -90,6 +253,68 @@
    "clue": {
     "text": "Check \"X\" on entering a bus, is quite sober",
     "enumeration": "10"
+   },
+   "solution": "ABSTEMIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite sober",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "on entering",
+         "at": 10,
+         "note": "something entering goes inside, so one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bus",
+         "at": 24,
+         "gives": "BUS",
+         "note": "the vehicle is used just as it is spelt"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Check",
+           "at": 0,
+           "gives": "STEM",
+           "note": "to stem a flow is to check it"
+          },
+          {
+           "words": "X",
+           "at": 7,
+           "gives": "IO",
+           "note": "X is the Roman numeral ten, and the figures 10 look like the letters IO"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inspector ticks a box while boarding public transport, without having had a drink.",
+     "walkthrough": "The quoted 'X' looks like a mark on a form; it is a Roman numeral, rewritten as the figures 1 and 0.",
+     "definitionFit": "Someone who takes little or no alcohol, and is moderate in habits, stays sober."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
    }
   },
   {
@@ -104,7 +329,35 @@
     "text": "The artist laid it on thick",
     "enumeration": "7"
    },
-   "solution": "IMPASTO"
+   "solution": "IMPASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The artist laid it on thick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The artist laid it on thick",
+       "at": 0,
+       "note": "to lay it on thick usually means to exaggerate or flatter; here the thing laid on is real paint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is exaggerating or flattering somebody shamelessly.",
+     "walkthrough": "Take the idiom literally: 'it' is the paint, applied so heavily that the brush or knife marks stand up from the canvas.",
+     "definitionFit": "This is the technique of applying paint in heavy layers, as Van Gogh did."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thick"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,6 +370,30 @@
    "clue": {
     "text": "A sculptor of monkeys",
     "enumeration": "7"
+   },
+   "solution": "GIBBONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sculptor",
+      "at": 0,
+      "meaning": "Grinling, the seventeenth-century wood carver whose work is in St Paul's Cathedral in London"
+     },
+     {
+      "text": "monkeys",
+      "at": 14,
+      "meaning": "used loosely for long-armed, tree-swinging primates of south-east Asia"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist specialises in carving statues of primates.",
+     "walkthrough": "The phrase looks like one person's speciality; split it at 'of'. Strictly the animals are apes, since they have no tails.",
+     "definitionFit": "Grinling was a famous carver in wood, and the animals are small apes, loosely called monkeys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -130,6 +407,30 @@
    "clue": {
     "text": "A model's vexed question",
     "enumeration": "5"
+   },
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A model",
+      "at": 0,
+      "meaning": "someone who sits or stands for an artist or photographer"
+     },
+     {
+      "text": "vexed question",
+      "at": 10,
+      "meaning": "a problem that puzzles people and is hard to settle"
+     }
+    ],
+    "explanation": {
+     "surface": "A fashion mannequin asks something in an irritated tone.",
+     "walkthrough": "The 's looks like a possessive but stands for 'is', joining two separate meanings.",
+     "definitionFit": "One who holds a position for an artist, or a problem that is baffling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -143,6 +444,41 @@
    "clue": {
     "text": "Coppers help, so get rewarded",
     "enumeration": "4"
+   },
+   "solution": "PAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rewarded",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Coppers",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the abbreviation for pence, small British coins made of copper or bronze"
+      },
+      {
+       "words": "help",
+       "at": 8,
+       "gives": "AID",
+       "note": "aid is another word for assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police officers lend a hand and receive a bonus for it.",
+     "walkthrough": "'Coppers' suggests police officers, a British slang use; here they are small change.",
+     "definitionFit": "Workers rewarded for what they do have been given money for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coppers"
+    }
    }
   },
   {
@@ -157,7 +493,39 @@
     "text": "Surprisingly, takes the prize",
     "enumeration": "5"
    },
-   "solution": "STAKE"
+   "solution": "STAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the prize",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Surprisingly",
+       "at": 0,
+       "note": "surprisingly means not in the expected way, so the letters appear in an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "takes",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outsider wins the trophy against all the odds.",
+     "definitionFit": "The money put up for a horse race is the prize that the winner collects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +539,41 @@
     "text": "Stand out against insect repellent",
     "enumeration": "9"
    },
-   "solution": "RESISTANT"
+   "solution": "RESISTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repellent",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stand out against",
+       "at": 0,
+       "gives": "RESIST",
+       "note": "to stand out against something is to oppose it"
+      },
+      {
+       "words": "insect",
+       "at": 18,
+       "gives": "ANT",
+       "note": "an ant is a small insect that lives in colonies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to the use of a spray that keeps bugs away.",
+     "walkthrough": "'Insect repellent' reads as one product, but the words part company: one is a piece of the wordplay and the other is the definition.",
+     "definitionFit": "A water-repellent cloth is one that withstands water, and either word can end that phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repellent"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +587,53 @@
     "text": "People having a large number returned several",
     "enumeration": "5"
    },
-   "solution": "DEMOS"
+   "solution": "DEMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a large number",
+       "at": 14,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 29,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "several",
+         "at": 38,
+         "gives": "SOME",
+         "note": "several and some both mean an unspecified number"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shoppers who had bought plenty of goods took a few of them back.",
+     "walkthrough": "'Returned several' sounds like goods going back to a shop, but it turns only one word round.",
+     "definitionFit": "This is the Greek word for the common people, the root of 'democracy'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +647,40 @@
     "text": "Barmen pin a club's letters all over the place",
     "enumeration": "9"
    },
-   "solution": "PUBLICANS"
+   "solution": "PUBLICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters all over the place",
+       "at": 20,
+       "note": "letters all over the place are scattered, so they have to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pin a club's",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bar staff stick a society's correspondence up on every wall.",
+     "walkthrough": "'Letters' suggests the club's post, but these are letters of the alphabet.",
+     "definitionFit": "Men who run pubs serve behind the bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,6 +693,29 @@
    "clue": {
     "text": "A pit occasioning some gloominess",
     "enumeration": "10"
+   },
+   "solution": "DEPRESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pit",
+      "at": 0,
+      "meaning": "a sunken place or hollow in the ground"
+     },
+     {
+      "text": "some gloominess",
+      "at": 18,
+      "meaning": "a spell of low spirits"
+     }
+    ],
+    "explanation": {
+     "surface": "A coal mine is making the people around it rather miserable.",
+     "definitionFit": "The word covers both a hollow in the ground and a spell of low spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pit"
+    }
    }
   },
   {
@@ -225,6 +729,40 @@
    "clue": {
     "text": "Disorder in the home's soon set straight",
     "enumeration": "4"
+   },
+   "solution": "MESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disorder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says that the answer is found inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the home's soon set straight",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untidy house is quickly made neat again.",
+     "walkthrough": "'Set straight' promises a tidy ending, but it is only the tail of the text being searched.",
+     "definitionFit": "A room in disorder is an untidy one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "straight"
+    }
    }
   },
   {
@@ -239,7 +777,35 @@
     "text": "An individual who tries and tries",
     "enumeration": "10"
    },
-   "solution": "MAGISTRATE"
+   "solution": "MAGISTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An individual who tries and tries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An individual who tries and tries",
+       "at": 0,
+       "note": "to try can mean to hear a case in court, and this person does it again and again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined person never gives up, however often they fail.",
+     "walkthrough": "'Tries and tries' suggests perseverance; the trying is done in court, to one defendant after another.",
+     "definitionFit": "A justice who sits in a lower court hears case after case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tries"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +819,52 @@
     "text": "A condition both for and against one's nothing!",
     "enumeration": "7"
    },
-   "solution": "PROVISO"
+   "solution": "PROVISO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "both for",
+       "at": 12,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "against",
+       "at": 25,
+       "gives": "V",
+       "note": "V is short for versus, as in a fixture list"
+      },
+      {
+       "words": "one's",
+       "at": 33,
+       "gives": "IS",
+       "note": "I is the Roman numeral one, and the 's is kept"
+      },
+      {
+       "words": "nothing",
+       "at": 39,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who sees both sides of a requirement decides that it does not matter.",
+     "definitionFit": "A clause in an agreement that makes it depend on something is a condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "condition"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +878,41 @@
     "text": "Jabberwocky flower bird",
     "enumeration": "9"
    },
-   "solution": "POPPYCOCK"
+   "solution": "POPPYCOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jabberwocky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flower",
+       "at": 12,
+       "gives": "POPPY",
+       "note": "a poppy is a red wild flower"
+      },
+      {
+       "words": "bird",
+       "at": 19,
+       "gives": "COCK",
+       "note": "a cock is a male bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange winged creature with petals has strayed out of Lewis Carroll's poem.",
+     "walkthrough": "Lewis Carroll's poem 'Jabberwocky' is so full of invented words that its title came to mean any meaningless language.",
+     "definitionFit": "Both words mean nonsense, meaningless talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jabberwocky"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,6 +925,40 @@
    "clue": {
     "text": "Welsh place, as new as can be",
     "enumeration": "7"
+   },
+   "solution": "SWANSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 23,
+       "note": "can be says that the letters are able to become something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as new as",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Wales has been built with everything thoroughly modern.",
+     "walkthrough": "'As new as can be' is a stock phrase for brand new; only its last two words are the instruction.",
+     "definitionFit": "This is a coastal city in south Wales, the birthplace of Dylan Thomas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -294,7 +973,31 @@
     "text": "Display a single glass?",
     "enumeration": "9"
    },
-   "solution": "SPECTACLE"
+   "solution": "SPECTACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display",
+      "at": 0,
+      "meaning": "a striking public show"
+     },
+     {
+      "text": "a single glass?",
+      "at": 8,
+      "meaning": "glasses are a pair of lenses for the eyes, so the question mark invites a singular for just one of them"
+     }
+    ],
+    "explanation": {
+     "surface": "A shop puts just one wine goblet in its window.",
+     "walkthrough": "The glass looks like something to drink from or to put on show. It is eyewear, normally only spoken of in the plural.",
+     "definitionFit": "It is a striking show, and also a fanciful singular for one half of a pair of glasses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "glass"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,6 +1010,41 @@
    "clue": {
     "text": "Venture quietly to carry on",
     "enumeration": "7"
+   },
+   "solution": "PRESUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quietly",
+       "at": 8,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "to carry on",
+       "at": 16,
+       "gives": "RESUME",
+       "note": "to resume is to continue after a break"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business undertaking is to keep going without drawing attention to itself.",
+     "walkthrough": "'Venture' looks like a noun, a business enterprise; it is a verb here.",
+     "definitionFit": "To venture to do something is to dare to do it, perhaps without permission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Venture"
+    }
    }
   },
   {
@@ -320,6 +1058,31 @@
    "clue": {
     "text": "Time for getting uniform",
     "enumeration": "7"
+   },
+   "solution": "EVENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "meaning": "the part of the day between afternoon and night"
+     },
+     {
+      "text": "getting uniform",
+      "at": 9,
+      "meaning": "making or becoming level, as in smoothing out differences"
+     }
+    ],
+    "explanation": {
+     "surface": "A new recruit is due to collect their official outfit.",
+     "walkthrough": "'Uniform' looks like clothing for a soldier or a pupil; it is an adjective meaning level or regular.",
+     "definitionFit": "One sense is the close of the day, and the other is making things level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -334,7 +1097,48 @@
     "text": "Intend to appear in torn clothing",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clothing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to appear in",
+       "at": 7,
+       "note": "appearing in something means being inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "torn",
+       "at": 20,
+       "gives": "RENT",
+       "note": "rent is the past participle of rend, to tear"
+      },
+      {
+       "words": "Intend",
+       "at": 0,
+       "gives": "AIM",
+       "note": "to aim to do something is to intend it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans to go out in public wearing rags.",
+     "walkthrough": "'Torn clothing' looks like a single phrase, but the two words do different jobs.",
+     "definitionFit": "This is an old or literary word for clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,6 +1151,42 @@
    "clue": {
     "text": "Manage with a smaller amount, having no ladder",
     "enumeration": "7"
+   },
+   "solution": "RUNLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having no ladder",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Manage",
+       "at": 0,
+       "gives": "RUN",
+       "note": "to run a business is to manage it"
+      },
+      {
+       "words": "a smaller amount",
+       "at": 12,
+       "gives": "LESS",
+       "note": "less means a smaller quantity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decorator has to cope with a reduced supply and nothing to climb.",
+     "walkthrough": "The ladder is not for climbing: it is the British word for the line of dropped stitches in a pair of tights, which Americans call a run.",
+     "definitionFit": "Tights with no ladder have no line of unravelled stitches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ladder"
+    }
    }
   },
   {
@@ -360,6 +1200,39 @@
    "clue": {
     "text": "The period is certainly right",
     "enumeration": "4"
+   },
+   "solution": "YEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "certainly",
+       "at": 14,
+       "gives": "YEA",
+       "note": "yea is an old word for yes, or indeed"
+      },
+      {
+       "words": "right",
+       "at": 24,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that the historical era has been correctly identified.",
+     "definitionFit": "Twelve months make up this period of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -373,6 +1246,30 @@
    "clue": {
     "text": "Wooden — not in the least colourful",
     "enumeration": "5"
+   },
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wooden",
+      "at": 0,
+      "meaning": "made from the timber of a particular tree, used for tool handles and bats"
+     },
+     {
+      "text": "not in the least colourful",
+      "at": 9,
+      "meaning": "very pale or grey, as a face is after a shock"
+     }
+    ],
+    "explanation": {
+     "surface": "A stiff actor gives a thoroughly drab performance.",
+     "walkthrough": "'Wooden' and 'colourful' suggest a review of someone's acting; one is about timber and the other about a pale face.",
+     "definitionFit": "One sense is made from a kind of timber, and the other is as grey as the remains of a fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wooden"
+    }
    }
   },
   {
@@ -386,6 +1283,47 @@
    "clue": {
     "text": "Restores control by the USA",
     "enumeration": "10"
+   },
+   "solution": "REINSTATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restores",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "control",
+       "at": 9,
+       "gives": "REIN",
+       "note": "a rein is a strap for controlling a horse, and so a means of control"
+      },
+      {
+       "words": "the USA",
+       "at": 20,
+       "gives": "STATES",
+       "note": "the States is an everyday name for the USA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Washington's power is brought back over a territory.",
+     "definitionFit": "Someone who gives a person their old job back restores them to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -399,6 +1337,40 @@
    "clue": {
     "text": "Places where sties may be built",
     "enumeration": "5"
+   },
+   "solution": "SITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be built",
+       "at": 19,
+       "note": "may be built says that the letters can be put together to make something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sties",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is looking for land on which to house some pigs.",
+     "walkthrough": "The clue as a whole is also a fair description of the answer, since land for building on is just what the pig-keeper needs.",
+     "definitionFit": "These are locations, such as plots of land set aside for building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "built"
+    }
    }
   },
   {
@@ -412,6 +1384,51 @@
    "clue": {
     "text": "Making a note on a plot",
     "enumeration": "4"
+   },
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plot",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in an answer that runs downwards, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "note",
+       "at": 9,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      },
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone jots down a comment about the storyline of a novel.",
+     "walkthrough": "The plot is not a story but a patch of ground, and the note is musical.",
+     "definitionFit": "A plot is a piece of land, a measured stretch of ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
    }
   },
   {
@@ -425,6 +1442,40 @@
    "clue": {
     "text": "Well-shaped white rose that's really \"different\"",
     "enumeration": "9"
+   },
+   "solution": "OTHERWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "really \"different\"",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Well-shaped",
+       "at": 0,
+       "note": "well-shaped says that the letters have been formed into a proper new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "white rose",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pale garden bloom has a fine form that sets it apart from the rest.",
+     "walkthrough": "The white rose is the emblem of Yorkshire, but here it is only a set of letters.",
+     "definitionFit": "If the facts are different from what you thought, they are not so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well-shaped"
+    }
    }
   },
   {
@@ -439,7 +1490,57 @@
     "text": "A good man will hold firm where speed's the thing!",
     "enumeration": "5"
    },
-   "solution": "ASCOT"
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where speed's the thing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "will hold",
+         "at": 11,
+         "note": "to hold something is to have it inside, so one part wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good man",
+         "at": 2,
+         "gives": "ST",
+         "note": "ST is short for saint"
+        },
+        {
+         "words": "firm",
+         "at": 21,
+         "gives": "CO",
+         "note": "CO is short for company"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable fellow keeps a steady grip on the wheel in a fast race.",
+     "walkthrough": "'Hold firm' reads as standing fast, but 'firm' is a business.",
+     "definitionFit": "This is a racecourse in Berkshire, England, where the fastest horse wins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1554,40 @@
     "text": "Only a little silken yarn Is produced in this country",
     "enumeration": "5"
    },
-   "solution": "KENYA"
+   "solution": "KENYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this country",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Only a little",
+       "at": 0,
+       "note": "only a little of something is just a part of it, so the answer is a stretch of the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silken yarn Is produced",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A land manufactures a very small quantity of fine thread.",
+     "walkthrough": "'Is produced in this country' looks like the definition, but only 'this country' names a place; 'is produced' is more text to search.",
+     "definitionFit": "This is a republic in east Africa, with Nairobi as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 28,
@@ -473,7 +1607,35 @@
      }
     ]
    },
-   "solution": "GASMETERS"
+   "solution": "GASMETERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't reveal the extent of careless talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't reveal the extent of careless talk",
+       "at": 0,
+       "note": "idle chatter shares its name with a household fuel, and these devices measure only the fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some discreet people keep quiet about how much gossip is going on.",
+     "walkthrough": "Idle chatter is called 'gas', so the devices sound as if they should measure it; they record only the household fuel.",
+     "definitionFit": "They show how much fuel a home has used, not how much its occupants chatter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "talk"
+    }
+   }
   }
  ]
 }
