@@ -52,12 +52,14 @@
    "12-across": {
     "answer": "FLAMBE",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "FLABBY"
    },
    "13-across": {
     "answer": "BALL",
     "sure": 20,
-    "flag": true
+    "flag": true,
+    "now": "SAIL"
    },
    "17-down": {
     "answer": "STREAMER",
@@ -106,6 +108,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -119,7 +124,12 @@
     "text": "Tins across Insects,",
     "enumeration": "11"
    },
-   "solution": "BUTTERFLIES"
+   "solution": "BUTTERFLIES",
+   "annotationWithheld": {
+    "why": "Held as 'Tins across Insects,': the start is garbled and the clue breaks off at a comma, so any wordplay or link to 7 down is missing.",
+    "clue": "Tins across Insects,",
+    "answer": "BUTTERFLIES"
+   }
   },
   {
    "number": 1,
@@ -133,7 +143,12 @@
     "text": "Erif.",
     "enumeration": "8"
    },
-   "solution": "BACKFIRE"
+   "solution": "BACKFIRE",
+   "annotationWithheld": {
+    "why": "Held as 'Erif': it is FIRE written back, which gives BACK + FIRE, but no word defines the answer.",
+    "clue": "Erif.",
+    "answer": "BACKFIRE"
+   }
   },
   {
    "number": 2,
@@ -147,7 +162,12 @@
     "text": "The Prime Minister, in short, is in health.",
     "enumeration": "7"
    },
-   "solution": "TOPMAST"
+   "solution": "TOPMAST",
+   "annotationWithheld": {
+    "why": "Held as 'The Prime Minister, in short, is in health': PM goes inside TOAST, which uses the whole clue, and no word defines the answer.",
+    "clue": "The Prime Minister, in short, is in health.",
+    "answer": "TOPMAST"
+   }
   },
   {
    "number": 3,
@@ -161,7 +181,53 @@
     "text": "A French maid got up and went first to be honoured.",
     "enumeration": "8"
    },
-   "solution": "ENNOBLED"
+   "solution": "ENNOBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be honoured",
+      "at": 36,
+      "note": "the clue's phrase describes the state of someone who has received an honour"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "got up",
+         "at": 14,
+         "note": "got up means rose, so in a down light the letters it acts on climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A French maid",
+         "at": 0,
+         "gives": "BONNE",
+         "note": "bonne is the French word for a maidservant"
+        }
+       ]
+      },
+      {
+       "words": "went first",
+       "at": 25,
+       "gives": "LED",
+       "note": "to go first is to lead, and the past tense is led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant from Paris rises early and is first in line for a medal.",
+     "definitionFit": "Someone raised to the peerage has been given a noble title, a high honour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 4,
@@ -175,7 +241,35 @@
     "text": "Spare-time, as it were.",
     "enumeration": "4"
    },
-   "solution": "FAST"
+   "solution": "FAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spare-time, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spare-time, as it were",
+       "at": 0,
+       "note": "spare is meant as meagre or frugal, so this is a time when little is eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a few hours of leisure to fill.",
+     "walkthrough": "'Spare' is not 'left over' but 'scanty', as in a spare diet.",
+     "definitionFit": "A period of going without food is a time of spare, or meagre, diet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spare-time"
+    }
+   }
   },
   {
    "number": 5,
@@ -189,7 +283,12 @@
     "text": "A lost ride. (anag.).",
     "enumeration": "9"
    },
-   "solution": "IDOLATERS"
+   "solution": "IDOLATERS",
+   "annotationWithheld": {
+    "why": "Held as 'A lost ride (anag.)': the fodder and its label only, and no word defines the answer.",
+    "clue": "A lost ride. (anag.).",
+    "answer": "IDOLATERS"
+   }
   },
   {
    "number": 6,
@@ -203,7 +302,35 @@
     "text": "Charming periods.",
     "enumeration": "6"
    },
-   "solution": "SPELLS"
+   "solution": "SPELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charming periods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charming periods",
+       "at": 0,
+       "note": "charming is meant as working magic, and the same word also names stretches of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks back on delightful stretches of the past.",
+     "walkthrough": "'Charming' is not 'delightful' but what a witch does. The answer covers both words: magic formulas, and periods of time.",
+     "definitionFit": "The word means magic charms and also periods of time, as in sunny intervals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Charming"
+    }
+   }
   },
   {
    "number": 7,
@@ -216,7 +343,12 @@
    "clue": {
     "text": "See 1 across."
    },
-   "solution": "MALIGNS"
+   "solution": "RADIANT",
+   "annotationWithheld": {
+    "why": "Held as 'See 1 across' only, and the clue at 1 across is garbled and cut short, so nothing defines or builds this answer.",
+    "clue": "See 1 across.",
+    "answer": "RADIANT"
+   }
   },
   {
    "number": 8,
@@ -236,7 +368,35 @@
      }
     ]
    },
-   "solution": "REDSEA"
+   "solution": "REDSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stalin's ambition for the Baltic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stalin's ambition for the Baltic",
+       "at": 0,
+       "note": "a Communist leader would like these waters to take on his party's colour, which gives the name of a different stretch of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Soviet leader has designs on the waters of northern Europe.",
+     "walkthrough": "The puzzle dates from 1940, the year the Soviet Union took over the Baltic states. The real place lies between Africa and Arabia.",
+     "definitionFit": "Stalin would want the Baltic to be Communist water, and communism's colour names a real one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Baltic"
+    }
+   }
   },
   {
    "number": 9,
@@ -250,7 +410,42 @@
     "text": "Talk, which disturbs father.",
     "enumeration": "5"
    },
-   "solution": "PRATE"
+   "solution": "PRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "which disturbs",
+       "at": 6,
+       "note": "to disturb something is to upset its order, so the letters it acts on are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 21,
+       "gives": "PATER",
+       "note": "pater is the Latin word for father, once common as British schoolboy slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy conversation is keeping Dad from his peace.",
+     "walkthrough": "The letters to be mixed are not printed: 'father' must first become the Latin word that British public schoolboys used for him.",
+     "definitionFit": "To chatter on foolishly or at length is one way of talking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbs"
+    }
+   }
   },
   {
    "number": 10,
@@ -264,7 +459,12 @@
     "text": "Managing with 141b.",
     "enumeration": "11"
    },
-   "solution": "COPINGSTONE"
+   "solution": "COPINGSTONE",
+   "annotationWithheld": {
+    "why": "Held as 'Managing with 141b' (14lb): the words give COPING + STONE, but no word is left to define the answer.",
+    "clue": "Managing with 141b.",
+    "answer": "COPINGSTONE"
+   }
   },
   {
    "number": 11,
@@ -275,10 +475,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Thesem en don't take orders.",
+    "text": "These men don't take orders.",
     "enumeration": "5"
    },
-   "solution": "LAICS"
+   "solution": "LAICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These men don't take orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These men don't take orders",
+       "at": 0,
+       "note": "orders here are holy orders, the rite by which a man becomes a clergyman, not commands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of rebels refuses to do as it is told.",
+     "walkthrough": "The men sound mutinous, but 'take orders' is the church phrase for being ordained as a priest.",
+     "definitionFit": "Members of a church who are not clergy have never been ordained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 12,
@@ -289,8 +517,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "A13,when in this' state; needs a good blow-out…",
+    "text": "A 13, when in this state, needs a good blow-out…",
     "enumeration": "6"
+   },
+   "solution": "FLABBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 13, when in this state, needs a good blow-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 13, when in this state, needs a good blow-out",
+       "at": 0,
+       "note": "13 across is a sheet of canvas on a boat; when it hangs slack it wants a strong wind to fill it, not a big meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in a poor way would be put right by a huge feast.",
+     "walkthrough": "'Blow-out' is British slang for a lavish meal, the last thing an overweight person needs; here it is the wind blowing the canvas out.",
+     "definitionFit": "Canvas that hangs limp and slack needs wind to fill it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow-out"
+    }
    }
   },
   {
@@ -303,6 +560,10 @@
    "length": 4,
    "clue": {
     "text": "See 12"
+   },
+   "solution": "SAIL",
+   "annotation": {
+    "seeClue": "12-across"
    }
   },
   {
@@ -314,10 +575,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Anne'sreturned for tea.",
+    "text": "Anne's returned for tea.",
     "enumeration": "5"
    },
-   "solution": "SENNA"
+   "solution": "SENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tea",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 7,
+       "note": "returned means sent back, so the letters it acts on are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anne's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has come home in time for her afternoon meal.",
+     "walkthrough": "The tea is not an afternoon meal but a medicinal brew, an infusion of dried leaves taken as a laxative.",
+     "definitionFit": "The dried leaves of this plant are infused to make a laxative drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
+   }
   },
   {
    "number": 15,
@@ -328,10 +622,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "Cut down-in the home, or again at 'the front.",
+    "text": "Cut down in the home, or again at the front.",
     "enumeration": "10"
    },
-   "solution": "RETRENCHED"
+   "solution": "RETRENCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut down in the home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 25,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      },
+      {
+       "words": "at the front",
+       "at": 31,
+       "gives": "TRENCHED",
+       "note": "a soldier at the front in the First World War was dug into the earth, so he was entrenched"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is struck down at home, or once more on the battlefield.",
+     "walkthrough": "'Cut down' suggests a soldier killed, but in the home it is the household bills that are cut. The front is the line of trench warfare.",
+     "definitionFit": "A household that has cut down has reduced its spending and economised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 16,
@@ -345,7 +674,12 @@
     "text": "Such an indirect attack",
     "enumeration": "9"
    },
-   "solution": "CROSSFIRE"
+   "solution": "CROSSFIRE",
+   "annotationWithheld": {
+    "why": "Held as 'Such an indirect attack' with no closing stop: the clue looks cut short, and the words left neither define the answer fairly nor give its wordplay.",
+    "clue": "Such an indirect attack",
+    "answer": "CROSSFIRE"
+   }
   },
   {
    "number": 17,
@@ -359,7 +693,31 @@
     "text": "Flag for river craft?",
     "enumeration": "8"
    },
-   "solution": "STREAMER"
+   "solution": "STREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flag",
+      "at": 0,
+      "meaning": "a long narrow banner that flies in the wind"
+     },
+     {
+      "text": "river craft",
+      "at": 9,
+      "meaning": "a fanciful coinage for a boat that travels on running water"
+     }
+    ],
+    "explanation": {
+     "surface": "A boat on the river needs an ensign to fly.",
+     "walkthrough": "The question mark admits that the second meaning is invented: a craft that goes on a stream, made with the ending -er.",
+     "definitionFit": "It is a long narrow flag, and by a punning coinage a vessel that uses a stream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 18,
@@ -373,7 +731,12 @@
     "text": "Camb ridge school taken in by a fool. Lotions;",
     "enumeration": "8"
    },
-   "solution": "ASPERSES"
+   "solution": "ASPERSES",
+   "annotationWithheld": {
+    "why": "Held as 'Cambridge school taken in by a fool. Lotions;': PERSE goes inside ASS, but the definition is missing, and 'Lotions' does not define the answer and looks like a stray or misread word.",
+    "clue": "Camb ridge school taken in by a fool. Lotions;",
+    "answer": "ASPERSES"
+   }
   },
   {
    "number": 19,
@@ -387,7 +750,31 @@
     "text": "Acrobat who may be full of drink.",
     "enumeration": "7"
    },
-   "solution": "TUMBLER"
+   "solution": "TUMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acrobat",
+      "at": 0,
+      "meaning": "a performer who does somersaults and other gymnastic feats"
+     },
+     {
+      "text": "who may be full of drink",
+      "at": 8,
+      "meaning": "a flat-bottomed glass can be filled with a beverage"
+     }
+    ],
+    "explanation": {
+     "surface": "A circus performer may have had far too much alcohol.",
+     "walkthrough": "'Full of drink' looks like drunkenness, but it is a glass that is full; 'who' keeps up the pretence of a person.",
+     "definitionFit": "The word names a gymnast who somersaults and also a drinking glass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "full"
+    }
+   }
   },
   {
    "number": 20,
@@ -401,7 +788,35 @@
     "text": "Substitutes for the cat.",
     "enumeration": "10"
    },
-   "solution": "MOUSETRAPS"
+   "solution": "MOUSETRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substitutes for the cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Substitutes for the cat",
+       "at": 0,
+       "note": "think of the job a household cat does, and of devices that would do it instead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has to stand in while the family pet is away.",
+     "walkthrough": "In 1940 'the cat' could also suggest the whip used for flogging, but the ordinary household pet is meant.",
+     "definitionFit": "These spring devices catch rodents, the work a cat would otherwise do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Substitutes"
+    }
+   }
   },
   {
    "number": 21,
@@ -415,7 +830,33 @@
     "text": "Monk's hood.",
     "enumeration": "7"
    },
-   "solution": "ACONITE"
+   "solution": "ACONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monk's hood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Monk's hood",
+       "at": 0,
+       "note": "written as one word, this is a poisonous garden plant whose flowers are shaped like a cowl"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like part of a friar's habit, but it is the common name of a poisonous plant, also called wolfsbane.",
+     "definitionFit": "Monkshood is the common name of this poisonous plant with cowl-shaped flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hood"
+    }
+   }
   },
   {
    "number": 22,
@@ -429,7 +870,35 @@
     "text": "Its contents are seasonable, as it were.",
     "enumeration": "5"
    },
-   "solution": "CRUET"
+   "solution": "CRUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its contents are seasonable, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its contents are seasonable, as it were",
+       "at": 0,
+       "note": "seasonable is bent to mean useful for seasoning food, not suited to the time of year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A container is packed with things that suit the time of year.",
+     "walkthrough": "'As it were' owns up to the pun: the seasons are not spring or autumn but salt, pepper and the like.",
+     "definitionFit": "This table stand holds salt, pepper, oil and vinegar, which season food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seasonable"
+    }
+   }
   },
   {
    "number": 22,
@@ -443,7 +912,49 @@
     "text": "Pussy meets her family on a tree.",
     "enumeration": "6"
    },
-   "solution": "CATKIN"
+   "solution": "CATKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on a tree",
+      "at": 23,
+      "note": "the phrase says where the thing is found, and stands for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 6,
+       "note": "to meet is to come together, so the two pieces are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pussy",
+       "at": 0,
+       "gives": "CAT",
+       "note": "pussy is a pet name for a cat"
+      },
+      {
+       "words": "her family",
+       "at": 12,
+       "gives": "KIN",
+       "note": "a person's kin are the members of their family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet runs into her relatives up in the branches.",
+     "walkthrough": "The setter may also be thinking of pussy willow, a tree known for its soft furry flower spikes.",
+     "definitionFit": "These hanging flower spikes grow on trees such as hazel, birch and willow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 23,
@@ -457,7 +968,39 @@
     "text": "Ancient town, where one can see some of the best people.",
     "enumeration": "6"
    },
-   "solution": "THEBES"
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "where one can see some of",
+       "at": 14,
+       "note": "only some of the letters that come next are wanted, and they can be seen there in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the best people",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High society gathers in a historic place.",
+     "definitionFit": "There were ancient cities of this name in both Greece and Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 24,
@@ -471,7 +1014,35 @@
     "text": "He is an army in himself.",
     "enumeration": "4"
    },
-   "solution": "HOST"
+   "solution": "HOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is an army in himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is an army in himself",
+       "at": 0,
+       "note": "one man who entertains guests shares his title with an old word for a great armed multitude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One mighty warrior is worth a whole regiment.",
+     "walkthrough": "The phrase praises a formidable man, but it is literally true of the word: a person receiving guests, and an army, are both called this.",
+     "definitionFit": "The word names a man receiving guests and also, in older use, an army."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "army"
+    }
+   }
   },
   {
    "number": 25,
@@ -485,7 +1056,33 @@
     "text": "Make clear.",
     "enumeration": "6"
    },
-   "solution": "DECODE"
+   "solution": "DECODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make clear",
+       "at": 0,
+       "note": "a message that is not in cipher is said to be in clear, so this is what a cipher clerk does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Clear' is the signaller's term for ordinary, unciphered language, as in a message sent 'in clear'.",
+     "definitionFit": "Turning a cipher back into plain language makes its meaning clear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 26,
@@ -499,7 +1096,34 @@
     "text": "Sort of highland.",
     "enumeration": "5"
    },
-   "solution": "TABLE"
+   "solution": "TABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of highland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of highland",
+       "at": 0,
+       "note": "a word that can go before 'land' to name a high, flat plateau"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hilly region, perhaps in Scotland, is being classified.",
+     "walkthrough": "It is not a Scottish region: the answer goes in front of 'land' to name a plateau, a stretch of high level ground.",
+     "definitionFit": "Joined to 'land', it names a plateau, which is high ground with a flat top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "highland"
+    }
+   }
   },
   {
    "number": 27,
@@ -513,7 +1137,12 @@
     "text": "Hems another way.",
     "enumeration": "4"
    },
-   "solution": "MESH"
+   "solution": "MESH",
+   "annotationWithheld": {
+    "why": "Held as 'Hems another way': the anagram uses every word, 'Hems' being the fodder and 'another way' its signal, and no word is left to define the answer.",
+    "clue": "Hems another way.",
+    "answer": "MESH"
+   }
   },
   {
    "number": 28,
@@ -527,7 +1156,12 @@
     "text": "Ma's bird dies (anag.)",
     "enumeration": "11"
    },
-   "solution": "BRIDESMAIDS"
+   "solution": "BRIDESMAIDS",
+   "annotationWithheld": {
+    "why": "Held as 'Ma's bird dies (anag.)': the fodder and its label only, and no word defines the answer.",
+    "clue": "Ma's bird dies (anag.)",
+    "answer": "BRIDESMAIDS"
+   }
   },
   {
    "number": 29,
@@ -541,7 +1175,35 @@
     "text": "Though she starts with anger, she means peace.",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though she starts with anger, she means peace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though she starts with anger, she means peace",
+       "at": 0,
+       "note": "a woman's name from the Greek word for peace, although its first three letters spell a word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick-tempered woman flares up but really wants to make friends.",
+     "walkthrough": "'Means' is not 'intends': the name comes from the Greek eirene. Its opening letters, IRE, happen to spell anger.",
+     "definitionFit": "The name comes from eirene, the Greek for peace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 30,
@@ -555,7 +1217,12 @@
     "text": "Insects,",
     "enumeration": "11"
    },
-   "solution": "SHEPHERDESS"
+   "solution": "SHEPHERDESS",
+   "annotationWithheld": {
+    "why": "Held as 'Insects,': the clue breaks off at a comma, and the one word left does not define the answer the crossings suggest.",
+    "clue": "Insects,",
+    "answer": "SHEPHERDESS"
+   }
   }
  ]
 }
