@@ -600,6 +600,32 @@ def promote(record, answers):
     return puzzle, []
 
 
+def build_listed(series, number, day, url, post_id, entries, grid, origin):
+    """(puzzle, None) or (None, why): build() for a list of one puzzle's clues
+    and answers that is no write-up (a dataset, a listing page), its lights
+    already placed on `grid`. The setter is the series' default, the source is
+    `url`, and `origin` says whose answers they are (solutions.origin)."""
+    rec = {"post_id": post_id, "series": series, "link": url,
+           "date": day.isoformat(), "entries": entries}
+    puzzle, why = build(rec, {"grid": list(grid), "number": number, "how": "unique"},
+                        series, day, series_meta.default_setter(series))
+    if why:
+        return None, why
+    puzzle["source"] = {"url": url}
+    puzzle["solutions"] = {"origin": origin}
+    return puzzle, None
+
+
+def put(path, puzzle, generator=None, write=True):
+    """None, or why the write path refuses `puzzle`. `write` False runs every
+    check and writes nothing, so a dry run counts what the real run would."""
+    try:
+        write_puzzle_file(path, puzzle, generator=generator, dry_run=not write)
+    except ValueError as e:
+        return str(e)
+    return None
+
+
 def blog_name(series, link):
     """The blog's own name, "bigdave44": series.py's blog for a blog series,
     else the host the post was read from."""
@@ -873,19 +899,11 @@ def run(source, grids, parsed, write=True, newest=None):
                     and puzzle.get("setter") != held.get("setter")):
                 fix["setter"] = puzzle["setter"]
                 renamed[series] += 1
-            if fix and write:
-                try:
-                    write_puzzle_file(path, {**held, **fix})
-                except ValueError as e:
-                    refused.append(str(e))
+            if fix and (why := put(path, {**held, **fix}, write=write)):
+                refused.append(why)
             continue
-        # The write path refuses what the corpus sweep would report, so a dry
-        # run cannot count those refusals.
-        try:
-            if write:
-                write_puzzle_file(path, puzzle, generator=source.tool)
-        except ValueError as e:
-            refused.append(str(e))
+        if why := put(path, puzzle, source.tool, write):
+            refused.append(why)
             skipped[CAUSES["write-refused"]] += 1
             outcome(row, "write-refused", number)
             continue

@@ -48,7 +48,7 @@ import post_index
 import puzzle_paths
 import series as series_meta
 import times_grids as tg
-from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import puzzle_path, read_puzzle_file
 from validate_base import letters  # an answer's A-Z, accents folded
 
 
@@ -437,12 +437,9 @@ def file_all(write=True, hold=False):
             f"; clues and answers read from {VIA}'s copy of the post"
             + (", which drops the counts, so each count is read off the blogger's "
                "answer" if counted else ""))
-        if write:
-            try:
-                write_puzzle_file(path, puzzle, generator=TOOL)
-            except ValueError as e:
-                skipped["refused by the write path: " + str(e).split(": ", 1)[-1].split()[0]] += 1
-                continue
+        if refused := fbp.put(path, puzzle, TOOL, write):
+            skipped["refused by the write path: " + refused.split(": ", 1)[-1].split()[0]] += 1
+            continue
         filed[series] += 1
     print(f"{'filed' if write else 'would file'} {sum(filed.values())}: "
           + ", ".join(f"{s} {n}" for s, n in sorted(filed.items())))
