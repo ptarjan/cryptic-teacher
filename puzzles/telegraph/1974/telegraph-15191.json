@@ -15,8 +15,63 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "POOP",
+   "2-down": "ZERO",
+   "4-down": "HOSIERY",
+   "5-down": "OBSESSIONS",
+   "6-across": "HONESTTOIL",
+   "7-down": "LIVEROUGH",
+   "9-across": "PROKOFIEV",
+   "10-down": "KEN",
+   "12-across": "EEL",
+   "13-across": "PLUNDERER",
+   "13-down": "PIANOTUNER",
+   "15-down": "DRESSCOAT",
+   "16-across": "EASY",
+   "17-across": "SADDLER",
+   "18-across": "CUSHION",
+   "19-down": "AMNESIA",
+   "20-across": "SOUR",
+   "21-across": "SOMEHOPES",
+   "22-down": "ORE",
+   "23-across": "SAC",
+   "24-across": "CUBA",
+   "25-across": "OVERREACH",
+   "26-down": "REDE",
+   "27-down": "AWAY",
+   "30-across": "THIRDPARTY"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "BEEF",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "UNDERSAIL",
+    "sure": 98,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "HATH",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "WELL",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +85,42 @@
     "text": "Up-and-down part of the old sailing vessel",
     "enumeration": "4"
    },
-   "solution": "POOP"
+   "solution": "POOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the old sailing vessel",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Up-and-down",
+       "at": 0,
+       "note": "in a down light this says the word reads the same going up as coming down"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of the old sailing vessel",
+       "at": 12,
+       "gives": "POOP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of an old ship pitches on the waves.",
+     "walkthrough": "'Up-and-down' suggests a ship tossing at sea, but it describes the spelling of the answer.",
+     "definitionFit": "It is the raised deck at the stern of an old ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Up-and-down"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +134,40 @@
     "text": "Nothing in the freezer overnight",
     "enumeration": "4"
    },
-   "solution": "ZERO"
+   "solution": "ZERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says the letters sit inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the freezer overnight",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The icebox was left empty until morning.",
+     "walkthrough": "The freezer suggests a temperature, which suits the answer too, but the letters run across the join of two printed words.",
+     "definitionFit": "It is the number that stands for nought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "freezer"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,6 +180,54 @@
    "clue": {
     "text": "This man will supply a resting place of roses?",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of roses?",
+      "at": 37,
+      "note": "'of roses' is the usual companion of this word, the name of a perfume oil, so it hints at the answer by its phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "This stands for the answer itself, which is a longer word once the extra piece is taken off"
+      },
+      {
+       "text": "will supply",
+       "at": 9,
+       "note": "will supply says the answer and the extra piece together provide a longer word, so take that piece off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a resting place",
+       "at": 21,
+       "gives": "OTTOMAN",
+       "note": "an ottoman is a low upholstered seat or footstool"
+      },
+      {
+       "words": "man",
+       "at": 5,
+       "gives": "MAN",
+       "note": "the clue's own word, the part that completes the longer one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman provides a flowery bed to lie on.",
+     "walkthrough": "The answer with 'man' added is a piece of furniture. 'Of roses' completes the name of a fragrant oil, also called attar.",
+     "definitionFit": "Otto of roses, or attar, is a fragrant oil distilled from the petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resting"
+    }
    }
   },
   {
@@ -71,7 +242,35 @@
     "text": "Something afoot in the department store?",
     "enumeration": "7"
    },
-   "solution": "HOSIERY"
+   "solution": "HOSIERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something afoot in the department store?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something afoot in the department store?",
+       "at": 0,
+       "note": "'afoot' is taken literally: goods on sale that are worn on a foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Suspicious goings-on are suspected among the shop counters.",
+     "walkthrough": "'Afoot' normally means 'going on', as in Sherlock Holmes's 'the game is afoot'; here it means 'on a foot'.",
+     "definitionFit": "Socks and stockings are worn on the feet and sold in a department of their own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "afoot"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,7 +284,48 @@
     "text": "Fixed ideas of former pupils at their get-togethers?",
     "enumeration": "10"
    },
-   "solution": "OBSESSIONS"
+   "solution": "OBSESSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed ideas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at their",
+       "at": 29,
+       "note": "at their ties the people to the events, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former pupils",
+       "at": 15,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a British school"
+      },
+      {
+       "words": "get-togethers",
+       "at": 38,
+       "gives": "SESSIONS",
+       "note": "sessions are meetings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old schoolmates at a reunion have opinions that never change.",
+     "walkthrough": "The singular abbreviation works like an adjective here, describing whose meetings they are.",
+     "definitionFit": "They are thoughts that preoccupy someone and will not shift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fixed"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +345,40 @@
      }
     ]
    },
-   "solution": "HONESTTOIL"
+   "solution": "HONESTTOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genuine hard work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyhow",
+       "at": 32,
+       "note": "anyhow means in any order or carelessly, so the letters it goes with are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to the lions",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone faces the lions in the arena, or at least labours sincerely on their behalf.",
+     "walkthrough": "'To the lions' suggests Christians thrown to the beasts in ancient Rome; here the phrase only supplies letters.",
+     "definitionFit": "Sincere, unfaked labour is genuine hard work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lions"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +398,42 @@
      }
     ]
    },
-   "solution": "LIVEROUGH"
+   "solution": "LIVEROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be without refinements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0,
+       "gives": "LIVE",
+       "note": "to be is to exist, or to have life"
+      },
+      {
+       "words": "without refinements",
+       "at": 3,
+       "gives": "ROUGH",
+       "note": "rough means crude or unpolished"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is told to be vulgar and ill-mannered.",
+     "walkthrough": "The whole clue defines the phrase, and its two parts also give the two words in order.",
+     "definitionFit": "It means to get by without the ordinary comforts of a home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refinements"
+    }
+   }
   },
   {
    "number": 8,
@@ -138,6 +446,42 @@
    "clue": {
     "text": "Copper dialectically is a solid figure",
     "enumeration": "4"
+   },
+   "solution": "CUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a solid figure",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copper",
+       "at": 0,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "dialectically is",
+       "at": 7,
+       "gives": "BE",
+       "note": "some English country dialects say 'be' where standard English says 'is' ('it be cold')"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman with a regional accent has a sturdy build.",
+     "walkthrough": "'Copper' looks like a police officer with a 'solid figure', but it is the metal, and the figure belongs to geometry.",
+     "definitionFit": "It is a three-dimensional shape with six square faces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Copper"
+    }
    }
   },
   {
@@ -157,6 +501,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CABLESHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laying down the means to do so",
+      "at": 19,
+      "note": "this describes the craft by its work, putting telegraph lines on the sea bed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Telegraph",
+       "at": 0,
+       "gives": "CABLE",
+       "note": "to cable is to send a message by telegraph"
+      },
+      {
+       "words": "a vessel",
+       "at": 10,
+       "gives": "SHIP",
+       "note": "a ship is a seagoing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wires a boat to explain how a message can be sent.",
+     "walkthrough": "'To do so' refers back to telegraphing. Such a craft puts telegraph lines on the ocean floor.",
+     "definitionFit": "Its work is to put submarine telegraph lines on the sea bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Telegraph"
+    }
    }
   },
   {
@@ -171,7 +551,41 @@
     "text": "One of notable fame to provoke if ruffled",
     "enumeration": "9"
    },
-   "solution": "PROKOFIEV"
+   "solution": "PROKOFIEV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of notable fame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruffled",
+       "at": 34,
+       "note": "ruffled means disturbed or untidied, so the letters it goes with are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "provoke if",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity gets provocative when their feathers are ruffled.",
+     "walkthrough": "'Notable' plays on musical notes: Sergei Prokofiev was the Russian composer of Peter and the Wolf.",
+     "definitionFit": "He was a famous Russian composer, so his renown came from musical notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notable"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +599,30 @@
     "text": "Understanding fellow",
     "enumeration": "3"
    },
-   "solution": "KEN"
+   "solution": "KEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understanding",
+      "at": 0,
+      "meaning": "knowledge or perception, as in 'beyond one's' grasp"
+     },
+     {
+      "text": "fellow",
+      "at": 14,
+      "meaning": "a man's first name, short for Kenneth"
+     }
+    ],
+    "explanation": {
+     "surface": "A sympathetic chap is always ready to listen.",
+     "walkthrough": "'Understanding' looks like an adjective describing the fellow, but it is a noun.",
+     "definitionFit": "One sense is range of knowledge, as in 'beyond my grasp'; the other is a man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Understanding"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,6 +635,30 @@
    "clue": {
     "text": "Complain about muscular force?",
     "enumeration": "4"
+   },
+   "solution": "BEEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complain about",
+      "at": 0,
+      "meaning": "to grumble or grouse, in informal use"
+     },
+     {
+      "text": "muscular force?",
+      "at": 15,
+      "meaning": "an informal word for brawn or physical strength, taken from the meat"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody objects to being handled with physical violence.",
+     "walkthrough": "The clue reads as one protest against rough treatment; cut it after 'about' and each half means the same word.",
+     "definitionFit": "To grumble is one informal sense, and brawn or physical power is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -212,7 +673,48 @@
     "text": "Smooth swimmer in the Spanish quarter",
     "enumeration": "3"
    },
-   "solution": "EEL"
+   "solution": "EEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smooth swimmer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 18,
+       "gives": "EL",
+       "note": "'el' is a Spanish word for 'the'"
+      },
+      {
+       "words": "quarter",
+       "at": 30,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a quarter of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleek bather takes a dip in the Hispanic part of town.",
+     "walkthrough": "'The Spanish quarter' looks like a district of a city; split it, and 'quarter' is a compass point.",
+     "definitionFit": "This long, slippery fish glides through the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +728,35 @@
     "text": "Unscrupulous taker, at a pinch",
     "enumeration": "9"
    },
-   "solution": "PLUNDERER"
+   "solution": "PLUNDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unscrupulous taker, at a pinch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unscrupulous taker, at a pinch",
+       "at": 0,
+       "note": "'pinch' is also slang for steal, so this taker is caught in the act of robbing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone without principles will accept things if there is really no alternative.",
+     "walkthrough": "'At a pinch' normally means 'if absolutely necessary'; here a pinch is a theft.",
+     "definitionFit": "A robber or looter takes other people's goods without scruple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinch"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +776,35 @@
      }
     ]
    },
-   "solution": "PIANOTUNER"
+   "solution": "PIANOTUNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key man on the pitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Key man on the pitch",
+       "at": 0,
+       "note": "the keys are on a musical instrument, and the pitch is how high or low its notes sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The star player is vital to his football team.",
+     "walkthrough": "Both 'key' and 'pitch' suggest sport; each has a musical sense instead.",
+     "definitionFit": "He adjusts the strings of a keyboard instrument until every note is right."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitch"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,6 +823,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNDERSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving the old way in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moving the old way in the main",
+       "at": 0,
+       "note": "'the main' is an old word for the open sea, and the old way of travelling there was by wind power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody mostly gets about by old-fashioned means.",
+     "walkthrough": "'In the main' normally means 'mostly'; here the main is the sea, as in 'the Spanish Main'.",
+     "definitionFit": "Before steam, ships crossed the sea driven by the wind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -285,7 +872,41 @@
      }
     ]
    },
-   "solution": "DRESSCOAT"
+   "solution": "DRESSCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "occasional wear",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to alter",
+       "at": 11,
+       "note": "to alter is to change, so the letters it goes with are changed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Costs dear",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor charges a lot to adjust an outfit that is seldom worn.",
+     "walkthrough": "'Occasional' looks like 'now and then'; here it means 'for a formal occasion'.",
+     "definitionFit": "This formal garment is worn by men on special occasions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occasional"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +920,30 @@
     "text": "Simple as Marryat's Midshipman",
     "enumeration": "4"
    },
-   "solution": "EASY"
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple",
+      "at": 0,
+      "meaning": "not difficult, needing little effort"
+     },
+     {
+      "text": "Marryat's Midshipman",
+      "at": 10,
+      "meaning": "the hero of Captain Marryat's 1836 naval novel, whose title is 'Mr Midshipman' and his surname"
+     }
+    ],
+    "explanation": {
+     "surface": "The young naval officer in Marryat's story is not very bright.",
+     "walkthrough": "Captain Marryat also wrote a novel called Peter Simple, so 'Simple' is a sly decoy for readers who know the books.",
+     "definitionFit": "One sense is effortless; the other is the surname of Jack, the hero of Marryat's sea story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Simple"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +957,35 @@
     "text": "What he makes goes on the horses",
     "enumeration": "7"
    },
-   "solution": "SADDLER"
+   "solution": "SADDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he makes goes on the horses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he makes goes on the horses",
+       "at": 0,
+       "note": "'goes on the horses' is meant literally: his products are placed on the animals' backs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler loses all his earnings betting at the races.",
+     "walkthrough": "'What he makes' suggests wages and 'on the horses' suggests bets; read both literally, as goods and where they are put.",
+     "definitionFit": "This craftsman produces leather seats and harness for riders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +999,30 @@
     "text": "Pad round the billiards-table",
     "enumeration": "7"
    },
-   "solution": "CUSHION"
+   "solution": "CUSHION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pad",
+      "at": 0,
+      "meaning": "a soft piece of stuffing, or to soften with one"
+     },
+     {
+      "text": "round the billiards-table",
+      "at": 4,
+      "meaning": "the springy rim that the balls bounce off"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone strolls about the billiard room.",
+     "walkthrough": "'Pad round' looks like walking softly about; cut between the two words.",
+     "definitionFit": "One sense is a soft support; the other is the rubber-lined edge of a billiard table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pad"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +1036,56 @@
     "text": "It makes one forget troubled men in Asia",
     "enumeration": "7"
    },
-   "solution": "AMNESIA"
+   "solution": "AMNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes one forget",
+      "at": 0,
+      "note": "'It' stands for a noun, the condition that has this effect"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Asia",
+       "at": 36
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 20,
+         "note": "troubled means disturbed, so the letters it goes with are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "men",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something helps the suffering people of a continent to put their worries behind them.",
+     "definitionFit": "This medical condition is a loss of memory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "troubled"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1099,39 @@
     "text": "So the old city was short of sugar too!",
     "enumeration": "4"
    },
-   "solution": "SOUR"
+   "solution": "SOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short of sugar too!",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So",
+       "at": 0
+      },
+      {
+       "words": "the old city",
+       "at": 3,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia, a crossword favourite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient town was suffering from yet another food shortage.",
+     "walkthrough": "'Short of sugar' sounds like rationing, but it describes a taste.",
+     "definitionFit": "Something lacking sugar tastes sharp or acid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1151,41 @@
      }
     ]
    },
-   "solution": "SOMEHOPES"
+   "solution": "SOMEHOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little chance of realising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "certain",
+       "at": 27,
+       "gives": "SOME",
+       "note": "certain can mean an unspecified number of, as in 'certain people'"
+      },
+      {
+       "words": "expectations, presumably",
+       "at": 35,
+       "gives": "HOPES",
+       "note": "expectations are presumably things looked forward to with optimism"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is unlikely to see their ambitions fulfilled.",
+     "walkthrough": "'Certain' looks like 'sure', but it means 'a few'. The answer is a British ironic retort meaning 'not likely'.",
+     "definitionFit": "Said ironically, the phrase means that something is most unlikely to happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1199,30 @@
     "text": "Aggregate of a bit of money in Norway",
     "enumeration": "3"
    },
-   "solution": "ORE"
+   "solution": "ORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aggregate",
+      "at": 0,
+      "meaning": "a mass of minerals found together in rock, from which metal can be extracted"
+     },
+     {
+      "text": "a bit of money in Norway",
+      "at": 13,
+      "meaning": "a small Norwegian coin, a hundredth of a krone"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone adds up their small change on a Scandinavian holiday.",
+     "walkthrough": "'Aggregate' looks like a sum total, but it is a geologist's word for a mass of minerals.",
+     "definitionFit": "One is a mineral mass that yields metal; the other is a hundredth of a Norwegian krone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aggregate"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,7 +1236,41 @@
     "text": "In the sciences, a cavity",
     "enumeration": "3"
    },
-   "solution": "SAC"
+   "solution": "SAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the sciences, a cavity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "In says the letters sit inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sciences, a cavity",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A technical term for a hollow is wanted.",
+     "walkthrough": "The whole clue does both jobs: it defines a term from biology and also holds its letters.",
+     "definitionFit": "In biology it is a hollow pouch in an animal or plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sciences"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1284,46 @@
     "text": "Youngster with a tail in the Caribbean-",
     "enumeration": "4"
    },
-   "solution": "CUBA"
+   "solution": "CUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Caribbean-",
+      "at": 22,
+      "note": "the phrase gives the location of an island, not its name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "tail",
+       "at": 17,
+       "note": "a tail comes at the rear, so something is attached at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Youngster",
+       "at": 0,
+       "gives": "CUB",
+       "note": "a cub is a young fox, bear or lion"
+      },
+      {
+       "words": "a",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young creature with a tail lives in the West Indies.",
+     "definitionFit": "It is the largest island of the West Indies, so it lies in that sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1337,35 @@
     "text": "Do too much at a stretch?",
     "enumeration": "9"
    },
-   "solution": "OVERREACH"
+   "solution": "OVERREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do too much at a stretch?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do too much at a stretch?",
+       "at": 0,
+       "note": "'at a stretch' normally means 'without a break'; here it is an actual stretching of the arm, taken too far"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody works for far too long without a break.",
+     "walkthrough": "'At a stretch' looks like 'without stopping'; take the stretching literally, as extending yourself too far.",
+     "definitionFit": "To strain beyond your limits is to attempt more than you can manage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,7 +1379,41 @@
     "text": "Out-of-date advice from the coloured quarter, and.",
     "enumeration": "4"
    },
-   "solution": "REDE"
+   "solution": "REDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out-of-date advice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "coloured",
+       "at": 28,
+       "gives": "RED",
+       "note": "red is one of the colours, given here by the general word"
+      },
+      {
+       "words": "quarter",
+       "at": 37,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a quarter of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stale guidance comes out of one district of a town.",
+     "walkthrough": "'Quarter' looks like a part of a town, but it is a compass point. The clue runs on into the next two only for its surface.",
+     "definitionFit": "It is an archaic word for counsel, found in Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 27,
@@ -459,7 +1427,39 @@
     "text": "… a method that's gone out …",
     "enumeration": "4"
    },
-   "solution": "AWAY"
+   "solution": "AWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gone out",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 2
+      },
+      {
+       "words": "method",
+       "at": 4,
+       "gives": "WAY",
+       "note": "a way is a manner of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old technique has fallen out of fashion.",
+     "walkthrough": "'Gone out' suggests something no longer in fashion; here it means 'not at home'. The dots only join the clue to its neighbours.",
+     "definitionFit": "Someone who has left the house is not at home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,6 +1472,35 @@
    "clue": {
     "text": "… has old-fashioned style",
     "enumeration": "4"
+   },
+   "solution": "HATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has old-fashioned style",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "has old-fashioned style",
+       "at": 2,
+       "note": "read it as the verb 'has' written in an old-fashioned style, as in the King James Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something possesses the charm of a bygone age.",
+     "walkthrough": "'Has' looks like the verb of the sentence, but it is the word to be translated into older English.",
+     "definitionFit": "It is the archaic form of the verb 'has', familiar from Shakespeare and the Bible."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "has"
+    }
    }
   },
   {
@@ -485,6 +1514,30 @@
    "clue": {
     "text": "All right, we'll drop the apostrophe",
     "enumeration": "4"
+   },
+   "solution": "WELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All right",
+      "at": 0,
+      "meaning": "in good health, or satisfactorily"
+     },
+     {
+      "text": "we'll drop the apostrophe",
+      "at": 11,
+      "meaning": "take the punctuation mark out of the contraction of 'we shall' and see which word is left"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody gives in and agrees to leave out a punctuation mark.",
+     "walkthrough": "The second half is an instruction about spelling: only the mark goes, and every letter stays.",
+     "definitionFit": "It means in good health or satisfactory, and it is also what the contraction becomes without its punctuation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -505,7 +1558,41 @@
      }
     ]
    },
-   "solution": "THIRDPARTY"
+   "solution": "THIRDPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that follows a second",
+       "at": 5,
+       "gives": "THIRD",
+       "note": "in counting, the position after second"
+      },
+      {
+       "words": "celebration",
+       "at": 27,
+       "gives": "PARTY",
+       "note": "a party is a festive gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holding another festivity so soon could be dangerous.",
+     "walkthrough": "'Second' goes with what comes before it, not with 'celebration'. British motor insurance speaks of 'third-party risks', the harm done to other people.",
+     "definitionFit": "In insurance it is the kind of risk covered when somebody else suffers the damage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   }
  ]
 }

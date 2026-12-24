@@ -15,8 +15,74 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-down": "ARCHERY",
+   "2-down": "LIFT",
+   "3-down": "TORSION",
+   "4-down": "RAREBIT",
+   "9-across": "LUCIFER",
+   "11-across": "IBEX",
+   "12-across": "LIMBO",
+   "14-down": "SIDON",
+   "15-down": "SPASM",
+   "16-across": "ELYSIAN",
+   "18-across": "VARIOUS",
+   "19-down": "RESORTS",
+   "20-down": "SHALLOT",
+   "21-down": "MANSARD",
+   "23-across": "LAST",
+   "24-across": "PAINT",
+   "25-across": "STAR",
+   "26-down": "BILL",
+   "27-down": "ARIA",
+   "28-across": "PARTIAL",
+   "30-across": "ISOLATEDCASE"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "TEST",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ONTHEGO",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PLAINENVELOPE",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "VOLUMEOFTRADE",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BEAU",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TOPHOLE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "INTRUDE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +95,36 @@
    "clue": {
     "text": "A figure of speech quite devoid of originality?",
     "enumeration": "12"
+   },
+   "solution": "ALLITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A figure of speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ALL ITERATION",
+     "parts": [
+      {
+       "words": "quite devoid of originality",
+       "at": 19,
+       "note": "something with nothing original in it is entirely repetition, and a two-word way of saying that runs together here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic dismisses a turn of phrase as completely stale.",
+     "walkthrough": "The question mark flags the liberty: the answer, split after its third letter, describes something that is repetition from start to finish.",
+     "definitionFit": "Starting neighbouring words with the same sound is a rhetorical device, like metaphor or simile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "devoid"
+    }
    }
   },
   {
@@ -43,7 +139,35 @@
     "text": "Sport in which strings have to be pulled",
     "enumeration": "7"
    },
-   "solution": "ARCHERY"
+   "solution": "ARCHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sport in which strings have to be pulled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sport in which strings have to be pulled",
+       "at": 0,
+       "note": "pulling strings suggests using influence, but these are real strings, drawn back before each shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a game where you get on only by using influential friends.",
+     "walkthrough": "To 'pull strings' is to use private influence; here the phrase is meant literally.",
+     "definitionFit": "The bowstring must be drawn back before an arrow can be shot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +181,35 @@
     "text": "It obviates the need for taking flight",
     "enumeration": "4"
    },
-   "solution": "LIFT"
+   "solution": "LIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It obviates the need for taking flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It obviates the need for taking flight",
+       "at": 0,
+       "note": "a flight can be a set of stairs, and this machine saves you from climbing one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes it unnecessary to run away or catch a plane.",
+     "walkthrough": "'Taking flight' suggests fleeing or flying; the flight is one of stairs. The answer is the British word for an elevator.",
+     "definitionFit": "An elevator carries you between floors, so you need not take the stairs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +223,53 @@
     "text": "Twisting heights no-one climbs",
     "enumeration": "7"
    },
-   "solution": "TORSION"
+   "solution": "TORSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twisting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "heights",
+       "at": 9,
+       "gives": "TORS",
+       "note": "tors are rocky hilltops, a word used especially of Dartmoor in south-west England"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbs",
+         "at": 24,
+         "note": "in a down entry, something that climbs is written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no-one",
+         "at": 17,
+         "gives": "NOI",
+         "note": "one is the Roman numeral I, so no-one is NO and I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Winding mountains stand unconquered by any climber.",
+     "walkthrough": "'Twisting' looks like a description of the heights, or an anagram signal, but it is the definition. 'No-one' has to be split at its hyphen, with the 'one' a numeral.",
+     "definitionFit": "In mechanics this is the strain produced by turning one end of an object against the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Twisting"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +283,40 @@
     "text": "A hot cheese snack under cooked just a little?",
     "enumeration": "7"
    },
-   "solution": "RAREBIT"
+   "solution": "RAREBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hot cheese snack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "under cooked",
+       "at": 19,
+       "gives": "RARE",
+       "note": "meat that is only lightly cooked is rare"
+      },
+      {
+       "words": "just a little",
+       "at": 32,
+       "gives": "BIT",
+       "note": "a bit is a small amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheesy dish has come out of the kitchen not quite done.",
+     "walkthrough": "The dish is the Welsh one: melted cheese, often with ale and mustard, on toast.",
+     "definitionFit": "It is seasoned melted cheese poured over toast, usually called Welsh."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -98,6 +329,30 @@
    "clue": {
     "text": "A trial that finishes in Southampton Water",
     "enumeration": "4"
+   },
+   "solution": "TEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trial",
+      "at": 0,
+      "meaning": "an examination or try-out"
+     },
+     {
+      "text": "that finishes in Southampton Water",
+      "at": 8,
+      "meaning": "a Hampshire river, famous for trout, which flows into this inlet on England's south coast"
+     }
+    ],
+    "explanation": {
+     "surface": "A sailing contest or ordeal comes to an end in a stretch of sea.",
+     "walkthrough": "Southampton Water is an estuary in southern England; what 'finishes' there is a river reaching its mouth.",
+     "definitionFit": "One sense is an experiment or exam; the other is the Hampshire river whose mouth is at Southampton Water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finishes"
+    }
    }
   },
   {
@@ -121,6 +376,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not still in decline?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not still in decline?",
+       "at": 0,
+       "note": "still can mean motionless, so something not still is moving about; to decline can be to fail or lose strength"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something seems to have stopped getting worse.",
+     "walkthrough": "'Not still' reads as 'no longer', but 'still' is the adjective: not motionless. 'In decline' plays along, since what is failing is said to be going.",
+     "definitionFit": "Somebody busy and always active is plainly never motionless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -140,6 +424,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLAINENVELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It simply provides cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It simply provides cover",
+       "at": 0,
+       "note": "simply hints at a lack of decoration, and the cover is the paper wrapping that a letter is posted in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something offers basic shelter or protection.",
+     "walkthrough": "'Cover' suggests shelter or insurance, but it is stationery; 'simply' describes how unadorned it is. Discreet goods are traditionally posted in one.",
+     "definitionFit": "It is an undecorated paper wrapper for a letter, giving nothing away about the contents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -163,6 +476,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "VOLUMEOFTRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commercial directory",
+      "at": 0,
+      "meaning": "a book listing businesses, taking the first word of the answer as a bound book"
+     },
+     {
+      "text": "that expands with the economy?",
+      "at": 21,
+      "meaning": "the amount of buying and selling done, which rises as a country prospers"
+     }
+    ],
+    "explanation": {
+     "surface": "A business phone book gets fatter as the country prospers.",
+     "walkthrough": "The first word of the answer is a book in one reading and a quantity in the other.",
+     "definitionFit": "A reference book for commerce fits one reading; the total amount of business done, which grows in good times, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "directory"
+    }
    }
   },
   {
@@ -177,7 +515,31 @@
     "text": "A match for the enemy",
     "enumeration": "7"
    },
-   "solution": "LUCIFER"
+   "solution": "LUCIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A match",
+      "at": 0,
+      "meaning": "an old name for a friction light, struck to make a flame"
+     },
+     {
+      "text": "the enemy",
+      "at": 12,
+      "meaning": "the Devil, traditionally called the enemy of mankind"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone proves the equal of the opposing side.",
+     "walkthrough": "'A match for' reads as 'an equal of'. The match is one you strike, and 'the enemy' is Satan.",
+     "definitionFit": "The name belonged to an early kind of striking match, and also to Satan before his fall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,6 +552,50 @@
    "clue": {
     "text": "Trios converted to Italian food",
     "enumeration": "7"
+   },
+   "solution": "RISOTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian food",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "converted",
+         "at": 6,
+         "note": "something converted is changed into another form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trios",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Groups of three musicians are won over to pasta and pizza.",
+     "walkthrough": "'To' looks like part of 'converted to', but its two letters are needed in the anagram.",
+     "definitionFit": "It is a creamy rice dish from northern Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "converted"
+    }
    }
   },
   {
@@ -204,7 +610,35 @@
     "text": "One would naturally expect it to be highly capricious!",
     "enumeration": "4"
    },
-   "solution": "IBEX"
+   "solution": "IBEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One would naturally expect it to be highly capricious!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One would naturally expect it to be highly capricious!",
+       "at": 0,
+       "note": "capricious is taken as goat-like, from the Latin caper, a goat, and highly hints at life among mountain peaks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is bound to be extremely fickle.",
+     "walkthrough": "'Capricious' suggests Capricorn and the Latin 'caper', a goat, and 'highly' means at a great height.",
+     "definitionFit": "This wild goat lives high in the mountains, leaping about the crags."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capricious"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +652,29 @@
     "text": "West Indian dance in which people are forgotten",
     "enumeration": "5"
    },
-   "solution": "LIMBO"
+   "solution": "LIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West Indian dance",
+      "at": 0,
+      "meaning": "a Caribbean performance of bending backwards to pass under a low bar"
+     },
+     {
+      "text": "in which people are forgotten",
+      "at": 18,
+      "meaning": "a state of neglect or oblivion, named after a region on the border of Hell"
+     }
+    ],
+    "explanation": {
+     "surface": "A Caribbean dance is so absorbing that everyone else slips the mind.",
+     "walkthrough": "It reads as one description of a dance, but 'in which' begins a second definition.",
+     "definitionFit": "One is the dance under a lowered bar; the other is the state of oblivion where neglected people are left."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -231,6 +687,35 @@
    "clue": {
     "text": "A lover of elegance",
     "enumeration": "4"
+   },
+   "solution": "BEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lover of elegance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lover of elegance",
+       "at": 0,
+       "note": "the word can mean a sweetheart, and also a dandy who cares greatly about fine clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a taste for refined things.",
+     "walkthrough": "The phrase works twice: 'a lover' alone is a boyfriend, while the whole phrase describes a man of fashion such as Brummell, the Regency dandy.",
+     "definitionFit": "A dandy is devoted to dressing well, and the same word means a boyfriend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lover"
+    }
    }
   },
   {
@@ -245,7 +730,52 @@
     "text": "Gloomy god brought up on old port",
     "enumeration": "5"
    },
-   "solution": "SIDON"
+   "solution": "SIDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old port",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 11,
+         "note": "in a down entry, brought up means written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gloomy god",
+         "at": 0,
+         "gives": "DIS",
+         "note": "Dis is a Roman name for Pluto, god of the dark underworld"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable deity was raised on vintage fortified wine.",
+     "walkthrough": "'Old port' suggests a drink, but it is a harbour of the ancient world, on the coast of what is now Lebanon.",
+     "definitionFit": "It was a great Phoenician harbour city, often named in the Bible with Tyre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +789,60 @@
     "text": "Convulsive action dad's writing up about",
     "enumeration": "5"
    },
-   "solution": "SPASM"
+   "solution": "SPASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convulsive action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 32,
+         "note": "in a down entry, up means written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writing",
+         "at": 24,
+         "gives": "MS",
+         "note": "MS is the abbreviation for manuscript"
+        }
+       ]
+      },
+      {
+       "words": "dad's",
+       "at": 18,
+       "gives": "PAS",
+       "note": "dad is PA, and the possessive adds an S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is composing something on the subject of a fit.",
+     "walkthrough": "'Writing up about' reads as one activity, but the three words do separate jobs.",
+     "definitionFit": "It is a sudden involuntary contraction of a muscle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -273,7 +856,40 @@
     "text": "Any isle made beatifically happy",
     "enumeration": "7"
    },
-   "solution": "ELYSIAN"
+   "solution": "ELYSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beatifically happy",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 9,
+       "note": "made can mean constructed, so the letters are used as material to build something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Any isle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Any island at all has been turned into a place of bliss.",
+     "walkthrough": "The surface suits the answer: Greek myth placed the blessed dead in fields or islands of bliss.",
+     "definitionFit": "It refers to Elysium, the paradise of Greek myth, and so means blissful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,6 +908,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TOPHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First-rate",
+      "at": 0,
+      "meaning": "dated British slang for excellent"
+     },
+     {
+      "text": "definition of a volcano crater?",
+      "at": 11,
+      "meaning": "a crater is an opening at the summit of the mountain, described here in two blunt words"
+     }
+    ],
+    "explanation": {
+     "surface": "A geology textbook gives an excellent explanation of a volcanic feature.",
+     "walkthrough": "'First-rate' looks like praise for the definition, but it is a definition itself. The slang belongs to old British school stories.",
+     "definitionFit": "It is old-fashioned British slang for excellent, and a crater is literally an opening at a volcano's summit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "First-rate"
+    }
    }
   },
   {
@@ -306,7 +947,40 @@
     "text": "More than one kind of saviour",
     "enumeration": "7"
    },
-   "solution": "VARIOUS"
+   "solution": "VARIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "kind of",
+       "at": 14,
+       "note": "a kind of something is a version of it, so the letters appear in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "saviour",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are several sorts of redeemer.",
+     "walkthrough": "'More than one kind of' reads as a single phrase; the definition stops after 'one'.",
+     "definitionFit": "It means several, as in 'for a number of reasons'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 19,
@@ -320,7 +994,46 @@
     "text": "Places visited on holidays or in between holidays",
     "enumeration": "7"
    },
-   "solution": "RESORTS"
+   "solution": "RESORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places visited on holidays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in between",
+       "at": 30,
+       "note": "in between means placed in the middle, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holidays",
+       "at": 41,
+       "gives": "RESTS",
+       "note": "rests are breaks from work"
+      },
+      {
+       "words": "or",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some spots are visited both during vacations and at other times of year.",
+     "walkthrough": "The word 'or' looks like a simple joining word, but it supplies letters.",
+     "definitionFit": "They are holiday destinations, such as seaside or ski towns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +1047,48 @@
     "text": "Pungent vegetable everybody has a guess about",
     "enumeration": "7"
    },
-   "solution": "SHALLOT"
+   "solution": "SHALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungent vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 40,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a guess",
+       "at": 32,
+       "gives": "SHOT",
+       "note": "a shot is an attempt or guess, as in a shot in the dark"
+      },
+      {
+       "words": "everybody",
+       "at": 18,
+       "gives": "ALL",
+       "note": "all means everyone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone speculates over the identity of a strong-smelling vegetable.",
+     "walkthrough": "'Has a guess about' reads as wondering; here 'about' describes position.",
+     "definitionFit": "It is a small, strongly flavoured relative of the onion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -347,6 +1101,58 @@
    "clue": {
     "text": "Script about a pet dog",
     "enumeration": "7"
+   },
+   "solution": "MASTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 7,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Script",
+         "at": 0,
+         "gives": "MS",
+         "note": "MS is the abbreviation for manuscript"
+        },
+        {
+         "words": "a",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "pet",
+       "at": 15,
+       "gives": "TIFF",
+       "note": "a pet can be a fit of sulking, and a tiff is an old word for the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has written a screenplay starring a household animal.",
+     "walkthrough": "'Pet dog' looks like a unit, but the pet is a bad mood, as in 'petulant'.",
+     "definitionFit": "It is a large, powerful breed once used as a guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -361,7 +1167,46 @@
     "text": "Man's one way inclined doubly so overhead",
     "enumeration": "7"
    },
-   "solution": "MANSARD"
+   "solution": "MANSARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inclined doubly so overhead",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man's",
+       "at": 0,
+       "gives": "MANS"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "A",
+       "note": "one is the indefinite article a"
+      },
+      {
+       "words": "way",
+       "at": 10,
+       "gives": "RD",
+       "note": "RD is the abbreviation for road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man already leaning in one direction leans twice as much higher up.",
+     "walkthrough": "'One way inclined' is a natural phrase that must be split: the slopes belong to the definition, and 'overhead' points to a roof.",
+     "definitionFit": "This style of roof has two slopes on each side, the lower one steeper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,6 +1219,33 @@
    "clue": {
     "text": "One can't be invited to do it",
     "enumeration": "7"
+   },
+   "solution": "INTRUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't be invited to do it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't be invited to do it",
+       "at": 0,
+       "note": "an invitation would make you welcome, and this act by its nature means being unwelcome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is some task that nobody may be asked to perform.",
+     "walkthrough": "It is a point of logic: once you have been invited, coming in no longer counts as this.",
+     "definitionFit": "To do this is to enter unwelcome, which is impossible once you have been asked in."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -388,7 +1260,30 @@
     "text": "Hold out the end of a line?",
     "enumeration": "4"
    },
-   "solution": "LAST"
+   "solution": "LAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold out",
+      "at": 0,
+      "meaning": "to endure, or remain sufficient"
+     },
+     {
+      "text": "the end of a line?",
+      "at": 9,
+      "meaning": "the person or thing at the back of a queue, with nobody behind"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to extend the tip of a rope.",
+     "walkthrough": "'Hold out' suggests offering something in the hand, but here it means to endure.",
+     "definitionFit": "To hold out is to endure, and the final one in a queue is at its end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hold"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1297,46 @@
     "text": "Colour an Irishman goes about in",
     "enumeration": "5"
    },
-   "solution": "PAINT"
+   "solution": "PAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes about",
+       "at": 19,
+       "note": "to go about something is to go round it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Irishman",
+       "at": 7,
+       "gives": "PAT",
+       "note": "Pat, short for Patrick, is a stock name for an Irishman"
+      },
+      {
+       "words": "in",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irishman habitually wears clothes of a certain shade, perhaps green.",
+     "walkthrough": "The final 'in' looks like a leftover of 'goes about in', but it supplies two letters.",
+     "definitionFit": "To colour a wall or a picture is to apply pigment to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1350,31 @@
     "text": "The man to lead on the sheriff?",
     "enumeration": "4"
    },
-   "solution": "STAR"
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man to lead",
+      "at": 0,
+      "meaning": "the principal actor in a film or play"
+     },
+     {
+      "text": "on the sheriff?",
+      "at": 16,
+      "meaning": "the badge of office pinned to a Wild West lawman's chest"
+     }
+    ],
+    "explanation": {
+     "surface": "Who will guide the lawman along, or head the attack on him?",
+     "walkthrough": "'Lead on' reads as one verb; cut it, and 'lead' belongs to the theatre while 'on' says where a badge is worn.",
+     "definitionFit": "The leading actor is one, and a Western sheriff wears a badge of that shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1388,30 @@
     "text": "Some advertising account?",
     "enumeration": "4"
    },
-   "solution": "BILL"
+   "solution": "BILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some advertising",
+      "at": 0,
+      "meaning": "a poster or printed notice pasted up in public"
+     },
+     {
+      "text": "account?",
+      "at": 17,
+      "meaning": "a statement of money owed"
+     }
+    ],
+    "explanation": {
+     "surface": "An agency is handling a client's publicity.",
+     "walkthrough": "An 'advertising account' is a client of an agency; split the phrase and each part defines the answer.",
+     "definitionFit": "A poster is a piece of advertising, and an invoice is an account to be paid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1425,58 @@
     "text": "Dry up after a song",
     "enumeration": "4"
    },
-   "solution": "ARIA"
+   "solution": "ARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after puts one piece later than another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down entry, up means written from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dry",
+         "at": 0,
+         "gives": "AIR",
+         "note": "to air washing is to hang it out so that it dries"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer finishes a number and then forgets their lines.",
+     "walkthrough": "To 'dry up' on stage is to forget your words, but the phrase must be split: 'Dry' is what one does to laundry.",
+     "definitionFit": "It is a solo vocal piece in an opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dry"
+    }
+   }
   },
   {
    "number": 28,
@@ -458,7 +1490,31 @@
     "text": "Incomplete siding?",
     "enumeration": "7"
    },
-   "solution": "PARTIAL"
+   "solution": "PARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incomplete",
+      "at": 0,
+      "meaning": "existing only in some degree, like an eclipse that does not cover the whole sun"
+     },
+     {
+      "text": "siding?",
+      "at": 11,
+      "meaning": "favouring one party in a dispute, or biased"
+     }
+    ],
+    "explanation": {
+     "surface": "A stretch of railway track has not been finished.",
+     "walkthrough": "A 'siding' is a short track beside a main railway line; here it is the act of taking sides.",
+     "definitionFit": "It describes something not whole, and also someone who favours one side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "siding"
+    }
+   }
   },
   {
    "number": 29,
@@ -471,6 +1527,41 @@
    "clue": {
     "text": "Silver ring washed up on a beach, maybe",
     "enumeration": "7"
+   },
+   "solution": "AGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "washed up on a beach, maybe",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silver",
+       "at": 0,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "words": "ring",
+       "at": 7,
+       "gives": "ROUND",
+       "note": "something ring-shaped is round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost piece of jewellery has been carried ashore by the tide.",
+     "walkthrough": "'Washed up' seems to describe the ring; it describes a ship, and 'maybe' admits that a beach is only one place for it.",
+     "definitionFit": "A stranded ship is stuck on the shore or the sea bottom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -491,7 +1582,35 @@
      }
     ]
    },
-   "solution": "ISOLATEDCASE"
+   "solution": "ISOLATEDCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just one instance of infectious disease?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just one instance of infectious disease?",
+       "at": 0,
+       "note": "a single occurrence stands alone, and a patient with something catching is also kept apart from others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doctors have found only a single patient with something catching.",
+     "walkthrough": "The first word of the answer works twice: a one-off occurrence, and an infectious patient put in quarantine.",
+     "definitionFit": "It means a one-off occurrence, and infectious patients are kept in quarantine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "infectious"
+    }
+   }
   }
  ]
 }

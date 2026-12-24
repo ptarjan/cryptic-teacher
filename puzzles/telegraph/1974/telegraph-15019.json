@@ -15,8 +15,79 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 65 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "3-down": "OBLIGED",
+   "4-down": "ENGINEER",
+   "5-down": "EGRESS",
+   "12-across": "FOGGINESS",
+   "13-down": "SEASIDE",
+   "14-across": "ESPECIAL",
+   "15-across": "STODGE",
+   "16-down": "GASOMETER",
+   "17-across": "ARISING",
+   "18-down": "NEWOWNER",
+   "19-down": "MYSTERY",
+   "20-across": "ENMESH",
+   "24-down": "RADISH",
+   "25-across": "AERODROME",
+   "26-across": "HOTHEAD",
+   "28-across": "TARGETS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "ALLONEDGE",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "SOVEREIGN",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ESTABLISH",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "GLOVERS",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "VILLAGE",
+    "sure": 94,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "SNAPSHOTS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SAMOVAR",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PAYBOARD",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "HAIRSHIRT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +98,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "No-one at heart very nerous?",
+    "text": "No-one at heart very nervous?",
     "enumeration": "3,2,4",
     "separators": [
      {
@@ -38,10 +109,32 @@
       "at": 5,
       "mark": ","
      }
-    ],
-    "asPrinted": [
-     "nerous?"
     ]
+   },
+   "solution": "ALLONEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No-one at heart",
+      "at": 0,
+      "meaning": "if nobody is in the middle, then everybody must be out at the border"
+     },
+     {
+      "text": "very nervous",
+      "at": 16,
+      "meaning": "an idiom for a group of people who are tense and jumpy"
+     }
+    ],
+    "explanation": {
+     "surface": "A person who seems confident is secretly a bundle of nerves inside.",
+     "walkthrough": "'At heart' suggests somebody's inner feelings; take it as a location, the centre of a space, and ask where everybody must be if nobody is there.",
+     "definitionFit": "With the centre empty, everyone stands at the rim; as an idiom, the same words describe people who are tense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -61,6 +154,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAIDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flatly in need of it",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 5,
+       "note": "embraced by means held in the arms of something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an oaf",
+       "at": 17,
+       "gives": "LOUT",
+       "note": "an oaf is a clumsy, ill-mannered fellow, a lout"
+      },
+      {
+       "words": "Help",
+       "at": 0,
+       "gives": "AID",
+       "note": "help is aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy fellow flatly refuses to admit how badly he needs assistance.",
+     "walkthrough": "'Flatly' looks like 'bluntly', but it means lying flat. The 'it' in the definition refers back to 'Help'.",
+     "definitionFit": "Someone knocked unconscious is lying flat on the floor and needs assistance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flatly"
+    }
    }
   },
   {
@@ -75,7 +211,30 @@
     "text": "Did someone a favour under compulsion, maybe",
     "enumeration": "7"
    },
-   "solution": "OBLIGED"
+   "solution": "OBLIGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did someone a favour",
+      "at": 0,
+      "meaning": "a past-tense verb: performed a kindness when asked"
+     },
+     {
+      "text": "under compulsion, maybe",
+      "at": 21,
+      "meaning": "an adjective: bound by duty or law to do something"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody was perhaps forced into performing a kindness.",
+     "walkthrough": "It reads as one reluctant good deed; cut it after 'favour' and each part means the same word, once as a verb and once as an adjective.",
+     "definitionFit": "To help a person out is to do them a kindness, and a person bound by duty has no choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +248,30 @@
     "text": "His skill is needed to construct or manoeuvre",
     "enumeration": "8"
    },
-   "solution": "ENGINEER"
+   "solution": "ENGINEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His skill is needed to construct",
+      "at": 0,
+      "meaning": "a noun: a professional who designs and builds bridges, machines and the like"
+     },
+     {
+      "text": "manoeuvre",
+      "at": 36,
+      "meaning": "a verb: to bring something about by artful planning"
+     }
+    ],
+    "explanation": {
+     "surface": "A skilled man is wanted for building something or for steering it.",
+     "walkthrough": "'Construct or manoeuvre' looks like a pair of tasks for one man, but 'manoeuvre' is a separate definition, a verb.",
+     "definitionFit": "The professional designs and builds structures; as a verb the word means to contrive or arrange craftily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manoeuvre"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +285,52 @@
     "text": "South Russian boy getting up and going out",
     "enumeration": "6"
    },
-   "solution": "EGRESS"
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going out",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "getting up",
+       "at": 18,
+       "note": "getting up means rising, so in a down entry what it points at is read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "South",
+         "at": 0,
+         "gives": "S"
+        },
+        {
+         "words": "Russian boy",
+         "at": 6,
+         "gives": "SERGE",
+         "note": "Serge is a form of the Russian name Sergei"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad from the south of Russia rises from bed and leaves the house.",
+     "walkthrough": "'South Russian' looks like one description of the boy; split it, since only the second word belongs to him.",
+     "definitionFit": "Here 'going out' is a noun, the act of leaving, or an exit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "South"
+    }
+   }
   },
   {
    "number": 6,
@@ -116,6 +343,31 @@
    "clue": {
     "text": "Coin rejected by the Commonwealth many years ago",
     "enumeration": "9"
+   },
+   "solution": "SOVEREIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coin",
+      "at": 0,
+      "meaning": "a British gold piece with a face value of one pound"
+     },
+     {
+      "text": "rejected by the Commonwealth many years ago",
+      "at": 5,
+      "meaning": "a monarch, the kind of ruler England did without from 1649 to 1660"
+     }
+    ],
+    "explanation": {
+     "surface": "Countries of the Commonwealth once refused to accept a piece of money.",
+     "walkthrough": "'Commonwealth' suggests the modern association of nations; it is the English republic of 1649 to 1660, set up after Charles I was executed.",
+     "definitionFit": "It is a gold pound, and also a king or queen, which Cromwell's republic abolished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Commonwealth"
+    }
    }
   },
   {
@@ -129,6 +381,53 @@
    "clue": {
     "text": "A hundred and one times repulsed, as were the Phoenicians",
     "enumeration": "7"
+   },
+   "solution": "SEMITIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as were the Phoenicians",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "repulsed",
+       "at": 24,
+       "note": "repulsed means driven back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A hundred and one",
+         "at": 0,
+         "gives": "CI",
+         "note": "CI is 101 in Roman numerals"
+        },
+        {
+         "words": "times",
+         "at": 18,
+         "gives": "TIMES",
+         "note": "the word is used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Phoenicians were beaten back in battle over and over again.",
+     "walkthrough": "'A hundred and one times' looks like one phrase meaning 'very often'; cut it before 'times', and take the number as Roman numerals.",
+     "definitionFit": "The Phoenicians of the ancient Levant spoke a language related to Hebrew, so the adjective describes them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -142,6 +441,35 @@
    "clue": {
     "text": "Found a house?",
     "enumeration": "9"
+   },
+   "solution": "ESTABLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found a house?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Found a house",
+       "at": 0,
+       "note": "found is not the past tense of find here, but a verb in its own right: to set up, as one might a business house or a royal house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has finished house-hunting successfully.",
+     "walkthrough": "'Found' looks like the past tense of 'find', as if the search for a home were over. It is the verb that gives 'founder' and 'foundation'.",
+     "definitionFit": "To found a house, whether a firm or a dynasty, is to set it up on a lasting basis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Found"
+    }
    }
   },
   {
@@ -155,6 +483,35 @@
    "clue": {
     "text": "Craftsmen who specialise in manual work",
     "enumeration": "7"
+   },
+   "solution": "GLOVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craftsmen who specialise in manual work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Craftsmen who specialise in manual work",
+       "at": 0,
+       "note": "manual comes from the Latin for hand, so ask which trade makes things for hands rather than merely with them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skilled workers earn a living by labouring with their hands.",
+     "walkthrough": "'Manual work' suggests any physical labour, which would fit nearly every craftsman. Here the hand is what the product is made to fit.",
+     "definitionFit": "These tradesmen make coverings for the hands, so their work is manual in a very literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "manual"
+    }
    }
   },
   {
@@ -168,6 +525,35 @@
    "clue": {
     "text": "Place that is far from a city",
     "enumeration": "7"
+   },
+   "solution": "VILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place that is far from a city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place that is far from a city",
+       "at": 0,
+       "note": "far from can mean 'not at all', as in 'far from perfect', so the gap is one of size and not of miles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remote spot lies many miles from the nearest big town.",
+     "walkthrough": "'Far from' suggests distance, but it can also mean 'by no means'. The place may be next door to a city; it is just much too small to be one.",
+     "definitionFit": "A small rural settlement is by no means a city, however near to one it lies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "far"
+    }
    }
   },
   {
@@ -181,6 +567,63 @@
    "clue": {
     "text": "She recalls a love the night before",
     "enumeration": "7"
+   },
+   "solution": "EVELINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the night before",
+       "at": 19,
+       "gives": "EVE",
+       "note": "an eve is the evening or day before an event"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recalls",
+         "at": 4,
+         "note": "recalls means calls back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 12,
+           "gives": "A"
+          },
+          {
+           "words": "love",
+           "at": 14,
+           "gives": "NIL",
+           "note": "love is a score of nothing in tennis, so nil"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman remembers last night's romance.",
+     "walkthrough": "'Recalls' looks like remembering, and 'love' like romance; the love here is a tennis score. 'She' stands for any woman's name, a loose sort of definition common in older puzzles.",
+     "definitionFit": "'She' indicates a female name; this one is known from Fanny Burney's novel of 1778."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -195,7 +638,35 @@
     "text": "When this persists it's clearly impossible to see anything .",
     "enumeration": "9"
    },
-   "solution": "FOGGINESS"
+   "solution": "FOGGINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this persists it's clearly impossible to see anything",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When this persists it's clearly impossible to see anything",
+       "at": 0,
+       "note": "clearly goes with 'see' as much as with 'impossible': think of weather that hides the view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lasting condition obviously prevents anyone from seeing a thing.",
+     "walkthrough": "'Clearly' looks like 'obviously', but it also describes how one cannot see: nothing is visible in a clear way.",
+     "definitionFit": "Thick mist in the air, while it lasts, stops anybody from seeing clearly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clearly"
+    }
+   }
   },
   {
    "number": 13,
@@ -209,7 +680,40 @@
     "text": "To which jaded inlanders may be sent to recover from disease",
     "enumeration": "7"
    },
-   "solution": "SEASIDE"
+   "solution": "SEASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To which jaded inlanders may be sent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to recover from",
+       "at": 37,
+       "note": "to recover from something is to come out of it in a better state, so the letters come out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disease",
+       "at": 53
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weary people from inland are sent away to get over an illness.",
+     "walkthrough": "The whole clue also describes the answer: British doctors long recommended coastal air to convalescents.",
+     "definitionFit": "Tired people who live away from the coast might be sent there for a holiday and fresh air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recover"
+    }
+   }
   },
   {
    "number": 14,
@@ -223,7 +727,33 @@
     "text": "… of particular significance",
     "enumeration": "8"
    },
-   "solution": "ESPECIAL"
+   "solution": "ESPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of particular significance",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "of particular significance",
+       "at": 2,
+       "note": "a plain description with no trick in it: think of an adjective for something exceptional or notable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The previous clue's sentence runs on: nothing of any great importance can be seen.",
+     "walkthrough": "The dots only join this clue to the one before. What is left is a straight definition, with no wordplay to find.",
+     "definitionFit": "Something of particular significance is exceptional, standing out from the ordinary."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -237,7 +767,70 @@
     "text": "Gets excited about reactionary party stuff, maybe",
     "enumeration": "6"
    },
-   "solution": "STODGE"
+   "solution": "STODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuff, maybe",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excited",
+         "at": 5,
+         "note": "excited means stirred up, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gets",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reactionary",
+         "at": 19,
+         "note": "reactionary means going back to an earlier state, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 31,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is thrilled by right-wing political propaganda.",
+     "walkthrough": "'Reactionary party' suggests politics, but the party is a social one.",
+     "definitionFit": "As a verb the word means to cram with food; as a noun it is heavy, filling stuff such as suet pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 15,
@@ -250,6 +843,31 @@
    "clue": {
     "text": "Pictures that may take goal-keepers by surprise",
     "enumeration": "9"
+   },
+   "solution": "SNAPSHOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictures",
+      "at": 0,
+      "meaning": "informal photographs, taken quickly"
+     },
+     {
+      "text": "that may take goal-keepers by surprise",
+      "at": 9,
+      "meaning": "in football, quick attempts to score, made without warning"
+     }
+    ],
+    "explanation": {
+     "surface": "Photographs catch some footballers unawares.",
+     "walkthrough": "'Take' beside 'Pictures' suggests a photographer at work; the surprise is a sudden strike at goal.",
+     "definitionFit": "They are casual photographs, and also sudden kicks at goal that give the keeper no time to react."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -264,7 +882,56 @@
     "text": "Great upset about some structure that may mar the view",
     "enumeration": "9"
    },
-   "solution": "GASOMETER"
+   "solution": "GASOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "structure that may mar the view",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 6,
+         "note": "upset means disturbed or knocked over, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Great",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "some",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are very distressed about a building that could spoil the scenery.",
+     "walkthrough": "'Great upset' reads as widespread distress, but 'Great' is only a supply of letters. These huge storage cylinders were a familiar eyesore in British towns.",
+     "definitionFit": "It is a vast metal tank for storing fuel for a town's supply, seldom thought pretty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Great"
+    }
+   }
   },
   {
    "number": 17,
@@ -278,7 +945,41 @@
     "text": "An insurrection in its early stage?",
     "enumeration": "7"
    },
-   "solution": "ARISING"
+   "solution": "ARISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in its early stage?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is the indefinite article, which becomes 'a' before a consonant"
+      },
+      {
+       "words": "insurrection",
+       "at": 3,
+       "gives": "RISING",
+       "note": "an insurrection is a revolt or uprising"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A revolt has only just begun.",
+     "walkthrough": "The whole clue can also be read as a description: a revolt in its first days is just coming into being.",
+     "definitionFit": "Something in its early stage is just beginning, or coming into being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
+   }
   },
   {
    "number": 18,
@@ -298,7 +999,58 @@
      }
     ]
    },
-   "solution": "NEWOWNER"
+   "solution": "NEWOWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man who has taken over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a more modern",
+       "at": 45,
+       "gives": "NEWER",
+       "note": "more modern means newer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 32,
+         "note": "possibly means it could be otherwise, so the letters may be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "now",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freshly appointed boss may now be working in smarter premises.",
+     "walkthrough": "'Now' seems to belong to the man's takeover, but it is a supply of letters.",
+     "definitionFit": "Somebody who has just taken over a business or a house is its latest proprietor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "now"
+    }
+   }
   },
   {
    "number": 19,
@@ -312,7 +1064,30 @@
     "text": "Old play that defies rational explanation",
     "enumeration": "7"
    },
-   "solution": "MYSTERY"
+   "solution": "MYSTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old play",
+      "at": 0,
+      "meaning": "a medieval religious drama, such as those performed at York and Chester"
+     },
+     {
+      "text": "that defies rational explanation",
+      "at": 9,
+      "meaning": "a thing that reason cannot account for, a puzzle or enigma"
+     }
+    ],
+    "explanation": {
+     "surface": "A drama from long ago makes no sense to anyone.",
+     "walkthrough": "It reads as a complaint about one baffling drama; cut it after 'play' and each part means the same word.",
+     "definitionFit": "Medieval dramas on Bible stories go by this name, and so does anything reason cannot explain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 20,
@@ -326,7 +1101,33 @@
     "text": "Net",
     "enumeration": "6"
    },
-   "solution": "ENMESH"
+   "solution": "ENMESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Net",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Net",
+       "at": 0,
+       "note": "net looks like a noun, but read it as a verb: to catch in a web of threads"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay to look for, only a one-word definition. 'Net' is a verb here, not the thing itself.",
+     "definitionFit": "To net something is to catch or entangle it in a web of cords."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Net"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,6 +1140,40 @@
    "clue": {
     "text": "Northern town where the Prom is different",
     "enumeration": "7"
+   },
+   "solution": "MORPETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is different",
+       "at": 29,
+       "note": "is different says that the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Prom",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A resort in the north has an unusual seafront walk.",
+     "walkthrough": "'The Prom' suggests a seaside promenade such as Blackpool's. The town is in Northumberland, in the far north-east of England, and lies inland.",
+     "definitionFit": "It is a market town in Northumberland, the northernmost county of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prom"
+    }
    }
   },
   {
@@ -352,6 +1187,35 @@
    "clue": {
     "text": "It dispenses warm cheer beyond the Iron Curtain",
     "enumeration": "7"
+   },
+   "solution": "SAMOVAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It dispenses warm cheer beyond the Iron Curtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It dispenses warm cheer beyond the Iron Curtain",
+       "at": 0,
+       "note": "beyond the Iron Curtain points to Russia, and the warm cheer is a hot drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something spreads friendly feeling through the Communist countries of Europe.",
+     "walkthrough": "'Warm cheer' suggests goodwill, but it is tea, 'the cup that cheers' in the English saying. The Iron Curtain was the Cold War frontier of the Soviet bloc.",
+     "definitionFit": "It is the traditional Russian urn in which water is heated for tea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cheer"
+    }
    }
   },
   {
@@ -371,6 +1235,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PAYBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What lodgers do",
+      "at": 0,
+      "meaning": "lodgers hand over money for their room and meals"
+     },
+     {
+      "text": "can be decisive in wage controversies",
+      "at": 16,
+      "meaning": "an official body with power to rule on earnings, as set up in Britain in 1973"
+     }
+    ],
+    "explanation": {
+     "surface": "The behaviour of tenants can settle disputes about earnings.",
+     "walkthrough": "The second half is topical: a British government body of 1973 to 1974 had to approve wage rises, and its rulings figured in the miners' dispute.",
+     "definitionFit": "Lodgers give money for bed and meals; the official body of the same name ruled on wage rises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lodgers"
+    }
    }
   },
   {
@@ -385,7 +1274,59 @@
     "text": "Pungent root I'd turn in without thinking",
     "enumeration": "6"
    },
-   "solution": "RADISH"
+   "solution": "RADISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungent root",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without thinking",
+       "at": 25,
+       "gives": "RASH",
+       "note": "someone who acts without thinking is rash"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 17,
+         "note": "turn means go the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 13,
+         "gives": "ID"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would absent-mindedly hand over a strong-smelling vegetable.",
+     "walkthrough": "'Turn in' looks like one phrase meaning 'hand over', but the two words give separate instructions.",
+     "definitionFit": "It is a small, crisp salad vegetable, a root with a peppery taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 25,
@@ -399,7 +1340,35 @@
     "text": "Open space used to good effect by wingers!",
     "enumeration": "9"
    },
-   "solution": "AERODROME"
+   "solution": "AERODROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open space used to good effect by wingers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Open space used to good effect by wingers",
+       "at": 0,
+       "note": "wingers are usually footballers or rugby players, but here they are whatever has wings, or the people who fly them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fast players on the flanks exploit a gap in the defence.",
+     "walkthrough": "'Wingers' and 'open space' suggest a football or rugby match, where wingers attack down the sides of the pitch. These ones need the space for taking off.",
+     "definitionFit": "It is a large open field where aircraft, which have wings, take off and land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wingers"
+    }
+   }
   },
   {
    "number": 26,
@@ -413,7 +1382,40 @@
     "text": "He had to sort out an impetuous fellow",
     "enumeration": "7"
    },
-   "solution": "HOTHEAD"
+   "solution": "HOTHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an impetuous fellow",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort out",
+       "at": 10,
+       "note": "sort out means put in order, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He had to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was obliged to deal with a reckless chap.",
+     "walkthrough": "'Had to' looks like an obligation, but all three opening words are only a supply of letters.",
+     "definitionFit": "An impetuous person acts in haste and is quick to lose their temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 27,
@@ -426,6 +1428,40 @@
    "clue": {
     "text": "Some gunner very likely to weaken in resolve",
     "enumeration": "7"
+   },
+   "solution": "UNNERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to weaken in resolve",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means a part of what follows, so a run of letters is taken from inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gunner very likely",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the artillerymen will probably lose his nerve.",
+     "walkthrough": "'Very likely' seems to say how probable the weakening is. 'Likely' belongs with the words being searched, not with the definition, which is a plain verb.",
+     "definitionFit": "To weaken someone's resolve is to rob them of courage or confidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "likely"
+    }
    }
   },
   {
@@ -440,7 +1476,48 @@
     "text": "Sailors about to procure butts",
     "enumeration": "7"
    },
-   "solution": "TARGETS"
+   "solution": "TARGETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "butts",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailors",
+       "at": 0,
+       "gives": "TARS",
+       "note": "tar is an old informal word for a sailor"
+      },
+      {
+       "words": "to procure",
+       "at": 14,
+       "gives": "GET",
+       "note": "to procure is to obtain or get"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seamen are on the point of getting hold of some barrels.",
+     "walkthrough": "'About to' looks like 'on the point of', and sailors' 'butts' like casks of rum or water; these butts are the ones archers and riflemen use.",
+     "definitionFit": "Butts are the marks shot at in archery, as in 'the butt of a joke'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "butts"
+    }
+   }
   },
   {
    "number": 29,
@@ -459,6 +1536,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HAIRSHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An irritating habit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An irritating habit",
+       "at": 0,
+       "note": "a habit can be a garment, such as a monk's, and irritating can mean making the skin itch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Habit' suggests something like sniffing or nail-biting, but it is clothing, and the irritation is on the skin.",
+     "definitionFit": "It is a rough, scratchy garment once worn next to the skin by penitents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
    }
   }
  ]
