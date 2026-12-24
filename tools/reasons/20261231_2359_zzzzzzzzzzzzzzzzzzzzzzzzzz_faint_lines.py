@@ -5,14 +5,14 @@ no vote or relay could lay the clue and the page stayed unfiled over it.
 Rule (no paper or year named): a page BLANK_RELAY leaves a light blank on has its cached clue windows read again at the detector's pixel
 threshold, and BLANK_RELAY's own gates lay what those lines print.
 Due: a row read before REREAD, no older specific reason, with a verdict not refused or skipped for another cause, its number unfiled,
-one to MOST lights blank: a page missing more is rarely made whole by the lines a threshold dropped."""
+at most MOST lights blank: a page missing more is rarely made whole by the lines a threshold dropped."""
 from pathlib import Path
 
 from fix_reasons import Reason
 
 TEXT = "page left with a clue blank whose wide-spaced line the text detector dropped, its clue windows read again keeping every line"
-REREAD = "2026-12-24T13:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
-MOST = 2
+REREAD = "2026-12-24T13:20:00+00:00"
+MOST = 1  # replay: 5 pages missing one clue were made whole, none of 3 missing two
 
 
 def due(row):
