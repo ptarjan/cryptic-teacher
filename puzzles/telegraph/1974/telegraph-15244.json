@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1112,10 +1113,40 @@
     "enumeration": "5"
    },
    "solution": "BOXED",
-   "annotationWithheld": {
-    "why": "'Had the gloves on with a retired beef supplier?': the parse is OX (beef supplier) in BED (retired = in bed), so 'retired' would have to supply BED and also be the container indicator, two jobs for one word",
-    "clue": "Had the gloves on with a retired beef supplier?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had the gloves on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "retired",
+       "at": 25,
+       "gives": "BED",
+       "note": "retired means in bed"
+      },
+      {
+       "words": "beef supplier",
+       "at": 33,
+       "gives": "OX",
+       "note": "an ox is an animal whose meat is beef"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former butcher joined someone who was wearing gloves.",
+     "walkthrough": "'Retired' suggests someone who has given up work, but here it is what you do at night. The gloves are for the ring.",
+     "definitionFit": "Someone wearing padded gloves in the ring was fighting an opponent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retired"
+    }
    }
   },
   {

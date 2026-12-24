@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -117,10 +118,33 @@
     "enumeration": "7"
    },
    "solution": "TOPMAST",
-   "annotationWithheld": {
-    "why": "'Most apt to be found on board': TOPMAST is an anagram of 'Most apt', but no word of the clue signals an anagram; 'to be found on board' is all definition.",
-    "clue": "Most apt to be found on board",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be found on board",
+      "at": 9,
+      "note": "the phrase gives a location, so read it as 'a thing to be found on a ship'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Most apt",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is very likely to turn up aboard a ship.",
+     "walkthrough": "'Most apt' runs on into 'to be found' as if it meant 'most likely'; cut the clue between them.",
+     "definitionFit": "It is a section of the tall spars that carry a sailing ship's rigging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apt"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -740,10 +741,39 @@
     "enumeration": "5"
    },
    "solution": "STOPS",
-   "annotationWithheld": {
-    "why": "Arrests head aboard (5): TOP (head) goes inside SS (steamship), but 'aboard' is the only word for both the SS and the container, so it does two jobs",
-    "clue": "Arrests head aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 13,
+       "gives": "SS",
+       "note": "aboard means in an SS"
+      },
+      {
+       "words": "head",
+       "at": 8,
+       "gives": "TOP",
+       "note": "the head is the uppermost part of something, its top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police seize the chief on a ship.",
+     "walkthrough": "'Arrests' suggests the police, but it has its wider sense, as in arresting a decline. SS stands for steamship.",
+     "definitionFit": "To arrest something is to bring it to a halt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arrests"
+    }
    }
   },
   {
