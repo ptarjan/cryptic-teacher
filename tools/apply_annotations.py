@@ -1056,6 +1056,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # no writer's work. It releases a null or a withheld record on such a light, so a bare null keeps
     # the stamp as it keeps a committed hint, and a hint whose only definition is the pointer is replaced.
     stamped = see_clue.stamp(puzzle)
+    # A light the cold solve left blank for a mid-clue definition is answered once its hint proves the answer.
+    import apply_solution
+    proven = apply_solution.file_proven(puzzle)
     try:
         write_puzzle_file(path, puzzle)
     except puzzle_integrity.RefusedWrite as err:
@@ -1078,6 +1081,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
     for eid, new in fixes.items():
         print(f"apply_annotations: {eid} corrected to {new} — it agrees with every "
               f"crossing and printed answer (solutions.corrected)")
+    for eid, answer in proven.items():
+        print(f"apply_annotations: {eid} answered {answer}: its hint proves it and every crossing agrees "
+              f"(left blank by the solve, solutions.partial)")
     for name, ids in mended.items():
         print(f"apply_annotations: rule {name} repaired the tree of {', '.join(ids)} "
               f"(repairs.RULES, run on every fresh annotation)")

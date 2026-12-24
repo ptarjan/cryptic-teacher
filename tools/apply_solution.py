@@ -18,7 +18,8 @@ CAN be verified is self-consistency, mechanically and completely:
   * every answer the length the grid wants
   * letters only, so "?" and "TBC" can't sneak in as an answer
   * every answer's stated definition words of its clue, at one end of it
-    (check_definitions)
+    (check_definitions), unless the hint on file proves the answer and files
+    that definition (hint_proves)
   * every crossing cell agreeing between its across and its down
   * every answer the paper printed, where it printed some: a scan that kept
     half its answer grid is filled around them, never over them
@@ -70,6 +71,7 @@ import answer_typo
 import sharded_table
 import definitions
 import preamble_grants
+import puzzle_schema
 from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
 import provenance
 import groups
@@ -533,6 +535,82 @@ def _unplaced(homes):
     return [eid for eid in homes if not place(eid, set())]
 
 
+#: Ops the checker takes on the model's word: a tree holding one does not show its letters are the clue's.
+UNPROVING_OPS = frozenset({"cryptic", "rebus", "reverse", "phrase"})
+
+
+def _letters_checked(node):
+    return (not node.get("unchecked") and node.get("op") not in UNPROVING_OPS
+            and all(map(_letters_checked, wordplay.parts_of(node))))
+
+
+def hint_proves(puzzle, eid, answer, definition=None):
+    """Whether the hint on file for `eid` proves `answer`: its wordplay (an op, none of UNPROVING_OPS) passes
+    the hints' own check with that answer in the grid, its spelling is that answer at the light's length (a
+    light already holding it may have dropped the spelling, puzzle_schema.drop_carried_spellings), and every
+    filled crossing agrees. A double or cryptic definition has no such wordplay. With `definition`, the hint
+    must also file that very definition. Linked and altered lights are never proved."""
+    import validate_annotations
+    at = next((i for i, e in enumerate(puzzle["entries"]) if entry_id(e) == eid), None)
+    if at is None:
+        return False
+    entry = puzzle["entries"][at]
+    ann = entry.get("annotation") if isinstance(entry.get("annotation"), dict) else {}
+    tree = ann.get("wordplay")
+    answer = as_held(puzzle, answer or "")
+    if (not isinstance(tree, dict) or not tree.get("op") or not _letters_checked(tree)
+            or entry.get("alteration") or len(entry.get("group") or []) > 1
+            or len(answer) != entry["length"]
+            or as_held(puzzle, ann.get("spelling") or entry.get("solution") or "") != answer):
+        return False
+    if definition is not None and _fold(definition) not in {_fold(d["text"]) for d in ann.get("definitions") or []}:
+        return False
+    mine = dict(zip(groups.cells(entry), answer))
+    if any(mine.get(cell, ch) != ch for other in puzzle["entries"] if other is not entry and other.get("solution")
+           for cell, ch in zip(groups.cells(other), other["solution"])):
+        return False
+    entries = list(puzzle["entries"])
+    entries[at] = {**entry, "solution": answer}
+    errors = validate_annotations.validate_puzzle({**puzzle, "entries": entries})[1]
+    tag = f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}:"
+    return not any(e.startswith(tag) for e in errors)
+
+
+#: What solutions.check says of the lights partial_plan left blank.
+BLANK_NOTE = re.compile(r", \d+-(?:across|down)(?:, \d+-(?:across|down))* left blank \(its definition is mid-clue\)")
+
+
+def blank_note(ids):
+    return f", {', '.join(ids)} left blank (its definition is mid-clue)" if ids else ""
+
+
+def file_proven(puzzle):
+    """File, in place, the answer of every blank light of a model's partial solve (solutions.partial) whose
+    hint proves it (hint_proves): entry id -> answer filed. apply_annotations calls it on every write."""
+    filed = {}
+    for eid in provenance.model_partial(puzzle):
+        entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
+        ann = entry.get("annotation")
+        answer = as_held(puzzle, (ann.get("spelling") or "") if isinstance(ann, dict) else "")
+        if hint_proves(puzzle, eid, answer):
+            entry["solution"] = filed[eid] = answer
+            entry.pop(WITHHELD, None)
+    if filed:
+        # The spelling that proved the answer is derived now; a write refuses one stored (format_problems).
+        for _, held, ann in list(puzzle_schema.derived_spellings(puzzle)):
+            if entry_id(held) in filed:
+                del ann["spelling"]
+        solutions = puzzle["solutions"]
+        left = [i for i in solutions["partial"] if i not in filed]
+        solutions["check"] = BLANK_NOTE.sub(blank_note(left), solutions["check"])
+        if left:
+            solutions["partial"] = left
+        else:
+            del solutions["partial"]
+        answer_typo.drop_stale_linked(puzzle, set(filed))
+    return filed
+
+
 def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
@@ -545,7 +623,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     whole.
 
     `answers`, entry id -> answer, lets a mid-clue definition stand where the clue hides the answer beside
-    it (_hidden_beside) or has its anagram there (_anagram_beside).
+    it (_hidden_beside) or has its anagram there (_anagram_beside), or where the hint on file proves the
+    answer and files that definition (hint_proves).
 
     `middle`, a list, collects the entry ids refused for a definition in the
     middle of the clue (the one refusal partial_plan may set aside).
@@ -623,6 +702,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
             if preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid):
                 mid_clue.append(eid)
+        elif hint_proves(puzzle, eid, (answers or {}).get(eid), definitions[eid]):
+            pass
         else:
             if middle is not None:
                 middle.append(eid)
@@ -1156,7 +1237,7 @@ def main():
         detail["printed"] = kept
     if left_out:
         detail["partial"] = left_out
-        detail["check"] += f", {', '.join(left_out)} left blank (its definition is mid-clue)"
+        detail["check"] += blank_note(left_out)
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
     for key in ("corrected", "reopened", "graded", "looked"):
