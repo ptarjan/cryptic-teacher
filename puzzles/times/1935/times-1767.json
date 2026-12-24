@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -653,10 +654,50 @@
     "enumeration": "7"
    },
    "solution": "CALIBAN",
-   "annotationWithheld": {
-    "why": "'A liberal tinned in Shakespeare': 'tinned' must give CAN and also signal that A LIB goes inside it, one word doing two jobs",
-    "clue": "A liberal tinned in Shakespeare",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Shakespeare",
+      "at": 17,
+      "note": "in Shakespeare says where the character is found"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "tinned",
+       "at": 10,
+       "gives": "CAN",
+       "note": "tinned means in a can"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "liberal",
+         "at": 2,
+         "gives": "LIB",
+         "note": "Lib is a short form of Liberal, a member of the British political party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician has been preserved in a metal container in one of the plays.",
+     "walkthrough": "'Tinned' both names the container and says that something is in it. The definition asks only for a character from the plays.",
+     "definitionFit": "He is the savage and deformed slave of Prospero in The Tempest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tinned"
+    }
    }
   },
   {
@@ -1136,10 +1177,33 @@
     "enumeration": "6"
    },
    "solution": "IDEALS",
-   "annotationWithheld": {
-    "why": "'Ladies as lovers regard them': LADIES rearranges to the answer, but no clue word signals an anagram",
-    "clue": "Ladies as lovers regard them",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as lovers regard them",
+      "at": 7,
+      "note": "them points back to the women, seen through admiring eyes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ladies",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women are described as their admirers see them.",
+     "walkthrough": "The definition leans on the first word through 'them': it says what women become in a lover's eyes.",
+     "definitionFit": "To someone in love, the beloved is a model of perfection."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Ladies"
+    }
    }
   },
   {
