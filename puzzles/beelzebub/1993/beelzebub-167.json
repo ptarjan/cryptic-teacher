@@ -32,13 +32,23 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "36 entries, 92 crossings, 0 conflicts, 33-across left blank (its definition is mid-clue)",
-  "partial": [
-   "33-across"
-  ]
+  "check": "36 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "15-across": {
+    "answer": "COMA",
+    "sure": 93,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "BEADLE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -2064,10 +2074,47 @@
     "text": "North Scots intention here is to annoy people",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "The definition 'Scots intention' stands mid-clue: adding N (North) to the front of the answer gives a word for 'to annoy people'. Taking 'North' into the definition makes it do two jobs, so the solve left the light blank.",
-    "clue": "North Scots intention here is to annoy people",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "ETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots intention",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "here is",
+       "at": 22,
+       "note": "'here' stands for the word to be entered, so the clue says what it becomes once a piece is added; take that piece away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to annoy people",
+       "at": 30,
+       "gives": "NETTLE",
+       "note": "to nettle people is to irritate them"
+      },
+      {
+       "words": "North",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the abbreviation for north, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in the far north of Scotland are out to irritate everyone.",
+     "walkthrough": "'North Scots' reads as one phrase, but the definition sits mid-clue, starting at 'Scots'. The clue works backwards: put a compass point before the answer and you get a verb for annoying.",
+     "definitionFit": "This dialect word, used in Scotland as noun and verb, means an aim or purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "North"
+    }
    }
   }
  ]
