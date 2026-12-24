@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "COMMONKNOWLEDGE",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OBLIGED",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ROYAL",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "PLOT",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ASHTRAY",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "FILBERT",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EGGANDSPOONRACE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +78,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMMONKNOWLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We all have in mind",
+      "at": 0,
+      "meaning": "facts that everybody is already aware of"
+     },
+     {
+      "text": "what might help some ranger",
+      "at": 20,
+      "meaning": "a ranger patrols shared open land, so being familiar with that land would be useful"
+     }
+    ],
+    "explanation": {
+     "surface": "Everyone is thinking of ways to assist a park keeper.",
+     "walkthrough": "The second half plays on open land shared by the public, called a common in Britain: someone patrolling it needs to know it well.",
+     "definitionFit": "The first is what everybody is aware of; the second is familiarity with public open land, handy for its patrolling keeper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ranger"
+    }
    }
   },
   {
@@ -48,6 +116,30 @@
    "clue": {
     "text": "It is bound to have done someone a favour",
     "enumeration": "7"
+   },
+   "solution": "OBLIGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bound",
+      "at": 6,
+      "meaning": "under a duty to do something"
+     },
+     {
+      "text": "done someone a favour",
+      "at": 20,
+      "meaning": "performed a kindness for another person"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is certain to have been a help to somebody.",
+     "walkthrough": "'Bound to have' reads as 'certain to have'; split it, and 'bound' on its own means under a duty.",
+     "definitionFit": "One sense is being under a duty; the other is having performed a kindness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -61,6 +153,48 @@
    "clue": {
     "text": "Here this means some future state, not before",
     "enumeration": "5"
+   },
+   "solution": "AFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not before",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this means",
+       "at": 5,
+       "note": "this stands for the missing part: the first word joined to it makes the longer expression, so take that word away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some future state",
+       "at": 16,
+       "gives": "HEREAFTER",
+       "note": "the hereafter is life ... death"
+      },
+      {
+       "words": "Here",
+       "at": 0,
+       "gives": "HERE",
+       "note": "the word is used as its own letters, to be taken off the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this place the word refers to a condition yet to come.",
+     "walkthrough": "Read the opening as an equation: 'Here' joined to the answer gives a word for the life to come.",
+     "definitionFit": "Something that is not before an event comes later than it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Here"
+    }
    }
   },
   {
@@ -74,6 +208,57 @@
    "clue": {
     "text": "It is used to being sat on, has lots in return but holds nothing",
     "enumeration": "5"
+   },
+   "solution": "STOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is used to being sat on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 51,
+       "note": "to hold something is to have it inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in return",
+         "at": 37,
+         "note": "in return suggests coming back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lots",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 57,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-suffering seat gets plenty back yet ends up with nothing.",
+     "definitionFit": "It is a simple backless seat, so people sit on it all the time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -87,6 +272,39 @@
    "clue": {
     "text": "Conveyance over and across it",
     "enumeration": "7"
+   },
+   "solution": "TRANSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conveyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over and across",
+       "at": 11,
+       "gives": "TRANS",
+       "note": "trans- is a Latin prefix meaning across or over, as in transatlantic"
+      },
+      {
+       "words": "it",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle or bridge carries people over something.",
+     "walkthrough": "'It' looks like a pronoun for whatever is being crossed, but it supplies its own two letters.",
+     "definitionFit": "Conveyance here is the act of carrying goods or people from place to place, as in goods lost on the way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -106,6 +324,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REASONABLEPRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possibly there's enough to meet this",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 24,
+       "note": "anag. is the standard abbreviation for anagram, openly telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Real coin be spare",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Genuine money is left over, perhaps sufficient to cover a cost.",
+     "walkthrough": "The setter openly labels the anagram; 'meet' in the definition means pay, as in meeting a bill.",
+     "definitionFit": "If something costs a fair, moderate amount, you may well have enough money to pay it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meet"
+    }
    }
   },
   {
@@ -125,6 +377,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOUBTFULSTARTER",
+   "annotationWithheld": {
+    "why": "Whether a horse is so unreliable british a beginner may depend on the going of course: the stray words 'unreliable british a' from another column have run into the clue, and no page image exists to read it off.",
+    "clue": "Whether a horse is so unreliable british a beginner may depend on the going of course",
+    "answer": "DOUBTFULSTARTER"
    }
   },
   {
@@ -141,6 +399,12 @@
     "asPrinted": [
      "ealth,"
     ]
+   },
+   "solution": "UMPIRES",
+   "annotationWithheld": {
+    "why": "Game fellows, but likely to give ealth, out at any time: the stray fragment 'ealth,' has run into the clue, and no page image exists to read it off.",
+    "clue": "Game fellows, but likely to give ealth, out at any time",
+    "answer": "UMPIRES"
    }
   },
   {
@@ -154,6 +418,51 @@
    "clue": {
     "text": "Having to have water with it so upset father (in his younger days!)",
     "enumeration": "4"
+   },
+   "solution": "SOAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having to have water with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "so",
+       "at": 29
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 32,
+         "note": "upset means turned over, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "father (in his younger days!)",
+         "at": 38,
+         "gives": "PA",
+         "note": "pa is an informal, childhood word for a father"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Needing water with his drink greatly distressed Dad when he was young.",
+     "walkthrough": "'So upset' reads as 'very distressed', but 'so' is just its own two letters and only 'father' is turned.",
+     "definitionFit": "You need water to make a lather when washing with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -167,6 +476,12 @@
    "clue": {
     "text": "A most unlikely geographical id en inter- identifications of a hundred rhinos!",
     "enumeration": "7"
+   },
+   "solution": "CORNISH",
+   "annotationWithheld": {
+    "why": "A most unlikely geographical id en inter- identifications of a hundred rhinos!: the stray fragments 'id en inter-' have run into the clue, and no page image exists to read it off.",
+    "clue": "A most unlikely geographical id en inter- identifications of a hundred rhinos!",
+    "answer": "CORNISH"
    }
   },
   {
@@ -180,6 +495,48 @@
    "clue": {
     "text": "A suitable place for having many in cover",
     "enumeration": "4"
+   },
+   "solution": "CAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suitable place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 36,
+       "gives": "CAP",
+       "note": "a cap is a cover, such as a lid or a hat"
+      },
+      {
+       "words": "many",
+       "at": 28,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot is found where lots of people can shelter.",
+     "walkthrough": "The whole clue also hints at the answer: it is somewhere that many people sleep under canvas.",
+     "definitionFit": "It is a site where people such as soldiers or holidaymakers can suitably pitch their tents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -193,6 +550,35 @@
    "clue": {
     "text": "Was this sail above all others?",
     "enumeration": "5"
+   },
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was this sail above all others?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was this sail above all others",
+       "at": 0,
+       "note": "above can mean higher up the mast, or higher in rank as a monarch is above subjects"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether one particular sail was better than the rest.",
+     "walkthrough": "On a square-rigged ship this small sail was set high up, over the topgallant; its name also suggests a monarch, who ranks above everyone.",
+     "definitionFit": "The sail of this name flew near the very top of the mast, and the word also describes kings and queens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -206,6 +592,35 @@
    "clue": {
     "text": "Assault in a film studio?",
     "enumeration": "5"
+   },
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assault",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON SET",
+     "parts": [
+      {
+       "words": "in a film studio",
+       "at": 8,
+       "note": "an actor at work in a studio is said to be there, in the place where scenes are shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is attacked while a movie is being made.",
+     "walkthrough": "Split the answer in two and it says where film actors work.",
+     "definitionFit": "Both words mean an attack, as when troops face a fierce enemy charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assault"
+    }
    }
   },
   {
@@ -219,6 +634,45 @@
    "clue": {
     "text": "Some units got all mixed up in the fighting here",
     "enumeration": "5"
+   },
+   "solution": "TUNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the fighting here",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "got all mixed up",
+       "at": 11,
+       "note": "getting mixed up means losing the proper order, and here a single letter shifting its place is enough"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some units",
+       "at": 0,
+       "gives": "UNITS",
+       "note": "the word units is taken as its own letters"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several regiments became confused during a battle at this spot.",
+     "walkthrough": "The clue recalls the Second World War campaign in North Africa, in which the Allies took this city in May 1943.",
+     "definitionFit": "It is a North African capital captured by the Allies in 1943, so there was fighting in this place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "units"
+    }
    }
   },
   {
@@ -232,6 +686,12 @@
    "clue": {
     "text": "Indications of drink mixing on board, board",
     "enumeration": "5"
+   },
+   "solution": "SIGNS",
+   "annotationWithheld": {
+    "why": "Indications of drink mixing on board, board: a stray second 'board' has run into the clue, and no page image exists to read it off.",
+    "clue": "Indications of drink mixing on board, board",
+    "answer": "SIGNS"
    }
   },
   {
@@ -245,6 +705,12 @@
    "clue": {
     "text": "Fit to drive, and filled with honour",
     "enumeration": "5"
+   },
+   "solution": "SOBER",
+   "annotationWithheld": {
+    "why": "Fit to drive, and filled with honour: 'honour' gives OBE inside the answer, but no word of the clue supplies the S and R around it.",
+    "clue": "Fit to drive, and filled with honour",
+    "answer": "SOBER"
    }
   },
   {
@@ -258,6 +724,12 @@
    "clue": {
     "text": "One of those rubbishy places it's they depressing to be down in",
     "enumeration": "4"
+   },
+   "solution": "DUMP",
+   "annotationWithheld": {
+    "why": "One of those rubbishy places it's they depressing to be down in: the stray word 'they' has run into the clue, and no page image exists to read it off.",
+    "clue": "One of those rubbishy places it's they depressing to be down in",
+    "answer": "DUMP"
    }
   },
   {
@@ -271,6 +743,35 @@
    "clue": {
     "text": "In which the novelist plants his best ideas?",
     "enumeration": "4"
+   },
+   "solution": "PLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which the novelist plants his best ideas?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which the novelist plants his best ideas",
+       "at": 0,
+       "note": "a writer's story line and a gardener's patch of ground share one name, so planting suits both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer puts his finest thoughts into something.",
+     "walkthrough": "'Plants' is the giveaway: it belongs to a gardener's piece of ground as well as to a novelist's story.",
+     "definitionFit": "A novelist's ideas go into the story line, and a small piece of ground is where things are planted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plants"
+    }
    }
   },
   {
@@ -284,6 +785,12 @@
    "clue": {
     "text": "One might see this decamp in the t the general vicinity",
     "enumeration": "4"
+   },
+   "solution": "AIDE",
+   "annotationWithheld": {
+    "why": "One might see this decamp in the t the general vicinity: the stray words 't the' have run into the clue, and no page image exists to read it off.",
+    "clue": "One might see this decamp in the t the general vicinity",
+    "answer": "AIDE"
    }
   },
   {
@@ -303,6 +810,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ASHTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The resting-place of many puffed to exhaustion!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The resting-place of many puffed to exhaustion",
+       "at": 0,
+       "note": "puffed can mean smoked, so the many are cigarettes finished down to the stub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of breathless, worn-out people lie down here.",
+     "walkthrough": "'Puffed' looks like out of breath, but these are cigarettes that have been smoked right down.",
+     "definitionFit": "Cigarette ends are left in it once they have been smoked to the finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puffed"
+    }
    }
   },
   {
@@ -316,6 +852,60 @@
    "clue": {
     "text": "Nothing good can result when a few in turn deceive",
     "enumeration": "4"
+   },
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing good can result",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 38,
+         "note": "to turn is to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deceive",
+         "at": 43,
+         "gives": "LIE",
+         "note": "to lie is to deceive by saying what is untrue"
+        }
+       ]
+      },
+      {
+       "words": "a few",
+       "at": 29,
+       "gives": "V",
+       "note": "V is the Roman numeral for five, a small number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No benefit comes of several people taking it in turns to cheat.",
+     "walkthrough": "'In turn' reads as one phrase, but its two words do separate jobs. Using five for 'a few' is loose.",
+     "definitionFit": "It is wickedness, the opposite of good, from which no benefit comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -329,6 +919,12 @@
    "clue": {
     "text": "A director of sorts on the musical doors, staff",
     "enumeration": "4"
+   },
+   "solution": "CLEF",
+   "annotationWithheld": {
+    "why": "A director of sorts on the musical doors, staff: the stray word 'doors,' has run into the clue, and no page image exists to read it off.",
+    "clue": "A director of sorts on the musical doors, staff",
+    "answer": "CLEF"
    }
   },
   {
@@ -342,6 +938,49 @@
    "clue": {
     "text": "The runner, although about fifty, is quite unperturbed",
     "enumeration": "4"
+   },
+   "solution": "CALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite unperturbed",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "runner",
+       "at": 4,
+       "gives": "CAM",
+       "note": "a river runs, and the Cam is the river at Cambridge in England"
+      },
+      {
+       "words": "fifty",
+       "at": 27,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete of around fifty is not at all worried.",
+     "walkthrough": "'Runner' looks like an athlete and 'about fifty' like an age, but the runner is a river that flows through Cambridge.",
+     "definitionFit": "Someone unperturbed is serene and not worried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -355,6 +994,35 @@
    "clue": {
     "text": "Crackers will reveal what is hidden in it",
     "enumeration": "7"
+   },
+   "solution": "FILBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crackers will reveal what is hidden in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crackers will reveal what is hidden in it",
+       "at": 0,
+       "note": "crackers here are the tool that breaks a hard shell, not the paper tubes pulled at Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pulling Christmas crackers shows the surprises inside.",
+     "walkthrough": "British Christmas crackers are paper tubes with a small gift inside; these crackers are the hinged tool for opening nuts.",
+     "definitionFit": "This is a hazelnut, whose kernel stays out of sight until the shell is broken open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crackers"
+    }
    }
   },
   {
@@ -371,6 +1039,12 @@
     "asPrinted": [
      "tiated"
     ]
+   },
+   "solution": "SWISS",
+   "annotationWithheld": {
+    "why": "He is probably accustomed to high tiated living: the stray fragment 'tiated' has run into the clue, and no page image exists to read it off.",
+    "clue": "He is probably accustomed to high tiated living",
+    "answer": "SWISS"
    }
   },
   {
@@ -384,6 +1058,12 @@
    "clue": {
     "text": "I've the right setting in short to than make a good join",
     "enumeration": "5"
+   },
+   "solution": "RIVET",
+   "annotationWithheld": {
+    "why": "I've the right setting in short to than make a good join: the stray word 'than' has run into the clue, and no page image exists to read it off.",
+    "clue": "I've the right setting in short to than make a good join",
+    "answer": "RIVET"
    }
   },
   {
@@ -397,6 +1077,12 @@
    "clue": {
     "text": "Remedies to which misfortunes are contribute a lot",
     "enumeration": "5"
+   },
+   "solution": "PILLS",
+   "annotationWithheld": {
+    "why": "Remedies to which misfortunes are contribute a lot: a stray 'are' has run into the clue, and while 'misfortunes' gives ILLS, no word supplies the P before it.",
+    "clue": "Remedies to which misfortunes are contribute a lot",
+    "answer": "PILLS"
    }
   },
   {
@@ -410,6 +1096,48 @@
    "clue": {
     "text": "The anger of a cleric on going into his financial rewards?",
     "enumeration": "5"
+   },
+   "solution": "PADDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The anger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on going into",
+       "at": 22,
+       "note": "going into something means entering it, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his financial rewards",
+       "at": 36,
+       "gives": "PAY",
+       "note": "pay is the money earned for work"
+      },
+      {
+       "words": "a cleric",
+       "at": 13,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity, a churchman's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is furious when he looks into what he is paid.",
+     "walkthrough": "'Going into' suggests examining the accounts, but it means literally entering.",
+     "definitionFit": "It is an informal British word for a fit of temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -421,8 +1149,62 @@
    },
    "length": 5,
    "clue": {
-    "text": "The native soldier agrees to get up and go round the post-once",
+    "text": "The native soldier agrees to get up and go round the post-office",
     "enumeration": "5"
+   },
+   "solution": "SEPOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The native soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go round",
+       "at": 40,
+       "note": "to go round something is to surround it, so one piece is placed outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to get up",
+         "at": 26,
+         "note": "getting up means rising, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agrees",
+         "at": 19,
+         "gives": "YES",
+         "note": "yes is what someone says when they agree"
+        }
+       ]
+      },
+      {
+       "words": "the post-office",
+       "at": 49,
+       "gives": "PO",
+       "note": "PO is the abbreviation for post office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local recruit consents to rise and call at the place where stamps are sold.",
+     "walkthrough": "The definition reflects colonial usage: it means an Indian soldier who served under British or other European command.",
+     "definitionFit": "It was the name for an Indian soldier serving in a European power's army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -436,6 +1218,39 @@
    "clue": {
     "text": "It's able to become really revolting",
     "enumeration": "7"
+   },
+   "solution": "BESTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "really revolting",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 10,
+       "note": "to become is to change into something else, so the letters are rearranged into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's able",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thing has the power to turn quite disgusting.",
+     "definitionFit": "Behaviour that is savagely cruel or depraved, like a brute's, is disgusting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "able"
+    }
    }
   },
   {
@@ -449,6 +1264,41 @@
    "clue": {
     "text": "What a lot of firebrands! But they belong, of course",
     "enumeration": "7"
+   },
+   "solution": "MEMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they belong, of course",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a lot",
+       "at": 5,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is a large number"
+      },
+      {
+       "words": "firebrands",
+       "at": 14,
+       "gives": "EMBERS",
+       "note": "embers are glowing pieces of wood from a fire, and a firebrand is a piece of burning wood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "So many troublemakers, yet they are accepted as part of the group.",
+     "walkthrough": "'Firebrands' looks like agitators, but it is taken literally as burning wood.",
+     "definitionFit": "People who belong to a club or society have joined it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firebrands"
+    }
    }
   },
   {
@@ -476,6 +1326,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EGGANDSPOONRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sporting reminder of that hurried breakfast with a train to catch?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sporting reminder of that hurried breakfast with a train to catch",
+       "at": 0,
+       "note": "a sports-day contest whose runners carry a breakfast food on cutlery recalls a rushed meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commuter bolts his morning meal before dashing to the station.",
+     "walkthrough": "This is a traditional event at British school sports days: runners must balance their load without dropping it.",
+     "definitionFit": "Competitors run while balancing breakfast food on cutlery, much like a commuter eating in a rush."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Sporting"
+    }
    }
   }
  ]

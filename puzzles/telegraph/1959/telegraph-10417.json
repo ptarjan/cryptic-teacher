@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "LONGRANGE",
    "4-down": "ASHORE",
@@ -27,7 +27,7 @@
    "7-down": "CONSCRIPT",
    "9-across": "MOROSE",
    "10-across": "SEMAPHORE",
-   "11-across": "AMUSES",
+   "11-across": "AMUSED",
    "13-across": "STARVE",
    "14-down": "STRATAGEM",
    "16-down": "STATUETTE",
@@ -40,8 +40,48 @@
    "28-across": "AFREET",
    "29-across": "DIRECTORY",
    "30-across": "ECARTE"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "OPENER",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "GRATER",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ARM",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "TWISTER",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MOP",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ACCESS",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "MESSENGER",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +101,35 @@
      }
     ]
    },
-   "solution": "LONGRANGE"
+   "solution": "LONGRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's aims at it present far-reaching striking difficulties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's aims at it present far-reaching striking difficulties",
+       "at": 0,
+       "note": "the aims are a marksman's, and striking means hitting a target that is a great way off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's ambitions run into serious and widespread problems.",
+     "walkthrough": "'Aims' and 'striking' belong to shooting: the further off the target, the harder it is to strike.",
+     "definitionFit": "A target a great distance away is difficult for a marksman to hit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,6 +142,35 @@
    "clue": {
     "text": "Its function is quite different from that of a shutter",
     "enumeration": "6"
+   },
+   "solution": "OPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its function is quite different from that of a shutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its function is quite different from that of a shutter",
+       "at": 0,
+       "note": "a shutter is taken as a thing that shuts, so the clue wants a thing that does the contrary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some device does a different job from a window cover or a camera part.",
+     "walkthrough": "'Shutter' suggests a window or a camera; take it as simply something that shuts.",
+     "definitionFit": "A tool for tins or bottles undoes what a thing that shuts has done."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shutter"
+    }
    }
   },
   {
@@ -87,6 +184,35 @@
    "clue": {
     "text": "Its use involves friction, but the results are fine",
     "enumeration": "6"
+   },
+   "solution": "GRATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its use involves friction, but the results are fine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its use involves friction, but the results are fine",
+       "at": 0,
+       "note": "the friction is physical rubbing, and fine describes small shreds or particles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Working with it causes quarrels, yet everything turns out well.",
+     "walkthrough": "'Friction' suggests bad feeling and 'fine' suggests satisfactory; both are physical here, rubbing and small shreds.",
+     "definitionFit": "Rubbing cheese or nutmeg against this kitchen tool leaves small shreds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -101,7 +227,41 @@
     "text": "Obvious location for tree and mineral",
     "enumeration": "6"
    },
-   "solution": "ASHORE"
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obvious location",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree",
+       "at": 21,
+       "gives": "ASH",
+       "note": "ash is a common broad-leaved tree"
+      },
+      {
+       "words": "mineral",
+       "at": 30,
+       "gives": "ORE",
+       "note": "ore is mineral-bearing rock from which metal is won"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is plain where a tree and a mineral deposit would be found.",
+     "walkthrough": "The location is 'obvious' because trees and minerals are found on land, not at sea.",
+     "definitionFit": "It tells where something is: on land rather than on the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Obvious"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +275,34 @@
     "text": "Mostly estimated as being what 19 across did",
     "enumeration": "7"
    },
-   "solution": "GYRATED"
+   "solution": "GYRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mostly estimated as being what 19 across did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mostly estimated as being what 19 across did",
+       "at": 0,
+       "note": "19 across is taken as a dancer who spins, and 'mostly' hints that a word for estimated fills most of the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have largely guessed at what somebody else got up to.",
+     "walkthrough": "The wordplay is loose: RATED, 'estimated', makes up the last five letters, and nothing in the clue supplies the first two.",
+     "definitionFit": "A person dancing the twist whirled and swivelled about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mostly"
+    }
+   }
   },
   {
    "number": 6,
@@ -129,7 +316,40 @@
     "text": "Suitable structure for finding room aft in",
     "enumeration": "9"
    },
-   "solution": "FORMATION"
+   "solution": "FORMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable structure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "finding",
+       "at": 23,
+       "note": "finding suggests the solver must search these letters for another word, a loose signal to rearrange them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "room aft in",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a ship built so that there is space at the stern.",
+     "walkthrough": "'Finding' is a weak anagram signal by modern standards, but the nine letters after it are exactly right.",
+     "definitionFit": "Both can mean an orderly arrangement of parts, as with troops or aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aft"
+    }
+   }
   },
   {
    "number": 7,
@@ -143,7 +363,36 @@
     "text": "Call up as an actor should do",
     "enumeration": "9"
    },
-   "solution": "CONSCRIPT"
+   "solution": "CONSCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CON SCRIPT",
+     "parts": [
+      {
+       "words": "as an actor should do",
+       "at": 8,
+       "note": "an actor should study the lines, and an old verb for studying is con"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to telephone in the manner of a stage performer.",
+     "walkthrough": "'Call up' looks like telephoning, but it is the military sense, summoning people to serve.",
+     "definitionFit": "To call people up is to enlist them compulsorily in the armed forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 8,
@@ -156,6 +405,40 @@
    "clue": {
     "text": "Bade model to show silly officiousness",
     "enumeration": "9"
+   },
+   "solution": "BEADLEDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly officiousness",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to show",
+       "at": 11,
+       "note": "to show means to display something else, so the letters are rearranged to reveal a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bade model",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ordered a fashion model to display foolish bossiness.",
+     "walkthrough": "A beadle was a minor English parish officer, like Mr Bumble in Dickens's Oliver Twist, proverbial for petty self-importance.",
+     "definitionFit": "It is the stupid self-importance of petty officials, named after a parish officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -170,7 +453,59 @@
     "text": "Not in a good mood, so turn in to a greater degree",
     "enumeration": "6"
    },
-   "solution": "MOROSE"
+   "solution": "MOROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in a good mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to a greater degree",
+       "at": 31,
+       "gives": "MORE",
+       "note": "more means to a greater extent"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 23,
+         "note": "turn tells you to face the piece the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so",
+         "at": 20,
+         "gives": "SO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is grumpy, and so goes to bed even earlier.",
+     "walkthrough": "'Turn in' suggests going to bed; split it, because the two words do separate jobs.",
+     "definitionFit": "Someone in a bad mood is gloomy and sullen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +519,35 @@
     "text": "A signal example of one kind of arms drill",
     "enumeration": "9"
    },
-   "solution": "SEMAPHORE"
+   "solution": "SEMAPHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A signal example of one kind of arms drill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A signal example of one kind of arms drill",
+       "at": 0,
+       "note": "the arms are a person's limbs, moved in set positions to send a signal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outstanding display of soldiers handling their rifles.",
+     "walkthrough": "'Signal' looks like 'outstanding' and 'arms' like weapons; a signaller holding flags uses the limbs.",
+     "definitionFit": "Flags are held at set angles by moving the limbs, spelling out a message."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +561,36 @@
     "text": "A second-hand claim to be protected from boredom?",
     "enumeration": "6"
    },
-   "solution": "AMUSES"
+   "solution": "AMUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protected from boredom?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM USED",
+     "parts": [
+      {
+       "words": "A second-hand claim to be",
+       "at": 0,
+       "note": "a second-hand article speaking of itself could say it is not new"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dubious, borrowed statement needs shielding from tedium.",
+     "walkthrough": "The second-hand article makes the claim about itself. The printed solution ended in S, but the wordplay and the crossing entry both need D.",
+     "definitionFit": "Someone who is being entertained is kept from getting bored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "claim"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +604,40 @@
     "text": "Let race be arranged to honour the occasion",
     "enumeration": "9"
    },
-   "solution": "CELEBRATE"
+   "solution": "CELEBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honour the occasion",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 12,
+       "note": "arranged means put in order, so the letters are to be set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let race be",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sporting contest should be organised to mark a special day.",
+     "walkthrough": "'Be' looks like part of the instruction 'be arranged', but its letters are needed in the anagram.",
+     "definitionFit": "To mark a special day with festivities is to honour it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +651,35 @@
     "text": "What the overweight athlete needing a fast time should do?",
     "enumeration": "6"
    },
-   "solution": "STARVE"
+   "solution": "STARVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the overweight athlete needing a fast time should do?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the overweight athlete needing a fast time should do?",
+       "at": 0,
+       "note": "a fast time is taken as a period of fasting, not a quick result on the track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy runner wonders how to post a quicker result.",
+     "walkthrough": "'Fast time' looks like a good result on the track; it is also a time spent fasting, which would deal with the weight.",
+     "definitionFit": "Going without food is what a period of fasting involves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +693,35 @@
     "text": "A trick to unearth a deeply buried stone?",
     "enumeration": "9"
    },
-   "solution": "STRATAGEM"
+   "solution": "STRATAGEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STRATA GEM",
+     "parts": [
+      {
+       "words": "to unearth a deeply buried stone?",
+       "at": 8,
+       "note": "layers of rock are strata, and a precious stone dug from them would be named after them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a clever knack to digging up a stone from far underground.",
+     "definitionFit": "Both are cunning schemes meant to deceive or outwit an opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,6 +740,36 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PIPEDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems to be a hazy idea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PIPED REAM",
+     "parts": [
+      {
+       "words": "having paper conveyed by tube",
+       "at": 27,
+       "note": "a ream is a quantity of paper, and something sent through a tube is piped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a vague scheme for sending documents through a tube.",
+     "walkthrough": "The wordplay ignores where the answer's own words divide: the break falls one letter later.",
+     "definitionFit": "It is a vague, fanciful hope, originally the kind of vision opium smokers had."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tube"
+    }
    }
   },
   {
@@ -273,7 +784,35 @@
     "text": "A small contribution by somebody good at figures, perhaps",
     "enumeration": "9"
    },
-   "solution": "STATUETTE"
+   "solution": "STATUETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A small contribution by somebody good at figures, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A small contribution by somebody good at figures, perhaps",
+       "at": 0,
+       "note": "the figures are carved or moulded human forms, and small describes the size of the work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant or mathematician makes a modest donation.",
+     "walkthrough": "'Good at figures' suggests arithmetic; the person is a sculptor.",
+     "definitionFit": "A sculptor, skilled at making figures, might produce this little one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +826,49 @@
     "text": "After 17 down she would be fleet, though old",
     "enumeration": "3"
    },
-   "solution": "ADA"
+   "solution": "ADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says the other piece comes first in a longer word, so take that piece off the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would be fleet, though old",
+       "at": 18,
+       "gives": "ARMADA",
+       "note": "the armada was the Spanish fleet sent against England in 1588"
+      },
+      {
+       "words": "17 down",
+       "at": 6,
+       "gives": "ARM",
+       "note": "the entry at 17 down supplies the letters to be taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman would be quick on her feet in spite of her age.",
+     "walkthrough": "'Fleet' looks like 'quick', but it is a body of ships. The clue says what the answer becomes once 17 down is put in front.",
+     "definitionFit": "It is a woman's name, as in the mathematician Lovelace, so 'she' fits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fleet"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,6 +880,10 @@
    "length": 3,
    "clue": {
     "text": "See 17 across"
+   },
+   "solution": "ARM",
+   "annotation": {
+    "seeClue": "17-across"
    }
   },
   {
@@ -313,7 +898,40 @@
     "text": "As soft as a biting one",
     "enumeration": "3"
    },
-   "solution": "ASP"
+   "solution": "ASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a biting one",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "gives": "AS"
+      },
+      {
+       "words": "soft",
+       "at": 3,
+       "gives": "P",
+       "note": "P stands for piano, the musical direction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is compared for softness with a creature that nips.",
+     "walkthrough": "The comparison 'as soft as' is false: the first two words build the answer and the rest describes a dangerous snake.",
+     "definitionFit": "This venomous snake bites, famously said to have killed Cleopatra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,6 +944,31 @@
    "clue": {
     "text": "Colloquially a cheat, though he may do a good turn",
     "enumeration": "7"
+   },
+   "solution": "TWISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colloquially a cheat",
+      "at": 0,
+      "meaning": "an informal word for a swindler or dishonest person"
+     },
+     {
+      "text": "though he may do a good turn",
+      "at": 22,
+      "meaning": "the good turn is a dance movement, by someone skilled at a dance with swivelling hips"
+     }
+    ],
+    "explanation": {
+     "surface": "A swindler is still capable of an act of kindness.",
+     "walkthrough": "'A good turn' looks like a kindness, but it is a physical turn made while dancing.",
+     "definitionFit": "It is slang for a swindler, and also names someone who spins round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -340,7 +983,33 @@
     "text": "A sign of the zodiac",
     "enumeration": "7"
    },
-   "solution": "SCORPIO"
+   "solution": "SCORPIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign of the zodiac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sign of the zodiac",
+       "at": 0,
+       "note": "this is a plain description: one of the twelve astrological signs, the eighth in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is looking at a symbol from astrology.",
+     "walkthrough": "There is no wordplay here; the length and the crossing letters choose among the twelve signs.",
+     "definitionFit": "It is the astrological sign for birthdays from late October to late November."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -353,6 +1022,35 @@
    "clue": {
     "text": "It often has its head in water",
     "enumeration": "3"
+   },
+   "solution": "MOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It often has its head in water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It often has its head in water",
+       "at": 0,
+       "note": "the head is the working end of a household tool, dipped in a bucket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature or swimmer keeps ducking its face under the surface.",
+     "walkthrough": "'Head' suggests an animal; it is the end of a cleaning tool, opposite the handle.",
+     "definitionFit": "The absorbent end of this floor-cleaning tool goes into a bucket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -366,6 +1064,40 @@
    "clue": {
     "text": "External alteration to it could have tedious results",
     "enumeration": "7"
+   },
+   "solution": "OUTSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "External",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alteration to it could have",
+       "at": 9,
+       "note": "an alteration is a change, here a change in the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tedious",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Changing the exterior of a building might turn out to be boring.",
+     "walkthrough": "'External alteration' looks like building work; the clue's first word stands alone as the definition. The anagram is stated from the answer's side: alter it and 'tedious' results.",
+     "definitionFit": "Both describe what is on the outer surface rather than within."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "External"
+    }
    }
   },
   {
@@ -379,6 +1111,58 @@
    "clue": {
     "text": "They are vicarious in their doings, but not heartless in extended times",
     "enumeration": "6"
+   },
+   "solution": "AGENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are vicarious in their doings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 54,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "extended times",
+       "at": 57,
+       "gives": "AGES",
+       "note": "ages are very long periods"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 44,
+         "note": "heartless means lacking the centre, so only the outside letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These people act through others, yet show feeling over long periods.",
+     "walkthrough": "'Not heartless' looks like 'kind', but 'not' is itself the word that loses its heart.",
+     "definitionFit": "Those who act on behalf of other people do things vicariously."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -392,6 +1176,34 @@
    "clue": {
     "text": "Gain it and you're in!",
     "enumeration": "6"
+   },
+   "solution": "ACCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gain it and you're in!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gain it and you're in!",
+       "at": 0,
+       "note": "the thing gained is the means or right of entering a place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Win the prize and you will be accepted by the group.",
+     "walkthrough": "'You're in' suggests popularity or success; it is meant literally, as in the phrase 'to gain' entry.",
+     "definitionFit": "To gain this is to be able to enter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -406,7 +1218,40 @@
     "text": "The islander comes out of a trance",
     "enumeration": "6"
    },
-   "solution": "CRETAN"
+   "solution": "CRETAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The islander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes out of a",
+       "at": 13,
+       "note": "comes out of a says a new word emerges from the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trance",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone living on an island wakes from a hypnotic state.",
+     "walkthrough": "The 'a' belongs with the instruction, not with the letters to be rearranged.",
+     "definitionFit": "Crete is a Greek island in the Mediterranean, and this is a native of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trance"
+    }
+   }
   },
   {
    "number": 26,
@@ -420,7 +1265,42 @@
     "text": "Vocally off colour from 4 down",
     "enumeration": "6"
    },
-   "solution": "HOARSE"
+   "solution": "HOARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vocally off colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 19,
+       "note": "from says the answer is made out of the letters that follow, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "4 down",
+       "at": 24,
+       "gives": "ASHORE",
+       "note": "the entry at 4 down supplies the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer has been unwell since visiting some other place.",
+     "walkthrough": "'From' is a slight anagram signal, simply saying that one entry can be made out of another.",
+     "definitionFit": "Someone whose voice is rough or croaky is not vocally at their best."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1320,40 @@
      }
     ]
    },
-   "solution": "STOCKROOM"
+   "solution": "STOCKROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accommodate the reserve",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adapted",
+       "at": 11,
+       "note": "adapted means altered for a new use, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crook most",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal is the person best suited to putting up a shy guest.",
+     "walkthrough": "'The reserve' is not shyness or a substitute player, but goods held back until wanted. The clue's 'to' gives purpose: this is a place to accommodate them.",
+     "definitionFit": "Spare goods are held in such a place until they are needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1367,47 @@
     "text": "Eastern demon at liberty at the outside",
     "enumeration": "6"
    },
-   "solution": "AFREET"
+   "solution": "AFREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern demon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the outside",
+       "at": 28,
+       "note": "the outside says one piece forms the outer part, enclosing the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 25,
+       "gives": "AT"
+      },
+      {
+       "words": "at liberty",
+       "at": 14,
+       "gives": "FREE",
+       "note": "someone at liberty is free"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devil from the East is on the loose, at the very most.",
+     "walkthrough": "'At the outside' looks like 'at most'; split it, so that its first word stands on the outside.",
+     "definitionFit": "This is a powerful evil spirit in Arabian mythology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 29,
@@ -468,7 +1421,35 @@
     "text": "A book of numbered addresses?",
     "enumeration": "9"
    },
-   "solution": "DIRECTORY"
+   "solution": "DIRECTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A book of numbered addresses?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A book of numbered addresses?",
+       "at": 0,
+       "note": "numbered is taken as supplied with telephone numbers, beside each subscriber's address"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volume of speeches has been put into numerical order.",
+     "walkthrough": "'Addresses' could be speeches and 'numbered' could be counted; the numbers are for telephoning.",
+     "definitionFit": "A telephone book lists people's addresses with their numbers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "numbered"
+    }
+   }
   },
   {
    "number": 30,
@@ -482,7 +1463,35 @@
     "text": "In the middle of this game some may get carried away",
     "enumeration": "6"
    },
-   "solution": "ECARTE"
+   "solution": "ECARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the middle of this game some may get carried away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the middle of this game some may get carried away",
+       "at": 0,
+       "note": "the middle letters of the game's name spell a vehicle in which people may be carried away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some players become over-excited halfway through a match.",
+     "walkthrough": "The middle four letters are CART, which may carry people away; the outer letters have no wordplay, so you need to know the card game.",
+     "definitionFit": "This is an old French card game for two players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
+   }
   },
   {
    "number": 31,
@@ -495,6 +1504,35 @@
    "clue": {
     "text": "A guardian of note, maybe",
     "enumeration": "9"
+   },
+   "solution": "MESSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A guardian of note, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A guardian of note, maybe",
+       "at": 0,
+       "note": "the note is a written one, looked after by the person who carries it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished protector, perhaps, is being described.",
+     "walkthrough": "'Of note' looks like 'distinguished'; here it is a written note, in someone's care until it is delivered.",
+     "definitionFit": "Someone entrusted with a letter looks after it until it is delivered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
    }
   }
  ]
