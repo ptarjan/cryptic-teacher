@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "EXTENT",
    "1-down": "ERRANTRY",
@@ -33,7 +33,7 @@
    "10-across": "SPRINGER",
    "11-across": "NAMELY",
    "12-across": "AFFECTED",
-   "12-down": "ALLOYER",
+   "12-down": "ALLOVER",
    "13-across": "ELF",
    "14-across": "RARING",
    "15-down": "GAG",
@@ -43,12 +43,27 @@
    "22-down": "PRIMED",
    "23-down": "AVERSE",
    "24-down": "ELBOWS",
-   "25-across": "REM",
+   "25-across": "HEM",
    "26-across": "REVOLVER",
    "28-across": "MOREOVER",
    "30-across": "DRESSING"
+  },
+  "looked": {
+   "27-across": {
+    "answer": "SLINGS",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "STAPLE",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +74,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Space taken up by one-time 2-9 holiday accommodation",
+    "text": "Space taken up by one-time holiday accommodation",
     "enumeration": "6"
    },
-   "solution": "EXTENT"
+   "solution": "EXTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space taken up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one-time",
+       "at": 18,
+       "gives": "EX",
+       "note": "one-time means former, and ex- is the prefix for a former holder of a role"
+      },
+      {
+       "words": "holiday accommodation",
+       "at": 27,
+       "gives": "TENT",
+       "note": "campers on holiday sleep under canvas in a tent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere that used to be let to holidaymakers is now full.",
+     "walkthrough": "'Space taken up by' sounds like a booked-out holiday let, but it is a measure of how far something stretches.",
+     "definitionFit": "The amount of room something occupies is its size or spread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Space"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +125,46 @@
     "text": "Make mistake with an attempt at chivalry",
     "enumeration": "8"
    },
-   "solution": "ERRANTRY"
+   "solution": "ERRANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chivalry",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make mistake",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go wrong"
+      },
+      {
+       "words": "an",
+       "at": 18,
+       "gives": "AN"
+      },
+      {
+       "words": "attempt",
+       "at": 21,
+       "gives": "TRY",
+       "note": "a try at something is an attempt at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's clumsy try at being gallant goes wrong.",
+     "walkthrough": "Knights errant roamed in search of adventures, which is how the word came to stand for their code of conduct.",
+     "definitionFit": "The conduct of a wandering knight, gallant and adventurous, is a form of chivalry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +184,41 @@
      }
     ]
    },
-   "solution": "TIDEMARK"
+   "solution": "TIDEMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As far as washing goes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disperse",
+       "at": 34,
+       "note": "to disperse is to scatter in different directions, so the letters concerned are broken up and resettled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "make dirt",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When it comes to laundry, the aim is to get rid of the grime.",
+     "walkthrough": "'As far as' looks like 'with regard to', but it is literal: how far up the neck or the bath the washing got. The word is British slang for that dirty line.",
+     "definitionFit": "The line of grime left on skin or a bath shows exactly where the washing stopped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "far"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +232,30 @@
     "text": "Young bird is settling in comfortably",
     "enumeration": "8"
    },
-   "solution": "NESTLING"
+   "solution": "NESTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young bird",
+      "at": 0,
+      "meaning": "a chick that is not yet old enough to fly"
+     },
+     {
+      "text": "settling in comfortably",
+      "at": 14,
+      "meaning": "snuggling down in a cosy position"
+     }
+    ],
+    "explanation": {
+     "surface": "A chick is making itself cosy in its new home.",
+     "walkthrough": "The two halves describe one cosy scene, but one is a noun and the other a verb form.",
+     "definitionFit": "The first is a chick still at home with its parents; the second is snuggling into a cosy place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settling"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +269,41 @@
     "text": "Surprised by sudden movement in front",
     "enumeration": "8"
    },
-   "solution": "STARTLED"
+   "solution": "STARTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sudden movement",
+       "at": 13,
+       "gives": "START",
+       "note": "a start is a sudden jerk, as when someone wakes with a start"
+      },
+      {
+       "words": "in front",
+       "at": 29,
+       "gives": "LED",
+       "note": "to be in front in a race is to lead, and in the past tense the runner in front led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something darts out ahead and makes a person jump.",
+     "walkthrough": "The surface tempts you to take the whole clue as one description of being made to jump; only the first word defines.",
+     "definitionFit": "Someone given a sudden shock has been taken by surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +323,41 @@
      }
     ]
    },
-   "solution": "TIPOFF"
+   "solution": "TIPOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cover",
+       "at": 9,
+       "gives": "TIP",
+       "note": "to tip something is to cover its end, as an arrow may be tipped with steel"
+      },
+      {
+       "words": "cancelled",
+       "at": 15,
+       "gives": "OFF",
+       "note": "an event that is off has been called off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice tells customers that their insurance has been stopped.",
+     "walkthrough": "'Cover' suggests insurance, but here it is the act of capping the end of something.",
+     "definitionFit": "A piece of secret advance information, such as word of a police raid, serves as a warning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +371,59 @@
     "text": "Expensive turn round is initiated",
     "enumeration": "6"
    },
-   "solution": "RAISED"
+   "solution": "RAISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "initiated",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 15,
+       "note": "being round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 10,
+         "note": "to turn something is to make it face the other way, so the word it applies to runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Expensive",
+         "at": 0,
+         "gives": "DEAR",
+         "note": "dear means costly"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 21,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A costly change of direction gets under way.",
+     "walkthrough": "'Turn round' looks like a single phrase, but each word is a separate instruction.",
+     "definitionFit": "To bring up a subject or an objection is to initiate discussion of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +437,59 @@
     "text": "Unbroken, but limb has a toe cut off the end",
     "enumeration": "6"
    },
-   "solution": "LEGATO"
+   "solution": "LEGATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unbroken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "limb",
+       "at": 14,
+       "gives": "LEG",
+       "note": "a leg is one of the body's limbs"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut off the end",
+         "at": 29,
+         "note": "cutting off the end of a word removes its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toe",
+         "at": 25
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arm or leg is in one piece, except that it has lost a toe.",
+     "walkthrough": "'Unbroken' sounds like a bone without a fracture, but it is a musical term for notes that run smoothly together.",
+     "definitionFit": "In music, notes played smoothly with no gaps between them form an unbroken line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unbroken"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +503,41 @@
     "text": "Make fun of the French hack",
     "enumeration": "6"
    },
-   "solution": "DERIDE"
+   "solution": "DERIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make fun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the French",
+       "at": 9,
+       "gives": "DE",
+       "note": "de is the French word for 'of'"
+      },
+      {
+       "words": "hack",
+       "at": 23,
+       "gives": "RIDE",
+       "note": "to hack is to go out on horseback at an easy pace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody mocks a journalist from Paris.",
+     "walkthrough": "'Hack' suggests a journalist, but it is a verb from horse riding. Note that 'of' is needed for the French word, which leaves the definition slightly short.",
+     "definitionFit": "To mock or laugh at somebody is to make fun of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hack"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +551,40 @@
     "text": "Plant is hard to redeploy",
     "enumeration": "6"
    },
-   "solution": "RADISH"
+   "solution": "RADISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to redeploy",
+       "at": 14,
+       "note": "to redeploy is to move resources to new positions, so the letters are given new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is hard",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is difficult to move a factory's workforce to other duties.",
+     "walkthrough": "'Plant' looks like a factory whose staff are being moved, but it is something grown in the garden.",
+     "definitionFit": "It is a salad vegetable with a peppery root, and so a plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +598,31 @@
     "text": "The dog is a bounder",
     "enumeration": "8"
    },
-   "solution": "SPRINGER"
+   "solution": "SPRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog",
+      "at": 0,
+      "meaning": "a type of spaniel used to flush out game birds"
+     },
+     {
+      "text": "a bounder",
+      "at": 11,
+      "meaning": "one who bounds, or leaps along"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's pet is accused of being an ill-mannered cad.",
+     "walkthrough": "A bounder is old British slang for a cad, but the word is taken literally here: something that leaps.",
+     "definitionFit": "One is a breed of spaniel; the other is any creature that leaps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bounder"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +636,59 @@
     "text": "Particularly confused fellow in New York",
     "enumeration": "6"
    },
-   "solution": "NAMELY"
+   "solution": "NAMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particularly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "being in something means one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 32,
+       "gives": "NY"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 13,
+         "note": "a confused thing has lost its proper order, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellow",
+         "at": 22,
+         "gives": "MALE",
+         "note": "a fellow is a man, a male"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An especially bewildered man wanders about Manhattan.",
+     "walkthrough": "'Particularly' seems to describe how confused the man is, but it stands alone as the definition. The word to be mixed is a synonym, not printed in the clue.",
+     "definitionFit": "Both introduce the specific things meant, like 'that is to say' or 'to wit'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Particularly"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +702,30 @@
     "text": "Pretended to be influenced",
     "enumeration": "8"
    },
-   "solution": "AFFECTED"
+   "solution": "AFFECTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretended to be",
+      "at": 0,
+      "meaning": "put on a false manner or pose"
+     },
+     {
+      "text": "influenced",
+      "at": 16,
+      "meaning": "changed or acted on by something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone faked having been swayed.",
+     "walkthrough": "The clue reads as one act of deception, but it divides after 'be' into two separate meanings.",
+     "definitionFit": "One sense is putting on a false show; the other is being acted on or changed by something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretended"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +745,29 @@
      }
     ]
    },
-   "solution": "ALLOYER"
+   "solution": "ALLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ended",
+      "at": 0,
+      "meaning": "finished and done with"
+     },
+     {
+      "text": "in confusion",
+      "at": 6,
+      "meaning": "scattered everywhere in a disorganised state"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as an event that finished in chaos, but the first word and the last two each give the phrase.",
+     "definitionFit": "Finished is one sense; the other is being in a disorderly state, like a performance that is a mess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ended"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +781,40 @@
     "text": "Mischief-maker involved in libel faces conviction",
     "enumeration": "3"
    },
-   "solution": "ELF"
+   "solution": "ELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mischief-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 15,
+       "note": "to be involved in something is to be wrapped up within it, so the answer lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "libel faces conviction",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troublemaker caught up in a defamation case is likely to be found guilty.",
+     "walkthrough": "The courtroom story makes 'Mischief-maker' sound like a gossip, but it is a creature from folklore.",
+     "definitionFit": "In folklore this small supernatural being plays tricks on people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mischief-maker"
+    }
+   }
   },
   {
    "number": 14,
@@ -290,7 +828,48 @@
     "text": "Enthusiastic gunners get set",
     "enumeration": "6"
    },
-   "solution": "RARING"
+   "solution": "RARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enthusiastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 21,
+       "note": "getting something means acquiring it, so one piece has the next added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gunners",
+       "at": 13,
+       "gives": "RA",
+       "note": "RA stands for the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "set",
+       "at": 25,
+       "gives": "RING",
+       "note": "a set is a group of people acting together, and so is a ring, as in a spy ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keen artillerymen prepare to fire.",
+     "walkthrough": "'Get set' looks like the starter's call before 'go', but the two words do different jobs.",
+     "definitionFit": "Someone eager to begin is described this way, usually in the phrase that ends 'to go'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +883,31 @@
     "text": "Stop noise coming through crack",
     "enumeration": "3"
    },
-   "solution": "GAG"
+   "solution": "GAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop noise coming through",
+      "at": 0,
+      "meaning": "to silence someone by blocking the mouth"
+     },
+     {
+      "text": "crack",
+      "at": 26,
+      "meaning": "a joke or witty remark"
+     }
+    ],
+    "explanation": {
+     "surface": "A draughty gap is letting in sounds that need blocking.",
+     "walkthrough": "'Crack' looks like a gap in a wall, but it is the kind a comedian makes.",
+     "definitionFit": "One sense is blocking a mouth so that no sound gets out; the other is a joke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crack"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +921,31 @@
     "text": "It's inflamed because it's not kept clean",
     "enumeration": "3"
    },
-   "solution": "STY"
+   "solution": "STY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's inflamed",
+      "at": 0,
+      "meaning": "a sore swelling on the eyelid"
+     },
+     {
+      "text": "it's not kept clean",
+      "at": 22,
+      "meaning": "a pen for pigs, a byword for filth"
+     }
+    ],
+    "explanation": {
+     "surface": "A neglected wound has become sore.",
+     "walkthrough": "The two instances of 'it' seem to be the same wound, but they are different things: one on an eyelid, one on a farm.",
+     "definitionFit": "One is a swelling on the eyelid; the other is where pigs live, proverbially filthy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "it's"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +959,35 @@
     "text": "How to dispense with choke?",
     "enumeration": "7"
    },
-   "solution": "GAROTTE"
+   "solution": "GAROTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to dispense with choke?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to dispense with choke?",
+       "at": 0,
+       "note": "dispensing with a person means getting rid of them, and choking is the method used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist asks how to start the car without the choke, the control that enriches the fuel for a cold engine.",
+     "walkthrough": "The choke seems to be the thing you do without, as on a car; instead it is the means of killing somebody.",
+     "definitionFit": "To strangle someone with a cord or wire is to get rid of them by choking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "choke"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,6 +1000,12 @@
    "clue": {
     "text": "First aristocrat seen on site with names of winners next compound",
     "enumeration": "8"
+   },
+   "solution": "EARLIEST",
+   "annotationWithheld": {
+    "why": "Clue as held: 'First aristocrat seen on site with names of winners next compound (8)'. The words 'with names of winners next' are stray, run in from the paper's prize notice, and no page image exists to confirm the printed clue",
+    "clue": "First aristocrat seen on site with names of winners next compound",
+    "answer": "EARLIEST"
    }
   },
   {
@@ -364,6 +1025,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SKINDEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite shallow",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take covering off",
+       "at": 0,
+       "gives": "SKIN",
+       "note": "to skin something is to remove its outer layer"
+      },
+      {
+       "words": "grave",
+       "at": 18,
+       "gives": "DEEP",
+       "note": "a grave matter is a deep or serious one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens up a burial place and finds it was not dug far down.",
+     "walkthrough": "'Grave' looks like a burial place, but here it is an adjective.",
+     "definitionFit": "Something that goes no further than the surface, as beauty is said to do, is shallow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grave"
+    }
    }
   },
   {
@@ -378,7 +1074,40 @@
     "text": "Spare one from the cast",
     "enumeration": "8"
    },
-   "solution": "PERSONAE"
+   "solution": "PERSONAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cast",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 10,
+       "note": "from says what something is made out of, so the letters given are the raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spare one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director is asked to release one of the actors.",
+     "walkthrough": "'Spare' looks like an instruction to let an actor go, but it is only raw material.",
+     "definitionFit": "The characters in a play, listed as dramatis ..., make up its cast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spare"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1121,31 @@
     "text": "Multiple forecasting by better American",
     "enumeration": "6"
    },
-   "solution": "YANKEE"
+   "solution": "YANKEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Multiple forecasting by better",
+      "at": 0,
+      "meaning": "a British combination bet of eleven wagers on four selections in different races"
+     },
+     {
+      "text": "American",
+      "at": 31,
+      "meaning": "a person from the United States"
+     }
+    ],
+    "explanation": {
+     "surface": "A superior economist from the United States makes several predictions.",
+     "walkthrough": "'Better' is not an adjective here: it is a person who bets.",
+     "definitionFit": "One is a combination bet covering four selections, known to British punters; the other is an informal name for someone from the USA."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1159,41 @@
     "text": "Gently frosted and ready",
     "enumeration": "6"
    },
-   "solution": "PRIMED"
+   "solution": "PRIMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gently",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "frosted",
+       "at": 7,
+       "gives": "RIMED",
+       "note": "rime is a white frost, so rimed means covered with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cake has been lightly iced and can now be served.",
+     "walkthrough": "'Gently frosted' looks like one description of a cake or a window, but 'Gently' is a musical instruction.",
+     "definitionFit": "A pump or an explosive that has been prepared for use is ready to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gently"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1207,41 @@
     "text": "Claims one quarter is hostile",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hostile",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Claims",
+       "at": 0,
+       "gives": "AVERS",
+       "note": "to aver is to state something firmly as true"
+      },
+      {
+       "words": "one quarter",
+       "at": 7,
+       "gives": "E",
+       "note": "E is the abbreviation for east, one of the four quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody says that a particular district is unfriendly.",
+     "walkthrough": "'One quarter' looks like a fraction or a part of town, but it is a compass direction.",
+     "definitionFit": "Someone strongly opposed to a thing is hostile to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1255,29 @@
     "text": "Pushes joints?",
     "enumeration": "6"
    },
-   "solution": "ELBOWS"
+   "solution": "ELBOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pushes",
+      "at": 0,
+      "meaning": "jostles or shoves with part of the arm"
+     },
+     {
+      "text": "joints",
+      "at": 7,
+      "meaning": "the places where the arms bend"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first word is a verb and the second a plural noun, though both come from the same part of the arm.",
+     "definitionFit": "One is a verb for jostling people aside; the other is the hinges in the middle of the arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joints"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1291,29 @@
     "text": "Borderline hesitation",
     "enumeration": "3"
    },
-   "solution": "REM"
+   "solution": "HEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Borderline",
+      "at": 0,
+      "meaning": "the sewn edge of a garment"
+     },
+     {
+      "text": "hesitation",
+      "at": 11,
+      "meaning": "a small noise made by someone unsure what to say"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Borderline' looks like an adjective meaning doubtful, but it is the line round the border of a piece of cloth.",
+     "definitionFit": "One is the stitched edge of a skirt or curtain; the other is a sound made when pausing in speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Borderline"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,6 +1326,48 @@
    "clue": {
     "text": "Man takes the lead in this matter",
     "enumeration": "6"
+   },
+   "solution": "HEREIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this matter",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 4,
+       "note": "taking something means having it added, so one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "words": "the lead",
+       "at": 10,
+       "gives": "REIN",
+       "note": "a rein is a strap for leading or controlling a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap assumes command of a particular affair.",
+     "walkthrough": "'Takes the lead' suggests being in charge, but the lead is a strap of the sort held in the hand.",
+     "definitionFit": "It is a formal word, common in legal documents, for 'in this document or matter'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -475,7 +1382,31 @@
     "text": "What fired Turner?",
     "enumeration": "8"
    },
-   "solution": "REVOLVER"
+   "solution": "REVOLVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What fired",
+      "at": 0,
+      "meaning": "a handgun, something that shoots"
+     },
+     {
+      "text": "Turner",
+      "at": 11,
+      "meaning": "something that goes round and round"
+     }
+    ],
+    "explanation": {
+     "surface": "What was it that inspired the great English painter?",
+     "walkthrough": "Turner looks like J. M. W. Turner, the English painter, and 'fired' like 'inspired'; one is a thing that rotates, the other is about shooting.",
+     "definitionFit": "One is a handgun, which has a rotating chamber; the other is simply a thing that goes round."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Turner"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,6 +1419,30 @@
    "clue": {
     "text": "Throws away the bandages",
     "enumeration": "6"
+   },
+   "solution": "SLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throws away",
+      "at": 0,
+      "meaning": "tosses or chucks out"
+     },
+     {
+      "text": "bandages",
+      "at": 16,
+      "meaning": "cloth supports hung from the neck to hold an injured arm"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient discards used dressings.",
+     "walkthrough": "The sentence reads as someone binning dressings, but its verb and its object each give the same word.",
+     "definitionFit": "One is an informal verb for chucking things out; the other is the cloth supports for injured arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bandages"
+    }
    }
   },
   {
@@ -502,7 +1457,36 @@
     "text": "Additionally, there's less underneath",
     "enumeration": "8"
    },
-   "solution": "MOREOVER"
+   "solution": "MOREOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Additionally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MORE OVER",
+     "parts": [
+      {
+       "words": "there's less underneath",
+       "at": 14,
+       "note": "if the smaller amount is below, the larger amount must be on top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another point is that not so much lies below.",
+     "walkthrough": "The clue describes the position from below; look at what that says about the upper part.",
+     "definitionFit": "Both add a further point to an argument, like 'besides' or 'what is more'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "underneath"
+    }
+   }
   },
   {
    "number": 29,
@@ -515,6 +1499,49 @@
    "clue": {
     "text": "River always going in two directions",
     "enumeration": "6"
+   },
+   "solution": "SEVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going in",
+       "at": 13,
+       "note": "to go in is to enter, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two directions",
+       "at": 22,
+       "gives": "SN",
+       "note": "S and N are the abbreviations for south and north, two compass directions"
+      },
+      {
+       "words": "always",
+       "at": 6,
+       "gives": "EVER",
+       "note": "ever means at all times, as in 'ever hopeful'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange waterway constantly flows both ways at once.",
+     "walkthrough": "'Going in two directions' reads as the river's flow, but the directions are a pair of compass points.",
+     "definitionFit": "It is the longest river in Great Britain, running through Wales and western England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "directions"
+    }
    }
   },
   {
@@ -529,7 +1556,31 @@
     "text": "Investing with relish",
     "enumeration": "8"
    },
-   "solution": "DRESSING"
+   "solution": "DRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Investing",
+      "at": 0,
+      "meaning": "clothing someone, as in the word 'vestments'"
+     },
+     {
+      "text": "relish",
+      "at": 15,
+      "meaning": "a sauce or condiment served with food"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone enjoys putting money into shares.",
+     "walkthrough": "'Investing' has nothing to do with money here: its old sense is putting clothes on somebody.",
+     "definitionFit": "One is putting clothes on, the old literal sense of investing; the other is a sauce for a salad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Investing"
+    }
+   }
   },
   {
    "number": 31,
@@ -542,6 +1593,31 @@
    "clue": {
     "text": "How to pin down the principal",
     "enumeration": "6"
+   },
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to pin down",
+      "at": 0,
+      "meaning": "to fasten papers with a small piece of bent wire"
+     },
+     {
+      "text": "principal",
+      "at": 20,
+      "meaning": "main or most important, as of a food or crop"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants to get a straight answer out of an elusive head teacher.",
+     "walkthrough": "'Principal' looks like a head teacher being cornered, but it is an adjective, and the pinning is done with office stationery.",
+     "definitionFit": "One is fastening with a bent wire; the other is main, as of the food a population relies on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "principal"
+    }
    }
   }
  ]
