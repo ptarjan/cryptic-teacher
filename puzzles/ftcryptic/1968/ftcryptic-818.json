@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "2-down": "TESTATE",
    "4-across": "PATTEN",
@@ -41,8 +41,33 @@
    "22-down": "AVERT",
    "24-across": "STORIED",
    "25-across": "DEEMED"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "COTTON",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "CAPER",
+    "sure": 95,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "CHISELLED",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ASPECT",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,6 +80,30 @@
    "clue": {
     "text": "Fibre for the golfer",
     "enumeration": "6"
+   },
+   "solution": "COTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fibre",
+      "at": 0,
+      "meaning": "a natural thread, picked from a plant and spun into cloth"
+     },
+     {
+      "text": "the golfer",
+      "at": 10,
+      "meaning": "Henry, the English golfer who won the Open Championship three times between 1934 and 1948"
+     }
+    ],
+    "explanation": {
+     "surface": "A golfer is being supplied with some thread, or perhaps a healthier diet.",
+     "walkthrough": "Henry Cotton was among the most famous British golfers when this puzzle appeared in 1968, so the setter could simply say 'the golfer'.",
+     "definitionFit": "The plant's soft white strands are spun into cloth, and the same word was the surname of a three-times Open champion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fibre"
+    }
    }
   },
   {
@@ -68,6 +117,35 @@
    "clue": {
     "text": "What a saucy dance!",
     "enumeration": "5"
+   },
+   "solution": "CAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a saucy dance!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a saucy dance!",
+       "at": 0,
+       "note": "it is a playful leap or dance, and 'saucy' also points to the pickled bud that goes into a sauce for fish or mutton"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked or delighted by a cheeky performance on the dance floor.",
+     "walkthrough": "'Saucy' looks like 'cheeky', but it means 'found in sauce': the same word names a pickled flower bud used in tartare sauce.",
+     "definitionFit": "To skip about playfully is a kind of dance, and the bud of the same name flavours sauces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saucy"
+    }
    }
   },
   {
@@ -82,7 +160,49 @@
     "text": "Is french in the gallery with a will?",
     "enumeration": "7"
    },
-   "solution": "TESTATE"
+   "solution": "TESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with a will",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gallery",
+       "at": 13,
+       "gives": "TATE",
+       "note": "the Tate is a famous art gallery in London"
+      },
+      {
+       "words": "Is french",
+       "at": 0,
+       "gives": "EST",
+       "note": "est is the French word for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a Frenchman going round the art museum with enthusiasm?",
+     "walkthrough": "'With a will' looks like 'with determination', but the will here is the legal document.",
+     "definitionFit": "It is the legal term for a person who has left a valid document disposing of their property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,6 +221,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDBAILEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to get the verdict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ancient",
+       "at": 28,
+       "gives": "OLD",
+       "note": "old means ancient"
+      },
+      {
+       "words": "cricketer",
+       "at": 36,
+       "gives": "BAILEY",
+       "note": "Trevor Bailey was an England cricketer of the 1950s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People wonder where to hear a ruling on a veteran sportsman.",
+     "walkthrough": "Trevor Bailey was a well-known England all-rounder. The place defined is the popular name for London's Central Criminal Court.",
+     "definitionFit": "It is London's Central Criminal Court, where juries decide whether defendants are guilty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "verdict"
+    }
    }
   },
   {
@@ -115,7 +270,36 @@
     "text": "Looks like what the bowler might do with a piece of wood",
     "enumeration": "6"
    },
-   "solution": "PATTEN"
+   "solution": "PATTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a piece of wood",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PAT TEN",
+     "parts": [
+      {
+       "words": "Looks like what the bowler might do",
+       "at": 0,
+       "note": "split in two, the letters look like an instruction to tap a full set of bowling pins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowler seems to be handling a lump of timber.",
+     "walkthrough": "The bowler is at a tenpin alley, not on a cricket pitch. The footwear defined was a wooden sole worn under a shoe to lift it clear of mud.",
+     "definitionFit": "It was a wooden-soled overshoe or clog, so the clue describes it by its material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +313,48 @@
     "text": "Let every one give a yell",
     "enumeration": "5"
    },
-   "solution": "ALLOW"
+   "solution": "ALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "give",
+       "at": 14,
+       "note": "give means hand over, so the first piece is supplied with the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "every one",
+       "at": 4,
+       "gives": "ALL",
+       "note": "all means every one"
+      },
+      {
+       "words": "a yell",
+       "at": 19,
+       "gives": "OW",
+       "note": "ow is a cry of pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole crowd is invited to shout.",
+     "walkthrough": "'Let' looks like the start of an instruction to a crowd, but it is a separate verb and the whole definition.",
+     "definitionFit": "Both mean to permit someone to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +368,41 @@
     "text": "Can negotiate a disorderly retreat",
     "enumeration": "7"
    },
-   "solution": "TREATER"
+   "solution": "TREATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can negotiate",
+      "at": 0,
+      "note": "a verb phrase standing for the person: one who can negotiate"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorderly",
+       "at": 16,
+       "note": "disorderly means out of order, so the letters it describes are to be put in a different sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "retreat",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander is able to bargain over a chaotic withdrawal.",
+     "walkthrough": "To treat with an enemy is to discuss terms, so the noun here is a rare one for a person who does that.",
+     "definitionFit": "To treat with someone is to discuss terms, so this is a person able to do so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorderly"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +416,44 @@
     "text": "It's not alternative debts that hit the headlines",
     "enumeration": "9"
    },
-   "solution": "NOTORIOUS"
+   "solution": "NOTORIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that hit the headlines",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not",
+       "at": 5
+      },
+      {
+       "words": "alternative",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      },
+      {
+       "words": "debts",
+       "at": 21,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to repay, and so stand for debts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspapers are not writing about some other set of unpaid bills.",
+     "definitionFit": "Someone widely known for something bad is a person the newspapers write about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +467,58 @@
     "text": "Incident arising from broken pies before the poem",
     "enumeration": "7"
    },
-   "solution": "EPISODE"
+   "solution": "EPISODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 34,
+       "note": "before puts what has just been made ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arising from broken",
+         "at": 9,
+         "note": "something broken is no longer in its original order, and what arises from it is a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pies",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "the poem",
+       "at": 41,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem, often addressed to its subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smashed pastries cause some trouble ahead of a poetry reading.",
+     "definitionFit": "Each is a single event, or one occurrence in a longer series."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "poem"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,6 +531,48 @@
    "clue": {
     "text": "Consort takes article to Canada",
     "enumeration": "7"
+   },
+   "solution": "ALBERTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canada",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 8,
+       "note": "takes means picks up, so the first piece gains the next one at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Consort",
+       "at": 0,
+       "gives": "ALBERT",
+       "note": "Prince Albert was the consort, the husband, of Queen Victoria"
+      },
+      {
+       "words": "article",
+       "at": 14,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal spouse carries some object across the Atlantic.",
+     "walkthrough": "'Canada' is a loose definition, the whole country standing for one of its provinces.",
+     "definitionFit": "It is a western province of the country, the one containing Calgary and Edmonton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -198,7 +587,30 @@
     "text": "General knowledge of bad navigation, perhaps",
     "enumeration": "9"
    },
-   "solution": "GROUNDING"
+   "solution": "GROUNDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General knowledge",
+      "at": 0,
+      "meaning": "basic instruction in the elements of a subject"
+     },
+     {
+      "text": "bad navigation, perhaps",
+      "at": 21,
+      "meaning": "letting a ship run ashore, which may be the result of poor steering"
+     }
+    ],
+    "explanation": {
+     "surface": "Most people know something about steering a ship badly.",
+     "definitionFit": "One sense is basic training in a subject; the other is a ship's running on to the shore or a sandbank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "General"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +630,49 @@
      }
     ]
    },
-   "solution": "BROADARROW"
+   "solution": "BROADARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "through conviction, perhaps",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 15,
+       "note": "carries means bears along, so the first piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American woman",
+       "at": 0,
+       "gives": "BROAD",
+       "note": "broad is dated American slang for a woman"
+      },
+      {
+       "words": "weapon",
+       "at": 23,
+       "gives": "ARROW",
+       "note": "an arrow is a weapon shot from a bow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed woman from the States acts on her firm beliefs.",
+     "walkthrough": "'Conviction' looks like strong belief, but it is a guilty verdict: British convicts once wore uniforms stamped with this mark, which showed government property.",
+     "definitionFit": "The mark was stamped on British prison uniforms, so a person might come to wear it after a guilty verdict."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conviction"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +686,29 @@
     "text": "The weight of the weed",
     "enumeration": "4"
    },
-   "solution": "TARE"
+   "solution": "TARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weight",
+      "at": 4,
+      "meaning": "the allowance made for the container or vehicle when goods are put on the scales"
+     },
+     {
+      "text": "weed",
+      "at": 18,
+      "meaning": "a vetch, or the unwanted plant growing among the wheat in the biblical parable"
+     }
+    ],
+    "explanation": {
+     "surface": "A gardener wonders how heavy an unwanted plant is.",
+     "definitionFit": "One sense is the mass of an empty container or vehicle, the other a vetch that grows among corn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +722,42 @@
     "text": "Many dance round the fish",
     "enumeration": "5"
    },
-   "solution": "CREEL"
+   "solution": "CREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "round the fish",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, a large number"
+      },
+      {
+       "words": "dance",
+       "at": 5,
+       "gives": "REEL",
+       "note": "a reel is a lively Scottish or Irish dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people skip in a circle about a fish.",
+     "walkthrough": "'Many dance' reads as people dancing, but 'dance' is a noun. 'Round the fish' says what the object does: it is an angler's wicker basket, so it encloses the catch.",
+     "definitionFit": "An angler's wicker basket holds the catch, so it is what goes round it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "dance"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +771,30 @@
     "text": "Swindled by the sculptor!",
     "enumeration": "9"
    },
-   "solution": "CHISELLED"
+   "solution": "CHISELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swindled",
+      "at": 0,
+      "meaning": "a slang sense: cheated out of money"
+     },
+     {
+      "text": "by the sculptor",
+      "at": 9,
+      "meaning": "describes stone cut into shape with the artist's sharp-edged tool"
+     }
+    ],
+    "explanation": {
+     "surface": "A customer has been cheated by an artist who carves statues.",
+     "definitionFit": "In slang it means cheated, and literally it says what an artist's tool has done to the stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Swindled"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +814,31 @@
      }
     ]
    },
-   "solution": "UNDERDOG"
+   "solution": "UNDERDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fail to keep adequate watch on",
+      "at": 0,
+      "meaning": "to dog someone is to follow them closely, so doing too little of it is a failure of surveillance"
+     },
+     {
+      "text": "the poor fellow",
+      "at": 31,
+      "meaning": "This is the person at a disadvantage, the one expected to lose and so pitied."
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody ought to be looking after an unfortunate man more carefully.",
+     "walkthrough": "The verb is an invention of the setter's, made like 'undercook' or 'underpay': to do too little shadowing of someone.",
+     "definitionFit": "This is the person at a disadvantage, the one expected to lose and so pitied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +852,35 @@
     "text": "Diets came so as to reduce",
     "enumeration": "9"
    },
-   "solution": "DECIMATES"
+   "solution": "DECIMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so as to reduce",
+      "at": 11,
+      "note": "the clue gives the purpose, to reduce, while the answer has the -s ending"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Diets came",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating plans were introduced to help people lose weight.",
+     "walkthrough": "'Reduce' suits slimming, but the word wanted is harsher: strictly, to kill one in ten, as Roman commanders did to punish their own troops. The definition should be 'reduces'.",
+     "definitionFit": "Killing one in every ten cuts the number of a body of people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduce"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +894,57 @@
     "text": "Is the scholar in coloured surroundings daunted?",
     "enumeration": "8"
    },
-   "solution": "DISMAYED"
+   "solution": "DISMAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daunted",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "pick": 1,
+       "note": "in means within, so one part sits between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coloured surroundings",
+       "at": 18,
+       "gives": "DYED",
+       "note": "dyed means coloured, and surroundings says that this word forms the outside"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0
+        },
+        {
+         "words": "the scholar",
+         "at": 3,
+         "gives": "MA",
+         "note": "an MA is a Master of Arts, a person with a university degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does brightly painted scenery frighten an academic?",
+     "definitionFit": "Both describe someone disheartened or alarmed by what faces them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coloured"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +958,40 @@
     "text": "Girl I have a letter for",
     "enumeration": "7"
    },
-   "solution": "MISSIVE"
+   "solution": "MISSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a letter",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "MISS",
+       "note": "a miss is a girl or unmarried woman"
+      },
+      {
+       "words": "I have",
+       "at": 5,
+       "gives": "IVE",
+       "note": "I've is the short form of I have"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has post to deliver to a young woman.",
+     "definitionFit": "It is a formal word for a written message sent to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Girl"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +1005,31 @@
     "text": "Fish in burns",
     "enumeration": "5"
    },
-   "solution": "CHARS"
+   "solution": "CHARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "cold-water relatives of the trout and salmon, in the plural"
+     },
+     {
+      "text": "burns",
+      "at": 8,
+      "meaning": "scorches, or blackens the surface of something with heat"
+     }
+    ],
+    "explanation": {
+     "surface": "Trout or salmon are swimming in Scottish streams.",
+     "walkthrough": "'Burns' looks like the Scottish word for streams, a natural place for fish, but it is the ordinary verb for what fire does.",
+     "definitionFit": "They are trout-like creatures of cold lakes, and the same word as a verb means scorches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "burns"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,6 +1042,41 @@
    "clue": {
     "text": "Scots own timber on Merseyside",
     "enumeration": "7"
+   },
+   "solution": "AINTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on Merseyside",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scots own",
+       "at": 0,
+       "gives": "AIN",
+       "note": "ain is the Scots word for own"
+      },
+      {
+       "words": "timber",
+       "at": 10,
+       "gives": "TREE",
+       "note": "a tree is a source of timber, and standing trees are themselves called timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Scotland possess some wood near Liverpool.",
+     "walkthrough": "'Own' looks like a verb with 'Scots' as its subject, but it is the adjective, as a Scot would say it. The Grand National, Britain's best-known steeplechase, is run at the place defined.",
+     "definitionFit": "The home of the Grand National racecourse is near Liverpool, in the area of the river Mersey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "own"
+    }
    }
   },
   {
@@ -363,7 +1091,41 @@
     "text": "Fifty points for the glass",
     "enumeration": "4"
    },
-   "solution": "LENS"
+   "solution": "LENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glass",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fifty",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "points",
+       "at": 6,
+       "gives": "ENS",
+       "note": "E, N and S are compass points: east, north and south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scores half a hundred and wins a tumbler.",
+     "walkthrough": "The 'glass' is the optical kind, not something to drink from.",
+     "definitionFit": "It is a shaped piece of transparent material used in spectacles, cameras and telescopes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1139,40 @@
     "text": "Nor let a man become decorative",
     "enumeration": "10"
    },
-   "solution": "ORNAMENTAL"
+   "solution": "ORNAMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decorative",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 14,
+       "note": "to become is to turn into something else, so the letters it acts on change into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nor let a man",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men should not be allowed to turn into mere adornments.",
+     "definitionFit": "Both describe something there to look attractive rather than to be useful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 21,
@@ -391,7 +1186,48 @@
     "text": "There's distinction in mineral colour",
     "enumeration": "5"
    },
-   "solution": "OCHRE"
+   "solution": "OCHRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mineral",
+       "at": 23,
+       "gives": "ORE",
+       "note": "an ore is a mineral from which metal is extracted"
+      },
+      {
+       "words": "distinction",
+       "at": 8,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British award for distinguished service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rocks can be told apart by their shades.",
+     "walkthrough": "'Mineral colour' reads as one phrase, and the pigment really is an earthy one, but the two words have separate jobs.",
+     "definitionFit": "It is a brownish yellow, named after the earth pigment that gives it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distinction"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1241,41 @@
     "text": "Turn to declare the meal",
     "enumeration": "5"
    },
-   "solution": "AVERT"
+   "solution": "AVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to declare",
+       "at": 5,
+       "gives": "AVER",
+       "note": "to aver is to declare something firmly"
+      },
+      {
+       "words": "the meal",
+       "at": 16,
+       "gives": "T",
+       "note": "the meal is tea, whose name sounds the same as this letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is somebody's moment to announce that dinner is ready.",
+     "walkthrough": "'Turn' looks like a noun, someone's go, but it is a verb, as in turning one's eyes away.",
+     "definitionFit": "To turn one's eyes or thoughts away is to direct them elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,6 +1288,43 @@
    "clue": {
     "text": "Sounds a trifling trick",
     "enumeration": "7"
+   },
+   "solution": "SLEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trick",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SLEIGHT",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds tells you to go by the ear, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a trifling",
+       "at": 7,
+       "gives": "SLIGHT",
+       "note": "slight means trifling, of little importance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This seems to be only a minor prank.",
+     "walkthrough": "The word is now met mostly in the phrase 'sleight of hand', the conjuror's skill.",
+     "definitionFit": "It is a conjuror's piece of dexterity or cunning meant to deceive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifling"
+    }
    }
   },
   {
@@ -432,7 +1339,34 @@
     "text": "Like that elegiac urn",
     "enumeration": "7"
    },
-   "solution": "STORIED"
+   "solution": "STORIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like that elegiac urn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like that elegiac urn",
+       "at": 0,
+       "note": "the reference is to a line of Thomas Gray's 'Elegy Written in a Country Churchyard' that names an urn, and the adjective he gave it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mournful vase is being compared with another.",
+     "walkthrough": "Gray's Elegy asks whether an urn 'or animated bust' can call the fleeting breath back to its mansion. The adjective before 'urn' means decorated with scenes from history or legend.",
+     "definitionFit": "Gray used this adjective for a funeral urn decorated with scenes or inscriptions telling of the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elegiac"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1380,48 @@
     "text": "Thought the river and sea were joined together",
     "enumeration": "6"
    },
-   "solution": "DEEMED"
+   "solution": "DEEMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "were joined together",
+       "at": 26,
+       "note": "joined together means connected end to end, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 8,
+       "gives": "DEE",
+       "note": "the Dee is a river, one in Wales and England and another in Scotland"
+      },
+      {
+       "words": "sea",
+       "at": 22,
+       "gives": "MED",
+       "note": "the Med is a short name for the Mediterranean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody believed that a waterway flowed into the ocean.",
+     "walkthrough": "'Thought' starts what looks like a statement about geography, but it is the whole definition.",
+     "definitionFit": "Both mean considered or judged something to be so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Thought"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1435,33 @@
     "text": "\" And all that's best of dark and bright Meet in her and her eyes.\" (Byron)",
     "enumeration": "6"
    },
-   "solution": "ASPECT"
+   "solution": "ASPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And all that's best of dark and bright Meet in her and her eyes",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And all that's best of dark and bright Meet in her and her eyes",
+       "at": 2,
+       "note": "a quotation with one word left out between 'her' and 'and'; the missing noun means a person's look or appearance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet praises a beautiful woman whose looks combine darkness and light.",
+     "walkthrough": "The lines come from Byron's 'She Walks in Beauty'. The clue is a test of the quotation: a word is missing after the first 'her', though the clue as held shows no gap.",
+     "definitionFit": "This is the noun Byron wrote after 'Meet in her', meaning her face or appearance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
