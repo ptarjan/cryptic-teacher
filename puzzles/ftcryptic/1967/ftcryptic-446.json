@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,11 +274,32 @@
     "enumeration": "8"
    },
    "solution": "SCIMITAR",
-   "annotationWithheld": {
-    "why": "'I trim sac with a curved blade': the fodder I TRIM SAC gives SCIMITAR, but the clue as printed (scan checked) has no anagram indicator; 'trim' is itself needed as fodder and 'with' signals nothing",
-    "clue": "I trim sac with a curved blade",
-    "answer": "SCIMITAR",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a curved blade",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I trim sac",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tidies the edge of a pouch using a bent knife.",
+     "walkthrough": "'With' suggests the tool doing the trimming, but it only joins the two halves.",
+     "definitionFit": "It is a short Oriental sword whose edge bends towards the point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trim"
+    }
    }
   },
   {
@@ -1260,40 +1282,10 @@
     "enumeration": "3"
    },
    "solution": "MEL",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Honey in ancient Rome",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 22,
-       "note": "from suggests that something is made out of the material given, so the letters are reassembled"
-      }
-     ],
-     "parts": [
-      {
-       "words": "13",
-       "at": 27,
-       "gives": "ELM",
-       "note": "this points to 13 across in the same grid, whose solution is a wood"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Sweet stuff was obtained in the Roman world from some numbered source.",
-     "walkthrough": "The number is a cross-reference: solve 13 across first and use its letters. 'In ancient Rome' says the answer is a Latin word.",
-     "definitionFit": "It is the Latin word for honey, still used in pharmacy and seen in 'mellifluous'."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "13"
-    }
+   "annotationWithheld": {
+    "why": "Held as 'Honey in ancient Rome from 13 (3)': 13 across is ELM, whose letters rearrange to MEL, defined by 'Honey in ancient Rome', but no clue word signals the rearrangement ('from' only links), and the fodder is another light's entry, not words printed in the clue, so a bare anagram is not allowed.",
+    "clue": "Honey in ancient Rome from 13",
+    "answer": "MEL"
    }
   },
   {
