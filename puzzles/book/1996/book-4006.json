@@ -26,8 +26,68 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "28 entries, 48 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "5-down": {
+    "answer": "BUNFIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "RINGSIDE",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "UBOATS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CROPPER",
+    "sure": 94,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ATHLETE",
+    "sure": 77,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "TREEFROG",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "ASPIRIN",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "PAWNEE",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SWEATSHIRT",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "LIFE",
+    "sure": 92,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "INTERPOL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +101,46 @@
     "text": "Bull-headed sort of chap at minor university, perhaps",
     "enumeration": "8"
    },
-   "solution": "MINOTAUR"
+   "solution": "MINOTAUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bull-headed sort of chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 46,
+       "note": "perhaps suggests one possibility among several, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at minor",
+       "at": 25
+      },
+      {
+       "words": "university",
+       "at": 34,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn fellow is possibly studying at one of the lesser colleges.",
+     "walkthrough": "'Bull-headed' normally means obstinate; here it is a literal description of a creature in Greek myth.",
+     "definitionFit": "The monster of the Cretan labyrinth had a bull's head on a man's body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bull-headed"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +154,57 @@
     "text": "Old painter retired, a bit short",
     "enumeration": "4"
    },
-   "solution": "AGED"
+   "solution": "AGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retired",
+       "at": 12,
+       "note": "retired can mean gone back, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit short",
+         "at": 21,
+         "note": "a bit short says that a little is missing, here the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "painter",
+         "at": 4,
+         "gives": "DEGAS",
+         "note": "Edgar Degas was the French artist known for his ballet dancers"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly artist has stopped work and is slightly strapped for cash.",
+     "walkthrough": "'Old painter' looks like a single phrase, but the definition is the first word alone.",
+     "definitionFit": "Both words describe someone advanced in years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +218,41 @@
     "text": "Sound of drinking from this Roman vessel",
     "enumeration": "6"
    },
-   "solution": "HICCUP"
+   "solution": "HICCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of drinking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "this Roman",
+       "at": 23,
+       "gives": "HIC",
+       "note": "hic is the Latin for 'this', the word a Roman would have used"
+      },
+      {
+       "words": "vessel",
+       "at": 34,
+       "gives": "CUP",
+       "note": "a cup is a vessel for drinking from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slurping noisily out of an ancient goblet.",
+     "walkthrough": "'This Roman vessel' reads as one antique object; split it after 'Roman', which asks for a translation of 'this'.",
+     "definitionFit": "It is the involuntary noise associated with someone who has had too much alcohol."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Roman"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +266,48 @@
     "text": "Sovereign found in museum portico",
     "enumeration": "7"
    },
-   "solution": "VERANDA"
+   "solution": "VERANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "portico",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 10,
+       "note": "found in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "museum",
+       "at": 19,
+       "gives": "VANDA",
+       "note": "the V&A, or V and A, is the Victoria and Albert Museum in London"
+      },
+      {
+       "words": "Sovereign",
+       "at": 0,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gold coin, or a monarch, turns up at the entrance to a gallery.",
+     "walkthrough": "'Museum portico' looks like one place, but the two words do separate jobs. The ampersand in the museum's short name has to be spelt out.",
+     "definitionFit": "Each is a roofed, open-sided structure attached to the outside of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sovereign"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +327,35 @@
      }
     ]
    },
-   "solution": "BUNFIGHT"
+   "solution": "BUNFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bath v. Chelsea?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bath v. Chelsea",
+       "at": 0,
+       "note": "both places give their names to sweet, sticky cakes, so the fixture is a contest between two items from the baker's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two sports teams, one from a Somerset city and one from London, are due to meet.",
+     "walkthrough": "Bath and Chelsea suggest a rugby club and a football club; the answer is also British slang for a tea party.",
+     "definitionFit": "Bath and Chelsea are both types of bun, and 'v.' sets one against the other in combat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +375,39 @@
      }
     ]
    },
-   "solution": "ROSEMALLOW"
+   "solution": "ROSEMALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the hibiscus",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it turns out",
+       "at": 15,
+       "note": "turning out suggests emptying and rearranging, so the letters come out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Room, as well",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There proves to be enough space to fit in a flowering shrub too.",
+     "definitionFit": "It is a common name for several plants of the mallow family, including hibiscus species with showy flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Room"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +421,39 @@
     "text": "Dog set mix of thick, heavy food",
     "enumeration": "6"
    },
-   "solution": "STODGE"
+   "solution": "STODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thick, heavy food",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mix",
+       "at": 8,
+       "note": "to mix things is to stir them together, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dog set",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of dogs is given a dense, filling meal.",
+     "definitionFit": "It is an informal British word for filling, starchy fare such as suet pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +467,35 @@
     "text": "Seat in which canvasser's work is obvious?",
     "enumeration": "8"
    },
-   "solution": "RINGSIDE"
+   "solution": "RINGSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seat in which canvasser's work is obvious?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seat in which canvasser's work is obvious",
+       "at": 0,
+       "note": "a canvasser could be someone who works on canvas, the floor on which boxers fight, and this seat has the closest view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A constituency shows clear signs of a party worker's door-to-door efforts.",
+     "walkthrough": "'Seat' and 'canvasser' together suggest an election; the seat is one for a spectator and the canvas is the floor of a boxing match.",
+     "definitionFit": "A spectator there sits right beside the boxers and sees everything they do on the canvas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "canvasser's"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +515,35 @@
      }
     ]
    },
-   "solution": "UBOATS"
+   "solution": "UBOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cigar-shaped, they carried dangerous low tars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cigar-shaped, they carried dangerous low tars",
+       "at": 0,
+       "note": "tars are sailors, and these were low because they travelled beneath the sea in long, narrow vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some slim smokes were harmful despite their reduced tar content.",
+     "walkthrough": "'Low tars' suggests mild cigarettes, but a tar is an old word for a sailor.",
+     "definitionFit": "German submarines were long and tapering, and their crews were a deadly threat under the water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tars"
+    }
+   }
   },
   {
    "number": 10,
@@ -185,7 +557,46 @@
     "text": "West ring-road report",
     "enumeration": "4"
    },
-   "solution": "WORD"
+   "solution": "WORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "report",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "West",
+       "at": 0,
+       "gives": "W",
+       "note": "W is the compass abbreviation for west"
+      },
+      {
+       "words": "ring",
+       "at": 5,
+       "gives": "O",
+       "note": "O is a letter shaped like a ring"
+      },
+      {
+       "words": "road",
+       "at": 10,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a bulletin about traffic on an orbital route to the west.",
+     "walkthrough": "'Ring-road' is a British term for a route circling a town; ignore the hyphen and each half does its own job.",
+     "definitionFit": "Both can mean news, as in 'there has been no news of the missing climbers'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring-road"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,7 +610,39 @@
     "text": "Sliced loaf brought out in mining areas",
     "enumeration": "10"
    },
-   "solution": "COALFIELDS"
+   "solution": "COALFIELDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mining areas",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "brought out",
+       "at": 12,
+       "note": "brought out suggests that something new is produced from the letters by rearranging them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sliced loaf",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ready-cut bread is served to people in the pit districts.",
+     "definitionFit": "They are regions where a black fuel is dug from the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sliced"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +656,54 @@
     "text": "Women leading everybody to work in buffet",
     "enumeration": "6"
    },
-   "solution": "WALLOP"
+   "solution": "WALLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buffet",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 6,
+       "note": "leading means going in front, so one piece stands ahead of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Women",
+       "at": 0,
+       "gives": "W",
+       "note": "W is an abbreviation for women, as on clothing labels"
+      },
+      {
+       "words": "everybody",
+       "at": 14,
+       "gives": "ALL",
+       "note": "everybody means all the people"
+      },
+      {
+       "words": "work",
+       "at": 27,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Female staff guide the whole crowd to jobs in a self-service restaurant.",
+     "walkthrough": "'Buffet' looks like a place to eat, but it has another pronunciation and sense: to strike.",
+     "definitionFit": "Both verbs mean to hit hard, as a gale might batter a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "buffet"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +717,49 @@
     "text": "Trained horse has Italian food in large vessel",
     "enumeration": "10"
    },
-   "solution": "LIPIZZANER"
+   "solution": "LIPIZZANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trained horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large vessel",
+       "at": 34,
+       "gives": "LINER",
+       "note": "a liner is a big passenger ship"
+      },
+      {
+       "words": "Italian food",
+       "at": 18,
+       "gives": "PIZZA",
+       "note": "pizza is a dish from Naples"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-schooled animal is eating pasta from a big bowl.",
+     "walkthrough": "'Large vessel' next to food suggests a bowl, but this one goes to sea.",
+     "definitionFit": "This breed is famous for its dressage displays at the Spanish Riding School in Vienna."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +779,51 @@
      }
     ]
    },
-   "solution": "DOGEARED"
+   "solution": "DOGEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scruffy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "party",
+       "at": 8,
+       "gives": "DO",
+       "note": "a do is an informal word for a party or social event"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be reshuffled",
+         "at": 21,
+         "note": "reshuffled means put into a different order, as a pack of cards is"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agreed",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An untidy political group consented to a change of its ministers.",
+     "walkthrough": "'Party' and 'reshuffled' suggest politics, but the party is a social one.",
+     "definitionFit": "A much-thumbed book with its page corners turned down looks worn and shabby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +837,31 @@
     "text": "It could produce a good yield in the fall",
     "enumeration": "7"
    },
-   "solution": "CROPPER"
+   "solution": "CROPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could produce a good yield",
+      "at": 0,
+      "meaning": "a plant may be described by how heavily it bears, as gardeners say of a productive bean"
+     },
+     {
+      "text": "the fall",
+      "at": 33,
+      "meaning": "this is a heavy tumble, the kind one is said to 'come'"
+     }
+    ],
+    "explanation": {
+     "surface": "Something may bring in a fine harvest in the American autumn.",
+     "walkthrough": "Beside 'yield', 'the fall' suggests autumn harvest time; it is actually a tumble.",
+     "definitionFit": "A plant that bears well can be called this, and to 'come a cropper' is to take a tumble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +875,41 @@
     "text": "Plainchant service",
     "enumeration": "8"
    },
-   "solution": "EVENSONG"
+   "solution": "EVENSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "service",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plain",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "plain can mean level or flat, like a smooth surface"
+      },
+      {
+       "words": "chant",
+       "at": 5,
+       "gives": "SONG",
+       "note": "a chant is something sung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An act of worship is conducted in Gregorian style.",
+     "walkthrough": "'Plainchant' is unaccompanied church music; cut the word in two and each half has its own meaning.",
+     "definitionFit": "It is the Church of England's daily act of worship held towards nightfall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plainchant"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +923,31 @@
     "text": "Competitor blew up, it could be said",
     "enumeration": "7"
    },
-   "solution": "ATHLETE"
+   "solution": "ATHLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competitor",
+      "at": 0,
+      "meaning": "this is someone who takes part in races or other sporting events"
+     },
+     {
+      "text": "blew up, it could be said",
+      "at": 11,
+      "meaning": "'blew' said aloud is 'Blue', someone who has played sport for Oxford or Cambridge, and 'up' means in residence at the university"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in the contest apparently lost their temper.",
+     "walkthrough": "'Blew up' looks like an explosion. Oxford and Cambridge award a 'Blue' to those who represent them at sport, and students there are said to be 'up'.",
+     "definitionFit": "Someone taking part in track or field events fits the first part, and a university sports Blue fits the second."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blew"
+    }
+   }
   },
   {
    "number": 18,
@@ -309,7 +967,35 @@
      }
     ]
    },
-   "solution": "TREEFROG"
+   "solution": "TREEFROG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But does it hop the twig when it croaks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But does it hop the twig when it croaks",
+       "at": 0,
+       "note": "'hop the twig' and 'croak' are both slang for dying, but here they are literal: a creature that jumps about on branches and has a hoarse call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a creature passes on at the moment of its death.",
+     "walkthrough": "'Hop the twig' is British slang for dying, as is 'croak'; take both phrases literally to picture the creature.",
+     "definitionFit": "This amphibian lives among branches, where it jumps about and makes a hoarse call."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "croaks"
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +1009,31 @@
     "text": "Here's hopin' for an analgesic",
     "enumeration": "7"
    },
-   "solution": "ASPIRIN"
+   "solution": "ASPIRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hopin'",
+      "at": 7,
+      "meaning": "this is 'hoping' in casual speech with its last letter dropped, so its synonym loses the same letter"
+     },
+     {
+      "text": "analgesic",
+      "at": 21,
+      "meaning": "this is a drug that relieves pain"
+     }
+    ],
+    "explanation": {
+     "surface": "A sufferer casually wishes for something to ease the pain.",
+     "walkthrough": "The apostrophe matters: the missing G in 'hopin'' must also go missing from a longer word for having ambitions.",
+     "definitionFit": "Aspiring without its G matches the casual spelling of hoping, and the tablet is a common painkiller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hopin'"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1047,59 @@
     "text": "Workers on lights, more idle in outskirts of Galashiels",
     "enumeration": "8"
    },
-   "solution": "GLAZIERS"
+   "solution": "GLAZIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workers on lights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 32,
+         "note": "outskirts are the outer edges of a place, so only the letters at the extremes are needed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Galashiels",
+         "at": 45
+        }
+       ]
+      },
+      {
+       "words": "more idle",
+       "at": 19,
+       "gives": "LAZIER",
+       "note": "lazier means more inclined to avoid work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Electricians are less industrious on the edge of a Scottish town.",
+     "walkthrough": "'Lights' suggests lamps, but a light is also a window or a pane in one. Galashiels is a town in the Scottish Borders.",
+     "definitionFit": "A light can be a window, and these tradespeople fit the panes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lights"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1113,41 @@
     "text": "Like Gray's herd, long overdue",
     "enumeration": "6"
    },
-   "solution": "LOWING"
+   "solution": "LOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Gray's herd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "long",
+       "at": 18,
+       "gives": "L",
+       "note": "L is an abbreviation for long, as in clothing sizes"
+      },
+      {
+       "words": "overdue",
+       "at": 23,
+       "gives": "OWING",
+       "note": "an overdue debt is still owing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's cattle should have been back ages ago.",
+     "walkthrough": "Gray is the poet Thomas Gray, whose 'Elegy Written in a Country Churchyard' has a herd that 'winds slowly o'er the lea'.",
+     "definitionFit": "The cattle in the second line of Gray's Elegy are making their deep mooing sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1161,31 @@
     "text": "Brave uncle?",
     "enumeration": "6"
    },
-   "solution": "PAWNEE"
+   "solution": "PAWNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave",
+      "at": 0,
+      "meaning": "a brave is a Native American warrior, here of a people from the Great Plains"
+     },
+     {
+      "text": "uncle?",
+      "at": 6,
+      "meaning": "uncle is old slang for someone who lends money against goods left as security"
+     }
+    ],
+    "explanation": {
+     "surface": "A relative shows plenty of courage.",
+     "walkthrough": "'Brave' looks like an adjective describing a relative, but it is a noun. The pawnbroker is known in slang as 'uncle'.",
+     "definitionFit": "One is a member of a Plains people of North America, the other a person with whom goods are pledged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uncle"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1199,56 @@
     "text": "Tuba sound produces big sum at job centre",
     "enumeration": "6"
    },
-   "solution": "POTATO"
+   "solution": "POTATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tuba sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "big sum",
+       "at": 20,
+       "gives": "POT",
+       "note": "a pot is an informal word for a large amount of money"
+      },
+      {
+       "words": "at",
+       "at": 28
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 35,
+         "note": "the centre of something is its midpoint, so only the letter found there is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "job",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playing a brass instrument earns someone a fortune at the employment office.",
+     "walkthrough": "'Tuba sound' suggests a deep brass note. Say 'tuba' aloud and it becomes 'tuber'. A job centre is a British employment office.",
+     "definitionFit": "Tuba has the sound of 'tuber', and this vegetable is the best-known example of one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tuba"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1262,35 @@
     "text": "A shift of Edison's genius, mainly?",
     "enumeration": "10"
    },
-   "solution": "SWEATSHIRT"
+   "solution": "SWEATSHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shift of Edison's genius, mainly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shift of Edison's genius, mainly",
+       "at": 0,
+       "note": "Edison said that genius is one per cent inspiration and ninety-nine per cent perspiration, and a shift is a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great inventor's brilliance largely changed direction.",
+     "walkthrough": "Edison called genius 'one per cent inspiration, ninety-nine per cent perspiration', so its main part is perspiration; a 'shift' can be something to wear.",
+     "definitionFit": "Perspiration was the main ingredient of genius for Edison, and a shift is a loose garment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shift"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1304,29 @@
     "text": "Soul of an autobiography?",
     "enumeration": "4"
    },
-   "solution": "LIFE"
+   "solution": "LIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soul",
+      "at": 0,
+      "meaning": "this is the spirit that animates a body"
+     },
+     {
+      "text": "autobiography?",
+      "at": 11,
+      "meaning": "this is a written account of someone's days, and the question mark admits that one by another author would also do"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone looks for the essence of a writer's memoirs.",
+     "definitionFit": "The soul is the vital spark in a body, and a biography of any kind can be called a life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soul"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1340,41 @@
     "text": "Instrument of some early recitalists",
     "enumeration": "4"
    },
-   "solution": "LYRE"
+   "solution": "LYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 14,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "early recitalists",
+       "at": 19,
+       "gives": "LYRE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain musicians of long ago performed on this.",
+     "definitionFit": "It is a small harp-like object with strings, played in ancient Greece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1388,61 @@
     "text": "Originators of any new design expect a nose-cone of long range",
     "enumeration": "6"
    },
-   "solution": "ANDEAN"
+   "solution": "ANDEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of long range",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Originators of",
+       "at": 0,
+       "note": "originators are those that begin things, so the opening letter of each word is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 15
+      },
+      {
+       "words": "new",
+       "at": 19
+      },
+      {
+       "words": "design",
+       "at": 23
+      },
+      {
+       "words": "expect",
+       "at": 30
+      },
+      {
+       "words": "a",
+       "at": 37
+      },
+      {
+       "words": "nose-cone",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The inventors of a novel missile want it to have a tip that travels far.",
+     "walkthrough": "With 'nose-cone' beside it, 'long range' suggests a missile's reach; it is a range of mountains.",
+     "definitionFit": "The South American mountain chain it refers to is the longest on any continent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1456,35 @@
     "text": "Joined forces",
     "enumeration": "8"
    },
-   "solution": "INTERPOL"
+   "solution": "INTERPOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined forces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joined forces",
+       "at": 0,
+       "note": "read 'forces' as a noun for bodies of police, linked with one another across national borders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two sides decided to work together.",
+     "walkthrough": "The phrase looks like a verb and its object; read 'joined' as an adjective describing 'forces'.",
+     "definitionFit": "This organisation links the police of many countries so that they can cooperate against crime."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forces"
+    }
+   }
   }
  ]
 }
