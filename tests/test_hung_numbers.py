@@ -33,6 +33,38 @@ def test_nothing_hung_or_no_white_leaves_the_edge():
     assert fa.hung_edge(ink((-70, -11), (-1, 60)), GX0, GX0 - 15, 1.0) == GX0 - 15
 
 
+def hung(test):
+    """`test` run as hung_fill reads (HUNG_QUARTERS)."""
+    def run():
+        token = fa.HUNG_QUARTERS.set(True)
+        try:
+            test()
+        finally:
+            fa.HUNG_QUARTERS.reset(token)
+    run.__name__ = test.__name__
+    return run
+
+
+def test_the_loop_s_windows_read_as_before():
+    assert fa.quarter_rising([1, 6, 9, 10, 4, 22]) is None
+    prose = [(i * 10, i * 10 + 8, 0, 100, f"the prize winners were {i}") for i in range(14)]
+    clue = [(i * 10, i * 10 + 8, 0, 100, f"{i + 1} Bird") for i in range(14)]
+    assert len(fa.text_columns([clue, clue, prose, clue])) == 3
+
+
+def test_blank_lights_are_filled_and_no_clue_changed():
+    def entry(n, text):
+        return {"number": n, "direction": "down", "length": 5, "clue": {"text": text}}
+    mine = {"grid": "g", "entries": [entry(1, "A wife's estate"), entry(2, ""), entry(3, ""), entry(4, "")]}
+    theirs = {"grid": "g", "entries": [entry(1, "Other words"), entry(2, "Distress"), entry(3, "A wife's estate"), entry(4, "Sham")]}
+    verdict = {"agreed": 1, "blank": {"2-down": "x", "3-down": "x", "4-down": "x"}}
+    got, out = fa.fill_blanks(verdict, mine, {"blank": {"4-down": "not a word"}}, theirs)
+    assert [e["clue"]["text"] for e in out["entries"]] == ["A wife's estate", "Distress", "", ""]
+    assert got["hungFilled"] == ["2-down"] and got["agreed"] == 2 and sorted(got["blank"]) == ["3-down", "4-down"]
+    assert fa.fill_blanks(verdict, mine, {}, dict(theirs, grid="h")) == (verdict, mine)
+
+
+@hung
 def test_one_misread_number_is_passed_over():
     assert fa.quarter_rising([1, 6, 9, 10, 4, 22]) == [1, 6, 9, 10, 22]
     assert fa.quarter_rising([1, 6, 9]) == [1, 6, 9]
@@ -42,12 +74,13 @@ def test_one_misread_number_is_passed_over():
     assert not fa.quarter_bands_rise([1, 6, 2, 10, 3, 4, 22], [1, 2, 3], [24, 25], [14, 16])
 
 
-def test_a_column_dropped_as_prose_keeps_its_place():
+@hung
+def test_no_column_of_the_four_is_prose():
     def column(text, n=14):
         return [(i * 10, i * 10 + 8, 0, 100, f"{text} {i}") for i in range(n)]
     clue = [(i * 10, i * 10 + 8, 0, 100, f"{i + 1} Bird") for i in range(14)]
     got = fa.text_columns([clue, clue, column("the prize winners were"), clue])
-    assert len(got) == 4 and got[2] == [] and got[0] and got[3]
+    assert len(got) == 4 and all(got)
 
 
 def page(rule=None, numbers=False, wide=3, dashed=False):
@@ -83,6 +116,7 @@ def test_hung_numbers_widen_with_or_without_a_rule():
     assert 26 < fa.hung_margin(page(rule=44, numbers=True), GRID, 15) < 44 - 6
 
 
+@hung
 def test_a_down_heading_over_the_third_column_cuts_the_fourth_too():
     def line(y, text, x):
         return (y, y + 18, x, x + 190, text)

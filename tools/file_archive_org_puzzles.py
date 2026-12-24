@@ -2902,8 +2902,8 @@ def tele_left_edge(img, x0, top, grid):
 #: the grid's edge; a margin that stops short of HUNG_EDGE[0] left of the text is widened to the whitest pixel column HUNG_EDGE
 #: left of it, between the numbers and the rule. Read over HUNG_DEPTH of the grid's width under its foot (below it the book
 #: notice's box inks the gap). All in px at SCAN_WIDTH. tele_left_edge walks to a 14 px gutter, wider than any here; ft_hang
-#: needs a first column with no number at all and a read already made. Read-time only: no scan key moves. The title-over
-#: four-column windows alone ("titlequarters"): the "quarters" window of a title beside or over its lists is unchanged.
+#: needs a first column with no number at all and a read already made. Read-time only: no scan key moves. In hung_fill's
+#: read alone (HUNG_QUARTERS): every other window keeps its paper's margin.
 HUNG_TEXT, HUNG_EDGE, HUNG_GAP, HUNG_GAP_INK, HUNG_CLEAR = (45, 30), (28, 34), 5, 0.05, 0.02
 HUNG_DEPTH = 0.38
 #: A column rule alone never widens the margin: what the wider crop takes in (from the measured edge to HUNG_PEEK right of
@@ -3966,6 +3966,11 @@ def stray_runs(rows, height=None):
 #: parsed only with them (en5: "no ACROSS and DOWN lists under the grid") left the vote one reading, the other clues of the page
 #: "no reading laid a clue on it". A heading box is kept in the column its left edge is in, where the list it heads starts.
 HEAD_OVER = contextvars.ContextVar("HEAD_OVER", default=False)
+#: HUNG_QUARTERS: set for hung_fill's read alone, the four-column window of a title-over page read for the lights the chosen
+#: window left blank. Every change for that layout is made under it (the measured left edge HUNG_NUMBERS, the gutters
+#: sought no deeper than the lists, no column dropped as prose, one misread number, a DOWN heading over the third column),
+#: so the windows a page is judged by are read as before and no clue they file is lost.
+HUNG_QUARTERS = contextvars.ContextVar("HUNG_QUARTERS", default=False)
 
 
 def head_over(word):
@@ -5273,7 +5278,7 @@ def ink_quarters(img, grid):
 
 #: TITLE_QUARTERS_SHALLOW: the book notice and the prize winners' under a title-over page's clue lists run across the columns,
 #: so ink measured SUB_DEPTH grid widths deep found the first gutter inked (0.06-0.16 against QUARTER_WHITE) and the page was
-#: never read in four columns (1930-31 Telegraph, its Fridays above all). The title-over window's gutters are sought again in
+#: never read in four columns (1930-31 Telegraph, its Fridays above all). For hung_fill's read the gutters are sought again in
 #: the QUARTER_SHALLOW of a grid width the lists themselves fill.
 QUARTER_SHALLOW = 0.55
 
@@ -8532,7 +8537,7 @@ def quarter_lead(line):
 
 #: QUARTER_MISREAD: one number of a column's part that falls out of the list's order ("14 Material" read "4 Material" between 13
 #: and 22) refused the whole band order, and the second column's ACROSS clues were parsed under DOWN (1931-12-18 No 1939). Of
-#: QUARTER_MISREAD_LEAST numbers or more, one may be out.
+#: QUARTER_MISREAD_LEAST numbers or more, one may be out (in hung_fill's read alone, HUNG_QUARTERS).
 QUARTER_MISREAD_LEAST = 5
 
 
@@ -8542,7 +8547,7 @@ def quarter_rising(nums):
         return not any(b < a for a, b in zip(seq, seq[1:]))
     if rises(nums):
         return nums
-    if len(nums) >= QUARTER_MISREAD_LEAST:
+    if HUNG_QUARTERS.get() and len(nums) >= QUARTER_MISREAD_LEAST:
         for i in range(len(nums)):
             rest = nums[:i] + nums[i + 1:]
             if rises(rest):
@@ -8603,7 +8608,7 @@ def quarter_reading_order(cols):
     if first_at and not any(printed_heading(line[4]) == "DOWN" for c in cols[1:] for line in c):
         return quarter_first_down(cols, first_at)
     third_at = [i for i, line in enumerate(cols[2]) if printed_heading(line[4]) == "DOWN"]
-    if third_at and not any(printed_heading(line[4]) == "DOWN" for c in (cols[0], cols[1], cols[3]) for line in c):
+    if HUNG_QUARTERS.get() and third_at and not any(printed_heading(line[4]) == "DOWN" for c in (cols[0], cols[1], cols[3]) for line in c):
         return quarter_first_down(cols, third_at, 2)
     at = [i for i, line in enumerate(cols[1]) if printed_heading(line[4]) == "DOWN"]
     if len(at) != 1 or at[0] == 0 or any(printed_heading(line[4]) == "DOWN" for c in (cols[0], *cols[2:]) for line in c):
@@ -8679,12 +8684,11 @@ PROSE_WINDOWS = True
 
 def text_columns(cols):
     """The columns column_text reads, in the print's column order: a page's prose left out, a rule's mark off a number."""
-    if PROSE_WINDOWS and len(cols) > 1:
+    # HUNG_QUARTERS: the gutters measured four clue columns, so none is prose: this print sets no counts and wraps each clue
+    # over several lines, few of them numbered, and with the solution grid or a notice at its foot a whole column of the DOWN
+    # list was dropped (1930-12-31: the third and fourth, eight lights).
+    if PROSE_WINDOWS and len(cols) > 1 and not (HUNG_QUARTERS.get() and len(cols) == 4):
         clue = [c for c in cols if not vlm.prose([c])]
-        if len(cols) == 4 and clue:
-            # A dropped column keeps its place, empty: quarter_reading_order reads the four by place, and one faded column of
-            # the DOWN list dropped as prose left the other three in print order, ACROSS run into DOWN (1931-12-18).
-            clue = [c if c in clue else [] for c in cols]
         cols = clue or cols
     if len(cols) == 4:
         # The four columns under a 1936-40 Times grid: a rule between two reads as "[" before a number, glueing that clue
@@ -23784,7 +23788,73 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
                 and len(v.get("blank") or {}) < len(verdict.get("blank") or {}):
             v["gappedAlign"] = True
             verdict, puzzle = v, p
+    verdict, puzzle = hung_fill(d, found, hit, solutions, verdict, puzzle, waiting)
     return _cut_judged(d, hit, verdict, puzzle)
+
+
+def fill_blanks(verdict, puzzle, v, p):
+    """(verdict, puzzle): `puzzle` with each light it left without a clue given the one read `(v, p)` of the same grid laid
+    there; a clue `puzzle` holds is never changed, and a clue it already holds at another light is not laid twice."""
+    def lid(e):
+        return f"{e['number']}-{e['direction']}"
+
+    def text(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+    if p is None or p.get("grid") != puzzle.get("grid"):
+        return verdict, puzzle
+    theirs = {lid(e): e for e in p.get("entries") or ()}
+    held = [ocr_letters(text(e)) for e in puzzle.get("entries") or () if text(e)]
+    entries, took = [], []
+    for e in puzzle.get("entries") or ():
+        got = theirs.get(lid(e))
+        if not text(e) and not e.get("group") and got and text(got) and not got.get("group") \
+                and got.get("length") == e.get("length") and lid(got) not in (v.get("blank") or {}):
+            letters = ocr_letters(text(got))
+            if not any(h and (h == letters or len(min(h, letters, key=len)) >= 12 and (h in letters or letters in h)) for h in held):
+                held.append(letters)
+                took.append(lid(e))
+                e = got
+        entries.append(e)
+    if not took:
+        return verdict, puzzle
+    out = dict(verdict, agreed=(verdict.get("agreed") or 0) + len(took), hungFilled=sorted(took))
+    blank = {k: why for k, why in (verdict.get("blank") or {}).items() if k not in took}
+    out.pop("blank", None)
+    if blank:
+        out["blank"] = blank
+    return out, dict(puzzle, entries=entries)
+
+
+def hung_fill(d, found, hit, solutions, verdict, puzzle, waiting):
+    """(verdict, puzzle) of a title-over page with four clue columns under its grid, the lights the chosen window left blank
+    filled from one more read of those columns (HUNG_QUARTERS), by the scan readers alone (no image ask). A page no reading
+    parsed takes that read when it parses."""
+    lost = puzzle is None and verdict.get("cause") == "no-reading-parses"
+    if d is None or vlm.unanswered() != waiting or verdict.get("_deferred") \
+            or not (lost or puzzle is not None and verdict.get("blank") and not verdict.get("refused")):
+        return verdict, puzzle
+    if not paper_of(d).clues_above:
+        return verdict, puzzle
+    img = page(d, hit["leaf"])
+    if not title_heads_grid(img, hit["box"]):
+        return verdict, puzzle
+    grid = located_grid(d, hit["leaf"], img, hit["box"], False)[0]
+    if grid is None or not title_quarters(img, grid):
+        return verdict, puzzle
+    token, subs, rings = HUNG_QUARTERS.set(True), SUB_ANSWERS.set([]), RING_OVER.set([])  # its own: no second read is asked for by it
+    try:
+        v, p = _read_page(d, found, hit, solutions, False, ("titlequarters", None), None)
+    finally:
+        HUNG_QUARTERS.reset(token)
+        SUB_ANSWERS.reset(subs)
+        RING_OVER.reset(rings)
+    if p is None or v.get("refused"):
+        return verdict, puzzle
+    for key in ("_laid", "_deferred", "_linked"):
+        v.pop(key, None)
+    if lost:
+        return dict(v, window="titlequarters", cropFrom="gutter", hungFilled=True), p
+    return fill_blanks(verdict, puzzle, v, p)
 
 
 def _cut_judged(d, hit, verdict, puzzle, named=()):
@@ -28888,7 +28958,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # Telegraph prints its lists as the Times' then, ACROSS over the first two columns, DOWN under them and on in the third and
         # fourth, with no counts), the lists are read in those four columns first of the other windows, kept only if they read better.
         under_grid = located_grid(d, leaf, img, hit["box"], False)[0]
-        if under_grid is not None and title_quarters(img, under_grid):
+        if under_grid is not None and quarter_gutters(img, under_grid):
             alts.insert(0, ("titlequartersheads", None))
             alts.insert(0, ("titlequarters", None))
     # NUMBERED_FIRST: a title lying under the Quick's caption (tele_title_under_quick) is the Quick's, so every window built on it (the
@@ -29170,14 +29240,16 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     other = other_series_grid(d, leaf, img, gbox)
     if other:
         return refuse(verdict, "not-a-grid", f"the grid is the {other.title()}'s, its title heads it, not this series' puzzle"), None
-    key = f"{d.name}_{n}"
+    # HUNG_QUARTERS: hung_fill's read keeps its words under its own name, out of the cached windows the other reads are offered
+    # alternates from ({key}.*.json).
+    key = f"{d.name}_{n}" + ("_hung" if HUNG_QUARTERS.get() else "")
     third = (paper.third, third_top(img, gbox, paper.third)) if paper.third else None
     if third:
         if paper.key == GUARDIAN.key:
             third = guardian_across_top(lines, gbox, third, hit["box"][3])
         third = guardian_fourth(lines, gbox, third)
     m = paper.margin
-    if titlequarters and side == "below" and gbox is not None:  # the "quarters" window keeps its paper's margin
+    if HUNG_QUARTERS.get() and side == "below" and gbox is not None:
         m = hung_margin(img, gbox, m)  # HUNG_NUMBERS
     # Clues over the grid: from the title line down, split where the fewest
     # words of any reading cross.
@@ -29766,7 +29838,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
              under_gutter(every, gbox, UNDER_FIFTIES if paper.key == "gale" and "1950" <= d.name[:4] <= "1959" and kind != "plainunder" else None)) \
             if above is None and left is None and not right else None
         quartered = (paper.key == "gale" and quarter_print(paper, d)
-                     or alt_window_paper(paper) and (title_quarters if titlequarters else quarter_gutters)(img, gbox)) \
+                     or alt_window_paper(paper) and (title_quarters if HUNG_QUARTERS.get() else quarter_gutters)(img, gbox)) \
             and above is None and left is None and not right and not over and not wide
         if over and paper.key == "galeindependent":
             split = indy_under_columns(every, gbox, split, m)
