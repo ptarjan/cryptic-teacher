@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 import fetch_puzzle
-import json_merge
 import label_words
+import mend_common
 
 
 def main(argv):
@@ -37,8 +37,7 @@ def main(argv):
                 print(f"{path.stem} {a['number']}-{a['direction']}: {a['clue']['text']!r} -> {b['clue']['text']!r}"
                       f"{' (hint)' if a.get('annotation') else ''}")
         if write:
-            json_merge.save_puzzle(path, new)
-            fetch_puzzle.write_shim(path, new)
+            mend_common.save(path, new)
     for line in left:
         print("LEFT", line)
     print(f"{len(left)} clues open with a label that is not mended (no group, not a leader, or not an OCR channel)")

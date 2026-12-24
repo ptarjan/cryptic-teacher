@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import file_archive_org_puzzles as filer
+import mend_common
 import mend_garbled_clues as mg
 import sharded_table
 from groups import entry_id
@@ -99,8 +100,6 @@ def relaid_additions(puzzle):
 
 def mend_file(path, write=False):
     """(done, left) for the puzzle file at `path`: the light's (was, now, annotated) and the reasons the rest were refused."""
-    import fetch_puzzle
-    import json_merge
     path = Path(path)
     puzzle = json.loads(path.read_text(encoding="utf-8"))
     adds = relaid_additions(puzzle)
@@ -113,8 +112,7 @@ def mend_file(path, write=False):
     done, left, rows = mg.mend_puzzle(puzzle, listings, only=set(adds) - bad)
     left.update({lid: "its filed last word's stop would stand mid-clue" for lid in bad})
     if done and write:
-        json_merge.save_puzzle(path, puzzle)
-        fetch_puzzle.write_shim(path, puzzle)
+        mend_common.save(path, puzzle)
         mg.file_rows(rows)
     return done, left
 
@@ -125,21 +123,13 @@ def main(argv):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--report", help="write {path: {done, left}} here")
     args = ap.parse_args(argv)
-    report = {}
-    for p in args.paths:
-        done, left = mend_file(p, args.write)
-        if done or left:
-            report[p] = {"done": done, "left": left}
-    redo = mg.queued(report)
+    report = mend_common.mend_paths(args.paths, lambda p: mend_file(p, args.write))
     status = 0
-    if args.write and redo:
-        import mend_run_on_clues
-        import requeue_drift
+    if args.write:
         import shape_queue
-        mend_run_on_clues.queue_clues(redo, shape_queue.TEXT_MENDED)
-        status = requeue_drift.settle_after_mend([p for p in report if Path(p).stem in redo], redo)
+        status = mend_common.queue_and_settle(mg.queued(report), report, shape_queue.TEXT_MENDED)
     if args.report:
-        Path(args.report).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        mend_common.write_report(args.report, report)
     print(f"{sum(1 for r in report.values() if r['done'])} puzzles {'mended' if args.write else 'mendable'}, "
           f"{sum(len(r['done']) for r in report.values())} clues, {sum(len(r['left']) for r in report.values())} refused")
     return status

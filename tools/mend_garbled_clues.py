@@ -58,6 +58,7 @@ import sys
 from pathlib import Path
 
 import dashes
+import mend_common
 import quotes
 from clue_text import as_digits
 from groups import entry_id
@@ -1079,15 +1080,12 @@ def mend_file(path, write=False, crops=None, replies=(), figures=False):
     """(done, left) for the puzzle file at `path`; the file and its rows written when `write`. `replies` are
     the texts of vision-model replies that read the page's lists: one more reading. With `figures` the one mend
     is figure_plan's."""
-    import fetch_puzzle
-    import json_merge
     path = Path(path)
     puzzle = json.loads(path.read_text(encoding="utf-8"))
     if figures:
         done, left, rows = mend_puzzle(puzzle, {}, planned=figure_plan(puzzle, crops))
         if done and write:
-            json_merge.save_puzzle(path, puzzle)
-            fetch_puzzle.write_shim(path, puzzle)
+            mend_common.save(path, puzzle)
             file_rows(rows, lambda names, _: FIGURE_EVIDENCE.format(names=names))
         return done, left
     key = f"{puzzle['date']}_{puzzle['number']}"
@@ -1100,8 +1098,7 @@ def mend_file(path, write=False, crops=None, replies=(), figures=False):
         return {}, {"*": "fewer than two cached readings of the page's lists"}
     done, left, rows = mend_puzzle(puzzle, listings, times=times)
     if done and write:
-        json_merge.save_puzzle(path, puzzle)
-        fetch_puzzle.write_shim(path, puzzle)
+        mend_common.save(path, puzzle)
         file_rows(rows)
     return done, left
 
@@ -1127,25 +1124,16 @@ def main(argv):
     ap.add_argument("--report", help="write {path: {done, left}} here")
     ap.add_argument("--unmended", help="write the lights left as a tsv (puzzle id, light, reason)")
     args = ap.parse_args(argv)
-    report = {}
-    for p in args.paths:
-        done, left = mend_file(p, args.write, args.crops, [Path(f).read_text(encoding="utf-8") for f in args.reply],
-                               args.figures)
-        if done or left:
-            report[p] = {"done": done, "left": left}
-    redo = queued(report)
+    report = mend_common.mend_paths(args.paths, lambda p: mend_file(
+        p, args.write, args.crops, [Path(f).read_text(encoding="utf-8") for f in args.reply], args.figures))
     status = 0
-    if args.write and redo:
-        import mend_run_on_clues
-        import requeue_drift
+    if args.write:
         import shape_queue
-        mend_run_on_clues.queue_clues(redo, shape_queue.TEXT_MENDED)
-        status = requeue_drift.settle_after_mend([p for p in report if Path(p).stem in redo], redo)
+        status = mend_common.queue_and_settle(queued(report), report, shape_queue.TEXT_MENDED)
     if args.report:
-        Path(args.report).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        mend_common.write_report(args.report, report)
     if args.unmended:
-        rows = sorted((Path(p).stem, lid, why) for p, r in report.items() for lid, why in r["left"].items())
-        Path(args.unmended).write_text("".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
+        mend_common.write_unmended(args.unmended, report, "left")
     print(f"{sum(1 for r in report.values() if r['done'])} puzzles {'mended' if args.write else 'mendable'}, "
           f"{sum(len(r['done']) for r in report.values())} clues "
           f"({sum(d[2] for r in report.values() for d in r['done'].values())} annotated), "

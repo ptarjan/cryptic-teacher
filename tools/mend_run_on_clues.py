@@ -55,6 +55,10 @@ import sys
 from pathlib import Path
 
 import enumeration
+import mend_common
+
+#: tools/file_archive_org_puzzles.py queues through this module.
+queue_clues = mend_common.queue_clues
 
 #: The fewest words, and letters, another light's clue needs before it counts as embedded: a shorter one
 #: ("Sailor.") sits in other clues by chance.
@@ -623,15 +627,12 @@ def moved_rows(pid, before, after, held):
 def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
     """(done, refused) for the puzzle file at `path`, rewritten when `write` and anything was mended. See
     mend_puzzle for `annotated`, `queued` and `skipped`."""
-    import fetch_puzzle
-    import json_merge
     path = Path(path)
     puzzle = json.loads(path.read_text(encoding="utf-8"))
     before = _texts(puzzle)
     done, refused = mend_puzzle(puzzle, annotated, skipped, queued)
     if done and write:
-        json_merge.save_puzzle(path, puzzle)
-        fetch_puzzle.write_shim(path, puzzle)
+        mend_common.save(path, puzzle)
         import sharded_table
         rows = moved_rows(path.stem, before, _texts(puzzle), sharded_table.load("source_clue_wrong"))
         if rows:
@@ -642,21 +643,6 @@ def mend_file(path, write=False, annotated=False, queued=None, skipped=None):
 UNMENDED_HEAD = ("# Clues that hold another light's whole clue, or print on after a bracketed count (an OCR run-on), which "
                  "tools/mend_run_on_clues.py would not cut, and why.\n# puzzle id, light, reason. A snapshot of the last pass (`--unmended`): delete a row once the clue "
                  "is read again.\n")
-
-
-def queue_clues(rows, reason=None):
-    """Add {puzzle id: [light]} to the re-annotation list (tools/shape_queue.py), once each, so the clue's hints are
-    rebuilt; `reason` is shape_queue.CLUE_MENDED unless given. A light is a shape_queue.clue_key ("5d")."""
-    import shape_queue
-    reason = reason or shape_queue.CLUE_MENDED
-    with shape_queue.locked():
-        have = shape_queue.load_all()
-        known = {r["id"] for r in have}
-        for pid, lids in sorted(rows.items()):
-            for lid in lids:
-                if f"{pid}#{lid}" not in known:
-                    have.append({"id": f"{pid}#{lid}", "reason": reason})
-        shape_queue.save_all(have)
 
 
 def main(argv):
@@ -681,15 +667,10 @@ def main(argv):
         if done or refused:
             report[p] = {"done": done, "refused": refused}
     if args.report:
-        Path(args.report).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+        mend_common.write_report(args.report, report)
     if args.unmended:
-        rows = sorted((Path(p).stem, lid, why) for p, r in report.items() for lid, why in r["refused"].items())
-        Path(args.unmended).write_text(UNMENDED_HEAD + "".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
-    status = 0
-    if args.write and queue:
-        queue_clues(queue)
-        import requeue_drift
-        status = requeue_drift.settle_after_mend([p for p in report if Path(p).stem in queue], queue)
+        mend_common.write_unmended(args.unmended, report, "refused", UNMENDED_HEAD)
+    status = mend_common.queue_and_settle(queue, report) if args.write else 0
     fixed = sum(1 for r in report.values() if r["done"])
     print(f"{fixed} puzzles {'mended' if args.write else 'mendable'}, "
           f"{sum(1 for r in report.values() if r['refused'])} with a refusal, {dropped} coincidental matches dropped, "
