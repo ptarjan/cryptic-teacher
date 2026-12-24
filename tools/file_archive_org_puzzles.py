@@ -31969,6 +31969,80 @@ def squares(crop, box, above=False, at=None):
     return out
 
 
+def runs_past(box, window):
+    """Whether `box` reaches outside the cut `window` (page boxes) by more than SQUARE_SLACK: a grid the cut does not
+    hold whole."""
+    return max(window[0] - box[0], window[1] - box[1], box[2] - window[2], box[3] - window[3]) > SQUARE_SLACK
+
+
+def whole_grids(img, box, above=False):
+    """The grids page `img` rules under the solution heading at `box` (with `above`, over it), whole, as page boxes, the
+    nearest first: the square patches of ink (or the square cuts of one, squares()) of a grid's size (REFRAME_SIDES) in
+    the heading's column, searched out to a grid's longest side all round, so how wide the heading is does not bound
+    what is found."""
+    import numpy as np
+    x0, y0, x1, y1 = box
+    least, most = REFRAME_SIDES
+    left, right = max(0, x0 - most), min(img.width, x1 + most)
+    top, foot = (max(0, y0 - most - least), min(img.height, y1)) if above else \
+        (max(0, y0), min(img.height, y1 + most + least))
+    if right <= left or foot <= top:
+        return []
+    window = img.crop((left, top, right, foot))
+    gray = np.asarray(window.convert("L"), dtype=np.uint8)
+    found = set()
+    for _, patch in trove_grid.patches(gray < trove_grid.otsu(gray)):
+        if max(patch[2] - patch[0], patch[3] - patch[1]) < least:
+            continue
+        square = squared(patch[2] - patch[0], patch[3] - patch[1])
+        for b in [patch] if square else squares(window, patch, above, (x0 + x1) / 2 - left):
+            a, c, e, f = b[0] + left, b[1] + top, min(b[2] + left, img.width), min(b[3] + top, img.height)
+            on_side = (c + f) / 2 < y0 if above else (c + f) / 2 > y1
+            if least <= e - a <= most and squared(e - a, f - c) and e > x0 and a < x1 and on_side:
+                found.add((a, c, e, f))
+    return sorted(found, key=lambda b: (y0 - b[3] if above else b[1] - y1, b))
+
+
+def clips(cut, grid_box):
+    """Whether the cut `cut` takes part of the grid at `grid_box` and leaves part of it out (page boxes)."""
+    over = min(cut[2], grid_box[2]) > max(cut[0], grid_box[0]) and min(cut[3], grid_box[3]) > max(cut[1], grid_box[1])
+    return over and runs_past(grid_box, cut)
+
+
+#: The paper share of the middle half of a white square that holds no mark, specks aside (a thin print's letter
+#: leaves 0.9-0.95 of it paper, so trove_solution_ocr.FILLED_PAPER, measured on whole cells, is too low a bar), and
+#: the share of the square kept in from each side to take that middle: a letter's strokes cross it, a clue number,
+#: in its corner, barely reaches.
+BLANK_MIDDLE, LETTER_MARGIN = 0.98, 0.25
+
+
+def unlettered(middles):
+    """Whether a picture whose white squares' middles hold the paper shares `middles` is of no filled grid: half of
+    them or more are blank. A filled grid's white squares each hold a letter."""
+    return bool(middles) and 2 * sum(p >= BLANK_MIDDLE for p in middles) >= len(middles)
+
+
+def lettered(cut):
+    """Whether picture `cut` holds letters in its white squares (unlettered), the squares those trove_grid.white_cells
+    finds on it, whatever grid it is; True where it finds none to judge (no lattice of white squares)."""
+    import numpy as np
+    gray = np.asarray(cut.convert("L"), dtype=np.uint8)
+    cells, _ = trove_grid.white_cells(gray)
+    if cells is None:
+        return True
+    ink, _, (x0, y0, x1, y1), _, step, patches, *_ = cells
+    if ink[y0:y1, x0:x1].mean() >= 0.5:
+        # an unfilled grid is mostly paper; on a heavy print the "white squares" found are the holes in its letters
+        return True
+    middles = []
+    for _, _, _, h, w, top, left in patches:
+        a = ink[y0 + int((top + LETTER_MARGIN * h) * step):y0 + int((top + (1 - LETTER_MARGIN) * h) * step),
+                x0 + int((left + LETTER_MARGIN * w) * step):x0 + int((left + (1 - LETTER_MARGIN) * w) * step)]
+        if a.size:
+            middles.append(1 - float(a.mean()))
+    return not unlettered(middles)
+
+
 #: The share of a matched lattice's cells (matched_box) kept in from its rules when its cells'
 #: paper is measured, and the pitch step (pixels) it is searched in.
 MATCH_MARGIN, MATCH_STEP = 0.2, 0.5
@@ -32243,20 +32317,37 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
     boxes = [box] if SQUARE_MIN <= bw / max(bh, 1) <= SQUARE_MAX else []
     boxes += cuts
     boxes = [b for b in boxes if 200 <= b[2] - b[0] <= 800 and SQUARE_MIN <= (b[2] - b[0]) / max(b[3] - b[1], 1) <= SQUARE_MAX]
+    cuts_of_page = [(b[0] + crop[0], b[1] + crop[1], b[2] + crop[0], b[3] + crop[1]) for b in boxes]
+    # The window is measured off the heading, and a grid wider or longer than the cuts of its ink runs on past them (the
+    # Independent's 170-240 px headings over 340-370 px grids, its right columns lost): when no cut holds the grid as the
+    # page rules it whole, that is read first.
+    nearest = next(iter(whole_grids(img, sol["box"], above)), None)
+    if nearest and all(runs_past(nearest, b) for b in cuts_of_page):
+        cuts_of_page.insert(0, nearest)
     classify = paper_of(d).key in CELLS_CLASSIFIED
     path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     best = None
+    shown = None  # (rank, the picture) of the read whose picture stays at `path`
 
-    def read(b, framing=None):
+    def read(box, framing=None):
+        nonlocal shown
         # Cut afresh on every read, so the crop is always this code's cut. The crop as printed is read first, and
         # faint_stretch's picture of it where that reads better (read_stretched_or_raw).
-        return read_stretched_or_raw(
-            window.crop(b), grid, path,
+        picture = img.crop(box)
+        out = read_stretched_or_raw(
+            picture, grid, path,
             lambda png: trove_solution_ocr.read_answers(png, grid, tight=True, bounded=True,
                                                         classify=True, prove=not (classify or paper_of(d).key in PRINT_CLASSIFIED),
                                                         lean=lean, enums=enums, framing=framing))
-    for b in boxes:
+        if path.exists():
+            blocks = out[1].get("blocks", 0)
+            # a solution grid's (lettered), then one its blocks stand by, then a cut that does not clip the grid
+            rank = (lettered(picture), blocks >= SOLUTION_BLOCKS, not (nearest and clips(box, nearest)), blocks)
+            if shown is None or rank > shown[0]:
+                shown = (rank, path.read_bytes())
+        return out
+    for b in cuts_of_page:
         answers, stats = read(b)
         if best is None or stats["blocks"] > best[1]["blocks"]:
             best = (answers, stats)
@@ -32276,7 +32367,7 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
             cut = (max(0, x0 - pad), max(0, y0 - pad), min(window.width, x1 + pad), min(window.height, y1 + pad))
             # Its own lattice is read too (MATCHED_LATTICE), in the 3x crop's pixels: the crop's
             # framings() may miss its rows (a broken frame, letters joined to the rules).
-            answers, stats = read(cut, (3 * (x0 - cut[0]), 3 * (y0 - cut[1]), 3 * found[2], 3 * found[2])
+            answers, stats = read((cut[0] + crop[0], cut[1] + crop[1], cut[2] + crop[0], cut[3] + crop[1]), (3 * (x0 - cut[0]), 3 * (y0 - cut[1]), 3 * found[2], 3 * found[2])
                                   if MATCHED_LATTICE else None)
             # A matched grid's ink is read past what joined it, its letters less sure: an answer
             # stands only as a word, or words by its enumeration (1978's AQUALUNG read AGUALUNG).
@@ -32284,6 +32375,9 @@ def read_solution(img, sol, grid, above=False, lean=False, enums=None):
             if best is None or stats["blocks"] > best[1]["blocks"]:
                 best = (kept, {**stats, "matched": round(found[0], 3), "accepted": len(kept),
                                "unworded": len(answers) - len(kept)})
+    if shown is not None:
+        # Every read writes `path`: what stays is the best picture's, not the last one tried.
+        solved_write(path, shown[1])
     if best is None:
         return {}, {"refused": f"the ink under the heading is {bw}x{bh}"}
     answers, stats = best
@@ -33962,7 +34056,8 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
                 and not softy_stale(kept) and not second_vote_stale(kept) and not joint_stale(kept) and not strip_stale(kept)
-                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept))
+                and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept)
+                and not whole_cut_stale(kept))
     if path.exists():
         try:
             kept = json.loads(path.read_text())
@@ -33992,16 +34087,38 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
     answers, stats = reframed(img, sol, grid, above, lean, enums, answers, stats)
+    if not answers and crop_path.exists():
+        drop_unlettered(crop_path, before and before[1])
     text = json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                        "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                        "clashed": True, "reframed": True, "raw": True, "softy": True,
-                       "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True})
+                       "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True, "wholeCut": True})
     solved_write(path, text)
     after = (crop_path.stat().st_mtime_ns, crop_path.read_bytes()) if crop_path.exists() else None
     _SOLVED_HELD[(str(path), key)] = (text, after[1] if after is not None and after != before else None)
     while len(_SOLVED_HELD) > SOLVED_HELD_KEEP:
         _SOLVED_HELD.popitem(last=False)
     return few_unsure(answers, stats, grid)
+
+
+def drop_unlettered(path, before):
+    """A picture at `path` with no letters in its white squares (lettered) is no solution grid's: `before` (the bytes
+    there ahead of this read, or None) is put back when it holds letters, else no picture is left."""
+    import io
+    from PIL import Image
+    if lettered(Image.open(path)):
+        return
+    if before and lettered(Image.open(io.BytesIO(before))):
+        solved_write(path, before)
+    else:
+        path.unlink(missing_ok=True)
+
+
+def whole_cut_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its cut or its blocks before read_solution read the whole
+    grid a window cut off (whole_grids; no "wholeCut" mark): read again once, the kept code key the same (_SOLVED_PINS)."""
+    refused = (kept.get("stats") or {}).get("refused") or ""
+    return not kept.get("wholeCut") and (refused == BLOCKS_REFUSED or refused.startswith("the ink under the heading"))
 
 
 def few_unsure(answers, stats, grid):
@@ -34507,6 +34624,7 @@ def reframed_read(window, left, got, owned, sol, grid, lean, enums):
         return None
     path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
+    before = path.read_bytes() if path.exists() else None
     classify = paper_of(d).key in CELLS_CLASSIFIED
     # The lattice partial_lattice found is read as one more framing, in the cut's pixels (CROP_SCALE times its picture): the
     # reader's own framings() find a frame's rules and miss a lattice whose frame is broken or whose crop holds a neighbour's
@@ -34525,6 +34643,11 @@ def reframed_read(window, left, got, owned, sol, grid, lean, enums):
     if fitted:
         read = lettered_fit(read, grid, enums) if heading_pairs(sol) else None
         if read is None:
+            # a lattice that does not stand leaves no picture: it may be the puzzle's own empty grid
+            if before is None:
+                path.unlink(missing_ok=True)
+            else:
+                solved_write(path, before)
             return None
     return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3), **({"lettered": True} if fitted else {}), **({"ownCut": True} if owned else {})}
 
@@ -34936,7 +35059,11 @@ _SOLVED_PINS = {# read_lattice reads nothing on a lattice whose cells are not ne
                 "6e36558eb67047c5": "26cc0e7582bbd31f",
                 # read_stretched_or_raw: only a crop read short or refused for its blocks reads otherwise, and solved() reads such a kept
                 # one without the "raw" mark again (raw_stale).
-                "24ed82616fcdc1bd": "a3a5f0012035b095"}
+                "24ed82616fcdc1bd": "a3a5f0012035b095",
+                # read_solution reads the whole grid a window cut off first and leaves its best picture, not its last: a reading
+                # moves only where it was refused, and solved() reads such a kept one without the "wholeCut" mark again
+                # (whole_cut_stale).
+                "39824b02cb66848f": "38e723ed4569aa42"}
 
 
 def input_hash(d):
