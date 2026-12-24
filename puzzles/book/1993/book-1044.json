@@ -25,14 +25,39 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 58 crossings, 0 conflicts, 3-down left blank (its definition is mid-clue)",
+  "check": "28 entries, 58 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "3-down"
-  ]
+  "looked": {
+   "10-down": {
+    "answer": "BUSINESSEND",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "THELOOKINGGLASS",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SLIP",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TEES",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TELLER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,10 +237,46 @@
     "text": "Double blunder leading to disapproval? No, vice versa!",
     "enumeration": "6"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Double blunder leading to disapproval? No, vice versa!",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "BOOBOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blunder",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Double",
+       "at": 0,
+       "note": "to double something is to have it two times over, so a piece is written out twice"
+      },
+      {
+       "text": "No, vice versa",
+       "at": 39,
+       "note": "vice versa means the other way round, so the two sides of the opening statement trade places before it is read"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disapproval",
+       "at": 26,
+       "gives": "BOO",
+       "note": "the shout of an unhappy audience, as at a pantomime villain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether two mistakes earned a scolding, and is told it happened the other way about.",
+     "walkthrough": "The definition sits mid-clue because the setter prints the statement back to front. Swapped as 'vice versa' orders, it reads 'Double disapproval leading to blunder'.",
+     "definitionFit": "Both are words for a silly mistake, the answer being the more childish and informal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Double"
+    }
    }
   },
   {

@@ -24,14 +24,79 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 44 crossings, 0 conflicts, 5-down left blank (its definition is mid-clue)",
+  "check": "28 entries, 44 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "5-down"
-  ]
+  "looked": {
+   "1-down": {
+    "answer": "SOLVE",
+    "sure": 77,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "PERFORATE",
+    "sure": 92,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "NOFOOLING",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OVERTAKE",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LETOFF",
+    "sure": 88,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "THOU",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "COURTCARD",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "BOUNDER",
+    "sure": 95,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "NOTSOHOT",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "INTENDED",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "NUTS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "BROOD",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "HAVEWORDS",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -262,10 +327,62 @@
     "text": "The problem about gnats making horses rear",
     "enumeration": "8"
    },
-   "annotationWithheld": {
-    "why": "The clue as held is 'The problem about gnats making horses rear'. SUM and GNATS supply the letters of the crossing answer MUSTANGS, but its definition 'horses' sits mid-clue, before 'rear', and no sound reading puts a definition at either end.",
-    "clue": "The problem about gnats making horses rear",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "MUSTANGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horses",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rear",
+         "at": 38,
+         "note": "to rear is to rise up on end, so in a down answer the letters it governs climb the grid and read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "problem",
+         "at": 4,
+         "gives": "SUM",
+         "note": "a sum is an arithmetic problem set at school"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 12,
+         "note": "about can mean here and there, in no fixed place, so the letters it governs are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gnats",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Biting insects are a nuisance in the stable, startling the animals onto their hind legs.",
+     "walkthrough": "The definition sits in the middle of the clue, not at an end. 'Horses rear' looks like one event, but 'rear' belongs to the wordplay and works because this is a down answer.",
+     "definitionFit": "These are the small, half-wild ponies that roam the American plains, named here by their general kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rear"
+    }
    }
   },
   {
