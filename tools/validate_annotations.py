@@ -351,14 +351,6 @@ def _tag_of(puzzle, where):
     return f"{int(m.group(1)) + 1}-offgrid" if m else where
 
 
-#: Whether the corpus holds no note that restates the abbreviation table:
-#: then every file is held to check_no_abbreviation_notes. Until then only a
-#: run's own new notes are (check_no_new_abbreviation_notes), so the files still
-#: carrying them keep validating. tools/strip_abbreviation_notes.py --commit
-#: sets it True in its migration commit.
-ABBREVIATION_NOTES_STRIPPED = False
-
-
 def _restating(tree):
     """[leaf] of every note in a tree that only restates the table."""
     out, stack = [], [tree] if isinstance(tree, dict) else []
@@ -377,10 +369,12 @@ def _abbreviation_error(tag, node):
 
 
 def check_no_new_abbreviation_notes(puzzle, path, errors):
-    """check_no_abbreviation_notes for a run's own puzzle, on the notes the
-    committed file does not already hold (until ABBREVIATION_NOTES_STRIPPED)."""
-    if ABBREVIATION_NOTES_STRIPPED:
-        return
+    """A run adds no leaf note that only restates an abbreviation the table
+    holds (annotation.restates_abbreviation): view() derives that gloss from
+    tools/build_abbreviations.table(), so the stored note is a derivable field.
+    A note that adds anything beyond the pair stays. Notes the committed file
+    holds are not refused: the table grows (the daily blog facts), so a filed
+    note can come to restate it, and view() shows it as written."""
     committed = committed_entries(path) or {}
     for e in puzzle["entries"]:
         ann = e.get("annotation") or {}
@@ -389,14 +383,6 @@ def check_no_new_abbreviation_notes(puzzle, path, errors):
         for node in _restating(ann.get("wordplay")):
             if (node["words"], node["gives"], node["note"]) not in held:
                 errors.append(_abbreviation_error(entry_id(e), node))
-
-
-def check_no_abbreviation_notes(tag, tree, errors):
-    """A leaf stores no note that only restates an abbreviation the table
-    holds (annotation.restates_abbreviation): view() derives that gloss from
-    tools/build_abbreviations.table(), so the stored note is a derivable field.
-    A note that adds anything beyond the pair stays."""
-    errors += [_abbreviation_error(tag, node) for node in _restating(tree)]
 
 
 def _whole_answer(held, puzzle):
@@ -419,8 +405,6 @@ def tree_view(puzzle):
     for where, held, ann in puzzle_schema.annotations(puzzle):
         whole = _whole_answer(held, puzzle)  # a linked lead's wordplay builds the joined answer
         n = len(unverified_unchecked(ann.get("wordplay"), whole))  # steps computable from their leaf are not unchecked
-        if ABBREVIATION_NOTES_STRIPPED:
-            check_no_abbreviation_notes(_tag_of(puzzle, where), ann.get("wordplay"), errors)
         if n:
             warnings.append(f"{_tag_of(puzzle, where)}: {n} {UNCHECKED_STEP}(s), taken as filed "
                             f"from the old blocks; write the step as an expression the "

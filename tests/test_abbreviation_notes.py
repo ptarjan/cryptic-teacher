@@ -6,8 +6,7 @@
 # A wordplay leaf whose clue words -> letters pair is in
 # build_abbreviations.table() needs no note: annotation.view() shows
 # ABBREVIATION_GLOSS. A stored note that only restates it is refused by
-# validate_annotations, dropped by from_model (and to_model), and stripped
-# from the corpus by strip_abbreviation_notes.py.
+# validate_annotations when a run adds it, and dropped by from_model (and to_model).
 # A note that adds anything (a domain, a source) stays. All in memory, on a
 # copy of quiptic-619 (11-across: [folio]F).
 import _path  # puts tools/ on sys.path
@@ -22,7 +21,6 @@ from pathlib import Path
 import annotation as A
 import fetch_puzzle as fp
 import puzzle_paths
-import strip_abbreviation_notes as S
 import validate_annotations as V
 import wordplay as W
 
@@ -33,7 +31,6 @@ def check(name, ok, detail=""):
     print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
 
 p = fp.read_puzzle_file(puzzle_paths.find("quiptic-619"))
-S.strip_puzzle(p)  # the puzzle as migrated, whether or not the corpus is yet
 i = next(k for k, e in enumerate(p["entries"]) if e["number"] == 11 and e["direction"] == "across")
 e = p["entries"][i]
 def folio(ann):
@@ -89,27 +86,15 @@ for note in ("F is the abbreviation for folio, as printed on old books", "F is t
 check("a note on a pair the table lacks stays (sex S)",
       not A.restates_abbreviation(leaf("S is a recorded abbreviation for sex", "sex", "S")))
 
-# A run's own puzzle: until the corpus is stripped, only a note the committed
-# file does not hold is refused, so files still carrying them keep validating.
+# A run's own puzzle: only a note the committed file does not hold is refused,
+# since the table grows and a filed note can come to restate it.
 path = puzzle_paths.find("quiptic-619")
-V.ABBREVIATION_NOTES_STRIPPED = False
 run = []
 V.check_no_new_abbreviation_notes(with_note("F stands for folio"), path, run)
 check("a run's new restating note is refused", len(run) == 1 and "11-across" in run[0], run)
 run = []
 V.check_no_new_abbreviation_notes(fp.read_puzzle_file(path), path, run)
 check("notes the committed file holds are not a run's", run == [], run)
-
-# Once stripped, the validator refuses the restating note anywhere and passes the bare leaf.
-V.ABBREVIATION_NOTES_STRIPPED = True
-def errors(q):
-    _, errs, _ = V.validate_puzzle(q)
-    return [m for m in errs if "restates the abbreviation table" in m]
-check("validate refuses a note that restates the table",
-      len(errors(with_note("F is the standard abbreviation for folio"))) == 1,
-      errors(with_note("F is the standard abbreviation for folio")))
-check("validate passes the bare leaf", errors(bare) == [], errors(bare))
-check("validate passes a note that adds something", errors(kept) == [], errors(kept))
 
 # from_model drops the note rather than failing; to_model never offers it.
 m = A.to_model(with_note(None)["entries"][i]["annotation"])
@@ -121,12 +106,15 @@ check("from_model keeps a note that adds something", "note" in folio(A.from_mode
 check("to_model leaves a restating note out",
       "folio" not in A.to_model(with_note("F is the abbreviation for folio")["entries"][i]["annotation"]).get("notes", {}))
 
-# The migration: strip_puzzle drops exactly those notes and is idempotent.
+# The tree walk from_model uses drops exactly those notes and is idempotent.
+def strip(q):
+    return A.strip_abbreviation_notes(folio(q["entries"][i]["annotation"]))
 q = with_note("F is the abbreviation for folio")
-dropped = S.strip_puzzle(q)
-check("strip_puzzle drops the restating note", [d[1:3] for d in dropped] == [("folio", "F")], dropped)
-check("a second strip finds nothing", S.strip_puzzle(q) == [])
-check("strip leaves other notes", folio(kept["entries"][i]["annotation"]).get("note") and not S.strip_puzzle(kept))
+dropped = strip(q)
+check("the strip drops the restating note", [d[:2] for d in dropped] == [("folio", "F")], dropped)
+check("a second strip finds nothing", strip(q) == [])
+check("the strip leaves other notes",
+      folio(kept["entries"][i]["annotation"]).get("note") and not strip(kept))
 
 # Derived block notes: a selection, a hidden word and the article A need no model note.
 def blk(tree):

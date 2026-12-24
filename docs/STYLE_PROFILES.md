@@ -81,7 +81,7 @@ Rule ids (right column) are the proposed stable names a profile can relax. Dotte
 | Link words limited to a vocabulary (`CORE_LINKS` + corpus-measured `clue_joints.json`) and each is an equals sign | `check_link_words_are_equivalences`, `link_vocabulary`, `joints`, `POSITIONAL_JOINERS`, `LINKING_WORDS` (validate_definition) | authored only | `link.vocabulary` |
 | A link word does not order the wordplay; is outside a block; clear of other marks | `check_link_word_is_not_an_order` (warn), `check_link_word_is_not_inside_a_block` (error on a write, warning on a corpus sweep), `check_link_word_is_clear_of_other_marks` | all | `link.clear`, `link.notAnOrder` |
 | Every content word is claimed by def / indicator / link / block | `check_coverage`, `clue_words_no_block_covers`, `FILLER_WORDS` | warning | `coverage.allWordsClaimed` |
-| No two-letter-end shorthand; no abbreviation notes restating | `check_no_two_end_letters`, `check_no_abbreviation_notes`, `ABBREVIATION_GLOSS` | all | house style, not source-dependent |
+| No two-letter-end shorthand; no abbreviation notes restating | `check_no_two_end_letters`, `check_no_new_abbreviation_notes`, `ABBREVIATION_GLOSS` | all | house style, not source-dependent |
 
 ### 1.5 Enumeration
 

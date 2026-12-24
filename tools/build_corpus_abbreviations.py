@@ -31,14 +31,12 @@ year", "two seconds", "little energy": the gloss belongs to the bare word)
 or a possessive ("fellow's"; "setter's" is MY, so the 's cannot just go).
 
 Rerunning is stable: a leaf with no note whose pair the table holds counts
-as noted (its note was stripped, or never written), so a pair once in OUT
-stays when tools/strip_abbreviation_notes.py removes the notes it rests on;
-its counts may grow, never its absence of evidence.
+as noted (the note only restated the table, so none is stored), so a pair in
+OUT stays though no filed note names it; its counts may grow, never its
+absence of evidence.
 
 Reads puzzles/ only (a stats pass, not a corpus job: it writes no puzzle).
-Rerun it after a backfill to refresh the counts; the leaf notes it reads
-are kept for exactly these pairs until tools/strip_abbreviation_notes.py
-removes them, and a stripped leaf is still counted (is_abbreviation()).
+Rerun it after a backfill to refresh the counts.
 """
 import argparse
 import collections
@@ -101,7 +99,7 @@ def candidate(words, gives):
 def count(files, table_pairs=frozenset()):
     """{(letters, words): stats} over the puzzle files. A leaf counts as
     noted when its note says abbreviation, or when it has no note and the
-    table already explains it (its note was stripped or never written)."""
+    table already explains it (such a leaf stores no restating note)."""
     stats = collections.defaultdict(lambda: {"puzzles": set(), "noted": set(), "series": set(),
                                              "setters": set(), "leaves": 0, "notedLeaves": 0})
     for path in files:
