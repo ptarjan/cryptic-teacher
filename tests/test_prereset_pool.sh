@@ -138,7 +138,7 @@ pool_replan() {
 # Until no process has this argument list: a stopped planner's sleep goes when its signal lands.
 gone() {
   local n
-  for (( n = 0; n < 600; n++ )); do ps -eo args= | grep -q "[s]leep $1" || break; sleep 0.1; done
+  for (( n = 0; n < 600; n++ )); do ps -eo args= | grep "[s]leep $1" > /dev/null || break; sleep 0.1; done
   ps -eo args= | grep -c "[s]leep $1"
 }
 # The per-puzzle worker the script sources; its model calls are stubbed below.
