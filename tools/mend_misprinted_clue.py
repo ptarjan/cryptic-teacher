@@ -13,6 +13,7 @@ import re
 import clue_text as ct
 import definitions
 import ocr_clues
+import quotes
 import validate_annotations as V
 import wordplay
 
@@ -260,7 +261,7 @@ EVIDENCE_QUOTED = re.compile(r"""(?<!\w)['‘"“](.+?)['’"”](?!\w)""")
 
 
 def _words(text):
-    return [t.casefold().replace("’", "'").strip("'") for t in WORD.findall(text)]
+    return [quotes.straight(t).casefold().strip("'") for t in WORD.findall(text)]
 
 
 def _starts(run, words):
