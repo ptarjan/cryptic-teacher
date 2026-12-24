@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
+  "printed": {
+   "3-down": "SLEEK",
+   "4-down": "TESTPIECE",
+   "5-down": "NONET",
+   "11-across": "BLACKSPOT",
+   "13-across": "EATEN",
+   "14-down": "NOWAITING",
+   "15-across": "EPAULETTE",
+   "18-across": "CARTWHEEL"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "OLDMASTER",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ALLONEDGE",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CATCHUP",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "YIELD",
+    "sure": 94,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "DODGERS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "TUTTI",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "BROOD",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "PLEDGED",
+    "sure": 94,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ELEVENS",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,10 +103,35 @@
      }
     ]
    },
+   "solution": "STOPSAT",
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Driver of express",
+      "at": 0,
+      "meaning": "a fast train runs past the stations on its way, so whoever drives it makes no halts"
+     },
+     {
+      "text": "is ruthless",
+      "at": 18,
+      "meaning": "lets no scruple stand in the way of getting what is wanted"
+     }
+    ],
+    "explanation": {
+     "surface": "The man in charge of a fast train is utterly merciless.",
+     "walkthrough": "The clue looks like a description of one hard-hearted railwayman. The first half describes the job by what its holder never does: call at stations along the line.",
+     "definitionFit": "An express driver runs straight through every station, and a merciless person is held back by no scruple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Driver"
+    }
+   }
   },
   {
    "number": 1,
@@ -56,6 +144,41 @@
    "clue": {
     "text": "He-lambs made to drag them themselves along",
     "enumeration": "7"
+   },
+   "solution": "SHAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drag them themselves along",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made to",
+       "at": 9,
+       "note": "being made to become something else means these letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He-lambs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young rams are forced to haul their own weary bodies forward.",
+     "walkthrough": "'Made to drag' reads as one phrase about the poor animals; cut it after 'to'. The clue prints a stray 'them' before 'themselves', which adds nothing.",
+     "definitionFit": "It means to walk with a slow, awkward gait, hardly lifting the feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -75,6 +198,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr. Chips",
+      "at": 0,
+      "meaning": "the elderly schoolteacher in James Hilton's novel 'Goodbye, Mr. Chips'"
+     },
+     {
+      "text": "a picture",
+      "at": 20,
+      "meaning": "a painting by one of the great European artists of the past"
+     }
+    ],
+    "explanation": {
+     "surface": "The story of a beloved schoolteacher is turned into a film.",
+     "walkthrough": "The novel really was filmed, in 1939 and again in 1969, so 'picture' looks like cinema. Here the picture hangs in a gallery.",
+     "definitionFit": "Mr. Chips is an aged schoolteacher, and a painting by Rembrandt or Titian goes by the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "picture"
+    }
    }
   },
   {
@@ -86,10 +234,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Glossy as the Wales emblem",
+    "text": "Glossy as the S. Wales emblem",
     "enumeration": "5"
    },
-   "solution": "SLEEK"
+   "solution": "SLEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glossy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "S.",
+       "at": 14,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      },
+      {
+       "words": "Wales emblem",
+       "at": 17,
+       "gives": "LEEK",
+       "note": "the leek is a national emblem of Wales, worn on St David's Day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shines like the badge of the southern Welsh.",
+     "walkthrough": "The setter treats South Wales as if it had a badge of its own: only the point of the compass is added to the national vegetable.",
+     "definitionFit": "Smooth, shiny hair or fur is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "emblem"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +291,49 @@
      }
     ]
    },
-   "solution": "TESTPIECE"
+   "solution": "TESTPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "played by competitors",
+      "at": 15,
+      "note": "this describes what is done with the thing in a contest, leaving the thing to be named"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 4,
+       "note": "a bit 'of' something can be rephrased with the something first, so the later words lead"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket",
+       "at": 7,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match, played over several days"
+      },
+      {
+       "words": "Bit",
+       "at": 0,
+       "gives": "PIECE",
+       "note": "a bit is a piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rival sides get through a small part of a cricket match.",
+     "walkthrough": "'Played' seems to belong to sport, but the competitors are musicians, such as British brass bands, who must all perform the same work.",
+     "definitionFit": "It is the set musical work that every entrant performs in a contest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "played"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +345,8 @@
    "length": 7,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "NOTHING"
   },
   {
    "number": 5,
@@ -135,7 +360,41 @@
     "text": "Music without a catch",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "without",
+       "at": 6,
+       "gives": "NO",
+       "note": "to be without something is to have no such thing"
+      },
+      {
+       "words": "a catch",
+       "at": 14,
+       "gives": "NET",
+       "note": "a net is a thing that catches, as in fishing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune comes with no hidden snag.",
+     "walkthrough": "A catch is also an old kind of round for singers, so 'without a catch' sounds musical itself. It is only the wordplay.",
+     "definitionFit": "It is a composition for nine instruments or voices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,6 +407,41 @@
    "clue": {
     "text": "Subject friend dealt with in a newsworthy manner",
     "enumeration": "9"
+   },
+   "solution": "TOPICALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dealt with in a newsworthy manner",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Subject",
+       "at": 0,
+       "gives": "TOPIC",
+       "note": "a subject for discussion is a topic"
+      },
+      {
+       "words": "friend",
+       "at": 8,
+       "gives": "ALLY",
+       "note": "a friend or supporter is an ally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion under discussion is handled in a way fit for the papers.",
+     "walkthrough": "'Subject friend' runs together as if one word described the other; they are two separate nouns.",
+     "definitionFit": "Handling something this way relates it to current events, the matters of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
    }
   },
   {
@@ -161,6 +455,58 @@
    "clue": {
     "text": "Force member into an unusual lie",
     "enumeration": "5"
+   },
+   "solution": "IMPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 13,
+       "note": "into means one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "an unusual",
+         "at": 18,
+         "note": "something unusual is out of its normal order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "member",
+       "at": 6,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is pressured to tell a strange untruth.",
+     "walkthrough": "'Force' looks like the start of an order, with 'member' as its victim; it stands alone as the definition.",
+     "definitionFit": "To drive or urge someone to act is to force them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -174,6 +520,48 @@
    "clue": {
     "text": "Time to dress? Rubbish!",
     "enumeration": "7"
+   },
+   "solution": "GARBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "one thing put to another is set against it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dress",
+       "at": 8,
+       "gives": "GARB",
+       "note": "garb is clothing or dress"
+      },
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Told that they should be putting clothes on, someone scoffs.",
+     "walkthrough": "'Time to dress?' sounds like a question at the bedroom door, but 'dress' is a noun here.",
+     "definitionFit": "Both are words for household waste, and for nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
    }
   },
   {
@@ -187,6 +575,54 @@
    "clue": {
     "text": "Confused by divine putting beer all round",
     "enumeration": "5"
+   },
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 19,
+       "note": "putting one thing round another sets up a container"
+      },
+      {
+       "text": "all round",
+       "at": 32,
+       "note": "being all round something means enclosing it on both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 27,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "divine",
+       "at": 12,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, the degree of a learned clergyman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is baffled by a clergyman handing out beer to everybody.",
+     "walkthrough": "'Divine' is a noun here, meaning a clergyman, and 'all round' describes position, not a round of drinks for the company.",
+     "definitionFit": "As an adjective it means muddled, as in the old word for a muddle-headed person, 'addle-pate'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "divine"
+    }
    }
   },
   {
@@ -200,6 +636,44 @@
    "clue": {
     "text": "Bird for Cockney to smooth down",
     "enumeration": "9"
+   },
+   "solution": "SANDPIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SANDPIPER",
+     "indicators": [
+      {
+       "text": "for Cockney",
+       "at": 5,
+       "note": "a Cockney, a working-class Londoner, is known for saying 'ay' as 'eye', so a word is taken in that accent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to smooth down",
+       "at": 17,
+       "gives": "SANDPAPER",
+       "note": "to sandpaper wood is to rub it smooth with abrasive paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner is given a bird whose feathers need stroking flat.",
+     "walkthrough": "The London accent changes one vowel: 'paper' comes out as 'piper'.",
+     "definitionFit": "It is a small wading bird of the shore with a long bill and a piping call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smooth"
+    }
    }
   },
   {
@@ -220,7 +694,31 @@
      }
     ]
    },
-   "solution": "BLACKSPOT"
+   "solution": "BLACKSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of soot falling",
+      "at": 0,
+      "meaning": "a smut from a chimney leaves a small dark mark where it lands"
+     },
+     {
+      "text": "accident area",
+      "at": 23,
+      "meaning": "a stretch of road where crashes keep happening, in British usage"
+     }
+    ],
+    "explanation": {
+     "surface": "A speck of soot drifts down onto the scene of a crash.",
+     "walkthrough": "The first half is taken literally, as a dark speck. The second is the British term for a dangerous stretch of road.",
+     "definitionFit": "A smut of soot is a small dark mark, and drivers use the same words for a place notorious for crashes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "falling"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,6 +731,40 @@
    "clue": {
     "text": "She writes new version of Alice",
     "enumeration": "5"
+   },
+   "solution": "CELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "writes new version of",
+       "at": 4,
+       "note": "writing a new version of something means setting its letters down in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alice",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman author rewrites the story of the girl in Wonderland.",
+     "walkthrough": "'Alice' looks like Lewis Carroll's book, but only its five letters matter. The definition is the bare 'She', asking for a woman's name.",
+     "definitionFit": "It is a woman's first name, so 'she' can stand for anyone who bears it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "version"
+    }
    }
   },
   {
@@ -247,7 +779,43 @@
     "text": "Wasted by public school we hear",
     "enumeration": "5"
    },
-   "solution": "EATEN"
+   "solution": "EATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wasted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EATEN",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 24,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public school",
+       "at": 10,
+       "gives": "ETON",
+       "note": "Eton is a famous English public school, which in Britain means a private, fee-paying one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a public school has squandered something.",
+     "walkthrough": "'Wasted' suggests time or money squandered at school, but here it means worn away, as by rust or disease.",
+     "definitionFit": "Something corroded or consumed by disease has been wasted away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wasted"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +835,31 @@
      }
     ]
    },
-   "solution": "NOWAITING"
+   "solution": "NOWAITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep moving sign",
+      "at": 0,
+      "meaning": "a British road notice telling drivers that they may not stop their cars there"
+     },
+     {
+      "text": "explaining cafeteria self-service",
+      "at": 17,
+      "meaning": "customers fetch their own food because nobody is employed to bring it to the table"
+     }
+    ],
+    "explanation": {
+     "surface": "A notice urges the queue along and tells diners how to get their food.",
+     "walkthrough": "The pun is on what a waiter does: at a self-service counter nobody serves at table. The other half is a British parking notice.",
+     "definitionFit": "Drivers see these words where they may not park, and they are also true of a restaurant with nobody serving at table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "explaining"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +873,50 @@
     "text": "Point to girl resting on officer's shoulder",
     "enumeration": "9"
    },
-   "solution": "EPAULETTE"
+   "solution": "EPAULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resting on officer's shoulder",
+      "at": 14,
+      "note": "this describes where the thing sits, leaving the thing itself to be named"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 6,
+       "note": "one thing put to another is set beside it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      },
+      {
+       "words": "girl",
+       "at": 9,
+       "gives": "PAULETTE",
+       "note": "Paulette is a girl's name, as in the film star Paulette Goddard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asked to indicate a girl leaning against a military man.",
+     "walkthrough": "'Point' looks like an instruction to use a finger, but it is a noun, a direction on the compass.",
+     "definitionFit": "It is the ornamental piece, often fringed, worn on the shoulder of a military uniform."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,6 +939,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLONEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The whole border population",
+      "at": 0,
+      "meaning": "everybody who lives along the very margin of a country"
+     },
+     {
+      "text": "very nervous",
+      "at": 31,
+      "meaning": "tense and jumpy"
+     }
+    ],
+    "explanation": {
+     "surface": "Everyone who lives along the frontier is frightened.",
+     "walkthrough": "The first half is a literal reading: people who live at the border are at the rim of the country, every one of them.",
+     "definitionFit": "Everyone at a border lives at the rim of the country, and the same words are an idiom for being tense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "border"
+    }
    }
   },
   {
@@ -323,6 +983,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWENTYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The majority of men",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "score",
+       "at": 20,
+       "gives": "TWENTY",
+       "note": "a score is an old word for a group of 20"
+      },
+      {
+       "words": "a single",
+       "at": 26,
+       "gives": "ONE",
+       "note": "a single thing is one thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the batsmen manage only one run apiece.",
+     "walkthrough": "'Majority' looks like 'most', but it is the legal term for coming of age. 'Score' and 'single' suggest cricket, where a single is one run.",
+     "definitionFit": "In Britain, until 1970, a person came of age, or reached their majority, on this birthday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "majority"
+    }
    }
   },
   {
@@ -337,7 +1033,31 @@
     "text": "Hat with a quick turnover",
     "enumeration": "9"
    },
-   "solution": "CARTWHEEL"
+   "solution": "CARTWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat",
+      "at": 0,
+      "meaning": "a style of lady's headgear with a very wide, flat, circular brim"
+     },
+     {
+      "text": "a quick turnover",
+      "at": 9,
+      "meaning": "a sideways somersault, with the arms and legs spread like spokes"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of headgear sells very fast in the shops.",
+     "walkthrough": "'Turnover' sounds like trade in a milliner's shop, but it is a gymnast's movement.",
+     "definitionFit": "One is a wide-brimmed ladies' style, and the other is the sideways somersault turned by gymnasts and children."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,6 +1070,31 @@
    "clue": {
     "text": "Sauce required to come from behind",
     "enumeration": "7"
+   },
+   "solution": "CATCHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sauce",
+      "at": 0,
+      "meaning": "an old spelling of the name of the tomato relish"
+     },
+     {
+      "text": "required to come from behind",
+      "at": 6,
+      "meaning": "what a trailing runner has to do to draw level"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody needs a lot of cheek to win after trailing.",
+     "walkthrough": "'Sauce' hints at British slang for cheek or impudence, but it is the kind in a bottle, in a spelling less common today.",
+     "definitionFit": "One is the tomato relish in an older spelling, and the other is what a runner who has fallen back must do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sauce"
+    }
    }
   },
   {
@@ -363,6 +1108,30 @@
    "clue": {
     "text": "Agree by return",
     "enumeration": "5"
+   },
+   "solution": "YIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree",
+      "at": 0,
+      "meaning": "to give way or consent to what someone asks"
+     },
+     {
+      "text": "return",
+      "at": 9,
+      "meaning": "the profit that an investment brings in"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sends back a reply to say that they consent.",
+     "walkthrough": "In a financial newspaper 'return' is worth reading as money: what an investment pays.",
+     "definitionFit": "To consent is to give way, and the income from an investment is what it pays its owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -376,6 +1145,30 @@
    "clue": {
     "text": "Those like Jack Dawkins who don't pull their weight",
     "enumeration": "7"
+   },
+   "solution": "DODGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those like Jack Dawkins",
+      "at": 0,
+      "meaning": "Jack Dawkins is the young pickpocket in Dickens's 'Oliver Twist', better known by his nickname, the Artful one"
+     },
+     {
+      "text": "who don't pull their weight",
+      "at": 24,
+      "meaning": "people who evade their share of the work"
+     }
+    ],
+    "explanation": {
+     "surface": "People such as a certain Jack leave the hard work to others.",
+     "walkthrough": "The whole clue reads as one description of idlers. The solver has to know the real name of the Artful one, the pickpocket in 'Oliver Twist'.",
+     "definitionFit": "Dickens's Artful pickpocket has it as his nickname, and shirkers are people who evade work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pull"
+    }
    }
   },
   {
@@ -389,6 +1182,35 @@
    "clue": {
     "text": "Musicians are all-in",
     "enumeration": "5"
+   },
+   "solution": "TUTTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musicians are all-in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musicians are all-in",
+       "at": 0,
+       "note": "all-in suggests exhausted, but it also says that every player joins in at once, which a score marks with an Italian word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The members of an orchestra are completely exhausted.",
+     "walkthrough": "'All-in' is a British expression for worn out. Read it literally instead, as a direction in a musical score telling the whole orchestra to play.",
+     "definitionFit": "In a score this Italian word for 'all' marks a passage for the full orchestra together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-in"
+    }
    }
   },
   {
@@ -402,6 +1224,40 @@
    "clue": {
     "text": "Brief extract from a Peter Sellers film",
     "enumeration": "5"
+   },
+   "solution": "TERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "extract from a",
+       "at": 6,
+       "note": "an extract is a passage taken out of something longer, so the letters are lifted from inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peter Sellers film",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short clip is shown of a comic actor on screen.",
+     "walkthrough": "'Brief extract' looks like one phrase for a film clip; cut it after 'Brief'. Peter Sellers was the British comic actor of the Pink Panther films.",
+     "definitionFit": "Speech that wastes no words is brief, sometimes to the point of rudeness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -415,6 +1271,44 @@
    "clue": {
     "text": "Get dubbed soundly as ignorant",
     "enumeration": "9"
+   },
+   "solution": "BENIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ignorant",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BENIGHTED",
+     "indicators": [
+      {
+       "text": "soundly",
+       "at": 11,
+       "note": "soundly is taken as 'by its sound', so a word is written as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get dubbed",
+       "at": 0,
+       "gives": "BEKNIGHTED",
+       "note": "to be knighted is to be dubbed with a sword by the monarch and become a Sir"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is thoroughly labelled a know-nothing.",
+     "walkthrough": "'Dubbed' looks like 'called', and 'soundly' like 'thoroughly'. The dubbing is the one done with a sword at a palace.",
+     "definitionFit": "It means living in intellectual or moral darkness, unenlightened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dubbed"
+    }
    }
   },
   {
@@ -428,6 +1322,30 @@
    "clue": {
     "text": "Think a lot about children",
     "enumeration": "5"
+   },
+   "solution": "BROOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Think a lot about",
+      "at": 0,
+      "meaning": "to dwell on something moodily"
+     },
+     {
+      "text": "children",
+      "at": 18,
+      "meaning": "the young of one family, like chicks hatched together"
+     }
+    ],
+    "explanation": {
+     "surface": "Parents are very fond of their sons and daughters.",
+     "walkthrough": "'Think a lot about children' reads as one affectionate phrase. Cut it before 'children', and the thinking turns gloomy.",
+     "definitionFit": "To dwell on a worry is to think about it a great deal, and a family's offspring are called this like a hen's chicks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Think"
+    }
    }
   },
   {
@@ -441,6 +1359,50 @@
    "clue": {
     "text": "Mistake for the boss to get right away",
     "enumeration": "5"
+   },
+   "solution": "GAFFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 21,
+       "note": "to get something away means to have it removed"
+      },
+      {
+       "text": "away",
+       "at": 34,
+       "note": "away means that something has gone, so a piece is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the boss",
+       "at": 12,
+       "gives": "GAFFER",
+       "note": "a gaffer is a boss or foreman in informal British use"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in charge would be wrong to leave at once.",
+     "walkthrough": "'Right away' looks like 'immediately'; split it, and only the second word is an instruction.",
+     "definitionFit": "It is a blunder, especially an embarrassing social one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -454,6 +1416,54 @@
    "clue": {
     "text": "Audacity comes difficult to one poet",
     "enumeration": "9"
+   },
+   "solution": "HARDIHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Audacity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 25,
+       "note": "one thing put to another is set next to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "difficult",
+       "at": 15,
+       "gives": "HARD",
+       "note": "difficult means hard, as in a hard question"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "poet",
+       "at": 32,
+       "gives": "HOOD",
+       "note": "Thomas Hood was a nineteenth-century English poet, author of 'The Song of the Shirt'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One particular writer of verse finds it a struggle to be bold.",
+     "walkthrough": "'One poet' reads as a single person, but the two words do separate jobs, and the poet is Thomas Hood, a Victorian favourite with setters.",
+     "definitionFit": "It is a literary word for boldness or daring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -467,6 +1477,42 @@
    "clue": {
     "text": "Noisy capital of Somerset",
     "enumeration": "5"
+   },
+   "solution": "FROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Somerset",
+      "at": 14,
+      "note": "this says where the place is, a county in south-west England, and leaves the town to be named"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Noisy",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, meaning loud"
+      },
+      {
+       "words": "capital",
+       "at": 6,
+       "gives": "ROME",
+       "note": "Rome is the capital of Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief town of an English county is full of din.",
+     "walkthrough": "'Capital of Somerset' looks like one phrase, and would be the county town, Taunton. Cut it after 'capital', and the capital is a national one.",
+     "definitionFit": "It is a market town in Somerset, a county in south-west England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -480,6 +1526,31 @@
    "clue": {
     "text": "Popped in as promised",
     "enumeration": "7"
+   },
+   "solution": "PLEDGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Popped in",
+      "at": 0,
+      "meaning": "to pop something is old British slang for leaving it at the pawnbroker's as security for a loan"
+     },
+     {
+      "text": "promised",
+      "at": 13,
+      "meaning": "gave a solemn undertaking"
+     }
+    ],
+    "explanation": {
+     "surface": "A visitor made a brief call, just as they had said they would.",
+     "walkthrough": "'Popped in' suggests a quick visit, but popping is old British slang for pawning, as in 'Pop Goes the Weasel'.",
+     "definitionFit": "Goods left with a pawnbroker are given as security, and a person who makes a vow has given their word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Popped"
+    }
    }
   },
   {
@@ -493,6 +1564,30 @@
    "clue": {
     "text": "Teams get a break",
     "enumeration": "7"
+   },
+   "solution": "ELEVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teams",
+      "at": 0,
+      "meaning": "sides at cricket or football, named from the number of players in each"
+     },
+     {
+      "text": "a break",
+      "at": 10,
+      "meaning": "a mid-morning pause for tea or coffee, more often heard with an extra 'es', named from the hour"
+     }
+    ],
+    "explanation": {
+     "surface": "The sides in a match are allowed a rest.",
+     "walkthrough": "Both senses come from a number: the players in a football or cricket side, and the hour of a British mid-morning snack.",
+     "definitionFit": "Cricket and football sides are named from their number of players, and the mid-morning snack is named from the clock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   }
  ]
