@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1296,11 +1297,41 @@
     "enumeration": "5"
    },
    "solution": "TIMON",
-   "annotationWithheld": {
-    "why": "Canned doctor from Shakespeare: the parse is MO (doctor) in TIN, but 'Canned' is the only word for both TIN and the container, so it does two jobs",
-    "clue": "Canned doctor from Shakespeare",
-    "answer": "TIMON",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Shakespeare",
+      "at": 14,
+      "note": "the phrase stands for a character from one of the plays"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Canned",
+       "at": 0,
+       "gives": "TIN",
+       "note": "canned means in a TIN"
+      },
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunken physician staggers out of one of the Bard's plays.",
+     "walkthrough": "'Canned' can be slang for drunk; here it is meant literally, as food is. The character is a misanthrope of Athens.",
+     "definitionFit": "He is the title character of a tragedy set in Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Canned"
+    }
    }
   },
   {
