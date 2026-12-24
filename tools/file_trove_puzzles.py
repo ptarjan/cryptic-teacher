@@ -38,6 +38,10 @@ Only the clues are mandatory:
     any correction its users made.) A puzzle files only when every light
     has a clue, every clue's vote is won and ocr_clues.suspect() finds no
     word OCR made up ("trom", "know7", "bacK"); else it waits.
+  - A note to solvers printed under the title and byline, over ACROSS, is the
+    puzzle's `preamble` (head_note()); head words that are neither that note
+    nor known furniture, a garbled note among them, are the verdict's
+    `headUnplaced`, printed and counted. A held preamble stays on a reread.
   - The answers are read off the paper's printed solution grid by
     tools/trove_solution_ocr.py, a light only when every letter is read
     surely and no crossing disagrees; the rest stay None for the nightly
@@ -89,6 +93,7 @@ import sys
 import time
 from pathlib import Path
 import canberra_london_numbers
+import clue_preamble
 import dir_cache
 import downloads
 import edition_commit
@@ -235,6 +240,80 @@ def header(ocr):
             break
         head.append(line)
     return day, " ".join(head)
+
+
+#: A head line, its edge junk cut (furniture()), that is the crossword's title and number, as the OCR spells them
+#: ("English crvotic 1020", "Enalish cryptic 1180", "Cryptic 58OC").
+TITLE = (r"(?:(?:the|prize|puzzles) )?(?:two-in-one |(?:(?:times|sunday|[at]?[en][a-z]{3,8}|a[a-z'.]{3,10}) )*)"
+         r"(?:cr[a-z*^]{3,5}c(?: [i1])?(?: (?:crossword|clues))?|[a-z]{5,7}lr|crossword)"
+         r"(?: puzzle)?(?:\W*(?:no\.?)?\s*\d[\dOIS,.]*\s*\(?[cb]?\)?(?: [1i])?)?")
+#: ... or its setter's byline, a compiler's telephone number with it.
+BYLINE = (r"(?:(?:compiled )?b[yv](?: \W?\s*[a-z][\w.']*){1,3}|(?-i:B[Yyv][A-Z]{4,}))"
+          r"(?:\W+(?:(?:tele)?phone )?\d[\d ]+)?")
+CREDIT = re.compile(rf"(?:{TITLE}(?:\W+{BYLINE})?|{BYLINE})(?: [a-z])?", re.IGNORECASE)
+#: A head line that is the page's furniture: a section head, or a pointer to a solution.
+FURNITURE = re.compile(r"features|today'?s crosswords?|saturday magazine|sunday|(?:a )?daily guide to life in the national "
+                       r"capital|\S{0,3}i+fe ?styl\S{0,3}|(?:the )?times|(?:yesterday'?s )?solution(?: tomorrow| monday| next week)?|"
+                       r".{0,30}\b(?:arts|style)\b.{0,30}",
+                       re.IGNORECASE)
+#: A sentence of a prize notice or entry form (clue_preamble.ADVERT holds the adverts').
+ENTRY = re.compile(r"\b(?:send|entries close|entry form|envelope|prizes?|winners?|G\.?P\.?O\.? Box|P\.?O\.? Box|"
+                   r"closing date)\b", re.IGNORECASE)
+#: The words a note to solvers is told by.
+ABOUT = re.compile(r"\b(?:clues?|solutions?|answers?|lights?|unclued|theme|anagrams?|definitions?|undefined|diagram|"
+                   r"solvers?)\b", re.IGNORECASE)
+
+
+def furniture(line):
+    """(whether head `line` is a title or byline, whether it is nothing a note
+    holds: furniture, or no word at all)."""
+    s = re.sub(r"^(?:[^A-Za-z0-9\"(]+|[I19S]\b\s*|1(?=[A-Z]))+|[^A-Za-z0-9).\"']+$", "", line.strip())
+    s = " ".join(s.split()).rstrip(" .'\"")
+    credit = bool(CREDIT.fullmatch(s))
+    return credit, credit or bool(FURNITURE.fullmatch(s)) or not re.search(r"[A-Za-z]{3}", s)
+
+
+def head_note(ocr):
+    """(the note to solvers printed over ACROSS or None, the head's words that
+    are neither it nor known furniture, or ""). The note is what stands under
+    the last title or byline line; one the OCR visibly garbled is not filed,
+    its words are the second."""
+    head = []
+    for line in heads(ocr.splitlines())[1:]:
+        m = HEADING_RE.match(line)
+        if m and clue_text.direction(m.group(2)) == "across":
+            break
+        if head and re.search(r"\bcompiled by$", head[-1], re.IGNORECASE):
+            head[-1] += " " + line.strip()
+        else:
+            head.append(line.strip())
+    marks = [furniture(line) for line in head]
+    last = max((i for i, (credit, _) in enumerate(marks) if credit), default=None)
+    cut = len(head) if last is None else last + 1
+    left = [line for line, (_, skip) in zip(head[:cut], marks) if not skip]
+    under = head[cut:]
+    skips = [skip for _, skip in marks[cut:]]
+    while under and skips[0]:
+        del under[0], skips[0]
+    while under and skips[-1]:
+        del under[-1], skips[-1]
+    text = re.sub(r"(?: [!*]|\s*[\u25a0\u2022])+$", "", rejoin(under))
+    said = " ".join(s for s in re.split(r"(?<=[a-z0-9)\"'][.!?])\s+", text)
+                    if not (ENTRY.search(s) or clue_preamble.ADVERT.search(s)))
+    note = None
+    if said and ABOUT.search(said) and re.search(r"[.!?][\"'\u201d\u2019)]*$", said) and not garbled(said):
+        note = said
+    elif said:
+        left.append(said)
+    return note, " ".join(left)
+
+
+def garbled(text):
+    """Whether a note's text shows the OCR's hand: a mark no sentence prints, a
+    spelling ocr_clues.suspect() refuses, or a word no lexicon holds."""
+    if re.search(r"[\^\u25a0\u2022|~{}<>_]|\barc\b|\.;|;,", text) or ocr_clues.suspect(text):
+        return True
+    return any(w.islower() and not ocr_clues.known(w) for w in re.findall(r"[A-Za-z]+", text))
 
 
 #: What kind() skips an article as: decided from ocr.txt alone.
@@ -1718,6 +1797,7 @@ def build(aid, meta, ocr, grid, how, laid, day):
         "setter": setter,
         "date": day.isoformat(),
         "dimensions": {"cols": len(grid[0]), "rows": len(grid)},
+        **({"preamble": note} if (note := head_note(ocr)[0]) else {}),
         "source": {"url": ARTICLE.format(aid),
                    "gridOrigin": "published" if how == "image" else "reconstructed",
                    **reprint_of(aid)},
@@ -2097,6 +2177,8 @@ def consider(d, taken):
     parsed, moved = renumber(parsed)
     numbered = parsed  # keeps the clues split_shared took out (shared_clues)
     verdict = {"clues": sum(len(v) for v in parsed.values())}
+    if unplaced := head_note(ocr)[1]:
+        verdict["headUnplaced"] = unplaced[:300]
     if repairs:
         verdict["clueRepairs"] = repairs
     if moved:
@@ -2228,6 +2310,8 @@ def _run(cache, write, ledger, out, puzzles, deadline, workers, reread, articles
         if row.get("id"):
             g = f"grid {row['grid']}"
             tally[g] = tally.get(g, 0) + 1
+        if row.get("headUnplaced"):
+            tally["head words not placed"] = tally.get("head words not placed", 0) + 1
         if row.get("imageDisagrees"):
             tally["image read but disagrees"] = tally.get("image read but disagrees", 0) + 1
     if write and _dump(known) != before:  # nothing changed: the ledger is not rewritten
@@ -2277,6 +2361,9 @@ def settle(d, got, taken, files, write, puzzles, seen_by):
           + ("wrote " + row["id"] if row.get("wrote") else
              str(row.get("id") or row.get("skip") or row.get("pending") or row.get("refused") or "read"))[:80],
           file=sys.stderr, flush=True)
+    if row.get("headUnplaced"):
+        print(f"{time.strftime('%H:%M:%S')} read {aid}: head words not placed: {row['headUnplaced']}",
+              file=sys.stderr, flush=True)
     return row, puzzle
 
 
@@ -2423,6 +2510,17 @@ def read_unit(aid, cache=CACHE, puzzles=None, reread=None, force=False, ledger=N
         return "read"
 
 
+def keep_preamble(puzzle, voted, path):
+    """Carry the preamble the file at `path` holds (printed, or filed by hand),
+    and its reading, onto `puzzle`, which is about to replace it; a file with
+    none takes this read's (`voted`)."""
+    old = json.loads(path.read_text())
+    if old.get("preamble"):
+        puzzle.update({k: old[k] for k in ("preamble", "preambleGrants") if k in old})
+    elif voted.get("preamble"):
+        puzzle["preamble"] = voted["preamble"]
+
+
 def held_read(voted, puzzle, path, verdict, write):
     """A read of the article whose file is at `path`, as the archive.org
     filer treats a held edition: a clue the file shares with another light,
@@ -2439,7 +2537,10 @@ def held_read(voted, puzzle, path, verdict, write):
         verdict["mended"] = mended[1]
         puzzle = mended[0]
     elif puzzle is None or not fa.improves(puzzle, path, TOOL):
-        return None
+        puzzle = fa.preamble_filled(voted, path, TOOL)
+        if puzzle is None:
+            return None
+    keep_preamble(puzzle, voted, path)
     return puzzle if write and scan_queue.file_puzzle(write_puzzle_file, TOOL, path, puzzle, verdict) else None
 
 

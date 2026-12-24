@@ -686,6 +686,54 @@ got = F.vlm_reading(D(), Path('$tmp/zones'))
 print(got, calls)")
 check "vlm_reading: every zone asked in one read_all pass" \
   "{'vlm': 'zone of 5\nzone of 6\nzone of 7'} [[5, 6, 7]]" "$got"
+
+# The note printed over ACROSS is the preamble; heads as Trove's OCR gives them.
+got=$(cd "$REPO/tools" && python3 - "$tmp" <<'PY'
+import json, sys
+from pathlib import Path
+import file_trove_puzzles as F
+
+def read(*head):
+    return F.head_note("\n".join(("Canberra Times, page 16",) + head + ("ACROSS", "1 Clue (3)", "DOWN", "1 Clue (3)")))
+
+# An ordinary head: title and byline, no note.
+print(read("English cryptic 1102", "By ENIGMATIST"))
+print(read("Features", "CRYPTIC CROSSWORD"))
+# canberra-900205
+print(read("English cryptic 1102", "By ENIGMATIST", "The Across answers share a common",
+           "theme and are otherwise undefined."))
+# canberra-871009: the OCR's marks keep it unfiled, and it is said.
+rules = ("Each clue is in two parts which do not overlap. One part alludes directly, or obliquely to the answer; "
+         "the other contains^ mixture of its letters. Either part may come first.; Example: Comic hat manufacturer's "
+         "game? \u25a0 (5);,.. The solution is MATCH, alluded toby \"game\" and anagram med, by the list letter of "
+         "\"comic , the three letters of \"hat\" and.the first letter of \"manufacturer's. Note \u2014 punctuation "
+         "should be ignorfcd.")
+note, left = read("CRYPTIC 273C \u2014", "HIDDEN ANAGRAMS", rules)
+print(note, left.startswith("HIDDEN ANAGRAMS Each clue is in two parts"))
+# canberra-890217: "arc" for "are".
+note, left = read("English cryptic 763", "By HENDRA",
+                  "CLUES arc not cryptic in the usual sense, each is really a longer statement from which the printer "
+                  "has removed a part and has closed the gap.")
+print(note, left.startswith("CLUES arc not cryptic"))
+# A prize notice is no part of a note.
+print(read("CRYPTIC CROSSWORD", "Each Across answer is undefined.", "Send entries to P.O. Box 7."))
+# A reread keeps the file's note, and gives one to a file with none.
+held = Path(sys.argv[1]) / "held.json"
+for old in ({"preamble": "Held.", "preambleGrants": []}, {}):
+    held.write_text(json.dumps(old))
+    puzzle = {}
+    F.keep_preamble(puzzle, {"preamble": "Read."}, held)
+    print(puzzle)
+PY
+)
+check "head notes: filed, left out, or said" "(None, '')
+(None, '')
+('The Across answers share a common theme and are otherwise undefined.', '')
+None True
+None True
+('Each Across answer is undefined.', '')
+{'preamble': 'Held.', 'preambleGrants': []}
+{'preamble': 'Read.'}" "$got"
 fi  # part
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
