@@ -8,8 +8,9 @@
 #     tools/push_checked.sh --wait          # then block on tools/ci_wait.sh (or CI_WAIT=1)
 #
 # -m commits only the staged changes (nothing is staged for you). With nothing staged
-# and nothing unpushed it says so and fails. The push is `git push origin HEAD:master`;
-# nothing is checked first. On a non-fast-forward reject it fetches, runs
+# and nothing unpushed it says so and fails. The push is `git push origin HEAD:master`.
+# First tools/push_checks.py reads the files the unpushed commits change (a few seconds,
+# once, not again per rebase); what it refuses is not pushed. On a non-fast-forward reject it fetches, runs
 # `git rebase FETCH_HEAD` and retries, up to PUSH_TRIES (default 3) pushes, pausing
 # 1..PUSH_BACKOFF_MAX seconds (default 5) before each retry so jobs that lost the
 # same race do not collide again; a rebase conflict is aborted cleanly and reported.
@@ -64,6 +65,7 @@ if [ -z "$(git rev-list origin/master..HEAD)" ]; then
   echo "nothing to push" >&2
 else
   git log --format='%h %s' origin/master..HEAD >&2
+  python3 "$here/push_checks.py" origin/master >&2 || fail 4 "push_checks refused the commits (see above)"
 fi
 
 tries="${PUSH_TRIES:-3}"
