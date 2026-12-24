@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""File the held unfiled copies (CROPS/unfiled/<id>.json) the current code already judges whole, with no reread.
+
+A held page is judged once, by the code of its read; the steps that lay and mend clues from cached lines have moved on since,
+and nothing judged the stored copy again. Here each copy goes through the read's own steps: _cut_judged (cached lines only),
+then decide() with the reader's own writer (edition_commit.writer: guard_held, scan_queue.file_puzzle, write_puzzle_file and
+every write gate). A copy whose clue window over the grid was cut at its right edge, or whose page cannot be judged for that,
+is not filed (right_edge). Nothing is read, asked or fetched. Only a puzzle no file of this tree and of origin/master holds is filed,
+so no filed copy is ever written over; a puzzle a gate would file only with a light blanked is not filed.
+
+List only unless --file: the writes are write_puzzle_file's dry run, which runs the same gates and writes nothing.
+
+    python3 tools/file_held_copies.py --out held.jsonl --minutes 20      # list; run again to go on
+    python3 tools/file_held_copies.py --out held.jsonl --file            # file what the list says is whole
+
+--typed DIR files the copies with clues a reader typed off the page by eye (tools/eye_clues.py cuts the pictures; one
+<id>.txt per page, "A 1 the clue (5)", {?} for a letter that cannot be read) in place of the machine's. The typed text is
+never mended from cached lines and the right-edge refusal does not apply; in its place: the typed numbers are the grid's
+lights, each count fits its light, no {?} is left, the list is no Quick's, and what decide() would write holds the typed
+words. Each clue filed with other words than the machine's gets a "Scan reads: " source_clue_wrong row, so no reread
+undoes it, and is printed for a second reader (also <out>.differ/<id>.txt); --second DIR lays that reader's lines over the
+typed ones.
+
+    python3 tools/file_held_copies.py --typed typed/c0 --out c0.jsonl                       # judge, print the differing clues
+    python3 tools/file_held_copies.py --typed typed/c0 --second second/c0 --out c0.jsonl --file
+"""
+import argparse
+import collections
+import copy
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+#: What a read derives from its text and its write: judged again here, never carried from the ledger's verdict.
+DERIVED = ("cutClues", "cutKey", "relaid", "edgeExtended", "headsRestored", "suspectRelaid", "blankRelaid", "unbroken", "blank",
+           "unfiled", "wrote", "newWhole", "skip", "refusedWrite", "writeFailed", "blankedAtWrite", "printedDropped",
+           "joinedUnfiled", "unionReads", "runOnCut", "agreedSpelled", "linkedByCount", "mended", "answered", "heldWhole",
+           "heldClues", "cutReply", "cutMended", "gridMended", "wrongGrid")
+
+
+def verdicts(fa):
+    """{puzzle id: (edition, its last ledger verdict, readAt, the scan's hit for its number or None)} over the archive ledgers."""
+    out = {}
+    for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
+        try:
+            lines = open(fa.CACHE / name, encoding="utf-8")
+        except OSError:
+            continue
+        with lines:
+            for line in lines:
+                try:
+                    row = json.loads(line)
+                    hits = {p.get("number"): p for p in (row.get("scan") or {}).get("puzzles") or ()}
+                    for v in row.get("verdicts") or ():
+                        if v.get("id") and v.get("number") is not None and not v.get("answersOnly") and not v.get("refused"):
+                            hit = hits.get(v["number"]) or (out.get(v["id"]) or (None,) * 4)[3]
+                            out[v["id"]] = (row["edition"], v, str(row.get("readAt") or ""), hit)
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue
+    return out
+
+
+def filed_ids(root):
+    """The ids origin/master or this tree holds a puzzle file of."""
+    names = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "origin/master", "--", "puzzles", "clues_only"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    return {Path(n).stem for n in names} | {p.stem for d in ("puzzles", "clues_only") for p in (root / d).rglob("*.json")}
+
+
+def bad_lights(fa, puzzle):
+    """How many lights of `puzzle` are blank or hold a word OCR made up: the copies with the fewest are judged first."""
+    n = 0
+    for e in puzzle.get("entries") or ():
+        clue = e.get("clue") or {}
+        text = str(clue.get("text") or "")
+        n += not text.strip() or bool(fa.suspect(text, printed=clue.get("asPrinted") or ()))
+    return n
+
+
+def right_edge(fa, edition, verdict, hit):
+    """Why the copy of the page is not to be filed for its clue window over the grid, or None. Such a window that ends inside the
+    last column's print loses the end of every line with no fault to show (the counts stand on the second lines), and the clipped
+    mark of the ledger's verdict is set only by a window under a grid. The test is that window's, crop_window.clipped_edge, on
+    each reader's widest cached window over the grid. A page that cannot be judged ("unjudged: ...") is not filed either."""
+    import crop_window
+    from PIL import Image
+    d = fa.CACHE / edition
+    leaf = verdict.get("leaf", (hit or {}).get("leaf"))
+    if not hit or not hit.get("box") or leaf is None:
+        return "unjudged: the ledger has no title box for the page"
+    try:
+        img = Image.open(d / f"leaf_{leaf:04d}.jpg")
+        img.load()
+    except (OSError, ValueError):
+        return "unjudged: no page picture"
+    paper = fa.paper_of(d)
+    found = fa.grid_under_clues(img, hit["box"]) if paper.clues_above else fa.located_grid(d, leaf, img, hit["box"], paper.key in fa.GRID_RIGHT)
+    grid = found if paper.clues_above else (found or (None,))[0]
+    if not grid:
+        return "unjudged: no grid found on the page"
+    left, top, right, foot = grid[:4]
+    for which in fa.READERS:
+        try:
+            cached = json.loads((fa.CROPS / "rapid" / f"{d.name}_{verdict['number']}.{fa.reader_key(which)}.json").read_text())
+            windows = [w for w in (cached, *(cached.get("more") or ())) if w.get("box") and w.get("words")]
+        except (OSError, ValueError, AttributeError):
+            windows = []
+        if not windows:
+            return "unjudged: no cached window"
+        over = [w for w in windows if w["box"][1] < top and w["box"][3] <= top + (foot - top) // 4
+                and w["box"][0] < right and w["box"][2] > left]
+        if over:
+            widest = max(over, key=lambda w: w["box"][2])
+            words = [(*w[:4], str(w[4])) for w in widest["words"] if len(w) >= 5]
+            if crop_window.clipped_edge(img, words, widest["box"]) is not None:
+                return "window cut at its right edge"
+    return None
+
+
+#: A typed clue line: "A 1 the clue (4, 3)".
+TYPED = re.compile(r"^([AD]) (\d{1,2}) (.*\S)\s*$")
+#: The count a typed clue ends with.
+COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\s*\)$")
+
+
+def typed_clues(paths):
+    """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
+    (None, why) for a file holding CUT or a line that is no clue."""
+    import dashes
+    out = {}
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            if line.startswith("CUT"):
+                return None, "reader: " + line[:100]
+            m = TYPED.match(line.strip())
+            if not m:
+                return None, f"not a clue line: {line[:80]!r}"
+            text, count = m.group(3), COUNT.search(m.group(3))
+            if count:
+                text = text[:count.start()]
+            text = dashes.normal(" ".join(text.split()))
+            light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
+            out[light] = (text, re.sub(r"\s", "", count.group(1)) if count else None)
+    return out, None
+
+
+def words(text):
+    """A clue's letters and figures: two readings alike in them are one reading."""
+    return re.sub(r"[\W_]+", "", str(text or "").lower())
+
+
+def light_of(entry):
+    return f"{entry['number']}-{entry['direction']}"
+
+
+def typed_copy(fa, copy_, clues):
+    """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail)."""
+    import quick_set_held
+    entries = {light_of(e): e for e in copy_["entries"]}
+    missing, extra = sorted(set(entries) - set(clues)), sorted(set(clues) - set(entries))
+    if missing or extra:
+        return None, f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
+    unread = sorted(k for k, (text, count) in clues.items() if "{" in text + str(count) or "}" in text or not text)
+    if unread:
+        return None, f"held: unread letters in {unread}"
+    wrong = sorted(k for k, (_, count) in clues.items()
+                   if not count or sum(map(int, re.findall(r"\d+", count))) != entries[k].get("length"))
+    if wrong:
+        return None, f"gate: the count does not fit the light in {wrong}"
+    puzzle = copy.deepcopy(copy_)
+    for e in puzzle["entries"]:
+        text, count = clues[light_of(e)]
+        e["clue"] = {"text": text, "enumeration": count}
+    if fa.concise_gale(fa.GALE_TELEGRAPH, quick_set_held.parsed_of(puzzle)):
+        return None, "gate: the clue list is a Quick's"
+    return puzzle, None
+
+
+def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
+    """(row, verdict) of the copy `copy_` of puzzle `pid` put through the read's steps; the row's "result" is "files", "held"
+    (not whole) or why the write was not made. `typed`: the clues are a reader's off the page, so no cached line mends them."""
+    import series as series_meta
+    edition, was, *_ = found
+    series = series_meta.parse_id(pid)[0]
+    verdict = {k: v for k, v in was.items() if k not in DERIVED}
+    d, hit = fa.CACHE / edition, {"number": was["number"]}
+    if typed:
+        verdict.pop("clipped", None)  # a mark of the machine's reading window
+        puzzle = copy.deepcopy(copy_)
+    else:
+        verdict, puzzle = fa._cut_judged(d, hit, verdict, copy.deepcopy(copy_))
+    if series not in held:
+        held[series] = fa.held_numbers(series)
+    write = commit_of(series, dry_run)
+
+    written = []
+
+    def commit(where, puzzle, verdict):
+        # only the corpus file: never the page's raw reading (a vote elsewhere) nor the unfiled copy
+        if where is None or where[0] != "held":
+            return False
+        written[:] = [puzzle]
+        return write(where, puzzle, verdict)
+    fa.decide(verdict, puzzle, series, None, set(held[series]), commit)
+    old = {f"{e.get('number')}-{e.get('direction')}": (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
+    if typed and written:
+        puzzle = written[0]  # decide() works on copies of its own
+    changed = {k: [old.get(k, ""), t] for e in puzzle["entries"]
+               if (t := (e.get("clue") or {}).get("text") or "") != old.get(k := f"{e.get('number')}-{e.get('direction')}", "")}
+    if verdict.get("blankedAtWrite"):
+        result = "gate: a light would be blanked"
+    elif verdict.get("refusedWrite"):
+        result = "gate: " + str(verdict["refusedWrite"])[:200]
+    elif verdict.get("writeFailed"):
+        result = "gate: write failed: " + str(verdict["writeFailed"])[:200]
+    elif verdict.get("wrote"):
+        result = "files"
+    else:
+        result = "held"
+    if typed:
+        lost = sorted(k for k, (was_, now) in changed.items() if words(was_) != words(now))
+        if result == "files" and lost:
+            result = f"held: decide() would change the typed words of {lost}"
+        elif result == "held":
+            doubted_ = sorted(light_of(e) for e in copy_["entries"]
+                              if fa.suspect((e.get("clue") or {}).get("text") or ""))
+            if doubted_:
+                result = f"held: a word no list knows in {doubted_}"
+    return {"result": result, "changed": changed, "wrongGrid": verdict.get("wrongGrid"),
+            "steps": [k for k in ("blankRelaid", "edgeExtended", "headsRestored", "relaid", "suspectRelaid", "unbroken",
+                                  "agreedSpelled", "linkedByCount", "runOnCut") if verdict.get(k)]}, verdict
+
+
+def why_held_before(was, row):
+    """Why the page's read did not file what files now, from its ledger verdict `was` and this judgement `row`."""
+    for key in ("refusedWrite", "writeFailed", "blankedAtWrite"):
+        if was.get(key):
+            return f"a write gate at the read ({key})"
+    if was.get("clipped"):
+        return "read clipped"
+    if row["changed"]:
+        return "older code: a clue is laid or mended from cached lines now"
+    if was.get("cutClues"):
+        return "older code: the clue it held cut is not judged cut now"
+    if was.get("unfiled") or was.get("blank"):
+        return "the copy holds more than that read did (joined since, or a suspect word known now)"
+    return "no hold recorded on the last verdict (a word the lists lacked then, or a later read's row)"
+
+
+def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, file, row, typed=False):
+    """`row` filled with judge()'s answer for `puzzle`, and written when `file` and it files; None while the page is being read.
+    A second number for a day its series holds is not filed."""
+    import scan_queue
+    import series as series_meta
+    edition, was, _, hit = found
+    series = series_meta.parse_id(pid)[0]
+    date = str(puzzle.get("date") or "")
+    row["date"] = date
+    if series not in dated:
+        # filed, or on the list already: one puzzle a day, so a second number for a day is a misread one
+        dated[series] = {str(day)[:10]: n for n, day in fa.held_dates(series).items()}
+        if not file:
+            dated[series].update({str(r.get("date"))[:10]: series_meta.parse_id(r["id"])[1] for r in rows.values()
+                                  if r["series"] == series and r.get("result") == "files"})
+    with scan_queue.source_lock(ledger, edition) as mine:  # never beside a unit reading the page
+        if not mine:
+            return None
+        got, _ = judge(fa, commit_of, pid, puzzle, found, held, True, typed)
+        if got["result"] == "files" and not typed:
+            got["result"] = right_edge(fa, edition, was, hit) or "files"
+        if got["result"] == "files" and date and dated[series].get(date[:10], puzzle.get("number")) != puzzle.get("number"):
+            got["result"] = f"date already filed as {series}-{dated[series][date[:10]]}"
+        if got["result"] == "files" and not file:
+            dated[series][date[:10]] = puzzle.get("number")
+        if got["result"] == "files" and file:
+            got, _ = judge(fa, commit_of, pid, puzzle, found, held, False, typed)
+            if got["result"] == "files":
+                got["result"], dated[series][date[:10]] = "filed", puzzle.get("number")
+    row.update(got)
+    return row
+
+
+def scan_rows(pid, copy_, filed):
+    """{"<id>/<light>": [the machine's text, the filed text, evidence]}: the source_clue_wrong rows of the clues `filed` (the
+    written puzzle) holds in other words than the machine's copy, which keep a reread from undoing them."""
+    machine = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
+    out = {}
+    for e in filed["entries"]:
+        clue, light = e.get("clue") or {}, light_of(e)
+        if words(clue.get("text")) != words(machine.get(light)):
+            count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
+            out[f"{pid}/{light}"] = [machine.get(light, ""), clue["text"], f"Scan reads: {clue['text']}{count}"]
+    return out
+
+
+def differing(copy_, clues):
+    """The lines a second reader judges: each light whose typed words are not the machine's."""
+    machine = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
+    out = []
+    for light, (text, count) in clues.items():
+        if light in machine and words(text) != words(machine[light]):
+            number, direction = light.split("-")
+            out.append(f"{direction[0].upper()} {number} ({count})\n  1: {text}\n  2: {machine[light] or '(nothing)'}")
+    return out
+
+
+def file_typed(args, fa, commit_of):
+    """Judge (and with --file write) the pages whose clues --typed folders hold."""
+    import series as series_meta
+    import sharded_table
+    from fetch_puzzle import puzzle_path
+    second = {p.stem: p for folder in args.second or () for p in sorted(folder.glob("*.txt"))}
+    pages = {p.stem: p for folder in args.typed for p in sorted(folder.glob("*.txt"))}
+    found, filed = verdicts(fa), filed_ids(fa.ROOT)
+    differ = args.out.with_name(args.out.name + ".differ")
+    differ.mkdir(parents=True, exist_ok=True)
+    held, dated, rows, table = {}, {}, {}, {}
+    ledger = fa.CACHE / "filed.jsonl"
+    for pid, path in sorted(pages.items()):
+        series = series_meta.parse_id(pid)[0]
+        row = {"id": pid, "series": series}
+        rows[pid] = row
+        try:
+            if pid in filed:
+                row["result"] = "already filed"
+                continue
+            if pid not in found:
+                row["result"] = "gate: no ledger verdict proves the number"
+                continue
+            copy_ = json.loads((fa.CROPS / "unfiled" / f"{pid}.json").read_text())
+            if copy_.get("number") != found[pid][1]["number"] or (copy_.get("source") or {}).get("acquiredBy") != fa.TOOL:
+                row["result"] = "gate: the held copy is not the ledger verdict's puzzle"
+                continue
+            clues, why = typed_clues([path, *([second[pid]] if pid in second else [])])
+            if why:
+                row["result"] = why
+                continue
+            lines = differing(copy_, clues)
+            row["differ"] = len(lines)
+            if lines:
+                (differ / f"{pid}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+                print(f"== {pid}: {len(lines)} clues differ from the machine's", *lines, sep="\n")
+            puzzle, why = typed_copy(fa, copy_, clues)
+            if why:
+                row["result"] = why
+                continue
+            row["edition"] = found[pid][0]
+            if dated_judge(fa, commit_of, ledger, pid, puzzle, found[pid], held, dated, rows, args.file, row, True) is None:
+                row["result"] = "the page is being read: run again"
+                continue
+            if row["result"] == "filed":
+                written = json.loads(puzzle_path(series, copy_["number"]).read_text())
+                new = scan_rows(pid, copy_, written)
+                sharded_table.update("source_clue_wrong", new)
+                table.update(new)
+        except Exception as e:  # one bad page is a row, not the end of the run
+            row["result"] = f"error: {type(e).__name__}: {e}"[:300]
+    args.out.write_text("".join(json.dumps(r) + "\n" for r in rows.values()), encoding="utf-8")
+    for r in rows.values():
+        print(r["id"], r["result"])
+    tally = collections.Counter(r["result"].split(":")[0].split(" as ")[0] for r in rows.values())
+    print(f"{len(rows)} typed pages: {dict(tally)}; {len(table)} source_clue_wrong rows; differing clues in {differ}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", type=Path, required=True, help="the list, one JSON row per copy judged; a rerun goes on from it")
+    ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
+    ap.add_argument("--typed", type=Path, action="append", help="folders of <id>.txt clues typed off the page")
+    ap.add_argument("--second", type=Path, action="append", help="folders whose <id>.txt lines overlay --typed's")
+    ap.add_argument("--ids", type=Path, help="a JSON list of puzzle ids to judge, only")
+    ap.add_argument("--series", action="append", help="only these series")
+    ap.add_argument("--most-bad", type=int, default=4, help="skip a copy with more blank or suspect lights than this")
+    ap.add_argument("--minutes", type=float, help="stop after this long (a chunk); run again to go on")
+    args = ap.parse_args(argv)
+    os.environ.setdefault("CT_DOWNLOADS", "/data/home/media_local/cryptic-setter-data")  # this machine's copy
+    import file_archive_org_puzzles as fa
+    import edition_commit
+    import scan_queue
+    import series as series_meta
+
+    def commit_of(series, dry_run):
+        return edition_commit.writer(None, series, None, dry_run=dry_run)
+    if args.typed:
+        return file_typed(args, fa, commit_of)
+    start = time.monotonic()
+    rows = {}
+    if args.out.exists():
+        rows = {r["id"]: r for r in map(json.loads, args.out.read_text().splitlines())}
+    found, filed = verdicts(fa), filed_ids(fa.ROOT)
+    want = set(json.loads(args.ids.read_text())) if args.ids else None
+    counts, queue = collections.Counter(), []
+    for path in sorted((fa.CROPS / "unfiled").glob("*.json")):
+        pid = path.stem
+        series = series_meta.parse_id(pid)[0]
+        if want is not None and pid not in want or args.series and series not in args.series:
+            continue
+        counts["copies"] += 1
+        if pid in filed:
+            counts["already filed"] += 1
+        elif args.file and rows.get(pid, {}).get("result") != "files" or not args.file and pid in rows:
+            counts["judged before" if pid in rows else "not on the list"] += 1
+        elif pid not in found:
+            counts["no ledger verdict"] += 1
+        else:
+            try:
+                puzzle = json.loads(path.read_text())
+                if not puzzle.get("entries") or (puzzle.get("source") or {}).get("acquiredBy") != fa.TOOL:
+                    counts["not this reader's copy"] += 1
+                    continue
+                bad = bad_lights(fa, puzzle)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                counts["unreadable"] += 1
+                continue
+            if bad > args.most_bad:
+                counts["too many bad lights"] += 1
+            else:
+                queue.append((bad, pid, path))
+    queue.sort()
+    # fewest bad lights first, the series taking turns, so a chunk or a stopped run has seen every paper
+    turn, order = collections.Counter(), {}
+    for bad, pid, path in queue:
+        series = series_meta.parse_id(pid)[0]
+        order[pid] = (bad, turn[bad, series], series)
+        turn[bad, series] += 1
+    queue.sort(key=lambda q: order[q[1]])
+    print(f"{dict(counts)}; to judge {len(queue)}: by bad lights {sorted(collections.Counter(b for b, _, _ in queue).items())}",
+          file=sys.stderr, flush=True)
+    held, dated, done = {}, {}, 0
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    ledger = fa.CACHE / "filed.jsonl"
+    with open(args.out, "a", encoding="utf-8") as out:
+        for bad, pid, path in queue:
+            if args.minutes and time.monotonic() - start > args.minutes * 60:
+                break
+            series = series_meta.parse_id(pid)[0]
+            edition, was, read_at, hit = found[pid]
+            row = {"id": pid, "series": series, "edition": edition, "readAt": read_at, "bad": bad}
+            try:
+                puzzle = json.loads(path.read_text())
+                got = dated_judge(fa, commit_of, ledger, pid, puzzle, found[pid], held, dated, rows, args.file, row)
+                if got is None:
+                    continue
+                if row["result"] in ("files", "filed") or row["result"].startswith(("gate", "date", "window", "unjudged")):
+                    row["why"] = why_held_before(was, row)
+            except Exception as e:  # one bad copy is a row, not the end of the run
+                row["result"] = f"error: {type(e).__name__}: {e}"[:300]
+            done += 1
+            out.write(json.dumps(row) + "\n")
+            out.flush()
+    rows = {r["id"]: r for r in map(json.loads, args.out.read_text().splitlines())}
+    tally = collections.Counter(r["result"].split(":")[0].split(" as ")[0] for r in rows.values())
+    print(f"judged {done} in {time.monotonic() - start:.0f}s, {len(queue) - done} left; all rows: {dict(tally)} "
+          f"({datetime.datetime.now().astimezone():%H:%M})")
+
+
+if __name__ == "__main__":
+    main()

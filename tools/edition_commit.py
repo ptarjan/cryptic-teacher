@@ -67,13 +67,15 @@ def filer_path(where, series, puzzles, root=None):
     return puzzle_path(series, key) if kind == "held" else Path(puzzles) / f"{key}.json"
 
 
-def writer(source, series, puzzles):
+def writer(source, series, puzzles, dry_run=False):
     """commit(where, puzzle, verdict) for decide(): writes `puzzle` where
     `where` names (filer_path), True when written; where None is the raw
     reading's copy under `source`."""
     import scan_queue
     import series as series_meta
     from fetch_puzzle import write_puzzle_file
+    if dry_run:  # every check and refusal of a write, no file written (file_held_copies' list)
+        write_puzzle_file = functools.partial(write_puzzle_file, dry_run=True)
 
     def commit(where, puzzle, verdict):
         if where is None:
