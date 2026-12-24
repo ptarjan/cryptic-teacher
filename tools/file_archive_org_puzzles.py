@@ -24474,6 +24474,40 @@ def held_cut(key, pid):
     return any(texts.get(light) == old for light, old, _ in cut_listed().get(pid, ())) or bool(cut_in_word(readers_of(key), held))
 
 
+def clip_suspects(key):
+    """[(box, words)] of the windows cached under `key` that may clip the clue column at their right edge, by their words alone: CUT or more
+    lines open a numbered clue and end at the edge (crop_window.clipped_edge's own count), and no other cached window of that reader
+    covers the same rows and reaches further right (a page read again wider is whole there)."""
+    out = []
+    for which in READERS:
+        try:
+            held = json.loads((CROPS / "rapid" / f"{key}.{reader_key(which)}.json").read_text())
+            windows = [(o["box"], [w for w in o.get("words") or () if len(w) >= 5]) for o in [held, *(held.get("more") or ())] if o.get("box")]
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        for box, ws in windows:
+            edge = box[2] - crop_window.EDGE
+            cut = [w for w in ws if w[2] >= edge and w[0] < edge and crop_window.CLUE_START.match(str(w[4]))]
+            if len(cut) >= crop_window.CUT and not any(
+                    b[2] > box[2] + 20 and b[0] < box[2] - 100 and min(b[3], box[3]) - max(b[1], box[1]) > (box[3] - box[1]) / 2 for b, _ in windows):
+                out.append((box, ws))
+    return out
+
+
+def held_clipped(d, leaf, key):
+    """HELD_CLIPPED: whether the print of leaf `leaf` runs on past the right edge of a window the page was read by (clip_suspects, then
+    crop_window.clipped_edge on the picture: a justified column ends every line at its margin too, with a gutter there). The picture is
+    opened only for a page whose words are suspect; one not on this disk is not judged (False)."""
+    suspects = clip_suspects(key)
+    if not suspects:
+        return False
+    try:
+        img = page(d, leaf)
+        return any(crop_window.clipped_edge(img, ws, box) is not None for box, ws in suspects)
+    except OSError:
+        return False
+
+
 #: RELAY (every paper, read-time, _cut_judged's last step): a clue held cut (cutClues) is laid again whole from the page's cached lines. For
 #: most cut clues BOTH readers (ch, en5) hold the whole clue in some window: the line that starts with the clue's number and first letters,
 #: then each line under it in the clue's column (the page's own pitch and indent, read off its numbered lines and the line under each) down to

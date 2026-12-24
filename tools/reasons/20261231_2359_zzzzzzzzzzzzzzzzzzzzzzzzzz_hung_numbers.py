@@ -6,11 +6,14 @@ ink under the lists (notices) kept pages from being read in four columns at all.
 Fix (no paper or year named): the lights the chosen window leaves blank are filled from one more read of the four columns by
 the scan readers (hung_fill): left edge measured from the ink, no column dropped as prose, one misread number passed over, a
 DOWN heading over the third column. The windows a page is judged by are read as before, so no clue they file is lost.
-Due: a 1930-31 Gale Telegraph page left unfiled from a title-over window, or with no reading that parses, read before REREAD."""
+Due: a 1930-31 Gale Telegraph page left unfiled from a title-over window with MOST or fewer blank lights, read before REREAD."""
 from fix_reasons import Reason
 
 TEXT = "Page with four clue columns under its grid lost the first column's hung numbers, read from the measured edge since"
 REREAD = "2026-12-24T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+#: The most blank lights a page may have to be read again for them: on ten unfiled pages read again the fill laid 68 lights and
+#: completed no page, so a page far from whole waits for its next read.
+MOST = 3
 EDITIONS = ("GaleTelegraph1930UKEnglish/", "GaleTelegraph1931UKEnglish/")
 
 
@@ -19,7 +22,7 @@ def due(row):
     if "inputs" not in (row or {}) or not str(row.get("edition") or "").startswith(EDITIONS) \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False
-    return any(v.get("cause") == "no-reading-parses" or v.get("window") in fa.TITLE_OVER_KINDS and v.get("unfiled")
+    return any(v.get("window") in fa.TITLE_OVER_KINDS and v.get("unfiled") and 0 < len(v.get("blank") or {}) <= MOST
                for v in row.get("verdicts") or ())
 
 
