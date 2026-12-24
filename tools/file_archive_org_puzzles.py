@@ -25350,6 +25350,55 @@ def blank_relaid_text(readers, lines, entries, lid):
     return next(iter(found.values())) if len(found) == 1 else None
 
 
+#: FAINT_LINES (read-time, any paper; only a page BLANK_RELAY leaves a light blank on): RapidOCR's detector drops a line box whose mean score
+#: is under its box threshold, and a justified line with wide gaps between its words averages under it though every word is clear print
+#: ("31 It's  made  from  the  ends", telegraph-7583): the clue was in no reader's words, so no vote, relay or reread could lay it. Each
+#: clue window the page's readers hold is read again keeping every box whose mean passes the level that makes a pixel text (the
+#: detector's own `thresh`), cached beside the reading, and BLANK_RELAY's own gates judge what those lines lay.
+FAINT_LINES = True
+
+
+def faint_words(img, which):
+    """ocr_clues.read_words(img, which) with the lines the detector's box threshold drops (FAINT_LINES): not kept in the words cache,
+    which answers for the ordinary reading."""
+    import ocr_remote
+    scale = ocr_clues.read_scale(img.width, img.height, which)
+    if ocr_clues.too_thin(int(img.width * scale), int(img.height * scale), which):
+        return []
+    planes = ocr_clues.upscaled_planes(img, scale)
+    post = ocr_clues.engine(which).text_det.postprocess_op
+    was, post.box_thresh = post.box_thresh, post.thresh
+    try:
+        with ocr_remote.local_slot():
+            words = ocr_clues.planes_words(planes, which)
+    finally:
+        post.box_thresh = was
+    return [(int(x0 / scale), int(y0 / scale), int(x1 / scale), int(y1 / scale), t) for x0, y0, x1, y1, t in words]
+
+
+def faint_windows(d, hit, which):
+    """[(right edge, [(x0, y0, x1, y1, text)])] of the clue windows reader `which` has cached for the page, each read again by
+    faint_words (one a window that another holds whole is not read), kept in {key}.{reader}.faint.json by box."""
+    stem = CROPS / "rapid" / f"{d.name}_{hit['number']}.{reader_key(which)}"
+    main = read_cache(Path(f"{stem}.json"))
+    if not isinstance(main, dict) or hit.get("leaf") is None:
+        return []
+    boxes = list(dict.fromkeys(tuple(int(v) for v in o["box"]) for o in [main, *(main.get("more") or ())]
+                               if o.get("box") and o.get("words")))
+    boxes = [b for b in boxes if not any(c != b and c[0] <= b[0] and c[1] <= b[1] and c[2] >= b[2] and c[3] >= b[3] for c in boxes)]
+    path = Path(f"{stem}.faint.json")
+    held = read_cache(path)
+    held = held if isinstance(held, dict) else {}
+    missing = [b for b in boxes if ",".join(map(str, b)) not in held]
+    if missing:
+        img = page(d, hit["leaf"])
+        for b in missing:
+            held[",".join(map(str, b))] = [(x0 + b[0], y0 + b[1], x1 + b[0], y1 + b[1], t)
+                                           for x0, y0, x1, y1, t in faint_words(img.crop(b), which)]
+        write_cache(path, held)
+    return [(b[2], [tuple(w) for w in held[",".join(map(str, b))]]) for b in boxes]
+
+
 def blank_relaid(d, hit, puzzle):
     """(puzzle, [the lights laid], BLANK_RELAY): each light of `puzzle` with no clue text, no part of a linked clue, given the clue
     blank_relaid_text lays from the page's cached lines; two lights given the same words keep neither."""
@@ -25364,6 +25413,14 @@ def blank_relaid(d, hit, puzzle):
         return puzzle, []
     lines = _cut_lines(readers)
     got = {lid: new for lid in empty if (new := blank_relaid_text(readers, lines, entries, lid))}
+    if FAINT_LINES and (rest := [lid for lid in empty if lid not in got]):
+        try:
+            wider = [windows + faint_windows(d, hit, which) for windows, which in zip(readers, list(READERS)[:2])]
+        except (OSError, ValueError, KeyError, RuntimeError, MemoryError) as e:  # it only adds lines: a failed read lays none
+            print(f"faint_windows: {d.name}_{hit['number']}: {type(e).__name__}: {e}", file=sys.stderr)
+        else:
+            lines = _cut_lines(wider)
+            got.update({lid: new for lid in rest if (new := blank_relaid_text(wider, lines, entries, lid))})
     words = collections.Counter(_squeeze(text) for text, _ in got.values())
     got = {lid: (text, count) for lid, (text, count) in got.items() if words[_squeeze(text)] == 1}
     if not got:
