@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -326,10 +327,40 @@
     "enumeration": "5"
    },
    "solution": "TOXIN",
-   "annotationWithheld": {
-    "why": "Canned beef? It should on no account be consumed! The only parse is OX (beef) inside TIN, where 'Canned' does two jobs: it gives the letters TIN and is also the container indicator.",
-    "clue": "Canned beef? It should on no account be consumed!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should on no account be consumed!",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Canned",
+       "at": 0,
+       "gives": "TIN",
+       "note": "canned means in a tin, the British word for a food can"
+      },
+      {
+       "words": "beef",
+       "at": 7,
+       "gives": "OX",
+       "note": "an ox is an animal kept for beef"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning is given never to eat a certain tinned meat.",
+     "walkthrough": "The clue reads as a harsh verdict on corned beef; only the first two words are wordplay, and the warning is about something else.",
+     "definitionFit": "A poison is a substance nobody should ever swallow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Canned"
+    }
    }
   },
   {

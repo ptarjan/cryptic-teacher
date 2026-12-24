@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1370,10 +1371,38 @@
     "enumeration": "6"
    },
    "solution": "STORES",
-   "annotationWithheld": {
-    "why": "'Rushed aboard to get supplies': TORE in SS gives STORES, but 'aboard' is the only word both for the ship SS and for the container, so one word does two jobs.",
-    "clue": "Rushed aboard to get supplies",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplies",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 7,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "Rushed",
+       "at": 0,
+       "gives": "TORE",
+       "note": "to tear along is to rush, so the past tense is tore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurried on to a ship to fetch provisions.",
+     "definitionFit": "Both are nouns for provisions kept ready for use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rushed"
+    }
    }
   }
  ]

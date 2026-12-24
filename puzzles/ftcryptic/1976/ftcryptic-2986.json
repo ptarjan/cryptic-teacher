@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1548,10 +1549,39 @@
     "enumeration": "6"
    },
    "solution": "STRESS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'The emphasis is very French aboard'. STRESS is TRES inside SS, but 'aboard' would have to be both the container indicator and the only source of SS.",
-    "clue": "The emphasis is very French aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The emphasis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 28,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "very French",
+       "at": 16,
+       "gives": "TRES",
+       "note": "the French word for very is très"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything on board the ship has a strongly Gallic flavour.",
+     "walkthrough": "'Very French' looks like a description of the ship's style; it asks for the French word for 'very'.",
+     "definitionFit": "To put weight on a word or point is to emphasise it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   }
  ]

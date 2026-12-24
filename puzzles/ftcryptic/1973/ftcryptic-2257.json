@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,10 +67,49 @@
     "enumeration": "8"
    },
    "solution": "STARLETS",
-   "annotationWithheld": {
-    "why": "Young actresses a sailor allowed aboard: TAR + LET inside SS, but 'aboard' is the only word for both the ship SS and the container indicator, so it does two jobs",
-    "clue": "Young actresses a sailor allowed aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young actresses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 33,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a sailor",
+         "at": 16,
+         "gives": "TAR",
+         "note": "tar is an old informal word for a sailor"
+        },
+        {
+         "words": "allowed",
+         "at": 25,
+         "gives": "LET",
+         "note": "let means allowed or permitted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman smuggles some budding film performers on to his ship.",
+     "definitionFit": "These are promising young film performers being groomed for fame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowed"
+    }
    }
   },
   {

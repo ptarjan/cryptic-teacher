@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1392,10 +1393,40 @@
     "enumeration": "6"
    },
    "solution": "SCENTS",
-   "annotationWithheld": {
-    "why": "'Has a nose for the cash aboard': CENT in SS, where 'aboard' must give both the ship SS and the container indicator, so one word does two jobs",
-    "clue": "Has a nose for the cash aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a nose for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 24,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "the cash",
+       "at": 15,
+       "gives": "CENT",
+       "note": "a cent is a small coin, so a bit of cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody on a ship has a talent for sniffing out money.",
+     "walkthrough": "To have a nose for something is usually to have a knack for finding it; here take the nose literally.",
+     "definitionFit": "To detect something with the nose is to smell it, as a hound does its quarry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nose"
+    }
    }
   },
   {

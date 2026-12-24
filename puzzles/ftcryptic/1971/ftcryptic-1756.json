@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -586,10 +587,32 @@
     "enumeration": "7"
    },
    "solution": "ALTERED",
-   "annotationWithheld": {
-    "why": "'Take the tree, lad. It's changed': anagram of TREE LAD, but 'changed' is the only anagram indicator and also the only definition, so one word does two jobs.",
-    "clue": "Take the tree, lad. It's changed",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "changed",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "tree, lad",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is offered a tree that no longer looks the same.",
+     "walkthrough": "'Changed' is needed as the definition, so nothing is left to signal the anagram.",
+     "definitionFit": "Something modified is no longer as it was."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
    }
   },
   {

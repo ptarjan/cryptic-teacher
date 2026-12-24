@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1444,10 +1445,39 @@
     "enumeration": "6"
    },
    "solution": "SPAWNS",
-   "annotationWithheld": {
-    "why": "Clue 'Broods a possible queen-to be aboard': PAWN inside SS, but 'aboard' is the only word for both the ship SS and the insertion, so one word does two jobs.",
-    "clue": "Broods a possible queen-to be aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 30,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "a possible queen-to be",
+       "at": 7,
+       "gives": "PAWN",
+       "note": "in chess a pawn that reaches the far side of the board can be promoted to a queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who may one day take the throne sits moping on a ship.",
+     "walkthrough": "'Broods' looks like a verb of gloomy thinking; read it as a noun for families of young. The queen comes from the chessboard, not a palace.",
+     "definitionFit": "Both words can mean offspring produced in large numbers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broods"
+    }
    }
   },
   {
