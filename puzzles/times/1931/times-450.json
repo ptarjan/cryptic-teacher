@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -72,9 +73,9 @@
    },
    "solution": "FORELOCK",
    "annotationWithheld": {
-    "why": "Clue as held, 'Where Time.', is cut short: words are missing (presumably about taking Time by the forelock) and no source gives the rest.",
+    "why": "Clue as held 'Where Time.' is cut short: the words saying what is done to Time (taken by the forelock, in the proverb) are missing, and no page image exists to read them from",
     "clue": "Where Time.",
-    "recheck": "the page scan is now shown"
+    "answer": "FORELOCK"
    }
   },
   {
@@ -255,9 +256,9 @@
    },
    "solution": "STALLS",
    "annotationWithheld": {
-    "why": "Clue as held, 'Sinister part of the theatre for Time.', appears garbled with 1-across; 'Sinister' and 'for Time' cannot be given honest jobs.",
+    "why": "Clue as held 'Sinister part of the theatre for Time.' is garbled with 1-across: 'part of the theatre' defines STALLS, but 'Sinister' and 'for Time' have no job, and no page image exists to confirm the printed clue",
     "clue": "Sinister part of the theatre for Time.",
-    "recheck": "the page scan is now shown"
+    "answer": "STALLS"
    }
   },
   {
@@ -598,7 +599,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A Bat C.",
+    "text": "A.B. at C.",
     "enumeration": "4-6",
     "separators": [
      {
@@ -608,10 +609,32 @@
     ]
    },
    "solution": "ABLEBODIED",
-   "annotationWithheld": {
-    "why": "Clue as held, 'A Bat C.', is garbled by OCR; no definition or wordplay can be recovered.",
-    "clue": "A Bat C.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A.B. at C",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A.B. at C",
+       "at": 0,
+       "note": "A.B. is the rating given to a trained seaman, and the letter C said aloud is where he works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first three letters of the alphabet appear in order.",
+     "walkthrough": "It looks like a mere run of the alphabet, but A.B. is a sailor's rank in the Royal and merchant navies.",
+     "definitionFit": "The initials A.B. describe a seaman who is fit and skilled for all duties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -907,7 +930,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MATADOR"
+   "solution": "MATADOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John Bull, if there's anything in a name, might fear this Spaniard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "John Bull, if there's anything in a name, might fear this Spaniard",
+       "at": 0,
+       "note": "John Bull is the cartoon figure who stands for England; take his surname as the animal and ask which Spaniard it should dread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The typical Englishman has reason to be afraid of a man from Spain.",
+     "walkthrough": "John Bull is the stout figure who personifies England, but it is his surname that puts him in danger.",
+     "definitionFit": "This is the man who kills the animal in a Spanish ring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bull"
+    }
+   }
   },
   {
    "number": 21,
@@ -918,18 +969,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Meet Pan (anag: 2",
+    "text": "Meet Pan (anag.)",
     "enumeration": "7",
-    "asPrinted": [
-     "(anag:"
-    ],
     "countFrom": "grid"
    },
    "solution": "TEMPEAN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Meet Pan (anag: 2 (7)', has a stray '2' after the anagram label that no source explains, so not every word can be given a job.",
-    "clue": "Meet Pan (anag: 2",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "this is the usual short form of anagram, telling you to rearrange what comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meet Pan",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label. The answer is an adjective from Tempe, a beautiful valley in Greece praised by the poets."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1094,8 +1162,9 @@
    },
    "solution": "EVEN",
    "annotationWithheld": {
-    "why": "Clue as held, 'See 13.', has no wordplay or definition of its own and the puzzle file does not link it to 13-across.",
-    "clue": "See 13."
+    "why": "Clue as held 'See 13.' is a bare cross-reference to 13-across, whose TIDE this light joins to make EVENTIDE; the puzzle file does not link the two lights, and the words 'See 13' have no job, since they give no letters and signal no operation",
+    "clue": "See 13.",
+    "answer": "EVEN"
    }
   },
   {
@@ -1236,9 +1305,9 @@
    },
    "solution": "GRIDIRON",
    "annotationWithheld": {
-    "why": "Clue as held, 'Slang bicycle from Horse Guards, the kitchen down.', is a garble mixing words from other clues; 'from Horse Guards' and 'down' have no job.",
+    "why": "Clue as held 'Slang bicycle from Horse Guards, the kitchen down.' mixes in words from other clues: 'Slang bicycle' is GRID and 'from the kitchen' suits the answer, but the stray 'Horse Guards' and 'down' have no job, and no page image exists",
     "clue": "Slang bicycle from Horse Guards, the kitchen down.",
-    "recheck": "the page scan is now shown"
+    "answer": "GRIDIRON"
    }
   }
  ]

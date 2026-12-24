@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -231,10 +232,32 @@
     "text": "Skater is a star."
    },
    "solution": "ASTERISK",
-   "annotationWithheld": {
-    "why": "Skater is a star: ASTERISK (a star) is an anagram of SKATER IS, but the clue prints no anagram indicator",
-    "clue": "Skater is a star.",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a star",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Skater is",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody on the ice is a top performer.",
+     "walkthrough": "The star is printed on a page, not performing on a rink.",
+     "definitionFit": "The printed mark * is shaped like a little star, and its name comes from Greek for one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -249,7 +272,32 @@
     "text": "He's fit (anag.).",
     "enumeration": "6"
    },
-   "solution": "FETISH"
+   "solution": "FETISH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "this is the usual short form of anagram, telling you to rearrange what comes before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's fit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label; nothing in it defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -460,10 +508,33 @@
     "text": "One gets a salutation in the inns."
    },
    "solution": "TAVERNS",
-   "annotationWithheld": {
-    "why": "One gets a salutation in the inns: AVE (a salutation) is inside TAVERNS (inns), but no clue word gives the remaining letters T and RNS, so the wordplay is incomplete",
-    "clue": "One gets a salutation in the inns.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets a salutation in the inns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One gets a salutation in the inns",
+       "at": 0,
+       "note": "the inns are public houses, and the word for them has the Latin greeting 'ave' inside its spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is greeted warmly on entering the local pubs.",
+     "walkthrough": "The greeting is there in the spelling as well as at the bar: 'ave', Latin for hail, is the second, third and fourth letters.",
+     "definitionFit": "These are public houses, where a customer may expect a friendly greeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "salutation"
+    }
    }
   },
   {
@@ -993,10 +1064,33 @@
     "text": "Most of this device is made by hand."
    },
    "solution": "CLAMP",
-   "annotationWithheld": {
-    "why": "Most of this device is made by hand: four of CLAMP's five letters make CLAP (made by hand) or an anagram of PALM (hand), but no clue word gives the fifth letter, so the wordplay is incomplete",
-    "clue": "Most of this device is made by hand.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most of this device is made by hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most of this device is made by hand",
+       "at": 0,
+       "note": "the device grips things on a workbench, and four of its five letters, in order, spell a sound that hands make"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget is largely the work of a craftsman, not a machine.",
+     "walkthrough": "'Most of this' refers to the word itself: without its fourth letter it is 'clap', a noise made by hand.",
+     "definitionFit": "It is a tool that holds pieces of work firmly together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
    }
   },
   {
