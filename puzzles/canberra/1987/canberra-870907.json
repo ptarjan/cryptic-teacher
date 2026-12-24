@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "HAPPYLANDINGS",
+   "2-down": "ARBITRATE",
+   "4-down": "LAKES",
+   "5-down": "NEFARIOUS",
+   "7-down": "GRIEG",
+   "8-down": "INDISPOSITION",
+   "9-down": "DEFERENTIALLY",
+   "11-across": "FESTIVE",
+   "12-across": "INTER",
+   "13-across": "SURCINGLE",
+   "14-across": "PLANT",
+   "16-across": "PROSCRIBE",
+   "16-down": "PRESIDENT",
+   "17-down": "IMBALANCE",
+   "18-across": "SHEERNESS",
+   "19-across": "SABOT",
+   "20-across": "TACTICIAN",
+   "21-down": "CASCA",
+   "22-down": "NACRE",
+   "23-down": "HEART",
+   "24-across": "OBSCURE",
+   "25-across": "CHANNEL",
+   "26-across": "PATENTLEATHER"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "PRIOR",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +74,31 @@
      }
     ]
    },
-   "solution": "HAPPYLANDINGS"
+   "solution": "HAPPYLANDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Successful invasions",
+      "at": 0,
+      "meaning": "troops who come ashore safely, as on D-Day, have had fortunate arrivals"
+     },
+     {
+      "text": "wished on travellers?",
+      "at": 21,
+      "meaning": "a cheery phrase said to people setting off on a flight, hoping they touch down safely"
+     }
+    ],
+    "explanation": {
+     "surface": "Tourists have military conquests wished upon them.",
+     "walkthrough": "'Successful invasions' takes a farewell for air passengers and gives it to an army coming ashore; the two halves are separate definitions.",
+     "definitionFit": "An army that gets ashore safely has had a fortunate arrival, and the same phrase is a send-off to people about to fly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "invasions"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +112,50 @@
     "text": "Judge a right piece to scold",
     "enumeration": "9"
    },
-   "solution": "ARBITRATE"
+   "solution": "ARBITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      },
+      {
+       "words": "piece",
+       "at": 14,
+       "gives": "BIT",
+       "note": "a piece of something is a bit of it"
+      },
+      {
+       "words": "scold",
+       "at": 23,
+       "gives": "RATE",
+       "note": "to rate someone is an old verb for telling them off, as in berate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is deciding which person most deserves a telling-off.",
+     "walkthrough": "'A right piece' sounds like a rude description of a person, and 'Judge' could be a noun; it is a verb here.",
+     "definitionFit": "Someone who settles a dispute between two sides acts as its judge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 3,
@@ -63,6 +168,28 @@
    "clue": {
     "text": "Monk preceding?",
     "enumeration": "5"
+   },
+   "solution": "PRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monk",
+      "at": 0,
+      "meaning": "the head, or deputy head, of a religious house"
+     },
+     {
+      "text": "preceding?",
+      "at": 5,
+      "meaning": "coming earlier in time, as in an engagement made beforehand"
+     }
+    ],
+    "explanation": {
+     "surface": "One wonders whether a monk is walking in front.",
+     "definitionFit": "One sense is a senior member of a monastery; the other is an adjective meaning earlier."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -77,7 +204,63 @@
     "text": "From the top of Lancashire to what's on top of Keswick?",
     "enumeration": "5"
    },
-   "solution": "LAKES"
+   "solution": "LAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From the top of Lancashire to what's on top of Keswick?",
+      "at": 0,
+      "note": "the whole clue also describes the answer, a region of north-west England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the top of",
+         "at": 5,
+         "note": "the top of a word is its beginning, and here that means more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lancashire",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "what's on top of",
+         "at": 30,
+         "note": "what is on top comes first, so the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Keswick",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A traveller goes from the north of Lancashire to the hills above Keswick.",
+     "walkthrough": "Keswick is a town among the mountains and waters of Cumbria, just north of Lancashire. The setter does not say how many letters each 'top' gives: it is two, then three.",
+     "definitionFit": "The holiday region of north-west England stretches from the old northern part of Lancashire up to Keswick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 5,
@@ -91,7 +274,12 @@
     "text": "Very bad use of rain?",
     "enumeration": "9"
    },
-   "solution": "NEFARIOUS"
+   "solution": "NEFARIOUS",
+   "annotationWithheld": {
+    "why": "Very bad use of rain? The answer is an anagram of 'use of rain', but 'bad' is the only word that could signal it and is also needed in the definition 'Very bad', so one word does two jobs",
+    "clue": "Very bad use of rain?",
+    "answer": "NEFARIOUS"
+   }
   },
   {
    "number": 6,
@@ -104,6 +292,45 @@
    "clue": {
     "text": "Impulses given this month in cents",
     "enumeration": "9"
+   },
+   "solution": "INSTINCTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impulses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "this month",
+       "at": 15,
+       "gives": "INST",
+       "note": "inst., short for instant, is used in old business letters for the current month"
+      },
+      {
+       "words": "in",
+       "at": 26
+      },
+      {
+       "words": "cents",
+       "at": 29,
+       "gives": "CTS",
+       "note": "cts is an abbreviation for cents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whims have been paid out over recent weeks in small change.",
+     "walkthrough": "'Given' joins the definition to the wordplay. The order of the pieces is exactly the order of the clue.",
+     "definitionFit": "Both are natural urges that prompt action without thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Impulses"
+    }
    }
   },
   {
@@ -118,7 +345,46 @@
     "text": "Composer of King George the first, for example",
     "enumeration": "5"
    },
-   "solution": "GRIEG"
+   "solution": "GRIEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King George",
+       "at": 12,
+       "gives": "GR",
+       "note": "GR stands for Georgius Rex, Latin for King George, as seen on British coins and postboxes"
+      },
+      {
+       "words": "the first",
+       "at": 24,
+       "gives": "I",
+       "note": "the Roman numeral for one follows a monarch's name"
+      },
+      {
+       "words": "for example",
+       "at": 35,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation of the Latin for 'for example'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician wrote for monarchs such as George I.",
+     "walkthrough": "'Composer of King George the first' suggests Handel, whose Water Music was written for that king, but he does not fit; this one is Norwegian.",
+     "definitionFit": "He was the Norwegian who wrote the Peer Gynt music and a famous piano concerto."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -132,7 +398,36 @@
     "text": "If I were Diana I'd make a complaint!",
     "enumeration": "13"
    },
-   "solution": "INDISPOSITION"
+   "solution": "INDISPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complaint!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN DIS POSITION",
+     "parts": [
+      {
+       "words": "If I were Diana",
+       "at": 0,
+       "note": "someone imagining themselves as Diana, Princess of Wales, is putting themselves in her place, using the short form of her name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks the Princess of Wales has good reason to protest.",
+     "walkthrough": "Diana, Princess of Wales, was popularly known as Di. The 'complaint' is a medical one, not a protest.",
+     "definitionFit": "A complaint can be a minor illness, something that leaves you unwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 9,
@@ -146,7 +441,40 @@
     "text": "As one may submit, it can be a trifle needly",
     "enumeration": "13"
    },
-   "solution": "DEFERENTTALLY"
+   "solution": "DEFERENTIALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As one may submit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be",
+       "at": 22,
+       "note": "can be says that the letters are capable of turning into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a trifle needly",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Giving in to someone can feel slightly prickly.",
+     "walkthrough": "'A trifle' means slightly in the surface, but its letters are what matter; the 'it' before the signal only refers back to the definition.",
+     "definitionFit": "To submit to someone respectfully is to yield to their wishes or judgement, and this adverb says how it is done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
+   }
   },
   {
    "number": 10,
@@ -159,6 +487,36 @@
    "clue": {
     "text": "Suggestion of an inky tongue at the club",
     "enumeration": "7"
+   },
+   "solution": "NIBLICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "club",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NIB LICK",
+     "parts": [
+      {
+       "words": "Suggestion of an inky tongue",
+       "at": 0,
+       "note": "a tongue could be stained with ink by being run over the point of a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody at the club shows signs of having ink on their tongue.",
+     "walkthrough": "The club is for hitting golf balls, not for members: this is an old iron with a steeply sloped face, much like a modern nine iron.",
+     "definitionFit": "It is an old-fashioned golf iron used for lofted shots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -173,7 +531,58 @@
     "text": "Mirthful set arranged in 5",
     "enumeration": "7"
    },
-   "solution": "FESTIVE"
+   "solution": "FESTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mirthful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 25,
+       "gives": "FIVE",
+       "note": "the figure is to be written out as a word"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 13,
+         "note": "arranged means put into an order, so the letters are given a new one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jolly group of people has been organised into five parts.",
+     "walkthrough": "'Mirthful set' reads as a merry crowd, and '5' could pass for a reference to another clue; here it is just the number.",
+     "definitionFit": "Both describe a jolly mood, as at a party or holiday celebration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 12,
@@ -184,10 +593,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bury an orphaned paint er",
+    "text": "Bury an orphaned painter",
     "enumeration": "5"
    },
-   "solution": "INTER"
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "orphaned",
+       "at": 8,
+       "note": "an orphan has lost a parent, so an informal word for father is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "painter",
+       "at": 17,
+       "gives": "PAINTER",
+       "note": "the word is used just as it stands, ready to lose some letters"
+      },
+      {
+       "gives": "PA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A funeral is held for an artist who had no parents.",
+     "walkthrough": "The missing parent is the father, PA. The clue's 'an' is only there for the grammar of the surface.",
+     "definitionFit": "Both verbs mean to place a body in a grave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "orphaned"
+    }
+   }
   },
   {
    "number": 13,
@@ -201,7 +649,44 @@
     "text": "Strap for a knight bachelor, say?",
     "enumeration": "9"
    },
-   "solution": "SURCINGLE"
+   "solution": "SURCINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SURCINGLE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 29,
+       "note": "say asks for the words to be spoken, so they are taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a knight bachelor",
+       "at": 10,
+       "gives": "SIRSINGLE",
+       "note": "a knight is addressed as Sir, and a bachelor is an unmarried, or single, man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried knight needs a strap.",
+     "walkthrough": "A knight bachelor is a real British rank, a knight who belongs to no order of chivalry, but here 'bachelor' is taken at its everyday meaning of an unmarried man.",
+     "definitionFit": "It is a girth that goes round a horse's body to hold a blanket or saddle in place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bachelor"
+    }
+   }
   },
   {
    "number": 14,
@@ -215,7 +700,41 @@
     "text": "Scheme for model factory?",
     "enumeration": "5"
    },
-   "solution": "PLANT"
+   "solution": "PLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "factory?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scheme",
+       "at": 0,
+       "gives": "PLAN",
+       "note": "a scheme is a plan of action"
+      },
+      {
+       "words": "model",
+       "at": 11,
+       "gives": "T",
+       "note": "the Model T was Henry Ford's famous early car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a design for an ideal manufacturing works.",
+     "walkthrough": "'Model factory' looks like one phrase, an exemplary works or a maker of miniatures; split it, and the model is a Ford car.",
+     "definitionFit": "Industrial premises, such as a car works, go by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 15,
@@ -226,8 +745,68 @@
    },
    "length": 9,
    "clue": {
-    "text": "Highwayman's unfinished duct turns to depravity",
+    "text": "Highwayman's unfinished duet turns to depravity",
     "enumeration": "9"
+   },
+   "solution": "TURPITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depravity",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 13,
+         "note": "something unfinished lacks its end, so a last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Highwayman's",
+         "at": 0,
+         "gives": "TURPIN",
+         "note": "Dick Turpin was a notorious English highwayman, hanged in 1739"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 29,
+         "note": "turns can mean changes, so the letters move into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duet",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A song for two, left incomplete by a robber, becomes something wicked.",
+     "walkthrough": "'Unfinished' seems to describe the duet, but it is the highwayman who is cut short.",
+     "definitionFit": "Both nouns mean moral wickedness or vileness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfinished"
+    }
    }
   },
   {
@@ -242,7 +821,39 @@
     "text": "Ban on professional writer",
     "enumeration": "9"
    },
-   "solution": "PROSCRIBE"
+   "solution": "PROSCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ban",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "professional",
+       "at": 7,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "words": "writer",
+       "at": 20,
+       "gives": "SCRIBE",
+       "note": "a scribe is someone who writes or copies documents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author who earns a living by the pen has been barred.",
+     "definitionFit": "Both verbs mean to forbid something officially."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -256,7 +867,40 @@
     "text": "Pins deter crooked leader",
     "enumeration": "9"
    },
-   "solution": "PRESIDENT"
+   "solution": "PRESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leader",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crooked",
+       "at": 11,
+       "note": "crooked means bent out of shape, so the letters are not in their straight order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pins deter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The threat of being jabbed keeps a corrupt politician at bay.",
+     "walkthrough": "'Crooked leader' reads as a dishonest politician, but the two words part company: only 'leader' is the definition.",
+     "definitionFit": "A head of state, or of a company or club, is the one in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crooked"
+    }
+   }
   },
   {
    "number": 17,
@@ -270,7 +914,45 @@
     "text": "I'm a bachelor knight's weapon — lopsidedness",
     "enumeration": "9"
    },
-   "solution": "IMBALANCE"
+   "solution": "IMBALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lopsidedness",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0
+      },
+      {
+       "words": "a bachelor",
+       "at": 4,
+       "gives": "BA",
+       "note": "BA stands for Bachelor of Arts, a university degree and its holder"
+      },
+      {
+       "words": "knight's weapon",
+       "at": 15,
+       "gives": "LANCE",
+       "note": "a lance is the long spear a mounted knight carried"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unmarried knight's arms declare that they are not straight.",
+     "walkthrough": "'Bachelor knight' looks like one person, but the bachelor is a graduate and the knight belongs with the weapon.",
+     "definitionFit": "Something lopsided has more weight on one side than on the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bachelor"
+    }
+   }
   },
   {
    "number": 18,
@@ -284,7 +966,30 @@
     "text": "Kent's absolute quality?",
     "enumeration": "9"
    },
-   "solution": "SHEERNESS"
+   "solution": "SHEERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kent's",
+      "at": 0,
+      "meaning": "a town and former naval dockyard on the Isle of Sheppey, belonging to the English county of Kent"
+     },
+     {
+      "text": "absolute quality?",
+      "at": 7,
+      "meaning": "the state of being utter or complete, as in utter nonsense"
+     }
+    ],
+    "explanation": {
+     "surface": "The county of Kent is praised for its unqualified excellence.",
+     "walkthrough": "Kent is a county in south-east England, and the possessive points to one of its towns, a port at the mouth of the Medway.",
+     "definitionFit": "One sense is a port belonging to Kent; the other is the noun for being utter, or absolute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quality"
+    }
+   }
   },
   {
    "number": 19,
@@ -298,7 +1003,48 @@
     "text": "Shoe for the age of destruction",
     "enumeration": "5"
    },
-   "solution": "SABOT"
+   "solution": "SABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 5,
+       "note": "for says that the wanted word goes in front of another to make a longer one, so that other piece must come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "destruction",
+       "at": 20,
+       "gives": "SABOTAGE",
+       "note": "deliberate wrecking of machinery or equipment is sabotage"
+      },
+      {
+       "words": "the age",
+       "at": 9,
+       "gives": "AGE",
+       "note": "the word is used just as it stands, as the piece to be removed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is the footwear to suit an era of ruin.",
+     "walkthrough": "'The age of destruction' reads as an era. Instead, the shoe placed before 'age' would make the word for destruction.",
+     "definitionFit": "It is a wooden clog of the kind once worn by French peasants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 20,
@@ -312,7 +1058,40 @@
     "text": "Expert in fighting — can I act it?",
     "enumeration": "9"
    },
-   "solution": "TACTICIAN"
+   "solution": "TACTICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in fighting",
+       "at": 7,
+       "note": "fighting is a disorderly struggle, so the letters are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can I act it",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seasoned warrior wonders whether they could play the part on stage.",
+     "walkthrough": "The surface runs 'Expert in fighting' together, which also suits the answer, but 'in fighting' is needed as the anagram signal, leaving 'Expert' as a broad definition.",
+     "definitionFit": "Someone skilled at planning manoeuvres is a specialist, in war or in sport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fighting"
+    }
+   }
   },
   {
    "number": 21,
@@ -326,7 +1105,40 @@
     "text": "Conspirator in America's capital",
     "enumeration": "5"
    },
-   "solution": "CASCA"
+   "solution": "CASCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conspirator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that the wanted letters are found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America's capital",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plotter is at work in Washington.",
+     "walkthrough": "'America's capital' points to Washington, or to a letter A, but the words are used for their letters alone.",
+     "definitionFit": "He was one of the plotters against Julius Caesar, and in Shakespeare's play he strikes the first blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 22,
@@ -340,7 +1152,44 @@
     "text": "An acre without a shellfish",
     "enumeration": "5"
    },
-   "solution": "NACRE"
+   "solution": "NACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shellfish",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without means lacking, so something has to be removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An acre",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plot of land has no crustaceans on it.",
+     "walkthrough": "'Without a shellfish' is the natural phrase, but the break falls after 'a'. The answer is better known as the shiny lining of a shell, mother-of-pearl.",
+     "definitionFit": "Dictionaries give the word both for mother-of-pearl and for the mollusc that yields it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 23,
@@ -353,6 +1202,39 @@
    "clue": {
     "text": "Game played by Henry and Mother",
     "enumeration": "5"
+   },
+   "solution": "HALMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 15,
+       "gives": "HAL",
+       "note": "Hal is a familiar form of Henry, as with Shakespeare's Prince Hal"
+      },
+      {
+       "words": "Mother",
+       "at": 25,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A son and his mum pass the time together with a board game.",
+     "definitionFit": "It is a board game in which players hop their pieces across to the opposite corner, a forerunner of Chinese chequers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -367,7 +1249,12 @@
     "text": "Centre of the earth?",
     "enumeration": "5"
    },
-   "solution": "HEART"
+   "solution": "HEART",
+   "annotationWithheld": {
+    "why": "Centre of the earth? The answer is an anagram of 'earth', with 'Centre' as the definition, but no word in the clue signals the anagram",
+    "clue": "Centre of the earth?",
+    "answer": "HEART"
+   }
   },
   {
    "number": 24,
@@ -381,7 +1268,40 @@
     "text": "Recherche shapes or cubes",
     "enumeration": "7"
    },
-   "solution": "OBSCURE"
+   "solution": "OBSCURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recherche",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shapes",
+       "at": 10,
+       "note": "to shape something is to mould it, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or cubes",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is choosing between unusual geometric forms and plain cubes.",
+     "walkthrough": "'Shapes' looks like a noun paired with 'cubes', but it does its work as a verb. 'Recherche' is the French-derived word usually written with an accent, recherché.",
+     "definitionFit": "Something recherché is rare or known to very few people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shapes"
+    }
+   }
   },
   {
    "number": 25,
@@ -395,7 +1315,30 @@
     "text": "Medium between lands?",
     "enumeration": "7"
    },
-   "solution": "CHANNEL"
+   "solution": "CHANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium",
+      "at": 0,
+      "meaning": "a means by which something is conveyed, such as a television station"
+     },
+     {
+      "text": "between lands?",
+      "at": 7,
+      "meaning": "a stretch of sea separating two countries, like the one that divides England from France"
+     }
+    ],
+    "explanation": {
+     "surface": "A psychic is caught halfway from one country to another.",
+     "walkthrough": "'Medium' suggests someone who talks to spirits, but it is a means of communication; the other half is a strip of water.",
+     "definitionFit": "A route for communication is a medium, and a strait lies with a country on either side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Medium"
+    }
+   }
   },
   {
    "number": 26,
@@ -415,7 +1358,44 @@
      }
     ]
    },
-   "solution": "PATENTLEATHER"
+   "solution": "PATENTLEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not hidden -hide!",
+      "at": 0,
+      "note": "the whole clue also describes the answer, a skin so glossy that it is bound to be seen"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not hidden",
+       "at": 0,
+       "gives": "PATENT",
+       "note": "patent can mean obvious, open for all to see"
+      },
+      {
+       "words": "hide",
+       "at": 12,
+       "gives": "LEATHER",
+       "note": "a hide is an animal's skin, which is tanned to make leather"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone who is in plain view is urged to get out of sight.",
+     "walkthrough": "'Hide' sounds like an order to take cover, contradicting 'Not hidden', but it is an animal skin.",
+     "definitionFit": "It is a glossy, varnished skin used for shoes and handbags, and its shine makes it conspicuous."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hide"
+    }
+   }
   }
  ]
 }
