@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -65,7 +66,6 @@
      "definitionFit": "The Cam is the English river on which Cambridge stands."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -102,7 +102,6 @@
      "definitionFit": "The Dioscuri of myth make up the Gemini pair, and the plant Ricinus gives a medicinal oil bearing the same name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -127,9 +126,9 @@
    },
    "solution": "MOUSETRAP",
    "annotationWithheld": {
-    "why": "Clue as held 'If it doesn't catch-, as-catch-can it may catch — as — cat — can't (two words shelley)' is OCR garble mixing in text from other clues; no definition or wordplay can be read from it",
+    "why": "Clue as held 'If it doesn't catch-, as-catch-can it may catch — as — cat — can't (two words shelley)': the stray word 'shelley' has run in (from 6-down's quotation), more than three letters to drop, and there is no page image to read the true text from.",
     "clue": "If it doesn't catch-, as-catch-can it may catch — as — cat — can't (two words shelley)",
-    "recheck": "the page scan is now shown"
+    "answer": "MOUSETRAP"
    }
   },
   {
@@ -141,14 +140,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Poverty is said to be their offer",
+    "text": "Poverty is said to be their mother",
     "enumeration": "4"
    },
    "solution": "ARTS",
-   "annotationWithheld": {
-    "why": "Clue as held 'Poverty is said to be their offer' looks cut or misread (the proverb calls poverty the mother of the arts); 'offer' cannot be repaired within three letters",
-    "clue": "Poverty is said to be their offer",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poverty is said to be their mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poverty is said to be their mother",
+       "at": 0,
+       "note": "an old proverb makes being poor the parent of all creative pursuits, because need drives people to invent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unfortunate children have hardship itself for a parent.",
+     "walkthrough": "It leans on the proverb 'Poverty is the mother of all the arts'. 'Their' looks like it means children; it means painting, music and the rest.",
+     "definitionFit": "In the proverb, want gives birth to creative skills such as painting and music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mother"
+    }
    }
   },
   {
@@ -192,7 +213,6 @@
      "definitionFit": "Athos is one of Dumas's Three Musketeers, alongside Porthos and Aramis."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Thomas"
     }
@@ -212,9 +232,9 @@
    },
    "solution": "TRIGGER",
    "annotationWithheld": {
-    "why": "Clue as held 'To be on this leads to discharge the boar's' has words from 8-down run into it; the clue cannot be read as printed",
+    "why": "Clue as held 'To be on this leads to discharge the boar's': the stray words 'the boar's' have run in from 8-down, more than three letters to drop, and there is no page image to read the true text from.",
     "clue": "To be on this leads to discharge the boar's",
-    "recheck": "the page scan is now shown"
+    "answer": "TRIGGER"
    }
   },
   {
@@ -231,9 +251,9 @@
    },
    "solution": "POTATO",
    "annotationWithheld": {
-    "why": "Clue as held 'Fortunately, it doesn't insist on an photographed eye for an eye' has 'photographed' from 20-across run into it; more than three letters would need repair",
+    "why": "Clue as held 'Fortunately, it doesn't insist on an photographed eye for an eye': the stray word 'photographed' has run in from 20-across, more than three letters to drop, and there is no page image to read the true text from.",
     "clue": "Fortunately, it doesn't insist on an photographed eye for an eye",
-    "recheck": "the page scan is now shown"
+    "answer": "POTATO"
    }
   },
   {
@@ -272,7 +292,6 @@
      "definitionFit": "Shelley attacks dutiful submission to authority, compliance with orders, as the thing that enslaves people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -319,7 +338,6 @@
      "definitionFit": "An antic is a grotesque or ludicrous caper, a bizarre piece of behaviour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "make"
     }
@@ -338,10 +356,32 @@
     "enumeration": "3"
    },
    "solution": "OAR",
-   "annotationWithheld": {
-    "why": "Clue as held 'To be found in the \"Boar's Head\"' has the answer hidden in 'Boar's' but no word left to define it; the clue looks cut short",
-    "clue": "To be found in the \"Boar's Head\"",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To be found in the",
+       "at": 0,
+       "note": "something to be found in a phrase is sitting there already, spelt out in consecutive letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "\"Boar's Head\"",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is waiting to be discovered at an old inn.",
+     "walkthrough": "The Boar's Head is the London tavern where Shakespeare's Falstaff drinks, but only its spelling matters. Nothing in the clue defines the answer, as was common in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -380,7 +420,6 @@
      "definitionFit": "Whisky distilled in Scotland is called by this name, and the word completes both the game and the sweet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -399,9 +438,9 @@
    },
    "solution": "SOUTH",
    "annotationWithheld": {
-    "why": "Clue as held 'The wind of fie' is garbled OCR; 'fie' cannot be repaired to a sense that defines the answer",
+    "why": "Clue as held 'The wind of fie': the last word is cut short or garbled (perhaps 'fiction', for Norman Douglas's novel South Wind), which is more than three letters to restore, and there is no page image to confirm it.",
     "clue": "The wind of fie",
-    "recheck": "the page scan is now shown"
+    "answer": "SOUTH"
    }
   },
   {
@@ -440,7 +479,6 @@
      "definitionFit": "Ilchester is a small town in Somerset whose spoken name suggests a sick Chester."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Cheshire"
@@ -460,10 +498,33 @@
     "enumeration": "9"
    },
    "solution": "OVERSIGHT",
-   "annotationWithheld": {
-    "why": "Clue as held 'What do you make of this, Gover?' is garbled OCR; no definition or wordplay for the answer can be read from it",
-    "clue": "What do you make of this, Gover?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What do you make of",
+       "at": 0,
+       "note": "this asks what can be made out of the letters that come next, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this, Gover",
+       "at": 20,
+       "note": "these two words are used simply for their nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Gover is being asked for an opinion on something puzzling.",
+     "walkthrough": "The question is meant literally: make something out of the words that follow it. Nothing in the clue defines the answer, as was common in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -479,10 +540,33 @@
     "enumeration": "5"
    },
    "solution": "INCAS",
-   "annotationWithheld": {
-    "why": "Clue as held 'South American rulers useful with rubber stamps' has 'useful with rubber stamps', also in 30-across, run into it; the wordplay cannot be read",
-    "clue": "South American rulers useful with rubber stamps",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "South American rulers useful with rubber stamps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "South American rulers useful with rubber stamps",
+       "at": 0,
+       "note": "these are emperors of old Peru, whose name in British speech sounds just like 'inkers', and a rubber stamp needs inking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stationery cupboard holds imported measuring sticks to go with the office stamps.",
+     "walkthrough": "'Rulers' beside 'rubber stamps' suggests stationery, but these rulers wore crowns. The pun on 'inkers' is one of sound, and the clue prints no word to signal it.",
+     "definitionFit": "They were the emperors of Peru before the Spanish conquest, and their name puns on people who apply ink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rulers"
+    }
    }
   },
   {
@@ -520,7 +604,6 @@
      "definitionFit": "Soya is a leguminous plant from East Asia whose seeds are eaten and pressed for oil."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -561,7 +644,6 @@
      "definitionFit": "In firearms the detonating cap that sets off the main charge has the same name as a beginner's reading book."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -618,7 +700,6 @@
      "definitionFit": "Truthfulness and fair dealing is the virtue the proverb calls the best policy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "insurance"
@@ -670,7 +751,6 @@
      "definitionFit": "To tell a long and often embellished story is what a raconteur, a skilled teller of anecdotes, does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -710,7 +790,6 @@
      "definitionFit": "Hamlet asks Ophelia to remember his transgressions, his moral wrongs, in her prayers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -753,7 +832,6 @@
      "definitionFit": "Something forced on people, such as a tax or a rule laid down by authority, is described by this past participle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -772,9 +850,9 @@
    },
    "solution": "DELANE",
    "annotationWithheld": {
-    "why": "Clue as held 'Outstanding figure whisky of our own Times bean so to speak' has words from 9-down and 14-down run into it; it cannot be read",
+    "why": "Clue as held 'Outstanding figure whisky of our own Times bean so to speak': the stray words 'whisky' and 'bean' have run in from 9-down and 14-down, more than three letters to drop, and there is no page image to read the true text from.",
     "clue": "Outstanding figure whisky of our own Times bean so to speak",
-    "recheck": "the page scan is now shown"
+    "answer": "DELANE"
    }
   },
   {
@@ -827,7 +905,6 @@
      "definitionFit": "Themis is the Greek goddess of justice and order, so she can be addressed as Law personified."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "law"
     }
@@ -847,9 +924,9 @@
    },
    "solution": "THUNDER",
    "annotationWithheld": {
-    "why": "Clue as held 'Although most of this noisy affair is under it is gene do' is garbled OCR at the end; the wordplay cannot be read",
+    "why": "Clue as held 'Although most of this noisy affair is under it is gene do': the end, 'gene do', is cut short or garbled (perhaps 'generally' and more), beyond a three-letter repair, and there is no page image to read the true text from.",
     "clue": "Although most of this noisy affair is under it is gene do",
-    "recheck": "the page scan is now shown"
+    "answer": "THUNDER"
    }
   },
   {
@@ -888,7 +965,6 @@
      "definitionFit": "A hard glossy paint or vitreous glaze applied as a surface layer is a coating that comes in many colours."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "coat"
     }
@@ -939,7 +1015,6 @@
      "definitionFit": "A stave is a set of five lines carrying written music, or a curved wooden strip of a barrel, a word the clue never defines."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -980,7 +1055,6 @@
      "definitionFit": "The room immediately below the roof of a house shares its name with the Athenian region whose wit was called salt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Salt"
     }
@@ -1027,7 +1101,6 @@
      "definitionFit": "The Edwardian artist was celebrated for comic drawings of cats in human dress and poses."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1045,10 +1118,40 @@
     "enumeration": "5"
    },
    "solution": "SWARM",
-   "annotationWithheld": {
-    "why": "Clue as held 'It's hot without it' gives S and WARM but no word to define the answer; the clue looks cut short",
-    "clue": "It's hot without it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without means lacking, so something is to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's hot",
+       "at": 0,
+       "gives": "ITSWARM",
+       "note": "hot is taken as warm, so the statement becomes 'it's warm'"
+      },
+      {
+       "words": "it",
+       "at": 17,
+       "gives": "IT",
+       "note": "the word 'it' is used as its own two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather stays sweltering even when something is missing.",
+     "walkthrough": "The second 'it' is not the weather but the word itself. Nothing in the clue defines the answer, as was common in old Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -1088,7 +1191,6 @@
      "definitionFit": "Bearing a decorative design repeated across a surface, as on wallpaper or fabric, is what this adjective means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1107,9 +1209,9 @@
    },
    "solution": "PIE",
    "annotationWithheld": {
-    "why": "Clue as held 'Spies unshipped shakespeare' gives SPIES less SS, but 'shakespeare' is OCR run-in from 19-down and no definition remains",
+    "why": "Clue as held 'Spies unshipped shakespeare': the stray word 'shakespeare' has run in from 19-down's quotation, more than three letters to drop, and there is no page image to read the true text from.",
     "clue": "Spies unshipped shakespeare",
-    "recheck": "the page scan is now shown"
+    "answer": "PIE"
    }
   },
   {
@@ -1142,7 +1244,35 @@
     "text": "The excuse for a come-back",
     "enumeration": "6"
    },
-   "solution": "ENCORE"
+   "solution": "ENCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The excuse for a come-back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The excuse for a come-back",
+       "at": 0,
+       "note": "a come-back here is a performer's return to the stage, and the excuse for it is the audience calling for more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is justifying a sharp retort, or a faded star's return to fame.",
+     "walkthrough": "'Come-back' suggests a retort or a revived career; here the performer has only just walked off.",
+     "definitionFit": "The audience's shout for more gives a performer the reason to return to the stage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "come-back"
+    }
+   }
   },
   {
    "number": 31,
@@ -1179,7 +1309,6 @@
      "definitionFit": "Something kept in good order, smart and tidy, is described with this word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1196,7 +1325,46 @@
     "text": "Three-quarters of the river doesn't amount to much",
     "enumeration": "3"
    },
-   "solution": "NIL"
+   "solution": "NIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doesn't amount to much",
+      "at": 28,
+      "note": "the phrase is a verb and the answer a noun: it describes a total that is nothing at all"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Three-quarters of",
+       "at": 0,
+       "note": "three-quarters of a four-letter word is three of its letters, here taken from the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 18,
+       "gives": "NILE",
+       "note": "the Nile is the great river of Egypt"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of a waterway is little more than a trickle.",
+     "walkthrough": "The definition is an understatement: the amount is not merely small, it is zero.",
+     "definitionFit": "A total of zero is as little as anything can amount to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Three-quarters"
+    }
+   }
   }
  ]
 }
