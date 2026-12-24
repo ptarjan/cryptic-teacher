@@ -11,7 +11,7 @@ from pathlib import Path
 tmp = Path(tempfile.mkdtemp())
 os.environ["FAILED_INPUTS_FILE"] = str(tmp / "ledger.json")
 
-import _path  # noqa: E402,F401  puts tools/ on sys.path
+import _path  # puts tools/ on sys.path
 import clues_only
 import failed_inputs
 import known_grids as kg
