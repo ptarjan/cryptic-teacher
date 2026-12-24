@@ -97,7 +97,7 @@ def count():
                 continue
             out = Path(tmp) / Path(path).relative_to(puzzle_paths.PUZZLE_DIR)
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json_merge.puzzle_text(now), encoding="utf-8")
+            json_merge.save_puzzle(out, now)
             after.append(out)
             series = series_of(path)
             notes[series] += len(dropped)
