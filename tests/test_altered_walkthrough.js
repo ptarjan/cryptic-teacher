@@ -6,6 +6,9 @@
    - the walkthrough's steps build the word (DETRITAL), never the entered form
      (500ETR1TA50), which only the closing "Entered as" line shows;
    - a numeral alteration is said in plain words, not as "numeral";
+   - a cryptic definition whose answer is entered in code still tells the learner
+     that answer (SCOUNDRELS) beside the entry, and the nightly's rule
+     (tools/smoke/clue_checks.js) asks for both;
    - where the clue is printed at another number, the walkthrough says so before
      it quotes any of that clue's words, with the Pieces step open or not;
    - the newcomer tour names the word the pieces make, then the entered form. */
@@ -15,6 +18,7 @@ const os = require("os");
 const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
 const appSrc = require("../tools/app_src");
+const { walkthroughNames } = require("../tools/smoke/clue_checks.js");
 
 let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
@@ -54,6 +58,19 @@ const text = (html) => html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ");
   const line = t.L.typeItLine(t.entry("11-across"));
   check(line.includes("they make DETRITAL, entered as 500ETR1TA50. Type it"), "11-across: the tour names the word, then the entry: " + line);
   check(after === "then Roman numerals written as figures → grid entry (11)", "11-across: the formula's tail reads: " + after);
+}
+
+{
+  const t = open("listener-1220");
+  const e = t.entry("1-across");
+  const html = t.L.ladderFor(e).find((s) => s.key === "walkthrough").html;
+  check(text(html).includes("\u2192 SCOUNDRELS:") && text(html).includes(`Entered as ${e.solution}`),
+    `1-across: the walkthrough names the clue's answer and the coded entry: ${text(html)}`);
+  // The page's annotation holds the entry as its answer; the clue's word is the alteration's.
+  const clue = { ...e, annotation: t.L.annOf(e) };
+  check(clue.annotation.answer === e.solution && walkthroughNames(html, clue), "1-across: the nightly's rule passes it");
+  check(!walkthroughNames(html.replace(/SCOUNDRELS/g, e.solution), clue), "1-across: the entry alone is not the answer");
+  check(!walkthroughNames(html.replace("Entered as", "Written as"), clue), "1-across: nor is the answer without the entry");
 }
 
 {

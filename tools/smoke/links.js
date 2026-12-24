@@ -7,6 +7,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
   confirmArmed, cpToIdx, enough, entryId, fs, htmlEsc, inSlice, isAsking, late, openFromPicker, path, pickerRowFor, printedClue,
   registry, reopenForSweep, rungTemplateProse, saveFromAnotherTab, settleOpen, shape, shed, storage, stripTags,
   takeRung } = T;
+const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.js");
 // --- the picker says which puzzles you have finished ---
 // "Have I done this one?" is the first question the list has to answer. It is derived, not stored — from the saved letters against the
 // loaded solutions — so a change to either side can silently break it without
@@ -211,7 +212,11 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
       // Under four letters the answer turns up in the ladder's own fixed prose —
       // "Either two plain definitions" for TWO — so, as in the validator's
       // check_cryptic_definition_blocks, it is too short to call a leak.
-      const tooShort = ans.length < 4;
+      // Where the grid holds an altered entry (alteration) the learner's answer is the clue's
+      // own word, so that is kept back too, unless the clue prints it (listener-93 "See above").
+      const from = String((cd.e.alteration || {}).from || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+      const secrets = [ans, ...(clueText(cd.e).toUpperCase().split(/[^A-Z]+/).includes(from) ? [] : [from])]
+        .filter((s) => s.length >= 4);
       openClue(cd);
       // Climb to the rung BEFORE the walkthrough: every rung a learner can buy
       // without committing to the last one must leave the answer unspoken.
@@ -235,7 +240,7 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
           .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001")
           .replace(/<[^>]*>|&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
         for (const fixed of LADDER_PROSE) bare = bare.split(fixed).join("-");
-        assert(tooShort || !bare.includes(ans),
+        assert(!secrets.some((s) => bare.includes(s)),
           `${where}: a rung before the walkthrough spells the answer out — ` +
           registry["hint-body"].innerHTML);
       }
@@ -245,8 +250,9 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
         ((btn && btn.textContent) || "nothing"));
       takeRung(btn);
       // A clue the checker flagged shows "Being rewritten" in place of its walkthrough.
-      assert(answerShown(registry["hint-body"].innerHTML, ans) || registry["hint-body"].innerHTML.includes('class="redo-note"'),
-        `${where}: the walkthrough is where the answer finally appears: ` + registry["hint-body"].innerHTML);
+      assert(walkthroughNames(registry["hint-body"].innerHTML, cd.e) || registry["hint-body"].innerHTML.includes('class="redo-note"'),
+        `${where}: the walkthrough is where the answer finally appears (${clueWord(cd.e)}), ` +
+        `and an altered entry beside it: ` + registry["hint-body"].innerHTML);
     }
   }
 
@@ -631,10 +637,6 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
         `${id} ${entryId(e)}: the marked-up clue is no longer the clue: ${JSON.stringify(plain)}`);
       let at = 0;
       const spans = rs.map((r) => { const i = at; at += r.text.length; return { ...r, i }; });
-      const isLetter = (c) => !!c && /[A-Za-z]/.test(c);
-      const whole = (i, len) =>
-        !(isLetter(clueText(e)[i]) && isLetter(clueText(e)[i - 1])) &&
-        !(isLetter(clueText(e)[i + len - 1]) && isLetter(clueText(e)[i + len]));
       // Every character of a mark's span, in clue coordinates.
       const covered = {};
       for (const s of spans) {
@@ -664,25 +666,17 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
             `${id} ${entryId(e)}: the definition is printed in ${e.definitionSource}'s clue, but ` +
             `${cls} marks are lit in this clue: ` + registry["hint-clue"].innerHTML);
       }
-      for (const { text: frag } of e.wordplaySource ? [] : ann.indicators || []) {
+      for (const [k, { text: frag }] of e.wordplaySource ? [] : (ann.indicators || []).entries()) {
         if (!clueText(e).includes(frag)) continue;
         // An indicator is short and specific, so shortest-first guarantees it
         // wins any overlap outright: it must appear whole, in its own colour,
-        // on a whole word — unless the clue never has it as one, as in a
-        // run-together hashtag clue, where the part-word is all there is.
-        const hits = [];
-        for (let i = clueText(e).indexOf(frag); i >= 0; i = clueText(e).indexOf(frag, i + 1)) hits.push(i);
-        const anyWhole = hits.some((i) => whole(i, frag.length));
-        let ok = false;
-        for (const i of hits) {
-          if (ok) break;
-          if (anyWhole && !whole(i, frag.length)) continue;
-          ok = [...Array(frag.length).keys()].every((k) => (covered.ind || new Set()).has(i + k));
-        }
-        assert(ok,
-          `${id} ${entryId(e)}: ${JSON.stringify(frag)} was bought as an indicator but is not ` +
-          `marked on a whole word of the clue — a hint that has been paid for cannot ` +
-          `leave the screen: ` + registry["hint-clue"].innerHTML);
+        // where the page was told it sits (markAt), else on a whole word.
+        const filed = ((ann.markAt || {}).indicators || [])[k];
+        assert(indicatorMarked(clueText(e), frag, filed === undefined ? undefined : cpToIdx(clueText(e), filed),
+          covered.ind || new Set()),
+          `${id} ${entryId(e)}: ${JSON.stringify(frag)} was bought as an indicator but is not marked ` +
+          `${filed === undefined ? "on a whole word of the clue" : `at its place (${filed})`} — ` +
+          `a hint that has been paid for cannot leave the screen: ` + registry["hint-clue"].innerHTML);
       }
       // The definition may legitimately be interrupted — an &lit's indicator sits
       // inside it — so what is required of it is that none of it goes unmarked.
@@ -989,11 +983,11 @@ const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, a
     // letters only: esc() turns an apostrophe in FERMAT'S LAST THEOREM into an
     // entity, so a raw substring match would flake on the puzzle, not the code
     const bare = (s) => s.replace(/[^A-Za-z]/g, "");
-    assert(fitLine.includes('mark class="def"') && bare(fitLine).includes(bare(e.annotation.answer)),
+    assert(fitLine.includes('mark class="def"') && bare(fitLine).includes(bare(clueWord(e))),
       `${where}: the fit line must name both ends it is joining: ` + fitLine);
     // The fit line is the last thing the walkthrough says and names the answer,
     // so the answer is printed once, not again under it (02ee84cec57).
-    assert(!walk.includes("Answer:") && answerShown(walk, bare(e.annotation.answer).toUpperCase()),
+    assert(!walk.includes("Answer:") && answerShown(walk, bare(clueWord(e)).toUpperCase()),
       `${where}: with a fit line the answer is named there and printed once: ` + walk.slice(-400));
     delete e.annotation.explanation.definitionFit;
   }
