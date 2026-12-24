@@ -108,12 +108,13 @@ def outside(source):
             numbers.append(int(opens.group(1)))
         elif line == "fi  # part":
             within = False
-        elif re.search(r"(^|\s)check [^<\s]", line) and not within and not line.startswith("#"):
+        elif re.search(r"(^|\s)check [^<\s]", line) and not within and not line.lstrip().startswith("#"):
             loose.append(i)
     return loose + (["the last part never ends"] if within else []), numbers
 
 
 check("a shell check outside a part is caught", ([1], [0]), outside('check "a" 1 1\nif part 0; then\ncheck "b" 1 1\nfi  # part\n'))
+check("an indented one is caught, and an indented comment is not one", ([2], []), outside('  # the check then fails\n  check "a" 1 1\n'))
 check("a part with no number ends the script", 2, shell("parts 3; if part; then :; fi; echo on").returncode)
 check("a slice of another count ends the script", 2, shell("parts 3; echo on", "0/4").returncode)
 cut_shell = [(p, re.search(r"^parts (\d+)\b", p.read_text(encoding="utf-8"), re.M)) for p in sorted(TESTS.glob("test_*.sh"))]
