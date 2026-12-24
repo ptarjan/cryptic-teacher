@@ -15,8 +15,106 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "SPECIFY",
+    "sure": 96,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "BEAUTYSPOT",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TIPSYCAKE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "TUG",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LATE",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SOL",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "DREAMWORLD",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ONCIRCUIT",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "BEDROCK",
+    "sure": 82,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "VANILLA",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "AFFAIRS",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "REFRESHER",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SAM",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "UNANIMITY",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "ICES",
+    "sure": 80,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "YALE",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "PLOT",
+    "sure": 95,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "THREEBALLS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,8 +125,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "With age it may be at food for cattle",
+    "text": "With age it may be a food for cattle",
     "enumeration": "4"
+   },
+   "solution": "HERB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with tells you that the thing wanted has something added to it, so take that addition away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food for cattle",
+       "at": 21,
+       "gives": "HERBAGE",
+       "note": "herbage is the grass and other plants that cattle graze"
+      },
+      {
+       "words": "age",
+       "at": 5,
+       "gives": "AGE",
+       "note": "these three letters are added just as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something left to grow old may end up being fed to the cows.",
+     "walkthrough": "'With age' sounds like growing old, but 'age' is only three letters to add. The clue says what the answer turns into, so work back from the longer word.",
+     "definitionFit": "'It' is the plant itself, which becomes grazing for cattle once the extra letters are joined on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -42,6 +182,41 @@
    "clue": {
     "text": "The ridiculous part of 9 across",
     "enumeration": "4"
+   },
+   "solution": "BUTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ridiculous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 15,
+       "note": "part of says that only a portion of the longer word is wanted, taken as an unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9 across",
+       "at": 23,
+       "gives": "BUTTERCUP",
+       "note": "the clue number stands for the word entered at that light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One section of another clue is being called absurd.",
+     "definitionFit": "A figure of fun, someone who is always being laughed at, is ridiculous in the eyes of the mockers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ridiculous"
+    }
    }
   },
   {
@@ -55,6 +230,12 @@
    "clue": {
     "text": "It 'has been occupied by sappers in wartime, no doubt",
     "enumeration": "4"
+   },
+   "solution": "TYRE",
+   "annotationWithheld": {
+    "why": "It has been occupied by sappers in wartime, no doubt: sappers are the Royal Engineers, RE, and TYRE holds those letters, but no clue word gives the remaining TY, so the wordplay is not accounted for and the answer is only a crossing fit",
+    "clue": "It 'has been occupied by sappers in wartime, no doubt",
+    "answer": "TYRE"
    }
   },
   {
@@ -66,8 +247,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Give all 'the details here",
+    "text": "Give all the details here",
     "enumeration": "7"
+   },
+   "solution": "SPECIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give all the details here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give all the details here",
+       "at": 0,
+       "note": "to give every detail is to state something exactly, and 'here' is simply the space in the grid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A form asks the applicant to fill in every particular in the space below.",
+     "walkthrough": "The clue is close to a straight definition: 'here' poses as a box on a form, but the box is this entry in the grid.",
+     "definitionFit": "To set out every particular is to state something explicitly and in full."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -87,6 +296,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SALTCELLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so he won't need this",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on sets one piece directly against the next, which in a down entry means on top of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "SALT",
+       "note": "salt is an old informal word for an experienced seaman"
+      },
+      {
+       "words": "the drink store",
+       "at": 10,
+       "gives": "CELLAR",
+       "note": "a cellar is where wine and beer are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman guarding the ship's rum has no use for some piece of kit.",
+     "walkthrough": "The definition only points at 'this', a thing for the table. The joke is that a man who is himself called 'salt' has no need of a pot of it.",
+     "definitionFit": "A man already named after the seasoning has no need of the little table pot that holds it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sailor"
+    }
    }
   },
   {
@@ -106,6 +358,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEAUTYSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charming place",
+      "at": 0,
+      "meaning": "a place visited for its lovely scenery"
+     },
+     {
+      "text": "once popular with women",
+      "at": 15,
+      "meaning": "a small dark patch worn on the face, fashionable with ladies in the eighteenth century"
+     }
+    ],
+    "explanation": {
+     "surface": "Ladies used to flock to some delightful resort.",
+     "walkthrough": "It reads as one place that ladies used to visit. The second half is a cosmetic: a patch or mark on the face, once worn to set off a pale complexion.",
+     "definitionFit": "One sense is a scenic location; the other is the artificial mole that fashionable ladies stuck on their cheeks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -125,6 +402,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TIPSYCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tasty food, but not for teetotallers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tasty food, but not for teetotallers",
+       "at": 0,
+       "note": "teetotallers never touch alcohol, so this must be a pudding with drink in it, and its name suggests slight drunkenness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something delicious is served, but non-drinkers must go without.",
+     "walkthrough": "The dish is an old English pudding of sponge soaked in wine or sherry, rather like a trifle.",
+     "definitionFit": "This old-fashioned sponge pudding is soaked in sherry or brandy, so abstainers would have to refuse it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -136,8 +440,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "After this time' young Edward longed for it",
+    "text": "After this time young Edward longed for it",
     "enumeration": "4"
+   },
+   "solution": "YEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this time",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that one thing comes behind another, so the piece at the back must be removed to leave what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "longed for it",
+       "at": 29,
+       "gives": "YEARNED",
+       "note": "yearned means longed for something"
+      },
+      {
+       "words": "young Edward",
+       "at": 16,
+       "gives": "NED",
+       "note": "Ned is a pet form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once a certain period had passed, a boy called Edward began to pine for something.",
+     "walkthrough": "The clue runs backwards: put the boy's name behind the answer and you get a word for 'longed'. Take his name off that word again.",
+     "definitionFit": "Twelve months is a period of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "After"
+    }
    }
   },
   {
@@ -151,6 +497,40 @@
    "clue": {
     "text": "Whose lily may be this colour?",
     "enumeration": "9"
+   },
+   "solution": "YELLOWISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this colour",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 11,
+       "note": "may be says the letters could take another form, so they are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Whose lily",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's flower is being identified by its shade.",
+     "walkthrough": "'Whose lily' looks like a question about a flower's owner; the two words are only there for their nine letters.",
+     "definitionFit": "It describes a shade close to that of a lemon or a primrose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Whose"
+    }
    }
   },
   {
@@ -164,6 +544,42 @@
    "clue": {
     "text": "Fat container for use on country picnics?",
     "enumeration": "9"
+   },
+   "solution": "BUTTERCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for use on country picnics?",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fat",
+       "at": 0,
+       "gives": "BUTTER",
+       "note": "butter is a fat made from cream"
+      },
+      {
+       "words": "container",
+       "at": 4,
+       "gives": "CUP",
+       "note": "a cup is a small vessel that holds things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large hamper is being packed for a day out in the fields.",
+     "walkthrough": "'Fat container' looks like a bulging hamper, but 'fat' is a noun here, something to spread. The definition is only a hint, hence the question mark.",
+     "definitionFit": "A hint, not a synonym: this wild flower grows in the meadows where country picnics are held."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fat"
+    }
    }
   },
   {
@@ -177,6 +593,31 @@
    "clue": {
     "text": "An Eton colleger certainly has pull",
     "enumeration": "3"
+   },
+   "solution": "TUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Eton colleger",
+      "at": 0,
+      "meaning": "slang at Eton, the English boarding school, for one of the seventy scholars who live in College"
+     },
+     {
+      "text": "has pull",
+      "at": 27,
+      "meaning": "a sharp haul on a rope, or the small powerful boat that tows ships"
+     }
+    ],
+    "explanation": {
+     "surface": "A scholar at a famous school has influence in the right places.",
+     "walkthrough": "'Has pull' suggests influence, but the pulling is physical. The first half is Eton slang: collegers are the King's Scholars, as opposed to the oppidans who live in the town.",
+     "definitionFit": "Eton slang names a King's Scholar this way, and the towing boat or hard yank supplies the pulling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pull"
+    }
    }
   },
   {
@@ -190,6 +631,30 @@
    "clue": {
     "text": "Departed at night perhaps",
     "enumeration": "4"
+   },
+   "solution": "LATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Departed",
+      "at": 0,
+      "meaning": "dead, as in a reference to someone's deceased husband"
+     },
+     {
+      "text": "at night perhaps",
+      "at": 9,
+      "meaning": "far on in the day, when most people are in bed"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody left, possibly under cover of darkness.",
+     "walkthrough": "'Departed' looks like a verb for leaving, but it is the adjective for someone who has died.",
+     "definitionFit": "It describes a person who has died, and also an hour well on in the evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Departed"
+    }
    }
   },
   {
@@ -203,6 +668,30 @@
    "clue": {
     "text": "A note from the solar system",
     "enumeration": "3"
+   },
+   "solution": "SOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A note",
+      "at": 0,
+      "meaning": "the fifth note of the scale in tonic ...-fa, between fah and lah"
+     },
+     {
+      "text": "from the solar system",
+      "at": 7,
+      "meaning": "the Latin name for the sun, personified as a Roman god"
+     }
+    ],
+    "explanation": {
+     "surface": "A message has arrived from outer space.",
+     "walkthrough": "'A note' suggests a letter sent from space, but it is a note to be sung.",
+     "definitionFit": "It is a note of the sung scale, and also the sun, at the centre of the planets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -222,6 +711,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DRAGONFLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be used in dissecting",
+       "at": 13,
+       "note": "dissecting is cutting something into its parts, so the letters are taken apart and set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry flagon",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An empty wine jar serves as equipment in a biology class.",
+     "walkthrough": "'Dry flagon' looks like laboratory equipment, but it is wanted only for its letters. 'It' is the creature on the dissecting table.",
+     "definitionFit": "'It' is the thing being dissected, a long-bodied winged insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "flagon"
+    }
    }
   },
   {
@@ -233,7 +757,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "The sphere of of imagination in which children often live",
+    "text": "The sphere of imagination in which children often live",
     "enumeration": "5-5",
     "separators": [
      {
@@ -241,6 +765,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DREAMWORLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sphere of imagination in which children often live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sphere of imagination in which children often live",
+       "at": 0,
+       "note": "a sphere can be a globe or planet as well as a field of activity, and this one exists only in fancy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters spend much of their time in a realm of make-believe.",
+     "walkthrough": "'Sphere' does double work: it is a realm of activity, and also a globe like the one we live on.",
+     "definitionFit": "Someone absorbed in fantasy is said to live in one of these, as children at play often do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sphere"
+    }
    }
   },
   {
@@ -254,6 +806,42 @@
    "clue": {
     "text": "A shaft seems to have grown into a plant",
     "enumeration": "9"
+   },
+   "solution": "ARROWROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plant",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A shaft",
+       "at": 0,
+       "gives": "ARROW",
+       "note": "an arrow is a shaft shot from a bow"
+      },
+      {
+       "words": "seems to have grown",
+       "at": 8,
+       "gives": "ROOT",
+       "note": "a thing that has started growing has put down a root"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pole stuck in the ground has apparently come to life and sprouted.",
+     "walkthrough": "'A shaft' suggests a pole or a mine, but it is the kind fired by an archer.",
+     "definitionFit": "It is a tropical American plant whose tubers yield a fine starch used in cooking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "shaft"
+    }
    }
   },
   {
@@ -273,6 +861,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONCIRCUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The judge this is certainly moving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The judge this is certainly moving",
+       "at": 0,
+       "note": "'this' describes the judge, and 'moving' means travelling from town to town to hold court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge delivers a speech that stirs the emotions.",
+     "walkthrough": "'Moving' suggests emotion, but it is meant literally. English judges used to travel round a group of towns, holding the assizes in each.",
+     "definitionFit": "A judge travelling from one assize town to the next was described in these words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -286,6 +903,40 @@
    "clue": {
     "text": "Rode into the river",
     "enumeration": "4"
+   },
+   "solution": "ODER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 5,
+       "note": "into can mean turned into, so the letters change into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rode",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horseman went straight into the water.",
+     "walkthrough": "'Into' seems to say where the rider went, but it signals a change of form.",
+     "definitionFit": "This river runs along much of the border between Germany and Poland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -299,6 +950,35 @@
    "clue": {
     "text": "Rather a stunning thing with which to put baby to sleep!",
     "enumeration": "7"
+   },
+   "solution": "BEDROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather a stunning thing with which to put baby to sleep!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rather a stunning thing with which to put baby to sleep!",
+       "at": 0,
+       "note": "split the word in two: where a baby sleeps, then something heavy enough to stun, which is also what you do to a cradle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody recommends a marvellous new way of settling an infant.",
+     "walkthrough": "'Stunning' sounds like praise, but here it means knocking someone out. The clue plays on the two halves of the word and never mentions its ordinary meaning, solid ground beneath the soil.",
+     "definitionFit": "Its halves suggest a place to sleep and a heavy stone, which would certainly send anyone off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stunning"
+    }
    }
   },
   {
@@ -312,6 +992,33 @@
    "clue": {
     "text": "A popular flavouring for 26 down",
     "enumeration": "7"
+   },
+   "solution": "VANILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A popular flavouring for 26 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A popular flavouring for 26 down",
+       "at": 0,
+       "note": "the answer at 26 down is a cold treat, and this is its commonest flavour, taken from the pod of an orchid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A favourite taste is being recommended for another answer in the grid.",
+     "walkthrough": "This is a plain definition once 26 down is solved; until then, the crossing letters are the way in.",
+     "definitionFit": "The extract of this orchid's pods is the standard taste of frozen desserts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -325,6 +1032,35 @@
    "clue": {
     "text": "It takes a couple of seconds to arrange those of honour",
     "enumeration": "7"
+   },
+   "solution": "AFFAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a couple of seconds to arrange those of honour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes a couple of seconds to arrange those of honour",
+       "at": 0,
+       "note": "these seconds are people, the supporters who made the arrangements for each man in a duel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Matters of honour can be settled in a moment.",
+     "walkthrough": "'A couple of seconds' looks like a very short time. In a duel each man had a 'second', a friend who agreed the terms, so there were two of them.",
+     "definitionFit": "Add 'of honour' and you have the polite old name for duels, which the two seconds arranged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seconds"
+    }
    }
   },
   {
@@ -338,6 +1074,52 @@
    "clue": {
     "text": "We turn to the sergeant-major and get the bird!",
     "enumeration": "4"
+   },
+   "solution": "SMEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bird",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sergeant-major",
+       "at": 11,
+       "gives": "SM",
+       "note": "SM is the abbreviation for sergeant-major"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 3,
+         "note": "turn means to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "We",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers face their sergeant-major and are jeered for it.",
+     "walkthrough": "To 'get the bird' is British slang for being booed off a stage, but here the bird is a real one.",
+     "definitionFit": "It is a small black and white diving duck that visits Britain in winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -349,8 +1131,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "Maybe a costly drink If offered to a barrister",
+    "text": "Maybe a costly drink if offered to a barrister",
     "enumeration": "9"
+   },
+   "solution": "REFRESHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe a costly drink",
+      "at": 0,
+      "meaning": "a drink taken to revive you, which may be an expensive one"
+     },
+     {
+      "text": "offered to a barrister",
+      "at": 24,
+      "meaning": "an extra fee paid to counsel for each further day that a case lasts"
+     }
+    ],
+    "explanation": {
+     "surface": "Buying a round for a lawyer could prove expensive.",
+     "walkthrough": "The drink and the lawyer seem to belong to one scene. In English courts the word is also the name of a fee, which is why this one may be 'costly'.",
+     "definitionFit": "It is an informal word for a reviving drink, and the legal term for a barrister's additional daily fee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -364,6 +1171,34 @@
    "clue": {
     "text": "A foreign uncle",
     "enumeration": "3"
+   },
+   "solution": "SAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreign uncle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A foreign uncle",
+       "at": 0,
+       "note": "this uncle is no relation: he is the bearded figure in a starry top hat who stands for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a relative living overseas.",
+     "walkthrough": "For the British solver the United States is 'foreign'; the uncle is its national figure, not a member of the family.",
+     "definitionFit": "This is the first name of the uncle who personifies the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uncle"
+    }
    }
   },
   {
@@ -377,6 +1212,42 @@
    "clue": {
     "text": "The animal part of 17 across",
     "enumeration": "3"
+   },
+   "solution": "ROC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 11,
+       "note": "part of says that only a portion of the longer word is wanted, taken as an unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "17 across",
+       "at": 19,
+       "gives": "BEDROCK",
+       "note": "the clue number stands for the word entered at that light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One section of another answer turns out to be a beast.",
+     "walkthrough": "The 'animal' is a legendary one, so do not look for a farm or zoo creature.",
+     "definitionFit": "It is the gigantic bird of the Arabian Nights, which carried off Sinbad the Sailor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "animal"
+    }
    }
   },
   {
@@ -390,6 +1261,42 @@
    "clue": {
     "text": "A single turn, from Norway, maybe",
     "enumeration": "4"
+   },
+   "solution": "SOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A single turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 28,
+       "note": "maybe says things could be otherwise, so the letters may stand in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "from Norway",
+       "at": 15,
+       "gives": "OSLO",
+       "note": "Oslo is the capital city of Norway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone performer, possibly a Norwegian, takes the stage.",
+     "walkthrough": "The letters to rearrange are not printed: you have to think of the Norwegian capital first. 'Turn' is a stage act, not a rotation.",
+     "definitionFit": "A turn is an act on the stage, and this one is given by a lone performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -403,6 +1310,33 @@
    "clue": {
     "text": "Everyone agrees in it",
     "enumeration": "9"
+   },
+   "solution": "UNANIMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everyone agrees in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Everyone agrees in it",
+       "at": 0,
+       "note": "'it' is the state of affairs when nobody at all dissents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is some place or group where nobody ever argues.",
+     "walkthrough": "'In it' suggests a place or a club, but 'it' is an abstract noun, a state of complete agreement.",
+     "definitionFit": "It is the state of being all of one mind, with no dissenting voice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -416,6 +1350,33 @@
    "clue": {
     "text": "They are a kind of 21 across especially to children",
     "enumeration": "4"
+   },
+   "solution": "ICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are a kind of 21 across especially to children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are a kind of 21 across especially to children",
+       "at": 0,
+       "note": "the answer at 21 across is something that revives you, and children like theirs frozen, in a cone or on a stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters are particularly fond of one sort of thing named elsewhere in the grid.",
+     "walkthrough": "Only the drink sense of 21 across matters here, something cooling on a hot day, and not its legal sense.",
+     "definitionFit": "In Britain this is the everyday word for frozen treats, which cool children down on a hot day."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -429,6 +1390,49 @@
    "clue": {
     "text": "Russian who took a garden implement in novel fashion",
     "enumeration": "4"
+   },
+   "solution": "IVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who took",
+       "at": 8,
+       "note": "took says that something was added to what he already had, so remove it again to find him"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in novel fashion",
+       "at": 36,
+       "gives": "IVANHOE",
+       "note": "Ivanhoe is a novel by Sir Walter Scott, published in 1819"
+      },
+      {
+       "words": "a garden implement",
+       "at": 17,
+       "gives": "HOE",
+       "note": "a hoe is a long-handled tool for weeding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian made off with a gardener's tool by some new method.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book. The clue says what the man becomes with the tool added, so work back from the title.",
+     "definitionFit": "It is the Russian form of John, and a typical name for a Russian man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -442,6 +1446,31 @@
    "clue": {
     "text": "One of the keys to higher education abroad",
     "enumeration": "4"
+   },
+   "solution": "YALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the keys",
+      "at": 0,
+      "meaning": "a make of cylinder lock, and the flat serrated key that opens it"
+     },
+     {
+      "text": "higher education abroad",
+      "at": 19,
+      "meaning": "a famous university at New Haven, Connecticut, abroad to a British solver"
+     }
+    ],
+    "explanation": {
+     "surface": "Something helps a student to win a place at a foreign university.",
+     "walkthrough": "'One of the keys to' reads as a means of success, but this is a real key for a front door.",
+     "definitionFit": "It is the name of a common type of door key, and of an American university."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keys"
+    }
    }
   },
   {
@@ -455,6 +1484,31 @@
    "clue": {
     "text": "The bit of garden where things go according to plan?",
     "enumeration": "4"
+   },
+   "solution": "PLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bit of garden",
+      "at": 0,
+      "meaning": "a small piece of ground, such as one for growing vegetables"
+     },
+     {
+      "text": "where things go according to plan?",
+      "at": 18,
+      "meaning": "a scheme or secret plan, or the planned course of events in a story"
+     }
+    ],
+    "explanation": {
+     "surface": "One corner of the garden is flourishing just as the gardener intended.",
+     "walkthrough": "The clue reads as one tidy flower bed; the second half is about a scheme, or the planned events of a story.",
+     "definitionFit": "It is a small patch of ground, and also a scheme or storyline in which events follow a plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plan"
+    }
    }
   },
   {
@@ -474,6 +1528,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THREEBALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number of spheres for a man known as a relative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A number of spheres for a man known as a relative",
+       "at": 0,
+       "note": "the man is a pawnbroker, called 'uncle' in slang, and the spheres hang outside his shop as a sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a collection of globes to give to a member of the family.",
+     "walkthrough": "'Uncle' is British slang for a pawnbroker, who lends money on goods left with him. His traditional shop sign is a group of golden globes.",
+     "definitionFit": "The traditional sign of a pawnbroker, popularly called 'uncle', is this group of golden globes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
    }
   }
  ]
