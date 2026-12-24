@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-14",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "COMMONER",
    "2-down": "MATRIX",
@@ -37,8 +37,33 @@
    "23-across": "CAPACITY",
    "25-across": "WISTARIA",
    "26-across": "TISANE"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "OVERCOME",
+    "sure": 77,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EVERMORE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ESTATE",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "CARRIAGE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +77,35 @@
     "text": "He has not reached Westminster by scholarship",
     "enumeration": "8"
    },
-   "solution": "COMMONER"
+   "solution": "COMMONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has not reached Westminster by scholarship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has not reached Westminster by scholarship",
+       "at": 0,
+       "note": "Westminster is both a famous London school, which awards scholarships, and the home of Parliament, which people reach by votes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy has failed to win a scholarship to a famous London school.",
+     "walkthrough": "At some old English schools and colleges the word means a pupil without a scholarship. It also suits a member of the lower house of Parliament, who gets to Westminster by election.",
+     "definitionFit": "A student who pays his own way, or an elected member of Parliament's lower house, has not arrived on a scholarship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Westminster"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,6 +118,53 @@
    "clue": {
     "text": "One in the vessel goes for a voyage",
     "enumeration": "6"
+   },
+   "solution": "CRUISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a voyage",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in places one piece within another"
+      },
+      {
+       "text": "goes",
+       "at": 18,
+       "note": "goes tells of movement, so one piece travels to its place among the other's letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vessel",
+       "at": 7,
+       "gives": "CRUSE",
+       "note": "a cruse is an old word for a small earthenware pot or jar"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger on board a ship sets off on a sea trip.",
+     "walkthrough": "'Vessel' beside 'voyage' looks like a ship, but it is a pot, the kind that holds the widow's oil in the Bible.",
+     "definitionFit": "Both are journeys by sea, this one usually taken for pleasure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -79,7 +179,53 @@
     "text": "Mould the broken old vehicle with 9",
     "enumeration": "6"
    },
-   "solution": "MATRIX"
+   "solution": "MATRIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mould",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 10,
+         "note": "broken means no longer in one piece, so the letters are put together in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old vehicle",
+         "at": 17,
+         "gives": "TRAM",
+         "note": "a tram is a street vehicle on rails, which had vanished from most British towns by 1966"
+        }
+       ]
+      },
+      {
+       "words": "9",
+       "at": 34,
+       "gives": "IX",
+       "note": "IX is the Roman numeral for nine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must shape a wrecked old car using nine of something.",
+     "walkthrough": "'Mould' looks like a verb telling you to shape something, but it is a noun, the hollow form used for casting. The vehicle has to be worked out before its letters are mixed.",
+     "definitionFit": "In printing and metalwork it is the form in which something is cast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mould"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +239,32 @@
     "text": "Gilded bronze",
     "enumeration": "6"
    },
-   "solution": "ORMOLU"
+   "solution": "ORMOLU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gilded bronze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gilded bronze",
+       "at": 0,
+       "note": "the clue is a straight description of a decorative material, once used for clock cases and furniture mounts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay to find: this is a plain definition. The word comes from the French 'or moulu', ground gold.",
+     "definitionFit": "It is the gold-coloured metal used to decorate clocks and fine furniture."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +278,43 @@
     "text": "Are such studies concerned with producing more wall decoration?",
     "enumeration": "10"
    },
-   "solution": "EXTRAMURAL"
+   "solution": "EXTRAMURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are such studies concerned with producing more wall decoration?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "more",
+       "at": 42,
+       "gives": "EXTRA",
+       "note": "extra means more or additional"
+      },
+      {
+       "words": "wall decoration",
+       "at": 47,
+       "gives": "MURAL",
+       "note": "a mural is a picture painted on a wall"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks whether a course trains people to paint more walls.",
+     "walkthrough": "The word describes university courses for people who are not full-time students. Its Latin parts mean 'outside the walls', so the clue's question gives a false origin.",
+     "definitionFit": "Such courses are taught by a university to people outside its regular student body, and have nothing to do with painting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "studies"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +327,48 @@
    "clue": {
     "text": "The French in a commotion in Spain",
     "enumeration": "6"
+   },
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Spain",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a commotion",
+       "at": 14,
+       "gives": "TODO",
+       "note": "a to-do is a fuss or commotion"
+      },
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French people are caught up in a disturbance on Spanish soil.",
+     "walkthrough": "'The French' looks like a nation, but it is only the French word for 'the'. The definition gives no more than the country where the city stands.",
+     "definitionFit": "This historic city south of Madrid is a place to be found in that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -133,6 +382,35 @@
    "clue": {
     "text": "Is this how the striker is subdued?",
     "enumeration": "8"
+   },
+   "solution": "OVERCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this how the striker is subdued?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this how the striker is subdued?",
+       "at": 0,
+       "note": "in cricket the striker is the batsman facing the bowling, and the balls that may subdue him arrive in sets of six"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how a worker on strike is brought under control.",
+     "walkthrough": "'Striker' suggests a worker in dispute, but in cricket it is the batsman receiving the ball. The first half of the answer is cricket's word for a set of six balls.",
+     "definitionFit": "Someone subdued has been beaten or got the better of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "striker"
+    }
    }
   },
   {
@@ -146,6 +424,33 @@
    "clue": {
     "text": "The opposite of what the raven quoth\"",
     "enumeration": "8"
+   },
+   "solution": "EVERMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite of what the raven quoth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opposite of what the raven quoth",
+       "at": 0,
+       "note": "in Edgar Allan Poe's poem 'The Raven' the bird has one gloomy word, repeated again and again; the clue wants its opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone contradicts a talking bird.",
+     "walkthrough": "The poem's refrain is 'Quoth the Raven, \"Nevermore\"', so the clue asks for a word meaning always.",
+     "definitionFit": "It means always, the reverse of the bird's refrain that something will not happen again."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -159,6 +464,41 @@
    "clue": {
     "text": "Not at home, not mistaken, and without reserve",
     "enumeration": "8"
+   },
+   "solution": "OUTRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without reserve",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not at home",
+       "at": 0,
+       "gives": "OUT",
+       "note": "someone not at home is out"
+      },
+      {
+       "words": "not mistaken",
+       "at": 13,
+       "gives": "RIGHT",
+       "note": "someone not mistaken is right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who is away is correct and speaks quite openly.",
+     "walkthrough": "The clue reads as a list of three descriptions of one person; the first two are pieces and only the last defines.",
+     "definitionFit": "To say something openly and completely is to say it with nothing held back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
    }
   },
   {
@@ -173,7 +513,45 @@
     "text": "In August I, comrade, reached the final point",
     "enumeration": "8"
    },
-   "solution": "ULTIMATE"
+   "solution": "ULTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reached the final point",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In August",
+       "at": 0,
+       "gives": "ULT",
+       "note": "ult. in old business letters means 'of last month'; the puzzle appeared in September, so last month is August"
+      },
+      {
+       "words": "I",
+       "at": 10
+      },
+      {
+       "words": "comrade",
+       "at": 13,
+       "gives": "MATE",
+       "note": "a mate is a comrade or friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a comrade about arriving at the end of a journey in August.",
+     "walkthrough": "The abbreviation is short for the Latin 'ultimo', once common in commercial letters: 'yours of the 10th ult.' meant the 10th of last month.",
+     "definitionFit": "Something that has got as far as it can go is at its last or furthest stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "August"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,6 +564,48 @@
    "clue": {
     "text": "He's in superlative order",
     "enumeration": "6"
+   },
+   "solution": "BEHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "order",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "superlative",
+       "at": 8,
+       "gives": "BEST",
+       "note": "superlative means of the highest quality, or best"
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HE",
+       "note": "he's is 'he' with 's, which only joins it to the next word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is in tip-top condition.",
+     "walkthrough": "'Superlative order' reads as one phrase for excellent condition; split it, and 'order' stands alone as a command.",
+     "definitionFit": "Something done at a person's command is done at their bidding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -200,7 +620,12 @@
     "text": "Polish the advertisement, in short, and get a full cargo",
     "enumeration": "8"
    },
-   "solution": "SHIPLOAD"
+   "solution": "SHIPLOAD",
+   "annotationWithheld": {
+    "why": "'Polish the advertisement, in short, and get a full cargo': the letters are an anagram of 'Polish' (SHIPLO) plus AD, but the only word that could signal the anagram is 'Polish' itself, which would be indicator and fodder at once.",
+    "clue": "Polish the advertisement, in short, and get a full cargo",
+    "answer": "SHIPLOAD"
+   }
   },
   {
    "number": 12,
@@ -213,6 +638,55 @@
    "clue": {
     "text": "With a little science and some juice I produce something tasty",
     "enumeration": "6"
+   },
+   "solution": "SCAMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something tasty",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a little",
+         "at": 5,
+         "note": "a little of a word means only a small part from its start is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "science",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "some juice",
+       "at": 26,
+       "gives": "AMP",
+       "note": "juice is slang for electricity, and an amp is a unit of electric current"
+      },
+      {
+       "words": "I",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook with some scientific knowledge uses juice to make a delicious dish.",
+     "walkthrough": "'Juice' suggests fruit or gravy, but here it is the slang word for electric current.",
+     "definitionFit": "Large prawns, often fried in breadcrumbs, are a popular savoury dish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "juice"
+    }
    }
   },
   {
@@ -227,7 +701,47 @@
     "text": "Mark South American article to show infection",
     "enumeration": "10"
    },
-   "solution": "SCARLATINA"
+   "solution": "SCARLATINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "infection",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "SCAR",
+       "note": "a scar is a mark left by a wound"
+      },
+      {
+       "words": "South American",
+       "at": 5,
+       "gives": "LATIN",
+       "note": "Latin describes the Spanish- and Portuguese-speaking peoples of the Americas"
+      },
+      {
+       "words": "article",
+       "at": 20,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to label an object from Brazil or Peru as contaminated.",
+     "walkthrough": "'South American article' looks like an imported object, but 'article' is the grammatical kind.",
+     "definitionFit": "It is the medical name for scarlet fever, a disease that spreads from person to person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +761,30 @@
      }
     ]
    },
-   "solution": "QUICKMARCH"
+   "solution": "QUICKMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composition",
+      "at": 0,
+      "meaning": "a piece of music, here a brisk one for a military band"
+     },
+     {
+      "text": "an order",
+      "at": 15,
+      "meaning": "a command shouted to soldiers on parade to set them moving"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is studying how a religious or knightly order is made up.",
+     "walkthrough": "It reads as the make-up of some organisation; cut it in two and each half has a military sense, one for the band and one for the sergeant.",
+     "definitionFit": "It is a lively tune for soldiers to step to, and also the drill sergeant's command that starts them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Composition"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,6 +797,54 @@
    "clue": {
     "text": "It is obvious that one producer rises and another comes down",
     "enumeration": "8"
+   },
+   "solution": "APPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obvious",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 32,
+         "note": "rises means goes upwards, so in a down clue what it points at is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one producer",
+         "at": 19,
+         "gives": "PA",
+         "note": "a father produces children, and pa is a short word for him"
+        }
+       ]
+      },
+      {
+       "words": "another",
+       "at": 42,
+       "gives": "PARENT",
+       "note": "another producer of children is a parent, mother or father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the theatre or film world one impresario succeeds while a rival fails.",
+     "walkthrough": "'Producer' suggests show business, but these producers have children. 'Comes down' says that the second one reads downwards in the normal way.",
+     "definitionFit": "Both describe something plain for anyone to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "producer"
+    }
    }
   },
   {
@@ -274,7 +859,35 @@
     "text": "Remember this in the garden",
     "enumeration": "8"
    },
-   "solution": "MYOSOTIS"
+   "solution": "MYOSOTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remember this in the garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Remember this in the garden",
+       "at": 0,
+       "note": "the clue plays on the common English name of a small blue garden flower, a name that is itself a plea to be remembered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is given a reminder about a job to do outdoors.",
+     "walkthrough": "The answer is the botanical name of the forget-me-not. It comes from the Greek for 'mouse's ear', after the shape of the leaves.",
+     "definitionFit": "The plant is the forget-me-not, so its everyday name asks you to remember it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Remember"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +901,42 @@
     "text": "Does she desert the furniture designer?",
     "enumeration": "8"
    },
-   "solution": "SHERATON"
+   "solution": "SHERATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the furniture designer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "she",
+       "at": 5,
+       "gives": "SHE",
+       "note": "the word is used exactly as it stands"
+      },
+      {
+       "words": "desert",
+       "at": 9,
+       "gives": "RATON",
+       "note": "to rat on people is to desert or betray them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a woman is leaving a man who designs furniture.",
+     "walkthrough": "'Desert' gives two words run together, a slang verb and its preposition. The designer is Thomas, famous in England in the late 1700s.",
+     "definitionFit": "Thomas of that name was one of the great English cabinet-makers, with Chippendale and Hepplewhite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +950,41 @@
     "text": "Ay, his crypt may be used for mental cases",
     "enumeration": "10"
    },
-   "solution": "PSYCHIATRY"
+   "solution": "PSYCHIATRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for mental cases",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be used",
+       "at": 14,
+       "note": "may be used tells you to treat the letters as raw material for making something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ay, his crypt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that a man's burial vault could house disturbed patients.",
+     "walkthrough": "The definition is in the blunt language of 1966; it means the branch of medicine for such patients.",
+     "definitionFit": "This branch of medicine exists to treat people with illnesses of the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cases"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +998,30 @@
     "text": "Twin for sprinkling",
     "enumeration": "6"
    },
-   "solution": "CASTOR"
+   "solution": "CASTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twin",
+      "at": 0,
+      "meaning": "one of the heavenly pair in Gemini, whose brother is Pollux"
+     },
+     {
+      "text": "for sprinkling",
+      "at": 5,
+      "meaning": "a small pot with holes in its lid, used to shake out sugar or pepper"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as an odd use for a brother or sister; cut it in two and a Greek myth meets the tea table.",
+     "definitionFit": "He is the mortal brother of Pollux in Greek myth, and the word also names a shaker for sugar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Twin"
+    }
+   }
   },
   {
    "number": 20,
@@ -329,6 +1034,58 @@
    "clue": {
     "text": "There's a mix-up, sire, over the artist and a feature of the landscape",
     "enumeration": "6"
+   },
+   "solution": "SIERRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a feature of the landscape",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "over means above, so in a down clue this piece is written higher than the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "There's a mix-up",
+         "at": 0,
+         "note": "a mix-up is a muddle, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sire",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "the artist",
+       "at": 29,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courtier tells the king of confusion about a painter and part of his scene.",
+     "walkthrough": "'Sire' looks like a respectful address to a king, but it is there for its letters.",
+     "definitionFit": "It is a range of jagged mountains, such as those in Spain or California."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sire"
+    }
    }
   },
   {
@@ -349,7 +1106,35 @@
      }
     ]
    },
-   "solution": "AYEAYE"
+   "solution": "AYEAYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A co-operative animal, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A co-operative animal, it seems",
+       "at": 0,
+       "note": "the creature's name sounds like a sailor's willing reply to an order, so it seems ready to do as it is told"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature appears to be helpful and willing.",
+     "walkthrough": "The animal is a lemur of Madagascar that comes out at night. Its name matches the sailor's phrase for 'yes, I shall do it'.",
+     "definitionFit": "The lemur's name looks like a sailor agreeing to an order, so it appears eager to help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "co-operative"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1148,52 @@
     "text": "Declare a lock turned",
     "enumeration": "6"
    },
-   "solution": "ASSERT"
+   "solution": "ASSERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8,
+       "gives": "A"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 15,
+         "note": "turned means facing the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lock",
+         "at": 10,
+         "gives": "TRESS",
+         "note": "a tress is a long lock of hair"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at customs must own up to having opened a lock.",
+     "walkthrough": "'Lock' beside 'turned' suggests a key and a door, but this lock grows on a head.",
+     "definitionFit": "Both mean to state something firmly as true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1207,46 @@
     "text": "Ability to surpass a cathedral town",
     "enumeration": "8"
    },
-   "solution": "CAPACITY"
+   "solution": "CAPACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ability",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "surpass",
+       "at": 11,
+       "gives": "CAP",
+       "note": "to cap something is to outdo or surpass it"
+      },
+      {
+       "words": "a",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "words": "cathedral town",
+       "at": 21,
+       "gives": "CITY",
+       "note": "in Britain a town with a cathedral was traditionally given the rank of city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has the talent to outshine a place with a great church.",
+     "walkthrough": "In Britain the link between having a cathedral and being called a city is traditional, though it is no longer a rule.",
+     "definitionFit": "Both words describe what a person has the power or talent to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "town"
+    }
+   }
   },
   {
    "number": 24,
@@ -391,7 +1260,33 @@
     "text": "\"He had his jest, and they had his- \"(Dryden)",
     "enumeration": "6"
    },
-   "solution": "ESTATE"
+   "solution": "ESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"He had his jest, and they had his- \"(Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"He had his jest, and they had his- \"(Dryden)",
+       "at": 0,
+       "note": "the missing word ends a line from Dryden's satire 'Absalom and Achitophel', about a spendthrift nobleman who lost his wealth to hangers-on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes a man who got his laugh while others profited from him.",
+     "walkthrough": "The line mocks Zimri, Dryden's portrait of the Duke of Buckingham. Fools amused him and took his fortune, so the blank is his property.",
+     "definitionFit": "The blank is everything the man owned, his land and fortune, which passed to those who flattered him."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -405,7 +1300,41 @@
     "text": "Knew the song to be a climber",
     "enumeration": "8"
    },
-   "solution": "WISTARIA"
+   "solution": "WISTARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a climber",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knew",
+       "at": 0,
+       "gives": "WIST",
+       "note": "wist is the old past tense of 'wit', to know"
+      },
+      {
+       "words": "the song",
+       "at": 5,
+       "gives": "ARIA",
+       "note": "an aria is a song in an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recognised that a song was about a mountaineer.",
+     "walkthrough": "'Knew' calls for an archaic verb, as in the biblical 'he wist not'. The climber grows up walls, not mountains.",
+     "definitionFit": "It is a twining garden plant with hanging mauve flowers that grows up walls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climber"
+    }
+   }
   },
   {
    "number": 26,
@@ -419,7 +1348,51 @@
     "text": "It comes back rational as a drink",
     "enumeration": "6"
    },
-   "solution": "TISANE"
+   "solution": "TISANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 3,
+         "note": "comes back means returns, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It",
+         "at": 0,
+         "gives": "IT"
+        }
+       ]
+      },
+      {
+       "words": "rational",
+       "at": 14,
+       "gives": "SANE",
+       "note": "a rational person is sane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something returns in a sensible state after being turned into a beverage.",
+     "definitionFit": "It is a herbal tea, such as camomile or mint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rational"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,6 +1405,34 @@
    "clue": {
     "text": "Tandem had to suffice because this was too expensive",
     "enumeration": "8"
+   },
+   "solution": "CARRIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tandem had to suffice because this was too expensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tandem had to suffice because this was too expensive",
+       "at": 0,
+       "note": "this recalls the music-hall song 'Daisy Bell', whose poor suitor offers a bicycle made for two in place of a grander wedding vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone settles for a bicycle for two because the alternative costs too much.",
+     "walkthrough": "The song runs 'It won't be a stylish marriage', and the suitor goes on to say what he can't afford before promising Daisy a seat on the tandem.",
+     "definitionFit": "In the song, the horse-drawn vehicle usual at a stylish wedding is beyond the suitor's means."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]
