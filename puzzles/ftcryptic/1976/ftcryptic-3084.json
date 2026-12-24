@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -424,10 +425,39 @@
     "enumeration": "6"
    },
    "solution": "ORDEAL",
-   "annotationWithheld": {
-    "why": "Held as 'A trial, alternatively a ness transaction.': the OCR has lost the start of 'business' (or other words) before 'ness', more than three letters, and no scan is held to restore it.",
-    "clue": "A trial, alternatively a ness transaction.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "alternatively",
+       "at": 9,
+       "gives": "OR",
+       "note": "or introduces an alternative"
+      },
+      {
+       "words": "a business transaction",
+       "at": 23,
+       "gives": "DEAL",
+       "note": "a deal is an agreement to buy or sell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court case could instead be settled as a piece of commerce.",
+     "walkthrough": "The trial is a painful experience, not a court case.",
+     "definitionFit": "Both are severe tests of endurance or character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
    }
   },
   {
@@ -1040,7 +1070,35 @@
     "text": "She was initially unpopular in WW1",
     "enumeration": "4"
    },
-   "solution": "DORA"
+   "solution": "DORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was initially unpopular in WW1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was initially unpopular in WW1",
+       "at": 0,
+       "note": "'initially' points to initials: a wartime British law was known by its own, which happen to spell a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was disliked at the start of the First World War.",
+     "walkthrough": "The Defence of the Realm Act of 1914 gave the British government sweeping powers, from censorship to pub hours; cartoonists drew it as a disagreeable old lady.",
+     "definitionFit": "The initials of the Defence of the Realm Act, a resented wartime law, make a woman's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 22,

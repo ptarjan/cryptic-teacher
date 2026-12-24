@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1192,7 +1193,48 @@
     "text": "Large amounts of food in a ship",
     "enumeration": "6"
    },
-   "solution": "STACKS"
+   "solution": "STACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large amounts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 25,
+       "gives": "SS",
+       "note": "SS stands for steamship, the prefix to a ship's name"
+      },
+      {
+       "words": "food",
+       "at": 17,
+       "gives": "TACK",
+       "note": "tack is food, as in the hard tack or ship's biscuit sailors ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel's hold is loaded with provisions.",
+     "walkthrough": "'Large amounts of food' reads as one phrase, but the definition stops after 'amounts'.",
+     "definitionFit": "Informally, both mean plenty of something, as in having heaps of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "food"
+    }
+   }
   },
   {
    "number": 24,

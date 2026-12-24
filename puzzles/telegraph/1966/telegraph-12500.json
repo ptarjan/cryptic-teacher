@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -521,10 +522,39 @@
     "enumeration": "5"
    },
    "solution": "TOXIN",
-   "annotationWithheld": {
-    "why": "Canned beef? It should on no account be consumed! = TOXIN: OX (beef) inside TIN, but 'Canned' is the only word for both TIN and the container indicator, so one word does two jobs.",
-    "clue": "Canned beef? It should on no account be consumed!",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should on no account be consumed",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Canned",
+       "at": 0,
+       "gives": "TIN",
+       "note": "canned means in a tin, the British word for a can"
+      },
+      {
+       "words": "beef",
+       "at": 7,
+       "gives": "OX",
+       "note": "beef is the meat of an ox, so the animal stands for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gives a stern warning against eating corned beef.",
+     "definitionFit": "This is a poison, so nobody should ever swallow it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Canned"
+    }
    }
   },
   {

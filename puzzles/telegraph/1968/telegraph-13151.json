@@ -82,7 +82,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -715,10 +716,38 @@
     "enumeration": "6"
    },
    "solution": "GAMBOL",
-   "annotationWithheld": {
-    "why": "Medical man imprisoned for a harmless frolic: MB inside GAOL, but 'imprisoned' is the only word for both GAOL and the container",
-    "clue": "Medical man imprisoned for a harmless frolic",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a harmless frolic",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 12,
+       "gives": "GAOL",
+       "note": "imprisoned means in a gaol, the older British spelling of jail"
+      },
+      {
+       "words": "Medical man",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree, so it stands for a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is unjustly jailed over an innocent bit of fun.",
+     "definitionFit": "To skip about playfully is an innocent sort of romp, and the word is a noun too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imprisoned"
+    }
    }
   },
   {

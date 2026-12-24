@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -279,7 +280,41 @@
     "text": "Downhearted crowd indeed",
     "enumeration": "9"
    },
-   "solution": "DEPRESSED"
+   "solution": "DEPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Downhearted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 18,
+       "gives": "DEED",
+       "note": "indeed means in DEED, once the word is split in two"
+      },
+      {
+       "words": "crowd",
+       "at": 12,
+       "gives": "PRESS",
+       "note": "a press is a throng of people packed together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mass of people really are feeling low.",
+     "walkthrough": "'Indeed' looks like mere emphasis, but cut after its second letter it is an instruction.",
+     "definitionFit": "Both describe someone in low spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 5,

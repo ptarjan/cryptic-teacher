@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1144,10 +1145,39 @@
     "enumeration": "6"
    },
    "solution": "SQUIDS",
-   "annotationWithheld": {
-    "why": "'Sea creatures, the common equivalent of a pound when shipped': QUID inside SS, but 'shipped' is the only word for both SS and the container, so it does two jobs",
-    "clue": "Sea creatures, the common equivalent of a pound when shipped",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "shipped",
+       "at": 53,
+       "gives": "SS",
+       "note": "shipped means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "the common equivalent of a pound",
+       "at": 15,
+       "gives": "QUID",
+       "note": "quid is common British slang for a pound sterling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marine animals are priced at their everyday weight once they have been sent off by boat.",
+     "walkthrough": "The 'pound' is money, not weight, and 'common' means it is slang.",
+     "definitionFit": "These are ten-armed molluscs that live in the ocean, relatives of the octopus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {

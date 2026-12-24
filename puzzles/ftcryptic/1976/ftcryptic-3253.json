@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1473,10 +1474,39 @@
     "enumeration": "6"
    },
    "solution": "SCREWS",
-   "annotationWithheld": {
-    "why": "'Prison officers find the gang aboard': CREW (gang) inside SS (steamship), but 'aboard' would have to supply both SS and the container indicator.",
-    "clue": "Prison officers find the gang aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prison officers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 30,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "the gang",
+       "at": 21,
+       "gives": "CREW",
+       "note": "a crew is a gang of people working together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jailers track down a band of crooks on a ship.",
+     "walkthrough": "The definition is British slang for the people who guard a jail.",
+     "definitionFit": "This is British slang for warders, the staff who guard inmates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   }
  ]

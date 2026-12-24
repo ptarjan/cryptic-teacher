@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1121,10 +1122,39 @@
     "enumeration": "6"
    },
    "solution": "SCREWS",
-   "annotationWithheld": {
-    "why": "The prison officers find the company aboard (6): CREW inside SS, but 'aboard' is the only word for both the ship SS and the container indicator, so it does two jobs",
-    "clue": "The prison officers find the company aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The prison officers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 37,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "the company",
+       "at": 25,
+       "gives": "CREW",
+       "note": "a ship's company is its crew, all the people who work on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jailers discover that the firm is on the ship.",
+     "walkthrough": "The 'company' is not a business but the people who sail a ship; the definition is British slang.",
+     "definitionFit": "This is British slang for warders, the staff who guard inmates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {

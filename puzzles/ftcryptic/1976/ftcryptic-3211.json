@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -318,10 +319,39 @@
     "enumeration": "6"
    },
    "solution": "SPECKS",
-   "annotationWithheld": {
-    "why": "'Spots the measure aboard': PECK (measure) inside SS (ship) gives SPECKS, but 'aboard' is the only word for both the letters SS and the container indicator, so one word does two jobs.",
-    "clue": "Spots the measure aboard",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 18,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "the measure",
+       "at": 6,
+       "gives": "PECK",
+       "note": "a peck is an old dry measure, a quarter of a bushel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody on a ship notices the ruler.",
+     "walkthrough": "'Spots' looks like a verb meaning notices, but it is a plural noun.",
+     "definitionFit": "Both are tiny marks, as of dirt or dust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
    }
   },
   {
