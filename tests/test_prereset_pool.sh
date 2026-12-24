@@ -91,9 +91,15 @@ CT_CLOUD_DIR="$tree/no-cloud" . "$(dirname "$SCRIPT")/cloud_lane.sh"
 now() { echo "$EPOCHREALTIME"; }
 FAIL_ID="pooltest-$$-5"
 run_claude() {
+  local n
   echo "start $1 $(now)" >>"$EVENTS"
   [ -n "${3:-}" ] && { echo "solve $1" >>"$EVENTS"; echo '{}' >"$3"; }
   sleep "$(awk -v r="$RANDOM" 'BEGIN{printf "%.2f", 0.5 + (r % 40) / 100}')"
+  # At width 2 the third run starts in the first one's slot: the second is still going then, however slow
+  # the pool's turn. The bound only ends a pool that drains first, which the refill check then fails.
+  if [ "$1" = "pooltest-$$-2" ]; then
+    for (( n = 0; n < 600; n++ )); do ! grep -q "^start pooltest-$$-3 " "$EVENTS" || break; sleep 0.1; done
+  fi
   echo "end $1 $(now)" >>"$EVENTS"
   echo "done $1" >"/tmp/ct-prereset-$1.txt"
   [ "$1" != "$FAIL_ID" ]
@@ -803,7 +809,7 @@ check "killed twice, its conversation is resumed, next in the queue" \
 # loop top, adopts the runs in flight, reaps them with the new code, and goes
 # on with the queue. A harness of the pool's own functions stands in for the
 # script, and its "sync" rewrites the harness, as a sync moving the tree does.
-# Two runs outlast the sync, so they are in flight at the exec.
+# Each step waits for the event before it, not for a time.
 HARNESS="$tree/harness.sh"
 REEXEC_EVENTS="$tree/reexec-events"
 cat >"$HARNESS" <<'EOF'
@@ -846,12 +852,28 @@ if [ -n "${CT_PRERESET_STATE:-}" ]; then
   echo "adopted $$ ${POOL_RUNS[*]}" >>"$EVENTS"
 fi
 SHELL_SUM=$(shell_sum)
+# Wait until a line of the events starts with $1. The bound only ends a pool that hangs: it is a failure.
+until_event() {
+  local n
+  for (( n = 0; n < 600; n++ )); do ! grep -q "^$1" "$EVENTS" || return 0; sleep 0.1; done
+  echo "ALERT no event: $1" >>"$EVENTS"
+}
+# x1 ends once a sync is due by the clock; every other run outlasts the exec.
 run_claude() {
   echo "start $1 $CODE" >>"$EVENTS"
-  case "$1" in *-x1) sleep 1.5 ;; *-x2|*-x3) sleep 4 ;; *) sleep 0.5 ;; esac
+  case "$1" in *-x1) sleep 1.5 ;; *) until_event adopted; sleep 0.5 ;; esac
   echo "end $1" >>"$EVENTS"
 }
-finish_puzzle() { WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""; echo "ok $1 $CODE $$" >>"$EVENTS"; }
+# x1's landing lasts until its slot is refilled, so the sync comes due under it.
+finish_puzzle() {
+  WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
+  case "$1" in *-x1) echo "landing $1" >>"$EVENTS"; until_event "start ${1%1}4 " ;; esac
+  echo "ok $1 $CODE $$" >>"$EVENTS"
+}
+# No sync before x1's landing: a run that has ended but is not landing yet is adopted like one still
+# going, so whether x1 was among the adopted hung on the clock.
+eval "clock_$(declare -f pool_sync_due)"
+pool_sync_due() { grep -q '^landing' "$EVENTS" && clock_pool_sync_due; }
 finished_puzzle() { :; }
 handle_failed_run() { echo "fail $1 $CODE" >>"$EVENTS"; }
 sync_wave() {
@@ -895,12 +917,16 @@ echo "finished $$ $CODE" >>"$EVENTS"
 EOF
 reexec_ids=""; for i in $(seq 1 6); do reexec_ids="$reexec_ids pooltest-$$-x$i"; done
 mkdir -p "$tree/runs"
+: >"$REEXEC_EVENTS"
 EVENTS="$REEXEC_EVENTS" IDS="$reexec_ids" SCRIPT="$SCRIPT" tree="$tree" \
   bash "$HARNESS" >"$tree/reexec-out" 2>&1
 check "the re-exec ran the harness to its end, onto the new code" "new" \
   "$(awk '$1 == "finished" { print $3 }' "$REEXEC_EVENTS")"
 # x1 ends first, and the sync that brings the new code waits for its landing while its slot is
 # refilled (x4, by the old code), so three are in flight at the exec.
+check "the sync waits for the landing under way, and the old code refills its slot meanwhile" \
+  "landing pooltest-$$-x1,start pooltest-$$-x4 old,ok pooltest-$$-x1 old,sync 3" \
+  "$(awk '$1 == "landing" { on = 1 } on { print $1, $2 ($3 == "" ? "" : " " $3) } $1 == "sync" { exit }' "$REEXEC_EVENTS" | paste -sd, -)"
 check "it adopted the three runs in flight" "3" \
   "$(awk '$1 == "adopted" { print NF - 2 }' "$REEXEC_EVENTS")"
 check "each id started once and committed once, none failed" "6 6 0" \
