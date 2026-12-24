@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -438,10 +439,38 @@
     "enumeration": "5"
    },
    "solution": "CADGE",
-   "annotationWithheld": {
-    "why": "Beg to get duke imprisoned? (5): the parse is D (duke) inside CAGE, but 'imprisoned' is the only word for both CAGE and the insertion, so one word does two jobs",
-    "clue": "Beg to get duke imprisoned?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beg to get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "imprisoned",
+       "at": 16,
+       "gives": "CAGE",
+       "note": "imprisoned means in a cage"
+      },
+      {
+       "words": "duke",
+       "at": 11,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pleads for a nobleman to be locked up.",
+     "walkthrough": "'Get duke imprisoned' reads as one phrase, but the definition stops at 'get'. 'Imprisoned' says both what the container is and that something is inside it.",
+     "definitionFit": "To obtain something by begging or sponging, as in scrounging a cigarette from a friend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {
