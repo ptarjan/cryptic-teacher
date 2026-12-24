@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -217,10 +218,39 @@
     "enumeration": "6"
    },
    "solution": "SHACKS",
-   "annotationWithheld": {
-    "why": "Horse shipped for shore buildings (SHACKS): HACK in SS, where 'shipped' is the only word for both the SS and the container, so it does two jobs",
-    "clue": "Horse shipped for shore buildings",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shore buildings",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "shipped",
+       "at": 6,
+       "gives": "SS",
+       "note": "shipped means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "Horse",
+       "at": 0,
+       "gives": "HACK",
+       "note": "a hack is a horse for ordinary riding, or one let out for hire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is sent by sea in exchange for some property on the coast.",
+     "walkthrough": "'shipped' looks like transport by sea; here it supplies both the vessel and the idea of being inside it.",
+     "definitionFit": "Simple wooden huts often stand along a beach, used by fishermen or bathers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shipped"
+    }
    }
   },
   {

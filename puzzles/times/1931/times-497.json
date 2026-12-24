@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -88,9 +89,9 @@
    },
    "solution": "TYPIST",
    "annotationWithheld": {
-    "why": "Clue held as 'Hers is a key in-': cut short at a line break (probably 'industry'), and no scan gives the rest.",
+    "why": "Held as 'Hers is a key in-', which is cut short in the middle of a word at a line break, and there is no page image to supply the rest.",
     "clue": "Hers is a key in-",
-    "recheck": "the page scan is now shown"
+    "answer": "TYPIST"
    }
   },
   {
@@ -108,9 +109,9 @@
    },
    "solution": "INLAID",
    "annotationWithheld": {
-    "why": "Clue held as 'Ornamented by worship, insertion': the stray word 'worship' ran in from 7-down, and no scan to read it off.",
+    "why": "Held as 'Ornamented by worship, insertion': the stray word 'worship' ran in from another clue, and there is no page image to read the true text from.",
     "clue": "Ornamented by worship, insertion",
-    "recheck": "the page scan is now shown"
+    "answer": "INLAID"
    }
   },
   {
@@ -128,9 +129,9 @@
    },
    "solution": "KICKS",
    "annotationWithheld": {
-    "why": "Clue held as 'Recoils, springs leak but.': stray words 'springs leak but' ran in from 8-down.",
+    "why": "Held as 'Recoils, springs leak but.': the stray words 'springs leak but' ran in from another clue, and there is no page image to read the true text from.",
     "clue": "Recoils, springs leak but.",
-    "recheck": "the page scan is now shown"
+    "answer": "KICKS"
    }
   },
   {
@@ -148,9 +149,9 @@
    },
    "solution": "NONCE",
    "annotationWithheld": {
-    "why": "Clue held as 'Occasion that is, part of a common Queen.': 'Queen' ran in from 11-down and a word, probably 'once', is missing.",
+    "why": "Held as 'Occasion that is, part of a common Queen.': the stray word 'Queen' ran in from another clue and a word is missing, and there is no page image to read the true text from.",
     "clue": "Occasion that is, part of a common Queen.",
-    "recheck": "the page scan is now shown"
+    "answer": "NONCE"
    }
   },
   {
@@ -580,7 +581,45 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 6,
+       "note": "part of means only a portion is wanted, here the closing stretch of a longer name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Macbeth's home",
+       "at": 14,
+       "gives": "DUNSINANE",
+       "note": "Dunsinane is the castle where Macbeth makes his last stand in Shakespeare's play"
+      },
+      {
+       "gives": "DUNS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One wing of Macbeth's castle is ridiculous.",
+     "walkthrough": "'Silly part' looks like one phrase; split it after the first word. The home has to be named before a portion can be taken.",
+     "definitionFit": "Both describe something senseless or foolish, such as a pointless remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 15,
@@ -1211,7 +1250,29 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EXTRICATE"
+   "solution": "EXTRICATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exact rite",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -1226,7 +1287,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TITLE"
+   "solution": "TITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sometimes a royal New Year's gift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sometimes a royal New Year's gift",
+       "at": 0,
+       "note": "the gift is an honour, given by the monarch in the list published each New Year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The King or Queen occasionally hands out a present on the first of January.",
+     "walkthrough": "The present is not wrapped: Britain's New Year Honours list, issued in the monarch's name, makes some people knights or peers.",
+     "definitionFit": "A knighthood or peerage, which puts Sir or Lord before a name, may be granted in the New Year Honours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "gift"
+    }
+   }
   },
   {
    "number": 31,
@@ -1241,7 +1329,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A form of metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A form of metal",
+       "at": 0,
+       "note": "form is meant as shape: the metal has been cast in a mould"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to ask for one particular kind of metal.",
+     "walkthrough": "'form' suggests a type such as iron or tin, but it means the shape in which metal is cast.",
+     "definitionFit": "It is a block or bar, usually of gold, silver or steel, cast for storage or later working."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 32,

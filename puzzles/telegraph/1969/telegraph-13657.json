@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -739,10 +740,39 @@
     "enumeration": "5"
    },
    "solution": "SPIES",
-   "annotationWithheld": {
-    "why": "'Food baked aboard for enemy agents' = SPIES: PIE inside SS, but 'aboard' must be both SS (the ship) and the container indicator, so one word does two jobs",
-    "clue": "Food baked aboard for enemy agents",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enemy agents",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 11,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "Food baked",
+       "at": 0,
+       "gives": "PIE",
+       "note": "a pie is food baked in a pastry crust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's galley turns out fresh baking to feed hostile passengers.",
+     "walkthrough": "'aboard' does the whole job of a ship and of being inside it, so no separate container word is needed.",
+     "definitionFit": "People who gather secrets for a hostile country are its undercover operatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {
