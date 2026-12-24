@@ -63,9 +63,39 @@ def keys(x):
     return set(x) if isinstance(x, dict) else set()
 
 
+#: The files this run was given: the first that needs its history reads them all (commits_of).
+asked = []
+_commits = {}
+
+
+def commits_of(path):
+    """The last HISTORY commits that touched `path`, newest first. One walk of the history for every file of the run:
+    a shard has fewer commits than HISTORY, so a walk each went back to the first commit, ~4 s of a core for each of
+    27 files, in the pool's own shell (12-24: over 100 s a sync, nothing landing)."""
+    if path not in _commits:
+        found = {p: [] for p in {path, *asked}}
+        open_ = set(found)
+        with subprocess.Popen(["git", "log", "--format=%x00%H", "--name-only", "--no-renames", "HEAD", "--", *sorted(found)],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as log:
+            sha = ""
+            for line in log.stdout:
+                line = line.rstrip("\n")
+                if line.startswith("\0"):
+                    sha = line[1:]
+                elif line in open_:
+                    found[line].append(sha)
+                    if len(found[line]) == HISTORY:
+                        open_.discard(line)
+                        if not open_:
+                            break
+            log.kill()
+        _commits.update(found)
+    return _commits[path]
+
+
 def versions(path, head):
     """The texts of `path`: HEAD's, then those of the last commits that touched it, newest first."""
-    shas = (git("log", f"-n{HISTORY}", "--format=%H", "HEAD", "--", path) or "").split()
+    shas = commits_of(path)
     r = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{s}:{path}\n" for s in shas).encode(),
                        capture_output=True)
     out, buf, i = [head], r.stdout, 0
@@ -98,8 +128,13 @@ def common_version(path, head, work):
     that day, came back after their redos shipped, and the site kept hiding the new hints).
     The commit the tree sat on before this sync moved it (ORIG_HEAD, which the sync's
     `reset --keep` leaves) is the version the copy grew from, so when it ties for the
-    fewest it is taken before any guess."""
+    fewest it is taken before any guess; when it holds every row of the copy none has fewer, and no
+    other is read."""
     mine = keys(work)
+    was = moved_from(path)
+    held = parse(was) if was is not None else None
+    if held is not None and mine <= keys(held):
+        return was
     best, best_n = head, None
     for text in versions(path, head):
         v = parse(text)
@@ -108,8 +143,7 @@ def common_version(path, head, work):
         n = len(mine - keys(v))
         if best_n is None or n <= best_n:
             best, best_n = text, n
-    was = moved_from(path)
-    if was is not None and (v := parse(was)) is not None and len(mine - keys(v)) == best_n:
+    if held is not None and len(mine - keys(held)) == best_n:
         return was
     return best
 
@@ -271,6 +305,7 @@ def three_way(path, head, work):
 
 
 def main(paths):
+    asked[:] = paths
     n = merge_lists([p for p in paths if p.startswith(LIST_DIR)])
     n += sum(merge_file(p) for p in paths if not p.startswith(LIST_DIR))
     if n:
