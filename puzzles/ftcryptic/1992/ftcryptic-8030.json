@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "FIACRE",
    "2-down": "ALMSHOUSE",
@@ -86,6 +86,9 @@
    "27-down": "2026-12-24"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -99,7 +102,40 @@
     "text": "Cab no longer used if race is abandoned",
     "enumeration": "6"
    },
-   "solution": "FIACRE"
+   "solution": "FIACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cab no longer used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abandoned",
+       "at": 30,
+       "note": "abandoned can mean wild and unrestrained, so the letters run loose into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if race",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A taxi goes out of service when a sporting event is called off.",
+     "walkthrough": "'Abandoned' looks like 'called off', but here it has its older sense of wild or uninhibited.",
+     "definitionFit": "It was a small four-wheeled hackney carriage, hired in Paris in the days of horse-drawn transport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
+   }
   },
   {
    "number": 1,
@@ -113,7 +149,41 @@
     "text": "Plane angle may be a fluke",
     "enumeration": "8"
    },
-   "solution": "FLATFISH"
+   "solution": "FLATFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fluke",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plane",
+       "at": 0,
+       "gives": "FLAT",
+       "note": "plane as an adjective means flat, as a surface is"
+      },
+      {
+       "words": "angle",
+       "at": 6,
+       "gives": "FISH",
+       "note": "to angle is to fish with rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting a geometrical measurement right could be sheer luck.",
+     "walkthrough": "'Plane angle' looks like geometry and 'fluke' like luck; a fluke is also a creature of the sea.",
+     "definitionFit": "Fluke is another name for the flounder and its bottom-dwelling relatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fluke"
+    }
+   }
   },
   {
    "number": 2,
@@ -124,10 +194,50 @@
    },
    "length": 9,
    "clue": {
-    "text": "'An old railway-line, where-the. poor lived",
+    "text": "An old railway-line, where the poor lived",
     "enumeration": "9"
    },
-   "solution": "ALMSHOUSE"
+   "solution": "ALMSHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where the poor lived",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is the indefinite article, as is A"
+      },
+      {
+       "words": "old railway",
+       "at": 3,
+       "gives": "LMS",
+       "note": "LMS is the London, Midland and Scottish Railway, a British company that ran until 1948"
+      },
+      {
+       "words": "line",
+       "at": 15,
+       "gives": "HOUSE",
+       "note": "a line is a dynasty, a royal house such as Windsor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Needy families once made their homes beside a disused train track.",
+     "walkthrough": "'Railway-line' looks like one thing; cut it at the hyphen, and the line is one of descent.",
+     "definitionFit": "It was a charitable dwelling provided for needy or elderly people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 3,
@@ -141,7 +251,30 @@
     "text": "Bloody strange!",
     "enumeration": "4"
    },
-   "solution": "RARE"
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloody",
+      "at": 0,
+      "meaning": "describes a steak that is only lightly cooked"
+     },
+     {
+      "text": "strange",
+      "at": 7,
+      "meaning": "uncommon, seldom met with"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody swears at how very odd it all is.",
+     "walkthrough": "'Bloody' looks like a British swear word stressing 'strange'; it describes a steak.",
+     "definitionFit": "A steak cooked very briefly is still red inside, and something strange is out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bloody"
+    }
+   }
   },
   {
    "number": 4,
@@ -161,7 +294,48 @@
      }
     ]
    },
-   "solution": "PEAGREEN"
+   "solution": "PEAGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour of elopers' boat",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "words": "to settle",
+       "at": 13,
+       "gives": "AGREE",
+       "note": "to settle terms is to agree them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is on the point of choosing the paint for a runaway couple's vessel.",
+     "walkthrough": "The elopers are Edward Lear's Owl and Pussycat, who went to sea in a boat of this shade.",
+     "definitionFit": "In Lear's nonsense poem, the Owl and the Pussycat sail away in a 'beautiful' boat of this shade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -172,7 +346,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Note -on Hogarth's version-of the aardvark",
+    "text": "Note on Hogarth's version of the aardvark",
     "enumeration": "5-3",
     "separators": [
      {
@@ -181,7 +355,59 @@
      }
     ]
    },
-   "solution": "EARTHHOG"
+   "solution": "EARTHHOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the aardvark",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on places one piece on top of the other, which works in a down clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "E",
+       "note": "E is a note in the musical scale"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "version of",
+         "at": 18,
+         "note": "a version of something is another form of it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hogarth's",
+         "at": 8,
+         "gives": "HOGARTH",
+         "note": "William Hogarth was an English painter and engraver of the 18th century"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar comments on a famous artist's picture of an African animal.",
+     "definitionFit": "It is a less common name for the burrowing African anteater, whose Afrikaans name means 'earth pig'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 6,
@@ -195,7 +421,42 @@
     "text": "The art of fuelling midnight star-gazing",
     "enumeration": "10"
    },
-   "solution": "GASTRONOMY"
+   "solution": "GASTRONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The art of fuelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "midnight",
+       "at": 20,
+       "gives": "G",
+       "note": "mid-night is the middle letter of the word 'night'"
+      },
+      {
+       "words": "star-gazing",
+       "at": 29,
+       "gives": "ASTRONOMY",
+       "note": "star-gazing is an informal name for astronomy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone knows how to keep going through a late session at the telescope.",
+     "walkthrough": "'Midnight' has to be split as 'mid night'. The fuel is food, and the body is what it runs on.",
+     "definitionFit": "Food is the body's fuel, and this is the art of choosing, cooking and eating it well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fuelling"
+    }
+   }
   },
   {
    "number": 7,
@@ -209,7 +470,35 @@
     "text": "Make Bill work in the house?",
     "enumeration": "5"
    },
-   "solution": "ENACT"
+   "solution": "ENACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make Bill work in the house?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make Bill work in the house?",
+       "at": 0,
+       "note": "a bill is a proposed law, and the house is one of the Houses of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy husband called Bill is to be put to the domestic chores.",
+     "walkthrough": "The capital in 'Bill' suggests a man, but it is draft legislation, and the house is a chamber of Parliament.",
+     "definitionFit": "Parliament turns a bill into law, which is what makes it take effect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 8,
@@ -223,7 +512,51 @@
     "text": "Knotty Japanese drama does unfold",
     "enumeration": "6"
    },
-   "solution": "NODOSE"
+   "solution": "NODOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knotty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Japanese drama",
+       "at": 7,
+       "gives": "NO",
+       "note": "No, also spelt Noh, is a classical form of Japanese theatre"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfold",
+         "at": 27,
+         "note": "to unfold is to open out into a different shape, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "does",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complicated play from Tokyo gradually reveals its plot.",
+     "walkthrough": "'Does unfold' reads as one verb phrase, but 'does' supplies letters and 'unfold' acts on them.",
+     "definitionFit": "It is a botanical word for having knots or swellings, as some stems and roots do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 9,
@@ -234,10 +567,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Being clean, does no' harm when fired",
+    "text": "Being clean, does no harm when fired",
     "enumeration": "5"
    },
-   "solution": "BLANK"
+   "solution": "BLANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being clean",
+      "at": 0,
+      "meaning": "with nothing written on it, like a fresh sheet of paper"
+     },
+     {
+      "text": "does no harm when fired",
+      "at": 13,
+      "meaning": "a cartridge with powder but no bullet"
+     }
+    ],
+    "explanation": {
+     "surface": "An honest employee causes no trouble on being sacked.",
+     "walkthrough": "'Clean' and 'fired' suggest an employee with a good record being dismissed; the firing is done with a gun.",
+     "definitionFit": "An unmarked page is clean, and a cartridge without a bullet makes only a bang."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 10,
@@ -251,7 +608,35 @@
     "text": "High tar",
     "enumeration": "7"
    },
-   "solution": "ADMIRAL"
+   "solution": "ADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High tar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High tar",
+       "at": 0,
+       "note": "tar is an old word for a sailor, and this one is high in rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cigarette packet warns of a strong smoke.",
+     "walkthrough": "The phrase belongs on a cigarette packet; 'tar' is a sailor, and 'high' is about seniority.",
+     "definitionFit": "A tar is a sailor, and this is a naval officer of the top rank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tar"
+    }
+   }
   },
   {
    "number": 11,
@@ -265,7 +650,51 @@
     "text": "French playwright makes semi-hero prevail",
     "enumeration": "7"
    },
-   "solution": "ROSTAND"
+   "solution": "ROSTAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "semi",
+         "at": 24,
+         "note": "semi means half, so only one half of a word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hero",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "prevail",
+       "at": 34,
+       "gives": "STAND",
+       "note": "to prevail is to stand, as a ruling or record does when it holds good"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist from France lets a rather unheroic lead win through.",
+     "walkthrough": "'Semi' does not say which half to take; here it is the second. The playwright wrote 'Cyrano de Bergerac'.",
+     "definitionFit": "Edmond, who lived from 1868 to 1918, wrote the verse drama 'Cyrano de Bergerac'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "semi"
+    }
+   }
   },
   {
    "number": 12,
@@ -279,7 +708,51 @@
     "text": "Alpine wind — initially from on high, naturally",
     "enumeration": "4"
    },
-   "solution": "FOHN"
+   "solution": "FOHN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alpine wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 14,
+       "note": "initially means at the start, so only the opening letter of each word counts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "from",
+       "at": 24
+      },
+      {
+       "words": "on",
+       "at": 29
+      },
+      {
+       "words": "high",
+       "at": 32
+      },
+      {
+       "words": "naturally",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountain breeze starts, as you would expect, high up.",
+     "definitionFit": "It is the warm, dry breeze that blows down the northern slopes of the Alps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 13,
@@ -293,7 +766,40 @@
     "text": "Chain-store characters becoming solitary types",
     "enumeration": "10"
    },
-   "solution": "ANCHORITES"
+   "solution": "ANCHORITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "solitary types",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "characters becoming",
+       "at": 12,
+       "note": "characters are letters, and becoming says they turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chain-store",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who work or shop at a big retail chain are turning into loners.",
+     "walkthrough": "'Characters' suggests colourful people in a shop; here they are letters of the alphabet.",
+     "definitionFit": "These are religious hermits, people who withdraw from the world to live alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 14,
@@ -307,7 +813,35 @@
     "text": "The man of the match",
     "enumeration": "10"
    },
-   "solution": "BRIDEGROOM"
+   "solution": "BRIDEGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man of the match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man of the match",
+       "at": 0,
+       "note": "a match can be a marriage, and this is the male half of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports star is picked out as the best player in the game.",
+     "walkthrough": "The phrase is the award for a game's best player; the match here is a wedding.",
+     "definitionFit": "A match is a marriage, and he is the man getting married."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 15,
@@ -321,7 +855,30 @@
     "text": "Old buffer on the level",
     "enumeration": "6"
    },
-   "solution": "SQUARE"
+   "solution": "SQUARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old buffer",
+      "at": 0,
+      "meaning": "a buffer is a fogey, someone with old-fashioned tastes"
+     },
+     {
+      "text": "on the level",
+      "at": 11,
+      "meaning": "honest and fair, as in a straight deal"
+     }
+    ],
+    "explanation": {
+     "surface": "A worn-out railway buffer sits on flat ground.",
+     "walkthrough": "'Buffer' is British slang for an old-fashioned fellow, nothing to do with trains.",
+     "definitionFit": "One sense is a person behind the times; the other is honest, as in a fair deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "buffer"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,10 +889,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Metal-works established close — to railway",
+    "text": "Metal-works established close to railway",
     "enumeration": "7"
    },
-   "solution": "FOUNDRY"
+   "solution": "FOUNDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal-works",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "close to",
+       "at": 24,
+       "note": "close to means near, so one piece stands right beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "established",
+       "at": 12,
+       "gives": "FOUND",
+       "note": "established can mean ascertained, as when facts are found"
+      },
+      {
+       "words": "railway",
+       "at": 33,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory was set up handily near the train line.",
+     "walkthrough": "'Established' suggests 'founded', but it is read as 'ascertained', which loses the last two letters.",
+     "definitionFit": "It is a factory where molten metal is cast into shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "established"
+    }
+   }
   },
   {
    "number": 17,
@@ -349,7 +946,41 @@
     "text": "To share drink in grounds",
     "enumeration": "9"
    },
-   "solution": "RATIONALE"
+   "solution": "RATIONALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grounds",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To share",
+       "at": 0,
+       "gives": "RATION",
+       "note": "to share out supplies in fixed amounts is to ration them"
+      },
+      {
+       "words": "drink",
+       "at": 9,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends pass a bottle round in the park.",
+     "walkthrough": "'Grounds' looks like a park or an estate, but these are grounds for doing something.",
+     "definitionFit": "Grounds are the reasons behind a decision or course of action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 18,
@@ -363,7 +994,62 @@
     "text": "England's openers failed dismally in these shots",
     "enumeration": "8"
    },
-   "solution": "ENFILADE"
+   "solution": "ENFILADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these shots",
+      "at": 37,
+      "note": "a plural phrase for a single burst of gunfire, which is made up of many shots"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 10,
+         "note": "openers are the letters that come at the start, and here there are two of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dismally",
+         "at": 25,
+         "note": "dismally means badly, so the letters come out in a poor order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "failed",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The national side's first two batsmen got out badly playing certain strokes.",
+     "walkthrough": "In cricket the two openers bat first, so 'openers' gives two letters; the shots come from guns, not bats.",
+     "definitionFit": "It is gunfire that sweeps along a line of troops from end to end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shots"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,8 +1060,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Irritating chap in a British barge'",
+    "text": "Irritating chap in a British barge",
     "enumeration": "8"
+   },
+   "solution": "BLIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritating chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 21,
+       "gives": "B"
+      },
+      {
+       "words": "barge",
+       "at": 29,
+       "gives": "LIGHTER",
+       "note": "a lighter is a flat-bottomed barge used to load and unload ships"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An annoying fellow is aboard a canal boat somewhere in England.",
+     "walkthrough": "'Lighter' is a word many know only for flames and weights; it is also a barge that serves larger ships.",
+     "definitionFit": "It is dated British slang for an annoying or contemptible fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "barge"
+    }
    }
   },
   {
@@ -390,7 +1110,48 @@
     "text": "Fixing design in porcelain?",
     "enumeration": "7"
    },
-   "solution": "MENDING"
+   "solution": "MENDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "porcelain",
+       "at": 17,
+       "gives": "MING",
+       "note": "Ming is porcelain from the Chinese dynasty of that name"
+      },
+      {
+       "words": "design",
+       "at": 7,
+       "gives": "END",
+       "note": "a design can be a purpose, an end in view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is settling the pattern on a china plate.",
+     "walkthrough": "'Fixing design' reads as settling a pattern, but 'design' is an intention here and 'fixing' is repair.",
+     "definitionFit": "Both are words for repairing something broken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 21,
@@ -404,7 +1165,38 @@
     "text": "High-explosive found in Alabama tollhouse",
     "enumeration": "6"
    },
-   "solution": "AMATOL"
+   "solution": "AMATOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-explosive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 15,
+       "note": "found in says the answer can be discovered within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alabama tollhouse",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bomb is discovered at a roadside toll station in the American South.",
+     "definitionFit": "It is a military blasting material made from TNT and ammonium nitrate."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -418,7 +1210,49 @@
     "text": "Weaver-bird (for what reason?) had turned upside down",
     "enumeration": "6"
    },
-   "solution": "WHYDAH"
+   "solution": "WHYDAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weaver-bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for what reason?",
+       "at": 13,
+       "gives": "WHY",
+       "note": "'why' asks for what reason"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned upside down",
+         "at": 35,
+         "note": "in a down clue, turning a piece upside down makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "had",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders why a small bird has ended up on its back.",
+     "definitionFit": "It is an African bird of the weaver family, and the male grows very long tail feathers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1266,31 @@
     "text": "Obverse principles, say",
     "enumeration": "5"
    },
-   "solution": "HEADS"
+   "solution": "HEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obverse",
+      "at": 0,
+      "meaning": "the side of a coin that bears the portrait"
+     },
+     {
+      "text": "principles, say",
+      "at": 8,
+      "meaning": "said aloud, 'principles' is 'principals', who are in charge of schools"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is asked to state opposing moral beliefs.",
+     "walkthrough": "'Say' asks for 'principles' to be spoken, which gives 'principals'; the answer is a synonym of that.",
+     "definitionFit": "The portrait side is what you call at a coin toss, and school principals are the teachers in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "principles"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1310,35 @@
      }
     ]
    },
-   "solution": "HANGGLIDER"
+   "solution": "HANGGLIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suspended by it, one is powerless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suspended by it, one is powerless",
+       "at": 0,
+       "note": "powerless means without an engine, and suspended means literally dangling in the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person taken off duty is left with no authority at all.",
+     "walkthrough": "'Suspended' and 'powerless' suggest someone removed from office; take both physically, as dangling and engineless.",
+     "definitionFit": "The pilot dangles in a harness beneath a wing that flies with no engine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "powerless"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1352,40 @@
     "text": "Plane-crash in mountainous country",
     "enumeration": "5"
    },
-   "solution": "NEPAL"
+   "solution": "NEPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mountainous country",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crash",
+       "at": 6,
+       "note": "a crash smashes things up, so the letters end up in pieces and out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plane",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft has come down among high peaks.",
+     "walkthrough": "'Plane-crash' has to be cut at the hyphen: one half is the letters, the other says what happens to them.",
+     "definitionFit": "It is the Himalayan state that shares Mount Everest with China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crash"
+    }
+   }
   },
   {
    "number": 26,
@@ -480,7 +1399,51 @@
     "text": "Air of boy opening Glyndebourne",
     "enumeration": "4"
    },
-   "solution": "SONG"
+   "solution": "SONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boy",
+       "at": 7,
+       "gives": "SON",
+       "note": "a boy is a son to his parents"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 11,
+         "note": "the opening of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Glyndebourne",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad's manner is noted as he launches the opera festival.",
+     "walkthrough": "Glyndebourne is an opera house in Sussex, England, which makes 'air' and 'opening' feel at home.",
+     "definitionFit": "An air is a tune, especially one for the voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 27,
@@ -491,10 +1454,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Charge Is about right on the house",
+    "text": "Charge is about right on the house",
     "enumeration": "4"
    },
-   "solution": "FREE"
+   "solution": "FREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the house",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Charge",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a charge for a service is a fee"
+      },
+      {
+       "words": "right",
+       "at": 16,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price being asked for the property is roughly correct.",
+     "walkthrough": "'On the house' looks like the thing being charged for; as a bar-room phrase it means the opposite of a charge.",
+     "definitionFit": "A drink that is on the house costs the customer nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,10 +1508,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Qualification 'document of, ambassador, mostly",
+    "text": "Qualification document of ambassador, mostly",
     "enumeration": "7"
    },
-   "solution": "DIPLOMA"
+   "solution": "DIPLOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Qualification document",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mostly",
+       "at": 38,
+       "note": "mostly means not quite all, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ambassador",
+       "at": 26,
+       "gives": "DIPLOMAT",
+       "note": "an ambassador is a diplomat of the highest rank"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An envoy's papers prove, for the most part, that he is fit for the job.",
+     "definitionFit": "It is the certificate awarded to someone who completes a course of study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 29,
@@ -519,10 +1559,72 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sleeping in derelict manor in outskirts of Datchet:",
+    "text": "Sleeping in derelict manor in outskirts of Datchet",
     "enumeration": "7"
    },
-   "solution": "DORMANT"
+   "solution": "DORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "pick": 2,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 30,
+         "note": "outskirts are the outer edges, so only the first and last letters count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Datchet",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "derelict",
+         "at": 12,
+         "note": "derelict means fallen into ruin, so the letters are in a broken-down order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "manor",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is spending the night in a ruined mansion on the edge of a village.",
+     "walkthrough": "Datchet is a village near Windsor in England; only its edges matter.",
+     "definitionFit": "Something asleep or inactive, such as a quiet volcano, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outskirts"
+    }
+   }
   },
   {
    "number": 30,
@@ -536,7 +1638,41 @@
     "text": "Wife to stand by with answer?",
     "enumeration": "8"
    },
-   "solution": "HELPMEET"
+   "solution": "HELPMEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stand by",
+       "at": 8,
+       "gives": "HELP",
+       "note": "to stand by someone is to help them"
+      },
+      {
+       "words": "answer",
+       "at": 22,
+       "gives": "MEET",
+       "note": "to answer a need or a requirement is to meet it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spouse waits, ready with a reply.",
+     "walkthrough": "'Answer' is a verb here: something that answers a need satisfies it.",
+     "definitionFit": "It is an old word for a companion who gives support, usually a spouse, drawn from Genesis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "answer"
+    }
+   }
   },
   {
    "number": 31,
@@ -550,7 +1686,34 @@
     "text": "Try again",
     "enumeration": "6"
    },
-   "solution": "REHEAR"
+   "solution": "REHEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Try again",
+       "at": 0,
+       "note": "try here is what a court does with a case, and again makes it a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like encouragement after a failure; the trying is done by a judge.",
+     "definitionFit": "A court that tries a case for a second time gives it another hearing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Try"
+    }
+   }
   }
  ]
 }
