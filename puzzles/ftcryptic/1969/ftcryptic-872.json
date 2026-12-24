@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -329,34 +330,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "passenger plane",
-      "at": 15
+      "text": "No, passenger plane",
+      "at": 11,
+      "note": "the 'No' rejects the train suggested by the opening question and says what is really meant"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "No",
-       "at": 11,
-       "note": "no says that what is printed is not right as it stands, so its letters need a new order"
-      }
-     ],
      "parts": [
       {
        "words": "Rail Erin",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A traveller asked about Irish trains turns out to be flying instead.",
-     "walkthrough": "'No' is a light anagram signal: the two words before it are rejected as they stand.",
+     "surface": "Someone guesses at an Irish train service and is told it flies instead.",
+     "walkthrough": "'Erin' is a poetic name for Ireland. The clue prints no anagram signal.",
      "definitionFit": "It is a large aircraft that carries fare-paying travellers."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "No"
+     "misdirectedWord": "Rail"
     }
    }
   },
@@ -591,10 +587,33 @@
     "enumeration": "7"
    },
    "solution": "RHOMBUS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Lozenge? Bosh, Rum!' RHOMBUS is an anagram of BOSH RUM, but every letter of 'Rum' is fodder, so it would have to be the anagram indicator as well; no other word signals it.",
-    "clue": "Lozenge? Bosh, Rum!",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lozenge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Bosh, Rum",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offered a cough sweet, someone calls it nonsense and demands strong drink.",
+     "walkthrough": "'Rum' often signals an anagram, but its letters are needed here. 'Lozenge' is the shape, not the sweet.",
+     "definitionFit": "Both words name a diamond shape with four equal sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Lozenge"
+    }
    }
   },
   {
@@ -1343,57 +1362,10 @@
     "enumeration": "7"
    },
    "solution": "IRELAND",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Country",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 8,
-       "note": "of can mean made out of, so the letters are material for something new"
-      }
-     ],
-     "parts": [
-      {
-       "op": "deletion",
-       "indicators": [
-        {
-         "text": "not",
-         "at": 26,
-         "note": "not says that a letter is to be left out"
-        }
-       ],
-       "parts": [
-        {
-         "words": "Dan Riley",
-         "at": 11
-        },
-        {
-         "words": "why",
-         "at": 22,
-         "gives": "Y",
-         "note": "the letter Y is said just like this word"
-        }
-       ]
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "If somebody called Dan Riley claims a whole nation as their own, who is to object?",
-     "walkthrough": "'why not' says there is no Y, leaving DANRILE. The rearrangement is barely signalled: 'of' has to mean 'made from'.",
-     "definitionFit": "It is a nation, the Emerald Isle, and fittingly the home of many a Riley."
-    },
-    "features": {
-     "aptDefinition": false,
-     "joke": "pun",
-     "misdirectedWord": "why"
-    }
+   "annotationWithheld": {
+    "why": "'Country of Dan Riley, why not?': DAN RILEY without Y ('why not') rearranges to the solution and 'Country' defines it, but no word signals the anagram of the deletion's leftover; 'of' only joins and 'not' is needed for the deletion",
+    "clue": "Country of Dan Riley, why not?",
+    "answer": "IRELAND"
    }
   },
   {

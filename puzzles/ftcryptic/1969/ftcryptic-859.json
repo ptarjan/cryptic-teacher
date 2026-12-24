@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -829,10 +830,33 @@
     "enumeration": "8"
    },
    "solution": "ATYPICAL",
-   "annotationWithheld": {
-    "why": "'Something uncharacteristic in a clay pit': the answer is an anagram of 'a clay pit', but the only word that can signal the anagram is 'uncharacteristic', which is also the definition, so one word does two jobs",
-    "clue": "Something uncharacteristic in a clay pit",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something uncharacteristic",
+      "at": 0,
+      "note": "'Something' is padding here, since the answer is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "a clay pit",
+       "at": 30,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd object has turned up in a potter's quarry.",
+     "walkthrough": "'uncharacteristic' is tempting as the anagram signal, but it is needed as the definition; the clue prints no signal.",
+     "definitionFit": "Behaviour that is not normal for a person or group is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pit"
+    }
    }
   },
   {

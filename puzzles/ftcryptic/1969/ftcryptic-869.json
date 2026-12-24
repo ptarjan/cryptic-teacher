@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -787,10 +788,32 @@
     "enumeration": "7"
    },
    "solution": "CALIPER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Rip lace for a splint'. The fodder is RIP LACE (an anagram of CALIPER), which uses both words, so no word is left to signal the anagram: 'Rip' would have to be indicator and fodder at once.",
-    "clue": "Rip lace for a splint",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a splint",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rip lace",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine fabric is torn up to bind a broken limb.",
+     "walkthrough": "'Rip' would make a fair anagram signal, but its letters are needed, so the clue prints none.",
+     "definitionFit": "This is a metal leg support, worn to hold up a weak or injured limb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rip"
+    }
    }
   },
   {
@@ -1438,35 +1461,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "the hospital?",
-      "at": 24,
-      "note": "the question mark shows that only one kind of hospital is meant"
+      "text": "the hospital",
+      "at": 24
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 19,
-       "note": "from can mean made out of, so a new word is to be built out of these letters"
-      }
-     ],
      "parts": [
       {
        "words": "tram in yet",
-       "at": 7
+       "at": 7,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone is waiting for a tram to arrive with people who have been visiting a patient.",
-     "walkthrough": "'From' seems to tell you where the tram started, but it is the only signal for the rearrangement.",
-     "definitionFit": "It is the kind of hospital, or the ward in one, where babies are born."
+     "surface": "Someone is waiting for public transport to arrive from the infirmary.",
+     "walkthrough": "The question about transport hides the join: 'Is the' and 'from' only link the parts. The clue prints no anagram signal.",
+     "definitionFit": "People use the word alone for the ward or infirmary where babies are delivered."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "from"
+     "misdirectedWord": "tram"
     }
    }
   },
