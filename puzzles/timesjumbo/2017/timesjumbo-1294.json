@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "The idiom describes something reversed, with its rear part placed where its leading part should be."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Returning"
@@ -143,7 +143,6 @@
      "definitionFit": "Lord Byron's poetry and persona gave the name to a brooding, melancholy and passionate romantic temperament."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "touch"
     }
@@ -198,7 +197,6 @@
      "definitionFit": "A woman ordained as a minister in a church can serve as a priest, so the female cleric fits."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "calm"
@@ -260,7 +258,6 @@
      "definitionFit": "A title is the name by which a book, film or work is called, answering what it is called."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "story"
     }
@@ -326,7 +323,6 @@
      "definitionFit": "The British electoral method where the candidate with most votes in a constituency wins outright, without majority requirement."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "mail"
@@ -380,7 +376,6 @@
      "definitionFit": "Something offshore lies or happens out on the water, away from the coast, so it is out at sea."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "turned"
     }
@@ -439,7 +434,6 @@
      "definitionFit": "Someone thick-witted is slow and stupid, showing very little intelligence or good judgement."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -509,7 +503,6 @@
      "definitionFit": "The cougar, also called puma or mountain lion, is a large wild cat of the Americas."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "tail"
     }
@@ -572,7 +565,6 @@
      "definitionFit": "Codes of conduct are formal bodies of rules setting out principles of right behaviour for members."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "current"
     }
@@ -635,7 +627,6 @@
      "definitionFit": "Something unsatisfactory falls short of an acceptable standard, so one could say that's poor of it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "plant"
     }
@@ -697,7 +688,6 @@
      "definitionFit": "Something abrupt is sudden and without warning, so it is unexpected."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sailor"
     }
@@ -749,7 +739,6 @@
      "definitionFit": "Chic describes elegant, fashionable style, the dressy sense of smart."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "overlook"
     }
@@ -811,7 +800,6 @@
      "definitionFit": "Fist is an old informal term for a person's style of writing by hand, their penmanship."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Fist"
     }
@@ -864,7 +852,6 @@
      "definitionFit": "A chevron is an inverted V-shaped stripe or pattern, as on a sergeant's sleeve, so its design is pointed."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "covering"
     }
@@ -938,7 +925,6 @@
      "definitionFit": "Ambrosia was the food of the Greek gods, so the word is used for anything delicious to eat."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "end"
     }
@@ -996,7 +982,6 @@
      "definitionFit": "To re-enter is to come back in, making a second appearance on stage or into a room."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1068,7 +1053,6 @@
      "definitionFit": "Fair dos is a British exclamation conceding that something is just, meaning fair enough."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Reduced"
     }
@@ -1099,43 +1083,50 @@
      "indicators": [
       {
        "text": "in",
-       "note": "these pieces go inside the head-office word"
+       "at": 24,
+       "note": "in tells you that some letters sit within another piece"
       }
      ],
      "parts": [
       {
        "words": "his head office",
+       "at": 27,
        "gives": "ROME",
-       "note": "a cardinal's church is run from the Vatican in Rome"
+       "note": "the Catholic Church is run from Rome, so a cardinal's headquarters are there"
       },
       {
        "op": "charade",
-       "indicators": [
-        {
-         "text": "opening for",
-         "note": "the opening of the next word means its first letter alone"
-        }
-       ],
        "parts": [
         {
          "words": "An",
-         "note": "taken as written"
+         "at": 0
         },
         {
-         "words": "Cardinal",
-         "gives": "C",
-         "note": "first letter"
+         "op": "first",
+         "indicators": [
+          {
+           "text": "opening for",
+           "at": 3,
+           "note": "the opening of a word is where it starts, so only its initial letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Cardinal",
+           "at": 15
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A cardinal getting a job at headquarters would make an entertaining tale.",
-     "definitionFit": "A romance is a tale of adventure or love, the kind of narrative that grips and entertains."
+     "surface": "A vacancy for a senior churchman at headquarters provides an entertaining tale.",
+     "walkthrough": "'opening' suggests a job vacancy, but it points to the start of a word.",
+     "definitionFit": "A tale of love, chivalry or adventure is what the word describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "opening"
     }
@@ -1202,7 +1193,6 @@
      "definitionFit": "No great shakes is an idiom for something mediocre or unimpressive, falling short of excellence."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "implied"
@@ -1256,7 +1246,6 @@
      "definitionFit": "Top-drawer describes people of the highest social class, so it suits aristocrats and peers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "attraction"
     }
@@ -1293,7 +1282,6 @@
      "definitionFit": "To cower is to crouch in fear, and a cower, read as one who cows, frightens people into it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1340,7 +1328,6 @@
      "definitionFit": "To reserve something is to book it in advance, which is one meaning of engage, as with a table."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Engage"
     }
@@ -1417,7 +1404,6 @@
      "definitionFit": "Adroitness is dexterity and cleverness in handling things, a noun for skill."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Working"
     }
@@ -1465,7 +1451,6 @@
      "definitionFit": "Nylon is a synthetic polymer woven into cloth, used for stockings and clothing."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1540,7 +1525,6 @@
      "definitionFit": "To assign a task is to hand it to someone else, the same as delegating it."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1592,7 +1576,6 @@
      "definitionFit": "A significant other is a spouse or long-term romantic companion, a life partner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Partner"
     }
@@ -1645,7 +1628,6 @@
      "definitionFit": "A campsite is a place where holidaymakers pitch tents or park caravans, a site for touring visitors."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1711,7 +1693,6 @@
      "definitionFit": "Comfort is consolation offered to someone distressed, the same as reassurance that soothes worry."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Keep"
     }
@@ -1762,7 +1743,6 @@
      "definitionFit": "Italianisation is the process of becoming Italian in customs and manner, as adopting an Italian painter's lifestyle would be."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "liaison"
     }
@@ -1830,7 +1810,6 @@
      "definitionFit": "Non-drip paint and similar products are formulated so they do not run or drop, avoiding spills."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1886,7 +1865,6 @@
      "definitionFit": "Henley-on-Thames is a town on the River Thames in Oxfordshire, so it is a place beside a river."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1937,7 +1915,6 @@
      "definitionFit": "A monarch is a sovereign head of state, and a king is one such ruler."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "against"
     }
@@ -2006,7 +1983,6 @@
      "definitionFit": "Sir Arthur Eddington was a British astronomer and physicist, famous for confirming relativity in 1919."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Northern"
     }
@@ -2059,7 +2035,6 @@
      "definitionFit": "A pagan follows no mainstream faith, so one is a person who does not believe, in the religious sense."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -2111,7 +2086,6 @@
      "definitionFit": "A plaudit is an expression of approval or acclaim, often applause, so it is praise."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "similar"
     }
@@ -2170,7 +2144,6 @@
      "definitionFit": "On cue means exactly when expected, as an actor enters at the signal, so at just the right moment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Copper"
     }
@@ -2217,7 +2190,6 @@
      "definitionFit": "A selection of cheeses offered on a board is served towards the end of a dinner as a course."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Excellent"
     }
@@ -2269,7 +2241,6 @@
      "definitionFit": "Polyester is a synthetic fibre made from polymers, a man-made fabric material."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -2330,7 +2301,6 @@
      "definitionFit": "An email is an electronic message, a modern piece of correspondence between people."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "elevating"
     }
@@ -2378,7 +2348,6 @@
      "definitionFit": "The phrase is said in dismay when a mishap spoils plans, and literally describes cloth needing repair."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tailor"
@@ -2416,7 +2385,6 @@
      "definitionFit": "Flappers were stylish young women of the Jazz Age, and one who flaps is easily flustered under pressure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -2462,7 +2430,6 @@
      "definitionFit": "Peripatetic means moving from place to place, as a visiting teacher does, so itinerant and travelling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "moving"
     }
@@ -2510,7 +2477,6 @@
      "definitionFit": "The cat's pyjamas is old slang for something excellent, like the bee's knees."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "turning"
@@ -2561,7 +2527,6 @@
      "definitionFit": "An annalist writes annals, the year-by-year chronicles of events, so is someone who keeps records."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -2632,7 +2597,6 @@
      "definitionFit": "Acid drops are tangy boiled confectionery, a kind of hard candy, so they are a sweet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sweet"
     }
@@ -2698,7 +2662,6 @@
      "definitionFit": "Amperage is the strength of an electric current measured in amperes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "current"
     }
@@ -2751,7 +2714,6 @@
      "definitionFit": "Musing is thinking deeply or reflectively about something, the same as pondering it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "set"
     }
@@ -2813,7 +2775,6 @@
      "definitionFit": "A maestro is a distinguished musician, especially an orchestra's conductor."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Staff"
     }
@@ -2881,7 +2842,6 @@
      "definitionFit": "The proverb says a man of England treats his home as his castle, so every such citizen is a castle-dweller."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Royal"
@@ -2933,7 +2893,6 @@
      "definitionFit": "A topic is the matter under discussion, the theme or subject of a talk or essay."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "subject"
     }
@@ -2985,7 +2944,6 @@
      "definitionFit": "Coronal mass ejections are huge eruptions from the sun's outer atmosphere, the corona."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -3036,7 +2994,6 @@
      "definitionFit": "A bistro is a small informal restaurant, so it is a place to eat."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Pen"
     }
@@ -3101,7 +3058,6 @@
      "definitionFit": "To embellish something is to adorn it with ornaments or extra detail, to decorate it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Decorate"
     }
@@ -3172,7 +3128,6 @@
      "definitionFit": "Sooner or later means at some time in the future, inevitably, which is what eventually means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -3237,7 +3192,6 @@
      "definitionFit": "Both name the faculty of seeing with the eyes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Overlook"
     }
@@ -3284,7 +3238,6 @@
      "definitionFit": "The least is the minimum possible, the smallest quantity or degree of something."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -3336,7 +3289,6 @@
      "definitionFit": "Transit is the act of passing through or across a place, so it means passing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bridge"
     }
@@ -3389,7 +3341,6 @@
      "definitionFit": "Magenta is a purplish-red hue, one of the printing primaries, so it is a colour."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "factor"
     }
@@ -3456,7 +3407,6 @@
      "definitionFit": "To hearten someone is to give them courage or hope, the same as encouraging them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -3502,7 +3452,6 @@
      "definitionFit": "Odds are the probabilities or likelihood of something happening, the chances of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -3548,7 +3497,6 @@
      "definitionFit": "To cosset someone is to pamper and indulge them, which is to pet them as a favourite."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "pet"
     }
@@ -3611,7 +3559,6 @@
      "definitionFit": "Theoretical ideas rest on hypothesis rather than practice, so they are speculative."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "recalled"
     }
