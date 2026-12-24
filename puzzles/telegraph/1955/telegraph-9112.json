@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 62 crossings, 0 conflicts, agrees with the 35 answers the paper printed",
+  "printed": {
+   "1-down": "BOVINE",
+   "2-down": "WINNIE",
+   "3-down": "CULM",
+   "4-down": "ADEN",
+   "5-down": "DANCER",
+   "6-down": "FATS",
+   "8-across": "MORIBUND",
+   "9-across": "AMAZON",
+   "10-across": "CINNAMON",
+   "11-down": "OCCIPUT",
+   "12-across": "CASHEW",
+   "13-down": "HARPOON",
+   "14-down": "WRAITHS",
+   "15-across": "BENEFACTOR",
+   "15-down": "BUTCHER",
+   "16-down": "NORFOLK",
+   "17-down": "FAST",
+   "18-down": "OFFSIDE",
+   "19-across": "ARIA",
+   "20-down": "ANIL",
+   "21-across": "TURNSUP",
+   "22-across": "FINDOUT",
+   "23-across": "HOOK",
+   "24-across": "STRIPLINGS",
+   "24-down": "SIGNET",
+   "25-down": "INLAND",
+   "26-down": "GANDER",
+   "27-across": "RAKING",
+   "28-down": "ACHE",
+   "29-down": "INNS",
+   "30-across": "PETULANT",
+   "30-down": "PART",
+   "31-down": "TIME",
+   "32-across": "CHANGE",
+   "33-across": "REMINDER"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,34 @@
     "text": "Like cattle, and grape-producing in part",
     "enumeration": "6"
    },
-   "solution": "BOVINE"
+   "solution": "BOVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like cattle, and grape-producing in part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like cattle, and grape-producing in part",
+       "at": 0,
+       "note": "the first words give the meaning, and 'in part' says that a portion of the word itself names the plant that bears grapes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm seems to keep cows and also grow some grapes.",
+     "walkthrough": "The last four letters, VINE, are the part that produces grapes. Nothing in the clue gives the first two letters.",
+     "definitionFit": "The adjective describes oxen and cows, as 'equine' does horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +114,31 @@
     "text": "Just a girl? Pooh!",
     "enumeration": "6"
    },
-   "solution": "WINNIE"
+   "solution": "WINNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a girl",
+      "at": 0,
+      "meaning": "a girl's name, short for Winifred"
+     },
+     {
+      "text": "Pooh",
+      "at": 13,
+      "meaning": "the bear in A. A. Milne's children's stories, by his first name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone scoffs at the idea that she is only a girl.",
+     "walkthrough": "'Pooh!' looks like a snort of contempt; it is the bear of the children's books.",
+     "definitionFit": "It is a girl's name and also the first name of Christopher Robin's bear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pooh"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +152,48 @@
     "text": "This plant stem in spilt tea should bring things to a head",
     "enumeration": "4"
    },
-   "solution": "CULM"
+   "solution": "CULM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This plant stem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "should",
+       "at": 29,
+       "note": "should says what the answer ought to make once the other pieces are added, so those pieces are taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bring things to a head",
+       "at": 36,
+       "gives": "CULMINATE",
+       "note": "to culminate is to reach the highest point"
+      },
+      {
+       "words": "in spilt tea",
+       "at": 16,
+       "gives": "INATE",
+       "note": "the word 'in', then the letters of 'tea' spilt into a new order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stalk dropped in slopped tea ought to cause a crisis.",
+     "walkthrough": "The clue works backwards: it tells you what the answer becomes when 'in' and the disturbed 'tea' are put after it.",
+     "definitionFit": "It is the botanist's word for the jointed stalk of a grass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +207,40 @@
     "text": "Can Arabia denominate this seaport?",
     "enumeration": "4"
    },
-   "solution": "ADEN"
+   "solution": "ADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this seaport",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Can",
+       "at": 0,
+       "note": "a can is a container, so the words after it hold what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arabia denominate",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The question is whether Arabia is able to give a port its name.",
+     "walkthrough": "'Can' reads as the verb 'is able to'. In 1955 the port was a British colony on the Arabian coast.",
+     "definitionFit": "It is the harbour city in Yemen, near the mouth of the Red Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +254,35 @@
     "text": "An entertainer with plenty of talent on tap, maybe",
     "enumeration": "6"
    },
-   "solution": "DANCER"
+   "solution": "DANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An entertainer with plenty of talent on tap, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An entertainer with plenty of talent on tap, maybe",
+       "at": 0,
+       "note": "tap here is a style of performance done in shoes with metal plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer has a great store of ability ready to be used.",
+     "walkthrough": "'On tap' looks like the idiom for 'readily available', as beer is; it is the kind of footwork.",
+     "definitionFit": "One kind of stage performer shows skill by striking the floor with metal-tipped shoes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tap"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +296,32 @@
     "text": "Essential foodstuffs",
     "enumeration": "4"
    },
-   "solution": "FATS"
+   "solution": "FATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essential foodstuffs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Essential foodstuffs",
+       "at": 0,
+       "note": "one of the main classes of nutrient that the body needs, beside proteins and carbohydrates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: it is a plain description, and the crossing letters settle which foodstuffs are meant.",
+     "definitionFit": "Butter, lard and oils are part of a balanced diet, along with proteins and carbohydrates."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -113,6 +334,12 @@
    "clue": {
     "text": "A promise not to include a pair is broken",
     "enumeration": "4"
+   },
+   "solution": "SOME",
+   "annotationWithheld": {
+    "why": "A promise not to include a pair is broken (4): 'A PROMISE' less the letters of PAIR, rearranged ('is broken'), gives SOME, but every clue word is then used in the wordplay and no word defines the answer",
+    "clue": "A promise not to include a pair is broken",
+    "answer": "SOME"
    }
   },
   {
@@ -127,7 +354,48 @@
     "text": "As dead almost as a bone in a barrow",
     "enumeration": "8"
    },
-   "solution": "MORIBUND"
+   "solution": "MORIBUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As dead almost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means one piece sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a barrow",
+       "at": 28,
+       "gives": "MOUND",
+       "note": "a barrow is an ancient burial mound"
+      },
+      {
+       "words": "a bone",
+       "at": 18,
+       "gives": "RIB",
+       "note": "a rib is a bone of the chest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very nearly as lifeless as a skeleton in an ancient grave.",
+     "walkthrough": "'As dead almost as a bone' reads as one comparison; the barrow is the prehistoric grave, not the gardener's cart.",
+     "definitionFit": "Someone at the point of death is not dead yet, but very nearly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "barrow"
+    }
+   }
   },
   {
    "number": 9,
@@ -141,7 +409,30 @@
     "text": "She's a stalwart of the river",
     "enumeration": "6"
    },
-   "solution": "AMAZON"
+   "solution": "AMAZON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's a stalwart",
+      "at": 0,
+      "meaning": "a tall, strong woman, after the female warriors of Greek legend"
+     },
+     {
+      "text": "the river",
+      "at": 20,
+      "meaning": "the great waterway of South America"
+     }
+    ],
+    "explanation": {
+     "surface": "A sturdy woman spends her life working on the water.",
+     "walkthrough": "It reads as praise for one boatwoman; cut it before 'of' and there are two separate definitions.",
+     "definitionFit": "The word names a powerful warrior woman and also the huge river that crosses Brazil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stalwart"
+    }
+   }
   },
   {
    "number": 10,
@@ -155,7 +446,29 @@
     "text": "A yellowish-brown spice",
     "enumeration": "8"
    },
-   "solution": "CINNAMON"
+   "solution": "CINNAMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A yellowish-brown",
+      "at": 0,
+      "meaning": "a shade of colour, named after the bark"
+     },
+     {
+      "text": "spice",
+      "at": 18,
+      "meaning": "a flavouring made from the inner bark of a tree"
+     }
+    ],
+    "explanation": {
+     "surface": "A cook describes the colour of something on the spice rack.",
+     "walkthrough": "The clue reads as one plain description, but the colour and the flavouring each define the answer.",
+     "definitionFit": "The word is used for a warm brown colour as well as for the aromatic bark used in baking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -169,7 +482,34 @@
     "text": "Placed at the end at the back of the head",
     "enumeration": "7"
    },
-   "solution": "OCCIPUT"
+   "solution": "OCCIPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Placed at the end at the back of the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Placed at the end at the back of the head",
+       "at": 0,
+       "note": "the closing words name a part of the skull, and 'Placed at the end' says that a short word for placed finishes it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been set right behind a person's skull.",
+     "walkthrough": "The last three letters, PUT, mean 'placed' and stand at the end. Nothing in the clue gives the first four letters.",
+     "definitionFit": "It is the anatomist's name for the rear part of the skull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Placed"
+    }
+   }
   },
   {
    "number": 12,
@@ -183,7 +523,48 @@
     "text": "Let the accountant demonstrate a West Indian nut",
     "enumeration": "6"
    },
-   "solution": "CASHEW"
+   "solution": "CASHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a West Indian nut",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Let",
+       "at": 0,
+       "note": "let allows the first piece to go on and do the second, so the two are joined in that order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the accountant",
+       "at": 4,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      },
+      {
+       "words": "demonstrate",
+       "at": 19,
+       "gives": "SHEW",
+       "note": "shew is an old spelling of show, to demonstrate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper is invited to show off a Caribbean snack.",
+     "walkthrough": "SHEW for 'show' was already old-fashioned in 1955, but it is still a standard spelling in crosswords.",
+     "definitionFit": "The kidney-shaped kernel comes from a tree of tropical America that is grown in the West Indies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "demonstrate"
+    }
+   }
   },
   {
    "number": 13,
@@ -197,7 +578,54 @@
     "text": "A musical instrument with nothing on may bring a mammal to destruction",
     "enumeration": "7"
    },
-   "solution": "HARPOON"
+   "solution": "HARPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may bring a mammal to destruction",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with adds the next pieces to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A musical instrument",
+       "at": 0,
+       "gives": "HARP",
+       "note": "a harp is a large stringed instrument played by plucking"
+      },
+      {
+       "words": "nothing",
+       "at": 26,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      },
+      {
+       "words": "on",
+       "at": 34,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instrument played by a naked musician could be the death of some animal.",
+     "walkthrough": "'With nothing on' suggests nakedness; take 'nothing' and 'on' separately. The mammal is a whale.",
+     "definitionFit": "It is the barbed spear with which whalers killed their catch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 14,
@@ -211,7 +639,40 @@
     "text": "Spirits upset by this war",
     "enumeration": "7"
    },
-   "solution": "WRAITHS"
+   "solution": "WRAITHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset by",
+       "at": 8,
+       "note": "something upset has been disturbed, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this war",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The conflict has lowered everyone's morale.",
+     "walkthrough": "'Spirits' looks like people's mood; the spirits here are the ones that haunt.",
+     "definitionFit": "They are ghosts, the spirits of the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spirits"
+    }
+   }
   },
   {
    "number": 15,
@@ -225,7 +686,41 @@
     "text": "A Belgium-Netherlands agent who does a good deed, perhaps",
     "enumeration": "10"
    },
-   "solution": "BENEFACTOR"
+   "solution": "BENEFACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who does a good deed, perhaps",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Belgium-Netherlands",
+       "at": 0,
+       "gives": "BENE",
+       "note": "the opening two letters of each country, as they are joined in the name Benelux"
+      },
+      {
+       "words": "agent",
+       "at": 22,
+       "gives": "FACTOR",
+       "note": "a factor is an agent who does business for someone else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A go-between working for two Low Countries may be a kindly soul.",
+     "walkthrough": "Benelux is the union of Belgium, the Netherlands and Luxembourg; the clue leaves out Luxembourg, and so its part of the name.",
+     "definitionFit": "Someone who gives money or help to others is doing them a kindness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agent"
+    }
+   }
   },
   {
    "number": 15,
@@ -239,7 +734,41 @@
     "text": "A brutal tradesman he, but dear on the Continent",
     "enumeration": "7"
    },
-   "solution": "BUTCHER"
+   "solution": "BUTCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A brutal tradesman he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "but",
+       "at": 23,
+       "gives": "BUT"
+      },
+      {
+       "words": "dear on the Continent",
+       "at": 27,
+       "gives": "CHER",
+       "note": "cher is the French word for dear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rough shopkeeper at home is well loved abroad.",
+     "walkthrough": "The word means both a man who sells meat and a man who kills cruelly, so 'brutal' and 'tradesman' both fit.",
+     "definitionFit": "He sells meat for a living, and the same word is used of a savage killer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 16,
@@ -253,7 +782,34 @@
     "text": "This dumpling is East Anglian",
     "enumeration": "7"
    },
-   "solution": "NORFOLK"
+   "solution": "NORFOLK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dumpling is East Anglian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This dumpling is East Anglian",
+       "at": 0,
+       "note": "a county gives its name to a well-known kind of dumpling, and to a nickname for its people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out a boiled lump of dough from the east of England.",
+     "walkthrough": "East Anglia is the eastern bulge of England. One of its counties is known for plain dumplings made of bread dough, and 'dumpling' is also a nickname for someone born there.",
+     "definitionFit": "This county in the east of England is famous for its light bread-dough dumplings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dumpling"
+    }
+   }
   },
   {
    "number": 17,
@@ -267,7 +823,31 @@
     "text": "Don't eat quickly!",
     "enumeration": "4"
    },
-   "solution": "FAST"
+   "solution": "FAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't eat",
+      "at": 0,
+      "meaning": "to go without food, as for a religious observance"
+     },
+     {
+      "text": "quickly",
+      "at": 10,
+      "meaning": "at high speed"
+     }
+    ],
+    "explanation": {
+     "surface": "A diner is told not to bolt the food.",
+     "walkthrough": "It reads as one piece of table advice; cut it after 'eat' and each part means the same word.",
+     "definitionFit": "Going without food and moving at speed share one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eat"
+    }
+   }
   },
   {
    "number": 18,
@@ -281,7 +861,31 @@
     "text": "Right on the road but not on the field",
     "enumeration": "7"
    },
-   "solution": "OFFSIDE"
+   "solution": "OFFSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right on the road",
+      "at": 0,
+      "meaning": "in Britain, the right-hand part of a vehicle, away from the kerb"
+     },
+     {
+      "text": "but not on the field",
+      "at": 18,
+      "meaning": "in football, being in a position that breaks the rules, so not right"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is correct for motorists but wrong for players.",
+     "walkthrough": "British cars keep to the left, so the side away from the kerb is the right. In football, a player caught there ahead of the ball is penalised.",
+     "definitionFit": "It is the right-hand flank of a British car, and an illegal position in football."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 19,
@@ -295,7 +899,41 @@
     "text": "It comes from a pariah dog but is quite unlike its howl!",
     "enumeration": "4"
    },
-   "solution": "ARIA"
+   "solution": "ARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but is quite unlike its howl",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It comes from",
+       "at": 0,
+       "note": "what is wanted comes out of the words that follow, as a run of their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pariah dog",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stray dog makes a surprising noise, nothing like its usual cry.",
+     "walkthrough": "A pariah dog is a half-wild stray of Asian villages. The definition tells you only that the thing is a far sweeter sound than howling.",
+     "definitionFit": "A solo song from an opera is melodious, the very opposite of a stray's noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 20,
@@ -309,7 +947,39 @@
     "text": "Colouring matter in vanilla",
     "enumeration": "4"
    },
-   "solution": "ANIL"
+   "solution": "ANIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colouring matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that what is wanted lies within the next word's letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vanilla",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been added to the vanilla to tint it.",
+     "walkthrough": "The clue sounds like a complaint about ice cream, but the vanilla supplies only letters.",
+     "definitionFit": "It is an old name for the indigo plant and the blue dye made from it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -323,7 +993,69 @@
     "text": "Unexpected action put back about broken runs",
     "enumeration": "5,2"
    },
-   "solution": "TURNSUP"
+   "solution": "TURNSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexpected action",
+      "at": 0,
+      "note": "a turn-up is a surprising event; the answer is the plural or verb form, which the clue does not match exactly"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 22,
+         "note": "back means the letters it goes with are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 33,
+         "note": "something broken is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "runs",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surprise move is delayed because of interrupted runs.",
+     "walkthrough": "'Put back' looks like 'postponed', and 'about' like 'concerning'. The definition is loose: it is singular, and the answer is not.",
+     "definitionFit": "A turn-up, as in 'a turn-up for the books', is British for a surprising piece of luck or event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -337,7 +1069,35 @@
     "text": "Make an umpire's decision?",
     "enumeration": "4,3"
    },
-   "solution": "FINDOUT"
+   "solution": "FINDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make an umpire's decision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make an umpire's decision",
+       "at": 0,
+       "note": "a cricket umpire who gives the batsman's dismissal has reached that verdict, as a court does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket official has to rule on an appeal.",
+     "walkthrough": "In cricket the umpire rules whether a batsman is dismissed. To 'find' is to give a verdict, as a jury does, and the whole phrase ordinarily means discover.",
+     "definitionFit": "An umpire giving a verdict against the batsman does this literally; in everyday use it means to discover."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 23,
@@ -351,7 +1111,34 @@
     "text": "Holland has one which has introduced many to Dutch ways",
     "enumeration": "4"
    },
-   "solution": "HOOK"
+   "solution": "HOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holland has one which has introduced many to Dutch ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Holland has one which has introduced many to Dutch ways",
+       "at": 0,
+       "note": "the thing introducing visitors is a place: the headland port where ferries from England land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Dutch host has taught many visitors the country's customs.",
+     "walkthrough": "The Dutch port reached by ferry from Harwich in England has a name ending 'of Holland'; for many British travellers it is the first sight of the country.",
+     "definitionFit": "The ferry port on the Dutch coast is where many British travellers first step ashore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introduced"
+    }
+   }
   },
   {
    "number": 24,
@@ -365,7 +1152,42 @@
     "text": "Take the skin off fish? They're only youngsters after all",
     "enumeration": "10"
    },
-   "solution": "STRIPLINGS"
+   "solution": "STRIPLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're only youngsters after all",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take the skin off",
+       "at": 0,
+       "gives": "STRIP",
+       "note": "to strip something is to take off its outer layer"
+      },
+      {
+       "words": "fish",
+       "at": 18,
+       "gives": "LINGS",
+       "note": "lings are long, slender fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to skinning fish that are still very young.",
+     "walkthrough": "'They're' seems to point back to the fish, as if they were too small to be skinned; it begins the definition.",
+     "definitionFit": "They are lads who have not yet grown to full manhood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "They're"
+    }
+   }
   },
   {
    "number": 24,
@@ -379,7 +1201,44 @@
     "text": "A seal that sounds like a swan",
     "enumeration": "6"
    },
-   "solution": "SIGNET"
+   "solution": "SIGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A seal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SIGNET",
+     "indicators": [
+      {
+       "text": "that sounds like",
+       "at": 7,
+       "note": "the two words are alike to the ear but are spelt differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a swan",
+       "at": 24,
+       "gives": "CYGNET",
+       "note": "a cygnet is a young swan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea creature makes a noise like a bird.",
+     "walkthrough": "Beside a swan the seal looks like an animal; it is the kind pressed into wax.",
+     "definitionFit": "It is a small stamp, often set in a finger ring, for marking documents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seal"
+    }
+   }
   },
   {
    "number": 25,
@@ -393,7 +1252,34 @@
     "text": "The sort of revenue to which most of us contribute",
     "enumeration": "6"
    },
-   "solution": "INLAND"
+   "solution": "INLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of revenue to which most of us contribute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of revenue to which most of us contribute",
+       "at": 0,
+       "note": "revenue is half of the name of the British tax office of the day, and the other half is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most people help to provide a certain kind of income.",
+     "walkthrough": "In 1955 income tax in Britain was collected by a department whose name was this word followed by 'Revenue'.",
+     "definitionFit": "The British income tax authority had this word before 'Revenue' in its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 26,
@@ -407,7 +1293,42 @@
     "text": "It might become a danger in the farmyard",
     "enumeration": "6"
    },
-   "solution": "GANDER"
+   "solution": "GANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the farmyard",
+      "at": 25,
+      "note": "this says only where the thing is found, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might become a",
+       "at": 0,
+       "note": "one word might turn into another, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "danger",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something among the farm animals could turn nasty.",
+     "walkthrough": "The clue runs backwards: rearranging the answer would make 'danger'. The rest only tells you where to look for it.",
+     "definitionFit": "The male goose is a familiar bird on a farm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "danger"
+    }
+   }
   },
   {
    "number": 27,
@@ -421,7 +1342,36 @@
     "text": "The chief gunner, perhaps, doing a bit of gardening",
     "enumeration": "6"
    },
-   "solution": "RAKING"
+   "solution": "RAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doing a bit of gardening",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RA KING",
+     "parts": [
+      {
+       "words": "The chief gunner, perhaps",
+       "at": 0,
+       "note": "gunners are the Royal Artillery, abbreviated to two letters, and their chief might be called the monarch of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the artillery spends his spare time in the flower beds.",
+     "walkthrough": "The Royal Artillery is the British Army's gunnery regiment, and its soldiers are known as gunners.",
+     "definitionFit": "Gathering up leaves or levelling soil with a toothed tool is a gardener's job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chief"
+    }
+   }
   },
   {
    "number": 28,
@@ -435,7 +1385,35 @@
     "text": "Some get it head first",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some get it head first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some get it head first",
+       "at": 0,
+       "note": "put the word head first, before the wanted word, and you have a common complaint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people plunge straight into trouble.",
+     "walkthrough": "'Head first' looks like a way of diving; it tells you to put 'head' in front.",
+     "definitionFit": "It is a dull pain, and with 'head' before it, the kind many people suffer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 29,
@@ -449,7 +1427,35 @@
     "text": "One of these houses is found in 10 ac.",
     "enumeration": "4"
    },
-   "solution": "INNS"
+   "solution": "INNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of these houses is found in 10 ac.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of these houses is found in 10 ac.",
+       "at": 0,
+       "note": "the houses are public houses, and the letters of a single one can be found inside the word at 10 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of several houses stands on a ten-acre plot.",
+     "walkthrough": "'10 ac.' looks like ten acres; it is the clue number 10 across. One of the houses is there in the singular, and the answer is the plural.",
+     "definitionFit": "They are public houses, places offering drink and often a bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ac"
+    }
+   }
   },
   {
    "number": 30,
@@ -463,7 +1469,35 @@
     "text": "Irritable and showing a little temper when first met",
     "enumeration": "8"
    },
-   "solution": "PETULANT"
+   "solution": "PETULANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritable and showing a little temper when first met",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Irritable and showing a little temper when first met",
+       "at": 0,
+       "note": "the whole describes a sulky person, and 'when first met' also points to the word's opening letters, a short word for a fit of temper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touchy person makes a bad impression at the first introduction.",
+     "walkthrough": "The opening three letters, PET, are a word for a sulk: the 'little temper' that is 'first met'. Nothing in the clue gives the other letters.",
+     "definitionFit": "Someone who is childishly sulky and quick to take offence is easily irritated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "met"
+    }
+   }
   },
   {
    "number": 30,
@@ -477,7 +1511,35 @@
     "text": "Surely not all of an actor's job?",
     "enumeration": "4"
    },
-   "solution": "PART"
+   "solution": "PART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surely not all of an actor's job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surely not all of an actor's job",
+       "at": 0,
+       "note": "not all means a portion, and an actor's job is a role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that this is everything an actor has to do.",
+     "walkthrough": "The same word means a portion and a role, so an actor's job sounds as if it can never be the whole.",
+     "definitionFit": "A role in a play is what an actor takes, and the word also means less than the whole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all"
+    }
+   }
   },
   {
    "number": 31,
@@ -491,7 +1553,35 @@
     "text": "The relative position of the hands often reveal it",
     "enumeration": "4"
    },
-   "solution": "TIME"
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The relative position of the hands often reveal it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The relative position of the hands often reveal it",
+       "at": 0,
+       "note": "the hands are the two pointers on a clock face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way people hold their hands can give away a secret.",
+     "walkthrough": "The hands seem to belong to a person whose gestures give something away; they are on a clock.",
+     "definitionFit": "The hour and minute pointers on a dial show what o'clock it is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 32,
@@ -505,7 +1595,35 @@
     "text": "If small, it may go into one's pocket",
     "enumeration": "6"
    },
-   "solution": "CHANGE"
+   "solution": "CHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If small, it may go into one's pocket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If small, it may go into one's pocket",
+       "at": 0,
+       "note": "small belongs with the wanted word in a set phrase for coins of low value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be pocketed, provided it is little enough.",
+     "walkthrough": "'Small' looks like a matter of size; it is half of the phrase for coins of little value.",
+     "definitionFit": "Coins of low value, called small, are carried loose in a pocket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 33,
@@ -519,7 +1637,45 @@
     "text": "Unarticled mathematical residue to help one not to forget",
     "enumeration": "8"
    },
-   "solution": "REMINDER"
+   "solution": "REMINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to help one not to forget",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unarticled",
+       "at": 0,
+       "note": "an article is a word such as 'a' or 'the', so unarticled means without one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mathematical residue",
+       "at": 11,
+       "gives": "REMAINDER",
+       "note": "a remainder is what is left over after a division sum"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leftover from a sum, not under articles, serves as a memory aid.",
+     "walkthrough": "'Unarticled' suggests a clerk with no training contract; here the article is the one in grammar.",
+     "definitionFit": "A note or a nudge that jogs the memory stops a person from forgetting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unarticled"
+    }
+   }
   }
  ]
 }

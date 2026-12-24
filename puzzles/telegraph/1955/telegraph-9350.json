@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 60 crossings, 0 conflicts, agrees with the 34 answers the paper printed",
+  "printed": {
+   "1-across": "FIGARO",
+   "1-down": "FALSETTO",
+   "2-down": "GINSLING",
+   "3-down": "RACONTEUR",
+   "4-across": "REMINDED",
+   "5-down": "EXTOL",
+   "6-down": "IDAHO",
+   "7-down": "DREAMY",
+   "8-down": "DRYING",
+   "9-across": "LUNACY",
+   "10-across": "STRATEGY",
+   "11-down": "HINT",
+   "12-across": "ELLEN",
+   "13-across": "ISLEOFMAN",
+   "14-down": "ELL",
+   "15-across": "TIN",
+   "16-across": "TINGE",
+   "17-across": "PLAY",
+   "18-down": "APPLECART",
+   "19-down": "HANDSOME",
+   "20-down": "PEERLESS",
+   "21-across": "URGE",
+   "22-down": "GNU",
+   "24-across": "PLANE",
+   "25-down": "SVELTE",
+   "26-down": "ANANAS",
+   "28-across": "VENEZUELA",
+   "29-down": "ZEBRA",
+   "30-down": "ERASE",
+   "31-across": "EIDER",
+   "32-across": "LONGBOAT",
+   "33-across": "SALOME",
+   "34-across": "ENSNARED",
+   "35-across": "STRESS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,12 @@
     "text": "I go far in opera",
     "enumeration": "6"
    },
-   "solution": "FIGARO"
+   "solution": "FIGARO",
+   "annotationWithheld": {
+    "why": "Clue as held: 'I go far in opera'. The answer is an anagram of 'I go far', but no word signals the anagram: every word is fodder or belongs to the definition 'in opera'.",
+    "clue": "I go far in opera",
+    "answer": "FIGARO"
+   }
   },
   {
    "number": 1,
@@ -44,7 +91,53 @@
     "text": "It's not true, non-drinker has nothing to produce a voice",
     "enumeration": "8"
    },
-   "solution": "FALSETTO"
+   "solution": "FALSETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a voice",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 27,
+       "note": "has means possesses, so the piece before it is joined to the one after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's not true",
+       "at": 0,
+       "gives": "FALSE",
+       "note": "something not true is false"
+      },
+      {
+       "words": "non-drinker",
+       "at": 15,
+       "gives": "TT",
+       "note": "TT is the abbreviation for teetotal, taking no alcohol"
+      },
+      {
+       "words": "nothing",
+       "at": 31,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies that an abstainer is unable to make a sound.",
+     "definitionFit": "It is the high singing register a man uses above his normal range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +151,41 @@
     "text": "This drink traps Heather",
     "enumeration": "3,5"
    },
-   "solution": "GINSLING"
+   "solution": "GINSLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "traps",
+       "at": 11,
+       "gives": "GINS",
+       "note": "gins are old-fashioned traps for catching game"
+      },
+      {
+       "words": "Heather",
+       "at": 17,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Heather is ensnared by alcohol.",
+     "walkthrough": "'Heather' looks like a woman's name, helped by the capital letter; it is the moorland plant. 'Traps' is a noun here, not a verb.",
+     "definitionFit": "It is a cocktail, best known in the version named after Singapore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heather"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +199,40 @@
     "text": "True, no car smash, though he'll tell you all about it",
     "enumeration": "9"
    },
-   "solution": "RACONTEUR"
+   "solution": "RACONTEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he'll tell you all about it",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "smash",
+       "at": 13,
+       "note": "a smash breaks things to pieces, so the letters are left in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "True, no car",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was no road accident, yet a man insists on giving you the whole story.",
+     "walkthrough": "'Car smash' looks like a road accident, but the words must be separated: only 'smash' is an instruction.",
+     "definitionFit": "This is a person skilled at telling stories and anecdotes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "smash"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +246,34 @@
     "text": "You should be this by the knot in your handkerchief",
     "enumeration": "8"
    },
-   "solution": "REMINDED"
+   "solution": "REMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You should be this by the knot in your handkerchief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You should be this by the knot in your handkerchief",
+       "at": 0,
+       "note": "a knotted handkerchief is a traditional aid to memory, so the clue asks what the knot does for its owner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has tied a knot in your handkerchief and is telling you what it ought to do.",
+     "walkthrough": "Tying a knot in a handkerchief was an old British habit for people afraid of forgetting an errand.",
+     "definitionFit": "The knot jogs the memory, so on seeing it you are prompted to recall the thing you meant to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knot"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +287,51 @@
     "text": "Praise that was formerly put to fifty",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 25,
+       "note": "put here means placed, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "formerly",
+       "at": 16,
+       "gives": "EX",
+       "note": "ex means former or formerly, as in ex-husband"
+      },
+      {
+       "words": "to",
+       "at": 29
+      },
+      {
+       "words": "fifty",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty people once received a compliment.",
+     "definitionFit": "To praise something highly is to sing its virtues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +345,59 @@
     "text": "I would have a useless house in this state",
     "enumeration": "5"
    },
-   "solution": "IDAHO"
+   "solution": "IDAHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this state",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I would",
+       "at": 0,
+       "gives": "ID",
+       "note": "'I would' is shortened to 'I'd'"
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "useless",
+         "at": 15,
+         "note": "useless is read as 'use-less', so the letters of 'use' are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "house",
+         "at": 23
+        },
+        {
+         "gives": "USE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homeowner complains that a house in these parts would be no good.",
+     "walkthrough": "'Useless' has to be read as 'use-less', lacking the letters of 'use'. 'State' sounds like a poor condition, but it is one of the United States.",
+     "definitionFit": "It is one of the north-western United States, known for potatoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "useless"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +411,32 @@
     "text": "Vague",
     "enumeration": "6"
    },
-   "solution": "DREAMY"
+   "solution": "DREAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vague",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vague",
+       "at": 0,
+       "note": "a plain definition with no wordplay: think of a person whose thoughts are far away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, so only the crossing letters help you choose among the synonyms.",
+     "definitionFit": "Someone lost in a reverie seems vague and absent-minded."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +450,53 @@
     "text": "Thirsty, but drink is upset, losing moisture",
     "enumeration": "6"
    },
-   "solution": "DRYING"
+   "solution": "DRYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "losing moisture",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thirsty",
+       "at": 0,
+       "gives": "DRY",
+       "note": "someone thirsty is dry"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 22,
+         "note": "upset means disturbed or knocked over, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 13,
+         "gives": "GIN",
+         "note": "gin is an alcoholic drink"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parched person knocks over a glass and watches the liquid go.",
+     "walkthrough": "You have to supply the drink yourself before its letters are disturbed. 'Upset' is not a plain turnaround here, as that would put the letters in the wrong order.",
+     "definitionFit": "Washing on a line loses its moisture as the water evaporates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +510,58 @@
     "text": "A girl taking in only half a name shows great folly",
     "enumeration": "6"
    },
-   "solution": "LUNACY"
+   "solution": "LUNACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great folly",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 7,
+       "note": "taking in means absorbing or swallowing, so one piece ends up within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A girl",
+       "at": 0,
+       "gives": "LUCY",
+       "note": "Lucy is a girl's name"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "only half a",
+         "at": 17,
+         "note": "only half means the word that follows gives just two of its four letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl who catches only part of what someone is called looks very foolish.",
+     "walkthrough": "'Taking in' sounds like understanding or hearing; here it is physical, one piece swallowing another.",
+     "definitionFit": "Extreme foolishness is often called madness, as in 'it would be sheer madness to try'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +575,12 @@
     "text": "The result of putting great alteration in place of pig",
     "enumeration": "8"
    },
-   "solution": "STRATEGY"
+   "solution": "STRATEGY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The result of putting great alteration in place of pig'. The wordplay is an anagram of 'great' inside STY (place of pig), and it uses the whole clue: no word defines the answer.",
+    "clue": "The result of putting great alteration in place of pig",
+    "answer": "STRATEGY"
+   }
   },
   {
    "number": 11,
@@ -184,7 +594,48 @@
     "text": "An indication of direction in strike",
     "enumeration": "4"
    },
-   "solution": "HINT"
+   "solution": "HINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An indication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strike",
+       "at": 30,
+       "gives": "HIT",
+       "note": "to strike something is to hit it"
+      },
+      {
+       "words": "direction",
+       "at": 17,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a sign of where the industrial action is heading.",
+     "walkthrough": "'Strike' suggests workers stopping work, but it is a blow.",
+     "definitionFit": "It is a slight or indirect suggestion, a clue to something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +649,41 @@
     "text": "She is 14 down in French",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "14 down",
+       "at": 7,
+       "gives": "ELL",
+       "note": "a cross-reference: use the answer to that clue here"
+      },
+      {
+       "words": "in French",
+       "at": 15,
+       "gives": "EN",
+       "note": "the French word for 'in' is 'en'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is listed under a clue number in the French version.",
+     "walkthrough": "'In French' looks like a note on the language of the whole clue, but it asks only for the word 'in' translated.",
+     "definitionFit": "The pronoun stands for a woman, and the answer is one woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +697,35 @@
     "text": "Home for an endless number of cats!",
     "enumeration": "4,2,3"
    },
-   "solution": "ISLEOFMAN"
+   "solution": "ISLEOFMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home for an endless number of cats!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home for an endless number of cats!",
+       "at": 0,
+       "note": "'endless' describes the cats, not how many there are: these are Manx cats, which have no tails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household is overrun by more cats than anyone could count.",
+     "walkthrough": "'Endless number' suggests a limitless crowd, but it is the cats that lack an end. The Manx breed, known for having no tail, comes from this island in the Irish Sea.",
+     "definitionFit": "The tailless Manx cat is native to this island between England and Ireland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +739,44 @@
     "text": "It was only 45in.? Well, it's lost its head!",
     "enumeration": "3"
    },
-   "solution": "ELL"
+   "solution": "ELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was only 45in.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it's lost its head",
+       "at": 25,
+       "note": "a word's head is its first letter, so losing it means the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Well",
+       "at": 19
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short creature has been measured, and it turns out to have been decapitated.",
+     "walkthrough": "'Well' looks like a mere interjection, but it is the word that loses its opening letter.",
+     "definitionFit": "It is an old English measure of length, used for cloth and equal to 45 inches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +790,12 @@
     "text": "Biting no large portion",
     "enumeration": "3"
    },
-   "solution": "TIN"
+   "solution": "TIN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Biting no large portion'. The answer is hidden in 'Biting', with 'no large portion' signalling the extract, and that uses the whole clue: no word defines the answer.",
+    "clue": "Biting no large portion",
+    "answer": "TIN"
+   }
   },
   {
    "number": 16,
@@ -254,7 +809,52 @@
     "text": "15 across for example turns colour slightly",
     "enumeration": "5"
    },
-   "solution": "TINGE"
+   "solution": "TINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour slightly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "15 across",
+       "at": 0,
+       "gives": "TIN",
+       "note": "a cross-reference: use the answer to that clue here"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 22,
+         "note": "turns means goes the other way about, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 10,
+         "gives": "EG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another answer in the grid is offered as something that changes hue a little.",
+     "walkthrough": "'Turns colour' reads as one phrase, like a leaf in autumn; split it, and 'colour' becomes a verb in the definition.",
+     "definitionFit": "To give something a faint tint is to shade it very lightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +868,47 @@
     "text": "Recompense holds the learner in drama",
     "enumeration": "4"
    },
-   "solution": "PLAY"
+   "solution": "PLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drama",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 11,
+       "note": "holds means keeps within its grasp, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Recompense",
+       "at": 0,
+       "gives": "PAY",
+       "note": "to recompense someone is to pay them"
+      },
+      {
+       "words": "the learner",
+       "at": 17,
+       "gives": "L",
+       "note": "L is the letter on a British learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rewards of the theatre keep a student interested.",
+     "definitionFit": "A drama is a work written for the stage, such as Hamlet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +922,35 @@
     "text": "The fruity vehicle that nobody likes to have upset",
     "enumeration": "5-4"
    },
-   "solution": "APPLECART"
+   "solution": "APPLECART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fruity vehicle that nobody likes to have upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fruity vehicle that nobody likes to have upset",
+       "at": 0,
+       "note": "the vehicle carries fruit, and to upset it is an idiom for spoiling someone's plans"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car that smells of fruit has been knocked over, to general annoyance.",
+     "walkthrough": "It rests on the idiom of upsetting this barrow, which means spoiling carefully laid plans.",
+     "definitionFit": "The barrow loaded with fruit is the thing people proverbially upset when they disrupt a plan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 19,
@@ -296,7 +964,58 @@
     "text": "Generous residence is built around Dan's confusion",
     "enumeration": "8"
    },
-   "solution": "HANDSOME"
+   "solution": "HANDSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is built around",
+       "at": 19,
+       "note": "built around means standing on all sides of something, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "residence",
+       "at": 9,
+       "gives": "HOME",
+       "note": "a residence is a home"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 41,
+         "note": "confusion is disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dan's",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spacious house is constructed about a bewildered man called Dan.",
+     "walkthrough": "'Generous residence' suggests a roomy house, but 'Generous' stands alone as the definition.",
+     "definitionFit": "A generous sum or gift is an ample one, as in 'a tidy profit'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Generous"
+    }
+   }
   },
   {
    "number": 20,
@@ -310,7 +1029,31 @@
     "text": "Unequalled description of the empty Upper House",
     "enumeration": "8"
    },
-   "solution": "PEERLESS"
+   "solution": "PEERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unequalled",
+      "at": 0,
+      "meaning": "having no rival or match"
+     },
+     {
+      "text": "description of the empty Upper House",
+      "at": 11,
+      "meaning": "the House of Lords, Britain's upper chamber, would be without any nobles if it were empty"
+     }
+    ],
+    "explanation": {
+     "surface": "The deserted House of Lords is described in a way nobody has ever matched.",
+     "walkthrough": "Members of the House of Lords, Britain's upper chamber of Parliament, are called peers. The second sense reads '-less' literally, as being without them.",
+     "definitionFit": "One sense is having no match; the other is lacking any lords, as an empty upper chamber would be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "empty"
+    }
+   }
   },
   {
    "number": 21,
@@ -324,7 +1067,12 @@
     "text": "Advocate half an ancient city",
     "enumeration": "4"
    },
-   "solution": "URGE"
+   "solution": "URGE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Advocate half an ancient city'. The definition is 'Advocate' and the ancient city UR is half of the answer, but no clue word gives the other two letters, GE.",
+    "clue": "Advocate half an ancient city",
+    "answer": "URGE"
+   }
   },
   {
    "number": 22,
@@ -338,7 +1086,40 @@
     "text": "A creature found in ever-decreasing numbers",
     "enumeration": "3"
    },
-   "solution": "GNU"
+   "solution": "GNU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 11,
+       "note": "found in says that the letters are already there, side by side in the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ever-decreasing numbers",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is becoming rarer every year.",
+     "walkthrough": "The clue reads like a sad report about an endangered species, but the numbers are only there for their spelling.",
+     "definitionFit": "It is a large African antelope, also called the wildebeest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 23,
@@ -351,6 +1132,45 @@
    "clue": {
     "text": "An acting award loses its top mark",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mark",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses its top",
+       "at": 16,
+       "note": "in a down clue the top is the first letter, so the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An acting award",
+       "at": 0,
+       "gives": "OSCAR",
+       "note": "an Oscar is an Academy Award, given for acting among other things"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prize for performance no longer earns the highest grade.",
+     "walkthrough": "'Top mark' looks like the best possible score; split it, so that 'top' belongs to the award and 'mark' stands alone.",
+     "definitionFit": "A healed wound leaves this mark on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -365,7 +1185,41 @@
     "text": "A quiet narrow way for aircraft",
     "enumeration": "5"
    },
-   "solution": "PLANE"
+   "solution": "PLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aircraft",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "p, for piano, is the musical abbreviation for quiet"
+      },
+      {
+       "words": "narrow way",
+       "at": 8,
+       "gives": "LANE",
+       "note": "a lane is a narrow road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peaceful, slender flight path is set aside for aviators.",
+     "walkthrough": "'Way for aircraft' suggests a runway or an air corridor, but the aircraft is the thing wanted.",
+     "definitionFit": "It is the everyday short word for a flying machine with wings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 25,
@@ -379,7 +1233,33 @@
     "text": "Lightly built",
     "enumeration": "6"
    },
-   "solution": "SVELTE"
+   "solution": "SVELTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lightly built",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lightly built",
+       "at": 0,
+       "note": "a plain definition with no wordplay: think of a person's figure, not a building"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, so the crossing letters have to do the rest.",
+     "definitionFit": "A slender, graceful person has a light build."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "built"
+    }
+   }
   },
   {
    "number": 26,
@@ -393,7 +1273,41 @@
     "text": "Two articles like a pine-apple",
     "enumeration": "6"
    },
-   "solution": "ANANAS"
+   "solution": "ANANAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pine-apple",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two articles",
+       "at": 0,
+       "gives": "ANAN",
+       "note": "an is an indefinite article, and here it is used twice"
+      },
+      {
+       "words": "like",
+       "at": 13,
+       "gives": "AS",
+       "note": "as can mean like, in comparisons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of objects resemble a tropical fruit.",
+     "walkthrough": "'Articles' looks like objects, but they are the grammatical kind.",
+     "definitionFit": "It is another name for the fruit, and the usual word for it in French and German."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 27,
@@ -406,6 +1320,44 @@
    "clue": {
     "text": "Our departure from colour causes depression",
     "enumeration": "3"
+   },
+   "solution": "COL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depression",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "departure from",
+       "at": 4,
+       "note": "a departure is a leaving, so some letters go away from the word that holds them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 19
+      },
+      {
+       "words": "Our",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are leaving a bright world behind, and it makes us gloomy.",
+     "walkthrough": "'Depression' looks like low spirits; it is a dip in the landscape, the low point of a mountain ridge.",
+     "definitionFit": "A pass between two peaks is a low place in the ridge, a dip in the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -420,7 +1372,35 @@
     "text": "The country that breaks even at the start",
     "enumeration": "9"
    },
-   "solution": "VENEZUELA"
+   "solution": "VENEZUELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The country that breaks even at the start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The country that breaks even at the start",
+       "at": 0,
+       "note": "'breaks even' is about spelling, not money: the country's name opens with the four letters of 'even' broken into a new order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation's finances balance at the beginning of the year.",
+     "walkthrough": "Only the first four letters are clued, by 'even' broken up; the other five have no wordplay and must come from knowing the country.",
+     "definitionFit": "It is a South American state whose name begins with the letters of 'even' in a different order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "breaks"
+    }
+   }
   },
   {
    "number": 29,
@@ -434,7 +1414,34 @@
     "text": "Crossing alternately light and dark",
     "enumeration": "5"
    },
-   "solution": "ZEBRA"
+   "solution": "ZEBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crossing alternately light and dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crossing alternately light and dark",
+       "at": 0,
+       "note": "'crossing' is a noun, a place for walking over the road, and light and dark are its painted stripes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller passes through patches of sunshine and shadow.",
+     "walkthrough": "'Crossing' looks like a verb, but it is the striped place where British pedestrians have priority over traffic. The striped animal gave it its name.",
+     "definitionFit": "The black and white stripes on the road give this type of pedestrian crossing its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crossing"
+    }
+   }
   },
   {
    "number": 30,
@@ -448,7 +1455,46 @@
     "text": "Obliterate as in before",
     "enumeration": "5"
    },
-   "solution": "ERASE"
+   "solution": "ERASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obliterate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 17,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      },
+      {
+       "words": "as",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to wipe everything out, just as they did last time.",
+     "walkthrough": "'As in before' sounds like 'the same as last time', but each of the three words has its own job.",
+     "definitionFit": "To obliterate a mark is to rub it out completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 31,
@@ -462,7 +1508,35 @@
     "text": "Get down or duck",
     "enumeration": "5"
    },
-   "solution": "EIDER"
+   "solution": "EIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get down or duck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get down or duck",
+       "at": 0,
+       "note": "'down' is soft plumage and 'duck' is a bird, so neither is an instruction to crouch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts a warning to drop to the floor or lower your head.",
+     "walkthrough": "Both words sound like orders to avoid a missile. As nouns, they are the soft feathers used to stuff quilts and the sea bird they come from.",
+     "definitionFit": "This northern sea bird is the source of the soft feathers in quilts, and its name is used for the feathers too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 32,
@@ -476,7 +1550,33 @@
     "text": "Where the sailor is to be put until sober!",
     "enumeration": "4-4"
    },
-   "solution": "LONGBOAT"
+   "solution": "LONGBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the sailor is to be put until sober!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the sailor is to be put until sober!",
+       "at": 0,
+       "note": "this recalls the sea shanty 'What shall we do with the drunken sailor?' and one of the remedies it suggests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy seaman has to be kept somewhere safe while the drink wears off.",
+     "walkthrough": "In the shanty 'What shall we do with the drunken sailor?' one verse says to put him in this ship's craft till he's sober.",
+     "definitionFit": "The shanty's verse puts the drunken seaman in the largest craft carried by a sailing ship."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 33,
@@ -490,7 +1590,48 @@
     "text": "Behold, in uniform, a dancer",
     "enumeration": "6"
    },
-   "solution": "SALOME"
+   "solution": "SALOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dancer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uniform",
+       "at": 11,
+       "gives": "SAME",
+       "note": "uniform means unvarying, the same throughout"
+      },
+      {
+       "words": "Behold",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the dancer dressed in military costume.",
+     "walkthrough": "'Uniform' looks like an outfit, but it is the adjective meaning unvarying.",
+     "definitionFit": "She danced for Herod in the Bible story and was given the head of John the Baptist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 34,
@@ -504,7 +1645,48 @@
     "text": "It is trapped with gin in the end",
     "enumeration": "8"
    },
-   "solution": "ENSNARED"
+   "solution": "ENSNARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trapped",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 26,
+       "gives": "END",
+       "note": "the end is taken simply as the word end"
+      },
+      {
+       "words": "gin",
+       "at": 19,
+       "gives": "SNARE",
+       "note": "a gin is an old kind of trap for catching game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is finally caught, with the help of strong drink.",
+     "walkthrough": "'Gin' looks like the drink, but it is also an old word for a trap set for animals, which suits the definition.",
+     "definitionFit": "An animal caught in a noose or net is trapped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gin"
+    }
+   }
   },
   {
    "number": 35,
@@ -518,7 +1700,41 @@
     "text": "The emphasis is very French amidships",
     "enumeration": "6"
    },
-   "solution": "STRESS"
+   "solution": "STRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The emphasis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "amidships",
+       "at": 28,
+       "gives": "SS",
+       "note": "amidships means in the middle of a ship, so the other piece goes in an SS, the abbreviation for steamship"
+      },
+      {
+       "words": "very French",
+       "at": 16,
+       "gives": "TRES",
+       "note": "the French word for 'very' is 'très'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The middle of the ship has a strongly Gallic character.",
+     "walkthrough": "'Very French' reads as a description of style, but it asks for the French word for 'very'.",
+     "definitionFit": "To put emphasis on a word or syllable is to accent it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
+   }
   }
  ]
 }
