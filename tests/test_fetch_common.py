@@ -100,6 +100,7 @@ obs.puzzle_path = lambda series, num: disk / f"{series}-{num}.json"
 obs.puzzle_files = lambda *series: sorted(disk.glob("*.json"))
 obs.read_puzzle_view = fetch_puzzle.read_puzzle_file
 obs.reindex_changed = lambda: reindexed.append(1)
+obs.write_puzzle_file = write
 held = disk / "everyman-4200.json"
 
 check("observer --latest, new", run(obs, "--latest"), (0, ["fetched everyman-4200", "everyman-4200"]))
@@ -166,7 +167,7 @@ held_eye.write_text(json.dumps(puzzle))
 pe.puzzle_files = lambda *series: [held_eye]
 pe.read_puzzle_view = fetch_puzzle.read_puzzle_file
 pe.puzzle_path = lambda series, num: eye / f"{series}-{num}.json"
-check("eye --refresh-unsolved", run(pe, "--refresh-unsolved"),
+check("eye --refresh-unsolved", run(pe, "--refresh-unsolved", *EYE_OUT),
       (0, [NO_POST, "9: solutions still withheld",
            "refresh-unsolved: 0/1 puzzle(s) gained solutions"]))
 
@@ -223,7 +224,7 @@ other = f"{fi.series_for(BEFORE)}-11999"
 
 
 def refuse(path, puzzle, generator=None):
-    raise puzzle_integrity.RefusedWrite("requested a-1 but the page served the clues of b-2")
+    raise puzzle_integrity.RefusedWrite("requested a-1 but the page served the clues of b-2", [])
 
 
 fetch_puzzle.write_puzzle_file = refuse
