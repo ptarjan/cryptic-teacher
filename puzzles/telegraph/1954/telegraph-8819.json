@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "PATRICIA",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CRONIN",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LABOUR",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "TITANIUM",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "MANIAC",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "EAST",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "UNTAUGHT",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SYNONYM",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ONLOOKER",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "GATE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "STOCKMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "TREBLE",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "FURLOUGH",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "WHINED",
+    "sure": 97,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "MARTELLO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,48 @@
    "clue": {
     "text": "A good view can be got from here if you include the alternative",
     "enumeration": "6"
+   },
+   "solution": "PANAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if you include",
+       "at": 33,
+       "note": "the full word is reached only once something is put in, so that something is missing from the place we want"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A good view",
+       "at": 0,
+       "gives": "PANORAMA",
+       "note": "a panorama is a wide view over a landscape"
+      },
+      {
+       "words": "the alternative",
+       "at": 48,
+       "gives": "OR",
+       "note": "'or' is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist is told where to stand for the best view, provided they take in another spot.",
+     "walkthrough": "The clue runs backwards: the place becomes the view when the extra letters are added, so start from the view and take them away.",
+     "definitionFit": "'Here' is a place on the map, in this case the Central American country with the canal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {
@@ -42,6 +167,40 @@
    "clue": {
     "text": "Is the don correctly one who thinks pleasure the greatest good?",
     "enumeration": "8"
+   },
+   "solution": "HEDONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who thinks pleasure the greatest good",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "correctly",
+       "at": 11,
+       "note": "correctly asks for the letters to be put into their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is the don",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an Oxford academic is right to put pleasure above everything.",
+     "walkthrough": "The 'don' looks like a university teacher, but the word is only there for its letters.",
+     "definitionFit": "Hedonism is the philosophy that enjoyment is the chief aim of life, and this is its follower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "don"
+    }
    }
   },
   {
@@ -55,6 +214,34 @@
    "clue": {
     "text": "This princess named some light infantry in Canada",
     "enumeration": "8"
+   },
+   "solution": "PATRICIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This princess named some light infantry in Canada",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This princess named some light infantry in Canada",
+       "at": 0,
+       "note": "a granddaughter of Queen Victoria gave her name to a Canadian regiment raised in 1914"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady picks out a few foot soldiers while visiting Canada.",
+     "walkthrough": "This rests on knowledge: 'named' means the regiment carries the princess's own name. Its founder's daughter was the child of Canada's Governor General, the Duke of Connaught.",
+     "definitionFit": "Princess Patricia's Canadian Light Infantry is the regiment called after her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "named"
+    }
    }
   },
   {
@@ -69,6 +256,12 @@
     "text": "revolution that should SPain",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ILLTURN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'revolution that should SPain'. It starts in lower case with its opening apparently lost and 'SPain' is garbled; no scan exists to restore the wording, so no parse can be stated.",
+    "clue": "revolution that should SPain",
+    "answer": "ILLTURN"
    }
   },
   {
@@ -80,8 +273,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pain following a French dance may land you in-deep waters-",
+    "text": "Pain following a French dance may land you in deep waters",
     "enumeration": "6"
+   },
+   "solution": "BALTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may land you in deep waters",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 5,
+       "note": "following means coming after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French dance",
+       "at": 15,
+       "gives": "BAL",
+       "note": "bal is the French word for a dance or ball"
+      },
+      {
+       "words": "Pain",
+       "at": 0,
+       "gives": "TIC",
+       "note": "a tic, as in tic douloureux, is a painful spasm of the facial nerves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aching after a night of French dancing could get someone into serious trouble.",
+     "walkthrough": "'Deep waters' sounds like trouble, but it is meant literally: look for a sea.",
+     "definitionFit": "This is a sea in northern Europe, so going there puts a sailor in real deep water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waters"
+    }
    }
   },
   {
@@ -93,8 +329,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "A medical novelle",
+    "text": "A medical novelist",
     "enumeration": "6"
+   },
+   "solution": "CRONIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A medical novelist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A medical novelist",
+       "at": 0,
+       "note": "a writer of fiction who had also practised as a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes stories about doctors and hospitals.",
+     "walkthrough": "This is general knowledge: the Scottish author A. J. wrote 'The Citadel', about a young doctor, after giving up his own practice.",
+     "definitionFit": "A. J. Cronin was a physician before he became a best-selling author."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -108,6 +371,47 @@
    "clue": {
     "text": "Factually, 'but' not loudly",
     "enumeration": "8"
+   },
+   "solution": "ACTUALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Factually, 'but' not loudly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 17,
+       "note": "not rules something out, so it is to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Factually",
+       "at": 0
+      },
+      {
+       "words": "loudly",
+       "at": 21,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, loudly"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone states the truth, but in a quiet voice.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: the first word loses its musical loudness and still means much the same.",
+     "definitionFit": "Both words mean 'in truth' or 'as a matter of fact'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loudly"
+    }
    }
   },
   {
@@ -119,8 +423,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Despicable dance forgave",
+    "text": "Despicable dance for game",
     "enumeration": "8"
+   },
+   "solution": "BASEBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Despicable",
+       "at": 0,
+       "gives": "BASE",
+       "note": "base can mean morally low or contemptible"
+      },
+      {
+       "words": "dance",
+       "at": 11,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appalling dance is put on for the sake of a game.",
+     "definitionFit": "It is the bat-and-ball sport played chiefly in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dance"
+    }
    }
   },
   {
@@ -134,6 +472,61 @@
    "clue": {
     "text": "Car in reverse in the ark may affect one's head strongly",
     "enumeration": "6"
+   },
+   "solution": "ARRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may affect one's head strongly",
+      "at": 26,
+      "note": "the phrase describes what a strong drink can do to the drinker"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "pick": 2,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ark",
+       "at": 18,
+       "gives": "ARK",
+       "note": "the ark is used for its own three letters"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in reverse",
+         "at": 4,
+         "note": "going in reverse means travelling backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Car",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing a motor vehicle around Noah's boat could give someone a nasty headache.",
+     "walkthrough": "The definition gives only the effect: think of strong drink going to the head. This one is an Eastern spirit distilled from coconut sap or rice.",
+     "definitionFit": "Arrack is a potent Eastern spirit, so drinking it can quickly go to the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -147,6 +540,35 @@
    "clue": {
     "text": "With capital, this ought to work harmoniously",
     "enumeration": "6"
+   },
+   "solution": "LABOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With capital, this ought to work harmoniously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With capital, this ought to work harmoniously",
+       "at": 0,
+       "note": "capital is money invested in industry, and the clue wants the other side of industry, the workforce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Given enough money, some scheme should run smoothly.",
+     "walkthrough": "'Capital' suggests a city or an upper-case letter, but it is the economist's term for the owners' money; the usual partner in that phrase does the work.",
+     "definitionFit": "Capital and labour are the two sides of industry, which should cooperate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -160,6 +582,35 @@
    "clue": {
     "text": "Fairy-sounding element, and almost as rare",
     "enumeration": "8"
+   },
+   "solution": "TITANIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy-sounding element, and almost as rare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fairy-sounding element, and almost as rare",
+       "at": 0,
+       "note": "a metal whose name recalls Shakespeare's fairy queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some magical substance is nearly as hard to find as the fairies themselves.",
+     "walkthrough": "Titania is queen of the fairies in 'A Midsummer Night's Dream'. The metal is really named after the Titans, and it was a scarce material in the 1950s.",
+     "definitionFit": "Titanium is a metallic element whose name brings Titania to mind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "element"
+    }
    }
   },
   {
@@ -173,6 +624,32 @@
    "clue": {
     "text": "A raving madman",
     "enumeration": "6"
+   },
+   "solution": "MANIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A raving madman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A raving madman",
+       "at": 0,
+       "note": "a plain description of someone violently insane"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay; the crossing letters confirm it.",
+     "definitionFit": "Someone wildly insane was once described by this word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -186,6 +663,48 @@
    "clue": {
     "text": "Trust with little money in it not long ago",
     "enumeration": "8"
+   },
+   "solution": "RECENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not long ago",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 24,
+       "note": "in it says that something is contained by the word before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trust",
+       "at": 0,
+       "gives": "RELY",
+       "note": "to rely is to trust or depend"
+      },
+      {
+       "words": "little money",
+       "at": 11,
+       "gives": "CENT",
+       "note": "a cent is a coin of small value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poorly funded charitable foundation existed until a short while back.",
+     "walkthrough": "'Trust' looks like a financial body, but it is a verb here.",
+     "definitionFit": "Both phrases mean in the near past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trust"
+    }
    }
   },
   {
@@ -199,6 +718,34 @@
    "clue": {
     "text": "Poets talk of its \"golden window\"",
     "enumeration": "4"
+   },
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poets talk of its \"golden window\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poets talk of its \"golden window\"",
+       "at": 0,
+       "note": "the window belongs to the part of the sky where the sun rises"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Writers of verse admire a building's gilded glass.",
+     "walkthrough": "The quotation is from 'Romeo and Juliet': 'the worshipp'd sun peer'd forth the golden window of the east'.",
+     "definitionFit": "Shakespeare pictures sunrise as the sun looking out from this quarter of the sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "window"
+    }
    }
   },
   {
@@ -212,6 +759,12 @@
    "clue": {
     "text": "Island part fashionable but rather isolated",
     "enumeration": "4"
+   },
+   "solution": "IONA",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Island part fashionable but rather isolated'. The island is IONA from the crossings, but 'fashionable' (IN, its letters separated) leaves O and A with no clue words, and no scan exists to check the wording.",
+    "clue": "Island part fashionable but rather isolated",
+    "answer": "IONA"
    }
   },
   {
@@ -225,6 +778,41 @@
    "clue": {
     "text": "In Russia might be put into goal",
     "enumeration": "4"
+   },
+   "solution": "OLGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Russia",
+      "at": 0,
+      "note": "the phrase stands for somebody who might be met in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be put into",
+       "at": 10,
+       "note": "might be put into suggests that the letters could be recast in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "goal",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian footballer may be chosen to keep goal.",
+     "walkthrough": "The definition is loose: it gives only the country where the woman's name is common.",
+     "definitionFit": "Olga is a woman's name typically met among Russians."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goal"
+    }
    }
   },
   {
@@ -238,6 +826,41 @@
    "clue": {
     "text": "A nail put wrongly here would upset this ceremony",
     "enumeration": "7"
+   },
+   "solution": "NUPTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this ceremony",
+      "at": 36,
+      "note": "the word sought describes a wedding; as a noun it is usually plural"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 11,
+       "note": "wrongly says the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nail put",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly placed nail could spoil a solemn occasion.",
+     "walkthrough": "The nail seems to be a hazard at a wedding, but 'nail put' is there for its letters.",
+     "definitionFit": "Nuptial describes a wedding, the ceremony meant here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nail"
+    }
    }
   },
   {
@@ -251,6 +874,33 @@
    "clue": {
     "text": "You cannot expect this person have learned much",
     "enumeration": "8"
+   },
+   "solution": "UNTAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You cannot expect this person have learned much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You cannot expect this person have learned much",
+       "at": 0,
+       "note": "somebody who has had no lessons will not know a great deal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is written off as a poor pupil.",
+     "walkthrough": "The fault is not the pupil's: nobody ever gave this person a lesson.",
+     "definitionFit": "Someone who has had no schooling can hardly be learned."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -264,6 +914,34 @@
    "clue": {
     "text": "A portion is a this of a part\"",
     "enumeration": "7"
+   },
+   "solution": "SYNONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A portion is a this of a part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A portion is a this of a part",
+       "at": 0,
+       "note": "'portion' and 'part' are two words with one meaning, and the clue asks what such a word is called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to explain how one share relates to another.",
+     "walkthrough": "It sounds like a sum in fractions, but the clue is about the words 'portion' and 'part' themselves.",
+     "definitionFit": "Two words with the same meaning, as 'portion' and 'part' have, stand in this relation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "portion"
+    }
    }
   },
   {
@@ -277,6 +955,41 @@
    "clue": {
     "text": "Of yore, many of them were farmers and countrymen",
     "enumeration": "8"
+   },
+   "solution": "YEOMANRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of yore, many of them were farmers and countrymen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Of",
+       "at": 0,
+       "note": "of can mean made from, so the answer is composed out of these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yore, many",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "In olden days a good number of a certain group worked the land.",
+     "walkthrough": "The whole clue is the definition, and its opening words also supply the letters. This was a British volunteer cavalry force, raised largely from small landowners.",
+     "definitionFit": "The yeomanry was a mounted volunteer force recruited largely among country landholders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Of"
+    }
    }
   },
   {
@@ -290,6 +1003,35 @@
    "clue": {
     "text": "A believer in the value of spectacles",
     "enumeration": "8"
+   },
+   "solution": "ONLOOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A believer in the value of spectacles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A believer in the value of spectacles",
+       "at": 0,
+       "note": "spectacles are sights worth seeing, not glasses, so this is somebody who likes to watch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears by wearing glasses.",
+     "walkthrough": "'Spectacles' suggests glasses and an optician; here they are shows or striking sights.",
+     "definitionFit": "A person who stands and watches evidently thinks sights are worth seeing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spectacles"
+    }
    }
   },
   {
@@ -303,6 +1045,35 @@
    "clue": {
     "text": "There was a new one in London that evil-minded people didn't like",
     "enumeration": "4"
+   },
+   "solution": "GATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There was a new one in London that evil-minded people didn't like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There was a new one in London that evil-minded people didn't like",
+       "at": 0,
+       "note": "put 'new' in front of the word sought and it names a notorious London prison"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wicked Londoners took against some recent addition to their city.",
+     "walkthrough": "'New' is part of a name, not a description: Newgate was London's most feared prison, demolished in the early 1900s.",
+     "definitionFit": "Newgate, the prison, was dreaded by criminals; without 'new' this word remains."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -314,8 +1085,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Many wore composed from the MS an antiquarian found",
+    "text": "Many were composed from the MS an antiquarian found",
     "enumeration": "7"
+   },
+   "solution": "ANTHEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many were composed from the MS an antiquarian found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed from",
+       "at": 10,
+       "note": "composed from means put together out of, so the letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the MS an",
+       "at": 24
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A scholar of old things turns up a manuscript that inspired a great deal of music.",
+     "walkthrough": "The whole clue serves as the definition, while 'the MS an' supplies the letters. MS is short for manuscript.",
+     "definitionFit": "These are choral pieces of church music, which someone composes and which survive in old manuscripts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -329,6 +1135,35 @@
    "clue": {
     "text": "He looks after, animals and keeps count of them",
     "enumeration": "8"
+   },
+   "solution": "STOCKMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He looks after, animals and keeps count of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He looks after, animals and keeps count of them",
+       "at": 0,
+       "note": "farm animals and goods held in store share one name, and this man deals with it in both senses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful farmhand tends the beasts and tallies them up.",
+     "walkthrough": "The joke is in 'keeps count': livestock is one kind of stock, and stock is also what a shop counts at stocktaking.",
+     "definitionFit": "A stockman tends cattle, and taking stock means counting what is held."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
    }
   },
   {
@@ -342,6 +1177,12 @@
    "clue": {
     "text": "A which curtailed might give you pause",
     "enumeration": "6"
+   },
+   "solution": "COLONY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A which curtailed might give you pause'. The noun after 'A', which is the definition, has dropped out; COLONY curtailed is COLON, but no scan exists to restore the missing word.",
+    "clue": "A which curtailed might give you pause",
+    "answer": "COLONY"
    }
   },
   {
@@ -356,6 +1197,12 @@
     "text": "A Thursday Germany in",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "MAUNDY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A Thursday Germany in'. The words after 'A Thursday' are garbled or cut short (perhaps the German UND in MAY), and no scan exists to restore them.",
+    "clue": "A Thursday Germany in",
+    "answer": "MAUNDY"
    }
   },
   {
@@ -375,6 +1222,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OFLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old English",
+       "at": 17,
+       "gives": "OE"
+      },
+      {
+       "words": "even",
+       "at": 9,
+       "gives": "FLAT",
+       "note": "something even is level or flat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has happened not long ago, even in the language of the Anglo-Saxons.",
+     "walkthrough": "'Even' reads as an adverb of emphasis, but it is an adjective describing a surface.",
+     "definitionFit": "Both mean during the period just past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -388,6 +1276,29 @@
    "clue": {
     "text": "Threefold voice",
     "enumeration": "6"
+   },
+   "solution": "TREBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threefold",
+      "at": 0,
+      "meaning": "three times as much or as many"
+     },
+     {
+      "text": "voice",
+      "at": 10,
+      "meaning": "a high singing part, often taken by a boy"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words are separate definitions, one from arithmetic and one from the choir.",
+     "definitionFit": "One sense multiplies by three; the other is a choirboy's high singing register."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "voice"
+    }
    }
   },
   {
@@ -401,6 +1312,35 @@
    "clue": {
     "text": "One must have leave to go on this",
     "enumeration": "8"
+   },
+   "solution": "FURLOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must have leave to go on this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must have leave to go on this",
+       "at": 0,
+       "note": "leave is both permission and a soldier's time off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone needs permission before setting out on a trip.",
+     "walkthrough": "'Leave' looks like mere permission, but it is also the holiday granted to a member of the armed forces.",
+     "definitionFit": "A soldier granted time off duty goes on furlough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -414,6 +1354,42 @@
    "clue": {
     "text": "May have made it good but made no date for it",
     "enumeration": "6"
+   },
+   "solution": "ATONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May have made it good",
+      "at": 0,
+      "note": "to make good a wrong is to make amends for it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 26,
+       "pick": 2,
+       "note": "made can mean constructed, so the answer is built out of these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no date",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone perhaps put matters right but never fixed a day for doing so.",
+     "walkthrough": "'Date' suggests an appointment, but 'no date' is there for its letters.",
+     "definitionFit": "Someone who made amends for a wrong has made it good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
    }
   },
   {
@@ -427,6 +1403,33 @@
    "clue": {
     "text": "Complained in canine fashion",
     "enumeration": "6"
+   },
+   "solution": "WHINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complained in canine fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complained in canine fashion",
+       "at": 0,
+       "note": "the sound an unhappy dog makes is also a word for peevish grumbling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbled just as a dog would.",
+     "walkthrough": "One verb covers both the dog's high, unhappy noise and a person's grumbling.",
+     "definitionFit": "A dog wanting attention makes this noise, and so, figuratively, does a moaning person."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,6 +1443,35 @@
    "clue": {
     "text": "Such towers might have a story to tell but in the end tell nothing",
     "enumeration": "8"
+   },
+   "solution": "MARTELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such towers might have a story to tell but in the end tell nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such towers might have a story to tell but in the end tell nothing",
+       "at": 0,
+       "note": "the name of these towers finishes with 'tell' and then a nought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old towers could reveal much about the past, yet they keep silent.",
+     "walkthrough": "'In the end tell nothing' describes the last five letters. The round coastal forts were built in Britain against Napoleon; 'story' also hints at a floor of a building.",
+     "definitionFit": "Martello towers are small round forts built along the coast to resist invasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "story"
+    }
    }
   }
  ]

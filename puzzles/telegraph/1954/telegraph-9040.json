@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "RETREAT",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TRENCHANT",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CROSSGRAINED",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "RETICLE",
+    "sure": 94,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "GUTTY",
+    "sure": 88,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "AGGREGATE",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ARBORETUM",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "BATSMEN",
+    "sure": 92,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PACES",
+    "sure": 92,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PRIMULA",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "CRUCIAL",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ANDNOMISTAKE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,12 @@
    "clue": {
     "text": "I help rations\" (anag.)",
     "enumeration": "12"
+   },
+   "solution": "RELATIONSHIP",
+   "annotationWithheld": {
+    "why": "I help rations\" (anag.): the clue is only an anagram label; no word in it defines RELATIONSHIP",
+    "clue": "I help rations\" (anag.)",
+    "answer": "RELATIONSHIP"
    }
   },
   {
@@ -42,6 +116,31 @@
    "clue": {
     "text": "Give more than one free drink. and make for safety",
     "enumeration": "7"
+   },
+   "solution": "RETREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give more than one free drink",
+      "at": 0,
+      "meaning": "to stand someone a drink and then do so again, read as a verb with a prefix meaning again"
+     },
+     {
+      "text": "make for safety",
+      "at": 35,
+      "meaning": "to withdraw from danger to a secure place"
+     }
+    ],
+    "explanation": {
+     "surface": "A generous host buys several rounds and then runs for cover.",
+     "walkthrough": "The first half uses a comic sense that needs a hyphen: buying a drink for someone a second time.",
+     "definitionFit": "Paying for a friend's drink again is one reading; falling back from danger is the everyday one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -55,6 +154,12 @@
    "clue": {
     "text": "You can get fuel from the start. all in the neighbourhood the start.",
     "enumeration": "7"
+   },
+   "solution": "LOCALLY",
+   "annotationWithheld": {
+    "why": "You can get fuel from the start. all in the neighbourhood the start.: the words 'the start.' are printed a second time at the end, run in from the line above, and no scan shows the true wording",
+    "clue": "You can get fuel from the start. all in the neighbourhood the start.",
+    "answer": "LOCALLY"
    }
   },
   {
@@ -68,6 +173,34 @@
    "clue": {
     "text": "May refer to a cutting remark but most of it will charm you",
     "enumeration": "9"
+   },
+   "solution": "TRENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May refer to a cutting remark but most of it will charm you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May refer to a cutting remark but most of it will charm you",
+       "at": 0,
+       "note": "the word wanted describes a sharp comment, and all but its first two letters spell a verb meaning to charm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounding comment turns out to be mostly delightful.",
+     "walkthrough": "'Most of it' means most of the word itself: remove the first two letters and what remains is a verb for delighting someone.",
+     "definitionFit": "It describes speech that is sharp and incisive, as a cutting comment is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -81,6 +214,12 @@
    "clue": {
     "text": "Gems obtained from Sh",
     "enumeration": "5"
+   },
+   "solution": "OPALS",
+   "annotationWithheld": {
+    "why": "Gems obtained from Sh: the clue is cut off after 'Sh', so the words that give the letters of OPALS are missing",
+    "clue": "Gems obtained from Sh",
+    "answer": "OPALS"
    }
   },
   {
@@ -94,6 +233,43 @@
    "clue": {
     "text": "Covered by a water-gliding expert with great ease",
     "enumeration": "7"
+   },
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Covered by a water-gliding expert with great ease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "water-gliding",
+       "at": 13,
+       "gives": "SURF",
+       "note": "to surf is to glide over the water on a wave"
+      },
+      {
+       "words": "expert",
+       "at": 27,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A skilled sportsman crosses the water effortlessly.",
+     "walkthrough": "The whole clue also describes the answer: 'covered' means travelled over, and the top of the water is what such an expert travels over.",
+     "definitionFit": "The top layer of the sea is what a wave rider travels across."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Covered"
+    }
    }
   },
   {
@@ -105,8 +281,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Might be nothing more than a maniac dead to the wo",
+    "text": "Might be nothing more than a maniac dead to the world",
     "enumeration": "7"
+   },
+   "solution": "INACOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dead to the world",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Might be",
+       "at": 0,
+       "note": "might be suggests another possible form, so the letters can be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 9,
+       "gives": "O",
+       "note": "O looks like zero, the figure for nothing"
+      },
+      {
+       "words": "maniac",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unconscious may be just a lunatic.",
+     "walkthrough": "'Nothing more than' reads as 'merely'; separate the words and 'nothing' is a letter to add. The answer is a phrase of three words, though the clue counts it as one.",
+     "definitionFit": "Someone deeply unconscious is unaware of everything around them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -126,6 +342,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CROSSGRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As perverse",
+      "at": 0,
+      "meaning": "awkward and contrary in temper"
+     },
+     {
+      "text": "as a piece of wood can be",
+      "at": 12,
+      "meaning": "having fibres that run across the length instead of along it"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is as stubborn as a plank.",
+     "walkthrough": "The clue looks like one comparison, but it gives two senses: a difficult temper, and timber with irregular fibres.",
+     "definitionFit": "It describes a contrary person, and also timber whose fibres run against the usual direction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -139,6 +379,34 @@
    "clue": {
     "text": "Network as an aid to observation",
     "enumeration": "7"
+   },
+   "solution": "RETICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Network as an aid to observation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Network as an aid to observation",
+       "at": 0,
+       "note": "not an organisation of lookouts, but a net of fine lines set in the eyepiece of an optical instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chain of contacts helps people keep watch.",
+     "walkthrough": "'Network' suggests spies or broadcasters, but this one is a literal net of fine lines, seen through a telescope or gunsight.",
+     "definitionFit": "The fine crossed lines in a telescope's eyepiece form a small net that helps the viewer aim or measure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Network"
+    }
    }
   },
   {
@@ -152,6 +420,41 @@
    "clue": {
     "text": "The sailor fish tapped",
     "enumeration": "7"
+   },
+   "solution": "ABROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tapped",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "fish",
+       "at": 11,
+       "gives": "ROACH",
+       "note": "a roach is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman gave a fish a light knock.",
+     "walkthrough": "'Tapped' reads as a verb for a light knock, but it describes a cask that has been opened so the drink can flow.",
+     "definitionFit": "A cask that has been pierced and is ready to pour is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tapped"
+    }
    }
   },
   {
@@ -165,6 +468,12 @@
    "clue": {
     "text": "\"He Druids fled\" (ana.)",
     "enumeration": "12"
+   },
+   "solution": "HUDDERSFIELD",
+   "annotationWithheld": {
+    "why": "\"He Druids fled\" (ana.): the clue is only an anagram label; no word in it defines HUDDERSFIELD",
+    "clue": "\"He Druids fled\" (ana.)",
+    "answer": "HUDDERSFIELD"
    }
   },
   {
@@ -178,6 +487,40 @@
    "clue": {
     "text": "Varnish part of the Ordnance account?",
     "enumeration": "7"
+   },
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Varnish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "part of the Ordnance",
+       "at": 8,
+       "gives": "SHELL",
+       "note": "ordnance is artillery and its ammunition, and a shell is one item of that"
+      },
+      {
+       "words": "account",
+       "at": 29,
+       "gives": "AC",
+       "note": "AC is a bookkeeping abbreviation for account"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to gloss over an item in the army's artillery accounts.",
+     "definitionFit": "It is a resin dissolved in alcohol and brushed on wood to give a glossy coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -191,6 +534,42 @@
    "clue": {
     "text": "Marine shallow water on the South Coast",
     "enumeration": "7"
+   },
+   "solution": "SEAFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the South Coast",
+      "at": 21,
+      "note": "the clue gives only the position of the town, not the word town"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Marine",
+       "at": 0,
+       "gives": "SEA",
+       "note": "marine means belonging to the sea, as in sea life"
+      },
+      {
+       "words": "shallow water",
+       "at": 7,
+       "gives": "FORD",
+       "note": "a ford is a shallow place where a river can be crossed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea is not deep along the southern shore of England.",
+     "walkthrough": "The definition only says where the place is: a seaside town in Sussex, in the south of England.",
+     "definitionFit": "It is a seaside town in Sussex, between Brighton and Eastbourne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Marine"
+    }
    }
   },
   {
@@ -204,6 +583,30 @@
    "clue": {
     "text": "Might refer to violin strings but modern golfers won't have it",
     "enumeration": "5"
+   },
+   "solution": "GUTTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might refer to violin strings",
+      "at": 0,
+      "meaning": "traditional strings are made from animal intestine, and this adjective describes that material"
+     },
+     {
+      "text": "but modern golfers won't have it",
+      "at": 30,
+      "meaning": "an old ball made of solid gutta-percha, long since replaced by the rubber-cored kind"
+     }
+    ],
+    "explanation": {
+     "surface": "Something found on a fiddle is rejected by today's golfers.",
+     "walkthrough": "The golfing half needs history: Victorian players used a ball of gutta-percha, a hard latex, until the rubber-cored ball replaced it around 1900.",
+     "definitionFit": "Violin strings were made of animal intestine; the golfing sense is the gutta-percha ball that players gave up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strings"
+    }
    }
   },
   {
@@ -217,6 +620,34 @@
    "clue": {
     "text": "It is this score that counts in cricket records",
     "enumeration": "9"
+   },
+   "solution": "AGGREGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is this score that counts in cricket records",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is this score that counts in cricket records",
+       "at": 0,
+       "note": "records are kept of the full number of runs made, by a batsman over a season or by a team, rather than any one contribution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One particular innings matters to the keepers of cricket's record books.",
+     "walkthrough": "'This score' suggests a single innings, but cricket's tables rank the runs added together.",
+     "definitionFit": "It means the sum total, such as all the runs a cricketer makes in a season."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -236,6 +667,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GAMECOCKS",
+   "annotationWithheld": {
+    "why": "In the main they used the death: words are missing between 'used' and 'the death' (perhaps 'to fight to'), and no scan shows them",
+    "clue": "In the main they used the death",
+    "answer": "GAMECOCKS"
    }
   },
   {
@@ -249,6 +686,35 @@
    "clue": {
     "text": "Trees seldom grow naturally here — far from it!",
     "enumeration": "9"
+   },
+   "solution": "ARBORETUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees seldom grow naturally here — far from it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trees seldom grow naturally here — far from it!",
+       "at": 0,
+       "note": "the place is full of trees, but they were planted by people, often from distant countries, so they naturally grow far away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The place sounds like a barren spot where hardly a tree will grow.",
+     "walkthrough": "The surface suggests a treeless waste, but the stress is on 'naturally'. 'Far from it' is also literal: the specimens' native homes are far away.",
+     "definitionFit": "It is a botanical collection of specimens, planted deliberately and often brought from abroad."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "far"
+    }
    }
   },
   {
@@ -262,6 +728,35 @@
    "clue": {
     "text": "They sometimes stir their stumps in play and may feel put out",
     "enumeration": "7"
+   },
+   "solution": "BATSMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They sometimes stir their stumps in play and may feel put out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They sometimes stir their stumps in play and may feel put out",
+       "at": 0,
+       "note": "to stir your stumps is to get moving, but stumps are also the three upright sticks of a wicket, and to be put out is to be dismissed as well as annoyed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people get moving during a game and may end up offended.",
+     "walkthrough": "In cricket the stumps are the three upright sticks behind the player. Knocking them is one way to be dismissed, or 'out'.",
+     "definitionFit": "Cricketers at the crease can disturb their own wicket, and are dismissed when they do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stumps"
+    }
    }
   },
   {
@@ -275,6 +770,40 @@
    "clue": {
     "text": "An order to redecorate, maybe",
     "enumeration": "7"
+   },
+   "solution": "READORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "redecorate",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 24,
+       "note": "maybe suggests one possibility among several, so the letters can take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An order",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have been told to paint the house again.",
+     "walkthrough": "'An order to redecorate' reads as an instruction, which makes the clue look like a plain description; the first two words are there for their letters.",
+     "definitionFit": "To embellish something again is to decorate it afresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -288,6 +817,35 @@
    "clue": {
     "text": "They are taken walking",
     "enumeration": "5"
+   },
+   "solution": "PACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are taken walking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are taken walking",
+       "at": 0,
+       "note": "not dogs or companions brought along, but what a walker takes one after another with the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some companions, perhaps dogs, are brought along on a stroll.",
+     "walkthrough": "'Taken walking' suggests dogs or children being led out. 'Taken' has the sense it has in taking a step.",
+     "definitionFit": "A walker takes them one after another, since each is a single step."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -301,6 +859,34 @@
    "clue": {
     "text": "A neat perennial flower",
     "enumeration": "7"
+   },
+   "solution": "PRIMULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A neat perennial flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A neat perennial flower",
+       "at": 0,
+       "note": "a garden plant that comes up each year, whose name opens with a four-letter word for neat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy plant blooms in the garden year after year.",
+     "walkthrough": "'Neat' is a nudge towards the start of the name, which opens with a word for neat and proper; the clue does not account for the last three letters.",
+     "definitionFit": "It is the garden plant whose family includes the primrose and the cowslip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -314,6 +900,58 @@
    "clue": {
     "text": "Since the commanding officer comes first shortly, make it brief",
     "enumeration": "7"
+   },
+   "solution": "CONCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brief",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes first shortly",
+       "at": 29,
+       "note": "comes first puts this piece at the front, and shortly says that it is in its abbreviated form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the commanding officer",
+       "at": 6,
+       "gives": "CO",
+       "note": "CO is the military abbreviation for commanding officer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "make it",
+         "at": 50,
+         "note": "to make something into something else is to rework it, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Since",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As the colonel is due to arrive soon, there is little time to talk.",
+     "walkthrough": "'Since' looks like a conjunction meaning 'because', but it is there for its letters.",
+     "definitionFit": "Something expressed in few words is short and to the point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Since"
+    }
    }
   },
   {
@@ -327,6 +965,40 @@
    "clue": {
     "text": "Tear tin apart to get the salt",
     "enumeration": "7"
+   },
+   "solution": "NITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the salt",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "apart",
+       "at": 9,
+       "note": "apart suggests something pulled to pieces, so its letters come loose and are put together again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tear tin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rips open a metal container to reach the seasoning.",
+     "walkthrough": "The surface points to table salt, but the word is used in the chemist's wider sense.",
+     "definitionFit": "In chemistry it is a compound formed from nitric acid, such as saltpetre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "salt"
+    }
    }
   },
   {
@@ -340,6 +1012,41 @@
    "clue": {
     "text": "Poems (about horses?) from here",
     "enumeration": "5"
+   },
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horses?) from here",
+      "at": 13,
+      "note": "the clue describes what comes from the place, not the place itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean moving around, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poems",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verses on a horsy subject have been sent from this address.",
+     "walkthrough": "'About' looks like the subject of the verses. The place is a town in Surrey, near London, whose racecourse stages the Derby.",
+     "definitionFit": "It is the English racecourse where the Derby is run, so racehorses are associated with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -353,6 +1060,40 @@
    "clue": {
     "text": "Some say it comes from Italy others might make it China",
     "enumeration": "7"
+   },
+   "solution": "CHIANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some say it comes from Italy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "others might make",
+       "at": 29,
+       "note": "to make one thing into another is to rework it, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it China",
+       "at": 47
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People disagree over whether something comes from Italy or China.",
+     "walkthrough": "The disagreement about origin is only on the surface: China supplies letters, and Italy is where the product really comes from.",
+     "definitionFit": "It is a dry red wine produced in Tuscany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
    }
   },
   {
@@ -366,6 +1107,42 @@
    "clue": {
     "text": "Mother and children in an orchard",
     "enumeration": "7"
+   },
+   "solution": "DAMSONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an orchard",
+      "at": 20,
+      "note": "the clue says only where they are found, not that they are fruit"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "DAM",
+       "note": "a dam is the mother of an animal, especially a horse or other livestock"
+      },
+      {
+       "words": "children",
+       "at": 11,
+       "gives": "SONS",
+       "note": "sons are male children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman and her family spend time among the fruit trees.",
+     "walkthrough": "The definition gives only a location, so the family in the surface turns out to be something growing on the branches.",
+     "definitionFit": "They are small, dark, sour plums that grow on fruit trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orchard"
+    }
    }
   },
   {
@@ -379,6 +1156,34 @@
    "clue": {
     "text": "This point in illness is usually decisive",
     "enumeration": "7"
+   },
+   "solution": "CRUCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This point in illness is usually decisive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This point in illness is usually decisive",
+       "at": 0,
+       "note": "the word wanted describes the point at which a patient turns towards recovery or decline, and is commonly used of anything that settles a matter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor describes the stage when a patient's fate is settled.",
+     "walkthrough": "'This point' hints at a noun such as 'crisis', but the word wanted is the adjective put in front of 'point'.",
+     "definitionFit": "The turning point of an illness is described this way, because the outcome depends on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -402,6 +1207,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANDNOMISTAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bottom of the puzzle is here undoubtedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bottom of the puzzle is here undoubtedly",
+       "at": 0,
+       "note": "this light fills the lowest row of the grid, and the closing word asks for a phrase that adds emphasis to a statement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has certainly got to the root of a mystery.",
+     "walkthrough": "Getting to the bottom of a puzzle suggests solving it; here the bottom is the last row of the grid, where this entry sits.",
+     "definitionFit": "The phrase is added to a statement to stress that it is certain, just as the last word of the clue does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bottom"
+    }
    }
   }
  ]
