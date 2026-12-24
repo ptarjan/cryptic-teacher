@@ -15,8 +15,96 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "DECISION",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "CANARY",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "STABLEMAN",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "INFANTRY",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "BONEMEAL",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BAFFIN",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TURNSTILE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LUNAR",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SINGSONG",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "INITIAL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "LATE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "GREYS",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TESTAMENT",
+    "sure": 95,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "ALDER",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ONEWAY",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "GALLEY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +117,30 @@
    "clue": {
     "text": "Resolution, and the result of the vote",
     "enumeration": "8"
+   },
+   "solution": "DECISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolution",
+      "at": 0,
+      "meaning": "firmness of purpose, the quality of someone who does not waver"
+     },
+     {
+      "text": "the result of the vote",
+      "at": 16,
+      "meaning": "what a meeting has settled once the hands are counted"
+     }
+    ],
+    "explanation": {
+     "surface": "A motion is put to a meeting and the votes are counted.",
+     "walkthrough": "Beside 'vote', 'Resolution' looks like a motion before a meeting; it is firmness of character.",
+     "definitionFit": "A resolute person makes up their mind firmly, and a vote settles what a group has chosen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resolution"
+    }
    }
   },
   {
@@ -42,6 +154,58 @@
    "clue": {
     "text": "Be up in time for discussion",
     "enumeration": "6"
+   },
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discussion",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means inside, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 9,
+       "gives": "DATE",
+       "note": "a date is a particular time, a day in the calendar"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 3,
+         "note": "in a down clue up means towards the top, so the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must get out of bed early for a meeting.",
+     "walkthrough": "'Be up in time' sounds like advice to a late sleeper; 'up' is a direction in the grid.",
+     "definitionFit": "A formal argument in Parliament or at a students' union is a discussion of a question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -55,6 +219,31 @@
    "clue": {
     "text": "Wine for a flighty singer",
     "enumeration": "6"
+   },
+   "solution": "CANARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a sweet fortified wine from islands off north-west Africa, drunk in Shakespeare's day"
+     },
+     {
+      "text": "a flighty singer",
+      "at": 9,
+      "meaning": "a small yellow songbird, often kept in a cage"
+     }
+    ],
+    "explanation": {
+     "surface": "A temperamental vocalist is brought a drink.",
+     "walkthrough": "'Flighty' suggests a fickle performer; this singer has wings.",
+     "definitionFit": "The islands gave their name both to a sweet wine and to a yellow finch known for its song."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flighty"
+    }
    }
   },
   {
@@ -69,6 +258,46 @@
     "text": "Oil depressions which account for five-sixths of the slumps",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "SUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oil depressions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "which account for five-sixths of",
+       "at": 16,
+       "note": "five-sixths is all but one part in six, so a six-letter word is to lose one letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the slumps",
+       "at": 49,
+       "gives": "SLUMPS",
+       "note": "the word is used as it is printed, six letters long"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Falls in the oil market cause most of the economy's troubles.",
+     "walkthrough": "'Depressions' and 'slumps' sound like economics; these depressions are hollows in an engine.",
+     "definitionFit": "They are the hollows at the bottom of engines where the lubricating oil collects."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depressions"
+    }
    }
   },
   {
@@ -82,6 +311,58 @@
    "clue": {
     "text": "Revising a copy to include it, will prevent any light passage",
     "enumeration": "7"
+   },
+   "solution": "OPACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will prevent any light passage",
+      "at": 31,
+      "note": "the definition is a verb phrase saying what the quality does, while the answer is the noun for that quality"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 16,
+       "note": "to include is to contain, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Revising",
+         "at": 0,
+         "note": "revising is altering a text, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a copy",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor's change to the text will keep out anything frivolous.",
+     "walkthrough": "A 'light passage' sounds like a piece of easy reading; it is light passing through.",
+     "definitionFit": "It is the quality of not being transparent, which stops light from getting through."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -95,6 +376,46 @@
    "clue": {
     "text": "Initially the Russian news agency is prepared to help",
     "enumeration": "6"
+   },
+   "solution": "ASSIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "help",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "prepared",
+       "at": 37,
+       "note": "prepared means made ready, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Initially the Russian news agency",
+       "at": 0,
+       "gives": "TASS",
+       "note": "TASS was the Soviet news agency, known by its initials"
+      },
+      {
+       "words": "is",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Soviet news service is ready from the outset to lend a hand.",
+     "walkthrough": "'Initially' does not ask for first letters: it says the agency is known by its initials.",
+     "definitionFit": "To aid someone is to lend them a hand, which either verb says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Initially"
+    }
    }
   },
   {
@@ -114,6 +435,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STABLEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has too much horse-sense to be an irresponsible fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has too much horse-sense to be an irresponsible fellow",
+       "at": 0,
+       "note": "a groom who knows about horses, and whose job title could also describe someone steady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is too sensible to behave recklessly.",
+     "walkthrough": "'Horse-sense' is plain common sense, but here it is also a knowledge of horses; a steady fellow is the opposite of an irresponsible one.",
+     "definitionFit": "He looks after horses, and the first part of his title also means steady and reliable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse-sense"
+    }
    }
   },
   {
@@ -127,6 +477,35 @@
    "clue": {
     "text": "Footmen, but they're highly mobile these days",
     "enumeration": "8"
+   },
+   "solution": "INFANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footmen, but they're highly mobile these days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Footmen, but they're highly mobile these days",
+       "at": 0,
+       "note": "soldiers who by tradition march on foot, though modern ones are carried in vehicles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Household servants get about more than they used to.",
+     "walkthrough": "'Footmen' suggests liveried servants in a great house; these are foot soldiers, who now ride in trucks and armoured carriers.",
+     "definitionFit": "These troops fight on foot, as opposed to cavalry, although modern armies transport them by vehicle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Footmen"
+    }
    }
   },
   {
@@ -140,6 +519,59 @@
    "clue": {
     "text": "Shoots a doctor in silent confusion",
     "enumeration": "8"
+   },
+   "solution": "TENDRILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 26,
+         "note": "confusion is disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silent",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "a doctor",
+       "at": 7,
+       "gives": "DR",
+       "note": "Dr is the abbreviation for doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman fires at a medical man amid wordless panic.",
+     "walkthrough": "'Shoots' looks like a verb of violence; it is a noun from the garden.",
+     "definitionFit": "They are the thin curling shoots by which climbing plants such as peas and vines hold on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shoots"
+    }
    }
   },
   {
@@ -153,6 +585,34 @@
    "clue": {
     "text": "The gardener may dig it in, and the dog dig it up!",
     "enumeration": "8"
+   },
+   "solution": "BONEMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gardener may dig it in, and the dog dig it up!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The gardener may dig it in, and the dog dig it up!",
+       "at": 0,
+       "note": "a fertiliser forked into the soil, made from something a dog would love to unearth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener's careful work is undone by the dog.",
+     "walkthrough": "The two diggers want the same thing for different reasons: one feeds the plants, the other smells a buried treat.",
+     "definitionFit": "This fertiliser is made of ground bones, so it suits the flower bed and tempts the dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -166,6 +626,34 @@
    "clue": {
     "text": "William of Bay and Island",
     "enumeration": "6"
+   },
+   "solution": "BAFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "William of Bay and Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "William of Bay and Island",
+       "at": 0,
+       "note": "an English explorer called William whose surname is on the map of Arctic Canada twice, as a bay and as an island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "William sounds like a nobleman titled after his lands.",
+     "walkthrough": "The 'of' suggests a medieval title such as William of Orange; here the places took their name from the man.",
+     "definitionFit": "William Baffin was a seventeenth-century navigator, and both an Arctic bay and a large Canadian island bear his surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -179,6 +667,46 @@
    "clue": {
     "text": "Seven minus five, understood?",
     "enumeration": "4"
+   },
+   "solution": "SEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "minus",
+       "at": 6,
+       "note": "minus means less, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seven",
+       "at": 0
+      },
+      {
+       "words": "five",
+       "at": 12,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher checks that a pupil has followed a subtraction.",
+     "walkthrough": "The sum seems to give two; the subtraction is done on the letters of the word.",
+     "definitionFit": "To see a point is to grasp it, so a point that has been grasped is understood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seven"
+    }
    }
   },
   {
@@ -192,6 +720,35 @@
    "clue": {
     "text": "A roundabout means of entry but easier than climbing the fence",
     "enumeration": "9"
+   },
+   "solution": "TURNSTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A roundabout means of entry but easier than climbing the fence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A roundabout means of entry but easier than climbing the fence",
+       "at": 0,
+       "note": "a way into a ground that goes round as you push through it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes the long way in to avoid scaling a fence.",
+     "walkthrough": "'Roundabout' suggests a long detour; here it is literal, as the thing rotates.",
+     "definitionFit": "It is a gate with revolving arms that admits people one at a time, as at a football ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roundabout"
+    }
    }
   },
   {
@@ -205,6 +762,34 @@
    "clue": {
     "text": "This month is longer than February and shorter than April",
     "enumeration": "5"
+   },
+   "solution": "LUNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This month is longer than February and shorter than April",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This month is longer than February and shorter than April",
+       "at": 0,
+       "note": "a month measured by the moon, about twenty-nine and a half days, against twenty-eight and thirty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One calendar month is being compared in length with two others.",
+     "walkthrough": "Going through the calendar finds nothing between 28 and 30 days outside a leap year; the month is not a calendar one.",
+     "definitionFit": "It describes the month from one new moon to the next, about 29.5 days, between February's 28 and April's 30."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "month"
+    }
    }
   },
   {
@@ -218,6 +803,43 @@
    "clue": {
     "text": "A sound suggestion for the victim",
     "enumeration": "4"
+   },
+   "solution": "PREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "victim",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PREY",
+     "indicators": [
+      {
+       "text": "A sound",
+       "at": 0,
+       "note": "a sound is something heard, so the next word is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suggestion",
+       "at": 8,
+       "gives": "PRAY",
+       "note": "'pray' is an old-fashioned 'please', put before a polite request or suggestion, as in 'pray be seated'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody offers the injured party some sensible advice.",
+     "walkthrough": "'Sound suggestion' looks like good advice; 'sound' is about hearing.",
+     "definitionFit": "An animal hunted by another is its victim, and so is a person targeted by a swindler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -231,6 +853,48 @@
    "clue": {
     "text": "Restore a horse-guide to condition",
     "enumeration": "9"
+   },
+   "solution": "REINSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 22,
+       "note": "to means up against, so one piece is joined on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a horse-guide",
+       "at": 8,
+       "gives": "REIN",
+       "note": "a rein is the strap a rider uses to steer a horse"
+      },
+      {
+       "words": "condition",
+       "at": 25,
+       "gives": "STATE",
+       "note": "a state is the condition something is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riding manual is to be repaired until it is fit for use.",
+     "walkthrough": "A 'horse-guide' looks like a book or a person; it is a piece of harness.",
+     "definitionFit": "To put someone back in a former job or position is to restore them to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "horse-guide"
+    }
    }
   },
   {
@@ -244,6 +908,58 @@
    "clue": {
     "text": "Number me among 13 across anyhow",
     "enumeration": "7"
+   },
+   "solution": "NUMERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 10,
+       "note": "among means in the midst of, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 26,
+         "note": "anyhow means in a careless, disorderly way, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "13 across",
+         "at": 16,
+         "gives": "LUNAR",
+         "note": "the answer at 13 across, which has to be solved first"
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker asks to be counted as one of a group.",
+     "walkthrough": "'Number me among' reads as the verb, to count; the definition is the noun.",
+     "definitionFit": "A figure such as 7 or VII is a written sign for a number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Number"
+    }
    }
   },
   {
@@ -263,6 +979,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SINGSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a vocalist may do at an informal party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a vocalist may do at an informal party",
+       "at": 0,
+       "note": "the vocalist's action and the thing performed, put together, name a casual gathering where everyone joins in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer entertains the guests at a casual get-together.",
+     "walkthrough": "The answer is the party itself as well as what the vocalist does there.",
+     "definitionFit": "It is an informal gathering at which people join in with well-known tunes, just what a vocalist would enjoy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -276,6 +1019,42 @@
    "clue": {
     "text": "Like stars generally, half swagger and half genuine",
     "enumeration": "8"
+   },
+   "solution": "SIDEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like stars generally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "half swagger",
+       "at": 22,
+       "gives": "SIDE",
+       "note": "side is old British slang for swagger or conceit, and it fills half the answer"
+      },
+      {
+       "words": "half genuine",
+       "at": 39,
+       "gives": "REAL",
+       "note": "real means genuine, and it fills the other half"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Famous actors are part show-off and part sincere.",
+     "walkthrough": "The 'stars' look like celebrities; they are in the sky. 'Half' does not cut a word: each piece is half the answer. 'To put on side' is British slang for giving yourself airs.",
+     "definitionFit": "The adjective means relating to the stars, as in the time astronomers measure by them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stars"
+    }
    }
   },
   {
@@ -289,6 +1068,30 @@
    "clue": {
     "text": "Original capital",
     "enumeration": "7"
+   },
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original",
+      "at": 0,
+      "meaning": "existing at the start, as in someone's first reaction"
+     },
+     {
+      "text": "capital",
+      "at": 9,
+      "meaning": "a large letter, such as each one that begins a person's names"
+     }
+    ],
+    "explanation": {
+     "surface": "It reads as the first seat of a country's government.",
+     "walkthrough": "'Capital' suggests a city; it is a letter.",
+     "definitionFit": "What is original was there at the beginning, and the capital letter beginning a name is used in signing documents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -302,6 +1105,31 @@
    "clue": {
     "text": "Departed, or perhaps not even yet arrived",
     "enumeration": "4"
+   },
+   "solution": "LATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Departed",
+      "at": 0,
+      "meaning": "no longer living, as in 'the dear departed'"
+     },
+     {
+      "text": "perhaps not even yet arrived",
+      "at": 13,
+      "meaning": "behind time, so possibly still on the way"
+     }
+    ],
+    "explanation": {
+     "surface": "Nobody is sure whether a traveller has left or is still to come.",
+     "walkthrough": "'Departed' and 'arrived' suggest a railway timetable, but the first is a gentle word for dead.",
+     "definitionFit": "A dead person is spoken of this way, as in 'her husband', and so is a train that is overdue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Departed"
+    }
    }
   },
   {
@@ -315,6 +1143,40 @@
    "clue": {
     "text": "A different name for it is hair",
     "enumeration": "4"
+   },
+   "solution": "MANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hair",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A different",
+       "at": 0,
+       "note": "different means changed, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hair is said to go by another word.",
+     "walkthrough": "'A different name' suggests a synonym; the word 'name' is itself the material.",
+     "definitionFit": "The long growth on the neck of a horse or lion is hair, and the word is used of people's flowing locks too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -326,8 +1188,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Concentrate on one's years; an, there's the rub!",
+    "text": "Concentrate on one's years; ay, there's the rub!",
     "enumeration": "7"
+   },
+   "solution": "MASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ay, there's the rub",
+      "at": 28,
+      "note": "the definition is a whole exclamation, while the answer names the rubbing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down clue one piece rests on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Concentrate",
+       "at": 0,
+       "gives": "MASS",
+       "note": "to mass is to gather together in one place, as troops concentrate"
+      },
+      {
+       "words": "one's years",
+       "at": 15,
+       "gives": "AGE",
+       "note": "your age is the number of years you have lived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dwelling on how old you are is where the trouble lies.",
+     "walkthrough": "'Ay, there's the rub' is from Hamlet's 'To be, or not to be' speech, where a rub is a difficulty; here it is physical rubbing.",
+     "definitionFit": "It is a treatment in which the muscles are rubbed and kneaded."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rub"
+    }
    }
   },
   {
@@ -341,6 +1247,40 @@
    "clue": {
     "text": "A tense reassembly in government house",
     "enumeration": "6"
+   },
+   "solution": "SENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "government house",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reassembly",
+       "at": 8,
+       "note": "reassembly is putting parts together again, so the letters are built into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tense",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Politicians nervously gather again at the governor's residence.",
+     "walkthrough": "'Government house' suggests a governor's residence; this house is a chamber of lawmakers.",
+     "definitionFit": "It is the upper house of the legislature in countries such as the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -352,8 +1292,47 @@
    },
    "length": 6,
    "clue": {
-    "text": "Pay heed, for it would seem to be 8 sober conclusion",
+    "text": "Pay heed, for it would seem to be a sober conclusion",
     "enumeration": "6"
+   },
+   "solution": "ATTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay heed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 34
+      },
+      {
+       "words": "sober",
+       "at": 36,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      },
+      {
+       "words": "conclusion",
+       "at": 42,
+       "gives": "END",
+       "note": "an end is a conclusion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Listen carefully, because the verdict sounds a serious one.",
+     "walkthrough": "'Sober conclusion' looks like a serious judgement; the two words are to be taken separately.",
+     "definitionFit": "To listen carefully to a speaker is to pay heed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sober"
+    }
    }
   },
   {
@@ -367,6 +1346,35 @@
    "clue": {
     "text": "The regiment whose colours are nondescript?",
     "enumeration": "5"
+   },
+   "solution": "GREYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The regiment whose colours are nondescript?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The regiment whose colours are nondescript?",
+       "at": 0,
+       "note": "a British cavalry regiment known by the drab colour of its horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regiment carries dull flags.",
+     "walkthrough": "A regiment's 'colours' are its flags. The Royal Scots Greys were a British cavalry regiment who rode horses of that shade.",
+     "definitionFit": "Grey is the drabbest of shades, and the Scots Greys were a famous cavalry regiment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "colours"
+    }
    }
   },
   {
@@ -380,6 +1388,34 @@
    "clue": {
     "text": "Will start the trial",
     "enumeration": "9"
+   },
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will start the trial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will start the trial",
+       "at": 0,
+       "note": "a legal document leaving property, whose name opens with a word for a trial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court case is about to begin.",
+     "walkthrough": "'Will' looks like a verb but is the document. 'Start the trial' points only to the opening letters, TEST; the clue gives nothing for the rest.",
+     "definitionFit": "A person's last wishes about their property are set out in this document, whose first four letters mean a trial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
    }
   },
   {
@@ -393,6 +1429,35 @@
    "clue": {
     "text": "Under this tree men sit in",
     "enumeration": "5"
+   },
+   "solution": "ALDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under this tree men sit in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Under this tree men sit in",
+       "at": 0,
+       "note": "a tree whose name, with 'men' written beneath it, makes the word for senior councillors, who sit in council"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some men are resting in the shade of a tree.",
+     "walkthrough": "This is a down clue, so 'men' really would go beneath the tree. The longer word that makes is ALDERMEN, senior members of an English town council.",
+     "definitionFit": "It is a tree of the birch family that grows beside water, and adding 'men' below gives the councillors who sit in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Under"
+    }
    }
   },
   {
@@ -412,6 +1477,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONEWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A single direction suffices for such traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A single direction suffices for such traffic",
+       "at": 0,
+       "note": "a street where all the vehicles must travel the same direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers need only one instruction to find their route.",
+     "walkthrough": "'Direction' could be an instruction to a driver; it is the course the cars take.",
+     "definitionFit": "Traffic of this kind may move along the street in only one direction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -425,6 +1518,49 @@
    "clue": {
     "text": "Plant a man to confront a famous bowler",
     "enumeration": "8"
+   },
+   "solution": "MANDRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to confront",
+       "at": 12,
+       "note": "to confront is to stand face to face with, so one piece is set up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a man",
+       "at": 6,
+       "gives": "MAN",
+       "note": "the man is written as he stands"
+      },
+      {
+       "words": "a famous bowler",
+       "at": 24,
+       "gives": "DRAKE",
+       "note": "Sir Francis Drake is said to have finished his game of bowls before fighting the Spanish Armada"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be stationed in front of a cricket star.",
+     "walkthrough": "'Bowler' suggests cricket; the game is bowls, which the Elizabethan sea captain is said to have been playing on Plymouth Hoe as the Armada approached.",
+     "definitionFit": "It is a poisonous plant with a forked root, said in legend to shriek when pulled up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
    }
   },
   {
@@ -438,6 +1574,35 @@
    "clue": {
     "text": "Where slaves once went (and sailors still go) to pot!",
     "enumeration": "6"
+   },
+   "solution": "GALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where slaves once went (and sailors still go) to pot!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where slaves once went (and sailors still go) to pot!",
+       "at": 0,
+       "note": "one word for a ship rowed by slaves, who went to ruin there, and for a ship's kitchen, where sailors find the cooking pot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slaves and sailors alike come to ruin.",
+     "walkthrough": "'Go to pot' means to fall into ruin, which is what happened to the slaves; for the sailors the pot is a cooking pot.",
+     "definitionFit": "Slaves rowed the ancient warship of this name, and on a modern ship it is the kitchen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pot"
+    }
    }
   },
   {
@@ -451,6 +1616,39 @@
    "clue": {
     "text": "Be a good fellow and give some help",
     "enumeration": "8"
+   },
+   "solution": "BEFRIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "give some help",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0
+      },
+      {
+       "words": "a good fellow",
+       "at": 3,
+       "gives": "FRIEND",
+       "note": "a friend is a good fellow to have, a pal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to be kind and lend a hand.",
+     "walkthrough": "'Be a good fellow' sounds like a coaxing request, but it is to be taken piece by piece.",
+     "definitionFit": "To take someone under your wing as a companion is to give them support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Be"
+    }
    }
   }
  ]

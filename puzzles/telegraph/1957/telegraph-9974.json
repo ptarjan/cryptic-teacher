@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CASSANDRA",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TURN",
+    "sure": 88,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "FANATICAL",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LUNCH",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "STONE",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ATLANTICOCEAN",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "NEGLECT",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "STILL",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "LUTON",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "YARN",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "RETREAT",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,51 @@
    "clue": {
     "text": "He travelled to distant parts, so needed a taxi to return",
     "enumeration": "5"
+   },
+   "solution": "CABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He travelled to distant parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a taxi",
+       "at": 41,
+       "gives": "CAB",
+       "note": "a cab is a car for hire with a driver"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 51,
+         "note": "to return is to come back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A globetrotter goes so far that a hired car is wanted for the journey home.",
+     "walkthrough": "'To return' looks like an ordinary verb, but 'to' supplies letters and only 'return' is an instruction.",
+     "definitionFit": "John Cabot was the Italian-born explorer who sailed from Bristol to North America in 1497."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -42,6 +150,34 @@
    "clue": {
     "text": "Her forecasts fell on inattentive ears",
     "enumeration": "9"
+   },
+   "solution": "CASSANDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her forecasts fell on inattentive ears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her forecasts fell on inattentive ears",
+       "at": 0,
+       "note": "the forecasts are prophecies, made by a woman of Greek legend whom nobody would believe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody listens to a woman reading the weather report.",
+     "walkthrough": "'Forecasts' suggests the weather; these were prophecies of the fall of Troy.",
+     "definitionFit": "Apollo gave this Trojan princess the gift of prophecy, then cursed her never to be believed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "forecasts"
+    }
    }
   },
   {
@@ -55,6 +191,63 @@
    "clue": {
     "text": "I'm about to have tea around this old country",
     "enumeration": "7"
+   },
+   "solution": "BOHEMIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this old country",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 13,
+       "note": "to have something is to possess it, so one piece contains another"
+      },
+      {
+       "text": "around",
+       "at": 22,
+       "note": "around means surrounding, so one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 18,
+       "gives": "BOHEA",
+       "note": "bohea is a black tea from China"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about to",
+         "at": 4,
+         "note": "about can mean turned to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist looks forward to afternoon tea at stops across an ancient land.",
+     "walkthrough": "'About to' looks like 'on the point of', but 'about' is an instruction to turn round.",
+     "definitionFit": "It was a kingdom of central Europe, now part of the Czech Republic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -68,6 +261,35 @@
    "clue": {
     "text": "Records are not meant broken on this table",
     "enumeration": "4"
+   },
+   "solution": "TURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Records are not meant broken on this table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Records are not meant broken on this table",
+       "at": 0,
+       "note": "the records are gramophone discs, and the answer goes in front of 'table' to name what they are played on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No sporting best is expected to be beaten at this table.",
+     "walkthrough": "Breaking records suggests sport; these are gramophone records, which should be played and not smashed. The answer completes the word ending in 'table'.",
+     "definitionFit": "Put before 'table', it names the revolving part of a gramophone on which discs are played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Records"
+    }
    }
   },
   {
@@ -81,6 +303,34 @@
    "clue": {
     "text": "An enthusiast at the start, overenthusiastic",
     "enumeration": "9"
+   },
+   "solution": "FANATICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An enthusiast at the start, overenthusiastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An enthusiast at the start, overenthusiastic",
+       "at": 0,
+       "note": "a keen supporter is found in the opening letters of a word for being far too keen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins a hobby with keenness and soon goes much too far.",
+     "walkthrough": "'At the start' sounds like the early days of a hobby; it says where the short word for an enthusiast sits. The clue gives no separate wordplay for the remaining letters.",
+     "definitionFit": "Someone with obsessive, excessive zeal has gone beyond ordinary enthusiasm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -100,6 +350,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLORALTRIBUTE",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'Complimentary acknowledgment of an maybe': a word is missing or misread after 'an' (perhaps 'a fan'), and no scan exists to show what was printed.",
+    "clue": "Complimentary acknowledgment of an maybe",
+    "answer": "FLORALTRIBUTE"
    }
   },
   {
@@ -113,6 +369,40 @@
    "clue": {
     "text": "In winter most of it is recognised as part of the school year",
     "enumeration": "4"
+   },
+   "solution": "TERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is recognised as part of the school year",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so the answer lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winter most of",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The coldest season falls largely within the teaching months.",
+     "walkthrough": "Reading 'most of it' as one phrase hides the join between 'winter' and 'most'.",
+     "definitionFit": "The school year is divided into three of these, with holidays between."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "most"
+    }
    }
   },
   {
@@ -126,6 +416,71 @@
    "clue": {
     "text": "Renowned fiddler who almost came to a semi-polished finale",
     "enumeration": "7"
+   },
+   "solution": "CAMPOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Renowned fiddler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finale",
+       "at": 52,
+       "note": "a finale is a closing section, so this piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 21,
+         "note": "almost means not completely, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "came",
+         "at": 28
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "semi-",
+         "at": 38,
+         "note": "semi- means half, so only the first half of the letters is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "polished",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known violinist nearly reaches a rather rough ending to a concert.",
+     "walkthrough": "The fiddler is Alfredo Campoli, an Italian-born violinist well known in Britain in the 1950s.",
+     "definitionFit": "Alfredo Campoli was a celebrated violinist, and a violin is informally a fiddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finale"
+    }
    }
   },
   {
@@ -139,6 +494,35 @@
    "clue": {
     "text": "Oddly enough the order comes at the end of this meal",
     "enumeration": "5"
+   },
+   "solution": "LUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oddly enough the order comes at the end of this meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oddly enough the order comes at the end of this meal",
+       "at": 0,
+       "note": "the order is not a request to a waiter but an honour, the Companion of Honour, whose initials close the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is strangely asked to choose the food after eating it.",
+     "walkthrough": "In a restaurant the order comes first. This order is the Companion of Honour, a British award shortened to CH; the first three letters have no wordplay.",
+     "definitionFit": "It is the meal eaten in the middle of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -152,6 +536,63 @@
    "clue": {
     "text": "A musical composition for which half the school has nothing different",
     "enumeration": "7"
+   },
+   "solution": "SCHERZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A musical composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half the",
+         "at": 32,
+         "note": "half of a thing is only part of it, so only the opening three letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 60,
+         "note": "different means not the same as before, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 52,
+         "gives": "ZERO",
+         "note": "zero is the number that means nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half the pupils find no variety at all in a piece of music.",
+     "walkthrough": "'Nothing different' reads as 'no change', yet it asks for a change: a word for nothing has to be altered.",
+     "definitionFit": "It is a lively piece, often the third movement of a symphony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -165,6 +606,42 @@
    "clue": {
     "text": "His gang may have a different name for him!",
     "enumeration": "7"
+   },
+   "solution": "FOREMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His gang may have a different name for him!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may have a different",
+       "at": 9,
+       "note": "having something different means it is changed, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name for",
+       "at": 30
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Workmen call their boss something ruder behind his back.",
+     "walkthrough": "The whole clue describes the man while 'name for' quietly supplies the letters. 'Gang' suggests criminals, but it is a gang of workmen.",
+     "definitionFit": "The boss of a gang of labourers may well be called other things by them in private."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -184,6 +661,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FLESHCOLOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a natural effect",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 16,
+       "note": "an arrangement is a way of setting things out, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Of close hurdle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Barriers on a racetrack are set near together to look unplanned.",
+     "walkthrough": "The definition is a loose one: think of stockings or make-up chosen to look like bare skin.",
+     "definitionFit": "Stockings or make-up in the shade of skin are chosen to look natural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "natural"
+    }
    }
   },
   {
@@ -197,6 +708,41 @@
    "clue": {
     "text": "Mary became fighting mad?",
     "enumeration": "4"
+   },
+   "solution": "ARMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mary became fighting mad?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "became fighting mad",
+       "at": 5,
+       "note": "to become mad is to be thrown into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mary",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman loses her temper and is ready for a brawl.",
+     "walkthrough": "The whole clue serves as the definition too: 'fighting' hints at what the rearranged Mary turns into.",
+     "definitionFit": "A force of soldiers is what one gets when something is turned over to fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
    }
   },
   {
@@ -210,6 +756,41 @@
    "clue": {
     "text": "Arrived with nothing but relief",
     "enumeration": "5"
+   },
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relief",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arrived",
+       "at": 0,
+       "gives": "CAME",
+       "note": "arrived means came"
+      },
+      {
+       "words": "nothing",
+       "at": 13,
+       "gives": "O",
+       "note": "O looks like a zero, the figure for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller turns up empty-handed, yet feels only relieved.",
+     "walkthrough": "'Relief' looks like an easing of worry; it is the sculptor's word for a design standing out from its background.",
+     "definitionFit": "It is a small carving in which the design is raised above its background."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relief"
+    }
    }
   },
   {
@@ -223,6 +804,51 @@
    "clue": {
     "text": "Tom comes back with a TV aerial, shaped for flight",
     "enumeration": "4"
+   },
+   "solution": "MOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shaped for flight",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 4,
+         "note": "coming back means travelling the opposite way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a TV aerial",
+       "at": 20,
+       "gives": "H",
+       "note": "many rooftop television aerials of the 1950s were shaped like a capital H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man returns with a streamlined television antenna.",
+     "walkthrough": "The puzzle dates from the 1950s, when British rooftops carried H-shaped television aerials.",
+     "definitionFit": "It is a winged insect, so its body is made for flying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aerial"
+    }
    }
   },
   {
@@ -236,6 +862,30 @@
    "clue": {
     "text": "This weight has to do with some fruit in two ways",
     "enumeration": "5"
+   },
+   "solution": "STONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This weight",
+      "at": 0,
+      "meaning": "a British measure of body weight, equal to fourteen pounds"
+     },
+     {
+      "text": "has to do with some fruit in two ways",
+      "at": 12,
+      "meaning": "it is the hard centre of a plum or cherry, and also a verb for taking that centre out"
+     }
+    ],
+    "explanation": {
+     "surface": "A greengrocer's measure is linked to fruit twice over.",
+     "walkthrough": "The two ways are a noun and a verb: the hard seed itself, and the act of removing it.",
+     "definitionFit": "It is fourteen pounds in Britain, the hard seed in a cherry, and the act of removing that seed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -249,6 +899,42 @@
    "clue": {
     "text": "Wild Scandinavians in the mountains",
     "enumeration": "5"
+   },
+   "solution": "ANDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the mountains",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means out of control, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scandinavians",
+       "at": 5,
+       "gives": "DANES",
+       "note": "Danes are people from Denmark, one of the Scandinavian countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Untamed Norsemen roam the high peaks.",
+     "walkthrough": "The surface points to Norway's peaks, but the range is on another continent.",
+     "definitionFit": "They are the great range running down the western side of South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wild"
+    }
    }
   },
   {
@@ -276,6 +962,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASTITCHINTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to preserve the greater number",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 19,
+       "note": "to order things is to arrange them, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cast it, hem it in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to throw and enclose a thing so that most are kept safe.",
+     "walkthrough": "The greater number is nine: the proverb says that one stitch made promptly saves nine later. 'In' belongs to the letters being rearranged, not to 'in order to'.",
+     "definitionFit": "According to the proverb, one prompt repair saves nine, a larger number than one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -287,8 +1008,52 @@
    },
    "length": 9,
    "clue": {
-    "text": "Forceful knotting of&a green tie with a hundred",
+    "text": "Forceful knotting of a green tie with a hundred",
     "enumeration": "9"
+   },
+   "solution": "ENERGETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forceful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "knotting of a",
+         "at": 9,
+         "note": "knotting means twisting and tangling, so the letters are mixed together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green tie",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "a hundred",
+       "at": 38,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ties green neckwear vigorously, along with a hundred others.",
+     "definitionFit": "A forceful person acts with plenty of vigour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
    }
   },
   {
@@ -308,6 +1073,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ATLANTICOCEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It stands between us and America, but we can get over it easily enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It stands between us and America, but we can get over it easily enough",
+       "at": 0,
+       "note": "the obstacle is a physical one, and getting over it means crossing it by ship or aeroplane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel divides Britain and America, but it will soon be forgiven.",
+     "walkthrough": "It sounds like a diplomatic quarrel to be got over; 'get over' is meant literally, as travel. 'Us' is Britain, where the paper is printed.",
+     "definitionFit": "This water separates Britain from America, and ships and aeroplanes cross it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -321,6 +1115,51 @@
    "clue": {
     "text": "The French legislator has nothing on this piece of satire",
     "enumeration": "7"
+   },
+   "solution": "LAMPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this piece of satire",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      },
+      {
+       "words": "legislator",
+       "at": 11,
+       "gives": "MP",
+       "note": "MP is the abbreviation for Member of Parliament"
+      },
+      {
+       "words": "nothing",
+       "at": 26,
+       "gives": "O",
+       "note": "O looks like a zero, the figure for nothing"
+      },
+      {
+       "words": "on",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician in Paris is no match for a satirical sketch.",
+     "walkthrough": "'The French legislator' looks like one person from Paris, but the French is only the article and the legislator is a British one.",
+     "definitionFit": "It is a piece of writing that attacks someone by ridicule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -335,6 +1174,30 @@
     "text": "One should not this one's duty though it is slight",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "NEGLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should not this one's duty",
+      "at": 0,
+      "meaning": "'this' stands where the missing verb goes: to fail to attend to one's work"
+     },
+     {
+      "text": "slight",
+      "at": 44,
+      "meaning": "a verb here, to treat someone or something as unimportant"
+     }
+    ],
+    "explanation": {
+     "surface": "Even a small obligation ought to be carried out.",
+     "walkthrough": "'This' holds the place of the answer in the sentence. 'Slight' looks like an adjective meaning small, but it is the verb.",
+     "definitionFit": "To fail in a duty is to give it no attention, and to slight someone is to disregard them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slight"
+    }
    }
   },
   {
@@ -348,6 +1211,39 @@
    "clue": {
     "text": "No different from unravelling a seam",
     "enumeration": "4"
+   },
+   "solution": "SAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No different",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unravelling a",
+       "at": 18,
+       "note": "unravelling means pulling apart what was joined in order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seam",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One task is just like picking a row of stitches apart.",
+     "definitionFit": "If two things are no different, they are identical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unravelling"
+    }
    }
   },
   {
@@ -361,6 +1257,31 @@
    "clue": {
     "text": "It might produce a good deal of spirit nevertheless",
     "enumeration": "5"
+   },
+   "solution": "STILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might produce a good deal of spirit",
+      "at": 0,
+      "meaning": "the apparatus in which whisky and other strong drinks are made"
+     },
+     {
+      "text": "nevertheless",
+      "at": 39,
+      "meaning": "an adverb meaning even so, or all the same"
+     }
+    ],
+    "explanation": {
+     "surface": "Something may raise morale in spite of everything.",
+     "walkthrough": "'Spirit' suggests courage or enthusiasm; it is the kind that is bottled, such as whisky.",
+     "definitionFit": "Whisky is distilled in this vessel, and as an adverb it means even so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -374,6 +1295,35 @@
    "clue": {
     "text": "An English town which carries a lot of weight in the east end",
     "enumeration": "5"
+   },
+   "solution": "LUTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An English town which carries a lot of weight in the east end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An English town which carries a lot of weight in the east end",
+       "at": 0,
+       "note": "east is the right-hand side of a map, and a large unit of weight is spelt at that side of the name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A provincial town has great influence in a poor quarter of London.",
+     "walkthrough": "'The east end' suggests the East End, a district of London; here it is the right-hand end of the word, where 'ton' sits. The first two letters have no wordplay.",
+     "definitionFit": "It is a town in Bedfordshire, north of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -387,6 +1337,39 @@
    "clue": {
     "text": "As eager as a giant of London",
     "enumeration": "4"
+   },
+   "solution": "AGOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As eager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "giant of London",
+       "at": 14,
+       "gives": "GOG",
+       "note": "Gog and Magog are the two legendary giants whose statues stand in London's Guildhall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is as keen as a huge Londoner.",
+     "walkthrough": "The giant is one of a pair, Gog and Magog, whose figures are carried in the Lord Mayor's Show in London.",
+     "definitionFit": "Someone in this state is full of excited anticipation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giant"
+    }
    }
   },
   {
@@ -400,6 +1383,30 @@
    "clue": {
     "text": "A story from the mills",
     "enumeration": "4"
+   },
+   "solution": "YARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A story",
+      "at": 0,
+      "meaning": "a tale, especially a long and rambling one"
+     },
+     {
+      "text": "from the mills",
+      "at": 8,
+      "meaning": "spun thread, the product of cotton and wool factories"
+     }
+    ],
+    "explanation": {
+     "surface": "Factory workers pass on a tale.",
+     "walkthrough": "The mills are textile mills, where thread is spun.",
+     "definitionFit": "A long tale goes by this name, and so does the thread spun in textile mills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mills"
+    }
    }
   },
   {
@@ -414,6 +1421,42 @@
     "text": "It expels smoke and cinders and makes a tidy mess",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It expels smoke and cinders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mess",
+       "at": 45,
+       "note": "a mess is a state of disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tidy",
+       "at": 40,
+       "gives": "NEAT",
+       "note": "tidy means neat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dirty chimney leaves a considerable amount of soot about.",
+     "walkthrough": "'A tidy mess' sounds like a large one, as in 'a tidy sum', but 'tidy' has its plain sense.",
+     "definitionFit": "It is the active volcano in Sicily, which throws out smoke and ash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tidy"
+    }
    }
   },
   {
@@ -427,6 +1470,58 @@
    "clue": {
     "text": "Possibly I steal, but hold nothing to keep from the rest",
     "enumeration": "7"
+   },
+   "solution": "ISOLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to keep from the rest",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 22,
+       "note": "to hold something is to have it within one's grasp, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests one of several ways things could turn out, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I steal",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 27,
+       "gives": "O",
+       "note": "O looks like a zero, the figure for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief admits to stealing but hides none of the loot from the gang.",
+     "walkthrough": "'Hold nothing' sounds like an honest thief sharing the loot, but the 'nothing' is a letter to be held.",
+     "definitionFit": "To set something apart is to keep it away from all the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -440,6 +1535,30 @@
    "clue": {
     "text": "Withdraw from shelter",
     "enumeration": "7"
+   },
+   "solution": "RETREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw",
+      "at": 0,
+      "meaning": "to pull back, as troops do from a battle"
+     },
+     {
+      "text": "shelter",
+      "at": 14,
+      "meaning": "a quiet, safe place to hide away in"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to come out of a place of safety.",
+     "walkthrough": "The surface has someone leaving a refuge, yet each end of the clue leads to the same word.",
+     "definitionFit": "Troops who pull back do this, and a secluded refuge is also called one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shelter"
+    }
    }
   },
   {
@@ -453,6 +1572,54 @@
    "clue": {
     "text": "A famous Russian didn't quite make the grade in his own country",
     "enumeration": "9"
+   },
+   "solution": "LENINGRAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in his own country",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A famous Russian",
+       "at": 0,
+       "gives": "LENIN",
+       "note": "Lenin was the Russian revolutionary who led the Bolsheviks in 1917"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "didn't quite make the",
+         "at": 17,
+         "note": "not quite making something means stopping just short, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grade",
+         "at": 39
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated Russian was thought not good enough at home.",
+     "walkthrough": "The puzzle dates from the 1950s, when the city now called St Petersburg bore the revolutionary's name.",
+     "definitionFit": "The city, now St Petersburg, is in Russia, the homeland of the man it was named after."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "grade"
+    }
    }
   },
   {
@@ -466,6 +1633,47 @@
    "clue": {
     "text": "A cat goes wild about it, but not quite on the tiles!",
     "enumeration": "5"
+   },
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not quite on the tiles",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes wild about",
+       "at": 6,
+       "note": "going wild means losing all order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cat",
+       "at": 0,
+       "gives": "CAT",
+       "note": "the animal's own name supplies three letters"
+      },
+      {
+       "words": "it",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excited pet stops just short of a night out on the roof.",
+     "walkthrough": "A night 'on the tiles' is a wild night out, like a cat's on the rooftops. Here the tiles are real roof tiles, and the answer is just below them.",
+     "definitionFit": "This room lies right under the roof, so it is almost at the level of the tiles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tiles"
+    }
    }
   }
  ]
