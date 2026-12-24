@@ -13,9 +13,9 @@ import re
 import clue_text as ct
 import definitions
 import ocr_clues
-import quotes
 import validate_annotations as V
 import wordplay
+from quotes import straight
 
 WORD = re.compile(r"[\w'’]+")
 MIN_LEN = 6
@@ -261,7 +261,7 @@ EVIDENCE_QUOTED = re.compile(r"""(?<!\w)['‘"“](.+?)['’"”](?!\w)""")
 
 
 def _words(text):
-    return [quotes.straight(t).casefold().strip("'") for t in WORD.findall(text)]
+    return [straight(t).casefold().strip("'") for t in WORD.findall(text)]
 
 
 def _starts(run, words):
