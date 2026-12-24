@@ -25,14 +25,19 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "29 entries, 54 crossings, 0 conflicts, 25-across left blank (its definition is mid-clue)",
+  "check": "29 entries, 54 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "25-across"
-  ]
+  "looked": {
+   "9-across": {
+    "answer": "FLEACIRCUS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1459,10 +1464,47 @@
     "text": "Relish challenge from this holy book in lore?",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "Held whole, but the light has no filed answer: the cold solve's definition ('holy book') sits mid-clue, so the fill check left it blank. The likely parse is LOVE DARE (Relish challenge) read as a holy book inside LORE.",
-    "clue": "Relish challenge from this holy book in lore?",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "VEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holy book",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in says the wanted word sits inside another, so the word around it has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relish challenge",
+       "at": 0,
+       "gives": "LOVEDARE",
+       "note": "to relish is to love, and a challenge is a dare"
+      },
+      {
+       "words": "lore",
+       "at": 40,
+       "gives": "LORE",
+       "note": "the word is used as it is printed, split around what it holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited to enjoy the test set by a sacred text of traditional learning.",
+     "walkthrough": "The clue runs backwards: 'this' is the answer, and putting it in 'lore' would produce a phrase meaning 'relish challenge'. The definition therefore sits mid-clue.",
+     "definitionFit": "The word names any of the ancient Hindu scriptures, such as the Rig or the Sama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relish"
+    }
    }
   },
   {
