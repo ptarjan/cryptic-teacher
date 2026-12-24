@@ -22,8 +22,13 @@ its wall share, the number the review ranks on:
   nonwork          other turns that ran no tool
   refused          tool calls the permission layer refused, priced as the turn that made each
   keys             key names in the annotation files the runs wrote (KEY_TOKENS output tokens each)
-  width:live       estimated live sessions (sampled active time, scaled to the files not sampled)
-                   against the planned width the burn log reported; weight is the capacity lost
+  width:live       capacity left idle while puzzles are queued, home and cloud together, over the times home may
+                   run (its planned width above 0). Home: estimated live sessions (sampled active time, scaled to
+                   the files not sampled) against the planned width the burn log reported. Cloud, from the log's
+                   "cloud X of Y batches out, Z puzzles there": Y batches of cloud_burn.RUN_WIDTH runs wanted, of
+                   which at most X batches' worth and at most Z run (waiting puzzles count as running: an upper
+                   bound). Weight is the capacity lost
+  Every other item comes from home transcripts and the home launch loop, and says "(home only)".
   skips:crowd      puzzles skipped against puzzles started in the burn log, weighted by the capacity lost
 
 `mend` (all spend after a failing first check) is reported as context, never raised: the rules are
@@ -39,6 +44,7 @@ import sys
 
 import annotate_audit as audit
 import token_prices
+import cloud_burn
 import turn_cost
 
 SAMPLE = 300
@@ -268,33 +274,55 @@ def items_of(res):
     return sorted(out, key=lambda i: (-i["weight"], i["key"])), context
 
 
+def cloud_estimate(segs):
+    """(live, planned) cloud runs, the means over the same segments live_estimate takes."""
+    run = [s for s in segs if s["width"] > 0]
+    hours = sum(s["hours"] for s in run)
+    if not hours:
+        return 0.0, 0.0
+    live = planned = 0.0
+    for s in run:
+        out, want, there = s.get("cloud") or (0, 0, 0)
+        live += min(there, out * cloud_burn.RUN_WIDTH) * s["hours"]
+        planned += want * cloud_burn.RUN_WIDTH * s["hours"]
+    return round(live / hours, 2), round(planned / hours, 2)
+
+
 def live_estimate(res, segs):
     """Mean live sessions over the burn log's running segments ({width, start, end}, width above 0): the sampled
     sessions' time inside those segments, scaled up to every file of the window. None when there is nothing to scale."""
     run = [s for s in segs if s["width"] > 0]
     secs = sum(s["end"] - s["start"] for s in run)
-    if not res["sessions"] or not res["sampled"] or not secs:
+    if not secs:
+        return None
+    if not res["candidates"]:
+        return 0.0      # no session file at all: home ran nothing
+    if not res["sessions"] or not res["sampled"]:
         return None
     inside = sum(max(0.0, min(t1, s["end"]) - max(t0, s["start"])) for t0, t1 in res["spans"] for s in run)
     burn_files = res["candidates"] * res["sessions"] / res["sampled"]
     return round(inside * burn_files / res["sessions"] / secs, 2)
 
 
-def log_items(live, planned, skips, starts, tot):
-    """The width and skips items from the burn log's numbers (None live: no estimate, no items)."""
-    if live is None or not planned:
+def log_items(live, planned, skips, starts, tot, cloud=(0.0, 0.0)):
+    """The width and skips items from the burn log's numbers (None live: no estimate, no items). `live` and
+    `planned` are home's, `cloud` is cloud_estimate's pair; width is judged over both, skips are home's."""
+    if live is None or not planned + cloud[1]:
         return []
-    lost = max(0.0, 1 - live / planned)
-    if live / planned >= LIVE_FLOOR:
-        return []
-    out = [{"key": "width:live", "label": f"live sessions average {live:g} of a planned width of {planned:g}",
-            "spend_share": 0.0, "wall_share": round(lost, 4), "weight": round(lost, 4),
-            "evidence": f"estimated from the sample's active time; {lost:.0%} of the planned capacity is empty"}]
-    if skips:
-        share = skips / (skips + starts)
-        out.append({"key": "skips:crowd", "label": f"{skips} puzzles skipped against {starts} started",
+    out = []
+    all_live, all_planned = live + cloud[0], planned + cloud[1]
+    if all_live / all_planned < LIVE_FLOOR:
+        lost = max(0.0, 1 - all_live / all_planned)
+        out.append({"key": "width:live", "label": f"live runs average {all_live:g} of a capacity of {all_planned:g} "
+                    f"(home {live:g} of {planned:g}, cloud {cloud[0]:g} of {cloud[1]:g})",
+                    "spend_share": 0.0, "wall_share": round(lost, 4), "weight": round(lost, 4),
+                    "evidence": f"estimated from the sample's active time and the log's cloud batches; {lost:.0%} of the "
+                                "capacity is empty"})
+    if skips and planned and live / planned < LIVE_FLOOR:
+        lost, share = max(0.0, 1 - live / planned), skips / (skips + starts)
+        out.append({"key": "skips:crowd", "label": f"{skips} puzzles skipped against {starts} started (home only)",
                     "spend_share": 0.0, "wall_share": round(lost * share, 4), "weight": round(lost * share, 4),
-                    "evidence": f"skips are {share:.0%} of the launch loop's decisions in the log while capacity sits empty"})
+                    "evidence": f"skips are {share:.0%} of the launch loop's decisions in the log while home capacity sits empty"})
     return out
 
 
@@ -317,13 +345,17 @@ def waste_list(start, end, segs, skips, starts, n=SAMPLE):
     `segs` are the burn log's status segments (tools/burn_review.segments)."""
     res = analyse(start, end, n)
     items, context = items_of(res)
+    items = [dict(i, label=f"{i['label']} (home only)") for i in items]
     run = [s for s in segs if s["width"] > 0]
     hours = sum(s["hours"] for s in run)
     planned_avg = round(sum(s["width"] * s["hours"] for s in run) / hours, 2) if hours else 0.0
     live = live_estimate(res, segs)
-    items = sorted(items + log_items(live, planned_avg, skips, starts, res["tot"]), key=lambda i: (-i["weight"], i["key"]))
+    cloud = cloud_estimate(segs)
+    items = sorted(items + log_items(live, planned_avg, skips, starts, res["tot"], cloud), key=lambda i: (-i["weight"], i["key"]))
     return {"sample": {"sessions": res["sessions"], "sampled": res["sampled"], "files": res["candidates"]},
-            "context": context, "live": live, "planned": planned_avg, "skips": skips, "starts": starts,
+            "context": context, "live": None if live is None else round(live + cloud[0], 2),
+            "planned": round(planned_avg + cloud[1], 2), "live_home": live, "planned_home": planned_avg,
+            "live_cloud": cloud[0], "planned_cloud": cloud[1], "skips": skips, "starts": starts,
             "items": items[:KEEP_ITEMS]}
 
 

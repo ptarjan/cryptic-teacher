@@ -26,7 +26,7 @@ case "$batch" in *[!a-z0-9-]*|'') echo "no batch name: $batch" >&2; exit 2 ;; es
 WORK="${TMPDIR:-/tmp}/ct-cloud-$batch"
 BRANCH="claude/burn-$batch"
 #: Runs at once: 350-490 MB each of the VM's 16 GB, and its 4 cores are what their checks wait for.
-WIDTH="${CT_CLOUD_WIDTH:-6}"
+WIDTH="${CT_CLOUD_WIDTH:-$(python3 tools/cloud_burn.py width)}"
 #: Runs in a row that a limit, the login or the network ended before the rest are left for home.
 CUT_OFF_MAX=4
 

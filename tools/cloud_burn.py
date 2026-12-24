@@ -59,6 +59,9 @@ REF = "refs/cloud-burn/"
 #: Puzzles a batch takes when the setting names no size: a session costs its own reading once
 #: whatever the size, and has HOURS for all of them.
 DEFAULT_SIZE = 60
+#: Runs a batch's session has at once (tools/cloud_run.sh asks: `width`), so the cloud's capacity in the daily
+#: review is the batches wanted times this.
+RUN_WIDTH = 6
 #: How long a batch has. Its puzzles are free again after that, whatever became of it.
 HOURS = 3.0
 #: A batch leased but never sent (the burn was stopped between the two) is given back after this.
@@ -841,6 +844,8 @@ def main(argv):
         if args:
             _replace(root() / "batches", " ".join(str(int(a)) for a in args) + "\n")
         print("{} batches at once, {} puzzles each".format(*setting()))
+    elif cmd == "width" and not args:
+        print(RUN_WIDTH)
     elif cmd == "pick" and len(args) == 1:
         for pid in pick(args[0], setting()[1], sys.stdin.read().split()):
             print(pid)

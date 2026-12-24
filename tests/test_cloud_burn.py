@@ -400,6 +400,8 @@ class Poll(Case):
         self.assertFalse((cb.root() / "in" / "times-1").exists())
         self.assertEqual(self.freed(), ["times-2", "times-3", "times-4"])
         self.assertIn("1 landed/h", cb.status())
+        import burn_review
+        self.assertTrue(burn_review.CLOUD.search("cloud " + cb.status()))   # the review reads this line
         self.assertTrue(self.heads())
         cb.poll(now=time.time() + cb.KEEP_BRANCH_S + 60)
         self.assertEqual((self.heads(), cb.batches()), ([], {}))

@@ -30,7 +30,9 @@ A row holds, for the 24h ending now:
                      width loss  = hours at width 1 x (free_rate - the done/h reported
                                    at width 1), split by the cap named at the time
                      retry loss  = post_fail_usd / home usd_per_puzzle
-                   causes in tools/data/annotate_no_lever.json are not in it
+                     cloud loss  = cloud puzzles refused by home's checks, changed meanwhile or not brought back
+                   width and retry losses are home's alone (a batch records no cause and no width-1 rate), and
+                   say so; causes in tools/data/annotate_no_lever.json are not in it
   resets_left      "N of M manual resets left" from the last status line
 
 The log carries HH:MM only (Alberta time); dates are recovered by walking back from
@@ -41,7 +43,8 @@ as unlogged hours rather than as width.
   waste            the waste list (tools/burn_waste.py) from a random sample of the day's session
                    transcripts: share of spend and wall minutes by first-check failure cause, a paid
                    closing turn, other no-tool turns, refused tool calls, key names; plus estimated
-                   live sessions against the planned width, and skips against starts in the log
+                   live runs against the planned width, home and cloud together, and home's skips against starts
+                   in the log; top_causes and every other item are home only
   waste.nothing    the share of the day's spend that changed nothing on the site, by class (tools/burn_nothing.py: a repeat
                    run whose work did not land, a "no change" answer, output thrown away, a run cut off, a cloud puzzle
                    that did not land), together and for home and cloud; above NOTHING_MAX (together or home) it is the
@@ -103,6 +106,7 @@ STATUS = re.compile(r"^(\d\d):(\d\d) ── (.*)$")
 AT_ONCE = re.compile(r"^(\d+) at once(?: \(([^)]*)\))?")
 DONE_H = re.compile(r"(\d+) done(?:/h| last hour)")
 RESETS = re.compile(r"(\d+) of (\d+) manual resets left")
+CLOUD = re.compile(r"cloud (\d+) of (\d+) batches out, (\d+) puzzles there")   # cloud_burn.status()
 CAP_WORDS = (("overnight", "overnight"), ("pace unknown", "pace unknown"), ("pressure", "pressure"),
              ("memory", "memory"), ("usage pace", "quota"), ("load", "load"), ("cpu", "cpu"))
 
@@ -152,33 +156,39 @@ def dated_lines(text, mtime):
 
 
 def segments(lines, start, end):
-    """Status-line segments clipped to [start, end): [{width, cap, hours, done_h}].
-    width 0 covers waiting/idle/stopped, with cap waiting/quota/idle/stopped."""
-    marks = []
+    """Status-line segments clipped to [start, end): [{width, cap, hours, done_h, cloud}].
+    width 0 covers waiting/idle/stopped, with cap waiting/quota/idle/stopped. cloud is (batches out, batches
+    wanted, puzzles there) as last said, at most GAP_CAP_MIN before, else None."""
+    marks, said = [], None
     for ts, rest in lines:
         if not rest.startswith("── "):
             continue
         body = rest[3:]
+        lent = CLOUD.search(body)
+        if lent:
+            said = (ts, tuple(map(int, lent.groups())))
+        cloud = said[1] if said and ts - said[0] <= datetime.timedelta(minutes=GAP_CAP_MIN) else None
         m = AT_ONCE.match(body)
         done = DONE_H.search(body)
         done_h = int(done.group(1)) if done else None
         if m:
-            marks.append((ts, int(m.group(1)), cap_of(m.group(2)), done_h))
+            marks.append((ts, int(m.group(1)), cap_of(m.group(2)), done_h, cloud))
         elif body.startswith("waiting:"):
-            marks.append((ts, 0, "quota" if "usage pace" in body else "waiting", None))
+            marks.append((ts, 0, "quota" if "usage pace" in body else "waiting", None, cloud))
         elif body.startswith("idle:"):
-            marks.append((ts, 0, "idle", None))
+            marks.append((ts, 0, "idle", None, cloud))
         elif body.startswith("stopping:"):
-            marks.append((ts, 0, "stopped", None))
+            marks.append((ts, 0, "stopped", None, cloud))
     cap = datetime.timedelta(minutes=GAP_CAP_MIN)
     segs = []
-    for i, (ts, width, label, done_h) in enumerate(marks):
+    for i, (ts, width, label, done_h, cloud) in enumerate(marks):
         stop = ts + cap
         if i + 1 < len(marks):
             stop = min(stop, marks[i + 1][0])
         a, b = max(ts, start), min(stop, end)
         if b > a:
             segs.append({"width": width, "cap": label, "hours": (b - a).total_seconds() / 3600, "done_h": done_h,
+                         "cloud": cloud,
                          "start": a.timestamp(), "end": b.timestamp()})
     return segs
 
@@ -227,7 +237,7 @@ def width_losses(log):
     if free is None or w1 is None:
         return []
     gap = max(free - w1, 0)
-    return [{"kind": "width", "key": f"width1:{cap}", "label": f"width 1 held by {cap}: {h:.1f}h at {w1:.0f} done/h vs {free:.0f} unconstrained",
+    return [{"kind": "width", "key": f"width1:{cap}", "label": f"width 1 held by {cap} (home only): {h:.1f}h at {w1:.0f} done/h vs {free:.0f} unconstrained",
              "puzzles_lost": round(h * gap, 1)}
             for cap, h in log["width1_cap_hours"].items() if h * gap > 0 and cap != "overnight"]
 
@@ -239,9 +249,20 @@ def retry_losses(causes, usd_per_puzzle, no_lever):
         if c["key"] in no_lever:
             dropped.append(c["key"])
         elif usd_per_puzzle:
-            items.append({"kind": "retry", "key": c["key"], "label": f"{c['label']}: {c['sessions']} sessions, ${c['post_fail_usd']:.2f} after the fail",
+            items.append({"kind": "retry", "key": c["key"], "label": f"{c['label']}: {c['sessions']} sessions, ${c['post_fail_usd']:.2f} after the fail (home only)",
                           "puzzles_lost": round(c["post_fail_usd"] / usd_per_puzzle, 1)})
     return items, dropped
+
+
+CLOUD_LOSSES = {"not_landed": "refused by home's checks", "moved": "changed on master meanwhile",
+                "not_back": "that came back with no result"}
+
+
+def cloud_losses(lost):
+    """Items for the ranked list from the cloud's rows: {outcome: {puzzles, usd}}. A puzzle lost is a puzzle."""
+    return [{"kind": "cloud", "key": f"cloud:{k}", "puzzles_lost": v["puzzles"],
+             "label": f"cloud: {v['puzzles']} puzzles {CLOUD_LOSSES[k]}, ${v['usd']:.2f} of batch spend"}
+            for k, v in lost.items() if v["puzzles"]]
 
 
 def rank(items):
@@ -278,7 +299,7 @@ def money(start, end):
     home = side(p, c, usd if len(priced) == len(rows) else None, usd, pp, pc)
     got = burn_cloud.money(burn_cloud.load(), start.timestamp(), end.timestamp())
     cloud = dict(side(*(got[k] for k in ("puzzles", "clues", "usd", "priced_usd", "priced_puzzles", "priced_clues"))),
-                 **{k: got[k] for k in ("batches", "silent_batches", "silent_puzzles")})
+                 **{k: got[k] for k in ("batches", "silent_batches", "silent_puzzles", "lost")})
     known = home["usd"] is not None and got["usd"] is not None
     both = side(p + got["puzzles"], c + got["clues"], usd + got["priced_usd"] if known else None,
                 usd + got["priced_usd"], pp + got["priced_puzzles"], pc + got["priced_clues"])
@@ -408,7 +429,7 @@ def build_row(now, log_path):
     items, dropped = retry_losses(causes, row["home"]["usd_per_puzzle"], read_no_lever())
     row["top_causes"] = causes[:KEEP_CAUSES]
     row["no_lever_dropped"] = dropped
-    row["ranked"] = rank(width_losses(log) + items)[:KEEP_RANKED]
+    row["ranked"] = rank(width_losses(log) + items + cloud_losses(row["cloud"]["lost"]))[:KEEP_RANKED]
     row["top_key"] = row["ranked"][0]["key"] if row["ranked"] else None
     try:
         row["waste"] = waste_of(lines, segs, start, now)
@@ -494,8 +515,8 @@ def waste_text(raised, waste):
     """The wake's paragraph for the day's top waste item: the cause, its size, the evidence, how to mark it."""
     live = ""
     if waste.get("live") is not None:
-        live = (f" Live sessions averaged about {waste['live']:g} of a planned width of {waste['planned']:g}; "
-                f"{waste['skips']} puzzles skipped against {waste['starts']} started.")
+        live = (f" Live runs (home and cloud) averaged about {waste['live']:g} of a planned width of {waste['planned']:g}; "
+                f"at home {waste['skips']} puzzles were skipped against {waste['starts']} started.")
     ctx = waste.get("context") or {}
     mend = f" All mending after a first check is {ctx['mend_spend_share']:.0%} of spend." if ctx.get("mend_spend_share") else ""
     return (f" Top waste not in hand: {raised['label']}, {raised['weight']:.1%} of the day "

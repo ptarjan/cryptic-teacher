@@ -81,11 +81,18 @@ def money(all_batches, start, end):
         return len(got), sum(p["clues"] for p in got)
 
     usd = sum(b["usd"] for b in known)
+    lost = {k: {"puzzles": 0, "usd": 0.0} for k in OUTCOMES.values() if k not in DELIVERED}
+    for b in priced + silent:
+        for p in b["puzzles"].values():
+            if p["outcome"] in lost:
+                lost[p["outcome"]]["puzzles"] += 1
+                lost[p["outcome"]]["usd"] += (b["usd"] or 0) / len(b["puzzles"])
+    lost = {k: {"puzzles": v["puzzles"], "usd": round(v["usd"], 2)} for k, v in lost.items()}
     puzzles, clues = delivered(priced)
     pp, pc = delivered(known)
     return {"puzzles": puzzles, "clues": clues, "usd": round(usd, 2) if len(known) == len(priced) else None,
             "priced_usd": usd, "priced_puzzles": pp, "priced_clues": pc,
-            "batches": len(priced), "silent_batches": len(silent),
+            "batches": len(priced), "silent_batches": len(silent), "lost": lost,
             "silent_puzzles": sum(len(b["puzzles"]) for b in silent)}
 
 

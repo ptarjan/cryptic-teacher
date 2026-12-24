@@ -121,6 +121,21 @@ li = W.log_items(6.6, 14.0, 500, 100, tot)
 check([(i["key"], round(i["weight"], 2)) for i in li], [("width:live", 0.53), ("skips:crowd", 0.44)],
       "low live sessions raise a width item and a skips item weighted by the skip share")
 check(W.log_items(None, 14.0, 5, 5, tot), [], "no live estimate, no log items")
+check([i["key"] for i in W.log_items(2.0, 7.0, 0, 100, tot, (34.0, 36.0))], [], "a full cloud covers an idle home slot")
+check([i["key"] for i in W.log_items(6.0, 7.0, 0, 100, tot, (0.0, 36.0))], ["width:live"], "an idle cloud counts")
+check([(i["key"], i["weight"]) for i in W.log_items(0.0, 7.0, 0, 0, tot, (0.0, 36.0))], [("width:live", 1.0)],
+      "both idle")
+idle = {"sessions": 0, "sampled": 0, "candidates": 0, "spans": []}
+seg = {"width": 5, "start": 0.0, "end": 3600.0, "hours": 1.0, "cloud": (0, 6, 0)}
+check((W.live_estimate(idle, [seg]), W.cloud_estimate([seg])), (0.0, (0.0, 36.0)), "no session file is nothing live")
+check(W.cloud_estimate([dict(seg, cloud=(5, 6, 20))]), (20.0, 36.0), "live is at most the puzzles still there")
+said = B.segments(B.dated_lines("10:00 ── 5 at once (memory) · cloud 3 of 6 batches out, 38 puzzles there, 1 back/h\n10:05 ── 5 at once (memory)\n",
+                                datetime.datetime(2026, 11, 20, 10, 6, tzinfo=B.ABT)),
+                  datetime.datetime(2026, 11, 20, 9, 0, tzinfo=B.ABT), datetime.datetime(2026, 11, 20, 11, 0, tzinfo=B.ABT))
+check([s["cloud"] for s in said], [(3, 6, 38), (3, 6, 38)], "the cloud as last said")
+check([(i["key"], i["puzzles_lost"]) for i in B.cloud_losses({"not_landed": {"puzzles": 36, "usd": 15.6},
+                                                             "moved": {"puzzles": 0, "usd": 0.0}})],
+      [("cloud:not_landed", 36)], "what the cloud lost is ranked")
 
 LOG = ["09:00 ✗ a-1 skipped: no answers yet", "09:01 ▶ started 3: a-2, a-3, a-4", "09:02 ✓ a-2 wrote 3 hints", "09:03 ✗ a-5 skipped: x"]
 ts = datetime.datetime(2026, 12, 10, 9, 0, tzinfo=B.ABT)
