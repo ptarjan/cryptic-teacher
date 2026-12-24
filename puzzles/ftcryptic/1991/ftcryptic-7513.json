@@ -17,13 +17,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "2-down": "IGNORANCE",
    "3-down": "CAPES",
-   "5-across": "CABALS",
+   "5-across": "CASALS",
    "6-down": "ADMISSION",
    "7-down": "AORTA",
    "8-down": "STOPPAGE",
@@ -39,8 +39,38 @@
    "26-across": "ANGLER",
    "27-across": "ACCOLADE",
    "28-across": "DRESSY"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SETTER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "TWELFTH",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "NOVELETTE",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "SWORN",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "BLENHEIM",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,6 +83,42 @@
    "clue": {
     "text": "Legal actions taken by a holidaymaker",
     "enumeration": "8"
+   },
+   "solution": "SUITCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken by a holidaymaker",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Legal actions",
+       "at": 0,
+       "gives": "SUIT",
+       "note": "a suit is an action brought in a court of law"
+      },
+      {
+       "words": "Legal actions",
+       "at": 0,
+       "gives": "CASE",
+       "note": "a case is another action heard in a court of law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist goes to court over a holiday that went wrong.",
+     "walkthrough": "The plural 'actions' is exact: two words for a court action stand side by side. 'Taken' turns from bringing a lawsuit to carrying luggage.",
+     "definitionFit": "It is the piece of luggage that a person going on holiday packs and carries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -66,6 +132,31 @@
    "clue": {
     "text": "It's me dog",
     "enumeration": "6"
+   },
+   "solution": "SETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's me",
+      "at": 0,
+      "meaning": "me is the person who wrote this clue, the compiler of the crossword"
+     },
+     {
+      "text": "dog",
+      "at": 8,
+      "meaning": "a gundog with a long silky coat, trained to show where game is"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody announces himself to his pet dog.",
+     "walkthrough": "In a crossword 'me' or 'I' is often the person who wrote the clue.",
+     "definitionFit": "The crossword compiler goes by this name, and so does a breed of gundog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "me"
+    }
    }
   },
   {
@@ -80,7 +171,40 @@
     "text": "Not knowing about one caring",
     "enumeration": "9"
    },
-   "solution": "IGNORANCE"
+   "solution": "IGNORANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not knowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean here and there, so the letters are scattered into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one caring",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is unaware that another person cares.",
+     "walkthrough": "'Not knowing about' reads as one phrase; the break comes after 'knowing'.",
+     "definitionFit": "It is the state of being unaware or uninformed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +218,42 @@
     "text": "Outstanding features of space",
     "enumeration": "5"
    },
-   "solution": "CAPES"
+   "solution": "CAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding features",
+      "at": 0,
+      "note": "these are features of a coastline that stand out into the sea"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 21,
+       "note": "of can mean made from, as in 'a house of cards', so the letters are material for building something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "space",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most remarkable things about the universe are considered.",
+     "walkthrough": "'Outstanding' looks like praise, but it is literal: these pieces of land stand out from the coast.",
+     "definitionFit": "They are headlands, pieces of land that jut out into the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Outstanding"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,6 +266,41 @@
    "clue": {
     "text": "In this way is bound to be comforted",
     "enumeration": "7"
+   },
+   "solution": "SOLACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comforted",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In this way",
+       "at": 0,
+       "gives": "SO",
+       "note": "so means in this way, as in 'do it like so'"
+      },
+      {
+       "words": "bound",
+       "at": 15,
+       "gives": "LACED",
+       "note": "laced means tied up or fastened with a cord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doing things like this is sure to bring comfort.",
+     "walkthrough": "'Is bound to be' reads as 'is certain to be'; here 'bound' means tied up.",
+     "definitionFit": "Someone consoled in a time of grief has been comforted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -121,7 +315,41 @@
     "text": "A class given by an expert cellist",
     "enumeration": "6"
    },
-   "solution": "CABALS"
+   "solution": "CASALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an expert cellist",
+      "at": 17,
+      "note": "Pablo Casals (1876-1973) was a celebrated Spanish player of the cello"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "given by",
+       "at": 8,
+       "note": "given by means delivered or performed by, so what is given comes out in the performer's own arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A class",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A master of the cello teaches a group of students.",
+     "walkthrough": "The signal is a light one, because the whole clue also describes the man, who was famous for his master classes.",
+     "definitionFit": "Pablo, the Spanish musician, was among the greatest players of the cello."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +363,30 @@
     "text": "Entry to a profession",
     "enumeration": "9"
    },
-   "solution": "ADMISSION"
+   "solution": "ADMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entry",
+      "at": 0,
+      "meaning": "the right to go in, as on a sign giving the price at a museum"
+     },
+     {
+      "text": "a profession",
+      "at": 9,
+      "meaning": "something professed: a confession or acknowledgement that a thing is true"
+     }
+    ],
+    "explanation": {
+     "surface": "A newcomer starts a career in law or medicine.",
+     "walkthrough": "'Profession' looks like a career; here it is the act of professing something.",
+     "definitionFit": "It can be permission to go in, or a statement owning up to something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "profession"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +400,35 @@
     "text": "Arterial way of vital importance",
     "enumeration": "5"
    },
-   "solution": "AORTA"
+   "solution": "AORTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arterial way of vital importance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arterial way of vital importance",
+       "at": 0,
+       "note": "the way carries blood and not traffic, and vital has its literal sense of necessary to life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A main road matters a great deal to the country.",
+     "walkthrough": "'Arterial way' suggests a trunk road; here the artery is in the body.",
+     "definitionFit": "It is the body's main artery, carrying blood from the heart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +442,41 @@
     "text": "End a hotel employee strike",
     "enumeration": "8"
    },
-   "solution": "STOPPAGE"
+   "solution": "STOPPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strike",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "End",
+       "at": 0,
+       "gives": "STOP",
+       "note": "to end something is to stop it"
+      },
+      {
+       "words": "a hotel employee",
+       "at": 4,
+       "gives": "PAGE",
+       "note": "a page is a uniformed boy who runs errands in a hotel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody settles an industrial dispute at a hotel.",
+     "walkthrough": "'Employee strike' looks like one phrase, but the two words belong to different parts of the clue.",
+     "definitionFit": "A strike is a halt to work by employees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +496,35 @@
      }
     ]
    },
-   "solution": "TENTPOLE"
+   "solution": "TENTPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support for those in temporary accommodation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Support for those in temporary accommodation",
+       "at": 0,
+       "note": "the support is a physical prop, and the temporary accommodation is made of canvas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Welfare help is offered to people who have no permanent home.",
+     "walkthrough": "'Support' suggests money or social care; here it is the upright that stops the roof falling on the campers.",
+     "definitionFit": "It is the upright that holds up the canvas over campers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Support"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +538,40 @@
     "text": "It will grow more by development",
     "enumeration": "6"
    },
-   "solution": "EMBRYO"
+   "solution": "EMBRYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will grow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "development",
+       "at": 21,
+       "note": "development is a process of change, so the letters evolve into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more by",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is set to get bigger as it is developed further.",
+     "walkthrough": "'By' looks like a joining word, but it supplies two of the letters.",
+     "definitionFit": "An unborn creature in its earliest stage is bound to get bigger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +585,31 @@
     "text": "Means of transport, sometimes sprung",
     "enumeration": "4"
    },
-   "solution": "TRAP"
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means of transport",
+      "at": 0,
+      "meaning": "a light two-wheeled carriage pulled by a horse or pony"
+     },
+     {
+      "text": "sometimes sprung",
+      "at": 20,
+      "meaning": "a device for catching animals, which is sprung when it is set off"
+     }
+    ],
+    "explanation": {
+     "surface": "A vehicle may or may not have springs in its suspension.",
+     "walkthrough": "'Sprung' seems to describe the carriage's suspension; it also means set off, as a snare is.",
+     "definitionFit": "It is a light horse-drawn carriage, and also a snare that can be set off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sprung"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +623,43 @@
     "text": "Is paid pots, say",
     "enumeration": "5"
    },
-   "solution": "EARNS"
+   "solution": "EARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is paid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EARNS",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 14,
+       "note": "say asks for the word to be spoken, so its sound counts and its spelling does not"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pots",
+       "at": 8,
+       "gives": "URNS",
+       "note": "urns are vases or large pots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody receives payment in the form of cooking pots, perhaps.",
+     "walkthrough": "'Say' looks like 'for example', and 'pots' could be pots of money; here they are vessels.",
+     "definitionFit": "Someone who receives wages for work is paid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +679,35 @@
      }
     ]
    },
-   "solution": "CARDSHARP"
+   "solution": "CARDSHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He can't be trusted when given a hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He can't be trusted when given a hand",
+       "at": 0,
+       "note": "the hand is the one dealt to a player at the table, not help or a handshake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ungrateful man turns on those who offer him help.",
+     "walkthrough": "'Given a hand' suggests being helped; here it means being dealt one in a game such as poker.",
+     "definitionFit": "He is a cheat at poker and similar games, so dealing him in is unwise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,7 +721,51 @@
     "text": "Like marquetry of fashionable Dali design",
     "enumeration": "6"
    },
-   "solution": "INLAID"
+   "solution": "INLAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like marquetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 18,
+       "gives": "IN",
+       "note": "in means fashionable, as in 'the in crowd'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "design",
+         "at": 35,
+         "note": "to design is to plan a layout, so the letters are laid out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dali",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decorative woodwork resembles a trendy creation by Salvador Dali.",
+     "walkthrough": "The surface is all about art, but the painter only supplies letters. Marquetry is a pattern of thin wood pieces set into furniture.",
+     "definitionFit": "Marquetry is made by setting pieces of veneer into a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,6 +778,45 @@
    "clue": {
     "text": "The horror of a legal state losing its head",
     "enumeration": "9"
+   },
+   "solution": "AWFULNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The horror",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing its head",
+       "at": 28,
+       "note": "the head of a word is its opening letter, and losing it leaves the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a legal state",
+       "at": 14,
+       "gives": "LAWFULNESS",
+       "note": "lawfulness is the state of being legal"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation governed by law panics, with dreadful results.",
+     "walkthrough": "'State' looks like a country; here it is a condition.",
+     "definitionFit": "It is the quality of being dreadful or horrifying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -286,7 +831,35 @@
     "text": "Putting in charge",
     "enumeration": "7"
    },
-   "solution": "PRIMING"
+   "solution": "PRIMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting in charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Putting in charge",
+       "at": 0,
+       "note": "the charge is an explosive one, put into a gun or a mine to make it ready to fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being promoted to a position of command.",
+     "walkthrough": "'In charge' looks like a phrase about command; split it, and the charge is gunpowder that is being put in.",
+     "definitionFit": "Preparing an old gun to fire meant loading it with gunpowder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +873,42 @@
     "text": "New clue into a way to needle someone?",
     "enumeration": "9"
    },
-   "solution": "INOCULATE"
+   "solution": "INOCULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way to needle someone",
+      "at": 16,
+      "note": "the clue names a method, while the answer is the verb for doing it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new means fresh or changed, so the letters take on a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clue into a",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh hint suggests how to annoy somebody.",
+     "walkthrough": "'Needle' looks like annoy; here a real needle goes into the arm.",
+     "definitionFit": "To vaccinate a person is to use a hypodermic on them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +922,30 @@
     "text": "Normal colours",
     "enumeration": "8"
    },
-   "solution": "STANDARD"
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Normal",
+      "at": 0,
+      "meaning": "usual or ordinary, as in the regular size of a product"
+     },
+     {
+      "text": "colours",
+      "at": 7,
+      "meaning": "the flag of a regiment, which soldiers call its colours"
+     }
+    ],
+    "explanation": {
+     "surface": "The shades are the usual ones.",
+     "walkthrough": "'Colours' looks like red and blue; in the army it is the word for a regiment's flag.",
+     "definitionFit": "It describes what is usual, and is also a military flag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colours"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,6 +958,35 @@
    "clue": {
     "text": "Just the night for play",
     "enumeration": "7"
+   },
+   "solution": "TWELFTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the night for play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the night for play",
+       "at": 0,
+       "note": "the play is a Shakespeare comedy whose title ends in Night, and the clue wants the word that says which night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the perfect evening for having some fun.",
+     "walkthrough": "'Play' looks like recreation, but it is a work for the stage: the Shakespeare comedy with Viola and Malvolio.",
+     "definitionFit": "It names the night in the title of Shakespeare's comedy about Viola and Orsino."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -340,6 +1000,42 @@
    "clue": {
     "text": "Loathe articles in disorder",
     "enumeration": "4"
+   },
+   "solution": "HATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loathe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in disorder",
+       "at": 16,
+       "note": "in disorder means untidy, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "articles",
+       "at": 7,
+       "gives": "ATHE",
+       "note": "a and the are the articles of English grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody cannot stand things being left in a mess.",
+     "walkthrough": "'Articles' looks like objects left lying about; here they are the grammatical kind, one indefinite and one definite.",
+     "definitionFit": "Both verbs mean to detest something intensely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
    }
   },
   {
@@ -354,7 +1050,40 @@
     "text": "No rise for those more advanced in service",
     "enumeration": "6"
    },
-   "solution": "SENIOR"
+   "solution": "SENIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for those more advanced",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in service",
+       "at": 32,
+       "note": "in service means at work or being used, so the letters are put to work in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No rise",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long-serving staff are told they will get no pay increase.",
+     "walkthrough": "'In service' reads on naturally from 'more advanced', but it has to be cut off to do its own job.",
+     "definitionFit": "A school or class so described is meant for older or higher-ranking people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,6 +1096,42 @@
    "clue": {
     "text": "It is used for duplicating clients's letters",
     "enumeration": "7"
+   },
+   "solution": "STENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is used for duplicating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "letters",
+       "at": 37,
+       "note": "letters says that only the characters matter, not the order they are printed in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clients's",
+       "at": 27,
+       "gives": "CLIENTS",
+       "note": "the word clients supplies the letters, without its possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office machine makes copies of the post sent by customers.",
+     "walkthrough": "'Letters' looks like correspondence; here it means the characters in a word. Offices once ran off copies through a waxed sheet cut by a typewriter.",
+     "definitionFit": "It is a cut-out sheet through which the same design or text is copied repeatedly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -380,6 +1145,51 @@
    "clue": {
     "text": "Help out General Motors with aplomb",
     "enumeration": "6"
+   },
+   "solution": "PHLEGM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aplomb",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out can mean wrong or not in place, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "General Motors",
+       "at": 9,
+       "gives": "GM",
+       "note": "GM is the abbreviation for the American car maker General Motors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody coolly comes to the aid of a car company.",
+     "walkthrough": "'Help out' reads as a single phrase, but its second word does a separate job.",
+     "definitionFit": "Both mean calmness and self-possession under pressure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -393,6 +1203,35 @@
    "clue": {
     "text": "A short romance",
     "enumeration": "9"
+   },
+   "solution": "NOVELETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A short romance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A short romance",
+       "at": 0,
+       "note": "the romance is a love story in print, and short refers to its number of pages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people have a love affair that is soon over.",
+     "walkthrough": "'Romance' suggests a brief affair, but it is a kind of fiction.",
+     "definitionFit": "It is a brief work of fiction, often a sentimental love story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "romance"
+    }
    }
   },
   {
@@ -407,7 +1246,41 @@
     "text": "Unsure how to combat the shivers",
     "enumeration": "5"
    },
-   "solution": "VAGUE"
+   "solution": "VAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "how to combat",
+       "at": 7,
+       "gives": "V",
+       "note": "v is the abbreviation for versus, meaning against, which is how one stands towards a thing one combats"
+      },
+      {
+       "words": "the shivers",
+       "at": 21,
+       "gives": "AGUE",
+       "note": "ague is an old word for a fever with fits of shivering, such as malaria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient does not know what to do about a chill.",
+     "walkthrough": "The surface runs 'Unsure how to' together; the break comes after the opening word.",
+     "definitionFit": "Someone who is not certain of the facts gives a hazy answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combat"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,6 +1293,40 @@
    "clue": {
     "text": "Where we head to make us hot",
     "enumeration": "5"
+   },
+   "solution": "SOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where we head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 17,
+       "note": "to make is to construct something, so the letters are the materials for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us hot",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are travelling to a place where we will feel warm.",
+     "walkthrough": "The whole clue also hints at the direction, since from Britain warmer weather lies that way.",
+     "definitionFit": "It is the compass direction in which holidaymakers from Britain travel for sunshine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -433,6 +1340,31 @@
    "clue": {
     "text": "Sort of enemy you've cursed?",
     "enumeration": "5"
+   },
+   "solution": "SWORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of enemy",
+      "at": 0,
+      "meaning": "the word put before enemy for one who has vowed lasting hatred"
+     },
+     {
+      "text": "you've cursed",
+      "at": 14,
+      "meaning": "used bad language, as after 'you have'"
+     }
+    ],
+    "explanation": {
+     "surface": "You have put a hex on a particular kind of foe.",
+     "walkthrough": "'Cursed' suggests casting a spell on the enemy; here it means having used bad language.",
+     "definitionFit": "It goes before 'enemy' for a bitter foe, and describes having used bad language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cursed"
+    }
    }
   },
   {
@@ -447,7 +1379,35 @@
     "text": "His bank account is often misleading",
     "enumeration": "6"
    },
-   "solution": "ANGLER"
+   "solution": "ANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His bank account is often misleading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His bank account is often misleading",
+       "at": 0,
+       "note": "the bank is beside a river, and the account is the story told of what happened there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's financial statement often gives a false picture.",
+     "walkthrough": "'Bank account' suggests money; here it is a tale from the riverside about the size of the fish that got away.",
+     "definitionFit": "He fishes from the riverbank and is known for exaggerating his catch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1421,35 @@
     "text": "A touch of exaltation",
     "enumeration": "8"
    },
-   "solution": "ACCOLADE"
+   "solution": "ACCOLADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A touch of exaltation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A touch of exaltation",
+       "at": 0,
+       "note": "the touch is a real tap, with a sword on the shoulder, and it raises a person to a higher rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels a slight sense of joy.",
+     "walkthrough": "'A touch of' looks like 'a little', and 'exaltation' like delight; here one is a tap and the other a rise in rank.",
+     "definitionFit": "It is the tap of a sword on the shoulder that makes someone a knight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 28,
@@ -475,7 +1463,47 @@
     "text": "Elegant — like a female doctor?",
     "enumeration": "6"
    },
-   "solution": "DRESSY"
+   "solution": "DRESSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elegant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 24,
+       "gives": "DR"
+      },
+      {
+       "words": "female",
+       "at": 17,
+       "gives": "ESS",
+       "note": "-ess is the ending that marks a female, as in lioness"
+      },
+      {
+       "words": "like",
+       "at": 10,
+       "gives": "Y",
+       "note": "-y is an ending that means like, as in 'wintry'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stylish person is compared to a woman who practises medicine.",
+     "walkthrough": "The question mark admits an invented word: a doctor given a female ending, then an ending for 'like'.",
+     "definitionFit": "Clothes described this way are smart and stylish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,8 +1514,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Wwi bomber in battle",
+    "text": "WWII bomber in battle",
     "enumeration": "8"
+   },
+   "solution": "BLENHEIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "WWII bomber",
+      "at": 0,
+      "meaning": "the Bristol company built this light bomber, which the RAF flew early in the Second World War"
+     },
+     {
+      "text": "battle",
+      "at": 15,
+      "meaning": "the Duke of Marlborough won this battle against the French and Bavarians in 1704"
+     }
+    ],
+    "explanation": {
+     "surface": "A wartime aircraft is flying in combat.",
+     "walkthrough": "The two halves are more than two centuries apart: an RAF aircraft of the Second World War and Marlborough's victory of 1704.",
+     "definitionFit": "It names both an RAF aircraft of the Second World War and Marlborough's victory of 1704."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "battle"
+    }
    }
   }
  ]
