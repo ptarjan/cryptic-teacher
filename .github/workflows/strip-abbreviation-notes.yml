@@ -1,0 +1,38 @@
+# One-off: drop the stored leaf notes that only restate the abbreviation table
+# (tools/run_strip_abbreviation_notes.py). Dispatch with mode=count to read what it would change.
+name: Strip abbreviation notes
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: count writes nothing; strip commits and pushes
+        type: choice
+        options: [count, strip]
+        default: count
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strip-abbreviation-notes
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 100
+          token: ${{ secrets.PUSH_TOKEN || github.token }}
+      - uses: ./.github/actions/setup
+      - name: Run
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -o pipefail
+          python3 tools/run_strip_abbreviation_notes.py "${{ inputs.mode }}" 2>&1 | tee /tmp/strip.out
