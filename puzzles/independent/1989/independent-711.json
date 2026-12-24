@@ -16,8 +16,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "RECOUNT",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "REASONS",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "CURSEOFSCOTLAND",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "TEETH",
+    "sure": 94,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OPERA",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "COMBS",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "CARBUNCLE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "RESPECT",
+    "sure": 92,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "TEMPO",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "FRANKINGMACHINE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RADIATE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +93,30 @@
    "clue": {
     "text": "Tell story of drama in polling station",
     "enumeration": "7"
+   },
+   "solution": "RECOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell story of",
+      "at": 0,
+      "meaning": "to narrate what happened"
+     },
+     {
+      "text": "drama in polling station",
+      "at": 14,
+      "meaning": "votes being tallied a second time after a close result, a tense moment on election night"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to narrate an exciting event on polling day.",
+     "walkthrough": "It reads as one instruction, but 'of' ends the first meaning. The drama is a close election whose votes are totted up again.",
+     "definitionFit": "One sense is to narrate; the other is the second tally of votes that a tight election brings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drama"
+    }
    }
   },
   {
@@ -43,6 +130,31 @@
    "clue": {
     "text": "Grounds for premises",
     "enumeration": "7"
+   },
+   "solution": "REASONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grounds",
+      "at": 0,
+      "meaning": "the justification for doing or believing something, as in grounds for divorce"
+     },
+     {
+      "text": "premises",
+      "at": 12,
+      "meaning": "the statements in logic from which a conclusion is drawn"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to be about the land surrounding a building.",
+     "walkthrough": "Both words suggest property, but each also belongs to argument: grounds for a belief, and the premises of a logical case.",
+     "definitionFit": "Both words can mean the basis of an argument, what justifies a conclusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "premises"
+    }
    }
   },
   {
@@ -69,6 +181,31 @@
     "asPrinted": [
      "jings,"
     ]
+   },
+   "solution": "CURSEOFSCOTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By jings, say",
+      "at": 0,
+      "meaning": "'By jings' is a mild oath heard north of the English border; 'say' marks it as an example"
+     },
+     {
+      "text": "it could be top card in Yarborough",
+      "at": 15,
+      "meaning": "a Yarborough is a bridge hand with no card above a nine, and the nine of diamonds has a famous nickname"
+     }
+    ],
+    "explanation": {
+     "surface": "A bridge player exclaims over the best card in a dreadful hand.",
+     "walkthrough": "'By jings' is a Scottish exclamation. The nine of diamonds has carried this nickname for centuries, and a nine is the highest card a Yarborough can hold.",
+     "definitionFit": "'Jings' is a mild Scots oath, and the phrase is also the traditional nickname of the nine of diamonds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jings"
+    }
    }
   },
   {
@@ -82,6 +219,54 @@
    "clue": {
     "text": "Physician, heal thyself (That's not right inside)",
     "enumeration": "9"
+   },
+   "solution": "UNHEALTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Physician, heal thyself (That's not right inside)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not",
+       "at": 32,
+       "gives": "UN",
+       "note": "the prefix un- means not"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "right inside",
+         "at": 36,
+         "note": "right inside means wholly within, so look for a run of letters within the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Physician, heal thyself",
+         "at": 0,
+         "gives": "HEALTHY"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A doctor is told to cure their own internal complaint.",
+     "walkthrough": "The whole clue is also the definition: a doctor who is told to heal themselves must be ill. 'Physician, heal thyself' is a proverb from St Luke's Gospel.",
+     "definitionFit": "A doctor in need of healing, with something not right inside, is in poor physical condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -95,6 +280,35 @@
    "clue": {
     "text": "They get engaged in the right gear",
     "enumeration": "5"
+   },
+   "solution": "TEETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They get engaged in the right gear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They get engaged in the right gear",
+       "at": 0,
+       "note": "think of machinery: these are the projections on a cogwheel, which mesh, or engage, with those of another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple dress suitably for the day of their betrothal.",
+     "walkthrough": "'Engaged' suggests a proposal and 'gear' suggests clothes; both are mechanical, about cogwheels locking together.",
+     "definitionFit": "The projections on a cogwheel engage with those of another when the proper gear is selected."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engaged"
+    }
    }
   },
   {
@@ -114,6 +328,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRESSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wear best gown",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Don",
+       "at": 0,
+       "gives": "DRESS",
+       "note": "to don clothes is to put them on"
+      },
+      {
+       "words": "at university",
+       "at": 4,
+       "gives": "UP",
+       "note": "up is a British way of saying in residence at Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic is expected to put on their finest robe.",
+     "walkthrough": "'Don' looks like a university lecturer beside 'university' and 'gown'; it is the verb, to put on clothes.",
+     "definitionFit": "Wearing your best gown means putting on smart, formal clothes for an occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Don"
+    }
    }
   },
   {
@@ -127,6 +376,40 @@
    "clue": {
     "text": "For mastery of ocean, mind wreckage!",
     "enumeration": "9"
+   },
+   "solution": "DOMINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mastery",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wreckage",
+       "at": 27,
+       "note": "wreckage is what remains when something is smashed up, so the letters are broken from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ocean, mind",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone hoping to rule the waves should look out for sunken ships.",
+     "walkthrough": "'Mind' reads as 'beware of', but it is only there for its letters.",
+     "definitionFit": "Mastery over others is supremacy or control, having the upper hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mind"
+    }
    }
   },
   {
@@ -140,6 +423,40 @@
    "clue": {
     "text": "Saner treatment provides gains",
     "enumeration": "5"
+   },
+   "solution": "EARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gains",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 6,
+       "note": "treatment is a process that changes something, so the letters are worked on and come out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saner",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "More sensible medical care brings benefits.",
+     "walkthrough": "'Gains' looks like a noun meaning benefits, but it is a verb here.",
+     "definitionFit": "To gain a wage or a reputation is to acquire it through work or merit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gains"
+    }
    }
   },
   {
@@ -153,6 +470,40 @@
    "clue": {
     "text": "Unorthodox soloist, he charms in the manner of Arnold",
     "enumeration": "15"
+   },
+   "solution": "SCHOOLMASTERISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the manner of Arnold",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unorthodox",
+       "at": 0,
+       "note": "unorthodox means not following the usual arrangement, so the letters go in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soloist, he charms",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unconventional solo performer delights an audience by playing in the style of the composer Malcolm Arnold.",
+     "walkthrough": "The soloist suggests the composer Malcolm Arnold. This Arnold is Thomas, the famous Victorian headmaster of Rugby, an English boarding school.",
+     "definitionFit": "Thomas Arnold was the celebrated headmaster of Rugby School, so his manner is that of a strict teacher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arnold"
+    }
    }
   },
   {
@@ -166,6 +517,58 @@
    "clue": {
     "text": "Step round Lingfield's first four fences",
     "enumeration": "7"
+   },
+   "solution": "PALINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fences",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Step",
+       "at": 0,
+       "gives": "PAS",
+       "note": "a pas is a step in ballet, from the French"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first four",
+         "at": 23,
+         "note": "first four says how many letters to use from the start of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lingfield's",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks around the opening jumps on a racecourse.",
+     "walkthrough": "Lingfield is an English racecourse, so 'first four fences' sounds like the jumps there; 'fences' has to be cut off as the definition.",
+     "definitionFit": "These are the pointed wooden stakes that make up a fence, or the fencing itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Step"
+    }
    }
   },
   {
@@ -189,6 +592,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRCHIEFMARSHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rank with admiral",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out can mean dislocated or not in its proper place, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "RAF hear his claim",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The air force listens to a man arguing for equality with a naval chief.",
+     "walkthrough": "The definition is a comparison of rank between two services: this RAF officer stands level with a full admiral in the Royal Navy.",
+     "definitionFit": "This is the RAF's four-star officer, equal in seniority to a full admiral in the navy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -202,6 +639,31 @@
    "clue": {
     "text": "Works but sometimes plays",
     "enumeration": "5"
+   },
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Works",
+      "at": 0,
+      "meaning": "the Latin plural of opus, a composer's or author's production"
+     },
+     {
+      "text": "sometimes plays",
+      "at": 10,
+      "meaning": "a stage drama, in this case one that is sung"
+     }
+    ],
+    "explanation": {
+     "surface": "Something functions, but only plays now and then.",
+     "walkthrough": "'Works' and 'plays' look like verbs about a temperamental machine; both are nouns, things written by a composer or dramatist.",
+     "definitionFit": "It is the plural of opus, so works, and also the name for a drama set to music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plays"
+    }
    }
   },
   {
@@ -221,6 +683,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HANDSDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "effortlessly",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Keeping",
+       "at": 0,
+       "gives": "HANDS",
+       "note": "something in your keeping is in your care or possession, so in your hands"
+      },
+      {
+       "words": "below",
+       "at": 8,
+       "gives": "DOWN",
+       "note": "below means lower than, or beneath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stays underneath without any trouble.",
+     "walkthrough": "'Keeping' looks like a verb, but here it is the noun, as in 'left in your keeping'.",
+     "definitionFit": "To win this way is to win easily; the idiom comes from a jockey relaxing the reins near the finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keeping"
+    }
    }
   },
   {
@@ -240,6 +737,45 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SAFETYPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something useful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "work loose about",
+       "at": 26,
+       "note": "to work loose and move about is to shift out of position, so the letters do not stay in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if pants",
+       "at": 17
+      },
+      {
+       "words": "ye",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy item is recommended in case your underwear starts to slip.",
+     "walkthrough": "The definition is vague alone, but the whole clue describes the emergency in which you would want this fastener.",
+     "definitionFit": "It is a handy fastener for clothing that comes undone, the sort of thing people keep for emergencies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -253,6 +789,44 @@
    "clue": {
     "text": "Pate upsets uncle, bringing irritability",
     "enumeration": "9"
+   },
+   "solution": "PETULANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritability",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 5,
+       "note": "to upset something is to knock it over, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pate",
+       "at": 0
+      },
+      {
+       "words": "uncle",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating a rich starter leaves a relative in a bad temper.",
+     "walkthrough": "'Pate' looks like the food, or the head, but only its letters are wanted.",
+     "definitionFit": "It is childish bad temper, the sulky irritability of someone easily annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
    }
   },
   {
@@ -266,6 +840,30 @@
    "clue": {
     "text": "Rummages for dresses",
     "enumeration": "5"
+   },
+   "solution": "COMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rummages",
+      "at": 0,
+      "meaning": "searches thoroughly through a place, as police do with an area"
+     },
+     {
+      "text": "dresses",
+      "at": 13,
+      "meaning": "arranges or tidies hair"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hunts through the racks for frocks.",
+     "walkthrough": "'Dresses' looks like frocks, but it is a verb here: a hairdresser dresses hair.",
+     "definitionFit": "To search an area thoroughly is one sense; to arrange hair is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dresses"
+    }
    }
   },
   {
@@ -279,6 +877,31 @@
    "clue": {
     "text": "A Garnett's said to have such a skin eruption",
     "enumeration": "9"
+   },
+   "solution": "CARBUNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Garnett's said to have such",
+      "at": 0,
+      "meaning": "said aloud, Garnett is garnet, the red gem that takes this name when cut in a smooth dome"
+     },
+     {
+      "text": "a skin eruption",
+      "at": 30,
+      "meaning": "a large, painful cluster of boils"
+     }
+    ],
+    "explanation": {
+     "surface": "Rumour has it that a member of the Garnett family has a nasty boil.",
+     "walkthrough": "Alf Garnett was the ranting bigot of the British sitcom 'Till Death Us Do Part'. 'Said' points to the sound of the surname, which matches a gemstone.",
+     "definitionFit": "It is both a garnet cut with a smooth domed top and a severe cluster of boils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Garnett's"
+    }
    }
   },
   {
@@ -292,6 +915,63 @@
    "clue": {
     "text": "Arrogant half-back in reserved position",
     "enumeration": "5"
+   },
+   "solution": "COCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrogant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in means within, so one piece is enclosed by another"
+      },
+      {
+       "text": "position",
+       "at": 31,
+       "note": "position says that the piece is to be placed there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reserved",
+       "at": 22,
+       "gives": "COY",
+       "note": "a reserved person is shy or coy"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 9,
+         "note": "half tells you to use only half the letters of a word, here the later half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "back",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited rugby player has a place kept for them.",
+     "walkthrough": "'Half-back' is a rugby or football position on the surface; split at the hyphen, it asks for half of a word.",
+     "definitionFit": "Someone arrogant is too sure of themselves, bumptious and conceited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserved"
+    }
    }
   },
   {
@@ -305,6 +985,58 @@
    "clue": {
     "text": "Strange charm about iron that has a bevelled surface",
     "enumeration": "7"
+   },
+   "solution": "CHAMFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bevelled surface",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "strange means out of the ordinary, so the letters take an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "charm",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "iron",
+       "at": 20,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal object with a sloping face has an odd appeal.",
+     "walkthrough": "'About' reads as 'concerning', but it places one piece around another.",
+     "definitionFit": "In carpentry or metalwork this is the slope made by cutting off a square edge or corner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -318,6 +1050,40 @@
    "clue": {
     "text": "Tories, her trouble as a speculator",
     "enumeration": "9"
+   },
+   "solution": "THEORISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speculator",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 12,
+       "note": "trouble means disturbance, so the letters are disturbed from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tories, her",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conservatives cause a woman difficulty over her financial gambling.",
+     "walkthrough": "Beside 'Tories', a 'speculator' suggests someone playing the stock market; the word here means someone who speculates in ideas.",
+     "definitionFit": "To speculate is to conjecture, so this is a person who puts forward ideas to explain things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speculator"
+    }
    }
   },
   {
@@ -331,6 +1097,30 @@
    "clue": {
     "text": "Matter of honour",
     "enumeration": "7"
+   },
+   "solution": "RESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Matter",
+      "at": 0,
+      "meaning": "a particular point or detail, as in 'in this matter'"
+     },
+     {
+      "text": "honour",
+      "at": 10,
+      "meaning": "to hold in high regard, or high regard itself"
+     }
+    ],
+    "explanation": {
+     "surface": "Something touches on a person's good name.",
+     "walkthrough": "The clue is a stock phrase for something settled by duel or conscience; break it up and each noun works alone.",
+     "definitionFit": "One sense is a particular point or detail, as in 'in every matter'; the other is esteem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Matter"
+    }
    }
   },
   {
@@ -344,6 +1134,48 @@
    "clue": {
     "text": "George — car driver also",
     "enumeration": "9"
+   },
+   "solution": "AUTOPILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "George",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "also",
+       "at": 20,
+       "note": "also means as well, so one piece is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 9,
+       "gives": "AUTO",
+       "note": "auto is a chiefly American word for a car"
+      },
+      {
+       "words": "driver",
+       "at": 13,
+       "gives": "PILOT",
+       "note": "a pilot drives or steers a craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named George has a second job at the wheel.",
+     "walkthrough": "'George' is not a man here: it is old RAF slang for the device that flies an aircraft by itself.",
+     "definitionFit": "Airmen nicknamed the device that keeps a plane on course 'George'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "George"
+    }
    }
   },
   {
@@ -357,6 +1189,43 @@
    "clue": {
     "text": "Wrinkle, we hear, is permanent in India",
     "enumeration": "5"
+   },
+   "solution": "PUKKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "permanent in India",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PUKKA",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 9,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wrinkle",
+       "at": 0,
+       "gives": "PUCKER",
+       "note": "to pucker is to wrinkle or gather into folds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word reaches us that a crease can never be removed on the subcontinent.",
+     "walkthrough": "The word comes from Hindi 'pakka', cooked or ripe. In India it describes solid, lasting building work; in Britain it came to mean genuine or excellent.",
+     "definitionFit": "In Indian usage the word describes something solidly built and lasting, such as a brick house or a surfaced road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "permanent"
+    }
    }
   },
   {
@@ -370,6 +1239,35 @@
    "clue": {
     "text": "Time called in bars",
     "enumeration": "5"
+   },
+   "solution": "TEMPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time called in bars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time called in bars",
+       "at": 0,
+       "note": "think of a musical score rather than a pub: the bars are divisions of the music, and the time is its speed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The landlord announces that the pubs are closing.",
+     "walkthrough": "In British pubs the landlord calls 'Time!' when drinking must stop. These bars are on a sheet of music.",
+     "definitionFit": "It is the speed at which a piece of music is played, from the Italian for time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -383,6 +1281,53 @@
    "clue": {
     "text": "Employers of doorkeepers leave Henry out",
     "enumeration": "5"
+   },
+   "solution": "USERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 25,
+       "note": "to leave is to abandon something, so a piece is dropped"
+      },
+      {
+       "text": "out",
+       "at": 37,
+       "note": "out completes the instruction to omit something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doorkeepers",
+       "at": 13,
+       "gives": "USHERS",
+       "note": "ushers traditionally kept the door of a court or hall"
+      },
+      {
+       "words": "Henry",
+       "at": 31,
+       "gives": "H",
+       "note": "H is the abbreviation for henry, the unit of inductance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bosses of the door staff exclude a man called Henry.",
+     "walkthrough": "'Employers' suggests bosses, but to employ a thing is simply to make use of it.",
+     "definitionFit": "To employ something is to make use of it, so employers are the people doing that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employers"
+    }
    }
   },
   {
@@ -402,6 +1347,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FRANKINGMACHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Device of postimpressionists?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Device of postimpressionists",
+       "at": 0,
+       "note": "split the long word: these people make impressions on the post, stamping letters in an office mailroom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks for a technique used by painters such as Van Gogh and Cezanne.",
+     "walkthrough": "The painters are a disguise: 'post' is the mail, and the 'impression' is the mark printed on an envelope in place of a stamp.",
+     "definitionFit": "It is the office equipment that prints a postage mark on envelopes, making an impression on the post."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "postimpressionists"
+    }
    }
   },
   {
@@ -415,6 +1389,34 @@
    "clue": {
     "text": "Broadcast from centre",
     "enumeration": "7"
+   },
+   "solution": "RADIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcast from centre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Broadcast from centre",
+       "at": 0,
+       "note": "take 'broadcast' in its older sense of scatter widely: something spreads outwards in all directions from a middle point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A programme goes out from a broadcasting centre.",
+     "walkthrough": "The words suggest a radio or television studio, but 'broadcast' first meant scattering seed widely, and the centre is any middle point.",
+     "definitionFit": "It means to spread outwards from a central point, as heat or light does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broadcast"
+    }
    }
   },
   {
@@ -426,7 +1428,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Single camera a exposure, not part of a serial",
+    "text": "Single camera exposure, not part of a serial",
     "enumeration": "3-4",
     "separators": [
      {
@@ -434,6 +1436,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not part of a serial",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Single",
+       "at": 0,
+       "gives": "ONE",
+       "note": "single means just one"
+      },
+      {
+       "words": "camera exposure",
+       "at": 7,
+       "gives": "SHOT",
+       "note": "a shot is a photograph, made by a single exposure of the film"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographer takes just one picture, which does not belong to a sequence.",
+     "walkthrough": "The definition has nothing to do with photography: it describes a story or programme complete in itself.",
+     "definitionFit": "It describes a story or broadcast that appears once, complete, with no further instalments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exposure"
+    }
    }
   }
  ]

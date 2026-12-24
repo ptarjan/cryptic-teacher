@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "26 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "CALLER",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ARABIC",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "REFECTORYTABLE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "POST",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "MODESTLY",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,58 @@
    "clue": {
     "text": "A larch possibly contains little firm wood after burning",
     "enumeration": "8"
+   },
+   "solution": "CHARCOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood after burning",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 17,
+       "note": "contains tells you that one piece of the clue is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 8,
+         "note": "possibly suggests other arrangements could exist, so the letters it goes with are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A larch",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "little firm",
+       "at": 26,
+       "gives": "CO",
+       "note": "CO is the short form of company, a firm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conifer still has a small hard core left in it when the fire has gone out.",
+     "walkthrough": "The natural phrase is 'little firm wood'. Break it after 'firm', which is a business and not a texture.",
+     "definitionFit": "Burning timber slowly with little oxygen leaves this black fuel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -42,6 +127,47 @@
    "clue": {
     "text": "Dessert left in cooler",
     "enumeration": "4"
+   },
+   "solution": "FLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dessert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cooler",
+       "at": 16,
+       "gives": "FAN",
+       "note": "a fan is a device that cools by moving air"
+      },
+      {
+       "words": "left",
+       "at": 8,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has forgotten a pudding in the fridge.",
+     "walkthrough": "'Left' looks like a verb, forgotten in the fridge, but it is the direction.",
+     "definitionFit": "It is an open pastry or sponge case with a sweet filling, often served as a pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -55,6 +181,31 @@
    "clue": {
     "text": "A visitor, I do declare",
     "enumeration": "6"
+   },
+   "solution": "CALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A visitor",
+      "at": 0,
+      "meaning": "someone who drops in at your house"
+     },
+     {
+      "text": "I do declare",
+      "at": 11,
+      "meaning": "the speaker is a person who announces things out loud, as at bingo or a square dance"
+     }
+    ],
+    "explanation": {
+     "surface": "A genteel host exclaims in surprise that somebody has come to the house.",
+     "walkthrough": "'I do declare' is an old-fashioned exclamation of surprise; here it is taken literally, as the speaker saying what they do.",
+     "definitionFit": "One sense is a person paying a visit, the other a person who announces, such as the one reading out bingo numbers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "declare"
+    }
    }
   },
   {
@@ -68,6 +219,51 @@
    "clue": {
     "text": "Froth in pub — head on mild",
     "enumeration": "4"
+   },
+   "solution": "BARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Froth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pub",
+       "at": 9,
+       "gives": "BAR",
+       "note": "a bar is a place serving drinks, like a pub"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head on",
+         "at": 15,
+         "note": "the head of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mild",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glass of beer in the local has a foamy top.",
+     "walkthrough": "Mild is a dark, lightly hopped British beer, and its 'head' would be the foam; here the head is only a letter.",
+     "definitionFit": "This is an old word for the yeasty foam that rises on fermenting malt liquor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -81,6 +277,52 @@
    "clue": {
     "text": "Supporters of more than one light, subtly balanced painter",
     "enumeration": "10"
+   },
+   "solution": "CANDELABRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporters of more than one light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "subtly",
+         "at": 35,
+         "note": "subtly suggests delicate, ingenious handling, so the letters are artfully rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "balanced",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "painter",
+       "at": 51,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of the Royal Academy of Arts in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans of using several light sources admire an artist with a delicate sense of composition.",
+     "walkthrough": "'Supporters' sounds like fans, but these ones hold things up, and the lights are flames.",
+     "definitionFit": "Branched holders carry several candles at once; the word is a plural in Latin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Supporters"
+    }
    }
   },
   {
@@ -94,6 +336,48 @@
    "clue": {
     "text": "American's after record in event",
     "enumeration": "6"
+   },
+   "solution": "DISCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "event",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after tells you that one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 17,
+       "gives": "DISC",
+       "note": "a disc is a record that you play"
+      },
+      {
+       "words": "American's",
+       "at": 0,
+       "gives": "US",
+       "note": "US can serve as an adjective meaning American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete from the States is trying to set a new best mark in a competition.",
+     "walkthrough": "In an athletics setting 'record' suggests a best performance, but this one is played on a turntable.",
+     "definitionFit": "Throwing this heavy plate is one of the field contests in athletics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -107,6 +391,59 @@
    "clue": {
     "text": "Boost, we hear, given to a girl",
     "enumeration": "8"
+   },
+   "solution": "PHILIPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 16,
+       "note": "given to hands one piece over to the next, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PHILIPP",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 7,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boost",
+         "at": 0,
+         "gives": "FILLIP",
+         "note": "a fillip is a stimulus or boost"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a young woman has been given some encouragement.",
+     "walkthrough": "The 'a' before 'girl' reads as her article, but it supplies the last letter.",
+     "definitionFit": "This is a female first name, the feminine form of Philip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "a"
+    }
    }
   },
   {
@@ -120,6 +457,67 @@
    "clue": {
     "text": "Long-sighted academic's heard to call for a rise",
     "enumeration": "9"
+   },
+   "solution": "PROPHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long-sighted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "PROPH",
+       "indicators": [
+        {
+         "text": "heard",
+         "at": 24,
+         "note": "heard means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "academic's",
+         "at": 13,
+         "gives": "PROF",
+         "note": "prof is short for professor, a university academic"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "for a rise",
+         "at": 38,
+         "note": "in a down entry a rise means going up, so the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call",
+         "at": 33,
+         "gives": "CITE",
+         "note": "to cite someone is to call or summon them, as to a court"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A far-seeing lecturer is said to be demanding better pay.",
+     "walkthrough": "'Call for a rise' looks like a pay claim. 'Long-sighted' seems to be about spectacles, but this is sight into the future.",
+     "definitionFit": "Someone who foresees the future can be said to see a long way ahead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -133,6 +531,31 @@
    "clue": {
     "text": "Language describing 2, 5, 24, etc?",
     "enumeration": "6"
+   },
+   "solution": "ARABIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0,
+      "meaning": "a tongue spoken across the Middle East and North Africa"
+     },
+     {
+      "text": "describing 2, 5, 24, etc?",
+      "at": 9,
+      "meaning": "the adjective for the ordinary numerals, as opposed to Roman ones"
+     }
+    ],
+    "explanation": {
+     "surface": "Some linguistic term seems to cover the answers at 2, 5 and 24.",
+     "walkthrough": "The numbers look like references to other clues in the grid. Take them as plain figures, and ask what sort of figures they are.",
+     "definitionFit": "It is a Semitic tongue, and also the name for the digits 0 to 9, which reached Europe through that culture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "describing"
+    }
    }
   },
   {
@@ -144,8 +567,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Little chap hite note in composition",
+    "text": "Little chap white note in composition",
     "enumeration": "5"
+   },
+   "solution": "RONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composition",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little chap",
+       "at": 0,
+       "gives": "RON",
+       "note": "Ron is a short form of the man's name Ronald"
+      },
+      {
+       "words": "white note",
+       "at": 12,
+       "gives": "DO",
+       "note": "do is the first note of the sol-fa scale, and as C it is a white key on the piano"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small fellow plays a natural key in a piece of music.",
+     "definitionFit": "It is a piece of music whose main theme keeps returning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -165,6 +622,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAMEDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bankrupt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking into",
+       "at": 32,
+       "note": "breaking into means that one piece forces its way inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fortune",
+       "at": 46,
+       "gives": "LUCK",
+       "note": "fortune in the sense of chance is luck"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rashly",
+         "at": 25,
+         "note": "rashly means recklessly, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "made",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who cannot pay their debts may have been reckless with inherited wealth.",
+     "walkthrough": "Beside 'bankrupt', 'fortune' looks like a pile of money, but it is chance that is wanted.",
+     "definitionFit": "On the stock exchange this was the name for a person who could not meet their debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fortune"
+    }
    }
   },
   {
@@ -184,6 +693,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YORKSHIREDALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 29,
+         "note": "ordered means put into an arrangement, so the letters are set out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hiker, so dry",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "drinks",
+       "at": 37,
+       "gives": "ALES",
+       "note": "ales are beers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thirsty walker from the north goes up to the bar and asks for a round.",
+     "walkthrough": "'North country' seems to describe the hiker, and 'ordered drinks' a visit to the bar. The first is a place, and the second splits in two.",
+     "definitionFit": "It is an area of valleys and hills in northern England, much of it a national park."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -197,6 +751,56 @@
    "clue": {
     "text": "Bird she observed in large-size tree",
     "enumeration": "10"
+   },
+   "solution": "KINGFISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "large-size",
+       "at": 21,
+       "gives": "KING",
+       "note": "king is used for extra-large things, as in king-size beds"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "observed in",
+         "at": 9,
+         "note": "observed in means that one piece is seen inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 32,
+         "gives": "FIR",
+         "note": "a fir is an evergreen tree"
+        },
+        {
+         "words": "she",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman out birdwatching spots something up in a tall tree.",
+     "definitionFit": "It is a brightly coloured diving species that lives by rivers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "observed"
+    }
    }
   },
   {
@@ -216,6 +820,69 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DAIRYMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who starts day sprightly amid churns?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 8,
+         "note": "what starts a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "sprightly",
+       "at": 19,
+       "gives": "AIRY",
+       "note": "airy can mean light and lively, like sprightly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "churns",
+         "at": 34,
+         "note": "churns means stirs vigorously, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amid",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lively early riser begins work among the milk containers.",
+     "walkthrough": "The whole clue describes the answer as well as building it. 'Churns' are milk vessels in the picture and a verb in the wordplay.",
+     "definitionFit": "A woman employed to milk cows and make butter begins work early, surrounded by milk vessels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "churns"
+    }
    }
   },
   {
@@ -229,6 +896,60 @@
    "clue": {
     "text": "Crescent-shaped article (bent over) held by instrument",
     "enumeration": "6"
+   },
+   "solution": "LUNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crescent-shaped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 36,
+       "note": "held by means that one piece is gripped inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instrument",
+       "at": 44,
+       "gives": "LUTE",
+       "note": "a lute is a plucked string instrument"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "bent over",
+         "at": 25,
+         "note": "bent over means doubled back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "article",
+         "at": 16,
+         "gives": "AN",
+         "note": "an is an indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical device grips a curved object that has been folded.",
+     "walkthrough": "'Article' looks like an object, but it is the grammatical kind.",
+     "definitionFit": "The adjective comes from the Latin for moon, and describes the shape of a new one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -242,6 +963,58 @@
    "clue": {
     "text": "Watch first of beetles entering wood",
     "enumeration": "6"
+   },
+   "solution": "TIMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 23,
+       "note": "entering means that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Watch",
+       "at": 0,
+       "gives": "TIMER",
+       "note": "a timer is a device that measures time, as a watch does"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 6,
+         "note": "first of picks out the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beetles",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep an eye out as the leading insect bores into a plank.",
+     "walkthrough": "'Watch' looks like an instruction to observe the insects, but it is something that tells the time.",
+     "definitionFit": "It is wood prepared for use in building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Watch"
+    }
    }
   },
   {
@@ -255,6 +1028,48 @@
    "clue": {
     "text": "Note with apt sound",
     "enumeration": "8"
+   },
+   "solution": "RELIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 5,
+       "note": "with sets one piece beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      },
+      {
+       "words": "apt",
+       "at": 10,
+       "gives": "LIABLE",
+       "note": "apt to do something means liable to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical tone is matched by a fitting noise.",
+     "walkthrough": "'Sound' looks like a noise beside 'note', but it is the adjective, as in sound advice. 'Apt' means inclined, not fitting.",
+     "definitionFit": "Both words describe something you can trust, such as evidence or advice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -266,7 +1081,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Just the thin for sustaining a lengthy meal",
+    "text": "Just the thing for sustaining a lengthy meal",
     "enumeration": "9,5",
     "separators": [
      {
@@ -274,6 +1089,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REFECTORYTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the thing for sustaining a lengthy meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the thing for sustaining a lengthy meal",
+       "at": 0,
+       "note": "sustaining means holding up, and the length belongs to a piece of furniture on which food is laid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is recommended to keep you going through a dinner that lasts for hours.",
+     "walkthrough": "'Sustaining' suggests giving diners strength, but here it means bearing the weight of the food. 'Lengthy' hints at distance and not time.",
+     "definitionFit": "This long, narrow piece of furniture, once used in monasteries, holds up a meal spread along it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sustaining"
+    }
    }
   },
   {
@@ -287,6 +1131,44 @@
    "clue": {
     "text": "It takes pains, not time, to make money",
     "enumeration": "6"
+   },
+   "solution": "ROUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 16,
+       "note": "not rules something out, so it is taken away from the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It takes pains",
+       "at": 0,
+       "gives": "TROUBLE",
+       "note": "taking pains over something is taking trouble"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting rich depends on effort and care, however few hours you put in.",
+     "definitionFit": "It is the currency of Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pains"
+    }
    }
   },
   {
@@ -306,6 +1188,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "according to schedule",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 13,
+       "note": "in a down entry turned up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Issue",
+         "at": 0,
+         "gives": "EMIT",
+         "note": "to emit is to issue or give out"
+        },
+        {
+         "words": "number",
+         "at": 6,
+         "gives": "NO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The latest copy of a magazine arrived when it was due.",
+     "walkthrough": "'Issue number' looks like the label on a magazine, but 'issue' is a verb here.",
+     "definitionFit": "Something that happens when planned is punctual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    }
    }
   },
   {
@@ -319,6 +1247,41 @@
    "clue": {
     "text": "External pain is worst!",
     "enumeration": "8"
+   },
+   "solution": "OUTSMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worst",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "External",
+       "at": 0,
+       "gives": "OUT",
+       "note": "out can mean on the outside, so external"
+      },
+      {
+       "words": "pain",
+       "at": 9,
+       "gives": "SMART",
+       "note": "a smart is a sharp, stinging pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that an ache on the surface of the body hurts most of all.",
+     "walkthrough": "'Worst' looks like the superlative of bad, but it is a rare verb meaning to get the better of.",
+     "definitionFit": "To worst somebody is to defeat them, here by being cleverer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worst"
+    }
    }
   },
   {
@@ -332,6 +1295,40 @@
    "clue": {
     "text": "A voice is restricted by occasional tonsillitis",
     "enumeration": "4"
+   },
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A voice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is restricted by",
+       "at": 8,
+       "note": "is restricted by means kept within, so the letters are confined inside other words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "occasional tonsillitis",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer suffers from a sore throat every now and then.",
+     "walkthrough": "'Occasional' can suggest taking alternate letters, but here it is simply part of the text to search.",
+     "definitionFit": "It is a singing range, between soprano and tenor in a choir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restricted"
+    }
    }
   },
   {
@@ -345,6 +1342,41 @@
    "clue": {
     "text": "Leading character in original Phaedra",
     "enumeration": "5"
+   },
+   "solution": "ALPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means that the letters are to be found inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "original Phaedra",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The star role is played in the first version of a Greek tragedy.",
+     "walkthrough": "Phaedra is a heroine of Greek tragedy, so 'character' suggests a role; it is a letter, and a Greek one.",
+     "definitionFit": "It is the first letter of the Greek alphabet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -358,6 +1390,30 @@
    "clue": {
     "text": "After a job?",
     "enumeration": "4"
+   },
+   "solution": "POST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After",
+      "at": 0,
+      "meaning": "a Latin preposition used as a prefix"
+     },
+     {
+      "text": "a job?",
+      "at": 6,
+      "meaning": "a position of employment"
+     }
+    ],
+    "explanation": {
+     "surface": "Is somebody looking for work?",
+     "walkthrough": "'After a job' reads as one phrase about hunting for work; cut it after the first word.",
+     "definitionFit": "One sense is the prefix meaning later than, the other a position of employment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "After"
+    }
    }
   },
   {
@@ -369,8 +1425,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ary about Black Prince?",
+    "text": "Wary about Black Prince?",
     "enumeration": "6"
+   },
+   "solution": "ALBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prince",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wary",
+       "at": 0,
+       "gives": "ALERT",
+       "note": "alert means watchful, as wary does"
+      },
+      {
+       "words": "Black",
+       "at": 11,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils and in chess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is nervous of Edward III's warlike son.",
+     "walkthrough": "The Black Prince was Edward III's eldest son, so the phrase looks unbreakable; split it, and a later royal appears.",
+     "definitionFit": "This was the name of Queen Victoria's husband, the Prince Consort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Black"
+    }
    }
   },
   {
@@ -384,6 +1482,31 @@
    "clue": {
     "text": "Without air? Not excessively",
     "enumeration": "8"
+   },
+   "solution": "MODESTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without air?",
+      "at": 0,
+      "meaning": "with no airs, that is, no affected or superior manner"
+     },
+     {
+      "text": "Not excessively",
+      "at": 13,
+      "meaning": "in a moderate way, as with a reasonably priced item"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wonders whether a person can breathe, and is told there is little to worry about.",
+     "walkthrough": "'Air' suggests breathing, but it is the kind people put on when they want to seem grand, more usually 'airs'.",
+     "definitionFit": "One sense is behaving with no showy manner, the other is to a moderate degree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   }
  ]
