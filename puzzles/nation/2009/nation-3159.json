@@ -16,8 +16,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "42 entries, 65 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "RESTS",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "UNCLESAM",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "RESORT",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "FINDERS",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "FISHER",
+    "sure": 95,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "TRAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "EVEN",
+    "sure": 95,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "ROUGH",
+    "sure": 94,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "STATE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +83,70 @@
    "clue": {
     "text": "Walks rather aimlessly, with the wrong pair in the wrong sets.",
     "enumeration": "8"
+   },
+   "solution": "TRAIPSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walks rather aimlessly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 44,
+       "note": "in puts one result inside the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 51,
+         "pick": 2,
+         "note": "a second wrong gives a second rearrangement, separate from the first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sets",
+         "at": 57
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 33,
+         "pick": 1,
+         "note": "something wrong is out of its proper order, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pair",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused walker wanders about with mismatched companions among mismatched groups.",
+     "walkthrough": "The clue uses 'wrong' twice, and each one stirs only the single word that comes after it.",
+     "definitionFit": "To traipse is to trudge or wander about without much purpose, and the verb is in the same present-tense form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -43,6 +160,30 @@
    "clue": {
     "text": "Takes it easy with certain musical signs.",
     "enumeration": "5"
+   },
+   "solution": "RESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes it easy",
+      "at": 0,
+      "meaning": "relaxes, puts one's feet up"
+     },
+     {
+      "text": "certain musical signs",
+      "at": 19,
+      "meaning": "symbols in a score that mark a stretch of silence"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone relaxes by reading a few symbols on a musical score.",
+     "walkthrough": "'Signs' suggests sharps, flats and clefs; these ones tell the player to make no sound at all.",
+     "definitionFit": "Someone relaxing takes a break, and a silence in a musical score is marked by one of these symbols."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "signs"
+    }
    }
   },
   {
@@ -56,6 +197,40 @@
    "clue": {
     "text": "Don't pay attention to part of the sign, or even turn your back!",
     "enumeration": "6"
+   },
+   "solution": "IGNORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't pay attention to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 23,
+       "note": "part of says that only a portion of the words that come next is wanted, a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sign, or even turn your back!",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to disregard some of a notice, or to turn away from it altogether.",
+     "walkthrough": "The comma after 'sign' disguises the run of letters that crosses it; nothing after 'even' is needed.",
+     "definitionFit": "To take no notice of something is to disregard it, and both are commands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -70,10 +245,38 @@
     "text": "They're bound to be frothy!",
     "enumeration": "8"
    },
+   "solution": "SOAP",
    "group": [
     "4-down",
     "5-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're bound to be frothy!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're bound to be frothy!",
+       "at": 0,
+       "note": "bound to be means certain to be: think of the bubbles on top of washing water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some books or people are sure to turn out light and trivial.",
+     "walkthrough": "'Bound' hints at books and 'frothy' at light reading, but the froth is the literal kind found in a washtub.",
+     "definitionFit": "The bubbles that form on washing water are a froth by their very nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frothy"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,7 +288,8 @@
    "length": 4,
    "clue": {
     "text": "See 4"
-   }
+   },
+   "solution": "SUDS"
   },
   {
    "number": 6,
@@ -97,7 +301,8 @@
    "length": 4,
    "clue": {
     "text": "See 10"
-   }
+   },
+   "solution": "LINE"
   },
   {
    "number": 6,
@@ -117,12 +322,41 @@
      }
     ]
    },
+   "solution": "LADIES",
    "group": [
     "6-down",
     "11-across",
-    "19-down",
-    "29-across"
-   ]
+    "29-across",
+    "19-down"
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Your address might start with this.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Your address might start with this.",
+       "at": 0,
+       "note": "an address can be a speech, so think of how a speaker greets the audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains how to begin writing the place where you live.",
+     "walkthrough": "A house number is the natural first thought for the start of an 'address', but this one is delivered to an audience.",
+     "definitionFit": "This is the traditional opening greeting of a formal speech to a mixed audience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,6 +369,35 @@
    "clue": {
     "text": "In a slangy way, show contempt for a former president.",
     "enumeration": "5"
+   },
+   "solution": "NIXON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a former president",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NIX ON",
+     "parts": [
+      {
+       "words": "In a slangy way, show contempt for",
+       "at": 0,
+       "note": "a two-word piece of American slang, built on a short word for nothing, that dismisses or rejects something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses rude slang about a man who once ran the country.",
+     "walkthrough": "The president's surname splits into a slangy American phrase of dismissal, so the contempt is built into the name.",
+     "definitionFit": "Richard, the 37th US president, held office from 1969 until he resigned in 1974."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -148,6 +411,46 @@
    "clue": {
     "text": "How to get an Eastern bigwig out of the mire?",
     "enumeration": "4"
+   },
+   "solution": "EMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Eastern bigwig",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "How to get",
+       "at": 0,
+       "note": "how to get asks for a method of making one thing from another, here by working on letters"
+      },
+      {
+       "text": "out of",
+       "at": 29,
+       "note": "out of says the wanted word is made from the letters of what comes next, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mire",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how to rescue an important foreigner who is stuck in the mud.",
+     "walkthrough": "The rescue is done with letters: the mud itself supplies everything needed to make the dignitary.",
+     "definitionFit": "This is the title of a ruler or chieftain in some Muslim countries, so a dignitary of the East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mire"
+    }
    }
   },
   {
@@ -167,6 +470,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNCLESAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is US!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is US!",
+       "at": 0,
+       "note": "US in capitals is the country, so think of the figure who personifies it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that a certain man is the same as ourselves.",
+     "walkthrough": "Read aloud, the clue seems to say that he is all of us; the capitals point to the nation and the bearded man in the top hat.",
+     "definitionFit": "He is the cartoon personification of the United States, and his initials are the country's own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "US"
+    }
    }
   },
   {
@@ -187,11 +519,40 @@
      }
     ]
    },
+   "solution": "MASON",
    "group": [
     "10-across",
     "6-across",
     "12-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once separated the blue and the gray–recently separated the blue and the red.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Once separated the blue and the gray–recently separated the blue and the red.",
+       "at": 0,
+       "note": "blue and gray were the Union and Confederate uniforms of the American Civil War; blue and red are now the colors of Democratic and Republican states"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sorts colored items into piles, first blue from gray and later blue from red.",
+     "walkthrough": "The colors stand for people: first two armies, then two parties' voters. A boundary between North and South divided both.",
+     "definitionFit": "This boundary, surveyed in the 1760s, became the symbolic divide between the northern and southern United States."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "separated"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +570,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "AND"
   },
   {
    "number": 12,
@@ -227,7 +589,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "DIXON"
   },
   {
    "number": 13,
@@ -240,6 +603,30 @@
    "clue": {
     "text": "Take final action at a place of recreation.",
     "enumeration": "6"
+   },
+   "solution": "RESORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take final action",
+      "at": 0,
+      "meaning": "to turn to something when all else has failed, as in the phrase about a last one of these"
+     },
+     {
+      "text": "a place of recreation",
+      "at": 21,
+      "meaning": "a spot where people go on vacation"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone does one last thing at a vacation spot.",
+     "walkthrough": "The first half leans on the idea of a last recourse; the noun is familiar from beaches and ski slopes.",
+     "definitionFit": "As a verb it means to fall back on a last recourse; as a noun it is a vacation spot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -253,6 +640,59 @@
    "clue": {
     "text": "Possibly let out around a way to peruse things, but you might put your foot down on such!",
     "enumeration": "7"
+   },
+   "solution": "TREADLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you might put your foot down on such!",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out around",
+       "at": 13,
+       "note": "out around puts one piece on the outside, on both sides of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly suggests another arrangement the letters could take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "a way to peruse things",
+       "at": 24,
+       "gives": "READ",
+       "note": "to read is to peruse written matter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You might allow some browsing, though you could also firmly forbid it.",
+     "walkthrough": "To 'put your foot down' normally means to be firm; here it is a literal foot, working an old sewing machine or a potter's wheel.",
+     "definitionFit": "It is a lever worked by the foot, as on an old sewing machine, so a foot really is put down on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -266,6 +706,35 @@
    "clue": {
     "text": "Said to be keepers by some, when the ones who can't win cry.",
     "enumeration": "7"
+   },
+   "solution": "FINDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said to be keepers by some, when the ones who can't win cry.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Said to be keepers by some, when the ones who can't win cry.",
+       "at": 0,
+       "note": "a children's rhyme names two groups: one keeps, and the other, those who can't win, weeps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are called guardians while the defeated burst into tears.",
+     "walkthrough": "The clue paraphrases a playground chant used to claim lost property; its second half is 'losers weepers'.",
+     "definitionFit": "In the playground rhyme, the people who come across a lost object are the ones who get to keep it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keepers"
+    }
    }
   },
   {
@@ -279,6 +748,46 @@
    "clue": {
     "text": "Wetland to the north with the Spanish plant related to parsley and dill.",
     "enumeration": "6"
+   },
+   "solution": "FENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant related to parsley and dill",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wetland",
+       "at": 0,
+       "gives": "FEN",
+       "note": "a fen is low, marshy ground"
+      },
+      {
+       "words": "north",
+       "at": 15,
+       "gives": "N"
+      },
+      {
+       "words": "the Spanish",
+       "at": 26,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marsh up north is home to a Spanish herb.",
+     "walkthrough": "'Spanish plant' reads as a unit, but the split comes between those two words: 'the Spanish' is a word from that language.",
+     "definitionFit": "It is an aromatic herb with an aniseed taste, in the same botanical family as parsley and dill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -292,6 +801,41 @@
    "clue": {
     "text": "The price to pay a professional, with fish or heather to show a certain amount of sentiment.",
     "enumeration": "7"
+   },
+   "solution": "FEELING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a certain amount of sentiment",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The price to pay a professional",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a fee is what a lawyer or doctor charges"
+      },
+      {
+       "words": "fish or heather",
+       "at": 38,
+       "gives": "LING",
+       "note": "ling is both a food fish of the cod family and a name for common heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional is paid partly in fish or flowers as a touching gesture.",
+     "walkthrough": "'Fish or heather' offers two separate definitions of one short word, so either of them leads to the same letters.",
+     "definitionFit": "Sentiment is emotion, and to speak with some of it is to speak with emotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heather"
+    }
    }
   },
   {
@@ -305,6 +849,40 @@
    "clue": {
     "text": "Fancy wrappings, wherever mine show themselves off.",
     "enumeration": "7"
+   },
+   "solution": "ERMINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy wrappings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "themselves off",
+       "at": 36,
+       "note": "off suggests removal: the words have their own outer letters taken off, leaving a run from the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wherever mine show",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's elegant wraps flaunt their beauty wherever they are worn.",
+     "walkthrough": "The last letter of the run comes from 'show', which also helps to suggest letters on display. The signal is loose, but the run is exact.",
+     "definitionFit": "These are luxurious white furs, traditionally used to trim the robes of royalty and judges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -319,10 +897,55 @@
     "text": "Right this way to the wrong side? They're funny!",
     "enumeration": "8"
    },
+   "solution": "COME",
    "group": [
     "18-across",
     "20-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're funny!",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Right this way",
+       "at": 0,
+       "gives": "COME",
+       "note": "come is an invitation to follow, as an usher might say 'Right this way'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 22,
+         "note": "wrong means not in the correct order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "side",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An usher leads people to the wrong side, and they are amusing about it.",
+     "walkthrough": "'Right' and 'wrong' look like a pair of opposites, but 'Right this way' is one phrase, spoken by someone showing you in.",
+     "definitionFit": "These are plays or films written to make an audience laugh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,6 +958,48 @@
    "clue": {
     "text": "Class where you find Tom with a bloody end.",
     "enumeration": "8"
+   },
+   "solution": "CATEGORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tom",
+       "at": 21,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      },
+      {
+       "words": "end",
+       "at": 39,
+       "gives": "E",
+       "note": "E is the abbreviation for end, a position in American football"
+      },
+      {
+       "words": "bloody",
+       "at": 32,
+       "gives": "GORY",
+       "note": "gory means covered in blood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil named Tom comes to a gruesome finish in the schoolroom.",
+     "walkthrough": "Tom is a pet, not a pupil. The clue does not signal the order of the last two pieces: 'bloody' is printed before 'end' but is entered after it.",
+     "definitionFit": "Both words name a group of things that share some quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Class"
+    }
    }
   },
   {
@@ -347,7 +1012,8 @@
    "length": 3,
    "clue": {
     "text": "See 6"
-   }
+   },
+   "solution": "MEN"
   },
   {
    "number": 20,
@@ -359,7 +1025,8 @@
    "length": 4,
    "clue": {
     "text": "See 18"
-   }
+   },
+   "solution": "DIES"
   },
   {
    "number": 21,
@@ -372,6 +1039,47 @@
    "clue": {
     "text": "What to make of a certain judge we saw on TV? It comes to nothing!",
     "enumeration": "3"
+   },
+   "solution": "ITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to make of a certain judge we saw on TV",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 49,
+       "note": "comes to means arrives at, so one piece runs up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 46,
+       "gives": "IT"
+      },
+      {
+       "words": "nothing",
+       "at": 58,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Viewers cannot decide what they think of a television judge, and it hardly matters.",
+     "walkthrough": "The judge presided over the O. J. Simpson murder trial, which was televised in 1995. 'Comes to nothing' sounds like failure but is a building instruction.",
+     "definitionFit": "Judge Lance presided over the televised O. J. Simpson trial in 1995 and became famous through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -385,6 +1093,59 @@
    "clue": {
     "text": "Old-fashioned loads–a long way to get directed back, to a point.",
     "enumeration": "7"
+   },
+   "solution": "FARDELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned loads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a long way",
+       "at": 20,
+       "gives": "FAR",
+       "note": "far means at a great distance"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 47,
+         "note": "back means in the opposite direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "directed",
+         "at": 38,
+         "gives": "LED",
+         "note": "led means guided or directed"
+        }
+       ]
+      },
+      {
+       "words": "a point",
+       "at": 56,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Antique burdens must be sent a great distance back to where they came from.",
+     "walkthrough": "The word survives mostly through Hamlet's 'To be, or not to be' speech, where he asks who would bear such burdens.",
+     "definitionFit": "This is an archaic word for burdens or bundles carried on the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -405,10 +1166,38 @@
      }
     ]
    },
+   "solution": "TONE",
    "group": [
     "23-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrumental composition to portray a particular mood.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instrumental composition to portray a particular mood.",
+       "at": 0,
+       "note": "a composition can be a piece of verse as well as a piece of music, and a mood can be set by the sound of a voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orchestra plays a piece written to evoke a feeling.",
+     "walkthrough": "The clue is nearly a plain description. The play is that a musical work takes its name from verse, though it has no words.",
+     "definitionFit": "It is an orchestral piece, such as those by Liszt or Richard Strauss, that evokes a story, scene or atmosphere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1209,8 @@
    "length": 4,
    "clue": {
     "text": "See 23"
-   }
+   },
+   "solution": "POEM"
   },
   {
    "number": 25,
@@ -433,6 +1223,58 @@
    "clue": {
     "text": "Most of Florida, both North and South, makes some unusual money!",
     "enumeration": "7"
+   },
+   "solution": "FLORINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some unusual money!",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word is all but a little of it, so the last letters are left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Florida",
+         "at": 8
+        },
+        {
+         "gives": "DA"
+        }
+       ]
+      },
+      {
+       "words": "North",
+       "at": 22,
+       "gives": "N"
+      },
+      {
+       "words": "South",
+       "at": 32,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly the whole of an American state, from top to bottom, earns odd sums.",
+     "walkthrough": "'Both North and South' seems to describe the state from end to end, but each direction gives only its abbreviation.",
+     "definitionFit": "These are old European coins, first minted in Florence, so they would be a strange sight in a purse today."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -446,6 +1288,35 @@
    "clue": {
     "text": "Chessman who might expect to make a good catch.",
     "enumeration": "6"
+   },
+   "solution": "FISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chessman who might expect to make a good catch.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chessman who might expect to make a good catch.",
+       "at": 0,
+       "note": "the chessman is a player, not a piece: the American world champion Bobby, whose surname sounds like that of a person after a catch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece on the chessboard hopes to capture something valuable.",
+     "walkthrough": "Pawns and bishops are the natural first thought. Champion Bobby spelt his surname with an extra C, so the match is by sound, and the clue does not signal it.",
+     "definitionFit": "Someone with a rod or net hopes for a good catch, and the surname of chess champion Bobby sounds the same."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chessman"
+    }
    }
   },
   {
@@ -459,6 +1330,41 @@
    "clue": {
     "text": "Possibly spring a saltwater child.",
     "enumeration": "6"
+   },
+   "solution": "SEASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "saltwater",
+       "at": 18,
+       "gives": "SEA",
+       "note": "the sea is salt water, and either word can describe what lives there"
+      },
+      {
+       "words": "child",
+       "at": 28,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young sea creature might be about to leap.",
+     "walkthrough": "'Spring' looks like a verb or a source of water beside 'saltwater', but it is a time of year, and 'possibly' marks it as an example.",
+     "definitionFit": "Spring is one of the four parts of the year, and 'possibly' shows it is only an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -472,6 +1378,47 @@
    "clue": {
     "text": "It's tender, in a sense, to move along with a falsehood.",
     "enumeration": "6"
+   },
+   "solution": "GOALIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's tender, in a sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to move along",
+       "at": 25,
+       "gives": "GO",
+       "note": "to go is to move along or proceed"
+      },
+      {
+       "words": "a",
+       "at": 44,
+       "gives": "A"
+      },
+      {
+       "words": "falsehood",
+       "at": 46,
+       "gives": "LIE",
+       "note": "a lie is an untrue statement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is rather touching to go along with somebody's fib.",
+     "walkthrough": "'Tender' looks like an adjective meaning gentle, but it is a noun: one who tends, here a net in hockey or soccer.",
+     "definitionFit": "This player tends the net, so is a 'tender' in the sense of someone who looks after something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tender"
+    }
    }
   },
   {
@@ -485,6 +1432,48 @@
    "clue": {
     "text": "Lies next to–like, around however.",
     "enumeration": "5"
+   },
+   "solution": "ABUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lies next to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 19,
+       "note": "around means on both sides of, so one word surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like",
+       "at": 13,
+       "gives": "AS",
+       "note": "as can mean like, in the way that"
+      },
+      {
+       "words": "however",
+       "at": 26,
+       "gives": "BUT",
+       "note": "but and however both introduce a contrast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is situated beside a similar thing, whichever way you turn.",
+     "walkthrough": "'Like' and 'however' look like filler, but each of these small words stands for another small word.",
+     "definitionFit": "Land that lies next to other land shares a border with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -497,7 +1486,8 @@
    "length": 6,
    "clue": {
     "text": "See 6 down"
-   }
+   },
+   "solution": "GENTLE"
   },
   {
    "number": 30,
@@ -510,6 +1500,34 @@
    "clue": {
     "text": "Long, winding path of song.",
     "enumeration": "5"
+   },
+   "solution": "TRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long, winding path of song.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Long, winding path of song.",
+       "at": 0,
+       "note": "a song popular in the First World War tells of a long, long path that goes a-winding into the land of dreams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune wanders along a twisting route.",
+     "walkthrough": "'Long and winding' may bring the Beatles' road to mind, but that word does not fit; an older song has a different path.",
+     "definitionFit": "It is a path, and 'There's a Long, Long' one 'A-Winding' in the First World War song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "path"
+    }
    }
   },
   {
@@ -523,6 +1541,31 @@
    "clue": {
     "text": "Just this is scarcely odd!",
     "enumeration": "4"
+   },
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0,
+      "meaning": "fair or balanced, as a contest between equals is"
+     },
+     {
+      "text": "this is scarcely odd!",
+      "at": 5,
+      "meaning": "a number that is not odd, such as two or four"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone remarks that a certain thing is hardly strange.",
+     "walkthrough": "'Just' looks like 'only' and 'odd' like 'strange'; read them as 'fair' and as a kind of number.",
+     "definitionFit": "It can mean fair or balanced, and it describes the numbers that divide by two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
@@ -536,6 +1579,42 @@
    "clue": {
     "text": "Fancy money–ill gotten from a quiet fairy.",
     "enumeration": "4"
+   },
+   "solution": "PELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy money–ill gotten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 30,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "fairy",
+       "at": 36,
+       "gives": "ELF",
+       "note": "an elf is a small magical being"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone imagines cash dishonestly taken from a silent sprite.",
+     "walkthrough": "'Fancy' suggests imagining, but it says that the word for this money is a fancy one.",
+     "definitionFit": "It is a literary, scornful word for riches, especially those dishonestly acquired."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Fancy"
+    }
    }
   },
   {
@@ -549,6 +1628,49 @@
    "clue": {
     "text": "&enspWhat is often hailed as a charge on one.",
     "enumeration": "4"
+   },
+   "solution": "TAXI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "&enspWhat is often hailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "in a down answer, a piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a charge",
+       "at": 29,
+       "gives": "TAX",
+       "note": "a tax is a charge made by a government"
+      },
+      {
+       "words": "one",
+       "at": 41,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People often praise something as a fee levied on a person.",
+     "walkthrough": "'Hailed' suggests praise or acclaim, but here it is what someone does from the curb with a raised arm.",
+     "definitionFit": "People on the street hail a cab by waving or calling to the driver."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hailed"
+    }
    }
   },
   {
@@ -562,6 +1684,35 @@
    "clue": {
     "text": "Certainly not descriptive of an old smoothie!",
     "enumeration": "5"
+   },
+   "solution": "ROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not descriptive of an old smoothie!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Certainly not descriptive of an old smoothie!",
+       "at": 0,
+       "note": "a smoothie is a suave, charming man; take the first part of that word literally and think of its opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that a description does not suit an aging charmer.",
+     "walkthrough": "The 'smoothie' is a slick charmer, or a fruit drink; only the texture inside the word matters.",
+     "definitionFit": "It is the opposite of smooth, so it could never describe a smoothie."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoothie"
+    }
    }
   },
   {
@@ -575,6 +1726,42 @@
    "clue": {
     "text": "Exist backward in time.",
     "enumeration": "3"
+   },
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 6,
+       "note": "backward means in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exist",
+       "at": 0,
+       "gives": "ARE",
+       "note": "are is a present-tense form of 'to be', meaning exist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveler goes back to live in the past.",
+     "walkthrough": "'Backward in time' looks like one phrase about time travel, but the clue divides before 'in'.",
+     "definitionFit": "It is a long stretch of history, so a period of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -588,6 +1775,30 @@
    "clue": {
     "text": "Talk specifically about something like New York?",
     "enumeration": "5"
+   },
+   "solution": "STATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk specifically about",
+      "at": 0,
+      "meaning": "to set something out clearly in words"
+     },
+     {
+      "text": "something like New York",
+      "at": 24,
+      "meaning": "one of the fifty members of the American union"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to discuss a place that resembles a great American city.",
+     "walkthrough": "New York suggests the city, but the name also belongs to the larger area around it, with Albany as its capital.",
+     "definitionFit": "To declare something is to say it explicitly, and New York is one of the fifty that make up the USA."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "York"
+    }
    }
   },
   {
@@ -608,10 +1819,38 @@
      }
     ]
    },
+   "solution": "USER",
    "group": [
     "37-across",
     "38-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is supposed to make you feel comfortable with your equipment.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is supposed to make you feel comfortable with your equipment.",
+       "at": 0,
+       "note": "think of what makers claim about computers and gadgets that are easy to operate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is meant to help you relax with the gear you carry.",
+     "walkthrough": "The clue teases the advertising phrase: 'supposed to' suggests that the equipment often falls short of the claim.",
+     "definitionFit": "Makers use this phrase for computers and gadgets designed to be easy to operate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "equipment"
+    }
+   }
   },
   {
    "number": 38,
@@ -623,7 +1862,8 @@
    "length": 8,
    "clue": {
     "text": "See 37"
-   }
+   },
+   "solution": "FRIENDLY"
   }
  ]
 }
