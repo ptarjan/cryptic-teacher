@@ -16,8 +16,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "STRAIGHT",
+    "sure": 88,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "MOMENT",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "GIRAFFES",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "RESUME",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "STICKOUT",
+    "sure": 95,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SMASHER",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SPECTRUM",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "PEELER",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ICEBOX",
+    "sure": 92,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "BEANFEASTS",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CAST",
+    "sure": 95,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "COPE",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +98,30 @@
    "clue": {
     "text": "Honest deal?",
     "enumeration": "8"
+   },
+   "solution": "STRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Honest",
+      "at": 0,
+      "meaning": "open and truthful in one's dealings"
+     },
+     {
+      "text": "deal",
+      "at": 7,
+      "meaning": "at the poker table, five cards in sequence that a player may be dealt"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether a bargain is above board.",
+     "walkthrough": "'Deal' looks like a business bargain, but it belongs at the card table, where it is the hand a poker player receives.",
+     "definitionFit": "A truthful person talks this way, and five consecutive cards in poker make this hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -43,6 +135,51 @@
    "clue": {
     "text": "I dry up dessert dishes",
     "enumeration": "4"
+   },
+   "solution": "ICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dessert dishes",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down entry, up means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dry",
+         "at": 2,
+         "gives": "SEC",
+         "note": "sec is the French word for dry, used on wine labels"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person on kitchen duty wipes the pudding bowls.",
+     "walkthrough": "'Dry up' wants to be the household chore, but the two words do separate jobs, and the dishes are food rather than crockery.",
+     "definitionFit": "These are frozen sweets served at the end of a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dishes"
+    }
    }
   },
   {
@@ -56,6 +193,30 @@
    "clue": {
     "text": "The first importance — or the second",
     "enumeration": "6"
+   },
+   "solution": "MOMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first importance",
+      "at": 0,
+      "meaning": "weight or consequence, as in 'a matter of great importance'"
+     },
+     {
+      "text": "the second",
+      "at": 26,
+      "meaning": "a very short time, as in 'just a second'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone weighs up which of two matters should take priority.",
+     "walkthrough": "'First' and 'second' look like a ranking. 'First' merely introduces one meaning, while 'second' is a tiny stretch of time.",
+     "definitionFit": "Something of consequence has this quality, and a brief instant is also called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -69,6 +230,40 @@
    "clue": {
     "text": "It's not a strange place to catch a train",
     "enumeration": "7"
+   },
+   "solution": "STATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place to catch a train",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 11,
+       "note": "strange means odd or out of the ordinary, so the letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's not a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reassures a traveller that there is nothing odd about boarding here.",
+     "walkthrough": "'Strange' seems to describe the place, but it works on the words before it, leaving a plain definition.",
+     "definitionFit": "Passengers go to this building or platform to board the railway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
    }
   },
   {
@@ -82,6 +277,35 @@
    "clue": {
     "text": "Animals unlikely to be overlooked",
     "enumeration": "8"
+   },
+   "solution": "GIRAFFES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animals unlikely to be overlooked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Animals unlikely to be overlooked",
+       "at": 0,
+       "note": "overlooked can mean seen over the top of, which is hard to do to very tall creatures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creatures are too striking for anyone to miss.",
+     "walkthrough": "'Overlooked' suggests being ignored, but here it means looked over from above.",
+     "definitionFit": "With their very long necks they are the tallest land mammals, so hardly anything can look over them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overlooked"
+    }
    }
   },
   {
@@ -101,6 +325,53 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMEUNDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "become insecure",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How Italian",
+       "at": 0,
+       "gives": "COME",
+       "note": "come is the Italian word for how"
+      },
+      {
+       "words": "and German",
+       "at": 12,
+       "gives": "UND",
+       "note": "und is the German word for and"
+      },
+      {
+       "words": "cipher",
+       "at": 23,
+       "gives": "O",
+       "note": "cipher is an old word for zero, written as O"
+      },
+      {
+       "words": "directions",
+       "at": 30,
+       "gives": "NE",
+       "note": "north and east are compass directions, abbreviated N and E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coded instructions used by two Axis powers turn out to be easily broken.",
+     "walkthrough": "It reads as wartime code-breaking about two nations, but each nationality only tells you which language to translate a small word into.",
+     "definitionFit": "A knot or fastening that works loose is no longer secure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cipher"
+    }
    }
   },
   {
@@ -114,6 +385,30 @@
    "clue": {
     "text": "Carry on in summary fashion",
     "enumeration": "6"
+   },
+   "solution": "RESUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry on",
+      "at": 0,
+      "meaning": "to continue after a break"
+     },
+     {
+      "text": "in summary fashion",
+      "at": 9,
+      "meaning": "describes an account given in shortened form, as in a brief outline"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to continue in a brisk, no-nonsense way.",
+     "walkthrough": "The second meaning is a noun borrowed from French, printed with accents that the grid ignores; 'in summary fashion' points to it loosely.",
+     "definitionFit": "To continue after an interruption is this verb, and a condensed account is the noun spelt alike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "summary"
+    }
    }
   },
   {
@@ -133,6 +428,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STICKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Project",
+      "at": 0,
+      "meaning": "a verb, stressed on its last syllable: to jut beyond the surface"
+     },
+     {
+      "text": "not to give up",
+      "at": 8,
+      "meaning": "to endure something to the end, usually followed by 'it'"
+     }
+    ],
+    "explanation": {
+     "surface": "A scheme is worth persevering with.",
+     "walkthrough": "'Project' looks like the noun for a scheme, but it is a verb with the stress on the second syllable.",
+     "definitionFit": "To jut is to protrude, and to persevere to the bitter end is the same phrase with 'it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Project"
+    }
    }
   },
   {
@@ -146,6 +465,41 @@
    "clue": {
     "text": "Impressionist Renoir reproduction?",
     "enumeration": "6"
+   },
+   "solution": "IRONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impressionist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reproduction",
+       "at": 21,
+       "note": "reproduction means making something over again, so the letters are produced afresh in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Renoir",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gallery visitor asks whether a French painting is only a copy.",
+     "walkthrough": "Renoir was a French Impressionist painter, so the art world seems certain; the 'impressionist' here makes an impression on shirts.",
+     "definitionFit": "Someone who presses clothes makes an impression on them with a hot, heavy appliance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Impressionist"
+    }
    }
   },
   {
@@ -159,6 +513,41 @@
    "clue": {
     "text": "Welshman's platform",
     "enumeration": "4"
+   },
+   "solution": "DAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "platform",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Welshman",
+       "at": 0,
+       "gives": "DAI",
+       "note": "Dai is a pet form of David, typical of Wales"
+      },
+      {
+       "words": "'s",
+       "at": 8,
+       "gives": "S",
+       "note": "the possessive ending supplies its own letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Cardiff waits for his train at the usual spot.",
+     "walkthrough": "'Platform' suggests a railway, but it is the raised kind found in a hall.",
+     "definitionFit": "A raised stage at the end of a hall, for speakers or a high table, is a platform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "platform"
+    }
    }
   },
   {
@@ -172,6 +561,62 @@
    "clue": {
     "text": "Additional one perhaps coming to us from outside",
     "enumeration": "10"
+   },
+   "solution": "EXTRANEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from outside",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "coming to",
+       "at": 23,
+       "note": "coming to means arriving at, so one part is brought up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Additional",
+       "at": 0,
+       "gives": "EXTRA",
+       "note": "extra means additional or further"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 15,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We may be getting one more visitor from elsewhere.",
+     "walkthrough": "'Coming to us from outside' reads as one phrase, but only its last two words are the definition.",
+     "definitionFit": "Something of external origin does not belong to the thing itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "us"
+    }
    }
   },
   {
@@ -185,6 +630,56 @@
    "clue": {
     "text": "Horrified at being cut by jagged gash",
     "enumeration": "6"
+   },
+   "solution": "AGHAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horrified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being cut by",
+       "at": 13,
+       "note": "being cut by means something slices into the word and splits it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 10
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "jagged",
+         "at": 26,
+         "note": "jagged means rough and irregular, so the letters lose their neat order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gash",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is appalled by a nasty, ragged wound.",
+     "walkthrough": "The injury in the surface is a mechanism: 'cut' splits a very short word, and 'jagged' describes what cuts it.",
+     "definitionFit": "Someone struck with shock or dread feels this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -204,6 +699,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADVICENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indication of a deal",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 14,
+       "note": "new means fresh or changed, so the letters are given a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I've acted on",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader has responded to a fresh sign that a bargain is close.",
+     "walkthrough": "'New indication' reads as one phrase, but it breaks in the middle; the definition is a piece of business paperwork.",
+     "definitionFit": "This document tells a customer that goods have been sent, so it shows a transaction is under way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -217,6 +746,48 @@
    "clue": {
     "text": "The Wrongdoer makes a final bid to get outside",
     "enumeration": "8"
+   },
+   "solution": "OFFENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Wrongdoer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get outside",
+       "at": 32,
+       "note": "to get outside means to surround, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bid",
+       "at": 28,
+       "gives": "OFFER",
+       "note": "a bid is a price proposed at a sale"
+      },
+      {
+       "words": "final",
+       "at": 22,
+       "gives": "END",
+       "note": "the final is the last stage of something, such as a competition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner makes one last attempt to escape from jail.",
+     "walkthrough": "'Final bid' looks like a last escape attempt, but the two words are separate pieces, and the bid belongs in an auction.",
+     "definitionFit": "Someone who breaks the law or commits a wrong is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bid"
+    }
    }
   },
   {
@@ -230,6 +801,45 @@
    "clue": {
     "text": "Reversion to type puts Mavis at variance",
     "enumeration": "7"
+   },
+   "solution": "ATAVISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reversion to type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 18,
+       "note": "puts means places, so the letters are to be set in new positions"
+      },
+      {
+       "text": "variance",
+       "at": 32,
+       "note": "variance means a difference or change, so the letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mavis at",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is upset when somebody slips back into old ways.",
+     "walkthrough": "'At variance' looks like one phrase meaning in disagreement, but its first word supplies letters.",
+     "definitionFit": "In biology this is the return of an ancestral trait after generations without it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variance"
+    }
    }
   },
   {
@@ -249,6 +859,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SERVEILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do them a bad turn",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wait on",
+       "at": 0,
+       "gives": "SERVE",
+       "note": "to wait on people is to attend to them, as at table"
+      },
+      {
+       "words": "the patients",
+       "at": 8,
+       "gives": "ILL",
+       "note": "patients are the sick, taken here as a group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse looks after people in hospital yet manages to harm them.",
+     "walkthrough": "The definition's 'them' refers back to the patients only in the story; the phrase simply means to treat people badly.",
+     "definitionFit": "To treat people badly or do them a disservice is an old-fashioned use of this phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -262,6 +907,40 @@
    "clue": {
     "text": "REsult of converting sea into land",
     "enumeration": "7"
+   },
+   "solution": "ESTONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "REsult of converting",
+       "at": 0,
+       "note": "converting means changing from one form to another, so the outcome is the letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea into",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drainage engineers have reclaimed some ground from the waves.",
+     "walkthrough": "It reads as land reclamation, but 'land' means a country, here one on the Baltic coast.",
+     "definitionFit": "It is a country in northern Europe, and 'land' can mean a nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
    }
   },
   {
@@ -275,6 +954,41 @@
    "clue": {
     "text": "Puritan club team",
     "enumeration": "8"
+   },
+   "solution": "IRONSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puritan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "club",
+       "at": 8,
+       "gives": "IRON",
+       "note": "an iron is a golf club with a metal head"
+      },
+      {
+       "words": "team",
+       "at": 13,
+       "gives": "SIDE",
+       "note": "a side is a team in sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strait-laced club puts out its own players.",
+     "walkthrough": "The club is for hitting golf balls, not for joining. The answer was the nickname of Oliver Cromwell and of his cavalrymen in the English Civil War.",
+     "definitionFit": "Cromwell's troopers, who fought for Parliament against the King, were known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -288,6 +1002,31 @@
    "clue": {
     "text": "BEautiful girl who causes havoc?",
     "enumeration": "7"
+   },
+   "solution": "SMASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "BEautiful girl",
+      "at": 0,
+      "meaning": "dated British slang for a very attractive person"
+     },
+     {
+      "text": "who causes havoc",
+      "at": 15,
+      "meaning": "someone who breaks things to pieces"
+     }
+    ],
+    "explanation": {
+     "surface": "A stunning young woman leaves chaos wherever she goes.",
+     "walkthrough": "It reads as one femme fatale, but the clue gives two meanings: an old slang compliment and a literal breaker of things.",
+     "definitionFit": "British slang uses it for a stunner, and literally it is a person who wrecks things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "havoc"
+    }
    }
   },
   {
@@ -301,6 +1040,35 @@
    "clue": {
     "text": "Seen through a glass lightly?",
     "enumeration": "8"
+   },
+   "solution": "SPECTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen through a glass lightly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seen through a glass lightly",
+       "at": 0,
+       "note": "lightly hints at light itself, which a glass prism splits into bands of colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets a faint glimpse of something through a window.",
+     "walkthrough": "It twists the biblical phrase 'through a glass, darkly' so that 'lightly' means in the form of light and the glass is a prism.",
+     "definitionFit": "When white light passes through a prism, this band of rainbow colours appears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lightly"
+    }
    }
   },
   {
@@ -314,6 +1082,31 @@
    "clue": {
     "text": "Old copper fruit-knife?",
     "enumeration": "6"
+   },
+   "solution": "PEELER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old copper",
+      "at": 0,
+      "meaning": "an early British police officer, nicknamed after Sir Robert Peel, who founded London's force"
+     },
+     {
+      "text": "fruit-knife",
+      "at": 11,
+      "meaning": "a kitchen tool for taking the skin off apples and the like"
+     }
+    ],
+    "explanation": {
+     "surface": "An antique metal blade is used for cutting up apples.",
+     "walkthrough": "'Copper' looks like the metal of an antique blade, but it is slang for a police officer. Sir Robert Peel founded London's force in 1829.",
+     "definitionFit": "It was a nickname for early British police, and the kitchen tool strips the skin from fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -333,6 +1126,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ICEBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the thing for a cold in the chest?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the thing for a cold in the chest",
+       "at": 0,
+       "note": "the chest can be a container for food, and the cold is a low temperature kept in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends a remedy for a nasty cough.",
+     "walkthrough": "It sounds like medicine for a cough, but the chest is a piece of kitchen equipment and the cold is what it holds.",
+     "definitionFit": "This insulated container keeps food chilled, so it is a chest with the cold inside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chest"
+    }
    }
   },
   {
@@ -346,6 +1168,39 @@
    "clue": {
     "text": "Possibly fly in a group",
     "enumeration": "6"
+   },
+   "solution": "INSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 13
+      },
+      {
+       "words": "a group",
+       "at": 16,
+       "gives": "SECT",
+       "note": "a sect is a group of people sharing particular religious beliefs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers might take a flight together on a package tour.",
+     "walkthrough": "'Fly' looks like a verb about air travel, but it is a noun: the creature is one example of the answer, as 'possibly' warns.",
+     "definitionFit": "A fly is one example of this class of six-legged creatures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    }
    }
   },
   {
@@ -359,6 +1214,35 @@
    "clue": {
     "text": "Parties of runners?",
     "enumeration": "10"
+   },
+   "solution": "BEANFEASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parties of runners?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parties of runners",
+       "at": 0,
+       "note": "runners can be climbing vegetables with long green pods, and parties can be festive meals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Groups of athletes set off together on a race.",
+     "walkthrough": "The runners are vegetables, not athletes. The answer is a British word for a jolly party, once an employer's annual dinner for the workers.",
+     "definitionFit": "These are celebrations with plenty to eat, and their name seems to put runners on the menu."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runners"
+    }
    }
   },
   {
@@ -372,6 +1256,35 @@
    "clue": {
     "text": "Play group",
     "enumeration": "4"
+   },
+   "solution": "CAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Play group",
+       "at": 0,
+       "note": "the play can be one on a stage, and the group the people who appear in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Toddlers meet for a morning of games.",
+     "walkthrough": "A playgroup is a British nursery session for small children, but this play is performed in a theatre.",
+     "definitionFit": "The actors in a drama form a company of people brought together for a play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Play"
+    }
    }
   },
   {
@@ -385,6 +1298,31 @@
    "clue": {
     "text": "Manage an investment",
     "enumeration": "4"
+   },
+   "solution": "COPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manage",
+      "at": 0,
+      "meaning": "to get by or deal with a difficulty"
+     },
+     {
+      "text": "an investment",
+      "at": 7,
+      "meaning": "a garment put on a priest, from the old sense of invest, to clothe"
+     }
+    ],
+    "explanation": {
+     "surface": "A financial adviser looks after somebody's money.",
+     "walkthrough": "'Investment' suggests money, but to invest once meant to clothe, so this one is a priest's long cloak.",
+     "definitionFit": "To get by in difficulty is this verb, and the noun is a long ceremonial cloak worn by clergy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
    }
   },
   {
@@ -398,6 +1336,55 @@
    "clue": {
     "text": "Pulse is fast at one fifty",
     "enumeration": "6"
+   },
+   "solution": "LENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "at means next to, so one part is placed beside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast",
+       "at": 9,
+       "gives": "LENT",
+       "note": "Lent is the Christian period of fasting before Easter"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "fifty",
+       "at": 21,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's heart is racing at 150 beats a minute.",
+     "walkthrough": "The medical reading is false throughout: this pulse is eaten, and 'fast' is a noun about going without food.",
+     "definitionFit": "A pulse is the edible seed of a pod-bearing plant, and this is a small flat one used in soups."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pulse"
+    }
    }
   },
   {
@@ -411,6 +1398,58 @@
    "clue": {
     "text": "Prank ceased being funny when father came in",
     "enumeration": "8"
+   },
+   "solution": "ESCAPADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "came in",
+       "at": 37,
+       "note": "came in means entered, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being funny",
+         "at": 13,
+         "note": "funny can mean odd or peculiar, so the letters behave strangely"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ceased",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "father",
+       "at": 30,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The children's practical joke fell flat once Dad walked through the door.",
+     "walkthrough": "'Being funny' sounds like getting laughs, but here 'funny' means peculiar.",
+     "definitionFit": "A wild or mischievous adventure is a kind of lark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
    }
   }
  ]

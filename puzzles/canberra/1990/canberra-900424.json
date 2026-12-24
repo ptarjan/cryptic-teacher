@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BILLET",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PLAIN",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "BALDER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "GRAND",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,30 @@
    "clue": {
     "text": "Post soldier a letter from Paris, perhaps",
     "enumeration": "6"
+   },
+   "solution": "BILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post soldier",
+      "at": 0,
+      "meaning": "to assign a member of the forces to lodgings"
+     },
+     {
+      "text": "a letter from Paris, perhaps",
+      "at": 13,
+      "meaning": "the everyday French word for a note or short letter, as in a love letter, a 'doux' one"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is mailing a soldier a letter from the French capital.",
+     "walkthrough": "'Post' and 'letter' both point to the mail, but the first half is about stationing troops.",
+     "definitionFit": "Finding quarters for troops is one sense; the other is a short written note, a word taken from French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Post"
+    }
    }
   },
   {
@@ -42,6 +94,49 @@
    "clue": {
     "text": "Gave blood, being uncooked inside, and caused a rumpus",
     "enumeration": "7"
+   },
+   "solution": "BRAWLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caused a rumpus",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 27,
+       "note": "inside means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gave blood",
+       "at": 0,
+       "gives": "BLED",
+       "note": "to have bled is to have given blood"
+      },
+      {
+       "words": "being uncooked",
+       "at": 12,
+       "gives": "RAW",
+       "note": "raw food has not been cooked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underdone blood donor made a scene.",
+     "walkthrough": "'Gave blood' suggests a donor, but the giving is involuntary: simply losing it from a wound.",
+     "definitionFit": "A rumpus is a noisy row or fight, and both phrases say that someone took part in starting one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Gave"
+    }
    }
   },
   {
@@ -55,6 +150,75 @@
    "clue": {
     "text": "Wells up under endless praise, this merry sound",
     "enumeration": "5"
+   },
+   "solution": "LAUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this merry sound",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 9,
+       "note": "under in a down clue puts one piece below another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 15,
+         "note": "endless means without its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "praise",
+         "at": 23,
+         "gives": "LAUD",
+         "note": "to laud is to praise"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "up in a down clue means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wells",
+         "at": 0,
+         "gives": "HG",
+         "note": "HG are the initials of the novelist H. G. Wells"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheerful noise bubbles up beneath a stream of unending praise.",
+     "walkthrough": "'Wells up' looks like a verb phrase, but Wells is the author of The Time Machine.",
+     "definitionFit": "It is the noise people make when amused, so a merry sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wells"
+    }
    }
   },
   {
@@ -68,6 +232,59 @@
    "clue": {
     "text": "English doctors holding inadequate cover for Polonius cause consternation",
     "enumeration": "9"
+   },
+   "solution": "EMBARRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause consternation",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 16,
+         "note": "holding means having something within one's grasp, so one piece contains another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctors",
+         "at": 8,
+         "gives": "MBS",
+         "note": "MBs are Bachelors of Medicine, so doctors"
+        },
+        {
+         "words": "inadequate cover for Polonius",
+         "at": 24,
+         "gives": "ARRAS",
+         "note": "in Hamlet, Polonius hides behind an arras, a wall hanging, and is stabbed through it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medics from England alarm everyone by failing to protect Polonius.",
+     "walkthrough": "'Cover' sounds like insurance or medical cover; it is the hanging Polonius hid behind, inadequate because Hamlet's sword went through it.",
+     "definitionFit": "To make someone feel flustered and awkward is to throw them into confusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -81,6 +298,48 @@
    "clue": {
     "text": "Horrify sapper in uniform",
     "enumeration": "7"
+   },
+   "solution": "APPAREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uniform",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Horrify",
+       "at": 0,
+       "gives": "APPAL",
+       "note": "to appal is to horrify"
+      },
+      {
+       "words": "sapper",
+       "at": 8,
+       "gives": "RE",
+       "note": "sappers are the Royal Engineers, the RE, of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give a uniformed army engineer a nasty shock.",
+     "walkthrough": "'In uniform' looks like a description of the soldier; split it, because 'uniform' stands alone as the definition.",
+     "definitionFit": "A uniform is a kind of clothing, and this is a formal word for clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -94,6 +353,41 @@
    "clue": {
     "text": "Mean to maintain time",
     "enumeration": "7"
+   },
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to maintain",
+       "at": 5,
+       "gives": "AVER",
+       "note": "to aver is to maintain that something is true"
+      },
+      {
+       "words": "time",
+       "at": 17,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody intends to keep to the schedule.",
+     "walkthrough": "'Mean to' reads as 'intend to', but 'Mean' is the mathematical term. To maintain is to assert, not to keep up.",
+     "definitionFit": "In arithmetic, the mean is the total divided by how many numbers there are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
    }
   },
   {
@@ -107,6 +401,30 @@
    "clue": {
     "text": "Simple sort of song",
     "enumeration": "5"
+   },
+   "solution": "PLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple",
+      "at": 0,
+      "meaning": "without decoration or complication"
+     },
+     {
+      "text": "sort of song",
+      "at": 7,
+      "meaning": "the word that goes before 'song' to name the unaccompanied chant of the medieval church"
+     }
+    ],
+    "explanation": {
+     "surface": "It is an uncomplicated kind of tune.",
+     "walkthrough": "The second half works by completion: the answer goes directly in front of 'song' to name Gregorian chant.",
+     "definitionFit": "Something undecorated is simple; and the same word joined to 'song' names a church chant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -120,6 +438,48 @@
    "clue": {
     "text": "Tear out first Roman reproach",
     "enumeration": "9"
+   },
+   "solution": "REPRIMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reproach",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out means on the outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tear",
+       "at": 0,
+       "gives": "REND",
+       "note": "to rend is to tear"
+      },
+      {
+       "words": "first Roman",
+       "at": 9,
+       "gives": "PRIMA",
+       "note": "prima is the Latin, so Roman, word for first, in its feminine form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rips up the earliest criticism from ancient Rome.",
+     "walkthrough": "'First' looks like a request for an initial letter; it is the whole word, put into the language of Rome.",
+     "definitionFit": "To tell someone off formally is to reproach them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Roman"
+    }
    }
   },
   {
@@ -133,6 +493,44 @@
    "clue": {
     "text": "Songs the Fuhrer heard?",
     "enumeration": "6"
+   },
+   "solution": "LIEDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LIEDER",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 17,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Fuhrer",
+       "at": 6,
+       "gives": "LEADER",
+       "note": "Fuhrer is the German for leader"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hitler listens to some music.",
+     "walkthrough": "'Heard' seems to have the Fuhrer listening, but he is the one being listened to.",
+     "definitionFit": "These are German art songs, such as those by Schubert, so the plural matches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -146,6 +544,31 @@
    "clue": {
     "text": "God with less on top",
     "enumeration": "6"
+   },
+   "solution": "BALDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0,
+      "meaning": "a Norse deity, the son of Odin, killed by a mistletoe dart"
+     },
+     {
+      "text": "with less on top",
+      "at": 4,
+      "meaning": "having lost more hair than someone else"
+     }
+    ],
+    "explanation": {
+     "surface": "A deity is wearing very little on the upper half of the body.",
+     "walkthrough": "'On top' suggests clothing or height, but it is the top of the head, and what is missing is hair.",
+     "definitionFit": "One is a son of Odin in Norse myth; the other is a comparative describing a scalp with fewer hairs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -159,6 +582,46 @@
    "clue": {
     "text": "Sketch at a silly pace",
     "enumeration": "9"
+   },
+   "solution": "ADUMBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sketch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "silly",
+       "at": 12,
+       "gives": "DUMB",
+       "note": "dumb is an informal word for silly or stupid"
+      },
+      {
+       "words": "pace",
+       "at": 18,
+       "gives": "RATE",
+       "note": "a rate is a speed or pace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is asked to draw ridiculously fast.",
+     "walkthrough": "'Sketch' is a verb here, used of ideas as much as of pencil drawings.",
+     "definitionFit": "To give only a faint outline of something is to sketch it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "silly"
+    }
    }
   },
   {
@@ -172,6 +635,48 @@
    "clue": {
     "text": "Fruit drink to swallow very quietly",
     "enumeration": "5"
+   },
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to swallow",
+       "at": 12,
+       "note": "to swallow is to take something inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 6,
+       "gives": "ALE",
+       "note": "ale is a beer, so a drink"
+      },
+      {
+       "words": "very quietly",
+       "at": 23,
+       "gives": "PP",
+       "note": "PP is the musical abbreviation for pianissimo, very quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should drink their fruit juice without slurping.",
+     "walkthrough": "'Fruit drink' wants to be read as juice, but the two words do separate jobs: one is the definition, the other an alcoholic drink.",
+     "definitionFit": "It is a common example of the category, grown in orchards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -185,6 +690,58 @@
    "clue": {
     "text": "Hamlet's first appearance in a Shakespearean role — as an operettist",
     "enumeration": "5"
+   },
+   "solution": "LEHAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an operettist",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Shakespearean role",
+       "at": 29,
+       "gives": "LEAR",
+       "note": "King Lear is a leading Shakespearean part"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first appearance",
+         "at": 9,
+         "note": "the first appearance is what shows up at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hamlet's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Prince of Denmark makes his stage debut, singing in light opera.",
+     "walkthrough": "Hamlet looks like the role, but the role is another tragic Shakespearean lead. Franz, the composer wanted, wrote The Merry Widow.",
+     "definitionFit": "Franz of that surname composed The Merry Widow and other light operas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
    }
   },
   {
@@ -198,6 +755,12 @@
    "clue": {
     "text": "Pin diaper to the guttering",
     "enumeration": "9"
+   },
+   "solution": "DRAINPIPE",
+   "annotationWithheld": {
+    "why": "Pin diaper to the guttering: 'Pin diaper' is an exact anagram of the answer and 'guttering' the definition, but no word in the clue signals the anagram",
+    "clue": "Pin diaper to the guttering",
+    "answer": "DRAINPIPE"
    }
   },
   {
@@ -211,6 +774,12 @@
    "clue": {
     "text": "Spleen de Paris?",
     "enumeration": "7"
+   },
+   "solution": "DESPAIR",
+   "annotationWithheld": {
+    "why": "Spleen de Paris?: 'de Paris' is an exact anagram of the answer and 'Spleen' the definition, but no word in the clue signals the anagram",
+    "clue": "Spleen de Paris?",
+    "answer": "DESPAIR"
    }
   },
   {
@@ -224,6 +793,49 @@
    "clue": {
     "text": "Good faith of queen in Sodom?",
     "enumeration": "9"
+   },
+   "solution": "SINCERITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sodom",
+       "at": 23,
+       "gives": "SINCITY",
+       "note": "Sodom is the biblical city destroyed for its wickedness, so a sin city"
+      },
+      {
+       "words": "queen",
+       "at": 14,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, Queen Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch keeps her religious belief even in the wickedest of places.",
+     "walkthrough": "'Faith' suggests religion, yet 'good faith' is a phrase for honest intention.",
+     "definitionFit": "Acting in good faith means acting honestly, without intent to deceive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "faith"
+    }
    }
   },
   {
@@ -237,6 +849,63 @@
    "clue": {
     "text": "Lapse back, taking one in for observation",
     "enumeration": "6"
+   },
+   "solution": "ESPIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "observation",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 12,
+       "note": "taking, with its partner word, says that something is received inside"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in completes the phrase about taking something inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 6,
+         "note": "back means the letters are read from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lapse",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has a relapse and somebody is admitted to be watched.",
+     "walkthrough": "'In for observation' sounds like a hospital stay, but 'in' belongs with 'taking'.",
+     "definitionFit": "It is a rare noun for the act of watching or noticing, related to 'espy'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -250,6 +919,59 @@
    "clue": {
     "text": "Turning grey in terror of praise",
     "enumeration": "9"
+   },
+   "solution": "PANEGYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "praise",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terror",
+       "at": 16,
+       "gives": "PANIC",
+       "note": "panic is sudden terror"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Turning",
+         "at": 0,
+         "note": "turning can mean changing, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grey",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's hair loses its colour because they dread being complimented.",
+     "walkthrough": "'Turning grey' suggests ageing hair, but 'turning' acts on the word 'grey' itself.",
+     "definitionFit": "It is a formal speech or text in someone's honour, so it is high praise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Turning"
+    }
    }
   },
   {
@@ -261,8 +983,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Chorus, in retrospect, finds no mis deed acceptable",
+    "text": "Chorus, in retrospect, finds no misdeed acceptable",
     "enumeration": "6"
+   },
+   "solution": "UNISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chorus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retrospect",
+       "at": 8,
+       "note": "in retrospect means looking back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 29,
+         "gives": "NO"
+        },
+        {
+         "words": "misdeed",
+         "at": 32,
+         "gives": "SIN",
+         "note": "a sin is a wrongful act"
+        },
+        {
+         "words": "acceptable",
+         "at": 40,
+         "gives": "U",
+         "note": "U is upper-class usage, so socially acceptable, in old British slang"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage chorus looks back and decides that wrongdoing is never all right.",
+     "walkthrough": "'Chorus' is not the group of singers but their way of sounding together.",
+     "definitionFit": "People speaking or singing in chorus are all doing so together, at the same time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chorus"
+    }
    }
   },
   {
@@ -276,6 +1050,53 @@
    "clue": {
     "text": "Retrograde school allowed little paper",
     "enumeration": "7"
+   },
+   "solution": "NOTELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little paper",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Retrograde",
+         "at": 0,
+         "note": "retrograde means moving backwards, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 11,
+         "gives": "ETON",
+         "note": "Eton is an English boarding school"
+        }
+       ]
+      },
+      {
+       "words": "allowed",
+       "at": 18,
+       "gives": "LET",
+       "note": "let means allowed or permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A backward-looking school was mean with its stationery.",
+     "walkthrough": "'Allowed little paper' reads as one phrase about rationing; cut it after the verb.",
+     "definitionFit": "It is a small folded sheet used for short informal letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowed"
+    }
    }
   },
   {
@@ -289,6 +1110,42 @@
    "clue": {
     "text": "Execute best friend for skulking",
     "enumeration": "7"
+   },
+   "solution": "HANGDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skulking",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Execute",
+       "at": 0,
+       "gives": "HANG",
+       "note": "to hang someone is to execute them"
+      },
+      {
+       "words": "best friend",
+       "at": 8,
+       "gives": "DOG",
+       "note": "a dog is proverbially man's best friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is to put their closest pal to death for lurking about.",
+     "walkthrough": "The best friend is the proverbial one of man, with four legs.",
+     "definitionFit": "Both describe a furtive, shamefaced manner, like a guilty creature slinking away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "friend"
+    }
    }
   },
   {
@@ -302,6 +1159,49 @@
    "clue": {
     "text": "\"What's to him\" (Hamlet) or he to the island?",
     "enumeration": "6"
+   },
+   "solution": "HECUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"What's to him\" (Hamlet)",
+      "at": 0,
+      "note": "a line of Hamlet's with the name left out: he wonders what a Trojan queen can mean to an actor weeping for her"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 31,
+       "note": "to brings one piece up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he",
+       "at": 28,
+       "gives": "HE"
+      },
+      {
+       "words": "the island",
+       "at": 34,
+       "gives": "CUBA",
+       "note": "Cuba is a Caribbean island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hamlet wonders how a man is connected with an island.",
+     "walkthrough": "Hamlet asks 'What's ___ to him, or he to ___', and the clue leaves out the name both times, putting 'the island' in the second gap.",
+     "definitionFit": "The quotation has a gap where the name of Priam's wife, queen of Troy, belongs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "island"
+    }
    }
   },
   {
@@ -315,6 +1215,36 @@
    "clue": {
     "text": "Lucky break in Gotterdammerung?",
     "enumeration": "7"
+   },
+   "solution": "GODSEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucky break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GODS END",
+     "parts": [
+      {
+       "words": "in Gotterdammerung",
+       "at": 12,
+       "note": "Wagner's opera, whose title means the twilight of the deities, closes with Valhalla in flames, so this is their finish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer gets a fortunate chance in a Wagner opera.",
+     "walkthrough": "The title of the last opera in Wagner's Ring cycle describes what happens in it, once the answer is cut after its fourth letter.",
+     "definitionFit": "An unexpected piece of good fortune is a lucky break, as if sent from heaven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -334,6 +1264,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PENTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held in",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enclosure",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a small enclosure for animals"
+      },
+      {
+       "words": "sheep",
+       "at": 10,
+       "gives": "TUP",
+       "note": "a tup is a ram, a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal is shut inside its fold.",
+     "walkthrough": "The clue reads as one plain farmyard sentence, but the definition is about bottled emotions as much as livestock.",
+     "definitionFit": "Feelings that are not released, or animals that are confined, are held in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -347,6 +1312,58 @@
    "clue": {
     "text": "Greene novel on nervous disorder is full of go",
     "enumeration": "9"
+   },
+   "solution": "ENERGETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of go",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 7,
+         "note": "novel means new, so the letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greene",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "nervous disorder",
+       "at": 16,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch, a nervous complaint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Graham Greene book about a nervous illness turns out to be lively.",
+     "walkthrough": "Graham Greene was an English novelist, so 'novel' passes as his book, when it is an adjective meaning new.",
+     "definitionFit": "'Go' here is a noun for vigour, so someone full of it is very lively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -360,6 +1377,60 @@
    "clue": {
     "text": "About to notice, for instance, returning birds",
     "enumeration": "5"
+   },
+   "solution": "GEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 31,
+       "note": "returning means going back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "About",
+         "at": 0,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for instance",
+         "at": 17,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin exempli gratia, for instance"
+        },
+        {
+         "words": "to notice",
+         "at": 6,
+         "gives": "SEE",
+         "note": "to see is to notice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is on the point of spotting migrants flying home.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'About' means around.",
+     "definitionFit": "They are large web-footed waterfowl, an example of birds, and both are plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
    }
   },
   {
@@ -373,6 +1444,31 @@
    "clue": {
     "text": "Lofty, but not upright",
     "enumeration": "5"
+   },
+   "solution": "GRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lofty",
+      "at": 0,
+      "meaning": "imposing, dignified or high in style"
+     },
+     {
+      "text": "not upright",
+      "at": 11,
+      "meaning": "a concert piano, with horizontal strings, as opposed to the upright kind"
+     }
+    ],
+    "explanation": {
+     "surface": "Something tall is leaning over.",
+     "walkthrough": "'Upright' suggests posture, but it is a type of piano, and the answer is the other type.",
+     "definitionFit": "Something imposing is lofty; and a piano that is not an upright is the larger, horizontal kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upright"
+    }
    }
   },
   {
@@ -386,6 +1482,41 @@
    "clue": {
     "text": "Animated Mohammed's victory",
     "enumeration": "5"
+   },
+   "solution": "ALIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mohammed's",
+       "at": 9,
+       "gives": "ALI",
+       "note": "the boxer Muhammad Ali, whose first name is also spelt this way"
+      },
+      {
+       "words": "victory",
+       "at": 20,
+       "gives": "VE",
+       "note": "VE is Victory in Europe, as in VE Day, the end of the war there in 1945"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prophet's or fighter's triumph is full of excitement.",
+     "walkthrough": "'Mohammed' suggests the Prophet, but the one wanted is the heavyweight boxer.",
+     "definitionFit": "Something animated has been given life, so it is living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mohammed's"
+    }
    }
   },
   {
@@ -397,8 +1528,58 @@
    },
    "length": 5,
    "clue": {
-    "text": "Gan's T-bone steak centre",
+    "text": "Dan's T-bone steak centre",
     "enumeration": "5"
+   },
+   "solution": "TRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "T",
+       "at": 6,
+       "gives": "T"
+      },
+      {
+       "words": "bone",
+       "at": 8,
+       "gives": "RIB",
+       "note": "a rib is a bone of the chest"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre",
+         "at": 19,
+         "note": "the centre is the midpoint, so only the letter in the middle is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steak",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Dan is eating the middle of his T-bone steak.",
+     "walkthrough": "Dan looks like a diner; he is a biblical name, one of the twelve sons of Jacob. The hyphen in 'T-bone' separates two pieces.",
+     "definitionFit": "Dan was one of the twelve divisions of ancient Israel, so this is a category he gave his name to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dan's"
+    }
    }
   },
   {
@@ -412,6 +1593,47 @@
    "clue": {
     "text": "French composer in line to be dissolute",
     "enumeration": "9"
+   },
+   "solution": "LIBERTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dissolute",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 19,
+       "gives": "LINE"
+      },
+      {
+       "words": "French composer",
+       "at": 0,
+       "gives": "IBERT",
+       "note": "Jacques Ibert was a French composer of the twentieth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer from France is next in the queue for a life of debauchery.",
+     "walkthrough": "'In line to be' reads as one phrase meaning due to become, but 'line' is simply spelt out.",
+     "definitionFit": "Both are adjectives for someone living without moral restraint, especially in sexual matters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -425,6 +1647,58 @@
    "clue": {
     "text": "Yes, folks! — in training there's recompense",
     "enumeration": "7"
+   },
+   "solution": "PAYMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recompense",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "training",
+       "at": 17,
+       "gives": "PT",
+       "note": "PT is physical training"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Yes",
+         "at": 0,
+         "gives": "AY",
+         "note": "ay is an old or dialect way of saying yes"
+        },
+        {
+         "words": "folks",
+         "at": 5,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful announcer promises everyone that hard training brings its reward.",
+     "definitionFit": "Money given in return for work or loss is a recompense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "training"
+    }
    }
   },
   {
@@ -438,6 +1712,48 @@
    "clue": {
     "text": "Pole gets religion, reading tract",
     "enumeration": "6"
+   },
+   "solution": "SCREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reading tract",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 5,
+       "note": "gets means acquires, so one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for south, and so for the South Pole"
+      },
+      {
+       "words": "religion",
+       "at": 10,
+       "gives": "CREED",
+       "note": "a creed is a system of religious belief"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from Poland is converted by a religious pamphlet.",
+     "walkthrough": "The capital makes 'Pole' look like a person from Warsaw, but it is one end of the Earth.",
+     "definitionFit": "It is a long piece of writing, often a tedious one, as a tract can be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
    }
   }
  ]
