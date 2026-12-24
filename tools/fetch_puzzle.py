@@ -1163,6 +1163,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = mend_printed_counts(puzzle)
     # A clue with the next clue's number and words spliced onto its end loses them.
     puzzle = mend_spliced_clues(puzzle)
+    # A clue that has its words now is no longer one the paper printed none for.
+    puzzle = mend_found_words(puzzle)
     # The page's competition small print read into a clue goes (tools/small_print.py).
     small_print.mend(puzzle)
     # A puzzle built fresh from a page names its `series` and `name`; the file
@@ -2823,6 +2825,18 @@ def mend_spliced_clues(puzzle):
     return {**puzzle, "entries": [
         {**e, "clue": {**e["clue"], "text": cut[i]}} if i in cut else e
         for i, e in enumerate(entries)]}
+
+
+def mend_found_words(puzzle):
+    """`puzzle` with no clue marked as printed without words that has words: a writer that types the
+    words in later need not know the marks (tools/smoke/clue_text.js refuses the two together)."""
+    if not puzzle.get("entries"):
+        return puzzle
+    marks = ("missing", "missingNote")
+    return {**puzzle, "entries": [
+        {**e, "clue": {k: v for k, v in e["clue"].items() if k not in marks}}
+        if isinstance(e.get("clue"), dict) and e["clue"].get("missing") and has_words(e["clue"].get("text") or "") else e
+        for e in puzzle["entries"]]}
 
 
 def _light_field(entry, field):

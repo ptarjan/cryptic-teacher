@@ -79,5 +79,13 @@ flags = []
 puzzle_integrity.check_new_spliced(None, mended, flags)
 check("a mended puzzle passes", flags, [])
 
+print("a clue whose words were found is no longer marked as printed without any")
+found = {"id": "telegraph-9468", "entries": [entry(24, "down", "The song for those left"), entry(25, "across", "")]}
+for e in found["entries"]:
+    e["clue"].update(missing=True, missingNote="cut off")
+found = fetch_puzzle.mend_found_words(found)
+check("the marks go with words", sorted(found["entries"][0]["clue"]), ["enumeration", "text"])
+check("and stay without", found["entries"][1]["clue"]["missing"], True)
+
 print("spliced_clues: all checks passed" if not fails else f"spliced_clues: {fails} FAILED")
 raise SystemExit(1 if fails else 0)
