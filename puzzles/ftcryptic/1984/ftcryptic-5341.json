@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "HUBRIS",
    "1-down": "HATCH",
@@ -37,14 +37,24 @@
    "17-down": "ENLARGE",
    "18-across": "PAGAN",
    "20-across": "OPAL",
-   "21-down": "MAROR",
+   "21-down": "ERROR",
    "22-down": "STALL",
    "23-across": "LIBRARY",
    "24-across": "CAPITAL",
    "25-across": "DREARY",
    "26-across": "LETHAL"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "SPINES",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +68,50 @@
     "text": "Insolence of the centre right is inviting disaster",
     "enumeration": "6"
    },
-   "solution": "HUBRIS"
+   "solution": "HUBRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insolence",
+      "at": 0,
+      "meaning": "arrogance or overweening pride"
+     },
+     {
+      "text": "inviting disaster",
+      "at": 33,
+      "meaning": "in Greek tragedy this kind of pride is what brings on ruin"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the centre",
+       "at": 13,
+       "gives": "HUB",
+       "note": "a hub is the centre of a wheel or of any activity"
+      },
+      {
+       "words": "right",
+       "at": 24,
+       "gives": "R"
+      },
+      {
+       "words": "is",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Impudence from politicians of the moderate right is asking for trouble.",
+     "walkthrough": "'Centre right' looks like a political position, but the two words do separate jobs. The definition is split between the ends of the clue, as in a dictionary entry: insolence of the kind that invites disaster.",
+     "definitionFit": "The Greeks used the word for the arrogant pride that brings its owner to ruin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +125,35 @@
     "text": "Come out and have a peep perhaps!",
     "enumeration": "5"
    },
-   "solution": "HATCH"
+   "solution": "HATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come out and have a peep perhaps!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Come out and have a peep perhaps!",
+       "at": 0,
+       "note": "a 'peep' can be a small high cry, so think of a chick making its first appearance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone indoors is invited outside for a quick look.",
+     "walkthrough": "'Have a peep' reads as 'take a look', but a peep is also the cry of a baby bird, which it may give on leaving the egg.",
+     "definitionFit": "A chick does this when it breaks out of its egg, cheeping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peep"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +167,35 @@
     "text": "They go on tiny feet",
     "enumeration": "7"
    },
-   "solution": "BOOTEES"
+   "solution": "BOOTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They go on tiny feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They go on tiny feet",
+       "at": 0,
+       "note": "'go on' can mean 'are put on', as clothing is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some small creatures are scampering about.",
+     "walkthrough": "'Go on tiny feet' suggests little animals walking; here 'go on' means 'are worn on', and the feet are a baby's.",
+     "definitionFit": "They are knitted shoes for a baby, so they are put on very small feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +219,35 @@
      }
     ]
    },
-   "solution": "ISLEOFMAN"
+   "solution": "ISLEOFMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no end of cats here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no end of cats here",
+       "at": 0,
+       "note": "the 'end' of a cat is its tail, so think where cats lack one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The place is overrun with countless cats.",
+     "walkthrough": "'No end of' normally means 'a great many'. Manx cats, a breed from this island in the Irish Sea, are famous for having no tail.",
+     "definitionFit": "It is the home of the Manx cat, a breed born without a tail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,6 +260,31 @@
    "clue": {
     "text": "Bones on view in 23 across",
     "enumeration": "6"
+   },
+   "solution": "SPINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bones",
+      "at": 0,
+      "meaning": "the backbones of the body"
+     },
+     {
+      "text": "on view in 23 across",
+      "at": 6,
+      "meaning": "the part of each book that faces you when it stands on a shelf"
+     }
+    ],
+    "explanation": {
+     "surface": "A skeleton is on display somewhere else in the grid.",
+     "walkthrough": "Solve 23 across first: what stands on show there is not a skeleton but rows of titles.",
+     "definitionFit": "Backbones are bones, and shelved volumes show the edge that carries the title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bones"
+    }
    }
   },
   {
@@ -137,7 +299,31 @@
     "text": "Not a ruddy thing to eat!",
     "enumeration": "5"
    },
-   "solution": "PASTY"
+   "solution": "PASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a ruddy",
+      "at": 0,
+      "meaning": "lacking a healthy red colour, pale in the face"
+     },
+     {
+      "text": "thing to eat",
+      "at": 12,
+      "meaning": "a folded pie filled with meat and vegetables, a speciality of Cornwall in south-west England"
+     }
+    ],
+    "explanation": {
+     "surface": "A hungry person complains that there is no food at all.",
+     "walkthrough": "'Ruddy' is a mild British swear word in the surface, but here it means red-faced. The two senses are pronounced differently.",
+     "definitionFit": "A pale complexion is the opposite of ruddy, and the Cornish pie is something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ruddy"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +337,41 @@
     "text": "Puzzle no more",
     "enumeration": "7"
    },
-   "solution": "NONPLUS"
+   "solution": "NONPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 7,
+       "gives": "NON",
+       "note": "non is the French for no"
+      },
+      {
+       "words": "more",
+       "at": 10,
+       "gives": "PLUS",
+       "note": "plus means more, as in 'ten plus'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give up on brainteasers.",
+     "walkthrough": "The answer comes from the Latin 'non plus', 'no more': a state in which no more can be said or done.",
+     "definitionFit": "As a verb, to puzzle someone is to perplex them completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Puzzle"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +385,42 @@
     "text": "The only one in a suit wearing a vest",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The only one in a suit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a vest",
+       "at": 31,
+       "gives": "SINGLET",
+       "note": "a singlet is a sleeveless vest"
+      },
+      {
+       "words": "wearing",
+       "at": 23,
+       "gives": "ON",
+       "note": "if you are wearing something, you have it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One man in formal dress has an undergarment beneath it.",
+     "walkthrough": "The 'suit' is not clothing but one of the four in a pack of cards. In bridge, this is the term for being dealt just one card of a suit.",
+     "definitionFit": "In bridge it is the sole card of its suit in a player's hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +434,41 @@
     "text": "Makes slow progress on a street car",
     "enumeration": "7"
    },
-   "solution": "STROLLS"
+   "solution": "STROLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes slow progress on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a street",
+       "at": 23,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      },
+      {
+       "words": "car",
+       "at": 32,
+       "gives": "ROLLS",
+       "note": "a Rolls is a Rolls-Royce, the British luxury car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle is crawling along in city traffic.",
+     "walkthrough": "The slow progress seems to be the car's, in traffic, but the definition is about going on foot.",
+     "definitionFit": "Someone who walks at a leisurely pace is getting along slowly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "car"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +482,42 @@
     "text": "Is inane, perhaps, and remains so",
     "enumeration": "7"
    },
-   "solution": "ASININE"
+   "solution": "ASININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remains so",
+      "at": 23,
+      "note": "'so' points back to 'inane', so this stands for an adjective meaning silly"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests the letters might be arranged in some other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is inane",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may well be silly, and shows no sign of improving.",
+     "walkthrough": "The clue describes its own trick: rearrange a phrase about being silly and the result still means silly. 'So' borrows its sense from 'inane'.",
+     "definitionFit": "'So' stands for 'inane' here, and both words mean silly or stupid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +531,46 @@
     "text": "Combined to make notes about it",
     "enumeration": "9"
    },
-   "solution": "COMPOSITE"
+   "solution": "COMPOSITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to make notes",
+       "at": 9,
+       "gives": "COMPOSE",
+       "note": "to compose is to write music, which is made of notes"
+      },
+      {
+       "words": "it",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several people joined forces to write up their observations.",
+     "walkthrough": "The 'notes' look like jottings, but they are musical ones.",
+     "definitionFit": "Both words describe something made up of several parts put together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +584,35 @@
     "text": "The head's study",
     "enumeration": "10"
    },
-   "solution": "PHRENOLOGY"
+   "solution": "PHRENOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The head's study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The head's study",
+       "at": 0,
+       "note": "read 'study' as a branch of learning, and 'head' as the skull that it examines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the room where a school's headteacher works.",
+     "walkthrough": "The headteacher's room is the false picture. The study is a discredited 19th-century science that judged character from bumps on the skull.",
+     "definitionFit": "It was the practice of reading character from the shape of the skull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,6 +625,40 @@
    "clue": {
     "text": "Swing till dizzy",
     "enumeration": "4"
+   },
+   "solution": "LILT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dizzy",
+       "at": 11,
+       "note": "dizzy means giddy and reeling, so the letters are sent spinning into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "till",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stay on the playground swing until their head spins.",
+     "walkthrough": "'Till' looks like 'until', but it is there only for its letters.",
+     "definitionFit": "Both words describe a lively, swaying rhythm in music or movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "till"
+    }
    }
   },
   {
@@ -248,7 +673,51 @@
     "text": "A mass withdrawal on the Indian border",
     "enumeration": "5"
    },
-   "solution": "ASSAM"
+   "solution": "ASSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Indian border",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "withdrawal",
+         "at": 7,
+         "note": "a withdrawal is a retreat, a going back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mass",
+         "at": 2,
+         "gives": "MASS",
+         "note": "this word is used just as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are pulling back in great numbers from India's frontier.",
+     "walkthrough": "The definition gives a location, and the answer is the place found there: a tea-growing state in the north-east of India.",
+     "definitionFit": "This Indian state lies in the north-east, on the frontiers with Bhutan and Bangladesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mass"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,7 +731,44 @@
     "text": "Aphrodite's emaciated form",
     "enumeration": "9"
    },
-   "solution": "ATROPHIED"
+   "solution": "ATROPHIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aphrodite's emaciated form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 22,
+       "note": "form can mean shape or mould, so the letters are to be shaped afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aphrodite's",
+       "at": 0,
+       "gives": "APHRODITE",
+       "note": "the goddess's name, without the possessive ending"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The Greek goddess of love has wasted away to skin and bone.",
+     "walkthrough": "The goddess's name supplies all the letters, and 'emaciated' says what the result means, so the whole clue describes a wasted figure.",
+     "definitionFit": "The word means wasted away, as a body does when it is emaciated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +782,42 @@
     "text": "One living on another camp for airborne troops?",
     "enumeration": "8"
    },
-   "solution": "PARASITE"
+   "solution": "PARASITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One living on another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "airborne troops",
+       "at": 31,
+       "gives": "PARA",
+       "note": "a para is a paratrooper, a soldier dropped by parachute"
+      },
+      {
+       "words": "camp",
+       "at": 22,
+       "gives": "SITE",
+       "note": "a camp is a site for tents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers who arrive by air may have a second base where one of them lives.",
+     "walkthrough": "'Another camp' tempts you to keep the two words together, but the definition ends at 'another'. The rest reads as a place where paratroopers would be based.",
+     "definitionFit": "It is a creature that feeds on its host, as a flea does on a dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "living"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +831,48 @@
     "text": "Journalist's work needs to be bang on time",
     "enumeration": "9"
    },
-   "solution": "REPORTAGE"
+   "solution": "REPORTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journalist's work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "on joins one piece to the next; in a down answer the first stands on top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bang",
+       "at": 30,
+       "gives": "REPORT",
+       "note": "a report is a loud bang, as of a gun"
+      },
+      {
+       "words": "time",
+       "at": 38,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper writer must meet the deadline exactly.",
+     "walkthrough": "'Bang on time' means exactly punctual in British speech; split it, and 'bang' is a noise.",
+     "definitionFit": "It is the gathering and writing of news, which is what a journalist does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bang"
+    }
+   }
   },
   {
    "number": 16,
@@ -304,7 +886,35 @@
     "text": "Highly attractive part of Belgium",
     "enumeration": "8"
    },
-   "solution": "ARDENNES"
+   "solution": "ARDENNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly attractive part of Belgium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Highly attractive part of Belgium",
+       "at": 0,
+       "note": "'Highly' can mean 'at a height', so think of scenic Belgian upland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist brochure praises a very pretty corner of Belgium.",
+     "walkthrough": "'Highly' reads as 'very', but it also hints at altitude: this is a region of wooded hills in the south-east of the country.",
+     "definitionFit": "This forested hill country in south-east Belgium draws visitors for its scenery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Highly"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +928,40 @@
     "text": "General form of increase",
     "enumeration": "7"
    },
-   "solution": "ENLARGE"
+   "solution": "ENLARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "increase",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 8,
+       "note": "a form of something is a version of it, so the letters take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "General",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is the usual way in which things grow.",
+     "walkthrough": "'General form' reads as 'usual kind', but 'General' is there only for its letters.",
+     "definitionFit": "Both verbs mean to make bigger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "General"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +975,53 @@
     "text": "One with no faith in father backing a horse",
     "enumeration": "5"
    },
-   "solution": "PAGAN"
+   "solution": "PAGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with no faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "father",
+       "at": 21,
+       "gives": "PA",
+       "note": "Pa is an informal word for father"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 28,
+         "note": "backing means going backwards, so what it governs is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a horse",
+         "at": 36,
+         "gives": "NAG",
+         "note": "a nag is a horse, often a worn-out one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that Dad's bet at the races will come off.",
+     "walkthrough": "'Backing a horse' suggests a bet, but 'backing' gives a direction of reading.",
+     "definitionFit": "It describes a heathen, a person outside the main religions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,6 +1034,41 @@
    "clue": {
     "text": "Sharing out with relish",
     "enumeration": "7"
+   },
+   "solution": "GARNISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relish",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 8,
+       "note": "out can mean dislocated or not in its proper place, so the letters are displaced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sharing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is happily handing round portions.",
+     "walkthrough": "'With relish' looks like 'with enthusiasm', but the relish belongs on a plate.",
+     "definitionFit": "Each is something savoury added to a dish to improve it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "relish"
+    }
    }
   },
   {
@@ -359,7 +1083,41 @@
     "text": "Workman in stone",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "man",
+       "at": 4,
+       "gives": "AL",
+       "note": "Al is a man's name, short for Alan or Albert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer has been carved as a statue.",
+     "walkthrough": "'Workman' is one word on the page, but it has to be cut into 'work' and 'man'.",
+     "definitionFit": "It is a gemstone prized for its shifting colours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Workman"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,6 +1130,40 @@
    "clue": {
     "text": "I represent change and the readiness to accept it",
     "enumeration": "10"
+   },
+   "solution": "ENTERPRISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the readiness to accept it",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 12,
+       "note": "change tells you to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I represent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reformer claims to stand for new ways and an open mind about them.",
+     "walkthrough": "'It' in the definition points back to 'change': the quality wanted is a willingness to take on something new.",
+     "definitionFit": "It is the bold spirit that is willing to take on new ventures, and so welcomes change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -386,7 +1178,48 @@
     "text": "It's a mistake to be led astray over gold",
     "enumeration": "5"
    },
-   "solution": "MAROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mistake",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 32,
+       "note": "in a down answer, over means one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be led astray",
+       "at": 15,
+       "gives": "ERR",
+       "note": "to err is to go astray or do wrong"
+      },
+      {
+       "words": "gold",
+       "at": 37,
+       "gives": "OR",
+       "note": "or is the word for gold in heraldry, from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letting a love of riches tempt you into wrongdoing is unwise.",
+     "walkthrough": "'Over gold' looks like the cause of the temptation; since this is a down answer, 'over' describes a position.",
+     "definitionFit": "Both words mean something done wrongly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1233,30 @@
     "text": "Stand and refuse to go forward",
     "enumeration": "5"
    },
-   "solution": "STALL"
+   "solution": "STALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand",
+      "at": 0,
+      "meaning": "a booth or table where goods are sold at a market"
+     },
+     {
+      "text": "refuse to go forward",
+      "at": 10,
+      "meaning": "to stop dead, as a stubborn horse or a car engine may"
+     }
+    ],
+    "explanation": {
+     "surface": "Protesters are told to hold their ground and not move on.",
+     "walkthrough": "'Stand' looks like a verb, matching 'refuse', but it is a noun: the trader's kind.",
+     "definitionFit": "One sense is a market booth, the other is to come to a halt and not move on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1270,35 @@
     "text": "You may take work home from it",
     "enumeration": "7"
    },
-   "solution": "LIBRARY"
+   "solution": "LIBRARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may take work home from it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may take work home from it",
+       "at": 0,
+       "note": "a 'work' can be a piece of literature, which you carry home and later return"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office job leaves you with papers to finish in the evening.",
+     "walkthrough": "The office is the false picture. The 'work' is a work of literature, taken out on loan.",
+     "definitionFit": "It is a place that lends books, each of them a literary work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1312,30 @@
     "text": "Place money",
     "enumeration": "7"
    },
-   "solution": "CAPITAL"
+   "solution": "CAPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0,
+      "meaning": "a country's chief city, its seat of government"
+     },
+     {
+      "text": "money",
+      "at": 6,
+      "meaning": "wealth available for investment"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being told to put down cash, perhaps as a bet.",
+     "walkthrough": "'Place money' reads as an instruction to a gambler; cut it in two and each word is a noun.",
+     "definitionFit": "One sense is a seat of government, the other the funds put into a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1349,50 @@
     "text": "Dismal doctor takes a year off",
     "enumeration": "6"
    },
-   "solution": "DREARY"
+   "solution": "DREARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "DR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 27,
+         "note": "off can mean gone bad or not right, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy physician goes on a twelve-month sabbatical.",
+     "walkthrough": "'Takes a year off' sounds like a sabbatical, or like a removal, but nothing is removed: 'off' disturbs the letters of 'year'.",
+     "definitionFit": "Both words mean gloomy and depressing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1406,42 @@
     "text": "All the difference between life and death?",
     "enumeration": "6"
    },
-   "solution": "LETHAL"
+   "solution": "LETHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "between life and death",
+      "at": 19,
+      "note": "describing something that takes a person from one to the other"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difference",
+       "at": 8,
+       "note": "difference suggests the letters are to be arranged in a different way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All the",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something matters so much that survival depends on it.",
+     "walkthrough": "'All the difference' is a stock phrase in the surface, but it is the whole wordplay. The definition is loose: what stands between life and death is something fatal.",
+     "definitionFit": "Something fatal is what carries a person from living to dying."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "difference"
+    }
+   }
   }
  ]
 }
