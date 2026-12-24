@@ -18,11 +18,10 @@ cd "$d/clone" || exit 1
 git config user.name t && git config user.email t@example.com
 mkdir tools
 cp "$REPO/tools/cloud_run.sh" tools/
-: >tools/annotate_check.py; : >tools/annotate_bag.py
+grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_backfill.sh
+: >tools/claude_session.sh; : >tools/build_annotate_prompt.py; : >tools/annotate_check.py; : >tools/annotate_bag.py
 # times-12's hints fail until a resume has mended them.
 printf 'import os, sys\nif sys.argv[1] == "times-12" and not os.path.exists("tools/ok"): sys.exit("  ERROR: 1A: no")\n' >tools/validate_annotations.py
-grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_backfill.sh
-: >tools/claude_session.sh; : >tools/build_annotate_prompt.py
 # The modules the script asks, the real ones.
 printf 'import sys\nsys.path.insert(0, "%s")\nimport cloud_burn\nsys.exit(cloud_burn.main(sys.argv[1:]))\n' "$REPO/tools" >tools/cloud_burn.py
 printf 'import re\nTRANSIENT = re.compile("weekly limit")\n' >tools/failed_inputs.py
