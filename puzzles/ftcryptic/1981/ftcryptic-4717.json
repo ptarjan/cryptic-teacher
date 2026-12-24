@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-down": "SMELT",
    "2-down": "ATTACHE",
@@ -41,8 +41,23 @@
    "21-down": "POLAR",
    "22-down": "UNCUS",
    "25-across": "DUKERY"
+  },
+  "looked": {
+   "10-down": {
+    "answer": "WINDOWBOX",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "STRAPPING",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,6 +70,46 @@
    "clue": {
     "text": "Drink, and bashful about it",
     "enumeration": "6"
+   },
+   "solution": "SHANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bashful",
+       "at": 11,
+       "gives": "SHY",
+       "note": "bashful means shy, timid in company"
+      },
+      {
+       "words": "and",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a drink and feels rather embarrassed at having done so.",
+     "walkthrough": "'And' looks like a mere joining word, but here it is itself the 'it' that gets surrounded.",
+     "definitionFit": "It is a mixture of beer with lemonade or ginger beer, popular in British pubs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -69,7 +124,30 @@
     "text": "Fish, it could be sensed",
     "enumeration": "5"
    },
-   "solution": "SMELT"
+   "solution": "SMELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a small silvery food species, related to the salmon"
+     },
+     {
+      "text": "it could be sensed",
+      "at": 6,
+      "meaning": "noticed by the nose, in the past tense"
+     }
+    ],
+    "explanation": {
+     "surface": "A fish gives away its presence to anyone alert enough.",
+     "walkthrough": "The sense in question is the one belonging to the nose.",
+     "definitionFit": "One is a small silvery swimmer; the other is the past tense of detecting an odour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sensed"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +161,41 @@
     "text": "A type of case to seize with energy",
     "enumeration": "7"
    },
-   "solution": "ATTACHE"
+   "solution": "ATTACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A type of case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to seize",
+       "at": 15,
+       "gives": "ATTACH",
+       "note": "in law, to attach property is to seize it by court order"
+      },
+      {
+       "words": "energy",
+       "at": 29,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of legal case ought to be taken up vigorously.",
+     "walkthrough": "The first piece uses a legal sense: a court can attach a debtor's goods or wages.",
+     "definitionFit": "This word goes before 'case' to name a slim, rigid bag for carrying documents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +209,40 @@
     "text": "Investor is to put down gold",
     "enumeration": "9"
    },
-   "solution": "DEPOSITOR"
+   "solution": "DEPOSITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Investor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to put down",
+       "at": 12,
+       "gives": "DEPOSIT",
+       "note": "to deposit something is to set it down"
+      },
+      {
+       "words": "gold",
+       "at": 24,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold, taken from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier is advised to lay out money on bullion.",
+     "definitionFit": "Someone who places money in a bank account is investing it there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +256,41 @@
     "text": "One way to bore a large number of people on the move",
     "enumeration": "6"
    },
-   "solution": "STREAM"
+   "solution": "STREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a large number of people on the move",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One way",
+       "at": 0,
+       "gives": "ST",
+       "note": "a way is a street, shortened to ST"
+      },
+      {
+       "words": "to bore",
+       "at": 8,
+       "gives": "REAM",
+       "note": "to ream is to widen or shape a hole with a tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a sure method of making a travelling crowd lose interest.",
+     "walkthrough": "'Bore' suggests tedium, but the sense wanted is an engineer's, making holes.",
+     "definitionFit": "People pouring steadily past in great numbers are likened to flowing water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,10 +301,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "First of-recordings added to the time of bird-song",
+    "text": "First of recordings added to the time of bird-song",
     "enumeration": "5"
    },
-   "solution": "TRILL"
+   "solution": "TRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird-song",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "added to",
+       "at": 20,
+       "note": "adding one thing to another can mean putting it in, so a piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the time of",
+       "at": 29,
+       "gives": "TILL",
+       "note": "till means up to the time of"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First of",
+         "at": 0,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "recordings",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest tapes are contributed to the season when birds sing.",
+     "definitionFit": "A warbling, quavering note is typical of the music birds make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +368,29 @@
     "text": "Gospel of good news",
     "enumeration": "7"
    },
-   "solution": "EVANGEL"
+   "solution": "EVANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gospel",
+      "at": 0,
+      "meaning": "one of the four accounts of the life of Christ"
+     },
+     {
+      "text": "good news",
+      "at": 10,
+      "meaning": "the literal meaning of the Greek word behind the answer"
+     }
+    ],
+    "explanation": {
+     "surface": "A biblical book brings its readers a cheerful message.",
+     "walkthrough": "The two halves are related: the word 'gospel' itself comes from the Old English for good tidings.",
+     "definitionFit": "An old word for the Christian message, it comes from Greek for glad tidings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +404,66 @@
     "text": "Bird, sang badly in mere. Right?",
     "enumeration": "9"
    },
-   "solution": "MERGANSER"
+   "solution": "MERGANSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mere",
+         "at": 20
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "badly",
+           "at": 11,
+           "note": "something done badly comes out wrong, so the letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sang",
+           "at": 6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Right",
+       "at": 26,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird performed poorly on a lake, or so someone asks us to confirm.",
+     "walkthrough": "'Right?' looks like a request for agreement, but it supplies a letter of its own.",
+     "definitionFit": "It is a large diving duck with a slender hooked beak, also called a goosander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +483,41 @@
      }
     ]
    },
-   "solution": "REDTAPE"
+   "solution": "REDTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "officialism",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist or left-wing revolutionary"
+      },
+      {
+       "words": "means of recording",
+       "at": 14,
+       "gives": "TAPE",
+       "note": "tape is a medium for recording sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel finds a new way to keep a record of bureaucracy.",
+     "walkthrough": "'Revolutionary' often tells you to turn letters round; here it is simply a left-winger.",
+     "definitionFit": "Excessive bureaucracy is named after the coloured ribbon once used to tie up government papers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +531,33 @@
     "text": "Envy in competition",
     "enumeration": "7"
    },
-   "solution": "RIVALRY"
+   "solution": "RIVALRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Envy in competition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Envy in competition",
+       "at": 0,
+       "note": "think of the jealous feeling between people or teams striving for the same prize"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at a contest is jealous of another entrant.",
+     "walkthrough": "This is barely cryptic: read straight through, it describes the relation between jealous competitors.",
+     "definitionFit": "Contestants who each want to outdo the other often feel jealousy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +568,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "A fat garden",
+    "text": "A flat garden",
     "enumeration": "6-3",
     "separators": [
      {
@@ -206,6 +576,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WINDOWBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flat garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A flat garden",
+       "at": 0,
+       "note": "flat is a British word for an apartment, so think what someone living in one might use to grow flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It describes a plot of land with no slopes.",
+     "walkthrough": "'Flat' looks like an adjective meaning level, but it is a noun: the British word for an apartment.",
+     "definitionFit": "An apartment has no ground of its own, so its plants grow in a container on the sill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -217,7 +616,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "What. the cash-register supervisor does-without moving",
+    "text": "What the cash-register supervisor does — without moving",
     "enumeration": "5-5",
     "separators": [
      {
@@ -226,7 +625,36 @@
      }
     ]
    },
-   "solution": "STOCKSTILL"
+   "solution": "STOCKSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without moving",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STOCKS TILL",
+     "parts": [
+      {
+       "words": "What the cash-register supervisor does",
+       "at": 0,
+       "note": "a cash register is a shop's till, and whoever looks after it keeps it supplied with change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop employee manages to do the whole job while keeping motionless.",
+     "walkthrough": "Move the word break one letter and the answer describes a shop worker's task.",
+     "definitionFit": "Someone frozen to the spot is not making the slightest movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +668,31 @@
     "text": "Clothing the driver changes",
     "enumeration": "4"
    },
-   "solution": "GEAR"
+   "solution": "GEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing",
+      "at": 0,
+      "meaning": "an informal word for clothes, as in riding or climbing kit"
+     },
+     {
+      "text": "the driver changes",
+      "at": 9,
+      "meaning": "what a motorist shifts to suit the speed of the car"
+     }
+    ],
+    "explanation": {
+     "surface": "A motorist puts on a different outfit.",
+     "walkthrough": "'Changes' suggests a new outfit, but the driver is moving a lever in the car.",
+     "definitionFit": "It is an informal word for clothes, and also what a motorist shifts when speeding up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +706,35 @@
     "text": "A box for breathers",
     "enumeration": "5"
    },
-   "solution": "CHEST"
+   "solution": "CHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A box for breathers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A box for breathers",
+       "at": 0,
+       "note": "the breathers are the lungs, so think of what encloses them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It describes a container meant for people taking a rest.",
+     "walkthrough": "'Breathers' suggests short rests, but here they are the organs that do the breathing. The answer is also an ordinary word for a large box.",
+     "definitionFit": "This part of the body houses the lungs, and the same word means a large box."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breathers"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,6 +747,41 @@
    "clue": {
     "text": "Joiner's material for making counter and table",
     "enumeration": "9"
+   },
+   "solution": "CHIPBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joiner's material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "counter",
+       "at": 29,
+       "gives": "CHIP",
+       "note": "a chip is a counter used for betting in a casino"
+      },
+      {
+       "words": "table",
+       "at": 41,
+       "gives": "BOARD",
+       "note": "board is an old word for a table, especially one laid for meals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter has the wood needed to build shop furniture.",
+     "walkthrough": "The counter is not furniture at all: it is a small disc used in gambling.",
+     "definitionFit": "This sheet of compressed wood fragments is used by carpenters for cheap furniture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counter"
+    }
    }
   },
   {
@@ -281,7 +796,40 @@
     "text": "Reveal record and fail to win",
     "enumeration": "8"
    },
-   "solution": "DISCLOSE"
+   "solution": "DISCLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 7,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "fail to win",
+       "at": 18,
+       "gives": "LOSE",
+       "note": "to lose is to fail to win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes public their past results and then gets beaten.",
+     "definitionFit": "To make a secret known is to bring it into the open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,6 +842,28 @@
    "clue": {
     "text": "Tall and robust and gives a thrashing",
     "enumeration": "9"
+   },
+   "solution": "STRAPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tall and robust",
+      "at": 0,
+      "meaning": "describes a big, sturdy person, as in a fine healthy lad"
+     },
+     {
+      "text": "a thrashing",
+      "at": 26,
+      "meaning": "a beating given with a leather belt"
+     }
+    ],
+    "explanation": {
+     "surface": "A big, powerful person beats somebody soundly.",
+     "definitionFit": "A sturdy, well-built youth is described this way, and a beating with a leather belt has the same name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -308,7 +878,41 @@
     "text": "Retire wearing a tie",
     "enumeration": "8"
    },
-   "solution": "WITHDRAW"
+   "solution": "WITHDRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wearing",
+       "at": 7,
+       "gives": "WITH",
+       "note": "someone wearing a hat is a person with a hat on"
+      },
+      {
+       "words": "a tie",
+       "at": 15,
+       "gives": "DRAW",
+       "note": "a tie is a draw, a game with no winner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes to bed, or leaves work, still in formal neckwear.",
+     "walkthrough": "The tie is not worn round the neck: it is a level result in a game.",
+     "definitionFit": "To pull back from a place or a contest is to leave it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +926,49 @@
     "text": "Word of surprise on course where bowlers may be seen",
     "enumeration": "7"
    },
-   "solution": "HATRACK"
+   "solution": "HATRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where bowlers may be seen",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down clue, one piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Word of surprise",
+       "at": 0,
+       "gives": "HA",
+       "note": "ha is an exclamation of surprise"
+      },
+      {
+       "words": "course",
+       "at": 20,
+       "gives": "TRACK",
+       "note": "a track is a course for racing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exclamation is heard at the ground where cricketers deliver the ball.",
+     "walkthrough": "The bowlers are not cricketers or players on a green: a bowler is a hard, round British hat.",
+     "definitionFit": "Bowlers are hats, and this is a stand with pegs for hanging them on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowlers"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,10 +979,33 @@
    },
    "length": 5,
    "clue": {
-    "text": "Jockey may' be seen on the scales",
+    "text": "Jockey may be seen on the scales",
     "enumeration": "5"
    },
-   "solution": "RIDER"
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jockey",
+      "at": 0,
+      "meaning": "a person on horseback in a race"
+     },
+     {
+      "text": "may be seen on the scales",
+      "at": 7,
+      "meaning": "a small sliding weight used on the beam of a laboratory balance"
+     }
+    ],
+    "explanation": {
+     "surface": "A racing horseman is weighed before or after the race.",
+     "walkthrough": "Jockeys are weighed at the races, but the second half points to a small movable weight on a chemist's balance.",
+     "definitionFit": "One sense is a person on a horse; the other is a tiny weight moved along a balance's beam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scales"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +1019,46 @@
     "text": "The Scottish sulk about man sleeping",
     "enumeration": "7"
    },
-   "solution": "DORMANT"
+   "solution": "DORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sleeping",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Scottish sulk",
+       "at": 0,
+       "gives": "DORT",
+       "note": "dort is a Scots word for a sulk"
+      },
+      {
+       "words": "man",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in Scotland are grumpy because a man will not wake up.",
+     "walkthrough": "The Scots word is rare outside dictionaries, but a well-known crossword one.",
+     "definitionFit": "It comes from the French verb for being asleep, and describes a volcano at rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +1072,51 @@
     "text": "Lean against a large cask",
     "enumeration": "4"
    },
-   "solution": "ABUT"
+   "solution": "ABUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "against",
+         "at": 5,
+         "note": "going against the usual direction means a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large cask",
+         "at": 15,
+         "gives": "TUB",
+         "note": "a tub is a broad, open wooden vessel, made like a barrel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone props themselves up on a big barrel.",
+     "walkthrough": "A butt is the large cask that comes to mind first, but it has one letter too many.",
+     "definitionFit": "To rest or border on something, touching it, is to be in contact along one side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "against"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1130,46 @@
     "text": "Successful, as the right Duke of Milan is to us",
     "enumeration": "10"
    },
-   "solution": "PROSPEROUS"
+   "solution": "PROSPEROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Successful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is to",
+       "at": 39,
+       "note": "one thing being to another puts it next to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the right Duke of Milan",
+       "at": 15,
+       "gives": "PROSPERO",
+       "note": "Prospero is the rightful Duke of Milan in Shakespeare's The Tempest, overthrown by his brother"
+      },
+      {
+       "words": "us",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We regard the true ruler of Milan as a man who has done well.",
+     "walkthrough": "In The Tempest the wrong duke is Antonio, who stole the title from his brother; hence 'right'.",
+     "definitionFit": "Someone thriving, especially in money matters, has done well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1183,35 @@
     "text": "Area that's attractive but cold",
     "enumeration": "5"
    },
-   "solution": "POLAR"
+   "solution": "POLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area that's attractive but cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Area that's attractive but cold",
+       "at": 0,
+       "note": "the attraction is magnetic, the kind that draws a compass needle towards the frozen ends of the Earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It describes a pretty district with a chilly climate.",
+     "walkthrough": "'Attractive' suggests good looks, but the pull is that of a magnet. The answer is the adjective for such a region.",
+     "definitionFit": "The word describes the icy regions at the ends of the Earth, where compass needles are drawn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attractive"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1225,39 @@
     "text": "Hook used in Shogun customs",
     "enumeration": "5"
    },
-   "solution": "UNCUS"
+   "solution": "UNCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 5,
+       "note": "used in says the letters are found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shogun customs",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hook plays a part in the traditions of a Japanese military ruler.",
+     "walkthrough": "The answer is a rare word, straight from Latin, used mainly in biology.",
+     "definitionFit": "In anatomy and zoology it is a hooklike part or process."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -419,6 +1270,41 @@
    "clue": {
     "text": "Standard capable of producing a similitude",
     "enumeration": "7"
+   },
+   "solution": "PARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a similitude",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Standard",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par is the standard or expected level, as in golf"
+      },
+      {
+       "words": "capable of producing",
+       "at": 9,
+       "gives": "ABLE",
+       "note": "able means capable of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quality level can yield a likeness of something.",
+     "walkthrough": "'Similitude' has an old sense beyond mere likeness: a story told as a comparison.",
+     "definitionFit": "Biblical stories that teach by comparison, such as the Good Samaritan, were once called similitudes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
    }
   },
   {
@@ -432,6 +1318,40 @@
    "clue": {
     "text": "Can fine change furnish one with money?",
     "enumeration": "7"
+   },
+   "solution": "FINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "furnish one with money",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can fine",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders if good-quality coins could make a person rich.",
+     "walkthrough": "'Change' looks like coins, given the money at the end, but it is an instruction to alter.",
+     "definitionFit": "To fund a person or project is to supply the cash for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -446,7 +1366,30 @@
     "text": "Nobleman's seat, plurally in Notts.",
     "enumeration": "6"
    },
-   "solution": "DUKERY"
+   "solution": "DUKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobleman's seat",
+      "at": 0,
+      "meaning": "the territory or estate of a peer of the highest rank"
+     },
+     {
+      "text": "plurally in Notts.",
+      "at": 17,
+      "meaning": "in the plural, the word names a district of the English county of Nottinghamshire that held several great estates"
+     }
+    ],
+    "explanation": {
+     "surface": "A lord has a country house, or several, in Nottinghamshire.",
+     "walkthrough": "Notts. is short for Nottinghamshire, an English county. The plural names an area in and around Sherwood Forest.",
+     "definitionFit": "A peer's estate has this name, and its plural is a part of Nottinghamshire with several such estates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,6 +1402,52 @@
    "clue": {
     "text": "Stones a crowd of supporters going to the south",
     "enumeration": "6"
+   },
+   "solution": "AGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 29,
+       "note": "one piece going to another travels up to it, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "crowd of supporters",
+       "at": 9,
+       "gives": "GATE",
+       "note": "a gate is the number of spectators at a football match"
+      },
+      {
+       "words": "the south",
+       "at": 38,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mob of travelling football fans is pelted with missiles.",
+     "walkthrough": "'Stones' looks like a verb for throwing things, but it is a plural noun.",
+     "definitionFit": "They are semi-precious gems, a banded form of quartz."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stones"
+    }
    }
   }
  ]
