@@ -70,12 +70,11 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import daily_fetch  # the walk and refresh loop the numbered fetchers share
 import enumeration  # a clue's printed counts; tools/enumeration.py
+import fetch_common  # the command line, save, walk and refresh the daily fetchers share
 from fetch_puzzle import (read_puzzle_view, http_bytes, flatten_clue, grade_model_fill,
-                          merge_annotations, print_grade, puzzle_files, puzzle_path,
-                          read_puzzle_file, reindex_changed, still_worth_refreshing,
-                          write_puzzle_file)
+                          print_grade, puzzle_files, puzzle_path, read_puzzle_file,
+                          reindex_changed, write_puzzle_file)
 from fetch_independent import span  # same 1-based "2-7"/"7" span format
                                      # for a different paper's crossword
 import provenance
@@ -307,15 +306,8 @@ def fetch_number(num):
     uuid = article_uuid(num)
     manifest = puzzle_manifest(uuid)
     data = puzzle_data(manifest)
-    puzzle = convert(num, manifest, data)
-    path = puzzle_path("everyman", num)
-    is_new = not path.exists()
-    if not is_new:
-        old = read_puzzle_file(path)
-        merge_annotations(puzzle, old)
-    write_puzzle_file(path, puzzle, generator="tools/fetch_observer.py")
-    print(("fetched " if is_new else "refreshed ") + puzzle["id"])
-    return puzzle
+    return fetch_common.save(convert(num, manifest, data), puzzle_path("everyman", num),
+                             generator="tools/fetch_observer.py")
 
 
 def find_latest_number():
@@ -341,8 +333,8 @@ def latest():
 def walk(numbers, what="backfill"):
     """Fetch each number in turn, skipping what's on disk and what 404s.
     Returns how many arrived."""
-    return daily_fetch.walk(numbers, lambda num: puzzle_path("everyman", num).exists(),
-                            lambda num: fetch_number(num), what, finish=reindex_changed)
+    return fetch_common.walk(numbers, lambda num: puzzle_path("everyman", num).exists(),
+                             lambda num: fetch_number(num), what, finish=reindex_changed)
 
 
 def backfill(count=30):
@@ -359,12 +351,12 @@ def extend(count=30):
     number below it 404s at both publishers, and a walk that discovers that one
     polite second at a time would burn a minute of the run to learn nothing.
     """
-    have = daily_fetch.numbers_in(puzzle_files(), "everyman")
+    have = fetch_common.numbers_in(puzzle_files(), "everyman")
     oldest = min(have) if have else find_latest_number() + 1
     if oldest <= EARLIEST:
         print(f"extend done: everyman starts at {EARLIEST}; nothing older exists")
         return 0
-    return walk(daily_fetch.older(oldest, count, EARLIEST), "extend")
+    return walk(fetch_common.older(oldest, count, EARLIEST), "extend")
 
 
 def refresh_unsolved():
@@ -377,23 +369,11 @@ def refresh_unsolved():
     own `solution` filled in. Reading the puzzle's own field asks the one page
     that would know, and a puzzle stays pending here only as long as THAT
     field itself stays hashed."""
-    pending = []
-    for path in puzzle_files("everyman"):
-        p = read_puzzle_view(path)
-        if p.get("series") != "everyman":
-            continue
-        # A puzzle we solved ourselves has a letter in every square, so the
-        # "any entry missing a solution" test walks straight past it — and it
-        # is the one puzzle whose answers are a guess, so it is the last one
-        # that should stop being checked.
-        #
-        # still_worth_refreshing is the other half: an Everyman old enough that
-        # its competition window is long closed is never getting a `solution`
-        # field either way, so it is dropped before it can join a queue that
-        # would otherwise ask for it every night forever (see fetch_puzzle.py,
-        # where the cutoff and the reasoning both live).
-        if still_worth_refreshing(p) and daily_fetch.needs_answers(p):
-            pending.append(p["number"])
+    # A puzzle we solved ourselves has a letter in every square, so an "any
+    # entry missing a solution" test walks straight past it — and it is the one
+    # puzzle whose answers are a guess (needs_answers asks both).
+    pending = fetch_common.pending_numbers("everyman", puzzle_files, read_puzzle_view,
+                                           fetch_common.needs_answers)
 
     def one(num):
         uuid = article_uuid(num)
@@ -420,42 +400,32 @@ def refresh_unsolved():
         print(f"solutions now published for {num}")
         return True
 
-    filled, _ = daily_fetch.refresh(pending, one)
+    filled, _ = fetch_common.refresh(pending, one)
     # Only a write moves the index, and a puzzle still in its window writes
     # nothing: a whole-corpus reindex for it was most of this pass's time.
     if filled:
         reindex_changed()
 
 
-def main(argv):
-    if not argv or argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
-    if argv[0] == "--refresh-unsolved":
-        refresh_unsolved()
-        return 0
-    if argv[0] == "--backfill":
-        backfill(int(argv[1]) if len(argv) > 1 else 30)
-        return 0
-    if argv[0] == "--extend":
-        extend(int(argv[1]) if len(argv) > 1 else 30)
-        return 0
-    if argv[0] == "--latest":
-        puzzle = latest()
-        if not puzzle:
-            return 3
-        # No reindex here: recording one puzzle must not cost a whole-corpus pass
-        # (it ran a daily unit past its limit). The filers do not reindex; the index
-        # is untracked and rebuilt when the next unit's tree starts (ct_generated).
-        print(puzzle["id"])
-        return 0
-    if argv[0] == "--number":
-        if len(argv) < 2 or not argv[1].isdigit():
-            raise SystemExit("--number needs a puzzle number, e.g. --number 4097")
-        if fetch_number(int(argv[1])):
-            reindex_changed()
-        return 0
+def number_command(rest):
+    if not rest or not rest[0].isdigit():
+        raise SystemExit("--number needs a puzzle number, e.g. --number 4097")
+    if fetch_number(int(rest[0])):
+        reindex_changed()
+
+
+def unknown(argv):
     raise SystemExit(f"Don't understand argument: {argv[0]}")
+
+
+def main(argv):
+    return fetch_common.command_line(
+        argv, __doc__, latest=lambda: fetch_common.report_latest(latest()), commands={
+            "--refresh-unsolved": lambda rest: refresh_unsolved(),
+            "--backfill": lambda rest: backfill(fetch_common.count(rest, 30)),
+            "--extend": lambda rest: extend(fetch_common.count(rest, 30)),
+            "--number": number_command,
+        }, otherwise=unknown)
 
 
 if __name__ == "__main__":

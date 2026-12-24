@@ -55,7 +55,7 @@ _MISS = []
 #: How much of the ledger's end is hashed to know it is the same file, appended to.
 TAIL = 4096
 #: Module names the planner does not reach that fa imports at its top: fetchers and filers of other sources.
-SKIP = re.compile(r"^(fetch_|file_(?!archive_org_puzzles$)|daily_fetch$|http_fetch$|trove_|desktop_|ocr_)")
+SKIP = re.compile(r"^(fetch_|file_(?!archive_org_puzzles$)|http_fetch$|trove_|desktop_|ocr_)")
 
 TOOLS = Path(__file__).resolve().parent
 _ID = []

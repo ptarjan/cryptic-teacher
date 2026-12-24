@@ -1,24 +1,22 @@
-"""The loop every numbered daily fetcher runs, written once.
+"""What the daily site fetchers share, written once.
 
-fetch_puzzle.py (the Guardian's series), fetch_observer.py (Everyman) and
-fetch_privateeye.py (Cyclops) all file a paper whose puzzles carry a running
-number, and all three do the same four things with it: walk a run of numbers,
-fetching each one not already held; find the run OLDER than what is held, for
---extend; read the numbers held off the file names; and, each night, re-ask
-the source for the answers of puzzles that are still waiting for them. Each
-fetcher keeps only what differs: how one puzzle is fetched, where it is held,
-what its source's floor is, and what "answers arrived" means for one puzzle.
+The command line, the --latest exit code, filing one puzzle over what is held,
+the walk along a run of numbers or dates, and the nightly re-ask for answers.
+Each fetcher keeps only what differs: how one puzzle is fetched and read
+(convert), where it is held, what its source's floor is, and what "answers
+arrived" means for one puzzle. Pacing and retries per host are
+tools/http_fetch.py's.
 
 The fetchers hand their own functions in, rather than this module importing
 them, so the names a test patches on a fetcher (fetch_number, puzzle_files,
-reindex) are still the ones this loop calls.
+reindex) are still the ones called here. fetch_puzzle.py imports this module,
+so its helpers are imported where they are used.
 
-What is NOT here, and why. --latest: every paper has its own idea of "newest"
-(the Guardian fills gaps across five series, the Globe asks a date picker,
-Metro has one URL) and the shared part is only the exit-3 contract. The Globe
-and Metro walks: one walks dates it never holds on disk, the other walks
-Wayback captures, so neither has a "number already held" to skip. The Times
-feed's walk is a search along a chain of ids, not a run of numbers. Each
+What is NOT here, and why. Finding the newest: every paper has its own idea of
+it (the Guardian fills gaps across five series, the Globe asks a date picker,
+Metro has one URL). Metro's Wayback walk counts captures, not keys. The
+Telegraph's --holes walk stops on a wall-clock budget and exits by why its
+puzzles failed. The Times feed's walk is a search along a chain of ids. Each
 convert() reads a different source format.
 """
 
@@ -26,6 +24,62 @@ import time
 import urllib.error
 
 import provenance
+
+# ---------- the command line ----------
+
+
+def command_line(argv, doc, latest, commands, otherwise):
+    """argv[0] picks what runs; nothing, -h or --help prints `doc`.
+
+    `latest()` returns --latest's exit code. Each of `commands` (name ->
+    function of the arguments after it) and `otherwise` (the whole argv: a date,
+    or nothing this fetcher knows) exits 0 unless it raises."""
+    if not argv or argv[0] in ("-h", "--help"):
+        print(doc)
+        return 0
+    if argv[0] == "--latest":
+        return latest()
+    if argv[0] in commands:
+        commands[argv[0]](argv[1:])
+    else:
+        otherwise(argv)
+    return 0
+
+
+def count(rest, default):
+    """The N of `--backfill [N]` and its like."""
+    return int(rest[0]) if rest else default
+
+
+def report_latest(puzzle):
+    """The --latest contract the workflow and daily_update.sh read: exit 3 for
+    nothing new, else the new puzzle's id on its own line.
+
+    No reindex: recording one puzzle must not cost a whole-corpus pass (it ran a
+    daily unit past its limit). The filers do not reindex; the index is
+    untracked and rebuilt when the next unit's tree starts (ct_generated)."""
+    if not puzzle:
+        return 3
+    print(puzzle["id"])
+    return 0
+
+
+# ---------- one puzzle ----------
+
+
+def save(puzzle, path, generator):
+    """File a fetched puzzle at `path`, carrying our annotations across from the
+    file already there, and say which it was. Returns the puzzle."""
+    from fetch_puzzle import merge_annotations, read_puzzle_file, write_puzzle_file
+    is_new = not path.exists()
+    if not is_new:
+        merge_annotations(puzzle, read_puzzle_file(path))
+    write_puzzle_file(path, puzzle, generator=generator)
+    print(("fetched " if is_new else "refreshed ") + puzzle["id"])
+    return puzzle
+
+
+# ---------- walking a run of numbers ----------
 
 
 def numbers_in(files, series):
@@ -80,14 +134,30 @@ def walk(numbers, held, fetch, what="backfill", finish=None, stop_statuses=()):
     return fetched
 
 
+# ---------- answers that arrive later ----------
+
+
 def needs_answers(puzzle):
     """Is this puzzle still waiting for its paper's answers? Yes if an entry has
     none, and yes if the answers are only our own fill (any solution detail
     means a model or a blog filled them, not the paper's own feed). A model
     fill puts a letter in every square, so the first test alone would walk
     straight past the one puzzle whose answers are a guess."""
-    from fetch_puzzle import puzzle_is_solved  # it imports this module: not at the top
+    from fetch_puzzle import puzzle_is_solved
     return not puzzle_is_solved(puzzle) or bool(provenance.solution_detail(puzzle))
+
+
+def pending_numbers(series, files, view, unanswered):
+    """The numbers of held `series` puzzles worth re-asking: `unanswered(puzzle)`,
+    and young enough that an answer may still come (still_worth_refreshing,
+    where the cutoff and the reasoning live)."""
+    from fetch_puzzle import still_worth_refreshing
+    out = []
+    for path in files(series):
+        p = view(path)
+        if p.get("series") == series and unanswered(p) and still_worth_refreshing(p):
+            out.append(p["number"])
+    return out
 
 
 def refresh(pending, one, label=lambda item: item):

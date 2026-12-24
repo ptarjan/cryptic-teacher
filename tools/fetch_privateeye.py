@@ -85,7 +85,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import daily_fetch  # the walk and refresh loop the numbered fetchers share
+import fetch_common  # the walk and refresh loop the daily fetchers share
 import provenance
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import puzzle_paths
@@ -1067,7 +1067,7 @@ def refresh_unsolved():
         print(f"{num}: solutions still withheld" + (" — keeping our own fill" if was_model else ""))
         return False
 
-    daily_fetch.refresh(pending, one)
+    fetch_common.refresh(pending, one)
 
 
 DATE_LINE = re.compile(r'^ "date": (?:null|"\d{4}-\d{2}-\d{2}"),$', re.MULTILINE)
@@ -1163,7 +1163,7 @@ def date_by_cadence(out_dir, dry_run=False):
 
 def on_disk_numbers(out_dir):
     files = puzzle_files(SERIES) if is_corpus(out_dir) else out_dir.glob(f"{SERIES}-*.json")
-    return daily_fetch.numbers_in(files, SERIES)
+    return fetch_common.numbers_in(files, SERIES)
 
 
 def latest_on_page(page):
@@ -1189,15 +1189,15 @@ def find_latest():
 
 
 def walk(numbers, out_dir, dry_run=False):
-    return daily_fetch.walk(numbers,
-                            lambda num: not dry_run and out_path(out_dir, num).exists(),
-                            lambda num: fetch_number(num, out_dir, dry_run=dry_run), what="")
+    return fetch_common.walk(numbers,
+                             lambda num: not dry_run and out_path(out_dir, num).exists(),
+                             lambda num: fetch_number(num, out_dir, dry_run=dry_run), what="")
 
 
 def extend(count, out_dir, dry_run=False):
     have = on_disk_numbers(out_dir)
     oldest = min(have) if have else find_latest()[0] + 1
-    return walk(daily_fetch.older(oldest, count), out_dir, dry_run)
+    return walk(fetch_common.older(oldest, count), out_dir, dry_run)
 
 
 def main(argv):

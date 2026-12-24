@@ -69,7 +69,7 @@ import series as series_meta  # what each series IS; see tools/series.py
 import provenance  # where each puzzle came from; see tools/provenance.py
 import setters  # which setters have a page; see tools/setters.py
 import corroborate  # every other source we hold; see tools/corroborate.py
-import daily_fetch  # the walk and refresh loop the numbered fetchers share
+import fetch_common  # the walk and refresh loop the daily fetchers share
 import clue_types  # the closed list of clue types; see tools/clue_types.py
 import puzzle_schema  # the file's shape and presence rule; see tools/puzzle_schema.py
 import puzzle_paths  # where each file lives; see tools/puzzle_paths.py
@@ -5159,16 +5159,16 @@ def walk(numbers, series, what="backfill"):
     Guardian numbers are sequential within a series but not gapless, so a
     missing one is normal and must not stop the walk. A status http_bytes has
     already backed off four times on (RETRY_STATUSES) stops it instead: see
-    daily_fetch.walk. Returns how many arrived.
+    fetch_common.walk. Returns how many arrived.
     """
-    return daily_fetch.walk(numbers, lambda num: puzzle_path(series, num).exists(),
-                            lambda num: fetch_number(num, series), what,
-                            finish=reindex, stop_statuses=RETRY_STATUSES)
+    return fetch_common.walk(numbers, lambda num: puzzle_path(series, num).exists(),
+                             lambda num: fetch_number(num, series), what,
+                             finish=reindex, stop_statuses=RETRY_STATUSES)
 
 
 def on_disk_numbers(series):
     """Every number of `series` we hold, read off the file names."""
-    return daily_fetch.numbers_in(puzzle_files(), series)
+    return fetch_common.numbers_in(puzzle_files(), series)
 
 
 def backfill(count, series="cryptic"):
@@ -5217,7 +5217,7 @@ def extend(count, series="cryptic"):
     if oldest <= floor:
         print(f"extend done: {series} starts at {floor}; nothing older exists here")
         return 0
-    return walk(daily_fetch.older(oldest, count, floor), series, "extend")
+    return walk(fetch_common.older(oldest, count, floor), series, "extend")
 
 
 # How long a nightly refresh keeps asking after a puzzle's real answers before
@@ -5299,7 +5299,7 @@ def refresh_unsolved():
         # all three.
         if series_meta.of(p) not in FETCHABLE:
             continue
-        if still_worth_refreshing(p) and daily_fetch.needs_answers(p):
+        if still_worth_refreshing(p) and fetch_common.needs_answers(p):
             pending.append((p["number"], series_meta.of(p)))
     # A reindex is a whole-corpus pass (difficulty over every puzzle plus every
     # index row), the bulk of this pass on a loaded host: it ran once inside
@@ -5317,7 +5317,7 @@ def refresh_unsolved():
             moved.append(num)
         # A carried-over model fill fills every entry too, so "has letters
         # everywhere" is not the test — "the paper said so" is.
-        if not daily_fetch.needs_answers(puzzle):
+        if not fetch_common.needs_answers(puzzle):
             print(f"solutions now published for {num}")
             return True
         if provenance.solution_detail(puzzle):
@@ -5326,7 +5326,7 @@ def refresh_unsolved():
             print(f"{num}: solutions still withheld")
         return False
 
-    _, failed = daily_fetch.refresh(pending, one, label=lambda item: item[0])
+    _, failed = fetch_common.refresh(pending, one, label=lambda item: item[0])
     # A failure part-way may still have written: rebuild to be safe.
     if moved or failed:
         reindex()
@@ -5339,7 +5339,7 @@ LATEST_GAP_FILL = 8
 
 def newest_held(series):
     """The highest number of `series` on disk, or None."""
-    return max(daily_fetch.numbers_in(puzzle_paths.puzzle_files(series), series), default=None)
+    return max(fetch_common.numbers_in(puzzle_paths.puzzle_files(series), series), default=None)
 
 
 def find_latest_number(series="cryptic"):
