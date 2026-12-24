@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -906,10 +907,32 @@
     "enumeration": "7"
    },
    "solution": "LOCATED",
-   "annotationWithheld": {
-    "why": "'Found cold tea': LOCATED (Found) is an anagram of COLD TEA, but the clue has no anagram indicator unless 'Found' does two jobs.",
-    "clue": "Found cold tea",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "cold tea",
+       "at": 6,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody came across a forgotten cup that had been left to stand.",
+     "walkthrough": "'Found' might be taken as a sign that something is concealed in the clue, but it is simply the definition.",
+     "definitionFit": "To have tracked down the position of a thing is to have discovered it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
    }
   },
   {

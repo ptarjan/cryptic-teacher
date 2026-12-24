@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -413,10 +414,34 @@
     "enumeration": "7"
    },
    "solution": "REVERSI",
-   "annotationWithheld": {
-    "why": "What's your game, Sir Vere ? : REVERSI is an anagram of SIR VERE and 'game' is the definition, but no clue word signals the anagram.",
-    "clue": "What's your game, Sir Vere ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's your game",
+      "at": 0,
+      "note": "a question that asks you to name something people play"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sir Vere",
+       "at": 18,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspicious demands to know what a knight is up to.",
+     "walkthrough": "'What's your game?' is a British way of asking what someone is up to; here it is to be taken literally.",
+     "definitionFit": "It is a board pastime for two, played with discs that are turned over when captured."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
