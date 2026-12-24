@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "SQUEERS",
    "2-down": "UNITED",
@@ -44,8 +44,38 @@
    "25-down": "ENT",
    "26-across": "ONSET",
    "27-across": "SHEARER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SIGHTSEER",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "REARADMIRALS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "LIEDOWN",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "PUFFS",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "TANKERS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +89,48 @@
     "text": "The master seems unwell in a ship",
     "enumeration": "7"
    },
-   "solution": "SQUEERS"
+   "solution": "SQUEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within the walls of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ship",
+       "at": 27,
+       "gives": "SS",
+       "note": "SS, short for steamship, stands for a vessel"
+      },
+      {
+       "words": "unwell",
+       "at": 17,
+       "gives": "QUEER",
+       "note": "queer is an old-fashioned word for feeling ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea captain is looking green on board his own vessel.",
+     "walkthrough": "'The master' suggests a ship's captain, but this one is the brutal schoolmaster of Dotheboys Hall in Dickens's Nicholas Nickleby.",
+     "definitionFit": "Dickens's Wackford Squeers runs a Yorkshire boarding school, so he is a master in the teaching sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,6 +143,31 @@
    "clue": {
     "text": "Crystal gazer, perhaps, or just someone on holiday",
     "enumeration": "9"
+   },
+   "solution": "SIGHTSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crystal gazer, perhaps",
+      "at": 0,
+      "meaning": "a fortune-teller is one who has visions in a glass ball"
+     },
+     {
+      "text": "just someone on holiday",
+      "at": 27,
+      "meaning": "a tourist going round the famous places"
+     }
+    ],
+    "explanation": {
+     "surface": "A fortune-teller might turn out to be merely a tourist.",
+     "walkthrough": "The first half takes the answer as two words, a prophet who beholds visions; the second is its everyday sense.",
+     "definitionFit": "A clairvoyant claims to behold visions, while a tourist goes to look at the famous places."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gazer"
+    }
    }
   },
   {
@@ -86,7 +182,34 @@
     "text": "Sheffield is in play",
     "enumeration": "6"
    },
-   "solution": "UNITED"
+   "solution": "UNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheffield is in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sheffield is in play",
+       "at": 0,
+       "note": "play is football, where the city's name is followed by this word in the title of one of its clubs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The city of Sheffield features in a drama.",
+     "walkthrough": "'In play' suggests the theatre, but it is football. Sheffield, a steel city in northern England, has two big clubs, the other being Wednesday.",
+     "definitionFit": "On the football field, one of the two Sheffield clubs joins this word to the city's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +223,49 @@
     "text": "Is this team ever not 'up to it.?",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this team",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ever",
+       "at": 13
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up to it",
+         "at": 23,
+         "note": "in a down answer, up means that the letters climb the column and so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan asks whether his side is always equal to the challenge.",
+     "walkthrough": "'Not up to it' looks like one phrase meaning 'inadequate', but 'up' is an instruction about direction.",
+     "definitionFit": "It is a football club from Liverpool, in north-west England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +283,35 @@
    "group": [
     "4-down",
     "25-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the straits that a wight has in prospect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the straits that a wight has in prospect",
+       "at": 0,
+       "note": "the wight is the Isle of Wight, which looks across a narrow channel to the English mainland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor fellow faces one of the hardships in store for him.",
+     "walkthrough": "'Wight' is an old word for a person and 'straits' suggests difficulties, but the Isle of Wight lies off England's south coast.",
+     "definitionFit": "This strait separates the Isle of Wight from Hampshire, so islanders have it in view."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "straits"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +325,34 @@
     "text": "Unhappy fellow if one of 1 across's",
     "enumeration": "7"
    },
-   "solution": "SCHOLAR"
+   "solution": "SCHOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unhappy fellow if one of 1 across's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unhappy fellow if one of 1 across's",
+       "at": 0,
+       "note": "1 across is a cruel schoolmaster in Dickens, so anyone belonging to him is a wretched, half-starved pupil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some poor man is miserable because of whoever is named at 1 across.",
+     "walkthrough": "The reference is to Dotheboys Hall, the grim Yorkshire school in Nicholas Nickleby. 'Fellow' also hints at a college, where the word names a senior member.",
+     "definitionFit": "Pupils at Dickens's Dotheboys Hall were starved and beaten, so any boy taught there was unhappy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +366,46 @@
     "text": "Some thousand in it. What? The river",
     "enumeration": "5"
    },
-   "solution": "SOMME"
+   "solution": "SOMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What? The river",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 14,
+       "note": "in it says that something else goes inside the piece just given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some",
+       "at": 0
+      },
+      {
+       "words": "thousand",
+       "at": 5,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "About a thousand people have fallen into the water.",
+     "walkthrough": "The river is in northern France, and gave its name to the great battle of 1916.",
+     "definitionFit": "It is a river in Picardy, known for the 1916 battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 6,
@@ -180,7 +439,34 @@
      }
     ]
    },
-   "solution": "LOSTTIME"
+   "solution": "LOSTTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was sought by Proust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was sought by Proust",
+       "at": 0,
+       "note": "the title of Proust's great novel sequence says what its narrator goes in search of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French novelist was hunting for something.",
+     "walkthrough": "The reference is to À la recherche du temps perdu, whose French title literally names what is being searched for.",
+     "definitionFit": "Proust's novel À la recherche du temps perdu is a search for the vanished past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sought"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +480,35 @@
     "text": "The opposite, one might say, of music while you work",
     "enumeration": "5"
    },
-   "solution": "RESTS"
+   "solution": "RESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite, one might say, of music while you work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opposite, one might say, of music while you work",
+       "at": 0,
+       "note": "the opposite of music is silence and the opposite of work is repose, and one word serves for both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a dreary silence on the factory floor.",
+     "walkthrough": "Music While You Work was a BBC radio programme for factory workers. In a score, the marked silences are the opposite of music.",
+     "definitionFit": "In a score these are silences, and they are also breaks from work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +522,34 @@
     "text": "Like 6, a girl and a book",
     "enumeration": "5"
    },
-   "solution": "GUIDE"
+   "solution": "GUIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like 6, a girl and a book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like 6, a girl and a book",
+       "at": 0,
+       "note": "one word names both a uniformed girl in a youth movement and a handbook for tourists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl sits with her book, much as someone else does.",
+     "walkthrough": "The answer at 6 is a woman and also the novel by Charles Kingsley named after her, so it too is both a girl and a book.",
+     "definitionFit": "A girl in Baden-Powell's sister movement to the Scouts, or a handbook for travellers, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +569,35 @@
      }
     ]
    },
-   "solution": "LAMPPOSTS"
+   "solution": "LAMPPOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some still carry a mantle as before the current fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some still carry a mantle as before the current fashion",
+       "at": 0,
+       "note": "the mantle is the glowing mesh of a gas light, and the current is electricity, which replaced gas in the streets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few old-fashioned people go on wearing cloaks that are out of style.",
+     "walkthrough": "'Mantle' looks like a cloak and 'current fashion' like today's style; think of gas lighting and the electric current that superseded it.",
+     "definitionFit": "Some street lights still burned gas, with a mantle, after most had gone over to electricity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 11,
@@ -248,7 +617,35 @@
      }
     ]
    },
-   "solution": "TWENTYONE"
+   "solution": "TWENTYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neither Mr. Attlee nor Mr. Churchill can hope for this majority again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Neither Mr. Attlee nor Mr. Churchill can hope for this majority again",
+       "at": 0,
+       "note": "majority here is the legal coming of age, which nobody reaches a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Neither party leader can expect to win so many seats at another election.",
+     "walkthrough": "Attlee and Churchill were the rival British party leaders in 1950, so 'majority' looks parliamentary. In Britain people then came of age three years later than now.",
+     "definitionFit": "A person attained their majority, or legal adulthood, at this age, and both politicians were long past it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "majority"
+    }
+   }
   },
   {
    "number": 12,
@@ -262,7 +659,35 @@
     "text": "Not picked for choice as a rule",
     "enumeration": "5"
    },
-   "solution": "OAKUM"
+   "solution": "OAKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not picked for choice as a rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not picked for choice as a rule",
+       "at": 0,
+       "note": "picked means pulled apart by hand, a tedious task once forced on convicts and paupers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is usually passed over when people make a selection.",
+     "walkthrough": "'Picked' looks like 'selected'. The stuff is loose fibre from old rope, used for caulking ships, and prisoners were made to pick it.",
+     "definitionFit": "Prisoners and workhouse inmates had to pick this fibre out of old ropes, hardly by choice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "picked"
+    }
+   }
   },
   {
    "number": 13,
@@ -276,7 +701,41 @@
     "text": "Bird, American, namely .",
     "enumeration": "5"
    },
-   "solution": "TITUS"
+   "solution": "TITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "namely",
+      "at": 16,
+      "note": "namely is used here to say that the answer is a name"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "words": "American",
+       "at": 6,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is identified as an American species, about to be specified.",
+     "walkthrough": "'Namely' looks like a mere 'that is to say'; the setter uses it to point to a person's name, as borne by a Roman emperor.",
+     "definitionFit": "It is a man's forename, that of a Roman emperor and of Shakespeare's Andronicus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "namely"
+    }
+   }
   },
   {
    "number": 14,
@@ -296,7 +755,35 @@
      }
     ]
    },
-   "solution": "SNAKECHARMER"
+   "solution": "SNAKECHARMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose presence might have made a fascinating tale of Paradise Lost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whose presence might have made a fascinating tale of Paradise Lost",
+       "at": 0,
+       "note": "fascinating means casting a spell over, and the villain in Eden was a serpent that could have been spellbound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some storyteller could have turned Milton's epic poem into a gripping read.",
+     "walkthrough": "'Fascinating' looks like 'gripping', but it is taken in its old sense of holding by a spell, as was said of serpents.",
+     "definitionFit": "A performer who entrances serpents could have dealt with the tempter in the Garden of Eden."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fascinating"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +797,41 @@
     "text": "Castle that once might have met force with force",
     "enumeration": "5"
    },
-   "solution": "CORFE"
+   "solution": "CORFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castle that once might have met force with force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with force",
+       "at": 38,
+       "note": "with force means violently, so the letters are knocked into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 32
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An old stronghold could have fought back against its attackers.",
+     "walkthrough": "The whole clue describes the castle, a ruin in Dorset, southern England, that was besieged in the English Civil War.",
+     "definitionFit": "This Dorset castle withstood a siege in the Civil War before being wrecked by Parliament's men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "met"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,6 +844,32 @@
    "clue": {
     "text": "Let's agree (anag.)",
     "enumeration": "9"
+   },
+   "solution": "RELEGATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let's agree",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition at all; the answer is a verb meaning 'sends down to a lower division'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -337,7 +884,43 @@
     "text": "Address where a Broadland farmer keeps his corn,-on the bottom of a ship?",
     "enumeration": "8"
    },
-   "solution": "BARNACLE"
+   "solution": "BARNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the bottom of a ship?",
+      "at": 49,
+      "note": "the phrase says where the creature is found, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "where a Broadland farmer keeps his corn",
+       "at": 8,
+       "gives": "BARN",
+       "note": "a farm building used for storing grain"
+      },
+      {
+       "words": "Address",
+       "at": 0,
+       "gives": "ACLE",
+       "note": "Acle is a small town in the Norfolk Broads, so it could be the address of a Broadland farmer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer oddly stores his corn deep in a ship's hold.",
+     "walkthrough": "The Broads are lakes and waterways in Norfolk, eastern England. The corn store followed by the town reads like the farmer's postal address, building first.",
+     "definitionFit": "This shellfish clings to hulls below the waterline, so it is found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Address"
+    }
+   }
   },
   {
    "number": 18,
@@ -356,6 +939,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REARADMIRALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not promoted for their backwardness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not promoted for their backwardness",
+       "at": 0,
+       "note": "these are high naval officers whose title begins with a word for the back, though that is not why they rose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some slow learners are kept down because they are dull.",
+     "walkthrough": "'Backwardness' suggests being slow or shy; here it plays on the first word of a naval rank.",
+     "definitionFit": "These senior naval officers have a title suggesting the back, but they earned promotion by merit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backwardness"
+    }
    }
   },
   {
@@ -376,7 +988,34 @@
      }
     ]
    },
-   "solution": "ALLOVER"
+   "solution": "ALLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly-past finished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fly-past finished",
+       "at": 0,
+       "note": "when an air display has ended, every aircraft has passed above the crowd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The air display has come to an end.",
+     "walkthrough": "One phrase gives both the everyday 'at an end' and the state of the aircraft once they have gone by overhead.",
+     "definitionFit": "Something at an end is described this way, and so are aircraft that have every one passed above."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,6 +1034,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I could like a tired child, And weep away the life of care. (Shelley)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I could like a tired child, And weep away the life of care. (Shelley)",
+       "at": 2,
+       "note": "a line of verse with two words missing after 'could', which are to be supplied"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary poet longs to rest and cry like a child.",
+     "walkthrough": "The gap comes after 'could'. The line is from Shelley's Stanzas Written in Dejection, near Naples.",
+     "definitionFit": "The missing words tell what a weary child does: stretch out to rest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -409,7 +1075,12 @@
     "text": "Tangle",
     "enumeration": "6"
    },
-   "solution": "TOUSLE"
+   "solution": "TOUSLE",
+   "annotationWithheld": {
+    "why": "The clue as held is the single word 'Tangle', a bare definition with no wordplay; it may have been cut short, and there is no page image to check.",
+    "clue": "Tangle",
+    "answer": "TOUSLE"
+   }
   },
   {
    "number": 22,
@@ -422,6 +1093,41 @@
    "clue": {
     "text": "For sabotage to a plane",
     "enumeration": "5"
+   },
+   "solution": "PENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For sabotage to a plane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sabotage to",
+       "at": 4,
+       "note": "sabotage is deliberate wrecking, so the letters it is done to are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plane",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has deliberately damaged an aircraft.",
+     "walkthrough": "The whole clue also serves as the definition: servitude or a law of this kind is what wrecking an aircraft would bring.",
+     "definitionFit": "Laws and sentences that punish a crime such as wrecking an aircraft are described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sabotage"
+    }
    }
   },
   {
@@ -435,6 +1141,35 @@
    "clue": {
     "text": "Do pastrycooks use powder for these'?",
     "enumeration": "5"
+   },
+   "solution": "PUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do pastrycooks use powder for these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do pastrycooks use powder for these",
+       "at": 0,
+       "note": "one word names both light, flaky pastries and the soft pads that go with face powder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether bakers put baking powder in their cakes.",
+     "walkthrough": "'Powder' suggests baking powder, but it is the cosmetic sort, dabbed on with a soft pad.",
+     "definitionFit": "They are light pastries, and also the soft pads used for applying face powder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "powder"
+    }
    }
   },
   {
@@ -455,7 +1190,35 @@
      }
     ]
    },
-   "solution": "THEMESONG"
+   "solution": "THEMESONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one the egoist sings, in the way he might read it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one the egoist sings, in the way he might read it",
+       "at": 0,
+       "note": "an egoist would split the first word in two and find himself in the middle of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited man performs a number in his own peculiar style.",
+     "walkthrough": "The normal phrase is the tune that identifies a show or performer. The egoist breaks its first word after three letters, so the tune is all about himself.",
+     "definitionFit": "It is the signature tune of a show, and an egoist would see it as music about himself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "read"
+    }
+   }
   },
   {
    "number": 23,
@@ -469,7 +1232,35 @@
     "text": "What's-his-name? Almost",
     "enumeration": "5"
    },
-   "solution": "TYLER"
+   "solution": "TYLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's-his-name? Almost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's-his-name? Almost",
+       "at": 0,
+       "note": "'What' is almost the forename of a famous rebel, whose surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of remembering a forgotten name.",
+     "walkthrough": "Drop the 'h' from 'What' and you have the forename of the leader of the Peasants' Revolt of 1381 in England.",
+     "definitionFit": "Wat, leader of the Peasants' Revolt, had this surname, and 'What' is nearly his forename."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "What's-his-name"
+    }
+   }
   },
   {
    "number": 24,
@@ -489,7 +1280,35 @@
      }
     ]
    },
-   "solution": "FACEVALUE"
+   "solution": "FACEVALUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gentleman in the nursery rhyme would not take the milkmaid at hers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The gentleman in the nursery rhyme would not take the milkmaid at hers",
+       "at": 0,
+       "note": "in the rhyme the milkmaid says her looks are her fortune, and the gentleman then declines to marry her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman in a children's rhyme refuses to go with a milkmaid to her home.",
+     "walkthrough": "The rhyme is 'Where are you going to, my pretty maid?'. When she says 'My face is my fortune, sir', he replies that he can't marry her.",
+     "definitionFit": "To take someone at this is to accept them as they appear, and her looks were all her wealth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 25,
@@ -516,7 +1335,42 @@
     "text": "Violent tones-on the air ?",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the air",
+      "at": 14,
+      "note": "split in two, the answer describes something being broadcast on a receiver"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Violent",
+       "at": 0,
+       "note": "violent means rough and forceful, so the letters are thrown about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tones",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harsh voices are being broadcast on the radio.",
+     "walkthrough": "The definition needs the answer cut after its second letter: a set is a wireless receiver. As one word the answer is an attack, which suits 'Violent'.",
+     "definitionFit": "A programme being broadcast is heard on a wireless receiver, once the answer is split into two words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Violent"
+    }
+   }
   },
   {
    "number": 27,
@@ -530,7 +1384,35 @@
     "text": "One who can acquire filmy wool?",
     "enumeration": "7"
    },
-   "solution": "SHEARER"
+   "solution": "SHEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who can acquire filmy wool?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who can acquire filmy wool?",
+       "at": 0,
+       "note": "someone who gets wool from sheep shares a surname with stars of the cinema"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is able to get hold of very fine, gauzy wool.",
+     "walkthrough": "'Filmy' looks like 'gauzy', but it points to the cinema: Norma, the Hollywood star, and Moira, of The Red Shoes, had this surname.",
+     "definitionFit": "A worker who clips fleeces acquires wool, and the name was also famous on the cinema screen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "filmy"
+    }
+   }
   },
   {
    "number": 28,
@@ -543,6 +1425,34 @@
    "clue": {
     "text": "They are not built to carry armoured vehicles in amphibious operations",
     "enumeration": "7"
+   },
+   "solution": "TANKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not built to carry armoured vehicles in amphibious operations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not built to carry armoured vehicles in amphibious operations",
+       "at": 0,
+       "note": "the name of these ships suggests that they transport fighting vehicles, but their cargo is oil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain craft are unsuitable for landing military vehicles on a beach.",
+     "walkthrough": "The clue says what these ships are not for, though their name sounds as if it were just that.",
+     "definitionFit": "These ships carry oil in bulk, not the armoured vehicles that their name brings to mind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]
