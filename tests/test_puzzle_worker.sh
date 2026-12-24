@@ -652,7 +652,7 @@ batchflow() (   # mode: finish | cutoff
   worker_commit_batch() { echo "commit $1 ${WORKER_BATCH_IDS[*]}"; WORKER_BATCH_IDS=(); }
   MODE="$1"
   [ "$MODE" = turnlimit ] && WORKER_TURN_LIMIT=1
-  worker_solve_alone() {   # alone: the bag answered neither pw-b nor pw-d
+  worker_mark_alone() {   # alone: the bag answered neither pw-b nor pw-d
     [ "$MODE" != turnlimit ] || echo "asked $*" >&2
     [ "$MODE" = alone ] || return 0
     for m in "$@"; do case "$m" in pw-b|pw-d) echo "$m" ;; esac; done | paste -sd' ' -

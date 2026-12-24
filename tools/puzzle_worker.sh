@@ -1533,7 +1533,7 @@ worker_finish_bag() {   # leader what sidfile log
   local alone=""
   if [ "$what" = Annotate ] && [ -z "${WORKER_TURN_LIMIT:-}" ]; then
     # shellcheck disable=SC2046 # a list of ids
-    alone=$(worker_solve_alone $(for id in $(worker_bag_ids "$sidfile"); do worker_withdrawn "$id" "$log" >/dev/null || echo "$id"; done))
+    alone=$(worker_mark_alone $(for id in $(worker_bag_ids "$sidfile"); do worker_withdrawn "$id" "$log" >/dev/null || echo "$id"; done))
   fi
   worker_check_bag "$what" "$sidfile" "$log"
   for m in $(worker_bag_ids "$sidfile"); do
@@ -1545,7 +1545,7 @@ worker_finish_bag() {   # leader what sidfile log
     [ "$rc" -eq 1 ] && [ -n "$WORKER_RETURNED" ] && WORKER_BAG_REQUEUE="${WORKER_BAG_REQUEUE:+$WORKER_BAG_REQUEUE }$m"
     # Its file was put back, and the mark with it: made again, or the next bag would take it. The mark also
     # changes the inputs a failure is on record for, so the record does not keep it from its solve.
-    if [ "$rc" -eq 1 ] && [ -z "$WORKER_RETURNED" ] && [ "$what" = Annotate ] && [ -n "$(worker_solve_alone "$m")" ]; then
+    if [ "$rc" -eq 1 ] && [ -z "$WORKER_RETURNED" ] && [ "$what" = Annotate ] && [ -n "$(worker_mark_alone "$m")" ]; then
       alone="$alone $m"
       WORKER_BATCH_IDS+=("$m")
       WORKER_BATCH_POST[$m]="||"
@@ -1589,7 +1589,7 @@ worker_finish_bag() {   # leader what sidfile log
   return 0
 }
 # Mark each of the puzzles $@ that has a light a bag was to answer and did not, and name those (--alone).
-worker_solve_alone() {
+worker_mark_alone() {
   [ $# -eq 0 ] || python3 tools/reopen_answers.py --alone "$@" 2>/dev/null || true
 }
 # The two checks a sound bag passes whole, asked of all its puzzles in one process each: every python start
