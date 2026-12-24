@@ -128,18 +128,24 @@ worker_commit_batch Annotate >/dev/null 2>"$tree/said"
 check "one carry for the whole commit" "a c" "$(cat carry.calls)"
 check "its partner is said to be a's, and committed" "1 p/a.json p/b.json p/c.json" \
   "$(grep -c '\[a\] carried its answers to b' "$tree/said") $PATHS"
-check "each puzzle settled its own way, once" "c p parked its reason|clean a" "$(sort -r settled | tr '\n' '|' | sed 's/|$//')"
+check "each puzzle settled its own way, once" "c p parked its reason|clean a" "$(LC_ALL=C sort settled | tr '\n' '|' | sed 's/|$//')"
 rm -f settled
 WORKER_BATCH_IDS=(a b)
 worker_commit_batch Annotate >/dev/null 2>&1
 check "a partner in the same commit is not listed twice" "p/a.json p/b.json" "$PATHS"
 check "two clean puzzles are settled in one call" "clean a b" "$(cat settled)"
+# as after commit four: those commits were stubs, and b's committed answers stay the "new" a refusal goes back to
+git checkout -q HEAD -- p/b.json
 git add -A
 git commit -qm seven
 
 restore_puzzle() { git checkout -q HEAD -- "p/$1.json"; }
-worker_commit() { return 1; }
-WORKER_BATCH_IDS=(a)
-worker_commit_batch Annotate >/dev/null 2>&1
-check "a refused commit puts the reprint back" "new" "$(cat p/b.json)"
+worker_commit() { SEEN=$(cat p/b.json); return 1; }
+for batch in "a" "a c"; do
+  read -ra WORKER_BATCH_IDS <<<"$batch"
+  SEEN=""
+  worker_commit_batch Annotate >/dev/null 2>&1
+  check "the commit of $batch that is refused had carried the answers" "carried" "$SEEN"
+  check "a refused commit puts the reprint back" "new" "$(cat p/b.json)"
+done
 exit $((fails > 0))
