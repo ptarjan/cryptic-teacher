@@ -2427,8 +2427,9 @@ def name_checks(report):
 def misread(path):
     """([(entry id, printed clue)] as HEAD has the puzzle (the source's
     reading), [what met a misread]) for the puzzle at `path`: "printedClue"
-    for a source_clue_wrong row HEAD lacks, and each misread check that
-    fails: check_clue_unchanged (the run rewrote the clue to fit its parse) and
+    for a source_clue_wrong row HEAD lacks, scan_queue.DOUBTED_ANSWER for an
+    answer a solve set aside as misread (solutions.setAside), and each misread
+    check that fails: check_clue_unchanged (the run rewrote the clue to fit its parse) and
     check_anagram_letters (the clue's fodder cannot give the answer's letters),
     and "lostClue" for an entry the run left null (a clue it could not parse,
     which on a scan is most often a garbled reading)."""
@@ -2447,6 +2448,9 @@ def misread(path):
     held = json.loads(head.stdout) if head.returncode == 0 else {}
     if any(k.split("/", 1)[0] == pid and held.get(k) != v for k, v in rows.items()):
         why.append("printedClue")
+    if provenance.set_aside(puzzle):
+        import scan_queue
+        why.append(scan_queue.DOUBTED_ANSWER)
     errors = []
     validate_annotations.check_clue_unchanged(puzzle, path, errors)
     if errors:

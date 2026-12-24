@@ -44,14 +44,9 @@ def answer_typo_problems(puzzle, eid, corrected, served, fixes, misread=False):
     changed = [i for i, (a, b) in enumerate(zip(served, corrected, strict=True)) if a != b]
     if not changed:
         return [f"{corrected} is what the grid already holds"]
-    grid = {}
-    for e in puzzle["entries"]:
-        word = fixes.get(entry_id(e)) or letters(e.get("solution"))
-        if entry_id(e) != eid and len(word) == e.get("length"):
-            for cell, ch in zip(corroborate.cells(e), word, strict=True):
-                grid.setdefault(cell, []).append((entry_id(e), ch))
+    grid = crossing_letters(puzzle, eid, fixes)
     mine = corroborate.cells(entry)
-    refuted = sum(bool(grid.get(mine[i])) and all(ch != served[i] for _, ch in grid[mine[i]]) for i in changed)
+    refuted = refutations(grid, mine, served, changed)
     if len(changed) > TYPO_LETTERS and not (misread and misread_fits(served, corrected, refuted)):
         return [(f"{corrected} changes {len(changed)} letters of the printed {served}; a "
                  f"misprint is at most {TYPO_LETTERS}, so re-read the wordplay"
@@ -59,6 +54,36 @@ def answer_typo_problems(puzzle, eid, corrected, served, fixes, misread=False):
                     "letters, or at one with most letters kept" if misread else ""))]
     return [f"its letter {i + 1} becomes {corrected[i]}, but crossing {other} has {ch} there"
             for i in changed for other, ch in grid.get(mine[i], ()) if ch != corrected[i]]
+
+
+def crossing_letters(puzzle, eid, fixes, without=()):
+    """{cell: [(entry id, letter)]} of every light but `eid` and those in `without`, a light's letters its
+    correction in `fixes`, else its answer in `puzzle`."""
+    grid = {}
+    for e in puzzle["entries"]:
+        word = fixes.get(entry_id(e)) or letters(e.get("solution"))
+        if entry_id(e) != eid and entry_id(e) not in without and len(word) == e.get("length"):
+            for cell, ch in zip(corroborate.cells(e), word, strict=True):
+                grid.setdefault(cell, []).append((entry_id(e), ch))
+    return grid
+
+
+def refutations(grid, mine, served, changed):
+    """How many of the letters at `changed` of `served`, in the cells `mine`, every crossing light in `grid` contradicts."""
+    return sum(bool(grid.get(mine[i])) and all(ch != served[i] for _, ch in grid[mine[i]]) for i in changed)
+
+
+def too_long_alone(puzzle, eid, value, served, fixes, without=()):
+    """Whether judge() refuses the claim `value` on a scan's `served` only for the number of letters it changes,
+    while a crossing light (not one of `without`) contradicts `served`: the held word cannot stand, and the
+    claimed one is not proven (apply_solution.answer_typos leaves such a light blank)."""
+    entry = {entry_id(e): e for e in puzzle["entries"]}[eid]
+    corrected = fixes[eid]
+    if not served or not len(served) == len(corrected) == entry.get("length") or len(value[1].strip()) < EVIDENCE_FLOOR:
+        return False
+    changed = [i for i, (a, b) in enumerate(zip(served, corrected, strict=True)) if a != b]
+    refuted = refutations(crossing_letters(puzzle, eid, fixes, without), corroborate.cells(entry), served, changed)
+    return len(changed) > TYPO_LETTERS and refuted > 0 and not misread_fits(served, corrected, refuted)
 
 
 def judge(puzzle, eid, value, served, fixes, misread=False):

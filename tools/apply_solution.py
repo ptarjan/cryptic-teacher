@@ -315,7 +315,7 @@ def blog_served(filled, eid, fixed, sources=None):
     return got.pop() if len(got) == 1 else None
 
 
-def answer_typos(puzzle, raw, fill, sources=None):
+def answer_typos(puzzle, raw, fill, sources=None, aside=None):
     """({entry id: (printed, corrected, evidence)}, problems) for the `answerTypo`
     fields of the fill `raw` (entry id -> {"answer", "definition", "answerTypo":
     [corrected, evidence]}), `fill` being its answers: a held answer read wrong
@@ -324,7 +324,13 @@ def answer_typos(puzzle, raw, fill, sources=None):
     misread; the answer must equal the correction; the crossings are judged
     against the fill's letters where the light is blank. A light the paper
     printed nothing of (an unsolved grid) is a cached write-up's typo to
-    correct (blog_served), judged the same. Writes nothing."""
+    correct (blog_served), judged the same. Writes nothing.
+
+    `aside`, a dict {entry id: the scan's misread} of the lights already set aside (set_aside_lights),
+    is added to: each claim on a scan's own answer that is refused only for its length while a crossing
+    contradicts that answer (answer_typo.too_long_alone), at most MAX_SET_ASIDE lights. That is then no
+    problem: the light is filed blank, neither word in it, until its hint proves one (file_proven) or
+    the scan is read again (annotate_check.misread)."""
     claims = {eid: v["answerTypo"] for eid, v in raw.items()
               if isinstance(v, dict) and "answerTypo" in v}
     if not claims:
@@ -350,8 +356,13 @@ def answer_typos(puzzle, raw, fill, sources=None):
         {**e, "solution": (e.get("solution") if entry_id(e) in printed else None)
          or normalise(fill.get(entry_id(e), "")) or e.get("solution")}
         for e in puzzle["entries"]]}
-    accepted = {}
+    # An answer a person read or stood behind, or a write-up gave, is not the scan's reading: never set aside.
+    typed = {*provenance.hand_lights(puzzle), *provenance.restored_lights(puzzle),
+             *(by_id if "blog" in provenance.solution_detail(puzzle) else ())}
+    accepted, doubted = {}, {}
     for eid, fixed in fixes.items():
+        if eid in (aside or ()):
+            continue
         if normalise(fill.get(eid, "")) != fixed:
             problems.append(f"{eid}: the answer {normalise(fill.get(eid, '')) or 'nothing'} is not its "
                             f"answerTypo's {fixed}: the fill gives the corrected letters")
@@ -363,11 +374,31 @@ def answer_typos(puzzle, raw, fill, sources=None):
             served = blog_served(filled, eid, fixed, sources)
             if not served:
                 continue
-        found = answer_typo.judge(filled, eid, claims[eid], served, fixes, misread=bool(printed.get(eid)))
-        problems += [f"{eid}: answerTypo {p}" for p in found]
+        # A correction on file already (a hand's, or an earlier run's) is not judged again: a fill may repeat it.
+        filed = key in rows and rows[key][1] == fixed
+        found = [] if filed else answer_typo.judge(filled, eid, claims[eid], served, fixes, misread=bool(printed.get(eid)))
         if not found:
-            accepted[eid] = (served, fixed, claims[eid][1])
+            accepted[eid] = (served, fixed, rows[key][2] if filed else claims[eid][1])
+        elif (aside is not None and printed.get(eid) and key not in rows and eid not in typed
+                and answer_typo.too_long_alone(filled, eid, claims[eid], served, fixes)):
+            doubted[eid] = (served, found)
+        else:
+            problems += [f"{eid}: answerTypo {p}" for p in found]
+    few = len(doubted) <= MAX_SET_ASIDE and len(doubted) * 4 <= len(by_id)
+    for eid, (served, found) in doubted.items():
+        # What contradicts a set-aside answer is an answer this fill files, not another set aside.
+        if few and answer_typo.too_long_alone(filled, eid, claims[eid], served, fixes, without=set(doubted) - {eid}):
+            aside[eid] = served
+        else:
+            problems += [f"{eid}: answerTypo {p}" for p in found]
     return accepted, problems
+
+
+def set_aside_lights(puzzle):
+    """{entry id: misread} of the lights an earlier fill set aside (answer_typos) that are still blank: no later
+    fill puts a word there."""
+    blank = {entry_id(e) for e in puzzle["entries"] if not e.get("solution")}
+    return {eid: word for eid, word in provenance.set_aside(puzzle).items() if eid in blank}
 
 
 #: A held set of fewer answers is never judged another puzzle's (check_rewrite's own floor).
@@ -638,12 +669,14 @@ def hint_proves(puzzle, eid, answer, definition=None):
     return not any(e.startswith(tag) for e in errors)
 
 
-#: What solutions.check says of the lights partial_plan left blank.
-BLANK_NOTE = re.compile(r", \d+-(?:across|down)(?:, \d+-(?:across|down))* left blank \(its definition is mid-clue\)")
+#: What solutions.check says of the lights a solve left blank (partial_plan's, then answer_typos' set aside).
+MID_CLUE_NOTE, ASIDE_NOTE = "its definition is mid-clue", "the scan's answer is misread"
+BLANK_NOTE = re.compile(rf"(?:, \d+-(?:across|down))+ left blank \((?:{MID_CLUE_NOTE}|{ASIDE_NOTE})\)")
 
 
-def blank_note(ids):
-    return f", {', '.join(ids)} left blank (its definition is mid-clue)" if ids else ""
+def blank_note(ids, aside=()):
+    by_why = (([i for i in ids if i not in aside], MID_CLUE_NOTE), ([i for i in ids if i in aside], ASIDE_NOTE))
+    return "".join(f", {', '.join(g)} left blank ({why})" for g, why in by_why if g)
 
 
 def file_proven(puzzle):
@@ -664,7 +697,8 @@ def file_proven(puzzle):
                 del ann["spelling"]
         solutions = puzzle["solutions"]
         left = [i for i in solutions["partial"] if i not in filed]
-        solutions["check"] = BLANK_NOTE.sub(blank_note(left), solutions["check"])
+        note = [blank_note(left, provenance.set_aside(puzzle))]   # where the first note stood
+        solutions["check"] = BLANK_NOTE.sub(lambda m: note.pop() if note else "", solutions["check"])
         if left:
             solutions["partial"] = left
         else:
@@ -927,23 +961,28 @@ def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
-def fill_problems(puzzle, fill, defs, asked=None, typos=(), froms=(), deferred=None, kept=None):
+def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=None, claims=None, aside=None):
     """The checks an answer passes before it is filed, whoever gives it (a solve's fill, or a hint that answers a
     light sent back: file_reopened): (cells, crossings, the problems of the grid and the answers, the refusals of
-    check_definitions, the entry ids refused for a mid-clue definition). check_sources is the caller's, asked
+    check_definitions, the entry ids refused for a mid-clue definition, the answerTypos accepted). check_sources is the caller's, asked
     once none of these is left, as it reads the blogs.
 
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound":
-    {entry id: words}}."""
+    {entry id: words}}.
+    `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
+    to leave blank, their held answer not asked of the fill; a claim may add to it.
+    """
+    aside = {} if aside is None else aside
+    typos, typo_problems = answer_typos(puzzle, claims, fill, aside=aside) if claims else ({}, [])
     cells, crossings, problems = check_fill(puzzle, fill)
     # The grid before the fill: a fill that agrees with an incoherent grid has
     # agreed with nothing, so nothing may be written into one.
     rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
     middle = []
     refused = check_definitions(puzzle, defs, middle, deferred, fill, asked)
-    rest += check_printed(puzzle, fill, typos) + check_filed(puzzle, fill)
+    rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
     if not misplaced_definitions(puzzle):
         # A wrongly numbered clue's answer is not tested against the words printed at its own number.
         known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle)}
@@ -953,7 +992,7 @@ def fill_problems(puzzle, fill, defs, asked=None, typos=(), froms=(), deferred=N
         rest += check_hidden(puzzle, fill, defs, cells, kept.get("notHidden"), known)
         rest += check_replaced(puzzle, fill, defs, cells, kept.get("notSwap"), known)
         rest += check_anagram(puzzle, fill, defs, cells, kept.get("notCompound"), known)
-    return cells, crossings, rest, refused, middle
+    return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
 #: Why a light sent back is left to a solve of its own: a bag's hints did not answer it (reopen_answers.py --alone).
@@ -998,7 +1037,7 @@ def file_reopened(puzzle, hints, again=()):
     fill = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     fill.update({cid: item.get("solution") for cid, item in groups.off_grid(puzzle)})
     fill.update({eid: as_held(puzzle, hint.get("answer") or "") for eid, hint in given.items()})
-    _, _, rest, refused, _ = fill_problems(puzzle, fill, {eid: d[0] for eid, d in said.items() if d}, asked=lights)
+    _, _, rest, refused, _, _ = fill_problems(puzzle, fill, {eid: d[0] for eid, d in said.items() if d}, asked=lights)
     problems = rest + refused
     for eid, defs in said.items():      # a double definition's others
         for d in defs[1:]:
@@ -1022,6 +1061,10 @@ UNREAD_NOTE = "left to the preamble's reading:"
 #: slip, where a fill that is wrong throughout breaks many definitions, crossings or lengths.
 MAX_PARTIAL = 2
 PARTIAL_WHY = "the solve's definition for this light sits mid-clue, so its answer is not filed"
+#: A fill sets aside at most this many held answers (answer_typos): more is a grid read wrong, not a word.
+MAX_SET_ASIDE = 2
+SET_ASIDE_WHY = ("the answer read off the scan for this light is wrong, and a solve cannot prove what was "
+                 "printed, so none is filed")
 
 
 def partial_plan(puzzle, rest, refused, middle):
@@ -1275,8 +1318,9 @@ def main():
         reason = foreign_reason(puzzle, foreign)
         blank_wrong_grid.blank_puzzle(puzzle)
         print(f"{args.number}: {reason}")
-    typos, typo_problems = ({}, []) if waiting is not None or foreign else answer_typos(
-        puzzle, fill, split_fill(fill)[0])
+    claims = None if waiting is not None or foreign else fill
+    stored = {} if claims is None else set_aside_lights(puzzle)
+    aside = dict(stored)
     rejects = {eid: v["notHidden"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notHidden")}
     unswapped = {eid: v["notSwap"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSwap")}
     uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
@@ -1290,17 +1334,17 @@ def main():
         puzzle["symbols"] = True
 
     deferred = [] if waiting is not None else None
-    cells, crossings, rest, refused, middle = fill_problems(
-        puzzle, fill, defs, typos=typos, froms=froms, deferred=deferred,
-        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded})
-    rest += typo_problems
+    cells, crossings, rest, refused, middle, typos = fill_problems(
+        puzzle, fill, defs, froms=froms, deferred=deferred,
+        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded}, claims=claims, aside=aside)
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
-    left_out = [] if retry or foreign else partial_plan(puzzle, rest, refused, middle)
+    mid = [] if retry or foreign else partial_plan(puzzle, rest, refused, middle)
+    left_out = sorted({*mid, *aside})
     problems = rest + refused
-    if left_out:
+    if mid:
         problems = []
-        print(f"{args.number}: the definition of {', '.join(left_out)} sits mid-clue and is refused; "
+        print(f"{args.number}: the definition of {', '.join(mid)} sits mid-clue and is refused; "
               f"every other check passed, so the rest is filed and that light left blank (solutions.partial)")
     if not problems:
         problems = check_sources(puzzle, fill, typos=typos)
@@ -1316,14 +1360,20 @@ def main():
         raise SystemExit(1)
 
     print("all entries answered, all lengths right, every crossing agrees")
+    if new := sorted(set(aside) - set(stored)):
+        print(f"{', '.join(new)}: a crossing contradicts the answer read off the scan, but your answerTypo changes "
+              f"more letters than it can prove, so neither word is filed: the rest is, that light is left blank "
+              f"(solutions.partial) and the scan is queued to be read again. This is no failure: do not withdraw. "
+              f"Annotate it with the others, giving \"answer\": the answer is filed when the hint's wordplay "
+              f"spells it.")
     if deferred:
         print(f"{UNREAD_NOTE} {', '.join(deferred)} (no definition given; the preamble no one has read may supply it)")
     print(render_grid(puzzle, cells))
     if args.check_only:
         return
-    if args.view and left_out:
+    if args.view and mid:
         # Filing a blank light settles it for the rest of the run, so the run says so itself.
-        print(f"nothing written yet: mend the definition of {', '.join(left_out)} and rerun, or rerun with "
+        print(f"nothing written yet: mend the definition of {', '.join(mid)} and rerun, or rerun with "
               f"--no-reindex in place of --view to leave it blank, then run "
               f"python3 tools/annotate_check.py --view {puzzle['id']}")
         return
@@ -1334,8 +1384,17 @@ def main():
         # Nothing to solve: the paper printed every answer.
         raise SystemExit(f"{args.number} already has published solutions — refusing to overwrite")
 
+    for eid in aside:
+        kept.pop(eid, None)
+    printed = len(kept)
     held_words = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     for entry in puzzle["entries"]:
+        if entry_id(entry) in aside:
+            if entry_id(entry) not in stored:   # else an earlier fill's hint or note stands
+                entry.pop("annotation", None)
+                entry.pop("solution", None)
+                entry[WITHHELD] = withheld_note(SET_ASIDE_WHY, entry)
+            continue
         if entry_id(entry) in left_out:
             # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and
             # listed in solutions.partial (so the solve queues do not ask for it again).
@@ -1386,7 +1445,10 @@ def main():
         detail["printed"] = kept
     if left_out:
         detail["partial"] = left_out
-        detail["check"] += blank_note(left_out)
+        detail["check"] += blank_note(left_out, aside)
+    # The misread stays on file for as long as the model's detail does: no fill or reread puts it back.
+    if wrong := {**provenance.set_aside(puzzle), **aside}:
+        detail["setAside"] = wrong
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
     for key in ("corrected", "reopened", "graded", "looked"):

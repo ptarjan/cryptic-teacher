@@ -578,7 +578,7 @@ SOURCE_REQUIRED = ("publisher", "retrievedFrom", "acquiredBy", "acquiredOn",
                    "gridOrigin")
 #: The keys that back a claim that the answers are not the publisher's.
 SOLUTION_DETAIL = ("blog", "url", "model", "date", "check", "officialKey",
-                   "printed", "corrected", "reopened", "graded", "looked", "partial")
+                   "printed", "corrected", "reopened", "graded", "looked", "partial", "setAside")
 #: What each non-published origin must carry.
 DETAIL_REQUIRED = {"writeup": ("blog", "url", "date", "check"),
                    "model": ("model", "date", "check")}
@@ -673,6 +673,13 @@ def model_partial(puzzle):
     solve was refused for (apply_solution.partial_plan) and the solve queues must not offer again.
     [] for a blog's partial key, whose blank lights a solve does fill."""
     return partial_lights(puzzle) if "model" in solution_detail(puzzle) else []
+
+
+def set_aside(puzzle):
+    """{entry id: word} solutions.setAside lists: lights a scan's answer was read wrong at, where the solve's
+    fill could not prove what was printed (apply_solution.answer_typos). The word is never that light's answer."""
+    listed = (puzzle.get("solutions") or {}).get("setAside")
+    return listed if isinstance(listed, dict) else {}
 
 
 def hand_lights(puzzle):
@@ -847,6 +854,14 @@ def check_answer_detail(puzzle):
         elif eid in printed:
             findings.append(f"solutions.reopened sends {eid} to be solved again, "
                             f"but the paper printed its answer")
+    aside = solutions.get("setAside")
+    if aside is not None and not (isinstance(aside, dict) and aside):
+        findings.append(f"solutions.setAside is {aside!r} — want entry id -> the misread word")
+    for eid, word in set_aside(puzzle).items():
+        if eid not in grid:
+            findings.append(f"solutions.setAside names {eid}, which is not an entry")
+        elif grid[eid] == word and eid not in hand_lights(puzzle):
+            findings.append(f"solutions.setAside has {word} as a misread at {eid}, but the light holds it")
     looked = solutions.get("looked")
     if looked is not None and not (isinstance(looked, dict) and looked):
         findings.append(f"solutions.looked is {looked!r} — want entry id -> {{answer, sure, flag}}")

@@ -49178,8 +49178,8 @@ def improves(puzzle, path, tool=TOOL):
     old = json.loads(path.read_text())
     if (old.get("source") or {}).get("acquiredBy") != tool \
             or trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle) \
-            or provenance.hand_lights(old):
-        return False
+            or provenance.hand_lights(old) or provenance.set_aside(old):
+        return False    # merged into, never laid over: what a person read, or a solve set aside, would be lost
     if quick_held(puzzle, old, tool):
         return True
     spliced = set(interleaved_lights(old))
@@ -51579,6 +51579,12 @@ def _backed_by_held(old, new, cells, hand_ids):
 def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
     cells = entry_cells
     new = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
+    # The word a solve set aside as this light's misread (solutions.setAside), read again, is no news: the light
+    # stays as it is, blank or since proven.
+    aside = provenance.set_aside(old)
+    again = [lid for lid, word in aside.items() if new.get(lid) == word]
+    for lid in again:
+        del new[lid]
     if keep or "blog" in (old.get("solutions") or {}):
         return _fill_writeup_blanks(old, new, cells)
     changed = {}
@@ -51616,7 +51622,7 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
             for rc, ch in zip(cells(e), e["solution"])}
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("solution")
-        if lid in hand and was or lid in kept or lid in standing:
+        if lid in hand and was or lid in kept or lid in standing or lid in again:
             continue
         now = new.get(lid, was)
         if now != was and now and any(sure.get(rc, ch) != ch for rc, ch in zip(cells(e), now)):
@@ -51626,6 +51632,9 @@ def _merge_answers(old, puzzle, reread, keep, drop, conflicts=None):
         if now != was:
             e["solution"] = now
             e.pop("annotation", None)
+            if now and lid in aside:    # the reread answers the set-aside light: it is hinted like any other
+                from fetch_puzzle import WITHHELD
+                e.pop(WITHHELD, None)
             changed[lid] = now
     answer_typo.drop_stale_linked(old, changed)
     return changed
@@ -51650,6 +51659,9 @@ def _fill_writeup_blanks(old, new, cells):
         e["solution"] = a
         held.update(zip(cells(e), a))
         e.pop("annotation", None)
+        if lid in provenance.set_aside(old):
+            from fetch_puzzle import WITHHELD
+            e.pop(WITHHELD, None)
         changed[lid] = a
     solutions = old.get("solutions") or {}
     if changed and isinstance(solutions.get("partial"), list):

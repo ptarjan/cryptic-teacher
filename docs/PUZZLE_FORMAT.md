@@ -712,6 +712,12 @@ Other fields:
   index row's `modelPartial` has the solve queue offer the blank lights once more (the packet shows the
   filed answers as the crossing pattern; a retry that changes one is refused; the solve ledger stops a
   second try on the same inputs). A retry that fills them drops `partial` and the withheld record.
+- `solutions.setAside` ({entry id: word}) marks a light whose answer a scan read wrong, where the solve
+  could not prove what was printed: a fill's `answerTypo` changed more letters than a misprint does while
+  a crossing it files contradicts the word (`tools/apply_solution.py`, `answer_typos`; at most
+  `MAX_SET_ASIDE` lights a fill). Neither word is filed. The rest is, the light is listed in `partial`
+  and withheld, and it is answered only by a hint whose wordplay spells it (`file_proven`) or by a reread
+  of the scan, which is asked for (`annotate_check.misread`). The word named is never put back there.
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps

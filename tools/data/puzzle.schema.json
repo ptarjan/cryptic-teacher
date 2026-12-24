@@ -1600,6 +1600,14 @@
      },
      "description": "Entry ids of the lights a blog's write-up left out on purpose, still blank in the grid; the blog's other answers stand. A model may fill these and no other light (tools/apply_blog_answers.py --partial, apply_solution.check_writeup)."
     },
+    "setAside": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Entry id -> the answer a scan read for a model-solved puzzle's light that a crossing contradicts and the solve could not correct: never that light's answer (tools/apply_solution.py, answer_typos)."
+    },
     "hand": {
      "type": "object",
      "minProperties": 1,

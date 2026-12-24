@@ -105,5 +105,34 @@ new = reading(**{"1-across": "LETTER"})
 check("a really different word is left in a whole-file reading",
       archive.keep_vouched_answers(new, puzzle()) == [] and at(new, "1-across")["solution"] == "LETTER")
 
+# A word a solve set aside as a misread (solutions.setAside), read again, is not put back; another word answers
+# the light, which is then hinted like any other.
+def set_aside():
+    """puzzle() as a model's solve that left 3-across blank, the scan's OAT set aside."""
+    p = puzzle()
+    p["solutions"] = {"origin": "model", "model": "test", "date": "2026-12-24", "check": "4 entries",
+                      "partial": ["3-across"], "setAside": {"3-across": "OAT"}}
+    light = at(p, "3-across")
+    del light["solution"]
+    light["annotationWithheld"] = {"why": "misread", "clue": light["clue"]["text"]}
+    return p
+
+
+for name, keep in (("a merge", False), ("a blanks-only merge", True)):
+    held = set_aside()
+    changed = archive.merge_answers(held, reading(**{"3-across": "OAT"}), keep=keep)
+    check(f"{name} leaves the light blank on the misread again",
+          not at(held, "3-across").get("solution") and "3-across" not in changed)
+
+held = set_aside()
+changed = archive.merge_answers(held, reading(**{"3-across": "OAK"}))
+check("another reading answers it and lifts the withholding",
+      at(held, "3-across").get("solution") == "OAK" and "annotationWithheld" not in at(held, "3-across"))
+
+held = set_aside()
+at(held, "3-across")["solution"] = "OAK"
+archive.merge_answers(held, reading(**{"3-across": "OAT"}), reread=True)
+check("an answer since proven stands against the misread", at(held, "3-across")["solution"] == "OAK")
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

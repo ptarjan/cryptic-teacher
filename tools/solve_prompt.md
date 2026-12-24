@@ -30,7 +30,8 @@ length, and `from` as clued:
 `{"answer": "FORCES", "from": "FORCEPS"}`.
 
 A printed answer misread off a scan, or the blog's mistyped: give the right one, plus
-`"answerTypo": ["DOPE", "<evidence, 40+ characters>"]`.
+`"answerTypo": ["DOPE", "<evidence, 40+ characters>"]`. A crossed misread too big to prove
+passes, left blank: don't withdraw.
 
 Write it after each pass; a run ending
 without it is discarded. Every entry gets an answer of the grid's length;
@@ -39,17 +40,17 @@ Check:
 
     python3 tools/apply_solution.py <number> --fill <path> --view
 
-Fix and rerun. Once it passes, it files the fill and prints the copy to annotate.
+Fix and rerun. A pass files the fill and prints the copy to annotate.
 
 A blog puzzle takes no model fill ("not written" is no error): give its answers in your `_ann` file.
 
 Annotate each `(MODEL)` answer from its derived wordplay. Once `annotate_check.py` says `clean`,
-end with the confidence line: no summary, no further pass.
+end with the confidence line only.
 
 ## Method
 
-1. **Cold pass.** Answer only clues you are sure of. A wrong early answer
-   costs more than a blank: its crossings argue against right ones.
+1. **Cold pass.** Answer only clues you are sure of: a wrong early
+   answer's crossings argue against right ones.
 2. **Crossing pass.** Work the entries with the most letters crossed.
 3. **Last few.** When the crossings refuse a parse, the parse is wrong.
 

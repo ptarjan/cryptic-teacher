@@ -184,4 +184,122 @@ check("more than a slip from the blog's answer is refused", not typos and any("a
 (typos, problems), _, _ = blog_run(raw, first="DOPE")
 check("a blog that agrees has no typo to file", not typos and problems)
 
+# --- a scan's misread too big to file as a typo, contradicted by a crossing: set aside, the light left blank ---
+import provenance
+
+
+def light(n, direction, x, y, word):
+    return {"number": n, "direction": direction, "length": len(word), "solution": word,
+            "position": {"x": x, "y": y}, "clue": {"text": "x"}}
+
+
+def held_wrong(words, crossers=None, **solutions):
+    """Across lights at rows 0, 4, 8..., each a scan's (printed, fill's) pair of `words`, crossed by a down light at
+    its letter `crossers[i]` (default: the first they differ at), the down word the fill's alone; six more lights
+    elsewhere. (puzzle, fill)."""
+    printed, entries, fill = {}, [], {}
+    for i, (was, now) in enumerate(words):
+        x = next(k for k, (a, b) in enumerate(zip(was, now)) if a != b) if crossers is None else crossers[i]
+        y = 4 * i
+        entries += [light(2 * i + 1, "across", 0, y, was), {**light(2 * i + 2, "down", x, y, now[x] + "AT"), "solution": ""}]
+        printed[f"{2 * i + 1}-across"] = was
+        why = f"the wordplay builds {now}; the scan's {was} is a misread of the blurred word"
+        fill[f"{2 * i + 1}-across"] = {"answer": now, "definition": "x", "answerTypo": [now, why]}
+        fill[f"{2 * i + 2}-down"] = {"answer": now[x] + "AT", "definition": "x"}
+    for n in range(90, 96):
+        entries.append({**light(n, "across", 0, n - 78, "DIG"), "solution": ""})
+        fill[f"{n}-across"] = {"answer": "DIG", "definition": "x"}
+    return ({"id": "times-99999", "dimensions": {"cols": 20, "rows": 20}, "source": {"retrievedFrom": "newspaper"},
+             "solutions": {"model": "test", "printed": printed, **solutions}, "entries": entries}, fill)
+
+
+def run_aside(p, raw):
+    answers, _ = S.split_fill(raw)
+    aside = S.set_aside_lights(p)
+    typos, problems = S.answer_typos(p, raw, answers, aside=aside)
+    return typos, aside, problems + S.check_printed(p, answers, [*typos, *aside])
+
+
+# The answers that each withdrew a whole solve on 2026-12-24.
+for was, now in (("HOOT", "REST"), ("PULA", "MICA"), ("FRAU", "JEHU"), ("MONA", "ARNE"), ("KIND", "KNOT"),
+                 ("DANE", "BALI"), ("BRED", "TIES"), ("DELIMIT", "ASPIRIN")):
+    typos, aside, problems = run_aside(*held_wrong([(was, now)]))
+    check(f"{was} read for {now} is set aside, not filed either way",
+          (typos, aside, problems) == ({}, {"1-across": was}, []))
+
+p, raw = held_wrong([("KIND", "KNOT")])
+answers, _ = S.split_fill(raw)
+check("a caller with no lights to leave blank is refused as before",
+      any("at most 2" in x for x in S.answer_typos(p, raw, answers)[1]))
+aside = {}
+got = S.fill_problems(p, answers, {}, claims=raw, aside=aside)
+check("the shared checks set it aside too, asking the fill for no printed word there",
+      aside == {"1-across": "KIND"} and got[5] == {}
+      and not any("the paper printed" in x or "answerTypo" in x for x in got[2]))
+
+typos, aside, problems = run_aside(*held_wrong([("KIND", "KNOT")], crossers=[0]))
+check("a held answer no crossing contradicts is still refused",
+      aside == {} and any("at most 2" in x for x in problems) and any("the paper printed KIND" in x for x in problems))
+
+typos, aside, problems = run_aside(*held_wrong([("KIND", "KNOT"), ("DANE", "BALI")]))
+check("two misreads each contradicted by an answer the fill files are both set aside",
+      problems == [] and aside == {"1-across": "KIND", "3-across": "DANE"})
+
+typos, aside, problems = run_aside(*held_wrong([("KIND", "KNOT"), ("DANE", "BALI"), ("BRED", "TIES")]))
+check("more than two is a grid read wrong: none is set aside",
+      aside == {} and sum("at most 2" in x for x in problems) == 3)
+
+
+def only_each_other():
+    """KIND across and AXLE down from its second letter, both misread, nothing else crossing either."""
+    p, raw = held_wrong([("KIND", "KNOT")])
+    p["entries"][1] = light(2, "down", 1, 0, "AXLE")
+    p["solutions"]["printed"]["2-down"] = "AXLE"
+    raw["2-down"] = {"answer": "NOTE", "definition": "x", "answerTypo": ["NOTE", WHY]}
+    return p, raw
+
+
+typos, aside, problems = run_aside(*only_each_other())
+check("two set-aside words are no evidence against each other", aside == {} and problems)
+
+for name, detail in (("a hand-read answer", {"hand": {"1-across": "2026-12-01"}}),
+                     ("a write-up's answer", {"blog": "fifteensquared"})):
+    typos, aside, problems = run_aside(*held_wrong([("KIND", "KNOT")], **detail))
+    check(f"{name} is never set aside", aside == {} and problems)
+
+p, raw = held_wrong([("KIND", "KNOT")])
+raw["1-across"]["answerTypo"] = ["KNOT", "OCR misread"]
+typos, aside, problems = run_aside(p, raw)
+check("nor is one claimed on no evidence", aside == {} and problems)
+
+# Set aside once, the light stays blank whatever a later fill says of it.
+p, raw = held_wrong([("KIND", "KNOT")], setAside={"1-across": "KIND"})
+p["entries"][0]["solution"] = ""
+del p["solutions"]["printed"]["1-across"]
+check("a blank set-aside light is known", S.set_aside_lights(p) == {"1-across": "KIND"})
+typos, aside, problems = run_aside(p, raw)
+check("and a later fill's claim on it is not judged", (typos, aside, problems) == ({}, {"1-across": "KIND"}, []))
+p["entries"][0]["solution"] = "KNOT"
+check("until a hint has answered it", S.set_aside_lights(p) == {})
+check("the validator refuses the misread back in its light",
+      any("setAside" in f for f in provenance.check_answer_detail(
+          {**p, "entries": [{**p["entries"][0], "solution": "KIND"}, *p["entries"][1:]]})))
+check("and passes the light answered otherwise", not any("setAside" in f for f in provenance.check_answer_detail(p)))
+
+# A correction on file already (ftcryptic-153's REST, filed by hand off the print) is repeated, not judged again.
+p, raw = held_wrong([("KIND", "KNOT")])
+p["entries"][0]["solution"] = p["solutions"]["printed"]["1-across"] = "KNOT"
+of_puzzle = S.sharded_table.of_puzzle
+S.sharded_table.of_puzzle = lambda *a, **k: {"times-99999/1-across": ["KIND", "KNOT", WHY]}
+try:
+    typos, aside, problems = run_aside(p, raw)
+finally:
+    S.sharded_table.of_puzzle = of_puzzle
+check("a filed correction of any length passes when repeated",
+      problems == [] and aside == {} and typos == {"1-across": ("KIND", "KNOT", WHY)})
+
+check("the check note says why each light is blank",
+      S.blank_note(["24-across", "3-down"], {"3-down": "BRED"})
+      == ", 24-across left blank (its definition is mid-clue), 3-down left blank (the scan's answer is misread)")
+
 raise SystemExit(1 if fails else 0)

@@ -99,11 +99,10 @@ def packet(puzzle):
         if model_partial(puzzle) else {}
     if filed:
         lines += [f"{len(filed)} answers below were filed by an earlier solve, which left "
-                  f"{len(open_lights)} light(s) blank ({', '.join(open_lights)}) because its "
-                  f"definition sat mid-clue. Copy each given answer into your fill unchanged (a "
-                  f"changed one is refused) and work out only the blank lights, whose answer and "
-                  f"definition the usual check applies to: a definition sits at one end of its "
-                  f"clue, so reparse until the blank light's does.", ""]
+                  f"{len(open_lights)} light(s) blank ({', '.join(open_lights)}). Copy each given "
+                  f"answer into your fill unchanged (a changed one is refused) and work out only the "
+                  f"blank lights, whose answer and definition the usual check applies to: a definition "
+                  f"sits at one end of its clue, so reparse until the blank light's does.", ""]
     elif open_lights:
         lines += [f"{len(printed)} answers below come from a blog's write-up, which left "
                   f"{len(open_lights)} light(s) out on purpose ({', '.join(open_lights)}). Every "
