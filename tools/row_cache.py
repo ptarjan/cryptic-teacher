@@ -551,8 +551,8 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     through once; the rows made here are held until they are reached."""
     assert not (lazy and deps), "lazy rows are not checked against deps"
     paths = list(paths)
-    if listed is None and len(paths) <= FEW:
-        listed = {}   # _blobs hashes each file, the view digests' too
+    if listed is None and len(paths) <= FEW and all(p.is_file() for p in paths):
+        listed = {}   # _blobs hashes each file, the view digests' too; one not on disk (light_index) is git's to name
     marks = [("start", time.monotonic())]
     try:
         conn = _open()
