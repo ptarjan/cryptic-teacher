@@ -5,14 +5,20 @@
 #
 # Each is started hundreds of times an hour on the home server. An answer must be the same as
 # when the whole corpus, ledger or folder was read for it.
+import contextlib
+import io
 import json
 import os
+import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
+import cloud_burn
+import clue_index
 import code_reach
 import ocr_remote
 import provenance
@@ -20,6 +26,7 @@ import puzzle_integrity
 import puzzle_paths
 import row_cache
 import scan_queue
+import shape_queue
 import sharded_table
 import solve_feedback
 import solve_misses
@@ -154,4 +161,53 @@ seen = []
 solve_feedback.mend = lambda *a, search=None: seen.append(search) or ""
 solve_feedback.main(["solve_feedback.py", "mend", "book-1", "fill", "verdict"])
 assert seen == [ocr_remote.reconstruct], seen
+
+# --- a few lookups in the clue index read the rows they meet, and say what the index of every file says ---
+words = "amber birch cedar daisy elder fennel garlic hazel iris jasmine kale lemon".split()
+
+
+def clued(pid, texts):
+    return {"id": pid, "entries": [{"clue": f"{t} (5)"} for t in texts]}
+
+
+full = [f"The {w} seen by {v} at dusk" for w, v in zip(words, words[1:] + words[:1])]
+misread = [t.replace("dusk", "dvsk") if i % 2 else t for i, t in enumerate(full)]
+folder = Path(tempfile.mkdtemp(dir=tmp)) / "puzzles" / "times" / "2020"
+folder.mkdir(parents=True)
+filed = {"times-1": full, "times-2": full, "times-3": misread,
+         "times-4": [f"Nothing like {w} here at all" for w in words], "times-5": full[:2] + ["Another clue"] * 9}
+for pid, texts_of in filed.items():
+    (folder / f"{pid}.json").write_text(json.dumps(clued(pid, texts_of)))
+shutil.copy(folder / "times-4.json", folder / "times-6.json")   # one content under two names, one id
+repo = folder.parents[2]
+git("init", "-q")
+git("add", "-A")
+git("commit", "-qm", "base")
+real, puzzle_paths.PUZZLE_DIR = puzzle_paths.PUZZLE_DIR, folder.parents[1]
+try:
+    every, few = clue_index.ClueIndex.build(), clue_index.StoredClueIndex.open(tmp / "store")
+    for index in (every, few):
+        index.add("times-7", clued("times-7", full))
+        index.discard("times-2")
+    for pid, keys in list(every.keys.items()):
+        assert sorted(few.matches(pid, keys)) == sorted(every.matches(pid, keys)), pid
+        for bar in ((), (clue_index.REPRINT_SIMILARITY, clue_index.THRESHOLD)):
+            assert few.garbled_matches(pid, keys, *bar) == every.garbled_matches(pid, keys, *bar), (pid, bar)
+    assert "times-1" in [m[0] for m in few.matches("times-7", every.keys["times-7"])]
+    assert "times-3" in [m[0] for m in few.garbled_matches("times-7", every.keys["times-7"])]
+    assert "by_pid" not in few.__dict__, "a lookup reads no row it did not meet"
+    assert few.pairs() == every.pairs()
+finally:
+    puzzle_paths.PUZZLE_DIR = real
+
+# --- a pick and a bag hold one shape list and one listing for their pass ---
+held = []
+cloud_burn.pick = lambda *a: held.append((shape_queue._steady, puzzle_paths._ONCE.seen is not None)) or ["times-1"]
+cloud_burn.setting = lambda: (6, 48)
+sys.stdin = io.StringIO("times-1 times-2")
+said = io.StringIO()
+with contextlib.redirect_stdout(said):
+    cloud_burn.main(["pick", "b1"])
+assert held == [(True, True)] and said.getvalue() == "times-1\n", (held, said.getvalue())
+assert not shape_queue._steady
 print("test_home_reads: all passed")

@@ -12,6 +12,7 @@ content's clue keys, keyed by git blob sha, so a write looks up its own clues
 instead of parsing the whole corpus first.
 """
 import difflib
+import functools
 import hashlib
 import inspect
 import json
@@ -324,14 +325,73 @@ class StoredClueIndex:
     Any sqlite failure falls back to ClueIndex.build(): a store that cannot be
     read answers nothing, it never answers "no copy"."""
 
-    def __init__(self, conn, by_pid):
+    def __init__(self, conn, files, names):
         self.conn = conn
-        self.by_pid = by_pid              # id -> (row, number of clue keys)
-        self.of_row = defaultdict(list)   # row -> the ids it is the file of
-        for pid, (row, _) in by_pid.items():
-            self.of_row[row].append(pid)
+        self.files, self.names = files, names   # listing(), and the names of it the index holds
+        self.found = {}                   # id -> (row, number of clue keys), of the rows looked at
+        self.looked = {}                  # row -> the ids it is the file of, of the same
         self.mine = {}                    # id -> keys added here, None: discarded
         self.fallback = None
+
+    @functools.cached_property
+    def by_pid(self):
+        """{id: (row, number of clue keys)} of the whole corpus. A few lookups never need it (_ids_of): made at
+        every open(), with the rows it is made from, it was a third of the processor time of each command that
+        writes one puzzle."""
+        rows = {blob: (rid, pid, n) for rid, blob, pid, n in
+                self.conn.execute("SELECT id, blob, pid, nkeys FROM rows")}
+        out = {}
+        for name in self.names:           # the last file of an id wins, as in build()
+            rid, pid, n = rows.get(self.files[name], (None, None, -1))   # none: gone since the listing
+            if n >= 0:
+                out[pid or Path(name).stem] = (rid, n)
+        return out
+
+    @functools.cached_property
+    def _names_of(self):
+        """{file content: the names holding it}."""
+        out = defaultdict(list)
+        for name in self.names:
+            out[self.files[name]].append(name)
+        return out
+
+    @functools.cached_property
+    def _last(self):
+        """{file stem: the last name with it}: the file that is an id's when two are."""
+        return {name[name.rfind("/") + 1:-5]: name for name in self.names}
+
+    def _ids_of(self, rows):
+        """{row: the ids it is the file of} for `rows`, their sizes left in `found`."""
+        for part in _chunks([r for r in rows if r not in self.looked], 500):
+            for row, blob, pid, n in self.conn.execute(
+                    f"SELECT id, blob, pid, nkeys FROM rows WHERE id IN ({','.join('?' * len(part))})", part).fetchall():
+                ids = self.looked[row] = []
+                for name in self._names_of.get(blob, ()):
+                    other = pid or Path(name).stem
+                    if self._last.get(other, name) == name and other not in ids:
+                        ids.append(other)
+                        self.found[other] = (row, n)
+        return {r: self.looked.get(r, ()) for r in rows}
+
+    def _hits(self, keys, least):
+        """{id: how many of `keys` it holds}, of the ids holding `least` or more by the store, and of every one added
+        here."""
+        keys = list(keys)
+        per_row = Counter()
+        for part in _chunks(keys, 500):
+            per_row.update(dict(self.conn.execute(
+                f"SELECT id, count(*) FROM clues WHERE key IN ({','.join('?' * len(part))})"
+                " GROUP BY id", part)))
+        hits = Counter()
+        near = {row: shared for row, shared in per_row.items() if shared >= least}
+        for row, ids in self._ids_of(list(near)).items():
+            for other in ids:
+                if other not in self.mine:
+                    hits[other] = near[row]
+        for other, theirs in self.mine.items():
+            if theirs:
+                hits[other] = sum(k in theirs for k in keys)
+        return hits
 
     @classmethod
     def open(cls, store_dir=None):
@@ -364,8 +424,7 @@ class StoredClueIndex:
             " pid TEXT, nkeys INTEGER);"
             "CREATE TABLE IF NOT EXISTS clues(key TEXT, id INTEGER, PRIMARY KEY(key, id)) WITHOUT ROWID;"
             "CREATE INDEX IF NOT EXISTS clues_id ON clues(id);")
-        rows = {blob: (rid, pid, n) for rid, blob, pid, n in
-                conn.execute("SELECT id, blob, pid, nkeys FROM rows")}
+        rows = {blob for blob, in conn.execute("SELECT blob FROM rows")}
         if any(files[n] not in rows for n in names):
             import fcntl
             with open(path.with_name(path.name + ".lock"), "a") as lock:
@@ -396,14 +455,7 @@ class StoredClueIndex:
                         dead = [rows.pop(b)[0] for b in list(rows) if b not in live]
                         conn.executemany("DELETE FROM clues WHERE id=?", ((r,) for r in dead))
                         conn.executemany("DELETE FROM rows WHERE id=?", ((r,) for r in dead))
-        by_pid = {}
-        for name in names:                # the last file of an id wins, as in build()
-            if files[name] not in rows:   # gone since the listing
-                continue
-            rid, pid, n = rows[files[name]]
-            if n >= 0:
-                by_pid[pid or Path(name).stem] = (rid, n)
-        return cls(conn, by_pid)
+        return cls(conn, files, names)
 
     def add(self, pid, puzzle):
         self.add_keys(pid, clue_keys(puzzle))
@@ -419,7 +471,7 @@ class StoredClueIndex:
             self.fallback.discard(pid)
 
     def _size(self, pid):
-        return len(self.mine[pid]) if pid in self.mine else self.by_pid[pid][1]
+        return len(self.mine[pid]) if pid in self.mine else self.found[pid][1]
 
     def matches(self, pid, keys):
         """ClueIndex.matches, from the store."""
@@ -427,23 +479,10 @@ class StoredClueIndex:
             return self.fallback.matches(pid, keys)
         keys = list(keys)
         try:
-            per_row = Counter()
-            for i in range(0, len(keys), 500):
-                part = keys[i:i + 500]
-                per_row.update(dict(self.conn.execute(
-                    f"SELECT id, count(*) FROM clues WHERE key IN ({','.join('?' * len(part))})"
-                    " GROUP BY id", part)))
+            hits = self._hits(keys, THRESHOLD * MIN_CLUES)
         except sqlite3.Error as err:
             print(f"clue index store: {err!r}; building in memory", file=sys.stderr)
             return self._memory().matches(pid, keys)
-        hits = Counter()
-        for row, shared in per_row.items():
-            for other in self.of_row.get(row, ()):
-                if other not in self.mine:
-                    hits[other] = shared
-        for other, theirs in self.mine.items():
-            if theirs:
-                hits[other] = sum(k in theirs for k in keys)
         out = []
         for other, shared in hits.items():
             if other == pid or not shared:
@@ -460,26 +499,14 @@ class StoredClueIndex:
             return self.fallback.garbled_matches(pid, keys, similarity, threshold)
         keys = set(keys)
         try:
-            per_row = Counter()
-            for part in _chunks(sorted(keys), 500):
-                per_row.update(dict(self.conn.execute(
-                    f"SELECT id, count(*) FROM clues WHERE key IN ({','.join('?' * len(part))})"
-                    " GROUP BY id", part)))
-            hits = Counter()
-            for row, shared in per_row.items():
-                for other in self.of_row.get(row, ()):
-                    if other not in self.mine:
-                        hits[other] = shared
-            for other, theirs in self.mine.items():
-                if theirs:
-                    hits[other] = sum(k in theirs for k in keys)
+            hits = self._hits(sorted(keys), GARBLED_MIN_SHARED)
             hits.pop(pid, None)
 
             def theirs_of(other):
                 if other in self.mine:
                     return self.mine[other]
                 return {k for (k,) in self.conn.execute(
-                    "SELECT key FROM clues WHERE id=?", (self.by_pid[other][0],))}
+                    "SELECT key FROM clues WHERE id=?", (self.found[other][0],))}
             return _garbled(pid, keys, hits, self._size, theirs_of, similarity, threshold)
         except sqlite3.Error as err:
             print(f"clue index store: {err!r}; building in memory", file=sys.stderr)
@@ -490,9 +517,9 @@ class StoredClueIndex:
         if self.fallback:
             return self.fallback.pairs()
         try:
-            keys = defaultdict(set)
+            keys, held = defaultdict(set), {row for row, _ in self.by_pid.values()}
             for k, row in self.conn.execute("SELECT key, id FROM clues"):
-                if row in self.of_row:
+                if row in held:
                     keys[row].add(k)
         except sqlite3.Error as err:
             print(f"clue index store: {err!r}; building in memory", file=sys.stderr)

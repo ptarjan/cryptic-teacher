@@ -426,4 +426,8 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    import puzzle_paths
+    import shape_queue
+    with shape_queue.steady(), puzzle_paths.listed_once():   # one list for the bag, not a look for changes per puzzle
+        status = main(sys.argv[1:])
+    sys.exit(status)

@@ -1134,8 +1134,12 @@ def main(argv):
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
     elif cmd == "pick" and len(args) == 1:
-        for pid in pick(args[0], setting()[1], sys.stdin.read().split()):
-            print(pid)
+        import puzzle_paths
+        import shape_queue
+        # One list for the pick: asked again for every puzzle looked at, whether it had changed was half of its work.
+        with shape_queue.steady(), puzzle_paths.listed_once():
+            ids = pick(args[0], setting()[1], sys.stdin.read().split())
+        print("".join(f"{pid}\n" for pid in ids), end="")
     elif cmd == "pick-failed" and len(args) == 1:   # it ended without an answer (cloud_lane.sh cloud_pick)
         log("pick-failed", args[0])
     elif cmd == "send" and len(args) >= 2:
