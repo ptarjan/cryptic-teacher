@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-down": "SERGEANT",
    "2-down": "SCANTIER",
@@ -41,8 +41,28 @@
    "27-down": "LEAN",
    "28-across": "LAUGHTER",
    "29-across": "REMISS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SISTER",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "COBS",
+    "sure": 93,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "LEGEND",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +76,34 @@
     "text": "Tender, relatively speaking",
     "enumeration": "6"
    },
-   "solution": "SISTER"
+   "solution": "SISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tender, relatively speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tender, relatively speaking",
+       "at": 0,
+       "note": "a tender can be a person who tends the sick, and 'relatively' can mean in terms of one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tender' looks like an adjective, soft or gentle; read it as a noun, one who tends. In Britain a senior ward nurse has the same title as a family member.",
+     "definitionFit": "A senior nurse tends patients, and the title is also the word for a female sibling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,7 +117,40 @@
     "text": "A serving man gets near distraught",
     "enumeration": "8"
    },
-   "solution": "SERGEANT"
+   "solution": "SERGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A serving man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distraught",
+       "at": 24,
+       "note": "distraught means in a troubled, disordered state, so the letters are disordered too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets near",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter is close to breaking down.",
+     "walkthrough": "'Serving' suggests a waiter or servant, but this man serves in the army.",
+     "definitionFit": "Someone of this rank is serving in the forces, above a corporal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serving"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +164,41 @@
     "text": "It's not so satisfying to contemplate a row",
     "enumeration": "8"
    },
-   "solution": "SCANTIER"
+   "solution": "SCANTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not so satisfying",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to contemplate",
+       "at": 23,
+       "gives": "SCAN",
+       "note": "to scan something is to look it over carefully"
+      },
+      {
+       "words": "a row",
+       "at": 38,
+       "gives": "TIER",
+       "note": "a tier is a row, such as a row of seats in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thinking about having an argument gives less pleasure than it did.",
+     "walkthrough": "'Row' looks like a quarrel, but it is a line of seats.",
+     "definitionFit": "A meal or supply that is more meagre is less satisfying, and both phrases are comparatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +212,34 @@
     "text": "Players ordered off",
     "enumeration": "6"
    },
-   "solution": "EXEUNT"
+   "solution": "EXEUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Players ordered off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Players ordered off",
+       "at": 0,
+       "note": "players can be actors, who are told by the script when to go off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like footballers being shown the red card. These players are actors, and the order is a stage direction in Latin, meaning 'they go out'.",
+     "definitionFit": "It is the direction in a script that tells several actors to leave the stage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Players"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,6 +252,48 @@
    "clue": {
     "text": "Make a song about a common affliction-rating.",
     "enumeration": "8"
+   },
+   "solution": "SCOLDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rating",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make a song",
+       "at": 0,
+       "gives": "SING",
+       "note": "to make a song is to sing"
+      },
+      {
+       "words": "a common affliction",
+       "at": 18,
+       "gives": "COLD",
+       "note": "the common cold is an ailment nearly everybody catches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes a song that scores how bad an everyday illness is.",
+     "walkthrough": "The hyphen glues 'rating' to the affliction, as if it were a score. Cut it off: to rate someone is also an old verb for telling them off.",
+     "definitionFit": "To rate a person can mean to berate them, so a rating is an angry telling-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rating"
+    }
    }
   },
   {
@@ -124,6 +307,29 @@
    "clue": {
     "text": "Corn for horses",
     "enumeration": "4"
+   },
+   "solution": "COBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corn",
+      "at": 0,
+      "meaning": "the ears on which maize grows, often eaten with butter"
+     },
+     {
+      "text": "horses",
+      "at": 9,
+      "meaning": "sturdy, short-legged animals for riding"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like feed for the stable, but each side of 'for' defines the answer separately.",
+     "definitionFit": "Ears of maize have this name, and so do stocky, strong riding horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Corn"
+    }
    }
   },
   {
@@ -137,6 +343,40 @@
    "clue": {
     "text": "Flag and sail hung incorrectly",
     "enumeration": "8"
+   },
+   "solution": "LANGUISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "incorrectly",
+       "at": 19,
+       "note": "incorrectly means not in the right way, so the letters are not in their right order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sail hung",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's crew has rigged its canvas and colours badly.",
+     "walkthrough": "'Flag' seems to fly from the mast beside the sail, but it is a verb here.",
+     "definitionFit": "To flag is to lose strength and droop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flag"
+    }
    }
   },
   {
@@ -150,6 +390,56 @@
    "clue": {
     "text": "In work on the land-start out blue",
     "enumeration": "6"
+   },
+   "solution": "INDIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blue",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0,
+       "gives": "IN"
+      },
+      {
+       "words": "work on the land",
+       "at": 3,
+       "gives": "DIG",
+       "note": "to dig is to work the soil"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 20,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "out",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm labourers begin the day feeling miserable.",
+     "walkthrough": "'Out' looks like part of 'start out', and 'blue' like a mood; it is simply a colour.",
+     "definitionFit": "It is a deep blue dye and colour, placed between blue and violet in the rainbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -163,6 +453,53 @@
    "clue": {
     "text": "A bird causing \"X\" worry in retirement",
     "enumeration": "6"
+   },
+   "solution": "GANNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retirement",
+       "at": 25,
+       "note": "to retire is to go back or withdraw, so the run of letters is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "X",
+         "at": 16,
+         "gives": "TEN",
+         "note": "X is the Roman numeral for 10"
+        },
+        {
+         "words": "worry",
+         "at": 19,
+         "gives": "NAG",
+         "note": "to nag at someone is to worry them persistently"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unnamed pensioner is being troubled by some winged creature.",
+     "walkthrough": "The quotation marks make 'X' look like an anonymous person, but it is only a number.",
+     "definitionFit": "It is a large white seabird that plunges into the sea for fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -177,7 +514,44 @@
     "text": "Thatcher's sound as a lecturer",
     "enumeration": "6"
    },
-   "solution": "READER"
+   "solution": "READER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lecturer",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "READER",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 11,
+       "note": "sound tells you to take a word as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thatcher's",
+       "at": 0,
+       "gives": "REEDER",
+       "note": "a thatcher roofs houses with reeds, so could be called a reeder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Margaret Thatcher would make a dependable university teacher.",
+     "walkthrough": "In 1985 'Thatcher' at the head of a clue meant the Prime Minister, Margaret Thatcher; here it is a roofer who works with reeds.",
+     "definitionFit": "In British universities this is the title of a senior academic, ranking just below professor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Thatcher's"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,6 +564,40 @@
    "clue": {
     "text": "This place is big and no mistake!",
     "enumeration": "8"
+   },
+   "solution": "ABINGDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mistake",
+       "at": 25,
+       "note": "a mistake is something that has gone wrong, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "big and no",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is struck by the undeniable size of a place.",
+     "walkthrough": "'And no mistake' is an idiom for 'certainly', which hides both the fodder and its signal. The place is a town on the Thames in Oxfordshire, England.",
+     "definitionFit": "It is a town near Oxford, so 'this place' points to it by name only."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mistake"
+    }
    }
   },
   {
@@ -210,7 +618,41 @@
      }
     ]
    },
-   "solution": "BANDSAW"
+   "solution": "BANDSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a group of musicians",
+       "at": 14,
+       "gives": "BAND",
+       "note": "a band is a group that plays music together"
+      },
+      {
+       "words": "looked",
+       "at": 35,
+       "gives": "SAW",
+       "note": "saw is the past tense of see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some players inspect something they might perform on.",
+     "walkthrough": "The musicians make you expect something to play; this instrument belongs in a workshop.",
+     "definitionFit": "It is a power tool with a looped blade, an instrument for cutting wood or metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instrument"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +666,58 @@
     "text": "North-European school-head taken in by a schoolboy",
     "enumeration": "8"
    },
-   "solution": "ESTONIAN"
+   "solution": "ESTONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North-European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 27,
+       "note": "taken in by means received inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a schoolboy",
+       "at": 39,
+       "gives": "ETONIAN",
+       "note": "an Etonian is a pupil of Eton, the famous English boys' boarding school"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 22,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headmaster from Scandinavia or thereabouts is fooled by one of the pupils.",
+     "walkthrough": "'Taken in' suggests the head teacher is fooled, but it is meant physically.",
+     "definitionFit": "Someone from Tallinn, on the Baltic coast, comes from the north of Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,6 +730,41 @@
    "clue": {
     "text": "Stop the French producing fudge",
     "enumeration": "6"
+   },
+   "solution": "BUNGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fudge",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "BUNG",
+       "note": "a bung is a stopper, and to bung a hole is to stop it up"
+      },
+      {
+       "words": "the French",
+       "at": 5,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants to halt France's output of soft sweets.",
+     "walkthrough": "'Fudge' looks like the confectionery the French are making; here it is a verb for doing a job badly.",
+     "definitionFit": "Both verbs can mean to handle something clumsily or make a mess of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fudge"
+    }
    }
   },
   {
@@ -251,7 +779,47 @@
     "text": "Commanded to carry equipment for a military body",
     "enumeration": "7"
    },
-   "solution": "BRIGADE"
+   "solution": "BRIGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a military body",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 10,
+       "note": "to carry something is to hold it, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Commanded",
+       "at": 0,
+       "gives": "BADE",
+       "note": "bade is the past tense of bid, meaning to order"
+      },
+      {
+       "words": "equipment",
+       "at": 19,
+       "gives": "RIG",
+       "note": "a rig is a set of gear, such as an oil rig or a camera rig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are ordered to haul gear for their unit.",
+     "definitionFit": "It is a large army unit, made up of several battalions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carry"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +833,35 @@
     "text": "People want to be in it",
     "enumeration": "4"
    },
-   "solution": "NEED"
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People want to be in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People want to be in it",
+       "at": 0,
+       "note": "'want' here means to lack things, not to wish for them, so ask what state such people are in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody is eager to join something fashionable.",
+     "walkthrough": "'Want' looks like 'wish', as if this were a popular club. In its older sense, to want is to go without.",
+     "definitionFit": "Those who want, in the sense of being poor or lacking essentials, are in this condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +875,53 @@
     "text": "Send a large number on deck",
     "enumeration": "7"
    },
-   "solution": "ADDRESS"
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "on places the pieces before it directly ahead of the one after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 5,
+       "gives": "A"
+      },
+      {
+       "words": "large number",
+       "at": 7,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "deck",
+       "at": 23,
+       "gives": "DRESS",
+       "note": "to deck someone out is to clothe or adorn them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of sailors is ordered up from below.",
+     "walkthrough": "'On deck' puts you aboard a ship, but 'deck' is the verb found in 'deck the halls'.",
+     "definitionFit": "Both verbs can mean to direct something, such as a letter, to a particular person or place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deck"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +935,46 @@
     "text": "Joined a non-drinker and suffered for it",
     "enumeration": "8"
    },
-   "solution": "ATTACHED"
+   "solution": "ATTACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "gives": "A"
+      },
+      {
+       "words": "non-drinker",
+       "at": 9,
+       "gives": "TT",
+       "note": "TT is short for teetotal, or a teetotaller, someone who never drinks alcohol"
+      },
+      {
+       "words": "suffered for it",
+       "at": 25,
+       "gives": "ACHED",
+       "note": "to have ached is to have suffered pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody took up with an abstainer and lived to regret it.",
+     "walkthrough": "'Joined a non-drinker' sounds like the start of a sorry tale, but the definition is only the first word.",
+     "definitionFit": "Both words say that one thing was fastened or connected to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joined"
+    }
+   }
   },
   {
    "number": 18,
@@ -307,7 +988,44 @@
     "text": "Exceptionally fine diet, though plain",
     "enumeration": "8"
    },
-   "solution": "DEFINITE"
+   "solution": "DEFINITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Exceptionally",
+       "at": 0,
+       "note": "exceptionally means in an unusual way, so the letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine",
+       "at": 14
+      },
+      {
+       "words": "diet",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The food someone lives on is simple but excellent.",
+     "walkthrough": "'Plain' looks like a description of simple cooking; here it means clear.",
+     "definitionFit": "Something plain is clear and unmistakable, with no doubt about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +1039,43 @@
     "text": "Put weight on, so sent back sweet courses",
     "enumeration": "8"
    },
-   "solution": "STRESSED"
+   "solution": "STRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put weight on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent back",
+       "at": 18,
+       "note": "sent back means returned the way it came, so the word is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweet courses",
+       "at": 28,
+       "gives": "DESSERTS",
+       "note": "desserts are the sweet courses of a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner who has grown fatter refuses the puddings.",
+     "walkthrough": "'Put weight on' looks like getting fatter; the weight here is emphasis.",
+     "definitionFit": "To put weight on a point or a syllable is to emphasise it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1089,41 @@
     "text": "Odd way to sweep",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 4,
+       "gives": "ST",
+       "note": "a way is a street, shortened to St"
+      },
+      {
+       "words": "sweep",
+       "at": 11,
+       "gives": "RANGE",
+       "note": "a sweep is the extent or scope something covers, as in the sweep of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is using a broom in a peculiar manner.",
+     "walkthrough": "'Sweep' looks like brushing a floor; here it is a noun, the extent something covers.",
+     "definitionFit": "Both words describe something peculiar or out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweep"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1137,40 @@
     "text": "Farm animals require some routine attention",
     "enumeration": "4"
    },
-   "solution": "NEAT"
+   "solution": "NEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farm animals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "require some",
+       "at": 13,
+       "note": "to require some of a thing is to use only part of it, so a run of letters is taken from the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "routine attention",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Livestock on a farm must be looked after every day.",
+     "walkthrough": "'Require' is part of the signal, so the definition is just the animals. The answer is an old word for cattle, surviving in the neat's-foot oil used on leather.",
+     "definitionFit": "It is an old word for oxen and cows, singular or plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,6 +1183,48 @@
    "clue": {
     "text": "Lay about everybody as a form of entertainment",
     "enumeration": "6"
+   },
+   "solution": "BALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a form of entertainment",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lay",
+       "at": 0,
+       "gives": "BET",
+       "note": "to lay money on something is to bet it"
+      },
+      {
+       "words": "everybody",
+       "at": 10,
+       "gives": "ALL",
+       "note": "all can mean everybody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hits out at all comers just for fun.",
+     "walkthrough": "'Lay about' reads as one phrase, to strike out wildly; split it, and 'lay' is what a gambler does with money.",
+     "definitionFit": "It is a theatrical show of dance set to music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lay"
+    }
    }
   },
   {
@@ -376,7 +1239,30 @@
     "text": "Game to give voice to one's dissatisfaction",
     "enumeration": "6"
    },
-   "solution": "GROUSE"
+   "solution": "GROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a wild bird that is shot for sport and food"
+     },
+     {
+      "text": "to give voice to one's dissatisfaction",
+      "at": 5,
+      "meaning": "to complain or grumble about something"
+     }
+    ],
+    "explanation": {
+     "surface": "People play at airing their complaints.",
+     "walkthrough": "'Game' looks like a pastime; it is the kind hunted on the moors, where the British shooting season for this bird opens on 12 August.",
+     "definitionFit": "The bird is hunted as game, and the verb means to complain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1276,48 @@
     "text": "Always being confined to quarters appears hard",
     "enumeration": "6"
    },
-   "solution": "SEVERE"
+   "solution": "SEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hard",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being confined to",
+       "at": 7,
+       "note": "being confined to a place means shut inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 25,
+       "gives": "SE",
+       "note": "S and E are south and east, two of the quarters of the compass"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever can mean always, as in 'ever hopeful'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier who is never allowed out of barracks finds life tough.",
+     "walkthrough": "The 'quarters' are not barracks but compass directions, one on each side.",
+     "definitionFit": "Both words can mean harsh or strict, as of a punishment or a winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1331,49 @@
     "text": "Fresh air — and that's essential for a man",
     "enumeration": "6"
    },
-   "solution": "ADRIAN"
+   "solution": "ADRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a man",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fresh",
+       "at": 0,
+       "note": "fresh can mean new, so the letters are put in a new order"
+      },
+      {
+       "text": "that's essential for",
+       "at": 16,
+       "note": "what is essential for something is what it is made from, so these letters are all the ingredients"
+      }
+     ],
+     "parts": [
+      {
+       "words": "air",
+       "at": 6
+      },
+      {
+       "words": "and",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No man can live without getting outdoors to breathe.",
+     "walkthrough": "'Fresh air' reads as one thing, but 'fresh' is the signal and even the little word 'and' supplies letters.",
+     "definitionFit": "It is a male first name, so the bearer is a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,7 +1387,35 @@
     "text": "A small deposit secures!",
     "enumeration": "8"
    },
-   "solution": "ADHESIVE"
+   "solution": "ADHESIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A small deposit secures!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A small deposit secures!",
+       "at": 0,
+       "note": "'deposit' is a blob of something put down, and 'secures' means fastens in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop promises to reserve goods for a modest down payment.",
+     "walkthrough": "This is the wording of a shop advertisement, but no money changes hands: the deposit is a dab of something sticky.",
+     "definitionFit": "A dab of glue, put down on a surface, holds things firmly together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deposit"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1429,29 @@
     "text": "Slight incline",
     "enumeration": "4"
    },
-   "solution": "LEAN"
+   "solution": "LEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slight",
+      "at": 0,
+      "meaning": "thin, without spare flesh"
+     },
+     {
+      "text": "incline",
+      "at": 7,
+      "meaning": "to slope or tilt to one side"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one thing, a gentle slope; cut it in two and each word defines the answer.",
+     "definitionFit": "A person of slight build is thin, and to incline is to tilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slight"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1465,33 @@
     "text": "\"Present mirth hath present .\" Shakespeare (Twelfth Night)",
     "enumeration": "8"
    },
-   "solution": "LAUGHTER"
+   "solution": "LAUGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present mirth hath present .\" Shakespeare (Twelfth Night)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Present mirth hath present .\" Shakespeare (Twelfth Night)",
+       "at": 1,
+       "note": "a quotation with its last word left out: it comes from Feste's song 'O mistress mine'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Shakespeare is quoted with a word missing.",
+     "walkthrough": "There is no wordplay, only a gap to fill. The song says to enjoy love now: 'What is love? 'Tis not hereafter', and then this line.",
+     "definitionFit": "It is the word that completes Feste's line, and the sound that mirth produces."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -460,7 +1505,41 @@
     "text": "Indifferent about a girl",
     "enumeration": "6"
    },
-   "solution": "REMISS"
+   "solution": "REMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indifferent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the top of a business letter"
+      },
+      {
+       "words": "a girl",
+       "at": 18,
+       "gives": "MISS",
+       "note": "miss is a word for a girl or young unmarried woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has no strong feelings for a young woman.",
+     "walkthrough": "'Indifferent about' reads as one phrase, but the definition stops after the first word.",
+     "definitionFit": "Someone careless of their duty is indifferent to it, showing no proper concern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 30,
@@ -473,6 +1552,44 @@
    "clue": {
     "text": "Grand tie-possibly needed pressing",
     "enumeration": "8"
+   },
+   "solution": "TREADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pressing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly needed",
+       "at": 10,
+       "note": "possibly shows that another arrangement could be what is needed, so the letters are to be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grand",
+       "at": 0
+      },
+      {
+       "words": "tie",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine piece of neckwear may have been due for ironing.",
+     "walkthrough": "'Pressing' suggests an iron on the tie; the pressing here is done with the feet.",
+     "definitionFit": "To press down with the feet, as on grapes or a pedal, is the shared sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pressing"
+    }
    }
   },
   {
@@ -486,6 +1603,30 @@
    "clue": {
     "text": "Foot's story",
     "enumeration": "6"
+   },
+   "solution": "LEGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foot",
+      "at": 0,
+      "meaning": "split the word in two and it describes where a foot is found, at the bottom of a limb"
+     },
+     {
+      "text": "story",
+      "at": 7,
+      "meaning": "a traditional tale handed down over the years"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In 1985 'Foot' suggested Michael Foot, the former Labour Party leader. Here it is the body part, and that half works only when the answer is cut into two words.",
+     "definitionFit": "A foot is the extremity of the lower limb, and a traditional tale is a story."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Foot's"
+    }
    }
   }
  ]
