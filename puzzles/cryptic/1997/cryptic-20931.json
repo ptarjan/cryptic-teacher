@@ -15,8 +15,101 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PARADE",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "PASSAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "DEPOSIT",
+    "sure": 95,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "SCOTCH",
+    "sure": 94,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CLOCKS",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "HEIRESS",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DOCTOROFMUSIC",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PHOTOGENIC",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CAUSES",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TAKEOVER",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MESS",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "IRIS",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "INKWELL",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SKEANDHU",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "LIGHT",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "GEAR",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "LANDED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +122,30 @@
    "clue": {
     "text": "Air display",
     "enumeration": "6"
+   },
+   "solution": "PARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air",
+      "at": 0,
+      "meaning": "as a verb, to make something public, such as an opinion or a grievance"
+     },
+     {
+      "text": "display",
+      "at": 4,
+      "meaning": "a show, often a ceremonial one of marching troops"
+     }
+    ],
+    "explanation": {
+     "surface": "Planes perform stunts for a crowd below.",
+     "walkthrough": "The two words read as one event in the sky; separated, 'air' is a verb.",
+     "definitionFit": "To air your views is to show them off openly, and a display may be a procession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Air"
+    }
    }
   },
   {
@@ -42,6 +159,30 @@
    "clue": {
     "text": "Crossing the channel",
     "enumeration": "7"
+   },
+   "solution": "PASSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crossing",
+      "at": 0,
+      "meaning": "a journey by sea from one side to the other"
+     },
+     {
+      "text": "the channel",
+      "at": 9,
+      "meaning": "a way through which something can move, such as water or air"
+     }
+    ],
+    "explanation": {
+     "surface": "A ferry makes its way from Dover to Calais.",
+     "walkthrough": "It reads as one trip between England and France; cut after 'crossing' and each part defines the answer.",
+     "definitionFit": "A sea voyage is a crossing, and a channel is a way through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "channel"
+    }
    }
   },
   {
@@ -55,6 +196,56 @@
    "clue": {
     "text": "Loveless sailor staggers round bars",
     "enumeration": "5"
+   },
+   "solution": "RAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bars",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "staggers round",
+       "at": 16,
+       "note": "staggering round is moving unsteadily about, so the letters lurch into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Loveless",
+         "at": 0,
+         "note": "love is a score of nil in tennis, so loveless means without the letter that looks like a zero"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 9
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely seaman lurches drunkenly from pub to pub.",
+     "walkthrough": "The pub crawl hides the definition: these bars are lengths of metal or wood, not places to drink.",
+     "definitionFit": "They are long horizontal poles, such as those of a fence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
    }
   },
   {
@@ -68,6 +259,30 @@
    "clue": {
     "text": "Settle for the account that attracts interest",
     "enumeration": "7"
+   },
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0,
+      "meaning": "sink and be laid down gradually, as sediment does, or put down"
+     },
+     {
+      "text": "account that attracts interest",
+      "at": 15,
+      "meaning": "money placed in a bank or building society to earn a return"
+     }
+    ],
+    "explanation": {
+     "surface": "A customer agrees to open a savings plan with the bank.",
+     "walkthrough": "'Settle for' sounds like accepting second best; 'for' only joins the two definitions.",
+     "definitionFit": "Silt that settles is laid down, and savings left in a bank earn interest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    }
    }
   },
   {
@@ -81,6 +296,31 @@
    "clue": {
     "text": "People of spirit",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People",
+      "at": 0,
+      "meaning": "a nation of northern Britain, named by an old-fashioned adjective"
+     },
+     {
+      "text": "spirit",
+      "at": 10,
+      "meaning": "whisky, the strong drink distilled in that same country"
+     }
+    ],
+    "explanation": {
+     "surface": "Here are some brave and lively characters.",
+     "walkthrough": "'People of spirit' suggests courage; the spirit is the kind poured from a bottle.",
+     "definitionFit": "The same word names the inhabitants north of the English border and their whisky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -94,6 +334,35 @@
    "clue": {
     "text": "They may be put on in spring",
     "enumeration": "6"
+   },
+   "solution": "CLOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be put on in spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be put on in spring",
+       "at": 0,
+       "note": "to put these on is to move them forward, which is done by an hour when summer time begins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lighter clothes come out as the weather warms up.",
+     "walkthrough": "'Put on' suggests wearing something; in Britain, as elsewhere, the hour goes forward in spring.",
+     "definitionFit": "Timepieces are advanced by an hour each spring for summer time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -113,6 +382,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THESOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going from Portsmouth to Ryde",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reserved",
+       "at": 11,
+       "note": "read as re-served, meaning served up again, so the letters are dished out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten hotels",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller has booked plenty of accommodation for a trip to the Isle of Wight.",
+     "walkthrough": "'Reserved' suggests booked rooms, but it needs reading as 're-served'. Ryde is a town on the Isle of Wight, off England's south coast.",
+     "definitionFit": "This strait is the water you cross on the ferry from Portsmouth, on the mainland, to Ryde on the Isle of Wight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reserved"
+    }
    }
   },
   {
@@ -126,6 +430,35 @@
    "clue": {
     "text": "She takes after her father?",
     "enumeration": "7"
+   },
+   "solution": "HEIRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She takes after her father?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She takes after her father?",
+       "at": 0,
+       "note": "to take after can mean to receive property later than its previous owner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl resembles her dad.",
+     "walkthrough": "'Takes after' suggests a family likeness; here she takes possession once her father has died.",
+     "definitionFit": "A daughter who inherits takes the estate after her father has had it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -149,6 +482,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOCTOROFMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he prescribe medicines by the score?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he prescribe medicines by the score?",
+       "at": 0,
+       "note": "a score is also a written copy of a composition, so the title belongs to a university graduate rather than a physician"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless physician hands out pills in twenties.",
+     "walkthrough": "'By the score' suggests large numbers, but this score has notes and staves; the title is a university degree.",
+     "definitionFit": "The holder of this higher degree has a medical-sounding title but studies composers' scores."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -162,6 +524,41 @@
    "clue": {
     "text": "It's a rum drink",
     "enumeration": "4"
+   },
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rum",
+       "at": 7,
+       "note": "rum is an old British word for odd or strange, so the letters take an odd order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone identifies the sailor's favourite tipple in the glass.",
+     "walkthrough": "'Rum drink' wants to be one phrase, but 'rum' here means peculiar and the drink is a wine.",
+     "definitionFit": "It is a sparkling white wine from north-west Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -175,6 +572,35 @@
    "clue": {
     "text": "Likely to appeal after being shot",
     "enumeration": "10"
+   },
+   "solution": "PHOTOGENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Likely to appeal after being shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Likely to appeal after being shot",
+       "at": 0,
+       "note": "the shooting is done with a camera, and the appeal is to those who look at the result"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wounded victim will probably plead for help or take the matter to court.",
+     "walkthrough": "'Shot' suggests a gun and 'appeal' a plea; think of a camera and of attractiveness.",
+     "definitionFit": "Someone who looks attractive in pictures appeals once the camera has clicked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -188,6 +614,34 @@
    "clue": {
     "text": "Reasons for which people fight",
     "enumeration": "6"
+   },
+   "solution": "CAUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reasons for which people fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reasons for which people fight",
+       "at": 0,
+       "note": "these are both the grounds that start a quarrel and the ideals or movements that campaigners champion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historian considers why nations go to war.",
+     "walkthrough": "Both senses apply: what brings a fight about, and the principles that people fight on behalf of.",
+     "definitionFit": "They are grounds for a conflict, and also the movements campaigners battle for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reasons"
+    }
    }
   },
   {
@@ -201,6 +655,35 @@
    "clue": {
     "text": "An absorbing business transaction",
     "enumeration": "8"
+   },
+   "solution": "TAKEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An absorbing business transaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An absorbing business transaction",
+       "at": 0,
+       "note": "absorbing is meant literally: one company swallows up another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commercial deal proves fascinating to those involved.",
+     "walkthrough": "'Absorbing' looks like 'engrossing', but the company buying does the soaking up.",
+     "definitionFit": "When one firm acquires control of another, it absorbs it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "absorbing"
+    }
    }
   },
   {
@@ -214,6 +697,48 @@
    "clue": {
     "text": "Recovery results in delight round the City",
     "enumeration": "9"
+   },
+   "solution": "RECAPTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recovery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 28,
+       "note": "round means surrounding, so one piece is placed on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "delight",
+       "at": 20,
+       "gives": "RAPTURE",
+       "note": "rapture is intense joy"
+      },
+      {
+       "words": "the City",
+       "at": 34,
+       "gives": "EC",
+       "note": "EC is the postcode area (East Central) of the City of London, its financial district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Financiers are overjoyed as the economy picks up.",
+     "walkthrough": "The surface suggests an upturn in the markets; the recovery here is of something lost or escaped.",
+     "definitionFit": "Taking back something seized or escaped is a recovery of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recovery"
+    }
    }
   },
   {
@@ -228,6 +753,55 @@
     "text": "I'm in a state of exhilaration",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "ANIMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exhilaration",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in means inside, so one piece is contained by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "state",
+         "at": 9,
+         "gives": "NATION",
+         "note": "a nation is a sovereign state"
+        },
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is feeling wildly happy.",
+     "walkthrough": "'State' looks like a state of mind, but it is a country.",
+     "definitionFit": "Both describe liveliness and high spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -241,6 +815,31 @@
    "clue": {
     "text": "Where officers eat pickle",
     "enumeration": "4"
+   },
+   "solution": "MESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where officers eat",
+      "at": 0,
+      "meaning": "the communal dining place of a military unit"
+     },
+     {
+      "text": "pickle",
+      "at": 19,
+      "meaning": "an awkward or troublesome situation, as in 'in a pretty pickle'"
+     }
+    ],
+    "explanation": {
+     "surface": "Military men have a favourite spot for enjoying their chutney.",
+     "walkthrough": "'Pickle' looks like the food on the officers' plates, but it is a separate definition meaning trouble.",
+     "definitionFit": "Officers dine together in one, and being in a pickle is being in a muddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pickle"
+    }
    }
   },
   {
@@ -254,6 +853,35 @@
    "clue": {
     "text": "Flag raised in the garden",
     "enumeration": "4"
+   },
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flag raised in the garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flag raised in the garden",
+       "at": 0,
+       "note": "a flag is also a plant with sword-shaped leaves, and gardeners raise plants by growing them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hoists a banner on the lawn.",
+     "walkthrough": "'Raised' suggests a flagpole, but gardeners raise flowers, and 'flag' is the common name of one.",
+     "definitionFit": "Flag is another name for this flower, which is cultivated in gardens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flag"
+    }
    }
   },
   {
@@ -267,6 +895,35 @@
    "clue": {
     "text": "What old scholars often dipped into",
     "enumeration": "7"
+   },
+   "solution": "INKWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What old scholars often dipped into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What old scholars often dipped into",
+       "at": 0,
+       "note": "the dipping is literal, and was done with the nib of a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Learned men of the past browsed through their favourite books.",
+     "walkthrough": "'Dipped into' suggests browsing a book; school desks once had a small pot into which pupils dipped their pens.",
+     "definitionFit": "Pupils once dipped their pens in this pot set into the school desk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dipped"
+    }
    }
   },
   {
@@ -281,6 +938,40 @@
     "text": "Tender feeling from a foe in fact is odd",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "AFFECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tender feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is odd",
+       "at": 34,
+       "note": "something odd is strange or irregular, so the letters fall into an irregular order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foe in fact",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange when an enemy shows you genuine warmth.",
+     "walkthrough": "The 'a' before 'foe' supplies no letter: 'foe in fact' already has all nine.",
+     "definitionFit": "It is fondness, a gentle emotion towards someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
@@ -294,6 +985,46 @@
    "clue": {
     "text": "Letter that is spelt badly",
     "enumeration": "7"
+   },
+   "solution": "EPISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 21,
+       "note": "badly means in a poor or faulty way, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 7,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning 'that is'"
+      },
+      {
+       "words": "spelt",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's correspondence is full of mistakes.",
+     "walkthrough": "'Letter' could be a character of the alphabet, but it is the kind sent by post.",
+     "definitionFit": "It is a formal word for a written message, such as those of St Paul in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -313,6 +1044,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outside",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Available",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "open can mean available, as when a job or an offer is still open"
+      },
+      {
+       "words": "to discuss",
+       "at": 10,
+       "gives": "AIR",
+       "note": "to air a matter is to discuss it publicly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is free for a chat out of doors.",
+     "definitionFit": "Used before a noun, it describes something held outdoors, as an outside concert is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Available"
+    }
    }
   },
   {
@@ -326,6 +1091,41 @@
    "clue": {
     "text": "Publicity wrong for counsel",
     "enumeration": "6"
+   },
+   "solution": "ADVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counsel",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Publicity",
+       "at": 0,
+       "gives": "AD",
+       "note": "an ad is a piece of publicity, short for advertisement"
+      },
+      {
+       "words": "wrong",
+       "at": 10,
+       "gives": "VICE",
+       "note": "vice is wickedness or wrongdoing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Press coverage is harmful to a barrister.",
+     "walkthrough": "'Counsel' suggests a courtroom lawyer, but it means guidance.",
+     "definitionFit": "Counsel is guidance or recommendations offered to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counsel"
+    }
    }
   },
   {
@@ -345,6 +1145,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SKEANDHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arm on the leg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arm on the leg",
+       "at": 0,
+       "note": "an arm can be a weapon, and this one is carried in the stocking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two limbs are oddly placed, one resting on the other.",
+     "walkthrough": "The arm is a weapon: the small dagger tucked into the top of the stocking in Scottish Highland dress.",
+     "definitionFit": "It is a dagger, an arm in the military sense, worn against the calf with a kilt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Arm"
+    }
    }
   },
   {
@@ -356,7 +1185,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Filed perhaps, or not filled!",
+    "text": "Filled perhaps, or not filled!",
     "enumeration": "3-3",
     "separators": [
      {
@@ -364,6 +1193,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ILLFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not filled",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 7,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Filled",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody is sure whether the thing is full or empty.",
+     "walkthrough": "The clue seems to contradict itself: 'filled' supplies the letters while 'not filled' gives the meaning.",
+     "definitionFit": "Someone given too little to eat has not been filled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Filled"
+    }
    }
   },
   {
@@ -377,6 +1241,31 @@
    "clue": {
     "text": "A fair solution to the clue",
     "enumeration": "5"
+   },
+   "solution": "LIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair",
+      "at": 2,
+      "meaning": "pale in colour, as hair or skin may be"
+     },
+     {
+      "text": "solution to the clue",
+      "at": 7,
+      "meaning": "in crossword jargon, the word entered in the grid in response to a clue"
+     }
+    ],
+    "explanation": {
+     "surface": "A setter plays by the rules, and the answer is reasonable.",
+     "walkthrough": "'Fair' suggests just, but it means pale. The other half is crossword jargon for an answer in the grid.",
+     "definitionFit": "Fair hair is pale, and crossword setters use the same word for an entry in the grid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
    }
   },
   {
@@ -390,6 +1279,70 @@
    "clue": {
     "text": "From vice I'd reformed in stir, possibly? On the contrary",
     "enumeration": "10"
+   },
+   "solution": "RECIDIVIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From vice I'd reformed in stir, possibly? On the contrary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one group of letters is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 32,
+         "note": "possibly points to another possible arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stir",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reformed",
+         "at": 14,
+         "note": "reformed means formed again, so the letters are put into a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vice I'd",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A former convict is asked whether prison cured any bad habits, and denies it.",
+     "walkthrough": "'Stir' is slang for prison. The whole clue also describes the answer: 'On the contrary' has the speaker admit that jail brought no reform.",
+     "definitionFit": "This is a habitual criminal who relapses, the opposite of one whom jail has cured."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reformed"
+    }
    }
   },
   {
@@ -403,6 +1356,31 @@
    "clue": {
     "text": "Equipment that must be regularly changed in the car",
     "enumeration": "4"
+   },
+   "solution": "GEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equipment",
+      "at": 0,
+      "meaning": "the kit or tackle needed for an activity, such as climbing or fishing"
+     },
+     {
+      "text": "that must be regularly changed in the car",
+      "at": 10,
+      "meaning": "what a driver selects with a stick or lever to suit the speed"
+     }
+    ],
+    "explanation": {
+     "surface": "Some part of a vehicle keeps wearing out and needs replacing.",
+     "walkthrough": "'Changed' suggests replacing a worn part, but the driver does this change with a lever while driving.",
+     "definitionFit": "It is the kit for an activity, and what a driver shifts between first and top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "changed"
+    }
    }
   },
   {
@@ -416,6 +1394,30 @@
    "clue": {
     "text": "Arrived like rural gentry",
     "enumeration": "6"
+   },
+   "solution": "LANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrived",
+      "at": 0,
+      "meaning": "came down at the end of a flight, or came ashore"
+     },
+     {
+      "text": "like rural gentry",
+      "at": 8,
+      "meaning": "owning country estates, as the traditional upper class did"
+     }
+    ],
+    "explanation": {
+     "surface": "Visitors turned up looking like country squires.",
+     "walkthrough": "'Like' seems to describe the manner of arrival, but 'like rural gentry' is a second definition: possessing estates.",
+     "definitionFit": "A plane that has touched down has arrived, and the country gentry own estates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -429,6 +1431,49 @@
    "clue": {
     "text": "Non-drinker is improved when drink gets a hold on him",
     "enumeration": "6"
+   },
+   "solution": "BETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "improved",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets a hold on",
+       "at": 35,
+       "note": "getting a hold on something means gripping it from both sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 29,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      },
+      {
+       "words": "Non-drinker",
+       "at": 0,
+       "gives": "TT",
+       "note": "TT is short for teetotal or teetotaller, someone who never drinks alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teetotaller becomes a finer person once addicted to alcohol.",
+     "walkthrough": "The definition sits unusually in the middle of the clue, and 'him' refers back to the non-drinker.",
+     "definitionFit": "Someone who has improved after an illness is in a superior state of health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hold"
+    }
    }
   }
  ]
