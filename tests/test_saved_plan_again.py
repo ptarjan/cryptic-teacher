@@ -3,12 +3,10 @@
 import datetime
 import json
 import os
-import pathlib
-import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
-import _calls  # noqa: E402
-import local_mirror  # noqa: E402
+import _calls
+import _path  # puts tools/ on sys.path
+import local_mirror
 
 
 def test_a_unit_read_after_the_plan_but_before_its_own_cutoff_is_still_due(tmp_path):
