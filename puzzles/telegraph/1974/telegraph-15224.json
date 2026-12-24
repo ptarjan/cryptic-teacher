@@ -108,7 +108,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -603,10 +604,40 @@
     "enumeration": "4"
    },
    "solution": "BANG",
-   "annotationWithheld": {
-    "why": "'Cardinal sacked? A big noise, too!' - N (cardinal point) inside BAG, but 'sacked' has to give both BAG and the container indicator, one word doing two jobs",
-    "clue": "Cardinal sacked? A big noise, too!.",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A big noise, too",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "sacked",
+       "at": 9,
+       "gives": "BAG",
+       "note": "sacked means in a bag"
+      },
+      {
+       "words": "Cardinal",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the four cardinal points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior churchman, an important figure, has been dismissed from his post.",
+     "walkthrough": "'A big noise' is slang for an important person, which suits the churchman; here it is a real sound.",
+     "definitionFit": "An explosion or a slammed door makes this loud sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sacked"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -197,10 +198,32 @@
     "enumeration": "10"
    },
    "solution": "ULTIMATELY",
-   "annotationWithheld": {
-    "why": "I tame Tully,-at last (10): the anagram of I TAME TULLY gives the answer for 'at last', but no clue word signals the anagram, and the model shape cannot record an indicator-less anagram",
-    "clue": "I tame Tully,-at last",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at last",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I tame Tully",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After long effort, someone gets the wild Tully under control.",
+     "walkthrough": "Tully is an old English name for the Roman orator Cicero, but here the name only supplies letters.",
+     "definitionFit": "Both mean in the end, when everything else is over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tame"
+    }
    }
   },
   {
