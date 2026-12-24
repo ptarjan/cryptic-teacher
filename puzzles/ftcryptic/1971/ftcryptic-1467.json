@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1489,10 +1490,32 @@
     "enumeration": "6"
    },
    "solution": "UNISON",
-   "annotationWithheld": {
-    "why": "'See that the noun is in complete agreement': the answer is an anagram of 'noun is', defined by 'complete agreement', but the clue has no anagram indicator",
-    "clue": "See that the noun is in complete agreement",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complete agreement",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "noun is",
+       "at": 13,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar teacher wants a word to match the rest of its sentence.",
+     "walkthrough": "'Agreement' looks like the grammatical kind, matching number and gender, but it is general harmony.",
+     "definitionFit": "People who speak or act as one are in perfect harmony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agreement"
+    }
    }
   }
  ]
