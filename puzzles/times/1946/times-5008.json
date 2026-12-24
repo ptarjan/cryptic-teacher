@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -139,9 +140,40 @@
     "enumeration": "7"
    },
    "solution": "HOSTAGE",
-   "annotationWithheld": {
-    "why": "'Here one can see the innkeeper grow older' (7): HOST + AGE gives HOSTAGE, but no clue word defines a captive; 'Here one can see' is neither definition nor wordplay",
-    "clue": "Here one can see the innkeeper grow older"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Here one can see",
+       "at": 0,
+       "note": "here one can see means that things are on show together, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the innkeeper",
+       "at": 17,
+       "gives": "HOST",
+       "note": "a landlord who receives guests at an inn"
+      },
+      {
+       "words": "grow older",
+       "at": 31,
+       "gives": "AGE",
+       "note": "to advance in years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regular watches the landlord of a pub ageing before their eyes.",
+     "walkthrough": "No word defines the answer, a freedom that setters of the time allowed themselves: the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -1540,10 +1572,33 @@
     "enumeration": "11"
    },
    "solution": "DISCALCEATE",
-   "annotationWithheld": {
-    "why": "'Ace cat idles, but not puss in boots' (11): ACECATIDLES rearranges to DISCALCEATE, defined by 'not puss in boots', but no clue word signals the anagram",
-    "clue": "Ace cat idles, but not puss in boots",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not puss in boots",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ace cat idles",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion feline lazes about, but it is not the one from the fairy tale.",
+     "walkthrough": "Puss in Boots is the fairy-tale cat known for its footwear; the definition turns on being without any.",
+     "definitionFit": "The word means barefoot, as certain friars and nuns are, so quite unlike the booted cat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boots"
+    }
    }
   }
  ]

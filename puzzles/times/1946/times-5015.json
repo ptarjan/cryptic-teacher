@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -979,10 +980,32 @@
     "enumeration": "7"
    },
    "solution": "OBSERVE",
-   "annotationWithheld": {
-    "why": "'Verbose remark': the letters of 'Verbose' rearrange to the answer and 'remark' defines it, but no clue word signals the anagram, unless 'remark' does two jobs.",
-    "clue": "Verbose remark",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remark",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Verbose",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comment that uses far too many words.",
+     "walkthrough": "'Remark' reads as a noun, but it is a verb here.",
+     "definitionFit": "As verbs, both can mean to say something by way of comment, or to notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remark"
+    }
    }
   },
   {
