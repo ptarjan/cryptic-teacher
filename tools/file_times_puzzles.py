@@ -573,9 +573,10 @@ def build(rec, row, series, date):
     return file_blog_puzzles.build(rec, row, series, date, setter(rec, series))
 
 
-def run(grids=tg.OUT, parsed=tg.PARSED, write=True, listing=None, newest=None):
+def run(grids=tg.OUT, parsed=tg.PARSED, write=True, listing=None, newest=None, tool="tools/file_times_puzzles.py"):
+    """File `grids` as the Times's rows, named as `tool`'s."""
     source = file_blog_puzzles.Source(
-        tool="tools/file_times_puzzles.py", target=target,
+        tool=tool, target=target,
         print_dates=lambda recs, renumbered: print_dates(recs, listing, renumbered),
         setter=setter, run=numbering, tidy=tftt.tidy)
     return file_blog_puzzles.run(source, grids, parsed, write=write, newest=newest)

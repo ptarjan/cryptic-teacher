@@ -166,13 +166,8 @@ def main(argv=None):
 def file_all(write=True):
     """File every grid in GRIDS the way tools/file_times_puzzles.py files the
     blog's, named as this tool's."""
-    import file_blog_puzzles
     import file_times_puzzles as ftp
-    source = file_blog_puzzles.Source(
-        tool=TOOL, target=ftp.target,
-        print_dates=lambda recs, renumbered: ftp.print_dates(recs, None, renumbered),
-        setter=ftp.setter, run=ftp.numbering, tidy=ftp.tftt.tidy)
-    return file_blog_puzzles.run(source, GRIDS, PARSED, write=write)
+    return ftp.run(GRIDS, PARSED, write=write, tool=TOOL)
 
 
 if __name__ == "__main__":
