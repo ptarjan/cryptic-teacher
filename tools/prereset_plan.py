@@ -4549,8 +4549,7 @@ def cold_hold(rows, asked=(), solve_blocked=()):
     prioritize getting the solutions we need and only cold solve when a solution isn't there". Every puzzle
     without all its answers (a clues-only one, a partly keyed one, a model's partial solve) waits, except the hand
     requests (`asked`), a puzzle already solved by a run that withdrew (kept_fill) and the puzzles
-    solutions_wanted.released lets go (no solution source exists, the solution
-    page was read or fetched with no luck for a bounded time, or a recent prize puzzle whose key is not out yet);
+    solutions_wanted.released lets go (every one its hold list, tools/data/cold_hold.tsv, does not hold today);
     runs already in flight finish. One gate for the start-of-run queue (print_backlog), the in-run re-plan
     (waiting_ids), the launch (--cold-held) and the nightly picker (daily_update.sh)."""
     import solutions_wanted

@@ -1330,9 +1330,8 @@ from prereset_plan import small_series, requested, cold_hold, refresh_release, h
 from fetch_puzzle import clue_index
 small = small_series()
 # Cold solves are held (owner 12-10, prereset_plan.cold_hold, the burn's own gate): the nightly offers only the hand
-# requests (tools/data/burn_requests.json) and the puzzles solutions_wanted.released lets go (no solution source
-# exists, its page was read or its fetch tried for a bounded time, a recent prize puzzle whose key is not out);
-# every other answerless puzzle waits for its solution.
+# requests (tools/data/burn_requests.json) and the puzzles solutions_wanted.released lets go; those its hold list
+# (tools/data/cold_hold.tsv) holds today wait for their solution.
 _by_id = {p["id"]: p for p in idx["puzzles"]}
 _clues_only = held_rows_cached(Path("clues_only"))
 def is_copy(pid):
