@@ -24,15 +24,24 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 60 crossings, 0 conflicts, 3-down, 9-down left blank (its definition is mid-clue)",
+  "check": "28 entries, 60 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "3-down",
-   "9-down"
-  ]
+  "looked": {
+   "24-down": {
+    "answer": "SPORT",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SCRUPLE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -190,10 +199,49 @@
     "text": "Yes, doctor, Nell is thinly disguised",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Yes, doctor, Nell is thinly disguised",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "SLENDERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thinly",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguised",
+       "at": 28,
+       "note": "something disguised has had its appearance changed, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes",
+       "at": 0
+      },
+      {
+       "words": "doctor",
+       "at": 5,
+       "gives": "DR",
+       "note": "Dr is the usual short form of the title doctor"
+      },
+      {
+       "words": "Nell",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's friend assures the doctor that Nell's disguise is not fooling anyone.",
+     "walkthrough": "'Thinly disguised' reads as one phrase, but it must be split: the definition is the single word 'thinly', sitting unusually in the middle of the clue.",
+     "definitionFit": "Something built on slim, narrow lines is made thinly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thinly"
+    }
    }
   },
   {
@@ -483,10 +531,74 @@
      }
     ]
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Rock bands which ignore hot food when absorbed by clues",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "CLUBSANDWICHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 28,
+      "note": "a mass noun, covering several items to eat"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when absorbed by",
+       "at": 33,
+       "note": "something absorbed is taken in and surrounded, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clues",
+       "at": 50
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Rock",
+         "at": 0,
+         "note": "to rock something is to shake it about, so the letters are jolted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "ignore",
+           "at": 17,
+           "note": "to ignore something is to leave it out, so a letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bands which",
+           "at": 5
+          },
+          {
+           "words": "hot",
+           "at": 24,
+           "gives": "H",
+           "note": "H is the abbreviation for hot, as marked on taps"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians are so engrossed in solving a puzzle that they let their dinner go cold.",
+     "walkthrough": "'Rock bands' looks like groups of musicians, and 'hot food' like a cooked meal; split both phrases. The definition is the single word 'food', in the middle of the clue.",
+     "definitionFit": "They are a filling snack of toasted bread layered with chicken, bacon and salad, so an example of something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rock"
+    }
    }
   },
   {

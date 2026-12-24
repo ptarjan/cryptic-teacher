@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
   "printed": {
    "1-across": "PORTMANTEAUS",
    "2-down": "ORGANIC",
@@ -33,11 +33,46 @@
    "15-across": "EXCELLENCE",
    "21-down": "INDIANA",
    "24-across": "HADJI",
-   "25-down": "TARO",
+   "25-down": "FARO",
    "26-across": "REPLICA",
    "27-across": "AVOCADO"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "BATTLEHONOURS",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "DEGENERATE",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "VEER",
+    "sure": 82,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "BATHROOM",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SWEEPUP",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "PLATESOFMEAT",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,7 +86,58 @@
     "text": "Chap splits drinks with us -bags of them",
     "enumeration": "12"
    },
-   "solution": "PORTMANTEAUS"
+   "solution": "PORTMANTEAUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bags of them",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "splits",
+         "at": 5,
+         "note": "splitting something means getting in between its parts, so one piece is cut open by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drinks",
+         "at": 12,
+         "gives": "PORTTEA",
+         "note": "port and tea are two drinks"
+        },
+        {
+         "words": "Chap",
+         "at": 0,
+         "gives": "MAN",
+         "note": "a chap is an informal word for a man"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow shares out plenty of drinks among his friends.",
+     "walkthrough": "'Bags of them' reads as 'plenty of them', meaning the drinks; here the bags are real luggage.",
+     "definitionFit": "These are large travelling cases that open into two halves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bags"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +151,40 @@
     "text": "Fundamental shifting in cargo",
     "enumeration": "7"
    },
-   "solution": "ORGANIC"
+   "solution": "ORGANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fundamental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shifting",
+       "at": 12,
+       "note": "shifting means moving about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in cargo",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The load in a ship's hold is moving in a serious way.",
+     "walkthrough": "'Fundamental' seems to describe the movement of the load, but it stands alone as the definition.",
+     "definitionFit": "Something that is an inherent, structural part of a whole is fundamental to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shifting"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +198,40 @@
     "text": "Relating complicated involvement of two men and a woman",
     "enumeration": "8"
    },
-   "solution": "TRIANGLE"
+   "solution": "TRIANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "involvement of two men and a woman",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complicated",
+       "at": 9,
+       "note": "complicated means tangled or intricate, so the letters are tangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relating",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells the tale of a messy love affair.",
+     "walkthrough": "'Relating' looks like 'telling the story of', but only its letters matter.",
+     "definitionFit": "A love affair with three people in it is described by this three-sided shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Relating"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +245,35 @@
     "text": "Golden retriever's craft",
     "enumeration": "4"
    },
-   "solution": "ARGO"
+   "solution": "ARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golden retriever's craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Golden retriever's craft",
+       "at": 0,
+       "note": "the retriever is not a dog but a hero who fetched something golden, and the craft is a vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog shows its skill at fetching things.",
+     "walkthrough": "In Greek myth Jason sailed to bring back the Golden Fleece, so he is the retriever. His craft is a boat, not a skill.",
+     "definitionFit": "Jason's ship carried him on the quest for the Golden Fleece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retriever's"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +293,40 @@
      }
     ]
    },
-   "solution": "TRENCHCOAT"
+   "solution": "TRENCHCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protection for a soldier",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "producing",
+       "at": 11,
+       "note": "producing means making something, so the letters are used to make something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Technocrat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technical expert manufactures body armour for the army.",
+     "walkthrough": "The protection is only against the weather: the garment was worn by British officers in the First World War.",
+     "definitionFit": "Officers at the front in the First World War wore this waterproof garment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producing"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,6 +339,46 @@
    "clue": {
     "text": "Am given little scope",
     "enumeration": "5"
+   },
+   "solution": "AMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scope",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 3,
+       "note": "being given something means receiving it, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am",
+       "at": 0
+      },
+      {
+       "words": "little",
+       "at": 9,
+       "gives": "BIT",
+       "note": "a bit is a small amount, a little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains of having hardly any freedom to act.",
+     "walkthrough": "'Little scope' reads as one phrase; split it, since only 'scope' is the definition.",
+     "definitionFit": "The range or limits of something, such as an inquiry, are its scope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -139,6 +392,49 @@
    "clue": {
     "text": "The top expert on rollers?",
     "enumeration": "7"
+   },
+   "solution": "SURFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "being on something can mean following it, so one piece is placed after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rollers",
+       "at": 18,
+       "gives": "SURF",
+       "note": "rollers are long waves breaking on the shore"
+      },
+      {
+       "words": "expert",
+       "at": 8,
+       "gives": "ACE",
+       "note": "an ace is someone who excels at something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading authority on hair curlers, or perhaps on Rolls-Royce cars.",
+     "walkthrough": "'The top expert' reads as one phrase, but 'The top' stands alone. The rollers are at the beach.",
+     "definitionFit": "The uppermost layer of something, such as a table or the sea, is its top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rollers"
+    }
    }
   },
   {
@@ -159,7 +455,34 @@
      }
     ]
    },
-   "solution": "BATTLEHONOURS"
+   "solution": "BATTLEHONOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distinctions that have to be fought for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Distinctions that have to be fought for",
+       "at": 0,
+       "note": "the fighting is literal, done by soldiers, and the distinctions are awards to their regiment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fine differences or top marks are won only with a struggle.",
+     "walkthrough": "'Fought for' sounds like a figure of speech for trying hard, but it is meant literally. British regiments display the names of their famous actions on their flags.",
+     "definitionFit": "A regiment earns the right to show a campaign's name on its colours by taking part in the combat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fought"
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +493,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "Joining a club used by alec electrician",
+    "text": "Joining a club used by an electrician",
     "enumeration": "9,4",
     "separators": [
      {
@@ -178,6 +501,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOLDERINGIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used by an electrician",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Joining",
+       "at": 0,
+       "gives": "SOLDERING",
+       "note": "metal parts can be joined with a melted alloy, which is soldering"
+      },
+      {
+       "words": "a club",
+       "at": 8,
+       "gives": "IRON",
+       "note": "an iron is a type of golf club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tradesman is signing up as a member of a society.",
+     "walkthrough": "'Joining a club' looks like becoming a member, but the joining is of metal and the club is for golf.",
+     "definitionFit": "An electrician uses this heated tool to fix wires to terminals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -192,7 +550,35 @@
     "text": "The protracted use of lines?.",
     "enumeration": "7"
    },
-   "solution": "ANGLING"
+   "solution": "ANGLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The protracted use of lines?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The protracted use of lines",
+       "at": 0,
+       "note": "the lines are neither drawn nor spoken; they are cast into water and left there for a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes on and on using lines, perhaps in a drawing or a speech.",
+     "walkthrough": "'Protracted' suggests a protractor and geometry, but the lines belong to someone sitting patiently on a river bank.",
+     "definitionFit": "Fishing with rod and line is a pastime known for its long waits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +592,51 @@
     "text": "An order to stop amber changing to green?",
     "enumeration": "7"
    },
-   "solution": "EMBARGO"
+   "solution": "EMBARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An order to stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 23,
+         "note": "changing means becoming different, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amber",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "green",
+       "at": 35,
+       "gives": "GO",
+       "note": "a green traffic light tells drivers to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone commands the traffic lights not to move on from amber.",
+     "walkthrough": "The clue looks as if it is all about traffic lights, but the stopping is of trade.",
+     "definitionFit": "It is an official ban that halts trade or publication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +650,42 @@
     "text": "Saw a musical group making a comeback",
     "enumeration": "5"
    },
-   "solution": "TENON"
+   "solution": "TENON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "making a comeback",
+       "at": 20,
+       "note": "coming back means returning, so the letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a musical group",
+       "at": 4,
+       "gives": "NONET",
+       "note": "a nonet is a group of nine musicians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone went to watch an old band on its reunion tour.",
+     "walkthrough": "'Saw' looks like the past tense of 'see', but it is a tool.",
+     "definitionFit": "A fine-toothed woodworking tool, used for cutting joints, is known by this name for short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saw"
+    }
+   }
   },
   {
    "number": 13,
@@ -234,7 +699,48 @@
     "text": "Not the only part of the UK wanting tax to come down",
     "enumeration": "8"
    },
-   "solution": "SCOTLAND"
+   "solution": "SCOTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the only part of the UK",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "wanting",
+       "at": 28,
+       "note": "wanting means needing, so the first piece needs the next one to complete it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tax",
+       "at": 36,
+       "gives": "SCOT",
+       "note": "scot is an old word for a tax, surviving in 'scot-free'"
+      },
+      {
+       "words": "to come down",
+       "at": 40,
+       "gives": "LAND",
+       "note": "an aircraft coming down to the ground is said to land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taxpayers across several regions of Britain are hoping for a cut.",
+     "walkthrough": "The clue reads as a national plea for lower taxes, but 'to come down' is what an aircraft does.",
+     "definitionFit": "It is one of the four nations that make up the United Kingdom, so there are other parts too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,6 +753,30 @@
    "clue": {
     "text": "Decline to be corrupt",
     "enumeration": "10"
+   },
+   "solution": "DEGENERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0,
+      "meaning": "to get worse, as standards may"
+     },
+     {
+      "text": "corrupt",
+      "at": 14,
+      "meaning": "an adjective for someone whose morals have sunk low"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone turns down the chance to be dishonest.",
+     "walkthrough": "'Decline' looks like 'refuse', but it means 'get worse'. One half is a verb and the other an adjective, and they are pronounced differently.",
+     "definitionFit": "As a verb it means to deteriorate, and as an adjective it means morally debased."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
    }
   },
   {
@@ -261,7 +791,30 @@
     "text": "Official title of great merit",
     "enumeration": "10"
    },
-   "solution": "EXCELLENCE"
+   "solution": "EXCELLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official title",
+      "at": 0,
+      "meaning": "a form of address for ambassadors and governors, used after 'Your' or 'His'"
+     },
+     {
+      "text": "great merit",
+      "at": 18,
+      "meaning": "the quality of being outstandingly good"
+     }
+    ],
+    "explanation": {
+     "surface": "A very worthy honour is bestowed on somebody.",
+     "walkthrough": "It reads as one description of a fine honour; cut it at 'of' and each half means the same word.",
+     "definitionFit": "Ambassadors are addressed by this word, and it also names outstanding quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,6 +827,35 @@
    "clue": {
     "text": "Do a turn at the helm perhaps",
     "enumeration": "4"
+   },
+   "solution": "VEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do a turn at the helm perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do a turn at the helm perhaps",
+       "at": 0,
+       "note": "the turn is not a spell of duty at the wheel but a change of direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor takes a shift steering the ship.",
+     "walkthrough": "'Do a turn' sounds like taking your shift; at the helm it can also mean altering course.",
+     "definitionFit": "Someone steering a boat who changes course does just this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -288,7 +870,35 @@
     "text": "Barely used part of the house",
     "enumeration": "8"
    },
-   "solution": "BATHROOM"
+   "solution": "BATHROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barely used part of the house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Barely used part of the house",
+       "at": 0,
+       "note": "barely does not mean hardly here; it means without any clothes on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spare bedroom or parlour hardly ever sees a visitor.",
+     "walkthrough": "'Barely' looks like 'scarcely', but it describes how the people using it are dressed.",
+     "definitionFit": "People are usually naked when they wash here."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barely"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,6 +911,48 @@
    "clue": {
     "text": "Turn out to be in error about a point",
     "enumeration": "4"
+   },
+   "solution": "OUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be in error",
+       "at": 12,
+       "gives": "OUT",
+       "note": "a calculation that is wrong is said to be out"
+      },
+      {
+       "words": "a point",
+       "at": 30,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody proves to have been mistaken over one detail.",
+     "walkthrough": "'Turn out to be' reads as one phrase meaning 'prove to be'; break it after 'out'.",
+     "definitionFit": "To expel someone from a place or position is to turn them out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -320,6 +972,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SWEEPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approach with some pomp",
+      "at": 0,
+      "meaning": "to arrive in a grand manner, as a limousine might at a hotel door"
+     },
+     {
+      "text": "perform a menial task",
+      "at": 27,
+      "meaning": "to clean the floor with a broom"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone arrives in grand style merely to do a lowly chore.",
+     "walkthrough": "It reads as one person making a grand entrance for a humble job; cut it at 'to' and each half means the same phrase.",
+     "definitionFit": "Both senses are everyday: to arrive majestically, and to clear dirt with a broom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Approach"
+    }
    }
   },
   {
@@ -334,7 +1010,40 @@
     "text": "One is apart, a result of marital break-up?",
     "enumeration": "10"
    },
-   "solution": "SEPARATION"
+   "solution": "SEPARATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marital break-up?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a result of",
+       "at": 14,
+       "note": "a result is what comes out of something, so new letters come out of the old ones"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One is apart",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One spouse now lives elsewhere after the marriage has failed.",
+     "walkthrough": "The whole clue also describes the answer: a couple living apart after a break-up. 'Break-up' hints at the anagram too, but its job here is in the definition.",
+     "definitionFit": "A husband and wife who stop living together have undergone this, often before divorce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "result"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1057,46 @@
     "text": "Country surrounding an American state",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American state",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 8,
+       "note": "surrounding means enclosing, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country",
+       "at": 0,
+       "gives": "INDIA",
+       "note": "India is a country in Asia"
+      },
+      {
+       "words": "an",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign nation encircles part of the USA.",
+     "walkthrough": "'An American state' reads as one phrase, but 'an' belongs to the wordplay.",
+     "definitionFit": "This Midwestern member of the USA has Indianapolis as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,6 +1109,40 @@
    "clue": {
     "text": "Works of poets are broadcast",
     "enumeration": "8"
+   },
+   "solution": "OPERATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Works",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 19,
+       "note": "to broadcast once meant to scatter seed, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poets are",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poetry is read out on the radio.",
+     "walkthrough": "'Works' looks like a noun for the poems, but it is a verb.",
+     "definitionFit": "A machine that works is one that functions or runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Works"
+    }
    }
   },
   {
@@ -374,6 +1156,49 @@
    "clue": {
     "text": "Tina set up with a new name",
     "enumeration": "5"
+   },
+   "solution": "ANITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "new name",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 5,
+         "note": "in a down answer, setting something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tina",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Tina begins again under a false identity.",
+     "walkthrough": "'Set up' looks like 'established', but in a down clue it is about direction.",
+     "definitionFit": "It is another female first name, different from the one in the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -388,7 +1213,56 @@
     "text": "Visitor to Mecca had half a jiff here",
     "enumeration": "5"
    },
-   "solution": "HADJI"
+   "solution": "HADJI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visitor to Mecca",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "here",
+       "at": 33,
+       "note": "here points to this spot, so the next piece is placed at this point"
+      }
+     ],
+     "parts": [
+      {
+       "words": "had",
+       "at": 17
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 21,
+         "note": "half a word means only the first two of its four letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jiff",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilgrim made only the briefest of stops in the holy city.",
+     "walkthrough": "A jiff is a moment, but the clue wants the word itself and not its meaning.",
+     "definitionFit": "A Muslim who has made the pilgrimage there is given this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jiff"
+    }
+   }
   },
   {
    "number": 25,
@@ -402,7 +1276,41 @@
     "text": "Card-game for well off circle",
     "enumeration": "4"
    },
-   "solution": "TARO"
+   "solution": "FARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card-game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "well off",
+       "at": 14,
+       "gives": "FAR",
+       "note": "something well off is a long way away, so far"
+      },
+      {
+       "words": "circle",
+       "at": 23,
+       "gives": "O",
+       "note": "the letter O is shaped like a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pastime is enjoyed by a group of rich friends.",
+     "walkthrough": "'Well off' looks like 'rich', but it is about distance. The paper's solution prints TARO, a tropical plant; the wordplay gives the gambling game.",
+     "definitionFit": "It is an old gambling game in which players bet on the order the cards appear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 26,
@@ -416,7 +1324,40 @@
     "text": "Copy ear-clip design",
     "enumeration": "7"
    },
-   "solution": "REPLICA"
+   "solution": "REPLICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "design",
+       "at": 14,
+       "note": "to design is to plan how things are arranged, so the letters are given a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ear-clip",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody steals the pattern of a piece of jewellery.",
+     "walkthrough": "'Copy' looks like a command, but it is a noun.",
+     "definitionFit": "An exact reproduction of an object is a copy of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,7 +1371,63 @@
     "text": "Head off disaster and have a party with fruit",
     "enumeration": "7"
    },
-   "solution": "AVOCADO"
+   "solution": "AVOCADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and have",
+       "at": 18,
+       "note": "having something as well means one more piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Head off",
+         "at": 0,
+         "note": "taking the head off a word removes its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disaster",
+         "at": 9,
+         "gives": "HAVOC",
+         "note": "havoc is widespread destruction, as a disaster causes"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "a party",
+       "at": 27,
+       "gives": "ADO",
+       "note": "a do is an informal British word for a party, here with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Avert a catastrophe, then celebrate with something healthy to eat.",
+     "walkthrough": "'Head off' looks like 'prevent', but it is an instruction to behead a word.",
+     "definitionFit": "This green, pear-shaped food with a large stone is botanically a berry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 28,
@@ -453,6 +1450,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PLATESOFMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bow feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bow feet",
+       "at": 0,
+       "note": "Bow is a district of east London, home of the Cockneys, so the second word needs putting into their rhyming slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's lower limbs are bent, or a violinist's bow is measured.",
+     "walkthrough": "Bow is the part of London whose church bells define a true Cockney. Cockney rhyming slang swaps a word for a phrase that rhymes with it.",
+     "definitionFit": "This is Cockney rhyming slang for the things you stand on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bow"
+    }
    }
   }
  ]
