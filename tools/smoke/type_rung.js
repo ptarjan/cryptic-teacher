@@ -146,14 +146,13 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
     "which the meter says, because that is the number this is all for: "
       + registry["hint-track"].children.map((b) => b.className).join("|"));
 
-  // A family too rare for a chip (rebus, reverse clue) is answered by the chip
-  // its `picker` names, while the rung still names the real family.
+  // A family with no chip (rebus, reverse clue) is answered by the chip its
+  // `picker` names, while the rung still names the real family.
   {
     const fams = CLUE_TYPES.families;
-    const total = fams.reduce((a, f) => a + f.n, 0);
-    const rare = fams.filter((f) => f.n < 0.005 * total);
-    assert(rare.length === 2 && rare.every((f) => f.picker), "two folded families, each with a picker: " + JSON.stringify(rare));
-    for (const f of rare) {
+    const folded = fams.filter((f) => f.picker);
+    assert(folded.length === 2, "two folded families, each with a picker: " + JSON.stringify(folded));
+    for (const f of folded) {
       const target = fams.find((g) => g.name === f.picker).label;
       // The first clues purely of the family that the app does offer a type rung on.
       let hit = null, tried = 0;

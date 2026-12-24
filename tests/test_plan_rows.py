@@ -202,7 +202,7 @@ def killed():
 
 
 held = {name: getattr(prereset_plan, name) for name in (*stubs, "showcase_wanted")}
-stdin, clue_index = sys.stdin, fetch_puzzle.clue_index
+stdin, index_reader = sys.stdin, fetch_puzzle.clue_index
 os.environ["CT_PLAN_EARLY"] = str(early)
 fetch_puzzle.clue_index = dict
 try:
@@ -214,7 +214,7 @@ try:
 except Killed as err:
     left = err.args[0]
 finally:
-    sys.stdin, fetch_puzzle.clue_index = stdin, clue_index
+    sys.stdin, fetch_puzzle.clue_index = stdin, index_reader
     del os.environ["CT_PLAN_EARLY"]
     for name, was in held.items():
         setattr(prereset_plan, name, was)

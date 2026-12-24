@@ -953,18 +953,16 @@
   // as one it would open with "Definitions only" and "&lit", which are among the
   // rarest families, in front of every solver on every clue.
   //
-  // Only the families that are a real share of the corpus get a chip (at least
-  // PICKER_SHARE of all the family counts). A rarer one -- rebus, reverse clue --
-  // would be a button that is almost never right, so it is folded into the
-  // family its `picker` names: a clue of that family is answered by that chip,
-  // while the hint, the walkthrough and the explanation still name the real
-  // type. See docs/APP.md.
-  const PICKER_SHARE = 0.005;
-  const FAMILY_TOTAL = FAMILIES.reduce((s, f) => s + f.n, 0);
-  const PICKED = FAMILIES.filter((f) => f.n >= PICKER_SHARE * FAMILY_TOTAL);
+  // A family that names a `picker` -- rebus, reverse clue -- has no chip of its
+  // own: a clue of that family is answered by the chip `picker` names, while the
+  // hint, the walkthrough and the explanation still name the real type. It is
+  // declared, not measured from `n`: the chips are the vocabulary the site
+  // teaches, and a share of the corpus moves as puzzles are annotated. See
+  // docs/APP.md.
+  const PICKED = FAMILIES.filter((f) => !f.picker);
   const FAMILY_CHIPS = PICKED.slice().sort((a, b) => b.n - a.n).map((f) => f.label);
   function pickerOf(f) {
-    return PICKED.includes(f) ? f : FAMILIES.find((g) => g.name === f.picker);
+    return f.picker ? FAMILIES.find((g) => g.name === f.picker) : f;
   }
 
   // Every family a compound type actually uses, dominant one first. A clue can be

@@ -302,14 +302,14 @@ device is never handed back by another.
   type names its one family there. The app reads that file through
   the progressive index (`puzzles/idx/`).
 
-  The type rung offers a button only for a family that is at least 0.5% of
-  the family counts (computed from `n`: seven of nine). `n` is not in the
-  JSON: `fetch_puzzle.py` writes it into the index's `clueTypes` on every
-  index write, summing each row's `famHits` (annotated clues per family,
-  `clue_types.family_hits`), so it moves with the corpus. A rarer family
-  (Rebus, Reverse clue) names a `picker` family in the JSON and is answered
-  by that button; its hint, walkthrough and explanation still name the real
-  type.
+  The type rung offers a button for each of the seven families above. Rebus
+  and Reverse clue name a `picker` family in the JSON and are answered by
+  that button; their hint, walkthrough and explanation still name the real
+  type. Which families get a button is declared by `picker`, never measured,
+  so the buttons do not change as puzzles are annotated. Their order does:
+  commonest first by `n`, which is not in the JSON. `fetch_puzzle.py` writes
+  it into the index's `clueTypes` on every index write, summing each row's
+  `famHits` (annotated clues per family, `clue_types.family_hits`).
 - **Every clue shows its exact type**, styled `.mechanism`, on the
   building-blocks rung, or on the walkthrough if there is no blocks rung. The
   smoke test checks every clue. This includes double and cryptic definitions:
