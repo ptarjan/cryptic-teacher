@@ -1024,9 +1024,12 @@ check "the re-exec ran the harness to its end, onto the new code" "new" \
   "$(awk '$1 == "finished" { print $3 }' "$REEXEC_EVENTS")"
 # x1 ends first, and the sync that brings the new code waits for its landing while its slot is
 # refilled (x4, by the old code), so three are in flight at the exec.
+# The landing is a process of its own, so its first line may be written before the refill's or after.
 check "the sync waits for the landing under way, and the old code refills its slot meanwhile" \
-  "landing pooltest-$$-x1,start pooltest-$$-x4 old,ok pooltest-$$-x1 old,sync 3" \
-  "$(awk '$1 == "landing" { on = 1 } on { print $1, $2 ($3 == "" ? "" : " " $3) } $1 == "sync" { exit }' "$REEXEC_EVENTS" | paste -sd, -)"
+  "start pooltest-$$-x4 old;landing pooltest-$$-x1,ok pooltest-$$-x1 old,sync 3" \
+  "$(awk '$1 == "start" && $2 ~ /-x4$/ { refill = $0; next } $1 == "landing" { on = 1 }
+    on { landed = landed (landed == "" ? "" : ",") $1 " " $2 ($3 == "" ? "" : " " $3) }
+    $1 == "sync" { print refill ";" landed; exit }' "$REEXEC_EVENTS")"
 check "it adopted the three runs in flight" "3" \
   "$(awk '$1 == "adopted" { print NF - 2 }' "$REEXEC_EVENTS")"
 check "and the cloud's pick under way, with what is home's" "picking batch-p x9" "$(grep '^picking' "$REEXEC_EVENTS")"
