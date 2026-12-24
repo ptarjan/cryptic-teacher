@@ -25,8 +25,88 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 60 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "1-across": {
+    "answer": "ABSTRACTED",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "BEEF",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "FORNOTHING",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "APOSTROPHE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SECRETLIFE",
+    "sure": 87,
+    "flag": true
+   },
+   "12-down": {
+    "answer": "PARENTBIRD",
+    "sure": 90,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "GIVENALIFT",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "COUNTER",
+    "sure": 92,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SUGAR",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "RAMHOME",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "NONSTOP",
+    "sure": 94,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ANNA",
+    "sure": 95,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BLUE",
+    "sure": 88,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "CANNONBALL",
+    "sure": 94,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "STAGEFEVER",
+    "sure": 80,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,7 +120,30 @@
     "text": "Not paying attention, was removed",
     "enumeration": "10"
    },
-   "solution": "ABSTRACTED"
+   "solution": "ABSTRACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not paying attention",
+      "at": 0,
+      "meaning": "lost in thought, with the mind elsewhere"
+     },
+     {
+      "text": "was removed",
+      "at": 22,
+      "meaning": "taken away or drawn out from something"
+     }
+    ],
+    "explanation": {
+     "surface": "A pupil who was daydreaming got sent out of the room.",
+     "walkthrough": "It reads as one incident, an offence and its punishment; each half separately means the same word.",
+     "definitionFit": "A daydreamer's mind is elsewhere, and something taken out has been extracted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "removed"
+    }
+   }
   },
   {
    "number": 2,
@@ -54,7 +157,31 @@
     "text": "Bleat that's not from the lamb",
     "enumeration": "4"
    },
-   "solution": "BEEF"
+   "solution": "BEEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bleat",
+      "at": 0,
+      "meaning": "to grumble or complain, not the cry of a sheep"
+     },
+     {
+      "text": "that's not from the lamb",
+      "at": 6,
+      "meaning": "meat that comes from cattle instead of sheep"
+     }
+    ],
+    "explanation": {
+     "surface": "Some other animal is making a sheep's noise.",
+     "walkthrough": "'Bleat' and 'lamb' belong together only in the picture: one is a moan about something, the other is a meat on the menu.",
+     "definitionFit": "Informally, to grumble about something; also the meat of cattle, so not a cut of lamb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bleat"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +195,48 @@
     "text": "Three times a second for about an hour",
     "enumeration": "6"
    },
-   "solution": "THRICE"
+   "solution": "THRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a second",
+       "at": 12,
+       "gives": "TRICE",
+       "note": "a trice is a very short time, a moment"
+      },
+      {
+       "words": "an hour",
+       "at": 31,
+       "gives": "H",
+       "note": "H is the abbreviation for hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happens at a rapid rate for roughly sixty minutes.",
+     "walkthrough": "'Three times a second' looks like a frequency; stop after 'times', and 'a second' is just a brief moment.",
+     "definitionFit": "An old-fashioned adverb for on three occasions, following once and twice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +250,57 @@
     "text": "Somehow is not brought to account for the things one does",
     "enumeration": "7"
    },
-   "solution": "ACTIONS"
+   "solution": "ACTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the things one does",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brought to",
+       "at": 15,
+       "note": "one part is carried up to the other, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "account",
+       "at": 26,
+       "gives": "AC"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Somehow",
+         "at": 0,
+         "note": "in some way or other, so the letters may be arranged in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is not",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person manages to escape blame for their behaviour.",
+     "walkthrough": "'Brought to account' reads as one phrase about being punished; here 'account' is a banking abbreviation.",
+     "definitionFit": "Deeds are what a person carries out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,7 +314,60 @@
     "text": "Much has been written about one retiring from work",
     "enumeration": "4"
    },
-   "solution": "TOIL"
+   "solution": "TOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retiring",
+       "at": 32,
+       "note": "retiring means going back, so what has been built is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "has been written about",
+         "at": 5,
+         "note": "written about means set down around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Much",
+         "at": 0,
+         "gives": "LOT",
+         "note": "a lot is a large amount"
+        },
+        {
+         "words": "one",
+         "at": 28,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of articles mark the end of somebody's career.",
+     "walkthrough": "'Retiring from work' looks like one phrase about ending a career; 'work' stands alone as the definition.",
+     "definitionFit": "Both words can mean labour, as noun or verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 6,
@@ -116,7 +387,40 @@
      }
     ]
    },
-   "solution": "DREAMON"
+   "solution": "DREAMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fantasise just as much as before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "foolishly",
+       "at": 42,
+       "note": "in a silly, disordered way, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and more",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's daydreams are as frequent as ever and sillier than they were.",
+     "walkthrough": "'And more' looks like a further comment on the daydreaming, but it is there for its letters.",
+     "definitionFit": "To continue imagining things is to go on fantasising at the same rate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 7,
@@ -136,7 +440,31 @@
      }
     ]
    },
-   "solution": "FORNOTHING"
+   "solution": "FORNOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposed to everything",
+      "at": 0,
+      "meaning": "someone who supports no proposal at all is against the lot"
+     },
+     {
+      "text": "free",
+      "at": 28,
+      "meaning": "without any charge"
+     }
+    ],
+    "explanation": {
+     "surface": "A contrary person objects to the whole idea of giving things away.",
+     "walkthrough": "The first half works by logic: a person against everything has not one thing they support.",
+     "definitionFit": "Someone with no cause to support is against everything, and what costs no money is free."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 8,
@@ -150,7 +478,35 @@
     "text": "It tells you where the missing letter's gone",
     "enumeration": "10"
    },
-   "solution": "APOSTROPHE"
+   "solution": "APOSTROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It tells you where the missing letter's gone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It tells you where the missing letter's gone",
+       "at": 0,
+       "note": "the letter is one of the alphabet, left out of a shortened word such as don't, and a small mark shows the place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can explain what became of a lost item of post.",
+     "walkthrough": "The 'letter' seems to be lost in the post. The clue's own \"letter's\" has an example of the thing described.",
+     "definitionFit": "This punctuation mark shows where a character has been omitted, as in can't."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter's"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,7 +520,41 @@
     "text": "The stock, therefore, has risen",
     "enumeration": "4"
    },
-   "solution": "SOUP"
+   "solution": "SOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "therefore",
+       "at": 11,
+       "gives": "SO",
+       "note": "so means for that reason"
+      },
+      {
+       "words": "has risen",
+       "at": 22,
+       "gives": "UP",
+       "note": "something that has risen is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shares have climbed in price as a result.",
+     "walkthrough": "'Stock' looks like a share on the stock exchange; it belongs in the kitchen.",
+     "definitionFit": "Stock is the liquid from boiled bones or vegetables, a thin broth or the base of one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +574,35 @@
      }
     ]
    },
-   "solution": "SECRETVICE"
+   "solution": "SECRETVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bad habit of keeping things to yourself?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bad habit of keeping things to yourself?",
+       "at": 0,
+       "note": "the thing kept to yourself can be the bad habit, one that nobody else knows about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too fond of holding back information or possessions.",
+     "walkthrough": "The surface calls being secretive a bad habit; turn it round, and the bad habit is what is being concealed.",
+     "definitionFit": "A private weakness is a bad habit which its owner does not reveal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keeping"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +616,46 @@
     "text": "From now on one's ideal male?",
     "enumeration": "6"
    },
-   "solution": "ADONIS"
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ideal male",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "now",
+       "at": 5,
+       "gives": "AD",
+       "note": "AD labels the years of the present era"
+      },
+      {
+       "words": "on",
+       "at": 9,
+       "gives": "ON"
+      },
+      {
+       "words": "one's",
+       "at": 12,
+       "gives": "IS",
+       "note": "one is I in Roman numerals, and the 's stays, giving IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has just settled on a new notion of the perfect man.",
+     "walkthrough": "'From now on' looks like a single phrase about the future, but 'now' and 'on' do separate jobs.",
+     "definitionFit": "In Greek myth he was the beautiful youth loved by Aphrodite, so his name is used for any very handsome man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "now"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +669,48 @@
     "text": "Show to be very anxious about the time",
     "enumeration": "7"
    },
-   "solution": "PAGEANT"
+   "solution": "PAGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be very anxious",
+       "at": 8,
+       "gives": "PANT",
+       "note": "to pant for something is to long for it eagerly"
+      },
+      {
+       "words": "the time",
+       "at": 30,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes it plain that they are worried about being late.",
+     "walkthrough": "'Show' looks like a verb, to reveal, but the definition is a noun. 'Anxious' has its sense of eager, as in anxious to please.",
+     "definitionFit": "A spectacular parade or display in costume is a kind of show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +730,35 @@
      }
     ]
    },
-   "solution": "PARENTBIRD"
+   "solution": "PARENTBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pop out of a tree?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pop out of a tree?",
+       "at": 0,
+       "note": "Pop is an informal name for a father, and this one has a nest among the branches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a sudden exit from the branches.",
+     "walkthrough": "'Pop out' looks like a verb, to emerge suddenly. Split it, and 'Pop' is a dad who comes from a tree.",
+     "definitionFit": "A father who lives in a tree is likely to be a feathered one with chicks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pop"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +782,31 @@
      }
     ]
    },
-   "solution": "GIVENALIFT"
+   "solution": "GIVENALIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elated",
+      "at": 0,
+      "meaning": "raised in spirits, made more cheerful"
+     },
+     {
+      "text": "not having to walk",
+      "at": 10,
+      "meaning": "offered a ride in somebody's car"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is delighted to be spared a journey on foot.",
+     "walkthrough": "In Britain a 'lift' is a free ride in someone's car as well as a boost to the spirits.",
+     "definitionFit": "Cheering people up raises their spirits, and offering them a ride saves their legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Elated"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +826,43 @@
      }
     ]
    },
-   "solution": "TIPUP"
+   "solution": "TIPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if you're given such a seat",
+      "at": 29,
+      "note": "the answer is the kind of seat, the word that goes in front of 'seat'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the back-hander",
+       "at": 3,
+       "gives": "TIP",
+       "note": "a tip is money slipped to someone, such as a waiter or usher"
+      },
+      {
+       "words": "increased",
+       "at": 19,
+       "gives": "UP",
+       "note": "a figure that has increased is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatregoer wonders whether a particular place calls for a bigger bribe.",
+     "walkthrough": "The question imagines paying the usher more for a seat, and its two halves add up to the kind of seat found in theatres.",
+     "definitionFit": "It describes a hinged seat, as in a theatre or cinema, that folds out of the way when nobody is sitting on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "back-hander"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +876,30 @@
     "text": "It tells against one",
     "enumeration": "7"
    },
-   "solution": "COUNTER"
+   "solution": "COUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It tells",
+      "at": 0,
+      "meaning": "to tell is an old word for reckoning up numbers, as a bank teller does"
+     },
+     {
+      "text": "against one",
+      "at": 9,
+      "meaning": "in opposition to somebody"
+     }
+    ],
+    "explanation": {
+     "surface": "Some fact or habit damages a person's case.",
+     "walkthrough": "'Tells against' looks like one phrase, meaning to be a disadvantage. Cut it after 'tells', which has its old numerical sense.",
+     "definitionFit": "A device that reckons up numbers 'tells' them, and an opposing move or argument is against one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tells"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +913,47 @@
     "text": "A pinkish substance right in the middle of the black lumps",
     "enumeration": "5"
    },
-   "solution": "CORAL"
+   "solution": "CORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pinkish substance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle of",
+       "at": 26,
+       "note": "this places one piece at the centre of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the black lumps",
+       "at": 43,
+       "gives": "COAL",
+       "note": "coal is the black fuel that comes in lumps"
+      },
+      {
+       "words": "right",
+       "at": 20,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something pink has turned up at the very centre of some dark blobs.",
+     "walkthrough": "'Right in the middle' sounds like 'exactly in the middle', but 'right' supplies a letter of its own.",
+     "definitionFit": "The hard material built up by tiny sea creatures is often pink, and gives its name to a pinkish shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +967,52 @@
     "text": "The man with the French name is retiring",
     "enumeration": "5"
    },
-   "solution": "SIMON"
+   "solution": "SIMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retiring",
+       "at": 32,
+       "note": "retiring means going back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the French name",
+         "at": 13,
+         "gives": "NOM",
+         "note": "nom is the French word for name"
+        },
+        {
+         "words": "is",
+         "at": 29,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with a Gallic surname is giving up work.",
+     "walkthrough": "'The French' often gives LE, LA or LES in crosswords; here 'the French name' is the French word for 'name'.",
+     "definitionFit": "It is a male forename, so it can name a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +1026,45 @@
     "text": "Speak in one's delirium of a bird without a tail",
     "enumeration": "4"
    },
-   "solution": "RAVE"
+   "solution": "RAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak in one's delirium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without a tail",
+       "at": 34,
+       "note": "the tail is the end of a word, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 27,
+       "gives": "RAVEN",
+       "note": "a raven is a large black bird of the crow family"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feverish patient babbles about a creature with no tail feathers.",
+     "definitionFit": "To talk wildly, as a feverish patient does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +1078,48 @@
     "text": "Not firm enough, I'd made it clear",
     "enumeration": "4"
    },
-   "solution": "LIMP"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not firm enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "made it",
+       "at": 21,
+       "note": "the added piece is what made the longer word, so it must be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear",
+       "at": 29,
+       "gives": "LIMPID",
+       "note": "limpid means transparent, like clean water"
+      },
+      {
+       "words": "I'd",
+       "at": 17,
+       "gives": "ID",
+       "note": "the letters of I'd, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker insists they had already explained that something was too soft.",
+     "walkthrough": "The clue tells you what the answer becomes: put \"I'd\" on the end of it and you have a word for 'clear'.",
+     "definitionFit": "Something floppy or drooping lacks firmness, like a weak handshake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1133,31 @@
     "text": "It's fattening, sweetheart!",
     "enumeration": "5"
    },
-   "solution": "SUGAR"
+   "solution": "SUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's fattening",
+      "at": 0,
+      "meaning": "a sweet food that puts on weight"
+     },
+     {
+      "text": "sweetheart",
+      "at": 16,
+      "meaning": "an affectionate name for a loved one, like honey"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone warns a loved one about the calories in a treat.",
+     "walkthrough": "'Sweetheart' seems to be the person spoken to, but it is a second definition, a term of endearment.",
+     "definitionFit": "It is a high-calorie sweetener, and also a pet name like honey or darling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sweetheart"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +1171,48 @@
     "text": "Comforts the ones overcome by the sun",
     "enumeration": "7"
    },
-   "solution": "SOLACES"
+   "solution": "SOLACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comforts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overcome by",
+       "at": 18,
+       "note": "to be overcome is to be beaten down, so in a down answer this piece lies beneath the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sun",
+       "at": 30,
+       "gives": "SOL",
+       "note": "Sol is the Roman god of the sun, and a name for the sun itself"
+      },
+      {
+       "words": "the ones",
+       "at": 9,
+       "gives": "ACES",
+       "note": "aces are the cards that count as one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tends to people suffering from heatstroke.",
+     "walkthrough": "'The ones' looks like people with sunstroke, but they come from a pack of cards.",
+     "definitionFit": "Both are verbs for consoling someone in distress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ones"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1232,31 @@
      }
     ]
    },
-   "solution": "RAMHOME"
+   "solution": "RAMHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive in",
+      "at": 0,
+      "meaning": "to force something into place with heavy blows"
+     },
+     {
+      "text": "the sheep farm",
+      "at": 12,
+      "meaning": "a fanciful name for the place where a male sheep lives"
+     }
+    ],
+    "explanation": {
+     "surface": "A motorist turns off the road to visit some livestock.",
+     "walkthrough": "'Drive' looks like motoring, but it is what you do to a nail or a point in an argument. The farm is a pun: it is where a male sheep lives.",
+     "definitionFit": "To force something firmly into position is to drive it in, and a farm is where male sheep live."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1270,35 @@
     "text": "Being taken to the station without an arrest",
     "enumeration": "7"
    },
-   "solution": "NONSTOP"
+   "solution": "NONSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being taken to the station without an arrest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being taken to the station without an arrest",
+       "at": 0,
+       "note": "the station is a railway one, and an arrest is a halt, so the train makes no halt on its way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police officers drive somebody in for questioning but bring no charge.",
+     "walkthrough": "The surface suggests a police station; it is a railway station, and 'arrest' has its older sense of a halt.",
+     "definitionFit": "An express train carries you to your station with no halts along the way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arrest"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1312,48 @@
     "text": "The pasta does, in a way, seem flabby",
     "enumeration": "7"
    },
-   "solution": "LASAGNE"
+   "solution": "LASAGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pasta",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a way",
+       "at": 19,
+       "gives": "LANE",
+       "note": "a lane is a narrow road, one kind of way"
+      },
+      {
+       "words": "seem flabby",
+       "at": 26,
+       "gives": "SAG",
+       "note": "to sag is to hang loosely, as flabby flesh does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner finds the Italian dish rather limp.",
+     "walkthrough": "'In a way' looks like 'to some extent', but 'way' is a road. 'Does' goes with 'seem flabby'.",
+     "definitionFit": "It is an Italian dish made with wide flat sheets of dough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1367,65 @@
     "text": "In the bar, standing a drink all round proves productive",
     "enumeration": "6"
    },
-   "solution": "ARABLE"
+   "solution": "ARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "productive",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece lies inside another"
+      },
+      {
+       "text": "all round",
+       "at": 29,
+       "note": "all round means on every side, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drink",
+       "at": 21,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "standing",
+         "at": 12,
+         "note": "standing means upright, so in a down answer the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the bar",
+         "at": 3,
+         "gives": "BAR",
+         "note": "the word bar itself, used for its letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Buying beer for everyone at the pub gets good results.",
+     "walkthrough": "'Standing a drink all round' is British pub talk for buying everyone a drink; here 'standing' goes with 'the bar' instead.",
+     "definitionFit": "Such land is fit for ploughing and growing crops, so it is productive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +1439,63 @@
     "text": "This sturgeon is an odd blue with a silver back",
     "enumeration": "6"
    },
-   "solution": "BELUGA"
+   "solution": "BELUGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sturgeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "an odd",
+         "at": 17,
+         "note": "odd means strange or irregular, so the letters are in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blue",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 43,
+         "note": "back means the letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a silver",
+         "at": 34,
+         "gives": "AG",
+         "note": "Ag is the chemical symbol for silver"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish has strange colouring, with a metallic sheen along its spine.",
+     "walkthrough": "'Silver back' looks like a description of the fish, but 'back' is an instruction.",
+     "definitionFit": "It is a large sturgeon of the Black and Caspian Seas, prized for its caviar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1509,30 @@
     "text": "Miss an item from the coin collection",
     "enumeration": "4"
    },
-   "solution": "ANNA"
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss",
+      "at": 0,
+      "meaning": "a girl, here one with a particular forename"
+     },
+     {
+      "text": "an item from the coin collection",
+      "at": 5,
+      "meaning": "a former Indian coin, worth a sixteenth of a rupee"
+     }
+    ],
+    "explanation": {
+     "surface": "A collector fails to spot one of the old pennies.",
+     "walkthrough": "'Miss' looks like a verb, to overlook or feel the lack of, but it is a girl.",
+     "definitionFit": "It is a girl's name, and also an old Indian coin worth a sixteenth of a rupee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Miss"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1546,30 @@
     "text": "Spend money in a depression",
     "enumeration": "4"
    },
-   "solution": "BLUE"
+   "solution": "BLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spend money",
+      "at": 0,
+      "meaning": "an old British slang verb for squandering cash"
+     },
+     {
+      "text": "in a depression",
+      "at": 12,
+      "meaning": "feeling sad or low"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone goes shopping during an economic slump.",
+     "walkthrough": "The 'depression' looks economic, but it is a low mood. The verb for squandering cash is dated British slang.",
+     "definitionFit": "In British slang it is to squander cash, and as an adjective it means sad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1583,34 @@
     "text": "Military service?",
     "enumeration": "10"
    },
-   "solution": "CANNONBALL"
+   "solution": "CANNONBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military service?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Military service?",
+       "at": 0,
+       "note": "a service is also the stroke that starts a point in tennis, and a very fast one is named after something fired from a big gun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Service' looks like time in the army; it is a serve in tennis. The army supplies only the ammunition that the serve is named after.",
+     "definitionFit": "It is tennis slang for a very fast, flat serve, borrowed from artillery ammunition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1624,40 @@
     "text": "Something floating right behind",
     "enumeration": "4"
    },
-   "solution": "RAFT"
+   "solution": "RAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something floating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "right",
+       "at": 19,
+       "gives": "R"
+      },
+      {
+       "words": "behind",
+       "at": 25,
+       "gives": "AFT",
+       "note": "aft is the nautical word for towards the stern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat's crew notice an object in the water just astern.",
+     "walkthrough": "'Right behind' looks like 'directly behind', but the two words are separate pieces.",
+     "definitionFit": "It is a flat craft of logs or planks that floats on water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 29,
@@ -526,7 +1677,35 @@
      }
     ]
    },
-   "solution": "STAGEFEVER"
+   "solution": "STAGEFEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illness one appears to recover from?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Illness one appears to recover from?",
+       "at": 0,
+       "note": "to appear is to perform in front of an audience, which would be the cure for a longing to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient seems to be getting better.",
+     "walkthrough": "'Appears to' looks like 'seems to'; read it as 'performs in order to', and the cure is to go on as an actor.",
+     "definitionFit": "It is a passionate longing to act, which is relieved by performing in a theatre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appears"
+    }
+   }
   }
  ]
 }
