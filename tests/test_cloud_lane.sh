@@ -239,6 +239,13 @@ printf '%s\n' "$P-1" "$P-3" "$P-3" >"$CLOUD_DIR/freed"
 cloud_tick 0 >/dev/null
 check "given back means next, once, and not when still queued" "$P-3 $P-4 $P-1" "${queue[*]:$at}"
 
+# --- a pick that was killed ----------------------------------------------------------
+sleep 0 & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k; wait "$CLOUD_PICK_PID"
+cloud_picked; check "is not waited for" "" "$CLOUD_PICKING"
+sleep 60 & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k
+cloud_picked; check "one at work is" batch-k "$CLOUD_PICKING"
+kill "$CLOUD_PICK_PID"; wait "$CLOUD_PICK_PID" 2>/dev/null; CLOUD_PICKING=""
+
 # --- whose a puzzle is ----------------------------------------------------------------
 cloud_ask() { real_cloud_ask; }
 CLOUD_BACK=() wide=0   # no pick beside it: the pool may start no run

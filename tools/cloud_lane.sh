@@ -28,7 +28,7 @@ CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call 
 CLOUD_ASK_SECS="${CLOUD_ASK_SECS:-300}"      # how often it is asked again whose the queue's puzzles are
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
-CLOUD_PICKING=""              # the batch whose pick runs beside the pool
+CLOUD_PICKING="" CLOUD_PICK_PID=""   # the batch whose pick runs beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
 CLOUD_GATE=""                 # 1: only home's puzzles start here; 0: any does; "": not known yet
 CLOUD_ASKING="" CLOUD_ASK_PID=""   # the files' prefix of the answer being worked out, and who does
@@ -274,12 +274,12 @@ cloud_pick() {
   local batch from=$((at + wide))
   [ "$CLOUD_GATE" != 1 ] || from=$at
   batch="$(date +%m%d-%H%M%S)-$RANDOM"
-  rm -f "$CLOUD_DIR"/pick-*   # what a pick left whose burn was re-execed: its leases run out by themselves
+  rm -f "$CLOUD_DIR"/pick-*   # what a pick left whose burn was stopped: its leases run out by themselves
   printf '%s\n' "${queue[@]:$from}" >"$CLOUD_DIR/pick-$batch.in"
   ( CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py pick "$batch" \
       <"$CLOUD_DIR/pick-$batch.in" >"$CLOUD_DIR/pick-$batch.out" || python3 tools/cloud_burn.py pick-failed "$batch"
     : >"$CLOUD_DIR/pick-$batch.done" ) 9>&- &
-  CLOUD_PICKING=$batch
+  CLOUD_PICK_PID=$! CLOUD_PICKING=$batch
 }
 
 # A finished pick: the ids it leased leave the queue and are sent. One the pool started meanwhile, before its
@@ -287,7 +287,11 @@ cloud_pick() {
 cloud_picked() {
   local batch="$CLOUD_PICKING" id ids=() rest=() send=() back=()
   local -A mine=()
-  [ -n "$batch" ] && [ -e "$CLOUD_DIR/pick-$batch.done" ] || return 0
+  [ -n "$batch" ] || return 0
+  if [ ! -e "$CLOUD_DIR/pick-$batch.done" ]; then
+    ! kill -0 "$CLOUD_PICK_PID" 2>/dev/null || return 0
+    [ -e "$CLOUD_DIR/pick-$batch.done" ] || { CLOUD_PICKING=""; return 0; }   # killed: its leases run out
+  fi
   CLOUD_PICKING=""
   mapfile -t ids <"$CLOUD_DIR/pick-$batch.out"
   rm -f "$CLOUD_DIR/pick-$batch".{in,out,done}

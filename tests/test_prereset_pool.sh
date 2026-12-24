@@ -913,6 +913,7 @@ REEXEC_EVENTS="$tree/reexec-events"
 cat >"$HARNESS" <<'EOF'
 set -uo pipefail
 CODE=old
+CT_CLOUD_DIR="$tree/no-cloud" . "$(dirname "$SCRIPT")/cloud_lane.sh"   # off; its state is carried over the exec
 eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
 COLD_HELD_TTL=600
@@ -939,6 +940,7 @@ RELOAD_ASKED=0 WATCH_PID=""
 declare -A SHAPE_RULE_OF=()
 ROUND_LAUNCHED=0 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # top-level state REEXEC_VARS carries
 ledger_tick() { :; }
+[ -n "${CT_PRERESET_STATE:-}" ] || { CLOUD_PICKING=batch-p CLOUD_PICK_PID=$$; CLOUD_HOME=([x9]=1); }   # the old code has a pick at work, and knows what is home's
 RUN_LOG="$tree/runlog" PRERESET_SELF="$0" SHELL_FILES=("$0") RUNS="$tree/runs" DRY_RUN=0
 queue=($IDS) at=0 requeued=" " resumed=" " WAVE_FAILED_IDS=() wide=""
 resets_in=1 RESET_AT=0 STOP_AT=0 POOL_PHASE=annotate fields=() field_i=0
@@ -947,6 +949,7 @@ if [ -n "${CT_PRERESET_STATE:-}" ]; then
   st=$CT_PRERESET_STATE; unset CT_PRERESET_STATE
   reexec_load "$st"
   echo "adopted $$ ${POOL_RUNS[*]}" >>"$EVENTS"
+  echo "picking $CLOUD_PICKING ${!CLOUD_HOME[*]}" >>"$EVENTS"; CLOUD_PICKING=""
 fi
 SHELL_SUM=$(shell_sum)
 # Wait until a line of the events starts with $1. A pool that never gets there is the watchdog's.
@@ -1026,6 +1029,7 @@ check "the sync waits for the landing under way, and the old code refills its sl
   "$(awk '$1 == "landing" { on = 1 } on { print $1, $2 ($3 == "" ? "" : " " $3) } $1 == "sync" { exit }' "$REEXEC_EVENTS" | paste -sd, -)"
 check "it adopted the three runs in flight" "3" \
   "$(awk '$1 == "adopted" { print NF - 2 }' "$REEXEC_EVENTS")"
+check "and the cloud's pick under way, with what is home's" "picking batch-p x9" "$(grep '^picking' "$REEXEC_EVENTS")"
 check "each id started once and committed once, none failed" "6 6 0" \
   "$(awk '$1 == "start" { s[$2]++ } $1 == "ok" { o[$2]++ } $1 == "fail" { f++ }
          END { n = 0; for (i in s) if (s[i] == 1) n++; m = 0; for (i in o) if (o[i] == 1) m++; print n, m, f + 0 }' "$REEXEC_EVENTS")"
