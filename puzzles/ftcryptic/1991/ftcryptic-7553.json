@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-21",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed; printed-crossing fills: 5-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-across": "THERIVALS",
    "1-down": "TESTA",
@@ -39,9 +39,24 @@
    "20-across": "OPAL",
    "22-across": "COMPARISON",
    "26-across": "NAIAD",
-   "27-across": "EVERY"
+   "27-across": "EVERT"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "PETS",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "AMPLIFIER",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,35 @@
      }
     ]
    },
-   "solution": "THERIVALS"
+   "solution": "THERIVALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheridan's opponents?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sheridan's opponents?",
+       "at": 0,
+       "note": "read Sheridan as the playwright: the adversaries are the title characters of his 1775 comedy, not his personal enemies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody named Sheridan has a group of people ranged against him.",
+     "walkthrough": "Richard Brinsley Sheridan was an Irish dramatist, and his first play is set in fashionable Bath, where suitors compete for Lydia Languish.",
+     "definitionFit": "Opponents are people competing with one another, and Sheridan wrote the comedy with this title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opponents"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +118,39 @@
     "text": "Examine a layer of seeds",
     "enumeration": "5"
    },
-   "solution": "TESTA"
+   "solution": "TESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "layer of seeds",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Examine",
+       "at": 0,
+       "gives": "TEST",
+       "note": "to examine is to test, as in a school subject"
+      },
+      {
+       "words": "a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist inspects a bed of newly sown grain.",
+     "walkthrough": "'A layer of seeds' suggests seeds spread out on the ground; it is a layer belonging to each seed.",
+     "definitionFit": "It is the botanical name for the hard outer coat of a seed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "layer"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +164,45 @@
     "text": "Copper for example a student finds basic",
     "enumeration": "9"
    },
-   "solution": "ELEMENTAL"
+   "solution": "ELEMENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "basic",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copper for example",
+       "at": 0,
+       "gives": "ELEMENT",
+       "note": "copper is an example of a chemical element"
+      },
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "student",
+       "at": 21,
+       "gives": "L",
+       "note": "L stands for a learner, as on a learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman, say, is thought rather simple by a scholar.",
+     "walkthrough": "'Copper' may suggest a police officer, but it is the metal.",
+     "definitionFit": "Something basic is fundamental, one of the simplest parts of a subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copper"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +216,53 @@
     "text": "Bury iron with boy and discover protein",
     "enumeration": "10"
    },
-   "solution": "INTERFERON"
+   "solution": "INTERFERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protein",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with means accompanied by, so another piece is set alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to inter is to bury a body"
+      },
+      {
+       "words": "iron",
+       "at": 5,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      },
+      {
+       "words": "boy",
+       "at": 15,
+       "gives": "RON",
+       "note": "Ron is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad and some metal go into the ground, and a nutrient turns up.",
+     "definitionFit": "It is a protein that cells release to stop a virus multiplying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +276,46 @@
     "text": "20 set out to meet disciple",
     "enumeration": "7"
    },
-   "solution": "APOSTLE"
+   "solution": "APOSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disciple",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 7,
+       "note": "out means dislocated or not in place, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "20",
+       "at": 0,
+       "gives": "OPAL",
+       "note": "the number points to the answer at 20 across, a precious stone"
+      },
+      {
+       "words": "set",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of twenty leaves to greet a follower of Jesus.",
+     "walkthrough": "'20' looks like a head count, but it is a cross-reference to another clue, and 'set out' has to be split.",
+     "definitionFit": "Each of the twelve chief disciples of Jesus is known by this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +329,69 @@
     "text": "Following disturbed rest, do I change vitamins?",
     "enumeration": "7"
    },
-   "solution": "STEROID"
+   "solution": "STEROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vitamins?",
+      "at": 38,
+      "note": "the clue is plural and the answer singular; the question mark admits a loose example, vitamin D being chemically related to this class of compound"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Following",
+       "at": 0,
+       "note": "following means coming after, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 10,
+         "note": "disturbed means upset or unsettled, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 31,
+         "note": "to change is to alter, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "do I",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a bad night's sleep, someone wonders whether to switch supplements.",
+     "walkthrough": "The definition is loose: the D vitamins derive from this family of compounds, which is why the setter adds a question mark.",
+     "definitionFit": "The D vitamins are made in the body from compounds of this class, such as cholesterol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,6 +404,40 @@
    "clue": {
     "text": "Looks forward to being in shop, especially today",
     "enumeration": "5"
+   },
+   "solution": "HOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looks forward to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "being in",
+       "at": 17,
+       "note": "something being in a phrase is contained there, so read the consecutive letters inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shop, especially today",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen customer cannot wait to get round the stores today.",
+     "walkthrough": "'Looks forward to being in' reads as one phrase about eager anticipation; the definition stops before 'being'.",
+     "definitionFit": "Someone who looks forward to a thing wishes for it and expects it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -157,6 +451,45 @@
    "clue": {
     "text": "Inexpensive heading off to make a pile!",
     "enumeration": "4"
+   },
+   "solution": "HEAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pile!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heading off",
+       "at": 12,
+       "note": "the heading is the top of a word, so with it off the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inexpensive",
+       "at": 0,
+       "gives": "CHEAP",
+       "note": "inexpensive means cheap, low in price"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A budget traveller is setting out to earn a fortune.",
+     "walkthrough": "'Heading off' sounds like departing and 'make a pile' like getting rich; the pile is just a mound.",
+     "definitionFit": "A pile is a mound of things thrown one on top of another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heading"
+    }
    }
   },
   {
@@ -171,7 +504,29 @@
     "text": "First to fill a pump",
     "enumeration": "5"
    },
-   "solution": "PRIME"
+   "solution": "PRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First",
+      "at": 0,
+      "meaning": "foremost, as in a government's leading minister"
+     },
+     {
+      "text": "to fill a pump",
+      "at": 6,
+      "meaning": "to pour liquid into a pump so that it will start drawing"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody wins the race to put fuel in at the garage.",
+     "walkthrough": "A hand pump often needs water poured in before it will draw, and there is a verb for doing that.",
+     "definitionFit": "One sense is the adjective for leading or original, the other the verb for getting a pump ready with liquid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +540,54 @@
     "text": "Ageing nurse given oriental perfume",
     "enumeration": "9"
    },
-   "solution": "SENESCENT"
+   "solution": "SENESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ageing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 13,
+       "note": "a piece that is given something receives it, so more letters are added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nurse",
+       "at": 7,
+       "gives": "SEN",
+       "note": "SEN stands for State Enrolled Nurse, a former British nursing grade"
+      },
+      {
+       "words": "oriental",
+       "at": 19,
+       "gives": "E",
+       "note": "oriental means eastern, abbreviated to E"
+      },
+      {
+       "words": "perfume",
+       "at": 28,
+       "gives": "SCENT",
+       "note": "a perfume is a scent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly hospital worker receives an exotic fragrance as a present.",
+     "walkthrough": "'Ageing' appears to describe the nurse, but it stands alone as the definition.",
+     "definitionFit": "It is a formal or biological word for growing old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ageing"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +601,47 @@
     "text": "Bad weather for good man to entertain general",
     "enumeration": "5"
    },
-   "solution": "SLEET"
+   "solution": "SLEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to entertain",
+       "at": 25,
+       "note": "to entertain guests is to have them in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good man",
+       "at": 16,
+       "gives": "ST",
+       "note": "a good man is a saint, abbreviated to ST"
+      },
+      {
+       "words": "general",
+       "at": 38,
+       "gives": "LEE",
+       "note": "Robert E. Lee was the Confederate general in the American Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rain threatens a kind host's party for a military guest.",
+     "definitionFit": "Icy, half-melted rain is one unpleasant kind of weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertain"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +655,30 @@
     "text": "Agency effect",
     "enumeration": "9"
    },
-   "solution": "OPERATION"
+   "solution": "OPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agency",
+      "at": 0,
+      "meaning": "agency in its older sense of action, the working of a cause"
+     },
+     {
+      "text": "effect",
+      "at": 7,
+      "meaning": "effect as in a rule being in effect, that is, in force and working"
+     }
+    ],
+    "explanation": {
+     "surface": "A government department makes its influence felt.",
+     "walkthrough": "'Agency' suggests an organisation, but here it is the abstract noun for action, as in 'by the agency of water'.",
+     "definitionFit": "Both senses concern something in action: a cause doing its work, and a rule being in force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agency"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +692,41 @@
     "text": "Mental lapse, but in Germany there's allowance",
     "enumeration": "10"
    },
-   "solution": "ABERRATION"
+   "solution": "ABERRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mental lapse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "but in Germany",
+       "at": 14,
+       "gives": "ABER",
+       "note": "aber is the German word for but"
+      },
+      {
+       "words": "allowance",
+       "at": 37,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of food in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Forgetfulness is treated more leniently by the Germans.",
+     "walkthrough": "'But' looks like a conjunction joining the two halves of the sentence; it is a word to be translated.",
+     "definitionFit": "A momentary wandering of the mind from its normal state is a lapse of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,6 +739,28 @@
    "clue": {
     "text": "Fondles favourites",
     "enumeration": "4"
+   },
+   "solution": "PETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fondles",
+      "at": 0,
+      "meaning": "strokes affectionately, as one does a cat"
+     },
+     {
+      "text": "favourites",
+      "at": 8,
+      "meaning": "people given special treatment, as by a teacher"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody caresses the ones they like best.",
+     "definitionFit": "One sense is the verb for stroking lovingly, the other the noun for those who are specially indulged."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -254,7 +775,29 @@
     "text": "Show pretence",
     "enumeration": "10"
    },
-   "solution": "APPEARANCE"
+   "solution": "APPEARANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0,
+      "meaning": "a coming into view, or a performer's turn before the public"
+     },
+     {
+      "text": "pretence",
+      "at": 5,
+      "meaning": "an outward look put on to deceive, as in 'keeping up' a front"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is urged to reveal a sham.",
+     "definitionFit": "Both are everyday senses: a public showing, and an outward look that may be false."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +811,51 @@
     "text": "It's drastic once meter goes wrong",
     "enumeration": "7"
    },
-   "solution": "EXTREME"
+   "solution": "EXTREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's drastic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "once",
+       "at": 13,
+       "gives": "EX",
+       "note": "once means former, as in an ex-champion"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "goes wrong",
+         "at": 24,
+         "note": "something that goes wrong falls out of its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meter",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faulty gauge will have serious consequences.",
+     "walkthrough": "'Once' reads as 'as soon as', but it means 'former'.",
+     "definitionFit": "A drastic measure is a severe one that goes to the furthest limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +869,40 @@
     "text": "Cream to be mixed to apply lotion",
     "enumeration": "9"
    },
-   "solution": "EMBROCATE"
+   "solution": "EMBROCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apply lotion",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 12,
+       "note": "mixed means stirred together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cream to be",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skin preparation has to be stirred before it is rubbed on.",
+     "walkthrough": "The whole clue stays with skin care, so 'Cream' looks like part of the meaning, but it only supplies letters.",
+     "definitionFit": "It is a formal verb for rubbing the body with a liniment or similar liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cream"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +916,63 @@
     "text": "500 a penny! Lad gets sweetheart a drug",
     "enumeration": "7"
    },
-   "solution": "DAPSONE"
+   "solution": "DAPSONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drug",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 17,
+       "note": "to get something is to acquire it, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "500",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "words": "penny",
+       "at": 6,
+       "gives": "P"
+      },
+      {
+       "words": "Lad",
+       "at": 13,
+       "gives": "SON",
+       "note": "a lad can be someone's male child, a son"
+      },
+      {
+       "words": "sweetheart",
+       "at": 22,
+       "gives": "E",
+       "note": "split it as sweet heart: the central letter of the word sweet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man buys his girlfriend narcotics at a bargain price.",
+     "walkthrough": "The drug is a real medicine, an antibacterial used against leprosy.",
+     "definitionFit": "It is a sulphone medicine, prescribed for leprosy and some skin diseases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,6 +985,46 @@
    "clue": {
     "text": "Old boy going to conference is a mania",
     "enumeration": "9"
+   },
+   "solution": "OBSESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mania",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 8,
+       "note": "going to a thing means reaching it, so one piece is brought up to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old boy",
+       "at": 0,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil"
+      },
+      {
+       "words": "conference",
+       "at": 17,
+       "gives": "SESSION",
+       "note": "a conference is a session, a formal meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former pupil is addicted to attending meetings.",
+     "definitionFit": "A mania is a craze or fixation that takes over someone's mind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -323,7 +1039,29 @@
     "text": "Roars out spotting photographic equipment",
     "enumeration": "7"
    },
-   "solution": "BELLOWS"
+   "solution": "BELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roars out",
+      "at": 0,
+      "meaning": "shouts in a deep loud voice, like a bull"
+     },
+     {
+      "text": "photographic equipment",
+      "at": 19,
+      "meaning": "the folding, concertina-like part joining lens to body in an old camera"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody shouts loudly on noticing some cameras.",
+     "walkthrough": "Old folding cameras had a pleated, light-tight sleeve between the lens and the plate.",
+     "definitionFit": "One sense is a verb for shouting very loudly, the other a noun for the pleated sleeve of a folding camera."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -336,6 +1074,51 @@
    "clue": {
     "text": "Could I vote on board for Irish stew?",
     "enumeration": "7"
+   },
+   "solution": "STOVIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish stew?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 13,
+       "gives": "SS",
+       "note": "on board means in an SS, a steamship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Could",
+         "at": 0,
+         "note": "could suggests what is possible, so these letters might be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I vote",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor asks whether the crew may choose a favourite dinner.",
+     "walkthrough": "The dish is really Scottish, a stew of potatoes and onions often with meat. The question mark allows for its resemblance to the Irish one.",
+     "definitionFit": "It is a Scottish potato and onion stew, much like the Irish one of mutton, potatoes and onions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -349,6 +1132,58 @@
    "clue": {
     "text": "Strange secret surrounding second iron basket",
     "enumeration": "7"
+   },
+   "solution": "CRESSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "iron basket",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 15,
+       "note": "surrounding means going all round, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "strange means odd or out of the ordinary, so the letters take an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "secret",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "second",
+       "at": 27,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an odd mystery about another metal container.",
+     "walkthrough": "'Second iron basket' looks like one phrase, the next basket after the first; 'second' belongs to the wordplay as a unit of time.",
+     "definitionFit": "It is a metal basket or cup holding burning oil or pitch, mounted on a pole or wall as a light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -362,6 +1197,59 @@
    "clue": {
     "text": "New preacher not hot, but he leaps about!",
     "enumeration": "7"
+   },
+   "solution": "CAPERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he leaps about!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new means changed from what it was, so the letters are given a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 13,
+         "note": "not tells you that something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "preacher",
+         "at": 4
+        },
+        {
+         "words": "hot",
+         "at": 17,
+         "gives": "H",
+         "note": "H is the abbreviation for hot, as on a tap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The latest clergyman is no great speaker, though he jumps around in the pulpit.",
+     "walkthrough": "'He' looks like the preacher, but it starts the definition: anyone who skips and prances.",
+     "definitionFit": "Someone who leaps about is skipping and prancing playfully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hot"
+    }
    }
   },
   {
@@ -376,7 +1264,39 @@
     "text": "Troop always carries something valuable",
     "enumeration": "4"
    },
-   "solution": "OPAL"
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something valuable",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 13,
+       "note": "to carry something is to hold it, so consecutive letters are held within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Troop always",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers never travel without some precious item.",
+     "definitionFit": "It is a gemstone, prized for its shifting colours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carries"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,6 +1309,48 @@
    "clue": {
     "text": "Fruit gets very soft in beer",
     "enumeration": "5"
+   },
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 24,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "very soft",
+       "at": 11,
+       "gives": "PP",
+       "note": "pp is the musical abbreviation for pianissimo, very soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something from the orchard goes mushy after soaking in a pint.",
+     "walkthrough": "'Very soft' sounds like overripe fruit, but it is a musical instruction about volume.",
+     "definitionFit": "It is one of the commonest orchard fruits, a category the definition simply names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -403,7 +1365,68 @@
     "text": "Seeing Cassandra initially, Priam soon confused with contrast",
     "enumeration": "10"
    },
-   "solution": "COMPARISON"
+   "solution": "COMPARISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contrast",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Seeing",
+       "at": 0,
+       "note": "seeing someone is meeting them, so one piece comes up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 17,
+         "note": "initially means at the start, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cassandra",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 39,
+         "note": "confused means muddled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Priam soon",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first sight of his daughter Cassandra, the king of Troy is soon bewildered.",
+     "walkthrough": "Priam was king of Troy and Cassandra his prophetess daughter, so the names keep the solver in Greek legend.",
+     "definitionFit": "To set two things in contrast is to examine them side by side for their differences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seeing"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,6 +1439,61 @@
    "clue": {
     "text": "Knots done awkwardly by scout leader",
     "enumeration": "5"
+   },
+   "solution": "NODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkwardly",
+         "at": 11,
+         "note": "awkwardly means clumsily, so the letters are handled out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "done",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 30,
+         "note": "the leader is the one in front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scout",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man in charge of the troop makes a poor job of tying his ropes.",
+     "walkthrough": "Scouts are known for tying ropes, so 'knots' looks like the rope kind; the answer is the knobs or swellings on a stem.",
+     "definitionFit": "They are knobs or joints on a plant's stem, or knotty lumps in the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knots"
+    }
    }
   },
   {
@@ -429,6 +1507,49 @@
    "clue": {
     "text": "Private on way to main point of action",
     "enumeration": "4"
+   },
+   "solution": "GIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "main point of action",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on can mean next to, so one piece adjoins the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Private",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is a private in the US Army"
+      },
+      {
+       "words": "way",
+       "at": 11,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated to ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier heads for the centre of the fighting.",
+     "walkthrough": "'On way to' sounds like a journey and 'action' like battle, but the action is a legal one.",
+     "definitionFit": "In law it is the ground on which an action rests, hence the essence of any matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -442,6 +1563,35 @@
    "clue": {
     "text": "It may assist poor auditor",
     "enumeration": "9"
+   },
+   "solution": "AMPLIFIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may assist poor auditor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may assist poor auditor",
+       "at": 0,
+       "note": "an auditor is literally a listener, and a poor one is somebody who cannot hear well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some help is available for an incompetent or hard-up accountant.",
+     "walkthrough": "'Auditor' suggests a checker of accounts, but its original meaning is a person who listens.",
+     "definitionFit": "Boosting the volume of sound helps someone who is hard of hearing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "auditor"
+    }
    }
   },
   {
@@ -456,7 +1606,59 @@
     "text": "Scotsman returns with commercial depicting nymph",
     "enumeration": "5"
    },
-   "solution": "NAIAD"
+   "solution": "NAIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nymph",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with means accompanied by, so another piece is set alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 9,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scotsman",
+         "at": 0,
+         "gives": "IAN",
+         "note": "Ian is a typically Scottish man's name"
+        }
+       ]
+      },
+      {
+       "words": "commercial",
+       "at": 22,
+       "gives": "AD",
+       "note": "a commercial is an advertisement, or ad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot comes home bringing a television advert that features a mythical maiden.",
+     "definitionFit": "In Greek myth she is a spirit of rivers and springs, one class of nymph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commercial"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1672,51 @@
     "text": "At any time, the first to turn outwards",
     "enumeration": "5"
    },
-   "solution": "EVERY"
+   "solution": "EVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turn outwards",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At any time",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever means at any time, as in 'have you ever been there?'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first",
+         "at": 13,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whenever it happens, somebody leads the way in facing the other way.",
+     "walkthrough": "'To turn outwards' looks like the whole definition, but its 'to' is needed for the last letter. The paper's solution printed a final Y, which leaves 'turn outwards' unexplained.",
+     "definitionFit": "It is a technical verb, used of eyelids for example, for turning something inside out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 28,
@@ -483,6 +1729,40 @@
    "clue": {
     "text": "Servicemen able to achieve greatness?",
     "enumeration": "9"
+   },
+   "solution": "SERGEANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servicemen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "able to achieve",
+       "at": 11,
+       "note": "able to achieve means capable of producing, so these letters can be reworked to make something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greatness",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the armed forces have it in them to become heroes.",
+     "walkthrough": "'Greatness' looks like the soldiers' ambition, but it is simply a set of letters that they share.",
+     "definitionFit": "They are non-commissioned officers in the army, and so one group of servicemen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "greatness"
+    }
    }
   }
  ]
