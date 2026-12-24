@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "AGGRAVATE",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ORDER",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SUSPICION",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "STORAGE",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ADDRESS",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HEADMASTER",
+    "sure": 93,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "MOONLIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EXPRESSES",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "PURPOSE",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SLUR",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TREATY",
+    "sure": 85,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +99,38 @@
      }
     ]
    },
+   "solution": "HABEAS",
    "group": [
     "1-across",
     "4-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anti-detention act?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anti-detention act?",
+       "at": 0,
+       "note": "read 'act' as a law, one that stops the state holding a prisoner without bringing them before a court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stages a protest against people being locked up.",
+     "walkthrough": "'Act' suggests a protest or an escape, but it is an Act of Parliament: the 1679 law known by the Latin words of the writ it protects.",
+     "definitionFit": "The writ makes a jailer justify holding a prisoner, and an English statute of 1679 strengthened it against unlawful imprisonment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 1,
@@ -52,6 +143,43 @@
    "clue": {
     "text": "Some worthy thespian in the South-East",
     "enumeration": "5"
+   },
+   "solution": "HYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the South-East",
+      "at": 21,
+      "note": "this gives only the location of the place, a town on the English coast"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worthy thespian",
+       "at": 5,
+       "gives": "HYTHE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A respectable actor is working somewhere around Kent.",
+     "walkthrough": "The definition says only where the place is: it is a small coastal town in Kent, in the south-east corner of England.",
+     "definitionFit": "It is a seaside town in Kent, a county in that corner of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -65,6 +193,51 @@
    "clue": {
     "text": "Boor? Certainly not! There's clamour for this composer",
     "enumeration": "7"
+   },
+   "solution": "BORODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this composer",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Certainly not",
+         "at": 6,
+         "note": "certainly not rejects the word as it is printed, so its letters must be arranged differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boor",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "clamour",
+       "at": 29,
+       "gives": "DIN",
+       "note": "a din is a loud, continuous noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is defended against a charge of bad manners, and the crowd wants him.",
+     "walkthrough": "'Certainly not' is an unusual signal: it denies that the letters stand as printed. The composer was a Russian who wrote 'Prince Igor'.",
+     "definitionFit": "He was the nineteenth-century Russian who wrote the opera 'Prince Igor'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clamour"
+    }
    }
   },
   {
@@ -78,6 +251,30 @@
    "clue": {
     "text": "Needle to get on one's nerves",
     "enumeration": "9"
+   },
+   "solution": "AGGRAVATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needle",
+      "at": 0,
+      "meaning": "to provoke or irritate somebody"
+     },
+     {
+      "text": "to get on one's nerves",
+      "at": 7,
+      "meaning": "to annoy someone persistently"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient needs an injection to reach the nerves.",
+     "walkthrough": "'Needle' looks like a doctor's instrument, but it is a verb meaning to provoke.",
+     "definitionFit": "Both phrases mean to annoy, the informal sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Needle"
+    }
    }
   },
   {
@@ -90,7 +287,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "CORPUS"
   },
   {
    "number": 5,
@@ -103,6 +301,30 @@
    "clue": {
     "text": "Book fraternity",
     "enumeration": "5"
+   },
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "to reserve or request something in advance"
+     },
+     {
+      "text": "fraternity",
+      "at": 5,
+      "meaning": "a brotherhood, such as a body of monks"
+     }
+    ],
+    "explanation": {
+     "surface": "A society of brothers shares a love of reading.",
+     "walkthrough": "'Book' looks like a noun describing the club; it is a verb, as in booking a taxi.",
+     "definitionFit": "You can book or request goods in advance, and a brotherhood of monks or knights is a fraternity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
    }
   },
   {
@@ -116,6 +338,56 @@
    "clue": {
     "text": "Child covered by loose drape will be dry",
     "enumeration": "7"
+   },
+   "solution": "PARCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dry",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered by",
+       "at": 6,
+       "note": "covered by means wrapped up in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "loose",
+         "at": 17,
+         "note": "loose means not fixed in position, so the letters can move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drape",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "Child",
+       "at": 0,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster under a flapping cloth will be kept out of the rain.",
+     "definitionFit": "Both mean lacking moisture, as a desert or a thirsty throat does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loose"
+    }
    }
   },
   {
@@ -129,6 +401,34 @@
    "clue": {
     "text": "If virtuous you'll be above it",
     "enumeration": "9"
+   },
+   "solution": "SUSPICION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If virtuous you'll be above it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If virtuous you'll be above it",
+       "at": 0,
+       "note": "it recalls the set phrase about Caesar's wife, who had to be too honourable to be doubted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good people look down on something unworthy of them.",
+     "walkthrough": "Think of what can follow 'above' in a set phrase about people of perfect honesty, as was demanded of Caesar's wife.",
+     "definitionFit": "Someone too honest to be doubted is said to be above this kind of mistrust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -142,6 +442,30 @@
    "clue": {
     "text": "Describes heater yet could be cold",
     "enumeration": "7"
+   },
+   "solution": "STORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes heater",
+      "at": 0,
+      "meaning": "a word put before 'heater' for the electric kind that warms up overnight on cheap power"
+     },
+     {
+      "text": "could be cold",
+      "at": 21,
+      "meaning": "the word can follow 'cold', as in a chilled warehouse for food"
+     }
+    ],
+    "explanation": {
+     "surface": "A heater is described in glowing terms, yet it may give out no warmth.",
+     "walkthrough": "One word goes before 'heater' and after 'cold'. The heater is a British household type that banks warmth in bricks at night, when electricity is cheap.",
+     "definitionFit": "The word names a type of electric radiator, and with 'cold' it means refrigerated warehousing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Describes"
+    }
    }
   },
   {
@@ -155,6 +479,31 @@
    "clue": {
     "text": "Can be delivered or delivered to",
     "enumeration": "7"
+   },
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can be delivered",
+      "at": 0,
+      "meaning": "a formal speech is something a speaker delivers"
+     },
+     {
+      "text": "delivered to",
+      "at": 20,
+      "meaning": "the place on the envelope is where the post is taken"
+     }
+    ],
+    "explanation": {
+     "surface": "A parcel can be sent out, or somebody can receive one.",
+     "walkthrough": "'Delivered' changes sense between the halves: a speaker delivers the first, and a postman delivers to the second.",
+     "definitionFit": "A speech is delivered to an audience, and letters are delivered to a house and street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "delivered"
+    }
    }
   },
   {
@@ -174,6 +523,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STABLEBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he could lose charges!",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Undo",
+       "at": 0,
+       "note": "undo means take apart, so the letters are separated and put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "easy b-bolt",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burglar who slips back a simple lock might be let off by the court.",
+     "walkthrough": "'Charges' look like criminal accusations, but they are the horses in his care, which could escape through an open door.",
+     "definitionFit": "He looks after horses, and those charges could bolt if he left the door unfastened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
    }
   },
   {
@@ -187,6 +571,35 @@
    "clue": {
     "text": "Minister of education?",
     "enumeration": "10"
+   },
+   "solution": "HEADMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minister of education?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Minister of education?",
+       "at": 0,
+       "note": "read 'minister' loosely, as someone who serves or takes charge of education in one school, not in a government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician in the cabinet is responsible for the nation's schools.",
+     "walkthrough": "The cabinet post is the false trail; the question mark warns that this person runs education in a single school.",
+     "definitionFit": "The person in charge of a school attends to the education of its pupils."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Minister"
+    }
    }
   },
   {
@@ -200,6 +613,53 @@
    "clue": {
     "text": "Tops of heads are invariably recognised by this",
     "enumeration": "4"
+   },
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tops of heads are invariably recognised by this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Tops of",
+       "at": 0,
+       "note": "the top of a word is its opening letter, so only the initials are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heads",
+       "at": 8
+      },
+      {
+       "words": "are",
+       "at": 14
+      },
+      {
+       "words": "invariably",
+       "at": 18
+      },
+      {
+       "words": "recognised",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "You can always tell the crown of a head by what grows there.",
+     "walkthrough": "The whole clue is both the wordplay and the definition. Bald solvers may object to 'invariably'.",
+     "definitionFit": "It grows on the scalp, so it is what usually marks out the crown of a head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Tops"
+    }
    }
   },
   {
@@ -213,6 +673,40 @@
    "clue": {
     "text": "Am in a disordered state of confusion",
     "enumeration": "5"
+   },
+   "solution": "MANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state of confusion",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disordered",
+       "at": 8,
+       "note": "disordered means out of its proper arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am in a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to being thoroughly muddled.",
+     "walkthrough": "'Disordered state' reads as one phrase; split it, and 'state' begins the definition.",
+     "definitionFit": "Both describe a disturbed, frenzied condition of the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -226,6 +720,35 @@
    "clue": {
     "text": "Do extra work but not for a day's pay?",
     "enumeration": "9"
+   },
+   "solution": "MOONLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do extra work but not for a day's pay?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do extra work but not for a day's pay?",
+       "at": 0,
+       "note": "stress 'day': the money comes from a second job, done after dark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody puts in overtime and gets very little money for it.",
+     "walkthrough": "It seems to say the work is badly paid. The stress falls on 'day': the wages are earned at night.",
+     "definitionFit": "It means to have a second job, typically in the evening after the main one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "day's"
+    }
    }
   },
   {
@@ -245,6 +768,62 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BREADBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for protecting means of living",
+      "at": 22,
+      "note": "a phrase saying what the container is for, where the answer is the container itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to shows that one piece is attached to the other, here following it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 16,
+       "gives": "BREAD",
+       "note": "bread is slang for money"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 7,
+         "note": "turns means goes the other way, so this piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Writer",
+         "at": 0,
+         "gives": "NIB",
+         "note": "a nib is the writing point of a pen"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author takes up a better-paid trade to safeguard a livelihood.",
+     "walkthrough": "'Means of living' looks like income, but here it is a loaf, the staff of life. The definition gives the purpose of the thing, not its name.",
+     "definitionFit": "It is a kitchen container that keeps loaves, the staff of life, fresh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "living"
+    }
    }
   },
   {
@@ -258,6 +837,30 @@
    "clue": {
     "text": "Trains and thus puts into words",
     "enumeration": "9"
+   },
+   "solution": "EXPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trains",
+      "at": 0,
+      "meaning": "fast rail services that stop at few stations"
+     },
+     {
+      "text": "puts into words",
+      "at": 16,
+      "meaning": "states or voices a thought"
+     }
+    ],
+    "explanation": {
+     "surface": "A teacher coaches pupils and so gives them a voice.",
+     "walkthrough": "'Trains' looks like a verb, 'coaches', but it is a plural noun, the kind on rails.",
+     "definitionFit": "They are fast rail services, and the verb means states or voices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trains"
+    }
    }
   },
   {
@@ -271,6 +874,51 @@
    "clue": {
     "text": "Firm temple collapses, finished",
     "enumeration": "8"
+   },
+   "solution": "COMPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "finished",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company, a business firm"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "collapses",
+         "at": 12,
+         "note": "collapses means falls to pieces, so the letters end up in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "temple",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solid place of worship falls down and is done for.",
+     "walkthrough": "'Firm' looks like an adjective for the temple; it is a noun, a business.",
+     "definitionFit": "Something finished is entire, with nothing left to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
    }
   },
   {
@@ -284,6 +932,30 @@
    "clue": {
     "text": "Will end",
     "enumeration": "7"
+   },
+   "solution": "PURPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will",
+      "at": 0,
+      "meaning": "determination, or a firm intention"
+     },
+     {
+      "text": "end",
+      "at": 5,
+      "meaning": "an aim or goal, as in 'a means to an end'"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is going to finish.",
+     "walkthrough": "The two words look like a verb phrase, 'is going to finish'; both are nouns.",
+     "definitionFit": "Will is determination or resolve, and an end is an aim or goal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
    }
   },
   {
@@ -297,6 +969,40 @@
    "clue": {
     "text": "Sort of foot on ape, perhaps",
     "enumeration": "5"
+   },
+   "solution": "PAEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 21,
+       "note": "perhaps suggests one possibility among several, so the letters may be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on ape",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders what kind of foot a gorilla has.",
+     "walkthrough": "The foot is a metrical one, a unit of verse, with nothing to do with apes.",
+     "definitionFit": "In Greek and Latin verse it is a metrical unit of one long and three short syllables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -310,6 +1016,60 @@
    "clue": {
     "text": "To the English the sun's out to raise interest",
     "enumeration": "7"
+   },
+   "solution": "ENTHUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to raise interest",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To",
+       "at": 0,
+       "note": "To says that the next piece is added on to this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the English",
+       "at": 3,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 25,
+         "note": "out can mean not in the right place, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the sun's",
+         "at": 15,
+         "gives": "THESUN",
+         "note": "the 's is short for 'is', so only the two words themselves are used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in England grow keener once the weather turns fine.",
+     "walkthrough": "'The sun's out' looks like good weather; 'out' is doing a different job. 'Interest' is keenness, not a bank's rate.",
+     "definitionFit": "Both mean to stir up keenness in somebody for a subject or plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -323,6 +1083,30 @@
    "clue": {
     "text": "To speak indistinctly is a disgrace",
     "enumeration": "4"
+   },
+   "solution": "SLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To speak indistinctly",
+      "at": 0,
+      "meaning": "to run sounds together, as a drunk may do"
+     },
+     {
+      "text": "a disgrace",
+      "at": 25,
+      "meaning": "a stain on someone's reputation"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody deplores the shameful habit of mumbling.",
+     "walkthrough": "The sentence sounds like one complaint about diction; 'is' joins two separate meanings, a verb and a noun.",
+     "definitionFit": "As a verb it means to pronounce words unclearly, and as a noun a stain or insult on a good name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disgrace"
+    }
    }
   },
   {
@@ -336,6 +1120,53 @@
    "clue": {
     "text": "Task for priest making comeback is impelling",
     "enumeration": "10"
+   },
+   "solution": "PROJECTILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impelling",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Task",
+       "at": 0,
+       "gives": "PROJECT",
+       "note": "a project is a piece of work to be carried out"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "making comeback",
+         "at": 16,
+         "note": "making a comeback means returning, so this piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "priest",
+         "at": 9,
+         "gives": "ELI",
+         "note": "Eli is the Old Testament priest who brought up Samuel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman returning to the church feels driven to do his work.",
+     "walkthrough": "'Impelling' suggests an urge felt by the priest, but the answer is the adjective, as in this kind of force.",
+     "definitionFit": "As an adjective it means driving or throwing forward, as an impelling force does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comeback"
+    }
    }
   },
   {
@@ -356,10 +1187,38 @@
      }
     ]
    },
+   "solution": "PILOT",
    "group": [
     "21-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This isn't the main burner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This isn't the main burner",
+       "at": 0,
+       "note": "it is the small flame in a gas boiler or cooker, kept burning so that it can set off the larger one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points at a cooker and says to use a different ring.",
+     "walkthrough": "'Main' also hints at the gas main that feeds the appliance.",
+     "definitionFit": "It is the small flame in a gas appliance that ignites the principal jets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 22,
@@ -371,7 +1230,8 @@
    "length": 5,
    "clue": {
     "text": "See 21"
-   }
+   },
+   "solution": "LIGHT"
   },
   {
    "number": 23,
@@ -384,6 +1244,59 @@
    "clue": {
     "text": "Bill almost gone crazy? That's common",
     "enumeration": "7"
+   },
+   "solution": "IGNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "common",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crazy",
+       "at": 17,
+       "note": "crazy means deranged, so the letters are put into a wild new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 5,
+         "note": "almost says the word is not quite all there, so its last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bill",
+         "at": 0
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "gone",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill has nearly lost his mind, which happens a lot.",
+     "walkthrough": "'Common' reads as 'frequent', but the sense needed is 'low-born' or 'base'.",
+     "definitionFit": "Both can mean of low birth or base character, the opposite of aristocratic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -397,6 +1310,54 @@
    "clue": {
     "text": "Pacify fool with payment, say",
     "enumeration": "7"
+   },
+   "solution": "ASSUAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fool",
+       "at": 7,
+       "gives": "ASS",
+       "note": "an ass is a stupid person"
+      },
+      {
+       "op": "homophone",
+       "spelt": "UAGE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 26,
+         "note": "say tells you to speak the word, so it is taken as it sounds and not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "payment",
+         "at": 17,
+         "gives": "WAGE",
+         "note": "a wage is payment for work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Calm down an idiot by giving them some money.",
+     "walkthrough": "'Say' looks like 'for example'. The letter U after S has the sound of W here, as it does in 'persuade'.",
+     "definitionFit": "Both mean to calm or soothe, as one might with anger or fears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -410,6 +1371,30 @@
    "clue": {
     "text": "Bond's convention",
     "enumeration": "6"
+   },
+   "solution": "TREATY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bond",
+      "at": 0,
+      "meaning": "a binding agreement between parties"
+     },
+     {
+      "text": "convention",
+      "at": 7,
+      "meaning": "a formal agreement between states, as signed at Geneva"
+     }
+    ],
+    "explanation": {
+     "surface": "James Bond has his own customary way of doing things.",
+     "walkthrough": "The capital B suggests agent 007, but it is only there because the word starts the clue. The 's stands for 'is'.",
+     "definitionFit": "A bond is a binding agreement, and a convention is a formal pact between countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bond"
+    }
    }
   },
   {
@@ -423,6 +1408,39 @@
    "clue": {
     "text": "Set cap jauntily as a distinct feature",
     "enumeration": "6"
+   },
+   "solution": "ASPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a distinct feature",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jauntily",
+       "at": 8,
+       "note": "jauntily means in a carefree, rakish way, so the letters are set at a new angle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set cap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wears a hat at a rakish angle as a personal trademark.",
+     "definitionFit": "Each is one particular side or element of something, considered separately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
    }
   }
  ]
