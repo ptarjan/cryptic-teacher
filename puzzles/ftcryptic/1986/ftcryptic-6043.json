@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-12",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed; printed-crossing fills: 9-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "THREEBLINDMICE",
    "2-down": "HEADSTONE",
@@ -38,8 +38,33 @@
    "24-down": "DUCAT",
    "25-across": "FOLIAGE",
    "27-across": "SATANICAL"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "DECKCHAIR",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "REIGN",
+    "sure": 96,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "LETUP",
+    "sure": 93,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "TRIAL",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +88,35 @@
      }
     ]
    },
-   "solution": "THREEBLINDMICE"
+   "solution": "THREEBLINDMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They couldn't see the endless tragedy their pursuit, would provoke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They couldn't see the endless tragedy their pursuit, would provoke",
+       "at": 0,
+       "note": "a nursery rhyme's sightless runners chase the farmer's wife, who cuts off their tails, leaving them without ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some short-sighted people start a chase without foreseeing the unending misery it will cause.",
+     "walkthrough": "'Endless' is the pun: it seems to say the tragedy lasts for ever, but in the nursery rhyme the farmer's wife cuts off the tails with a carving knife.",
+     "definitionFit": "The nursery-rhyme animals had no sight, ran after the farmer's wife and lost their tails for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +130,40 @@
     "text": "Memorial of one's death",
     "enumeration": "9"
    },
-   "solution": "HEADSTONE"
+   "solution": "HEADSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memorial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "of can mean made out of, so the letters that come next are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's death",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is put up to remember a person who has died.",
+     "walkthrough": "The anagram signal is only the little word 'of', easily passed over. The whole clue also describes the answer, since such a slab marks a person's death.",
+     "definitionFit": "It is an inscribed slab set at a grave to remember the person buried there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +177,31 @@
     "text": "Sort of wine of earlier vintage?",
     "enumeration": "5"
    },
-   "solution": "ELDER"
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of wine",
+      "at": 0,
+      "meaning": "a country wine is made from the berries or flowers of this hedgerow tree"
+     },
+     {
+      "text": "of earlier vintage?",
+      "at": 13,
+      "meaning": "born before another person, with vintage used playfully for year of birth"
+     }
+    ],
+    "explanation": {
+     "surface": "A wine buff wonders whether a bottle comes from an older year.",
+     "walkthrough": "'Vintage' keeps you in the wine cellar, but in the second half it is a person's year of birth.",
+     "definitionFit": "The tree's berries make a home-made wine, and the word also describes the older of two people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vintage"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,7 +215,40 @@
     "text": "Glass or beer-mat needs changing",
     "enumeration": "9"
    },
-   "solution": "BAROMETER"
+   "solution": "BAROMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs changing",
+       "at": 18,
+       "note": "something that needs changing must be altered, so the letters have to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or beer-mat",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something on the pub table, either the drinking vessel or the mat under it, should be replaced.",
+     "walkthrough": "'Glass' looks like something to drink from, but it is an old name for the instrument on the wall that forecasts the weather.",
+     "definitionFit": "'The glass is falling' is a traditional way to say that the air pressure is dropping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Glass"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,6 +261,39 @@
    "clue": {
     "text": "I shut the door on religion",
     "enumeration": "5"
+   },
+   "solution": "ISLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religion",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "shut the door on",
+       "at": 2,
+       "gives": "SLAM",
+       "note": "to slam a door is to shut it violently"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to have anything to do with faith.",
+     "walkthrough": "'Shut the door on' sounds like a rejection of belief; take it as a literal, noisy act with a door.",
+     "definitionFit": "It is the faith of Muslims, one of the world's major religions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "door"
+    }
    }
   },
   {
@@ -129,7 +305,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "It may be adjusted for the rest oi tie holiday",
+    "text": "It may be adjusted for the rest of the holiday",
     "enumeration": "4,5",
     "separators": [
      {
@@ -137,6 +313,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DECKCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be adjusted for the rest of the holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be adjusted for the rest of the holiday",
+       "at": 0,
+       "note": "rest means relaxation here, not remainder: think of a folding seat by the sea with several positions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some holiday plan could be altered for the days that are left.",
+     "walkthrough": "'The rest of the holiday' looks like the days remaining, but the rest is the lounging you do on the beach.",
+     "definitionFit": "This folding canvas seat has notches that let a holidaymaker alter its slope and lie back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -150,6 +355,48 @@
    "clue": {
     "text": "Rodent that is about to become angry",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "angry",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 7,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      },
+      {
+       "words": "Rodent",
+       "at": 0,
+       "gives": "RAT",
+       "note": "a rat is a long-tailed gnawing animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rat or mouse is on the point of losing its temper.",
+     "walkthrough": "'That is about to' reads as 'on the point of', but it splits: 'that is' is a Latin abbreviation and 'about' does a separate job.",
+     "definitionFit": "Both words describe someone in a rage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -164,7 +411,39 @@
     "text": "Beg for an adjustment in net rate",
     "enumeration": "7"
    },
-   "solution": "ENTREAT"
+   "solution": "ENTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an adjustment in",
+       "at": 8,
+       "note": "an adjustment is a change of arrangement, so the letters that come next are to be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "net rate",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody pleads for a better rate of interest or pay.",
+     "definitionFit": "Both verbs mean to ask someone earnestly or to plead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adjustment"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +457,12 @@
     "text": "No robe for a king",
     "enumeration": "6"
    },
-   "solution": "OBERON"
+   "solution": "OBERON",
+   "annotationWithheld": {
+    "why": "No robe for a king: OBERON is an anagram of 'No robe' and 'a king' defines it, but no word signals the anagram ('for' only links the two halves)",
+    "clue": "No robe for a king",
+    "answer": "OBERON"
+   }
   },
   {
    "number": 10,
@@ -192,7 +476,40 @@
     "text": "Feature of barley, may be used to make bread",
     "enumeration": "5"
    },
-   "solution": "BEARD"
+   "solution": "BEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature of barley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be used to make",
+       "at": 19,
+       "note": "one thing used to make another is its raw material, so the same letters can be worked into a different word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bread",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some part of the barley plant can go into a loaf.",
+     "walkthrough": "The clue runs the anagram the other way: the answer's letters can make the word printed. The bristles on an ear of barley share their name with a man's whiskers.",
+     "definitionFit": "The stiff bristles, or awns, on an ear of barley are known by the same name as facial hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +523,40 @@
     "text": "Unwilling cattle run amok",
     "enumeration": "9"
    },
-   "solution": "RELUCTANT"
+   "solution": "RELUCTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unwilling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amok",
+       "at": 21,
+       "note": "to go amok is to behave in a wild, uncontrolled way, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cattle run",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herd that does not want to be driven stampedes.",
+     "walkthrough": "'Run amok' looks like a single phrase, but 'run' belongs to the letters being mixed and only 'amok' gives the signal.",
+     "definitionFit": "Someone who does a thing against their wishes, or drags their feet over it, is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +570,51 @@
     "text": "Stand back or play aimlessly",
     "enumeration": "7"
    },
-   "solution": "ROSTRUM"
+   "solution": "ROSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 6,
+         "note": "back tells you to read a piece in the backward direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "play aimlessly",
+       "at": 14,
+       "gives": "STRUM",
+       "note": "to strum is to play a guitar or similar instrument idly, without a real tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two choices are offered: keep out of the way, or mess about.",
+     "walkthrough": "'Stand back' looks like one instruction. Split it: 'Stand' is a noun, the thing a speaker or conductor uses.",
+     "definitionFit": "Each is a raised platform for a public speaker or an orchestra's conductor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,6 +627,40 @@
    "clue": {
     "text": "Teach me to twist the knife",
     "enumeration": "7"
+   },
+   "solution": "MACHETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the knife",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to twist",
+       "at": 9,
+       "note": "twisting something bends it out of its original shape, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teach me",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a lesson in making a wound hurt more.",
+     "walkthrough": "'Twist the knife' is a set phrase for adding to someone's pain; break it, and the knife stands alone as the definition.",
+     "definitionFit": "It is a broad, heavy blade used as a tool for cutting undergrowth or as a weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twist"
+    }
    }
   },
   {
@@ -247,7 +675,70 @@
     "text": "One chap comes back holding a ring for a girl",
     "enumeration": "5"
    },
-   "solution": "NAOMI"
+   "solution": "NAOMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 20,
+       "note": "holding something means having it in one's grasp, so one piece is kept within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 9,
+         "note": "coming back is travelling the opposite way, so the letters are read from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "chap",
+           "at": 4,
+           "gives": "MAN",
+           "note": "a chap is an informal word for a man"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a ring",
+       "at": 28,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor returns with an engagement ring for his sweetheart.",
+     "definitionFit": "This is a woman's first name, borne by the mother-in-law of Ruth in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +752,52 @@
     "text": "One nurse can become unsettled, maybe for life",
     "enumeration": "9"
    },
-   "solution": "INSURANCE"
+   "solution": "INSURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "maybe for life",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "become unsettled",
+         "at": 14,
+         "note": "to become unsettled is to be disturbed, so the letters lose their settled order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nurse can",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital worker may be left permanently disturbed.",
+     "walkthrough": "'Can' looks like the verb that goes with 'nurse', but it supplies letters. 'For life' sounds like a lasting effect, yet it names a kind of policy.",
+     "definitionFit": "Life is one kind of cover you can buy, alongside motor, home or travel policies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,10 +808,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "He gels the shrubbery into shape",
+    "text": "He gets the shrubbery into shape",
     "enumeration": "9"
    },
-   "solution": "TOPIARIST"
+   "solution": "TOPIARIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gets the shrubbery into shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gets the shrubbery into shape",
+       "at": 0,
+       "note": "getting into shape suggests exercise, but here someone clips bushes into ornamental forms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener tidies up some neglected bushes.",
+     "walkthrough": "'Into shape' usually means fit or tidy; here it is literal, as the bushes are clipped into shapes such as birds, cones and balls.",
+     "definitionFit": "This gardener trims hedges and bushes into decorative figures, so the plants really do take on shapes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shape"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +853,42 @@
     "text": "Left a sheet listing one's financial assets",
     "enumeration": "9"
    },
-   "solution": "PORTFOLIO"
+   "solution": "PORTFOLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "listing one's financial assets",
+      "at": 13,
+      "note": "listing is a noun here, an itemised record"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left-hand side of a ship"
+      },
+      {
+       "words": "a sheet",
+       "at": 5,
+       "gives": "FOLIO",
+       "note": "a folio is a leaf of paper in a book or manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has gone, leaving behind a paper setting out what they own.",
+     "walkthrough": "'Left' reads as 'departed' or 'bequeathed', but it is the direction, as sailors name it.",
+     "definitionFit": "An investor's collection of shares and other holdings, or the record of them, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +902,31 @@
     "text": "The impression one gives is not genuine",
     "enumeration": "9"
    },
-   "solution": "IMITATION"
+   "solution": "IMITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The impression one gives",
+      "at": 0,
+      "meaning": "an impression in the sense of a mimic's act, copying someone else"
+     },
+     {
+      "text": "not genuine",
+      "at": 28,
+      "meaning": "an adjective for something fake, such as leather or pearls that are not real"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone comes across to other people as insincere.",
+     "walkthrough": "'The impression one gives' sounds like how a person strikes others, but it is the impression an entertainer does of a famous voice.",
+     "definitionFit": "A mimic's impression copies somebody, and as an adjective the word describes fake goods such as artificial leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "impression"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,7 +940,35 @@
     "text": "He's expected to take notes",
     "enumeration": "9"
    },
-   "solution": "TREASURER"
+   "solution": "TREASURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's expected to take notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's expected to take notes",
+       "at": 0,
+       "note": "the notes are banknotes, taken in by the person who looks after a club's money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secretary or student should write down what is said at a meeting.",
+     "walkthrough": "The secretary writes notes at a meeting; this other committee member collects the paper money.",
+     "definitionFit": "The officer in charge of a society's funds collects its subscriptions, banknotes included."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,6 +987,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEAMSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fresh",
+         "at": 15,
+         "note": "fresh can mean new, so the letters are given a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "to consume",
+       "at": 26,
+       "gives": "SUP",
+       "note": "to sup is an old word for taking food or drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friendly nations send supplies of newly butchered food.",
+     "walkthrough": "'Allies' looks like a plural noun for friendly nations, but it is a verb: she allies with her neighbour.",
+     "definitionFit": "Someone who allies with another person joins forces with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Allies"
+    }
    }
   },
   {
@@ -349,6 +1045,35 @@
    "clue": {
     "text": "Work to rule?",
     "enumeration": "5"
+   },
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work to rule?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work to rule?",
+       "at": 0,
+       "note": "not the industrial protest: think of somebody whose job is to rule a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trade unionists protest by doing no more than their contracts demand.",
+     "walkthrough": "A work-to-rule is a form of industrial action in which staff follow the rule book exactly. Here 'rule' is a verb, and it is what a monarch does for a living.",
+     "definitionFit": "Ruling is the job of a king or queen, so a monarch at work does this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -363,7 +1088,30 @@
     "text": "Pointer to what the heckler tries to do",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pointer",
+      "at": 0,
+      "meaning": "the thin moving hand on a dial or compass"
+     },
+     {
+      "text": "what the heckler tries to do",
+      "at": 11,
+      "meaning": "to provoke or annoy someone, as a noisy member of an audience does to a speaker"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone offers a hint about the aims of a person who interrupts speakers.",
+     "walkthrough": "'Pointer' reads as a hint, but it is a physical object, the part of a compass that swings to north.",
+     "definitionFit": "It is the part of a compass that points north, and as a verb it means to goad someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pointer"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1125,39 @@
     "text": "The dull are attracted by variety",
     "enumeration": "7"
    },
-   "solution": "ALLURED"
+   "solution": "ALLURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attracted",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by variety",
+       "at": 23,
+       "note": "variety suggests change and difference, so the letters appear in a varied order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dull are",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boring people are drawn to a change of scene.",
+     "definitionFit": "Both words mean tempted or drawn towards something appealing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1171,42 @@
     "text": "Turner writes bi-lingual articles",
     "enumeration": "5"
    },
-   "solution": "LATHE"
+   "solution": "LATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bi-lingual articles",
+       "at": 14,
+       "gives": "LA",
+       "note": "la is a word for the in French, Spanish and Italian"
+      },
+      {
+       "words": "bi-lingual articles",
+       "at": 14,
+       "gives": "THE",
+       "note": "the is the definite article in English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The painter contributes pieces to magazines in two languages.",
+     "walkthrough": "'Turner' suggests the English painter and 'articles' his journalism; one is a workshop machine, the other a pair of grammatical words.",
+     "definitionFit": "This machine spins a piece of wood or metal while it is shaped, so it is literally something that turns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Turner"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1220,46 @@
     "text": "Tube holding a gold coin",
     "enumeration": "5"
    },
-   "solution": "DUCAT"
+   "solution": "DUCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gold coin",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 5,
+       "note": "holding something means having it in one's grasp, so one piece is kept within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tube",
+       "at": 0,
+       "gives": "DUCT",
+       "note": "a duct is a pipe or channel for air, liquid or cables"
+      },
+      {
+       "words": "a",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pipe has some old money inside it.",
+     "walkthrough": "The phrase 'a gold coin' has to be cut after its first word, which is part of the wordplay.",
+     "definitionFit": "It was a coin used for trade across Europe for centuries, notably in Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tube"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1273,40 @@
     "text": "Leaves, being of agile disposition",
     "enumeration": "7"
    },
-   "solution": "FOLIAGE"
+   "solution": "FOLIAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposition",
+       "at": 23,
+       "note": "disposition can mean the way things are arranged, so the letters take up another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of agile",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes away because they are nimble by nature.",
+     "walkthrough": "'Leaves' looks like a verb, 'departs', and 'disposition' like temperament. The first is what grows on a tree, the second an arrangement.",
+     "definitionFit": "It is the collective word for the greenery on a plant or tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaves"
+    }
+   }
   },
   {
    "number": 26,
@@ -439,7 +1326,35 @@
      }
     ]
    },
-   "solution": "LETUP"
+   "solution": "LETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ease off the downward pressure?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ease off the downward pressure?",
+       "at": 0,
+       "note": "to ease off is to slacken, and with a push downwards removed, a thing is allowed to rise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stop pressing so hard on something.",
+     "walkthrough": "The question mark flags a play on direction: the everyday phrase means to slacken, and taken literally it is what happens when you stop holding something down.",
+     "definitionFit": "To slacken or relent is the everyday sense; releasing a downward push also permits something to rise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "downward"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1368,40 @@
     "text": "Wicked, and I can't, alas, reform",
     "enumeration": "9"
    },
-   "solution": "SATANICAL"
+   "solution": "SATANICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wicked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 27,
+       "note": "to reform is to form again, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can't, alas",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sinner regrets being unable to mend their ways.",
+     "walkthrough": "The confession 'I can't, alas, reform' falls apart: only the last word is an instruction and the rest is raw material.",
+     "definitionFit": "Something devilish or fiendish is extremely evil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
+   }
   },
   {
    "number": 28,
@@ -466,6 +1414,30 @@
    "clue": {
     "text": "Examination essay?",
     "enumeration": "5"
+   },
+   "solution": "TRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examination",
+      "at": 0,
+      "meaning": "a test of something, or the hearing of a case in court"
+     },
+     {
+      "text": "essay?",
+      "at": 12,
+      "meaning": "an attempt, the older sense of essay"
+     }
+    ],
+    "explanation": {
+     "surface": "A candidate has to write a composition under test conditions.",
+     "walkthrough": "'Essay' looks like a piece of writing, but it also means an attempt, as in 'to essay a task'.",
+     "definitionFit": "It can be a test of how something performs, and it can be an attempt or a go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "essay"
+    }
    }
   },
   {
@@ -486,7 +1458,41 @@
      }
     ]
    },
-   "solution": "PRESENTCOMPANY"
+   "solution": "PRESENTCOMPANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commonly excluded from criticism",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gift",
+       "at": 0,
+       "gives": "PRESENT",
+       "note": "a present is something given, as on a birthday"
+      },
+      {
+       "words": "firm",
+       "at": 5,
+       "gives": "COMPANY",
+       "note": "a firm is a business, or company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business that sells presents generally escapes bad reviews.",
+     "walkthrough": "The definition rests on the polite saying 'present company excepted', used after a rude remark to spare those who are listening.",
+     "definitionFit": "People who criticise a group often add that those in the room are excepted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "firm"
+    }
+   }
   }
  ]
 }
