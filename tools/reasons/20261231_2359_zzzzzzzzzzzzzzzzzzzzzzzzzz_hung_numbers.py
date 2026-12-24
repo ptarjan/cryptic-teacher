@@ -10,7 +10,7 @@ Due: a 1930-31 Gale Telegraph page left unfiled from a title-over window with MO
 from fix_reasons import Reason
 
 TEXT = "Page with four clue columns under its grid lost the first column's hung numbers, read from the measured edge since"
-REREAD = "2026-12-24T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-24T10:01:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 #: The most blank lights a page may have to be read again for them: on ten unfiled pages read again the fill laid 68 lights and
 #: completed no page, so a page far from whole waits for its next read.
 MOST = 3

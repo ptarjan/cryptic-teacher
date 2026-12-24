@@ -5,7 +5,7 @@ Due: a Gale Sunday Telegraph 1993-2000 row read before the stamp whose verdict w
 from fix_reasons import Reason
 
 TEXT = "a Gale Sunday Telegraph page read with the Quick's clues run on under the cryptic's columns, cut off at their first line since"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-24T10:01:00+00:00"
 
 #: The filed Sunday Telegraphs of 1995-2000 holding the Quick's Down clues (census 12-24).
 HELD = frozenset((

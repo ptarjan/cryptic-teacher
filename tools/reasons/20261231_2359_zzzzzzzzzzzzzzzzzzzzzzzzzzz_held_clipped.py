@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clue lines all end at the window's right edge with print running on past it, read again to the column's far edge"
-REREAD = "2026-12-24T18:00:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
+REREAD = "2026-12-24T10:01:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
 
 
 @functools.lru_cache(maxsize=None)

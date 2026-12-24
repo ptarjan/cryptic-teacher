@@ -7,7 +7,7 @@ Due: a Gale Telegraph or Sunday Telegraph row read before the stamp whose verdic
 from fix_reasons import Reason
 
 TEXT = "a Gale Telegraph page read with the Quick's clue list, the cryptic's own heading and lists found and kept since"
-REREAD = "2026-12-31T23:59:00+00:00"
+REREAD = "2026-12-24T10:01:00+00:00"
 
 
 def due(row):
