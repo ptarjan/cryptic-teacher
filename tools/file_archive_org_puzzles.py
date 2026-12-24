@@ -23802,8 +23802,8 @@ def _pitch_once(windows):
 
 
 def lines_below(windows, line, geo):
-    """The words (letters only, up to its count) of each line `windows` read under the box `line` at the page's pitch and indent
-    `geo` (_pitch) that goes on with its clue: none of a line that opens another clue or is its count alone."""
+    """The first two words of each line `windows` read under the box `line` at the page's pitch and indent `geo` (_pitch) that goes
+    on with its clue: none of a line that opens another clue or is its count alone."""
     pitch, indent, itol = geo
     mid = (line[1] + line[3]) / 2
     words = set()
@@ -23811,7 +23811,7 @@ def lines_below(windows, line, geo):
         for b in found:
             if abs((b[1] + b[3]) / 2 - mid - pitch) < 0.3 * pitch and -itol < b[0] - line[0] < indent + itol:
                 text = str(b[4]).strip()
-                opening = tuple(itertools.takewhile(bool, ("" if t[0] in "([{\uff08" else _squeeze(t) for t in text.split())))
+                opening = tuple(itertools.takewhile(bool, ("" if t[0] in "([{\uff08" else _squeeze(t) for t in text.split()[:2])))
                 # a count alone or a clue's number is no more of the clue; a longer figure ("1910 (5)") is a word of it
                 if opening and not re.fullmatch(r"\d{1,2}", opening[0]) and _clue_number(text) is None:
                     words.add(opening)
@@ -23825,7 +23825,7 @@ def rest_after(extra, rest, windows, lines):
     if geo is None:
         return rest
     under = [lines_below(windows, ln, geo) for ln in set(lines)]
-    words = {w[:2] for u in under for w in u}
+    words = {w for u in under for w in u}
     at = next((k for k in range(len(rest)) if any(all(_held_word(_joined([w]), u) for w, u in zip(rest[k:], opening))
                                                   for opening in words)), None)
     if not at or not extra:
@@ -24191,61 +24191,27 @@ def cut_mended_text(readers, puzzle):
 
 #: HELD_CUT (held_cut; tools/reasons' held_cut due): a held puzzle's page is read again where its own cached words show a column cut:
 #: a clue lacking a word every reader's line holds (CUT_CLUE), or a window that cut numbered lines no wider window has read since.
-def edge_unread(readers):
-    """Whether a window of `readers` (cached_readers') ends crop_window.CUT or more numbered clue lines at its right edge that no wider
-    window of that reader read."""
-    for windows in readers:
-        for right, lines in windows:
-            cut = [a for a in lines if a[2] >= right - crop_window.EDGE and a[0] < right - crop_window.EDGE and crop_window.CLUE_START.match(a[4])]
-            if len(cut) < crop_window.CUT:
-                continue
-            wider = [b for other, found in windows if other > right + 8 for b in found]
-            if sum(not any(abs(b[0] - a[0]) <= 6 and abs(b[1] - a[1]) <= 8 for b in wider) for a in cut) >= crop_window.CUT:
-                return True
-    return False
-
-
-def lacks_printed(readers, puzzle):
-    """{"N-direction": [words]} of each clue of `puzzle` that lacks known words of its own printed lines: words both readers of
-    `readers` (cached_readers') read on the clue's numbered line (_missing_at) or on the line under it (lines_below; none under a
-    line that ends on its count), the last word of a line a window cut left aside. The line under is where a clue whose first
-    line was cut lost its words ("Compensation for the / wardrobe?")."""
-    windows = [w for ws in readers for w in ws]
-    geo = _pitch_once(tuple((right, tuple(found)) for right, found in windows)) if windows else None
-    ended = {tuple(ln[:4]) for _, found in windows for ln in found if _COUNT_END.search(ln[4])}
-    lines, under, out = _cut_lines(readers), {}, {}
-    for e in puzzle.get("entries") or ():
-        mine = "".join(_clue_letters(str((e.get("clue") or {}).get("text") or "")))
-        if not mine:
-            continue
-        found_by = []
-        for who, by in enumerate(lines):
-            words = set()
-            for ws, caps, raw, edge, box in by.get(e.get("number"), ()):
-                if not _missing_at(mine, ws, caps)[0]:
-                    continue
-                words |= {_squeeze(w) for w in (raw[:-1] if edge else raw) if _known(w)}
-                if geo and box not in ended:
-                    if (who, box) not in under:
-                        under[who, box] = lines_below(readers[who], box, geo)
-                    words |= {w for line in under[who, box] for w in line if _known(w)}
-            if by:
-                found_by.append({w for w in words if w not in mine})
-        both = set.intersection(*found_by) if len(found_by) >= 2 else set()
-        if both:
-            out[f"{e.get('number')}-{e.get('direction')}"] = sorted(both)
+@functools.lru_cache(maxsize=None)
+def cut_listed():
+    """{puzzle id: [(light "14a", the clue as filed cut, the print's)]} of tools/data/cut_clue_ids.tsv: clues a replay of cached words
+    read longer, each checked against the print."""
+    out = {}
+    for line in (Path(__file__).resolve().parent / "data" / "cut_clue_ids.tsv").read_text().splitlines()[1:]:
+        pid, light, old, new = line.split("\t")
+        out.setdefault(pid, []).append((light, old, new))
     return out
 
 
 def held_cut(key, pid):
-    """Whether the cached words of the page `key` ("{edition dir name}_{number}") show a clue of the held puzzle `pid`
-    ("series-number") cut at a column's edge (HELD_CUT). Cached words and the held file only: no picture is opened."""
-    readers = readers_of(key)
-    if not any(readers):
-        return False
+    """Whether the held puzzle `pid` ("series-number") itself shows a clue cut: one listed (cut_listed) still reads as it was filed
+    cut, or one lacks a word both readers' line of it holds (cut_clues) in the cached words of the page `key` ("{edition dir
+    name}_{number}"). Cached words and the held file only: no picture is opened."""
     series, _, number = pid.rpartition("-")
     held = held_file(series, int(number)) if series and number.isdigit() else None
-    return held is not None and (edge_unread(readers) or bool(lacks_printed(readers, held)))
+    if held is None:
+        return False
+    texts = {f"{e.get('number')}{str(e.get('direction'))[:1]}": (e.get("clue") or {}).get("text") for e in held.get("entries") or ()}
+    return any(texts.get(light) == old for light, old, _ in cut_listed().get(pid, ())) or bool(cut_clues(readers_of(key), held))
 
 
 #: RELAY (every paper, read-time, _cut_judged's last step): a clue held cut (cutClues) is laid again whole from the page's cached lines. For

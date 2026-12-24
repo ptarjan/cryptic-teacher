@@ -1,10 +1,11 @@
-"""HELD_CUT (fa.held_cut; any paper; cached words and the held file only, no scan, solution or key reads it).
-Fault (12-23, audit of 16 published Telegraphs: 75 of 566 clues wrong, 46 cut): a window over the grid ended short of its DOWN
-column, so every line lost its end. CLIPPED_ABOVE mends the reading, but its own reason lists 38 numbers measured by hand.
-Due: a held puzzle whose own cached words show a column cut (CUT numbered lines ending at a window's edge that no wider window
-has read, fa.edge_unread; or a clue lacking words both readers read on its lines, fa.lacks_printed), measured per page; read
-once after the stamp. A row an older, specific reason makes due keeps it. It needs the held file: a checkout without puzzles/
-raises nothing."""
+"""HELD_CUT (fa.held_cut / fa.cut_listed; cached words, the held file and a tracked list; no scan, solution or key reads them).
+Fault (12-23, audit of 16 published Telegraphs: 75 of 566 clues wrong, 46 cut): published clues lack words the print has. The
+readers' window ended short of a column (CLIPPED_ABOVE), or a sub-column cut made by the print beside the grid sliced the clue
+lines (SUB_FOOT).
+Due: a held puzzle that itself shows the cut: a clue listed in tools/data/cut_clue_ids.tsv (seeded from a replay of 182 pages,
+each clue checked against the print) still reads as filed cut, or a clue lacks a word both readers' line of it holds. Read once
+after the stamp. A row an older, specific reason makes due keeps it. It needs the held file: a checkout without puzzles/ raises
+nothing."""
 import functools
 from pathlib import Path
 
