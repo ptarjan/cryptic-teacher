@@ -56,6 +56,8 @@ mkdir "$TMPDIR"
 unset CLAUDE_CODE_REMOTE
 tools/cloud_run.sh start b-test cw-1 opus medium times-1 2>/dev/null; check "it does not run at home" 1 $?
 export CLAUDE_CODE_REMOTE=true
+tools/cloud_run.sh start b-test RUN opus medium times-1 2>/dev/null
+check "the brief's word RUN is refused as a run id: its report would never be matched" 2 $?
 tools/cloud_run.sh start b-test cw-1 opus medium times-1 times-2 times-3 times-4 times-5 times-6 times-7 times-8 times-9 >/dev/null
 check "a second start starts nothing" 1 "$(tools/cloud_run.sh start b-test cw-1 opus medium times-1 | grep -c 'already started')"
 out=$(tools/cloud_run.sh wait b-test)

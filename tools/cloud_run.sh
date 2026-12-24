@@ -191,6 +191,7 @@ drive() {
 case "$cmd" in
   start)
     [ $# -ge 4 ] || usage
+    case "$1" in cw-?*) ;; *) echo "'$1' is no run id: start again with the id on the Cloud-Run line of the brief (cw-...)" >&2; exit 2 ;; esac
     mkdir "$WORK" 2>/dev/null || { echo "batch $batch is already started: wait for it"; exit 0; }
     echo "$1 $2 $3" >"$WORK/args"
     shift 3
