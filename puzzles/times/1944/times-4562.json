@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -389,26 +390,27 @@
    },
    "solution": "POSTCARD",
    "annotation": {
-    "wordplayOnly": true,
+    "definitions": [
+     {
+      "text": "in here",
+      "at": 10,
+      "note": "here points at the entry itself, the place where the letters are to go"
+     }
+    ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in here",
-       "at": 10,
-       "note": "here is the space to be filled, so the letters just printed are all to be found in it, in some other order"
-      }
-     ],
      "parts": [
       {
        "words": "Cats drop",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
      "surface": "This is a place where cats pay casual visits.",
-     "walkthrough": "'Drop in' reads as one phrase, paying a visit; split it after 'drop'. No word of the clue defines the answer, something sent by mail."
+     "walkthrough": "'Drop in' reads as one phrase, paying a visit; split it after 'drop'. The clue gives no true description of the answer, a message sent by mail without an envelope.",
+     "definitionFit": "'Here' only points to the space being filled; nothing in the clue describes a piece of mail."
     },
     "features": {
      "aptDefinition": false,
@@ -716,38 +718,10 @@
     "enumeration": "8"
    },
    "solution": "ASHPLANT",
-   "annotation": {
-    "wordplayOnly": true,
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 33,
-       "note": "this is the space to be filled, so the letters mentioned are all to be found in it, in some other order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "There's little more than",
-       "at": 0,
-       "gives": "N",
-       "note": "little more means just one letter extra, here N, which the clue leaves the solver to find"
-      },
-      {
-       "words": "asphalt",
-       "at": 25
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Something, perhaps a road, is made of almost nothing but tar.",
-     "walkthrough": "The clue says only that one letter is added to 'asphalt', not which. Nor does it define the answer, a walking stick cut from a young ash tree."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "little"
-    }
+   "annotationWithheld": {
+    "why": "There's little more than asphalt in this: the letters are ASPHALT plus an unnamed extra N, rearranged with no word to signal it ('in this' cannot), and no word defines the answer, a walking stick",
+    "clue": "There's little more than asphalt in this",
+    "answer": "ASHPLANT"
    }
   },
   {
@@ -973,10 +947,33 @@
     "enumeration": "6"
    },
    "solution": "ORCHIS",
-   "annotationWithheld": {
-    "why": "'Floral choirs' (6): ORCHIS is an anagram of 'choirs', but no word signals the anagram. 'Floral' would have to be both the definition and the indicator.",
-    "clue": "Floral choirs",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral",
+      "at": 0,
+      "note": "Floral is an adjective, but here it stands for something that is a flower"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "choirs",
+       "at": 7,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singing groups are decked out in flowers.",
+     "walkthrough": "The definition is loose: an adjective stands for the plant itself.",
+     "definitionFit": "This is a wild plant with purple or pink spikes, and the word is also a botanical genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "choirs"
+    }
    }
   },
   {
