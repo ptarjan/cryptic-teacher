@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -738,10 +739,32 @@
     "enumeration": "9"
    },
    "solution": "BARCELONA",
-   "annotationWithheld": {
-    "why": "'Balance or city': BARCELONA is an anagram of BALANCE OR and 'city' is the definition, but no clue word is left to signal the anagram ('or' is fodder).",
-    "clue": "Balance or city",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Balance or",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice is offered between equilibrium and urban life.",
+     "walkthrough": "'Or' reads as offering an alternative, but it belongs with the letters before it.",
+     "definitionFit": "This is the great Mediterranean port of Catalonia, in Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {

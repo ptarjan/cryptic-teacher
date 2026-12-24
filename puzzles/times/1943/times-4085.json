@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1147,10 +1148,33 @@
     "enumeration": "5"
    },
    "solution": "TITAN",
-   "annotationWithheld": {
-    "why": "'A tint of some strength': TITAN is an anagram of A TINT with 'of some strength' defining, but the clue prints no word that signals an anagram",
-    "clue": "A tint of some strength",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of some strength",
+      "at": 7,
+      "note": "this describes the person rather than naming one, so the entry is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A tint",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The colour is a fairly deep one.",
+     "walkthrough": "'Strength' suggests depth of colour, but it is bodily power, in Greek myth.",
+     "definitionFit": "In Greek myth he was one of a race of giants, and the word now means anyone of huge power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strength"
+    }
    }
   },
   {
