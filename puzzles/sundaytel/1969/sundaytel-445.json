@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-across": "COMEDOWN",
+   "1-down": "CANDID",
+   "2-down": "MOUNTS",
+   "3-down": "DRONES",
+   "4-down": "WHITEHOUSE",
+   "6-down": "OLDCROCK",
+   "9-across": "NEUROTIC",
+   "10-across": "IDEALS",
+   "11-across": "INTHERED",
+   "12-across": "CRAWLS",
+   "13-down": "ATOURHOUSE",
+   "14-across": "MONTECARLO",
+   "17-down": "EGGSPOON",
+   "18-across": "MONEGASQUE",
+   "19-down": "SCORED",
+   "20-down": "GUINEA",
+   "21-down": "STREAK",
+   "22-across": "CREASE"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "FISHSHOP",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "SMACKING",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "THECOUNT",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "HELDBACK",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +78,31 @@
     "text": "Return to earth? Yes, what a disappointment",
     "enumeration": "8"
    },
-   "solution": "COMEDOWN"
+   "solution": "COMEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Return to earth?",
+      "at": 0,
+      "meaning": "to land again after being up in the air"
+     },
+     {
+      "text": "Yes, what a disappointment",
+      "at": 17,
+      "meaning": "an anticlimax, or a loss of standing"
+     }
+    ],
+    "explanation": {
+     "surface": "An astronaut lands safely and finds home a terrible let-down.",
+     "walkthrough": "The question mark flags the literal reading: two everyday senses share the same letters, one a descent and one an anticlimax.",
+     "definitionFit": "Someone in the air must descend to land, and an anticlimax is called by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +116,35 @@
     "text": "Frank, terse statement of capacity and achievement",
     "enumeration": "6"
    },
-   "solution": "CANDID"
+   "solution": "CANDID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN DID",
+     "parts": [
+      {
+       "words": "terse statement of capacity and achievement",
+       "at": 7,
+       "note": "in the shortest form, one word says someone is able to do it and the next says it was done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outspoken, curt declaration of what someone is able to do and has done.",
+     "walkthrough": "'Frank' looks like an adjective beside 'terse', both describing the statement, but the comma cuts it off as the definition.",
+     "definitionFit": "Both describe someone open and honest in speech, hiding nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "statement"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +158,30 @@
     "text": "Photographic accessories needed by cavalry",
     "enumeration": "6"
    },
-   "solution": "MOUNTS"
+   "solution": "MOUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Photographic accessories",
+      "at": 0,
+      "meaning": "card surrounds or backings on which prints are fixed"
+     },
+     {
+      "text": "needed by cavalry",
+      "at": 25,
+      "meaning": "horses for soldiers to ride"
+     }
+    ],
+    "explanation": {
+     "surface": "Mounted soldiers cannot go to war without their camera equipment.",
+     "walkthrough": "The surface supplies the troopers with camera gear; what they really need is something to ride.",
+     "definitionFit": "Card backings display a print, and riding soldiers need horses, which share the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accessories"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +195,30 @@
     "text": "Lazy fellows made use of by pipers",
     "enumeration": "6"
    },
-   "solution": "DRONES"
+   "solution": "DRONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lazy fellows",
+      "at": 0,
+      "meaning": "idlers, named after the male bees that do no work in the hive"
+     },
+     {
+      "text": "made use of by pipers",
+      "at": 13,
+      "meaning": "the bagpipe's pipes that sound one continuous low note"
+     }
+    ],
+    "explanation": {
+     "surface": "Bagpipe players take advantage of some idle men.",
+     "walkthrough": "Bagpipes have a pipe for the tune and others that hum a constant bass note; those are what the pipers use.",
+     "definitionFit": "Idlers are named after the male bees that do no hive work, and bagpipes have pipes humming one bass note."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellows"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +238,40 @@
      }
     ]
    },
-   "solution": "WHITEHOUSE"
+   "solution": "WHITEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American residence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "determined",
+       "at": 38,
+       "note": "determined means settled or fixed, so the letters it goes with are to be put into their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who use it he",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One man has decided on an American home, and on the people who will occupy it.",
+     "walkthrough": "The bracketed words read as an aside about a president choosing his guests, but they are there for their letters.",
+     "definitionFit": "The President of the United States lives there, in Washington."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "determined"
+    }
+   }
   },
   {
    "number": 5,
@@ -116,10 +295,35 @@
      }
     ]
    },
+   "solution": "LOSSOF",
    "group": [
     "5-across",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boredom",
+      "at": 0,
+      "meaning": "no longer being engaged or curious"
+     },
+     {
+      "text": "resulting from investment failure?",
+      "at": 8,
+      "meaning": "savings that stop paying their regular yield"
+     }
+    ],
+    "explanation": {
+     "surface": "An investor whose shares have collapsed is left with nothing to do but yawn.",
+     "walkthrough": "'Failure' suggests the capital has gone; what the failed investment stops paying is the yearly return.",
+     "definitionFit": "A bored person's attention has gone, and a failed investment no longer pays its yearly return."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +343,31 @@
      }
     ]
    },
-   "solution": "OLDCROCK"
+   "solution": "OLDCROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A jar of long standing",
+      "at": 0,
+      "meaning": "an earthenware pot that has been around for many years"
+     },
+     {
+      "text": "a player past his best",
+      "at": 36,
+      "meaning": "a worn-out sportsman, no longer fit for the game"
+     }
+    ],
+    "explanation": {
+     "surface": "An ageing sportsman is still suffering from a knock he took years ago.",
+     "walkthrough": "'Jar' beside 'sustained' suggests a jolt or injury, but it is a pot.",
+     "definitionFit": "An ancient earthenware pot fits literally, and the same phrase is slang for a worn-out person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jar"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,6 +380,56 @@
    "clue": {
     "text": "Stout start about law reform",
     "enumeration": "8"
+   },
+   "solution": "STALWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "start",
+       "at": 6
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reform",
+         "at": 22,
+         "note": "reform means form again, so the letters it goes with are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "law",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vigorous beginning is made on changing the legal system.",
+     "walkthrough": "'Stout' looks like an adjective for the start, and 'about' like 'concerning'; law reform is a political phrase that has to be split.",
+     "definitionFit": "Both can mean sturdy and dependable, as in a loyal supporter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -171,6 +449,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FISHSHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's sole reason for calling here may be to obtain food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's sole reason for calling here may be to obtain food",
+       "at": 0,
+       "note": "'sole' means only, but it is also a flatfish that one might call in to buy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor drops in with no motive except getting something to eat.",
+     "walkthrough": "'Sole' passes as 'only', and the whole clue turns on its other meaning, a flatfish sold on a slab.",
+     "definitionFit": "A customer who wants sole, the flatfish, for supper would call at this kind of trader."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sole"
+    }
    }
   },
   {
@@ -185,7 +492,39 @@
     "text": "Afflicted with nerves I recount agitatedly",
     "enumeration": "8"
    },
-   "solution": "NEUROTIC"
+   "solution": "NEUROTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Afflicted with nerves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "agitatedly",
+       "at": 32,
+       "note": "agitatedly means in a shaken-up way, so the letters it goes with are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I recount",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous sufferer tells a story in a state of great agitation.",
+     "definitionFit": "A person troubled by anxiety and obsessive worry has long been described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recount"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +538,40 @@
     "text": "Gide also has standards of excellence",
     "enumeration": "6"
    },
-   "solution": "IDEALS"
+   "solution": "IDEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standards of excellence",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 10,
+       "note": "has shows possession: the words before it contain the answer as an unbroken run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gide also",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French novelist André Gide, too, sets himself high standards.",
+     "walkthrough": "Gide is the French writer André Gide, but only his letters matter here.",
+     "definitionFit": "Both name the perfect models people aim to live up to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +584,31 @@
    "clue": {
     "text": "Debtor's situation falling overboard south of Suez?"
    },
-   "solution": "INTHERED"
+   "solution": "INTHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Debtor's situation",
+      "at": 0,
+      "meaning": "owing money, from the coloured ink once used for overdrawn accounts"
+     },
+     {
+      "text": "falling overboard south of Suez?",
+      "at": 19,
+      "meaning": "where a passenger would land on toppling from a ship just past the canal"
+     }
+    ],
+    "explanation": {
+     "surface": "A man who owes money tumbles off a ship beyond the Suez Canal.",
+     "walkthrough": "The Suez Canal opens southwards into a sea named after a colour, so anyone going over the side there lands in it.",
+     "definitionFit": "Overdrawn accounts were written in coloured ink, and a sea named after that colour lies below the Suez Canal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "situation"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +622,30 @@
     "text": "Pens strokes while swimming",
     "enumeration": "6"
    },
-   "solution": "CRAWLS"
+   "solution": "CRAWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pens",
+      "at": 0,
+      "meaning": "enclosures in shallow water for keeping fish or turtles"
+     },
+     {
+      "text": "strokes while swimming",
+      "at": 5,
+      "meaning": "fast overarm ways of moving through water"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone manages to write while doing lengths of the pool.",
+     "walkthrough": "'Pens' looks like writing, but these are enclosures: a less familiar sense, for fish or turtles kept in shallow water.",
+     "definitionFit": "One sense is enclosures for live fish or turtles; the other is the overarm style used in freestyle races."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pens"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +669,63 @@
      }
     ]
    },
-   "solution": "ATOURHOUSE"
+   "solution": "ATOURHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where we live",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "journey",
+       "at": 2,
+       "gives": "TOUR",
+       "note": "a tour is a journey round various places"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking in",
+         "at": 33,
+         "note": "taking in means absorbing, so one part holds another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Plymouth promontory",
+         "at": 13,
+         "gives": "HOE",
+         "note": "the Hoe is the high seafront at Plymouth, in south-west England, where Drake is said to have played bowls"
+        },
+        {
+         "words": "you and me",
+         "at": 43,
+         "gives": "US",
+         "note": "you and me together are us"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The two of us travel from home to see a headland in Devon.",
+     "walkthrough": "'Taking in you and me' reads as a trip that includes us both; the promontory is what does the enclosing.",
+     "definitionFit": "It says where a family's home life goes on, as in a party held under its own roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +745,40 @@
      }
     ]
    },
-   "solution": "MONTECARLO"
+   "solution": "MONTECARLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "south of France",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "metamorphosed",
+       "at": 12,
+       "note": "metamorphosed means changed in form, so the letters it goes with take on a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mortal once",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former human being has been transformed, as in a myth, somewhere in Provence.",
+     "walkthrough": "The definition gives only a location. Strictly the place is in Monaco, a separate state on the Riviera, so 'south of France' is loose geography.",
+     "definitionFit": "The casino resort lies on the Mediterranean Riviera, the stretch of coast that people call by this phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mortal"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,6 +791,30 @@
    "clue": {
     "text": "Savouring of punishment",
     "enumeration": "8"
+   },
+   "solution": "SMACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savouring",
+      "at": 0,
+      "meaning": "having a taste or suggestion of something, usually followed by 'of'"
+     },
+     {
+      "text": "punishment",
+      "at": 13,
+      "meaning": "slaps given to a naughty child"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes relish in seeing a penalty handed out.",
+     "walkthrough": "'Savouring' looks like enjoying, but here it is having a hint or flavour, as in 'savouring of treachery'.",
+     "definitionFit": "A remark can have a flavour of dishonesty, and a naughty child was once slapped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Savouring"
+    }
    }
   },
   {
@@ -295,7 +827,8 @@
    "length": 8,
    "clue": {
     "text": "See 5"
-   }
+   },
+   "solution": "INTEREST"
   },
   {
    "number": 17,
@@ -315,7 +848,44 @@
      }
     ]
    },
-   "solution": "EGGSPOON"
+   "solution": "EGGSPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something for the breakfast table",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 15,
+       "note": "to make means to construct, so the letters it goes with are the materials to be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0
+      },
+      {
+       "words": "sponge",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sent off with a cake to prepare an item for the morning meal.",
+     "walkthrough": "The sponge suggests baking, but it is only material for the letters; the item on the table is cutlery.",
+     "definitionFit": "It is the small piece of cutlery used on a boiled breakfast dish in its shell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sponge"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +899,71 @@
     "text": "Inhabitant of 14 across points to silver overturned in a temple",
     "enumeration": "10"
    },
-   "solution": "MONEGASQUE"
+   "solution": "MONEGASQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inhabitant of 14 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 52,
+       "note": "in tells you that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a temple",
+       "at": 55,
+       "gives": "MOSQUE",
+       "note": "a mosque is a Muslim place of worship"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "points",
+         "at": 24,
+         "gives": "NE",
+         "note": "N and E are compass points, north and east"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "overturned",
+           "at": 41,
+           "note": "overturned means tipped the other way round, so what it goes with is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "silver",
+           "at": 34,
+           "gives": "AG",
+           "note": "Ag is the chemical symbol for silver"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local shows a visitor some silverware knocked over in a place of worship.",
+     "walkthrough": "'Points' looks like a verb, someone indicating the silver, but it is a plural noun from the compass.",
+     "definitionFit": "The famous casino district belongs to Monaco, and this is the name for a native of that state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +977,30 @@
     "text": "Arranged the harmonies recorded",
     "enumeration": "6"
    },
-   "solution": "SCORED"
+   "solution": "SCORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arranged the harmonies",
+      "at": 0,
+      "meaning": "wrote out the parts of a piece of music for the instruments or voices"
+     },
+     {
+      "text": "recorded",
+      "at": 23,
+      "meaning": "kept a tally, as of runs or points in a game"
+     }
+    ],
+    "explanation": {
+     "surface": "A musician worked out the chords that went on to the disc.",
+     "walkthrough": "After 'harmonies', 'recorded' suggests a studio; here it is keeping the tally in a game.",
+     "definitionFit": "A composer orchestrated music for its players, and someone at a match noted down the points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recorded"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,7 +1014,35 @@
     "text": "Moneyed republic",
     "enumeration": "6"
    },
-   "solution": "GUINEA"
+   "solution": "GUINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moneyed republic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moneyed republic",
+       "at": 0,
+       "note": "a West African state that shares its name with an old British coin worth twenty-one shillings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wealthy nation has plenty of cash in its treasury.",
+     "walkthrough": "The country is not rich: it is 'moneyed' because its name is also money, a former British gold coin worth 21 shillings.",
+     "definitionFit": "This West African state has the same name as an old British gold coin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Moneyed"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1055,30 @@
    "clue": {
     "text": "A scratch? Dash"
    },
-   "solution": "STREAK"
+   "solution": "STREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scratch?",
+      "at": 0,
+      "meaning": "a long thin mark, such as a scrape might leave"
+     },
+     {
+      "text": "Dash",
+      "at": 11,
+      "meaning": "to run very fast"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody notices a graze and swears mildly.",
+     "walkthrough": "'Dash' looks like a mild oath over the injury, but it is a verb meaning to run at speed.",
+     "definitionFit": "A scrape leaves a long thin mark, and to rush along at speed is the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dash"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1092,35 @@
     "text": "A wrinkle on the pitch",
     "enumeration": "6"
    },
-   "solution": "CREASE"
+   "solution": "CREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wrinkle on the pitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wrinkle on the pitch",
+       "at": 0,
+       "note": "a fold or furrow, and also a line marked in white at each end of a cricket field's playing strip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A groundsman frowns at a ridge spoiling the playing surface.",
+     "walkthrough": "In cricket the pitch is the strip between the wickets, and a white line painted there marks where the batsman stands.",
+     "definitionFit": "A furrow in cloth or skin shares its name with the batsman's white line in cricket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wrinkle"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,6 +1139,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THECOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Which noble",
+      "at": 0,
+      "meaning": "a European title-holder, equal in rank to a British earl"
+     },
+     {
+      "text": "is reckoned up to ten?",
+      "at": 12,
+      "meaning": "the referee's numbers called over a fallen boxer"
+     }
+    ],
+    "explanation": {
+     "surface": "Which aristocrat scores as much as ten out of ten?",
+     "walkthrough": "'Reckoned' sounds like esteemed, but it is arithmetic: a boxer who is still down when the referee reaches ten has lost.",
+     "definitionFit": "One is a European aristocrat; the other is the referee's ten seconds over a floored boxer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reckoned"
+    }
    }
   },
   {
@@ -416,6 +1177,40 @@
    "clue": {
     "text": "Cromwell's son-in-law tore in in a flurry",
     "enumeration": "6"
+   },
+   "solution": "IRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cromwell's son-in-law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a flurry",
+       "at": 30,
+       "note": "in a flurry means in a flustered, swirling state, so the letters it goes with are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tore in",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative of the Lord Protector bursts into the room in a great hurry.",
+     "walkthrough": "Oliver Cromwell ruled England after the Civil War of the 1640s; his general Henry married the eldest Cromwell daughter, Bridget.",
+     "definitionFit": "Henry, a general on Parliament's side in the English Civil War, married Oliver Cromwell's daughter Bridget."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tore"
+    }
    }
   },
   {
@@ -429,6 +1224,42 @@
    "clue": {
     "text": "Some bout ran certainly to the bitter end",
     "enumeration": "8"
+   },
+   "solution": "OUTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to the bitter end",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bout ran certainly",
+       "at": 5,
+       "gives": "OUTRANCE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain boxing match went the full distance without mercy.",
+     "walkthrough": "The word is rare in English and comes mostly in the French phrase 'à outrance', used of combat fought to the death.",
+     "definitionFit": "It is the utmost extremity, as in a duel fought until one side is finished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -442,6 +1273,56 @@
    "clue": {
     "text": "College punishment.(Gang got round it another way)",
     "enumeration": "6"
+   },
+   "solution": "GATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got round",
+       "at": 25,
+       "note": "got round means surrounded, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gang",
+       "at": 20
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "another way",
+         "at": 38,
+         "note": "another way means in the other direction, so what it goes with is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of students found a different means of dodging the penalty their college had imposed.",
+     "walkthrough": "'Got round it' reads as evaded it, but it is literal here. At Oxford and Cambridge an offending student could be confined within the college gates.",
+     "definitionFit": "An undergraduate who misbehaved at Oxford or Cambridge could be confined to the grounds, a penalty with this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -461,6 +1342,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HELDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stood aloof",
+      "at": 0,
+      "meaning": "kept oneself apart or hesitated to join in"
+     },
+     {
+      "text": "yet tackled a defender successfully",
+      "at": 12,
+      "meaning": "in football or rugby, caught and kept hold of a player from the rear line"
+     }
+    ],
+    "explanation": {
+     "surface": "A footballer kept his distance from the game but still managed to win a challenge.",
+     "walkthrough": "In football or rugby a defender is a 'back', so stopping one successfully gives a sporting reading of an everyday phrase.",
+     "definitionFit": "A reserved person refrains from joining in, and a successful tackler has gripped a rear-line player."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "defender"
+    }
    }
   }
  ]
