@@ -26,6 +26,19 @@ def test_the_list():
     assert rows and all(old != new and light[:-1].isdigit() and light[-1] in "ad" for light, old, new in rows)
 
 
+def readings(cut_at_edge):
+    """Two readers' windows of 8 Down's first line: a wide one reading it whole, and one whose right edge is at `cut_at_edge`."""
+    wide = (900, [(10, 100, 400, 120, "8 Skilled but not necessarily in po")])
+    narrow = (300, [(10, 100, 299, 120, f"8 Skilled but not {cut_at_edge}")])
+    return [[wide, narrow], [wide, narrow]]
+
+
+def test_a_clue_the_list_lacks_is_due_only_where_a_window_cut_a_word():
+    puzzle = held("Skilled but not necessarily")
+    assert fa.cut_in_word(readings("necessari"), puzzle) == ["8-down"]
+    assert not fa.cut_in_word(readings("necessarily"), puzzle), "a line ending on a whole word may just end there"
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

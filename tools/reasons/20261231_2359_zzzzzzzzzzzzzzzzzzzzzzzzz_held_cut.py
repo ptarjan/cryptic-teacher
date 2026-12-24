@@ -3,7 +3,8 @@ Fault (12-23, audit of 16 published Telegraphs: 75 of 566 clues wrong, 46 cut): 
 readers' window ended short of a column (CLIPPED_ABOVE), or a sub-column cut made by the print beside the grid sliced the clue
 lines (SUB_FOOT).
 Due: a held puzzle that itself shows the cut: a clue listed in tools/data/cut_clue_ids.tsv (seeded from a replay of 182 pages,
-each clue checked against the print) still reads as filed cut, or a clue lacks a word both readers' line of it holds. Read once
+each clue checked against the print) still reads as filed cut, or a clue lacks a word both readers' line of it holds and a window
+also cut that line inside a word (fa.cut_in_word). Read once
 after the stamp. A row an older, specific reason makes due keeps it. It needs the held file: a checkout without puzzles/ raises
 nothing."""
 import functools
