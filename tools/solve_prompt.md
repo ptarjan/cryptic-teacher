@@ -45,7 +45,7 @@ Fix and rerun. A pass files the fill and prints the copy to annotate.
 A blog puzzle takes no model fill ("not written" is no error): give its answers in your `_ann` file.
 
 Annotate each `(MODEL)` answer from its derived wordplay. Once `annotate_check.py` says `clean`,
-end with the confidence line only.
+end with the confidence line, no summary.
 
 ## Method
 
