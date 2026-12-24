@@ -18,13 +18,43 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 62 crossings, 0 conflicts, 3-down left blank (its definition is mid-clue)",
-  "partial": [
-   "3-down"
-  ]
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "BATTLEOFFLOWERS",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "INTESTATE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "TANNERIES",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "RELATION",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "DIRGE",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TERMITE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -225,10 +255,47 @@
     "text": "Aristocrat after a little prize money",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "Aristocrat after a little prize money. The only crossing fit is PEARL (P + EARL), but no definition stands at either end of the clue: 'prize' or 'a little prize' would sit mid-clue.",
-    "clue": "Aristocrat after a little prize money",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "PEARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little prize",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after tells you the order: what is named first in the clue is written second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 32,
+       "gives": "P",
+       "note": "P is the abbreviation for penny or pence, so it stands for a coin"
+      },
+      {
+       "words": "Aristocrat",
+       "at": 0,
+       "gives": "EARL",
+       "note": "an earl is a British nobleman ranking between a marquess and a viscount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman is chasing some modest winnings.",
+     "walkthrough": "'Prize money' reads as one phrase, but it has to be cut in two. Unusually, the definition sits in the middle of the clue, with wordplay on both sides.",
+     "definitionFit": "A small gem from an oyster is a treasure in miniature, something prized despite its size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prize"
+    }
    }
   },
   {

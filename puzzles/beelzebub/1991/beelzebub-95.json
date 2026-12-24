@@ -32,13 +32,18 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "36 entries, 92 crossings, 0 conflicts, 20-across left blank (its definition is mid-clue)",
-  "partial": [
-   "20-across"
-  ]
+  "check": "36 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "PREENED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1252,10 +1257,45 @@
     "text": "PA getting such applications doesn't proceed",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "PA getting such applications doesn't proceed",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "USES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applications",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "getting such",
+       "at": 3,
+       "note": "one thing gains what is wanted to make something longer, so take that one thing away again to see what it gained"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doesn't proceed",
+       "at": 29,
+       "gives": "PAUSES",
+       "note": "someone who pauses stops for a while instead of going on"
+      },
+      {
+       "words": "PA",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A personal assistant who receives certain job applications takes them no further.",
+     "walkthrough": "The clue runs backwards: it says what the answer becomes once 'PA' is put in front of it. That leaves the definition in the middle of the clue, not at an end.",
+     "definitionFit": "The applications of a tool or a substance are the purposes it can be put to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "applications"
+    }
    }
   },
   {

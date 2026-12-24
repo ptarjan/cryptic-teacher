@@ -18,13 +18,28 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-06",
-  "check": "30 entries, 60 crossings, 0 conflicts, 9-down left blank (its definition is mid-clue)",
-  "partial": [
-   "9-down"
-  ]
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "8-down": {
+    "answer": "THREELEGGEDRACE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "INCHED",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "DODGE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -572,10 +587,52 @@
     "text": "If not observed the rascal has to feel",
     "enumeration": "8"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "If not observed the rascal has to feel",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "SPALPEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rascal",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "If not",
+       "at": 0,
+       "note": "if not sets a condition: take one word away from the whole and another is left, so that other one must sit within it"
+      },
+      {
+       "text": "has",
+       "at": 27,
+       "note": "has means possesses or holds, so one word keeps another within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "observed",
+       "at": 7,
+       "gives": "SEEN",
+       "note": "something observed has been seen"
+      },
+      {
+       "words": "to feel",
+       "at": 31,
+       "gives": "PALP",
+       "note": "to palp is to feel or examine by touch, a rarer form of palpate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rogue who keeps out of sight has to grope about in the dark.",
+     "walkthrough": "The clue works like a subtraction: take 'observed' out of the rascal and 'to feel' is what he has left. That is why the definition sits in the middle.",
+     "definitionFit": "It is an Irish word for a scamp or good-for-nothing, once used of a casual farm labourer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feel"
+    }
    }
   },
   {

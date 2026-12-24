@@ -18,7 +18,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 15 answers the paper printed, 10-across, 25-across left blank (its definition is mid-clue)",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 15 answers the paper printed, 10-across left blank (its definition is mid-clue)",
   "printed": {
    "1-across": "GATHERMOMENTUM",
    "2-down": "ADAPTED",
@@ -37,12 +37,19 @@
    "20-across": "LAWFUL"
   },
   "partial": [
-   "10-across",
-   "25-across"
-  ]
+   "10-across"
+  ],
+  "looked": {
+   "24-down": {
+    "answer": "LINKS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1339,10 +1346,63 @@
     "text": "Two animals would show that Richard has lost the East",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "Held as 'Two animals would show that Richard has lost the East (9)': the definition 'Richard' sits mid-clue, so the solve check refused to file an answer for this light; it is blank until the paper's key or a retry.",
-    "clue": "Two animals would show that Richard has lost the East",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "LIONHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Richard",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two animals",
+       "at": 0,
+       "gives": "LION",
+       "note": "the first animal is the big cat called king of the beasts"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "would show that",
+         "at": 12,
+         "note": "what comes before these words is only what remains on view, not yet the whole name"
+        },
+        {
+         "text": "has lost",
+         "at": 36,
+         "note": "something has gone missing from the finished name, so the solver has to put it back in"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Two animals",
+         "at": 0,
+         "gives": "HART",
+         "note": "the second animal is a male red deer"
+        },
+        {
+         "words": "the East",
+         "at": 45,
+         "gives": "E",
+         "note": "E is the abbreviation for East, as on a compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of beasts is evidence that King Richard has been defeated in his eastern campaign.",
+     "walkthrough": "The clue works backwards: the animals are what the name becomes once a letter is lost, so restore that letter. The surface recalls Richard I of England, who failed to take Jerusalem on the Third Crusade.",
+     "definitionFit": "Richard I, the crusading king of England, was nicknamed for his bravery in battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {

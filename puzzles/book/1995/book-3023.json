@@ -25,14 +25,49 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "24 entries, 48 crossings, 0 conflicts, 19-across left blank (its definition is mid-clue)",
+  "check": "24 entries, 48 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "19-across"
-  ]
+  "looked": {
+   "3-down": {
+    "answer": "HARDCHEESE",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "MERCURY",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "SEEWHATDEVELOPS",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "STRAND",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MINUTES",
+    "sure": 90,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CHATTERTON",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "STYLUS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1058,10 +1093,44 @@
     "text": "Covetousness in bar? The other way around",
     "enumeration": "4"
    },
-   "annotationWithheld": {
-    "why": "The clue reads 'Covetousness in bar? The other way around'. VETO (bar) is hidden in 'Covetousness', but the definition 'bar' sits mid-clue, so the solve was refused that light and there is no filed answer to annotate.",
-    "clue": "Covetousness in bar? The other way around",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "VETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one thing is found inside another, so look for a word contained within a longer one"
+      },
+      {
+       "text": "The other way around",
+       "at": 21,
+       "note": "this swaps the two sides of the statement, so what was said to be the container is really the thing contained"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Covetousness",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether greed is to be found in a pub, or a pub in greed.",
+     "walkthrough": "Taken literally, the long word would have to fit inside the short one. The final phrase corrects that, which is why the definition sits in the middle of the clue instead of at an end.",
+     "definitionFit": "To bar a proposal is to forbid it, as a president may do to a bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
