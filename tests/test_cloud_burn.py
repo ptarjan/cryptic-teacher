@@ -32,6 +32,7 @@ import clue_bag
 import corroborate
 import failed_inputs
 import fetch_puzzle
+import kept_fill
 import launch_checks
 import prereset_plan
 import puzzle_paths
@@ -351,9 +352,14 @@ class Choice(Case):
         self.assertIn("preamble", self.why({**plain, "preamble": "Read me"}))
         self.assertIsNone(self.why({**plain, "preamble": "Read me", "preambleGrants": {}}))
         self.assertTrue(self.why(plain, path=None))
-        (self.dir / ".failed_fills").mkdir()
-        (self.dir / ".failed_fills" / "times-1.reuse").touch()
-        self.assertIn("kept at home", self.why(plain))
+        fills = self.dir / ".failed_fills"
+        fills.mkdir()
+        (fills / "times-1.json").write_text("{}")
+        (fills / "times-1.reuse").write_text("asked\n")
+        with mock.patch.object(kept_fill, "current", lambda pid: "asked"):
+            self.assertIn("kept at home", self.why(plain))
+        with mock.patch.object(kept_fill, "current", lambda pid: "corrected since"):
+            self.assertIsNone(self.why(plain))
 
     def test_a_page_image_is_a_certain_no_only_when_the_pages_were_asked(self):
         import downloads
