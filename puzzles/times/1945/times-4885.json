@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -206,10 +207,32 @@
     "enumeration": "7"
    },
    "solution": "NASCENT",
-   "annotationWithheld": {
-    "why": "'Ten cans arising': NASCENT is an anagram of TEN CANS and 'arising' is the definition, but the clue prints no anagram indicator, so 'arising' would have to do both jobs.",
-    "clue": "Ten cans arising",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arising",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ten cans",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stack of tins is floating up into the air.",
+     "walkthrough": "'Arising' describes something just coming into being, not something going up.",
+     "definitionFit": "It describes something just being born or beginning to develop, and so arising."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arising"
+    }
    }
   },
   {
@@ -1130,25 +1153,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in it",
-       "at": 18,
-       "note": "the letters are all to be found in there, though mixed into another order"
-      }
-     ],
      "parts": [
       {
        "words": "throb",
        "at": 12,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A bowl of soup that pulses as if alive.",
-     "walkthrough": "'in it' is a loose anagram signal: the letters of THROB are all there in the soup, stirred into a new order.",
-     "definitionFit": "A thin kind of soup made from meat or vegetable stock."
+     "surface": "A bowl of food has a pulse beating away inside it.",
+     "walkthrough": "'With a throb in it' says only that the letters of 'throb' are in the soup.",
+     "definitionFit": "It is a thin soup made by boiling meat or vegetables in stock."
     },
     "features": {
      "aptDefinition": false,

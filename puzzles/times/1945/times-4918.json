@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -84,8 +85,9 @@
    },
    "solution": "COMFIT",
    "annotationWithheld": {
-    "why": "Two senior officers meet initially before it (6): CO + IT frame the answer, but no reading of 'Two senior officers meet initially' gives the middle MF, and no word defines the sweet",
-    "clue": "Two senior officers meet initially before it"
+    "why": "Two senior officers meet initially before it: the scan prints the clue exactly as held. CO and IT are clear, but no officer, initial or abbreviation in the clue gives the middle letters MF, so 'senior officers meet initially' has no parse that builds them",
+    "clue": "Two senior officers meet initially before it",
+    "answer": "COMFIT"
    }
   },
   {
@@ -790,10 +792,32 @@
     "enumeration": "8"
    },
    "solution": "EFTSOONS",
-   "annotationWithheld": {
-    "why": "Presently one's soft (8): ONE'S SOFT is the anagram fodder, but no clue word signals an anagram, so the wordplay has no indicator",
-    "clue": "Presently one's soft",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "one's soft",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the moment somebody is being gentle or sentimental.",
+     "walkthrough": "'Presently' has its older sense of 'before long', not 'at present', and the answer is an archaic adverb found in Spenser and Coleridge.",
+     "definitionFit": "It is an archaic adverb meaning soon afterwards, which is the older sense of presently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Presently"
+    }
    }
   },
   {

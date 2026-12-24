@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -165,10 +166,32 @@
     "enumeration": "8"
    },
    "solution": "APOSTLES",
-   "annotationWithheld": {
-    "why": "Top sales in spoons: TOP SALES is an anagram of APOSTLES, but no clue word signals the rearrangement ('in' is the only spare word and it links to the definition 'spoons'), so the anagram has no indicator",
-    "clue": "Top sales in spoons",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spoons",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Top sales",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop is doing record business in cutlery.",
+     "walkthrough": "The definition relies on a set of old silver spoons, often given at christenings, with a figure of a saint on each handle.",
+     "definitionFit": "Silver spoons with a disciple of Jesus on each handle are known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spoons"
+    }
    }
   },
   {
@@ -559,29 +582,21 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 9,
-       "note": "one word made from another is built out of its letters, here put in a new order"
-      }
-     ],
      "parts": [
       {
        "words": "Recanted",
        "at": 0,
-       "note": "taken as written, eight letters to rearrange"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone took back what they said under the influence of drink.",
-     "walkthrough": "'From the bottle' suggests drink talking, but 'from' signals that RECANTED is remade into another word with the same letters.",
-     "definitionFit": "A decorative glass vessel into which wine or spirits are poured for serving is a kind of bottle."
+     "surface": "A drinker has gone back on a promise and blames alcohol.",
+     "walkthrough": "'The bottle' suggests heavy drinking, but it is an actual vessel.",
+     "definitionFit": "It is a stoppered glass vessel from which wine or port is poured."
     },
     "features": {
-     "aptDefinition": true,
-     "joke": "pun",
+     "aptDefinition": false,
      "misdirectedWord": "bottle"
     }
    }
@@ -1017,44 +1032,10 @@
     "enumeration": "6"
    },
    "solution": "TELEGU",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Language",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 9,
-       "note": "one word made from others is built out of their letters, here put in a new order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "lute",
-       "at": 18,
-       "note": "taken as written"
-      },
-      {
-       "words": "for example",
-       "at": 24,
-       "gives": "EG",
-       "note": "e.g. is the abbreviation for exempli gratia, for example"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A tongue drawn from the lute, to take one instrument.",
-     "walkthrough": "'From' signals that LUTE with EG is remade into this older spelling of the Dravidian language of south-east India, now usually spelt Telugu.",
-     "definitionFit": "This is a Dravidian tongue spoken in Andhra Pradesh in south-eastern India."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "Language from'the lute, for example: the letters are LUTE + EG, but EG is an abbreviation ('for example') mixed into an anagram that no clue word signals, 'the' is spare, and 'from' cannot signal a shuffle",
+    "clue": "Language from'the lute, for example",
+    "answer": "TELEGU"
    }
   },
   {

@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -826,10 +827,32 @@
     "enumeration": "8"
    },
    "solution": "FLATIRON",
-   "annotationWithheld": {
-    "why": "'Latin for a goose': FLATIRON is an anagram of LATIN FOR and a goose is a tailor's iron, but the clue as held has no anagram indicator",
-    "clue": "Latin for a goose",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a goose",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Latin for",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolchild is asked to translate the name of a farmyard bird.",
+     "walkthrough": "The Latin word 'anser' is the tempting first thought. This goose is a tailor's tool, named after its handle, which is curved like the bird's neck.",
+     "definitionFit": "A tailor's goose is a heavy smoothing tool for pressing cloth, heated on a stove."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goose"
+    }
    }
   },
   {
@@ -1221,27 +1244,26 @@
    },
    "solution": "LAZARETTO",
    "annotation": {
-    "wordplayOnly": true,
+    "definitions": [
+     {
+      "text": "this",
+      "at": 16
+     }
+    ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 13,
-       "note": "this stands for the entry itself, and the letters are to be found in it in another order"
-      }
-     ],
      "parts": [
       {
        "words": "Alter A to Z",
        "at": 0,
-       "note": "taken as written, nine letters"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "An instruction to change every letter of the alphabet.",
-     "walkthrough": "There is no definition. 'in this' says the letters of ALTER A TO Z are all in the entry, mixed up, and 'Alter' nudges you towards it. The result is a quarantine hospital."
+     "surface": "Someone is told to change the whole alphabet inside something unnamed.",
+     "walkthrough": "'Alter' looks like the instruction, but its letters are needed too. The clue gives no real description: the answer is a hospital for infectious patients or a quarantine building.",
+     "definitionFit": "'This' merely points at the word wanted, a quarantine hospital, without describing it."
     },
     "features": {
      "aptDefinition": false,
