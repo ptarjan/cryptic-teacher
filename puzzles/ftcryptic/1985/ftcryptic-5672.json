@@ -16,14 +16,14 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 16 answers the paper printed; printed-crossing fills: 4-across",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "1-across": "COVERS",
    "1-down": "CROWN",
    "2-down": "VESPERS",
-   "5-down": "TRACY",
+   "5-down": "TRACT",
    "6-down": "TEMPLES",
    "7-down": "CHICANERY",
    "8-across": "NOISOME",
@@ -36,8 +36,28 @@
    "17-down": "APPOINT",
    "18-across": "NEEDY",
    "19-down": "ENTITLE"
+  },
+  "looked": {
+   "20-across": {
+    "answer": "SKIP",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "NERVE",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "SETTLE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,7 +71,47 @@
     "text": "Chaps about right for guards …",
     "enumeration": "6"
    },
-   "solution": "COVERS"
+   "solution": "COVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guards",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chaps",
+       "at": 0,
+       "gives": "COVES",
+       "note": "a cove is old British slang for a fellow, so chaps are coves"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellows are in roughly the right place to stand guard.",
+     "walkthrough": "'About right' sounds like 'roughly correct', but the two words do separate jobs. 'Cove' for a man is dated British slang.",
+     "definitionFit": "To guard a person or place is to protect it, as a bodyguard or a covering marksman does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -65,7 +125,48 @@
     "text": "How much is paid for a bird on a pole?",
     "enumeration": "5"
    },
-   "solution": "CROWN"
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How much is paid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "on places one piece on top of the next, which suits a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 21,
+       "gives": "CROW",
+       "note": "a crow is a common black bird"
+      },
+      {
+       "words": "a pole",
+       "at": 31,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the Earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper asks the price of a bird sitting on its perch.",
+     "walkthrough": "The pole is a geographical one, not a perch. The price is an old British coin worth five shillings, a quarter of a pound.",
+     "definitionFit": "The old five-shilling coin is an amount of money, so it can state a price."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +180,40 @@
     "text": "Housewives perspire during evensong",
     "enumeration": "7"
    },
-   "solution": "VESPERS"
+   "solution": "VESPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evensong",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 20,
+       "note": "during means in the course of, so look within the run of words for the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Housewives perspire",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women get hot and sticky at an evening church service.",
+     "definitionFit": "Both are names for the evening service of the Christian church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "during"
+    }
+   }
   },
   {
    "number": 3,
@@ -92,6 +226,41 @@
    "clue": {
     "text": "Chewed by the rude man, it turned out",
     "enumeration": "9"
+   },
+   "solution": "RUMINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chewed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned out",
+       "at": 27,
+       "note": "turned out suggests ending up in another form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rude man, it",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was discovered to have been gnawed by an ill-mannered man.",
+     "walkthrough": "'It turned out' reads as 'it was discovered', but 'it' belongs with the letters to be mixed.",
+     "definitionFit": "Cattle that chew the cud do this, and people chew things over in thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -106,7 +275,41 @@
     "text": "It acts stupidly, which causes sparks to fly!",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which causes sparks to fly",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stupidly",
+       "at": 8,
+       "note": "stupidly suggests something done in a senseless way, so letters fall into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It acts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature's foolish behaviour starts a furious row.",
+     "walkthrough": "'Sparks to fly' suggests a quarrel, but here the sparks are real electrical ones.",
+     "definitionFit": "A build-up of electric charge discharges as little sparks, as when you pull off a nylon jumper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sparks"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +323,60 @@
     "text": "Race vehicle is backed into this area",
     "enumeration": "5"
    },
-   "solution": "TRACY"
+   "solution": "TRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this area",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 23,
+       "note": "into sends one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Race",
+       "at": 0,
+       "gives": "TT",
+       "note": "the TT is the Tourist Trophy, a motorcycle race on the Isle of Man"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 16,
+         "note": "backed means sent in reverse, so a piece is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 5,
+         "gives": "CAR",
+         "note": "a car is a road vehicle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing car is being reversed into a particular spot.",
+     "walkthrough": "'Race vehicle' looks like one racing car; split it, and the race is a British motorcycling event.",
+     "definitionFit": "Both can mean an expanse of land or a region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Race"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +390,59 @@
     "text": "Politician Steel is mad about places of worship",
     "enumeration": "7"
    },
-   "solution": "TEMPLES"
+   "solution": "TEMPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "places of worship",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mad",
+         "at": 20,
+         "note": "mad suggests disorder, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Steel",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "Politician",
+       "at": 0,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The politician David Steel is terribly keen on churches.",
+     "walkthrough": "David Steel led Britain's Liberal Party when this clue appeared, so 'Politician Steel' looks like one man; the two words do separate jobs.",
+     "definitionFit": "Buildings where Hindus, Buddhists or ancient Romans pray are examples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Steel"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +456,48 @@
     "text": "Quibbling with something which reduces speed on the railway",
     "enumeration": "9"
    },
-   "solution": "CHICANERY"
+   "solution": "CHICANERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quibbling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 45,
+       "note": "on sets one piece against the next, here directly above it in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something which reduces speed",
+       "at": 15,
+       "gives": "CHICANE",
+       "note": "a chicane is a set of sharp bends put in a road or racetrack to slow traffic"
+      },
+      {
+       "words": "the railway",
+       "at": 48,
+       "gives": "RY",
+       "note": "Ry is a map abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is arguing over a device that slows down the trains.",
+     "walkthrough": "The speed reducer belongs on a motor-racing circuit, not on a railway line.",
+     "definitionFit": "Petty legal quibbles and evasive arguments are a kind of trickery with words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "railway"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +511,58 @@
     "text": "One is upset about an order that's offensive",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offensive",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "upset means knocked into disarray, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One is",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "an order",
+       "at": 19,
+       "gives": "OM",
+       "note": "the OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is unhappy at being given an insulting command.",
+     "walkthrough": "The order is not a command but an honour in the gift of the British monarch.",
+     "definitionFit": "Both describe something disgusting, especially a foul smell; the word has nothing to do with sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +576,59 @@
     "text": "Drinks dispenser put on the counter amid confusion",
     "enumeration": "7"
    },
-   "solution": "BARMAID"
+   "solution": "BARMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks dispenser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 17,
+       "note": "put on signals that one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the counter",
+       "at": 24,
+       "gives": "BAR",
+       "note": "a bar is the counter where a pub serves its customers"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 41,
+         "note": "confusion is a state of disorder, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amid",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinks machine is set down on a shop counter in a chaotic scene.",
+     "walkthrough": "The dispenser sounds like a machine but is a person, and 'amid' is not a link: its own letters are used.",
+     "definitionFit": "She pours and serves drinks in a pub, so she dispenses them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispenser"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +642,41 @@
     "text": "About to make duplicate",
     "enumeration": "9"
    },
-   "solution": "REPRODUCE"
+   "solution": "REPRODUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "duplicate",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, as in the heading of a business letter"
+      },
+      {
+       "words": "make",
+       "at": 9,
+       "gives": "PRODUCE",
+       "note": "to produce something is to make it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of making a copy.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'about' means concerning.",
+     "definitionFit": "Both are verbs meaning to make a copy of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,6 +689,59 @@
    "clue": {
     "text": "Detention for burying a body outside the Nag's Head",
     "enumeration": "10"
+   },
+   "solution": "INTERNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 29,
+       "note": "outside means that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "burying a body",
+       "at": 14,
+       "gives": "INTERMENT",
+       "note": "an interment is a burial"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head",
+         "at": 47,
+         "note": "the head of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nag's",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is locked up after burying a corpse outside a pub.",
+     "walkthrough": "The Nag's Head is a common British pub name; ignore the pub and split the name in two.",
+     "definitionFit": "Both mean being held in custody, especially without trial in wartime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -217,7 +756,31 @@
     "text": "Clue found in a drawer",
     "enumeration": "4"
    },
-   "solution": "LEAD"
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clue",
+      "at": 0,
+      "meaning": "a piece of information that a detective follows up"
+     },
+     {
+      "text": "found in a drawer",
+      "at": 5,
+      "meaning": "the drawer is an artist's pencil, whose writing core goes by a metal's name"
+     }
+    ],
+    "explanation": {
+     "surface": "A detective turns up some evidence in a piece of furniture.",
+     "walkthrough": "The drawer is not furniture but something that draws.",
+     "definitionFit": "Detectives follow one up in an investigation, and a pencil has one, though it is really graphite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawer"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +794,39 @@
     "text": "Start on the receiver",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 6
+      },
+      {
+       "words": "the receiver",
+       "at": 9,
+       "gives": "SET",
+       "note": "a set is a radio or television receiver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begins talking on the telephone.",
+     "walkthrough": "The receiver is not part of a telephone but a radio or television, which British speakers call a 'set'.",
+     "definitionFit": "Both are nouns for a beginning, as of winter or an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receiver"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,6 +839,68 @@
    "clue": {
     "text": "When abroad, risk rough back street areas on the edge of town",
     "enumeration": "9"
+   },
+   "solution": "OUTSKIRTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "areas on the edge of town",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "abroad",
+       "at": 5,
+       "gives": "OUT",
+       "note": "abroad can mean out of doors or out and about"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 18,
+         "note": "rough suggests something unsettled, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "risk",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 24,
+         "note": "back tells you to read a piece from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 29,
+         "gives": "ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers in foreign parts are urged to brave the seedy suburbs.",
+     "walkthrough": "'Rough back street areas' reads as one phrase, but each of its first three words has its own job, and 'areas' starts the definition.",
+     "definitionFit": "The fringes or suburbs of a town are the parts furthest from its centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -258,7 +915,39 @@
     "text": "Des tries getting agitated when opposed",
     "enumeration": "8"
    },
-   "solution": "RESISTED"
+   "solution": "RESISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opposed",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "getting agitated",
+       "at": 10,
+       "note": "getting agitated means being shaken up, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Des tries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Des has a go at losing his temper when people disagree with him.",
+     "definitionFit": "Both are past-tense verbs for fighting against something or refusing to accept it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tries"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,6 +960,58 @@
    "clue": {
     "text": "Feeling your boy is neat, move in",
     "enumeration": "9"
+   },
+   "solution": "SENSATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in tells you to place one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your boy",
+       "at": 8,
+       "gives": "SON",
+       "note": "your son is your male child"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "move",
+         "at": 26,
+         "note": "move tells you to shift letters into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is neat",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sensing that your lad is tidy, you go to live with him.",
+     "walkthrough": "'Move in' reads as taking up residence, but the two words give separate instructions.",
+     "definitionFit": "Both are nouns for something perceived by the body, such as numbness or warmth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "move"
+    }
    }
   },
   {
@@ -285,7 +1026,64 @@
     "text": "And, blushing about getting way in front, is left helpless",
     "enumeration": "8"
    },
-   "solution": "STRANDED"
+   "solution": "STRANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left helpless",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front",
+       "at": 32,
+       "note": "in front tells you which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 28,
+       "gives": "ST",
+       "note": "St, the abbreviation for street, is a kind of way"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blushing",
+         "at": 5,
+         "gives": "RED",
+         "note": "someone who blushes goes red in the face"
+        },
+        {
+         "words": "And",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Embarrassed at taking a big lead, someone is abandoned to their fate.",
+     "walkthrough": "'And' looks like a mere joining word, but it supplies letters.",
+     "definitionFit": "Someone stuck without transport or help, like a sailor cast ashore, is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "And"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +1097,63 @@
     "text": "Fix a couple of pages in the Old Testament at home",
     "enumeration": "7"
    },
-   "solution": "APPOINT"
+   "solution": "APPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fix",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 4
+      },
+      {
+       "words": "couple of pages",
+       "at": 6,
+       "gives": "PP",
+       "note": "p is the abbreviation for page, and pp for pages"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 22,
+         "note": "in tells you to place one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Old Testament",
+         "at": 25,
+         "gives": "OT",
+         "note": "OT is the abbreviation for the Old Testament"
+        },
+        {
+         "words": "at home",
+         "at": 43,
+         "gives": "IN",
+         "note": "at home means in, as opposed to out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mends some torn leaves in the family Bible.",
+     "walkthrough": "'Fix' suggests a repair with glue, but it is used of settling a date.",
+     "definitionFit": "To fix a time or a day for something is to settle it officially, as in 'at the hour fixed'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fix"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +1167,59 @@
     "text": "Foolishly deny admitting the egghead is very poor",
     "enumeration": "5"
    },
-   "solution": "NEEDY"
+   "solution": "NEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very poor",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitting",
+       "at": 15,
+       "note": "admitting means letting in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Foolishly",
+         "at": 0,
+         "note": "foolishly suggests something done in a muddled way, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deny",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the egghead",
+       "at": 25,
+       "gives": "E",
+       "note": "split the word into egg and head: the head of 'egg' is E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People stupidly refuse to accept that a clever person is broke.",
+     "walkthrough": "An egghead is an intellectual, but here the word is to be split in two.",
+     "definitionFit": "Someone living in poverty lacks the necessities of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "egghead"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +1233,64 @@
     "text": "Allow one to take a sort of nettle round",
     "enumeration": "7"
    },
-   "solution": "ENTITLE"
+   "solution": "ENTITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 10,
+       "note": "to take something can be to hold it, so one piece holds another"
+      },
+      {
+       "text": "round",
+       "at": 35,
+       "note": "round means that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 18,
+         "note": "a sort of suggests a variation, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nettle",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody should be let carry a stinging plant from place to place.",
+     "walkthrough": "'Take' and 'round' work as a pair here, meaning to surround.",
+     "definitionFit": "To give someone the right to do something is to allow them to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,6 +1303,30 @@
    "clue": {
     "text": "Deliberately miss the refuse container",
     "enumeration": "4"
+   },
+   "solution": "SKIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deliberately miss",
+      "at": 0,
+      "meaning": "to choose not to attend, as with a lesson or a meal"
+     },
+     {
+      "text": "the refuse container",
+      "at": 18,
+      "meaning": "the British name for the large open metal box that Americans call a dumpster"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone throws rubbish and makes sure it does not land in the bin.",
+     "walkthrough": "'Miss' suggests bad aim, but here it means to stay away from something.",
+     "definitionFit": "You can choose to miss lunch or a class, and British builders throw their rubble into one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miss"
+    }
    }
   },
   {
@@ -353,6 +1340,59 @@
    "clue": {
     "text": "When just half of \"A Melody in G\" is delightful",
     "enumeration": "10"
+   },
+   "solution": "ENCHANTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delightful",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "just half of",
+         "at": 5,
+         "note": "just half of means that only two of the four letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "When",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "A Melody",
+       "at": 19,
+       "gives": "CHANT",
+       "note": "a chant is a simple tune, especially one sung in church"
+      },
+      {
+       "words": "in",
+       "at": 28
+      },
+      {
+       "words": "G",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music is lovely even if you hear only part of it.",
+     "walkthrough": "'Just half of' seems to go with the tune, but it applies to the word before it. The quotation marks disguise the join between the pieces.",
+     "definitionFit": "Both describe something charming that gives great pleasure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "When"
+    }
    }
   },
   {
@@ -366,6 +1406,64 @@
    "clue": {
     "text": "She put that half in the fish",
     "enumeration": "5"
+   },
+   "solution": "ETHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 4,
+       "note": "put is an instruction to place one piece somewhere"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in tells you to place one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fish",
+       "at": 21,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 13,
+         "note": "half means that only two of the four letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman stuffed part of something into a fish.",
+     "walkthrough": "'She' stands for any woman, so the answer is simply a woman's name.",
+     "definitionFit": "'She' points to a female, and this is an old-fashioned woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "She"
+    }
    }
   },
   {
@@ -379,6 +1477,31 @@
    "clue": {
     "text": "Courage! The dentist will try not to touch it!",
     "enumeration": "5"
+   },
+   "solution": "NERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courage",
+      "at": 0,
+      "meaning": "bravery or boldness, as in having the daring to do something"
+     },
+     {
+      "text": "The dentist will try not to touch it",
+      "at": 9,
+      "meaning": "the sensitive part of a tooth, which hurts sharply when the drill reaches it"
+     }
+    ],
+    "explanation": {
+     "surface": "A nervous patient is told to be brave, as the dentist will avoid the sore spot.",
+     "walkthrough": "The whole clue sounds like comfort for a patient, but its first word is a complete definition.",
+     "definitionFit": "Bravery is one sense, and the pain-carrying fibre inside a tooth is the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Courage"
+    }
    }
   },
   {
@@ -392,6 +1515,48 @@
    "clue": {
     "text": "Goods in transit about to be put among the scrap",
     "enumeration": "7"
+   },
+   "solution": "FREIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goods in transit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be put among",
+       "at": 23,
+       "note": "to be put among means going inside, so one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the scrap",
+       "at": 39,
+       "gives": "FIGHT",
+       "note": "a scrap can be a brawl"
+      },
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about, as in the heading of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cargo is on the point of being thrown on the rubbish heap.",
+     "walkthrough": "The scrap is not waste metal but a brawl.",
+     "definitionFit": "Cargo carried by lorry, train or ship is goods on the move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scrap"
+    }
    }
   },
   {
@@ -405,6 +1570,58 @@
    "clue": {
     "text": "It's true about the dilemma before the sports match",
     "enumeration": "7"
+   },
+   "solution": "FIXTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sports match",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before tells you which piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dilemma",
+       "at": 16,
+       "gives": "FIX",
+       "note": "a fix is an awkward situation"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 10,
+         "note": "about can suggest turning this way and that, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There really was a difficult choice to make ahead of the game.",
+     "walkthrough": "'True about' reads as 'accurate concerning', but 'about' tells you what to do with the letters of 'true'.",
+     "definitionFit": "British sports clubs use this word for a match arranged for a set date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -418,6 +1635,30 @@
    "clue": {
     "text": "The bench is alight",
     "enumeration": "6"
+   },
+   "solution": "SETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bench",
+      "at": 0,
+      "meaning": "a long wooden seat with a high back and arms"
+     },
+     {
+      "text": "alight",
+      "at": 13,
+      "meaning": "to come down and land, as a bird or butterfly does on a branch"
+     }
+    ],
+    "explanation": {
+     "surface": "A wooden seat has caught fire.",
+     "walkthrough": "'Alight' looks like 'on fire', but it is the verb meaning to land.",
+     "definitionFit": "One sense is a wooden seat, the other is to land and come to rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alight"
+    }
    }
   },
   {
@@ -431,6 +1672,48 @@
    "clue": {
     "text": "Girl, without coming in, finds the extension",
     "enumeration": "6"
+   },
+   "solution": "ANNEXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extension",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in",
+       "at": 14,
+       "note": "coming in means entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ANNE",
+       "note": "Anne is a girl's name"
+      },
+      {
+       "words": "without",
+       "at": 6,
+       "gives": "EX",
+       "note": "ex can mean without, as in ex dividend on the stock market"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman discovers the new part of the house while staying outdoors.",
+     "walkthrough": "'Without coming in' reads as 'while staying outside', but 'without' supplies letters. The financial sense suits readers of this newspaper.",
+     "definitionFit": "A wing or separate building added to a main one extends it; this is the British spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   }
  ]

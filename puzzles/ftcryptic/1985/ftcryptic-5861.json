@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-23",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "SHAMPOO",
    "1-down": "SOLOMON",
@@ -45,8 +45,23 @@
    "22-down": "CANON",
    "25-across": "HENRIETTA",
    "28-across": "EASTERN"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "MATCHES",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "RIGHT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +75,35 @@
     "text": "The head cleaner",
     "enumeration": "7"
    },
-   "solution": "SHAMPOO"
+   "solution": "SHAMPOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The head cleaner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The head cleaner",
+       "at": 0,
+       "note": "'head' is the part of the body being washed, not a rank, so this is a product and not a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in charge of the cleaning staff goes about the job.",
+     "walkthrough": "'Head' looks like a job title, the chief of the cleaning staff; take it as the scalp and hair.",
+     "definitionFit": "It is the liquid soap used for washing hair, so it cleans the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +117,51 @@
     "text": "King of the sun and the new moon",
     "enumeration": "7"
    },
-   "solution": "SOLOMON"
+   "solution": "SOLOMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sun",
+       "at": 12,
+       "gives": "SOL",
+       "note": "Sol is the Latin name for the sun and the Roman sun god"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 24,
+         "note": "new suggests something made afresh, so the letters it goes with take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moon",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mighty ruler holds sway over the heavens by day and by night.",
+     "walkthrough": "'New moon' reads as a phase of the moon; separate the two words and 'new' is an instruction.",
+     "definitionFit": "He was the biblical ruler of Israel, son of David, famed for his wisdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +175,35 @@
     "text": "The more there are, the fewer there are",
     "enumeration": "9"
    },
-   "solution": "ABSENTEES"
+   "solution": "ABSENTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The more there are, the fewer there are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The more there are, the fewer there are",
+       "at": 0,
+       "note": "the two halves count different things: people missing, then people present"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle claims that a growing number is also a shrinking one.",
+     "walkthrough": "It sounds impossible until the second 'there' is taken as 'in the room': as the first number grows, attendance falls.",
+     "definitionFit": "They are people who fail to turn up, so a rise in their number leaves fewer present."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "there"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +217,31 @@
     "text": "Prepare to whistle for one's money?",
     "enumeration": "5"
    },
-   "solution": "PURSE"
+   "solution": "PURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepare to whistle",
+      "at": 0,
+      "meaning": "to pucker the lips, as one does before blowing a tune"
+     },
+     {
+      "text": "for one's money?",
+      "at": 19,
+      "meaning": "something meant for holding cash: a small bag or wallet"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone owed a debt gets ready for the likelihood of never being paid.",
+     "walkthrough": "To 'whistle for' money is a British idiom for having no hope of getting it; cut the phrase after 'whistle' and there are two meanings.",
+     "definitionFit": "Lips are puckered to whistle, and a small bag holds one's coins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "whistle"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +265,35 @@
      }
     ]
    },
-   "solution": "ONTHESPOT"
+   "solution": "ONTHESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An embarrassing position, but not for a good journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An embarrassing position, but not for a good journalist",
+       "at": 0,
+       "note": "one phrase covers both being put in an awkward situation and being present where the news is happening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most people would blush at the situation, though a skilled reporter would not.",
+     "walkthrough": "Forced to answer an awkward question, most people squirm; a reporter wants to be at the scene, in the same words.",
+     "definitionFit": "The phrase means in an awkward situation, and also at the scene of events, where a reporter should be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +307,35 @@
     "text": "A public delivery",
     "enumeration": "7"
    },
-   "solution": "RECITAL"
+   "solution": "RECITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A public delivery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A public delivery",
+       "at": 0,
+       "note": "'delivery' is the act of performing or speaking something, here before an audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parcel is dropped off, or a baby born, in full view of everyone.",
+     "walkthrough": "'Delivery' suggests the post or a birth; here it is the way a performer delivers music or verse.",
+     "definitionFit": "It is a performance of music or poetry given before an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +349,40 @@
     "text": "Course must be if you steer wrongly",
     "enumeration": "5"
    },
-   "solution": "RESET"
+   "solution": "RESET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Course must be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 28,
+       "note": "wrongly says a thing is not done as it should be, so the letters come out in an incorrect order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steer",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor who has gone off track needs a new heading.",
+     "walkthrough": "The whole clue also reads as good advice: a navigator who has steered wrongly has to fix a fresh heading.",
+     "definitionFit": "A course that has gone astray has to be fixed again, as a navigator does with a new heading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steer"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +396,44 @@
     "text": "Pretend to be ill, we hear, to get a drink",
     "enumeration": "9"
    },
-   "solution": "CHAMPAGNE"
+   "solution": "CHAMPAGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHAMPAGNE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 19,
+       "note": "we hear means a phrase is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pretend to be ill",
+       "at": 0,
+       "gives": "SHAMPAIN",
+       "note": "to pretend is to sham, and what an ill person may feel is pain: sham pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that someone fakes sickness to be given a tot of something.",
+     "walkthrough": "The faker's drink suggests medicinal brandy; it is something with bubbles.",
+     "definitionFit": "It is a sparkling wine from north-eastern France, so an example of something to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pretend"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +447,46 @@
     "text": "I go round an Italian city",
     "enumeration": "5"
    },
-   "solution": "TURIN"
+   "solution": "TURIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Italian city",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go",
+       "at": 2,
+       "gives": "TURN",
+       "note": "a go is a turn, as in a board game"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist strolls about somewhere like Rome or Florence.",
+     "walkthrough": "'Go round' looks like a single verb for touring; split it, and 'go' is a noun from board games.",
+     "definitionFit": "It is the capital of Piedmont in northern Italy, home of Fiat and Juventus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 8,
@@ -196,7 +500,47 @@
     "text": "Dictionary for the French team to study",
     "enumeration": "7"
    },
-   "solution": "LEXICON"
+   "solution": "LEXICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dictionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 15,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "team",
+       "at": 26,
+       "gives": "XI",
+       "note": "XI is the Roman numeral for eleven, the number of players in a football or cricket side"
+      },
+      {
+       "words": "study",
+       "at": 34,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players from France are given a reference book to read up on.",
+     "walkthrough": "'The French team' looks like one side of players; 'the French' is a translation, and only 'team' gives the players.",
+     "definitionFit": "It is a book listing the words of a language, especially an ancient one such as Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +554,40 @@
     "text": "He's no better off for changing roles",
     "enumeration": "5"
    },
-   "solution": "LOSER"
+   "solution": "LOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's no better off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 23,
+       "note": "changing says something is altered, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roles",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor swaps parts and gains nothing by it.",
+     "walkthrough": "'Changing roles' reads as an actor or worker swapping parts; it is 'roles' itself that has to change.",
+     "definitionFit": "Someone who has failed to win ends up without any gain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roles"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +601,35 @@
     "text": "Willing female",
     "enumeration": "9"
    },
-   "solution": "TESTATRIX"
+   "solution": "TESTATRIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Willing female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Willing female",
+       "at": 0,
+       "note": "'willing' is taken as making a will, the legal document, not as being ready to agree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is happy to agree to whatever is proposed.",
+     "walkthrough": "'Willing' looks like an adjective for eagerness; think of a solicitor's office and a legal document.",
+     "definitionFit": "She is a woman who has made a will, leaving her property to others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Willing"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +643,35 @@
     "text": "You may find it filling at Christmas",
     "enumeration": "9"
    },
-   "solution": "MINCEMEAT"
+   "solution": "MINCEMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may find it filling at Christmas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may find it filling at Christmas",
+       "at": 0,
+       "note": "'filling' is what goes inside a pie as well as what satisfies the appetite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Festive food leaves the diner feeling rather full.",
+     "walkthrough": "'Filling' looks like a description of a heavy meal; it is also the inside of a small pie eaten in Britain at Christmas.",
+     "definitionFit": "It is the spiced dried-fruit mixture put inside the pies eaten in Britain at Christmas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "filling"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,7 +685,35 @@
     "text": "A reason for high-speed flying?",
     "enumeration": "5"
    },
-   "solution": "PANIC"
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A reason for high-speed flying?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A reason for high-speed flying?",
+       "at": 0,
+       "note": "'flying' is taken as fleeing, running away, not as travelling through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains why a jet needs to travel so fast.",
+     "walkthrough": "'Flying' suggests aircraft; to fly is also to flee, and the question is what makes people run.",
+     "definitionFit": "Sudden overwhelming fear makes people flee as fast as they can."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flying"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +727,35 @@
     "text": "One doesn't have to have them",
     "enumeration": "5"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't have to have them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One doesn't have to have them",
+       "at": 0,
+       "note": "a paradox about requirements: they are for things that have to be had, yet nobody is obliged to have any"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some possessions are entirely optional.",
+     "walkthrough": "The two uses of 'have' differ: 'have to' is obligation, the second is possession. What is required is exactly what one has to have, hence the paradox.",
+     "definitionFit": "These are requirements, the things one has to have, though nobody is compelled to feel any."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "have"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,6 +768,40 @@
    "clue": {
     "text": "It is a role that's strange, but one may play It",
     "enumeration": "9"
+   },
+   "solution": "SOLITAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one may play It",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's strange",
+       "at": 13,
+       "note": "strange means odd or unfamiliar, so the letters appear in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It is a role",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor takes on a peculiar part that is still perfectly playable.",
+     "walkthrough": "'Role' and 'play' suggest the theatre; the playing is with cards, and 'one' is a strict count of the players.",
+     "definitionFit": "It is a card game, also called patience, for a single player."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -293,7 +816,35 @@
     "text": "A handler of agricultural shares",
     "enumeration": "9"
    },
-   "solution": "PLOUGHMAN"
+   "solution": "PLOUGHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A handler of agricultural shares",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A handler of agricultural shares",
+       "at": 0,
+       "note": "a share is also the cutting blade that turns the soil, so the work is done in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stockbroker deals in farming companies.",
+     "walkthrough": "'Shares' suggests the stock market; a share is also the blade that cuts the furrow.",
+     "definitionFit": "This farm worker guides the implement whose blade, the share, cuts the soil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shares"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +864,35 @@
      }
     ]
    },
-   "solution": "OCEANLANE"
+   "solution": "OCEANLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main route",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Main route",
+       "at": 0,
+       "note": "'main' is taken as an old noun for the open sea, as in the Spanish Main"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver takes the principal road.",
+     "walkthrough": "'Main' looks like an adjective for a trunk road; as a noun it is the open sea.",
+     "definitionFit": "It is a regular course followed by ships across the sea, which is also called the main."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +906,35 @@
     "text": "The story one tells",
     "enumeration": "9"
    },
-   "solution": "MONOLOGUE"
+   "solution": "MONOLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The story one tells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The story one tells",
+       "at": 0,
+       "note": "'one' is taken as a number, a single speaker, not as people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a favourite tale or excuse to offer.",
+     "walkthrough": "'One' looks like the vague pronoun; read it as a strict count of speakers.",
+     "definitionFit": "It is a long speech or dramatic piece delivered by a single person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +948,35 @@
     "text": "It's understandable at Christmas",
     "enumeration": "9"
    },
-   "solution": "MISTLETOE"
+   "solution": "MISTLETOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's understandable at Christmas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's understandable at Christmas",
+       "at": 0,
+       "note": "'understandable' is broken up as able to be stood under"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Festive excess can be forgiven at that time of year.",
+     "walkthrough": "Break 'understandable' into 'under', 'stand' and 'able': people stand beneath this decoration hoping for a kiss.",
+     "definitionFit": "It is the hanging Christmas plant that people stand under to be kissed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "understandable"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,6 +989,31 @@
    "clue": {
     "text": "Forms a union for strikers",
     "enumeration": "7"
+   },
+   "solution": "MATCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forms a union",
+      "at": 0,
+      "meaning": "joins two together as a pair, or marries them"
+     },
+     {
+      "text": "strikers",
+      "at": 18,
+      "meaning": "things that are struck to make a flame"
+     }
+    ],
+    "explanation": {
+     "surface": "Workers who have walked out get themselves an organisation.",
+     "walkthrough": "'Union' and 'strikers' suggest an industrial dispute; the union is a pairing, and the strikers are found in a small box.",
+     "definitionFit": "To pair two together is to form a union, and small sticks are struck to give a light."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strikers"
+    }
    }
   },
   {
@@ -368,7 +1028,34 @@
     "text": "Bondsman?",
     "enumeration": "5"
    },
-   "solution": "ERNIE"
+   "solution": "ERNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bondsman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bondsman?",
+       "at": 0,
+       "note": "the bonds are Premium Bonds, a British government savings scheme with a monthly prize draw"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bondsman is a slave or one who stands surety; here the 'man' is a machine with a man's name that draws the winning Premium Bonds in Britain.",
+     "definitionFit": "This is the name of the machine that picks the winning numbers for Britain's Premium Bonds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bondsman"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,7 +1069,48 @@
     "text": "Footballers always over weight",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 19,
+       "note": "over means above, so in a down answer one piece sits on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "always",
+       "at": 12,
+       "gives": "EVER",
+       "note": "ever means always, as in 'ever hopeful'"
+      },
+      {
+       "words": "weight",
+       "at": 24,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team of players can never get down to a healthy size.",
+     "walkthrough": "'Over weight' looks like a comment on the players' waistlines; the two words do separate jobs.",
+     "definitionFit": "This is a football club in Liverpool, England, so its name stands for its players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 21,
@@ -396,7 +1124,51 @@
     "text": "Tom comes back with it-that's understood",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes back",
+         "at": 4,
+         "note": "comes back suggests a return journey, so a word is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tom",
+         "at": 0,
+         "gives": "CAT",
+         "note": "a tom is a male cat"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom returns with the item, just as everyone had agreed.",
+     "walkthrough": "Tom looks like a man running an errand; he is an animal.",
+     "definitionFit": "Something agreed without being put into words is understood, as in an unspoken agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1182,31 @@
     "text": "General rule to be observed in a cathedral",
     "enumeration": "5"
    },
-   "solution": "CANON"
+   "solution": "CANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General rule",
+      "at": 0,
+      "meaning": "a principle or standard that is widely accepted"
+     },
+     {
+      "text": "to be observed in a cathedral",
+      "at": 13,
+      "meaning": "a member of the clergy who may be seen there"
+     }
+    ],
+    "explanation": {
+     "surface": "Visitors to a great church are expected to follow certain conduct.",
+     "walkthrough": "'Observed' looks like 'obeyed', the usual verb for a rule; in the second meaning it is simply 'seen'.",
+     "definitionFit": "It is an accepted principle, and also a clergyman on the staff of a cathedral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "observed"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,6 +1225,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RINGFALSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not true, note",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circus",
+       "at": 0,
+       "gives": "RING",
+       "note": "a ring is the circular arena of a circus, used here for the circus itself"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of control",
+         "at": 13,
+         "note": "out of control suggests disorder, so the letters run loose into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fleas",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tiny performing insects have escaped, though the report is denied.",
+     "walkthrough": "'Note' looks like a remark to the reader; read it as a verb with 'not true', the way a dud coin or a hollow claim sounds.",
+     "definitionFit": "To sound untrue, as a counterfeit coin does when struck, is to give a note that is not true."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -442,6 +1284,61 @@
    "clue": {
     "text": "Values mid-afternoon teas, perhaps",
     "enumeration": "5"
+   },
+   "solution": "RATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Values",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "mid",
+         "at": 7,
+         "note": "mid means in the middle, so the central letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "afternoon",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 27,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "teas",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone appreciates a cup and a cake at about four o'clock.",
+     "walkthrough": "'Mid-afternoon' looks like a time of day; split it at the hyphen, and it points into the word 'afternoon'.",
+     "definitionFit": "To value something is to judge its worth or think highly of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mid"
+    }
    }
   },
   {
@@ -456,7 +1353,41 @@
     "text": "Companies supply wood and paper for publication",
     "enumeration": "5"
    },
-   "solution": "FIRMS"
+   "solution": "FIRMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Companies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wood",
+       "at": 17,
+       "gives": "FIR",
+       "note": "fir is timber from a conifer"
+      },
+      {
+       "words": "paper for publication",
+       "at": 26,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, the text an author sends to be published"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Businesses provide raw materials to the printing trade.",
+     "walkthrough": "'Wood and paper' look like a pair of raw materials; the paper is one an author has written.",
+     "definitionFit": "These are businesses, such as partnerships of solicitors or accountants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1401,40 @@
     "text": "She gets the theatre in an uproar",
     "enumeration": "9"
    },
-   "solution": "HENRIETTA"
+   "solution": "HENRIETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an uproar",
+       "at": 24,
+       "note": "an uproar is a noisy commotion, so the letters are thrown into confusion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "theatre in",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress drives her audience wild.",
+     "walkthrough": "'In an uproar' reads as one phrase, but 'in' belongs with 'theatre' as letters to be used.",
+     "definitionFit": "It is a woman's name, as in Charles I's queen, so 'she' can stand for its owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1448,30 @@
     "text": "Not left any entitlement",
     "enumeration": "5"
    },
-   "solution": "RIGHT"
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not left",
+      "at": 0,
+      "meaning": "the opposite side or direction"
+     },
+     {
+      "text": "any entitlement",
+      "at": 9,
+      "meaning": "something a person may justly claim"
+     }
+    ],
+    "explanation": {
+     "surface": "An heir finds that the will gives them no claim at all.",
+     "walkthrough": "'Left' looks like 'bequeathed' or 'remaining'; it is only a direction.",
+     "definitionFit": "It is the opposite of left, and also a just claim, such as the vote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 27,
@@ -497,6 +1484,46 @@
    "clue": {
     "text": "Boy with nets and lines",
     "enumeration": "7"
+   },
+   "solution": "SONNETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lines",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 4,
+       "note": "with puts one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "SON",
+       "note": "a son is a male child"
+      },
+      {
+       "words": "nets",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad sets off to fish, carrying his gear.",
+     "walkthrough": "'Nets and lines' looks like fishing tackle; the lines are a poet's.",
+     "definitionFit": "Each is a poem of fourteen lines, such as Shakespeare wrote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -511,7 +1538,51 @@
     "text": "Fantastic sea-bird from the Orient",
     "enumeration": "7"
    },
-   "solution": "EASTERN"
+   "solution": "EASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the Orient",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Fantastic",
+         "at": 0,
+         "note": "fantastic means strange and fanciful, so the letters take on an odd new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "bird",
+       "at": 14,
+       "gives": "TERN",
+       "note": "a tern is a slender coastal bird related to the gull"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marvellous gull-like creature has flown in from China or Japan.",
+     "walkthrough": "'Sea-bird' looks like a single item; split it at the hyphen, and only the first half is 'fantastic'.",
+     "definitionFit": "The Orient is the lands of Asia, so something from there comes from the side where the sun rises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fantastic"
+    }
+   }
   }
  ]
 }
