@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "3-down": "SOSO",
+   "6-down": "EXIT",
+   "7-down": "TRIEDON",
+   "8-down": "RIGHT",
+   "9-down": "UNRECOGNISABLE",
+   "13-across": "LEVEL",
+   "14-across": "ADIT",
+   "15-down": "PROPS",
+   "20-down": "EASTERN",
+   "21-down": "SPEARED",
+   "22-down": "PRESS",
+   "23-across": "ASIDE",
+   "24-across": "TERN",
+   "25-down": "TAXI",
+   "26-down": "STEM",
+   "27-across": "EWELAMB",
+   "28-across": "NOTTRUE",
+   "29-across": "SENTINEL"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "DUMBBELL",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "BORDERINCIDENT",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "BUDS",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SITUP",
+    "sure": 94,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FLANDERS",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "MODES",
+    "sure": 77,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,12 @@
    "clue": {
     "text": "They go",
     "enumeration": "5"
+   },
+   "solution": "DISCS",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'They go (5)': it looks cut short (perhaps 'They go round'), no page image exists, and two words cannot fix one answer from D?S?S.",
+    "clue": "They go",
+    "answer": "DISCS"
    }
   },
   {
@@ -48,6 +112,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DUMBBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stupid American",
+      "at": 0,
+      "meaning": "in American slang, this word is an insult for a slow-witted person"
+     },
+     {
+      "text": "muscle developer",
+      "at": 18,
+      "meaning": "a short bar with a weight at each end, lifted to build up the arms"
+     }
+    ],
+    "explanation": {
+     "surface": "A brainless bodybuilder from the United States is pumping iron.",
+     "walkthrough": "'American' marks the slang as American; it does not say where the exerciser comes from.",
+     "definitionFit": "One sense is American slang for a fool, the other is a weight lifted in the gym."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -61,6 +150,51 @@
    "clue": {
     "text": "Notorious buccaneer in a cutter highly placed in Cumberland",
     "enumeration": "7"
+   },
+   "solution": "SKIDDAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "highly placed in Cumberland",
+      "at": 32,
+      "note": "describes a peak, something set high up in that old county"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "pick": 1,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cutter",
+       "at": 23,
+       "gives": "SAW",
+       "note": "a saw is a tool that cuts"
+      },
+      {
+       "words": "Notorious buccaneer",
+       "at": 0,
+       "gives": "KIDD",
+       "note": "Captain William Kidd was hanged for piracy in 1701"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infamous pirate sails a small ship and enjoys high rank in northern England.",
+     "walkthrough": "After 'buccaneer', a 'cutter' looks like a boat, but it is a tool. Cumberland is an old county of north-west England, home to much of the Lake District.",
+     "definitionFit": "It is one of the highest mountains in the Lake District, so its place in the county is a high one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cutter"
+    }
    }
   },
   {
@@ -81,7 +215,48 @@
      }
     ]
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indifferent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appeal for help",
+       "at": 12,
+       "gives": "SOS",
+       "note": "SOS is the Morse distress signal"
+      },
+      {
+       "words": "a cipher",
+       "at": 33,
+       "gives": "O",
+       "note": "a cipher can mean a nought, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-hearted request goes out for assistance in cracking a code.",
+     "walkthrough": "'Cipher' suggests a secret code, but its older meaning is zero.",
+     "definitionFit": "Something indifferent is middling, neither good nor bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cipher"
+    }
+   }
   },
   {
    "number": 4,
@@ -94,6 +269,41 @@
    "clue": {
     "text": "He refuses to accept an aim otherwise",
     "enumeration": "8"
+   },
+   "solution": "OBJECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He refuses to accept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an aim",
+       "at": 21,
+       "gives": "OBJECT",
+       "note": "an object is a goal or purpose"
+      },
+      {
+       "words": "otherwise",
+       "at": 28,
+       "gives": "OR",
+       "note": "or can mean otherwise, as in 'hurry, or we'll be late'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn man will not agree to any goal but his own.",
+     "walkthrough": "'Otherwise' looks like a signal to rearrange letters, but here it is simply a synonym.",
+     "definitionFit": "Someone who protests against a plan is declining to accept it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "otherwise"
+    }
    }
   },
   {
@@ -113,6 +323,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BORDERINCIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trouble between one country and another?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trouble between one country and another?",
+       "at": 0,
+       "note": "'between' is meant literally: the trouble happens on the line where two countries meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two nations have fallen out.",
+     "walkthrough": "'Between' first suggests a quarrel shared by two nations; take it as a place, the frontier itself.",
+     "definitionFit": "A clash at a frontier takes place exactly where one state stops and its neighbour starts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "between"
+    }
    }
   },
   {
@@ -127,7 +365,35 @@
     "text": "A passage taken out",
     "enumeration": "4"
    },
-   "solution": "BRAD"
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A passage taken out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A passage taken out",
+       "at": 0,
+       "note": "the passage is a way through a building, and it is taken by someone going out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor has cut a paragraph from a text.",
+     "walkthrough": "'Passage' and 'taken out' suggest text removed from a book; think of a corridor and of someone leaving.",
+     "definitionFit": "It is the way you take when you leave a building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +413,35 @@
      }
     ]
    },
-   "solution": "TRIEDON"
+   "solution": "TRIEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fittingly tested",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fittingly tested",
+       "at": 0,
+       "note": "'fittingly' is meant literally: the test is whether a garment fits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been examined in an appropriate way.",
+     "walkthrough": "'Fittingly' normally means suitably; here it points to the fitting room of a clothes shop.",
+     "definitionFit": "Clothes are put on in the shop to test whether they are the correct size."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fittingly"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +455,30 @@
     "text": "Something one is entitled to redress, maybe",
     "enumeration": "5"
    },
-   "solution": "RIGHT"
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something one is entitled to",
+      "at": 0,
+      "meaning": "a just claim, such as the vote or a fair trial"
+     },
+     {
+      "text": "redress, maybe",
+      "at": 29,
+      "meaning": "to redress a wrong is to correct it, a verb"
+     }
+    ],
+    "explanation": {
+     "surface": "A wronged person may be owed some compensation.",
+     "walkthrough": "The clue runs on as 'entitled to redress'; cut it after 'to', and 'redress' becomes a verb.",
+     "definitionFit": "As a noun it is a just claim; as a verb it means to correct a wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "redress"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,7 +492,29 @@
     "text": "Can't be acknowledged being perfectly disguised",
     "enumeration": "14"
    },
-   "solution": "UNRECOGNISABLE"
+   "solution": "UNRECOGNISABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't be acknowledged",
+      "at": 0,
+      "meaning": "to acknowledge someone can mean to show that you know them, as with a nod"
+     },
+     {
+      "text": "being perfectly disguised",
+      "at": 22,
+      "meaning": "with a flawless disguise, nobody can tell who you are"
+     }
+    ],
+    "explanation": {
+     "surface": "A spy's costume is so good that no friend can greet them.",
+     "definitionFit": "Both halves describe someone whose identity nobody can make out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "acknowledged"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,6 +527,41 @@
    "clue": {
     "text": "Seems in distress on the Elbe",
     "enumeration": "7"
+   },
+   "solution": "MEISSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Elbe",
+      "at": 18,
+      "note": "describes a place standing on that German river"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distress",
+       "at": 9,
+       "note": "distress is a state of upset, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seems in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is apparently in trouble on a German river.",
+     "walkthrough": "The Elbe flows through eastern Germany; this town on it, near Dresden, is famous for its porcelain.",
+     "definitionFit": "It is a town in Saxony standing on the banks of that river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seems"
+    }
    }
   },
   {
@@ -201,6 +575,47 @@
    "clue": {
     "text": "Equestrian exercise about a predatory activity",
     "enumeration": "7"
+   },
+   "solution": "RAIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "predatory activity",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Equestrian exercise",
+       "at": 0,
+       "gives": "RIDING",
+       "note": "riding is exercise taken on horseback"
+      },
+      {
+       "words": "a",
+       "at": 26,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horse riders train for a hunt.",
+     "walkthrough": "'About' reads like 'concerning', but it means 'around'.",
+     "definitionFit": "Attacking a place to plunder it is the behaviour of a predator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -214,6 +629,33 @@
    "clue": {
     "text": "Rough winds do shake the darling of May\" (Shakespeare: Sonnets)",
     "enumeration": "4"
+   },
+   "solution": "BUDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rough winds do shake the darling of May\" (Shakespeare: Sonnets)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rough winds do shake the darling of May\" (Shakespeare: Sonnets)",
+       "at": 0,
+       "note": "a quotation with one word left out, between 'darling' and 'of May'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spring gales batter the poet's flowers.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The line is from Sonnet 18, which opens 'Shall I compare thee to a summer's day?'",
+     "definitionFit": "It is the word missing from Shakespeare's line: the unopened flowers that spring gales shake."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -225,10 +667,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Without a rise the first offender has about 2",
+    "text": "Without a rise the first offender has about £2",
     "enumeration": "5"
    },
-   "solution": "LEVEL"
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without a rise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has about",
+       "at": 34,
+       "note": "to have something about you is to have it around you, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "£2",
+       "at": 44,
+       "gives": "LL",
+       "note": "L stands for a pound, from the Latin libra, so two pounds give two of them"
+      },
+      {
+       "words": "the first offender",
+       "at": 15,
+       "gives": "EVE",
+       "note": "in Genesis, Eve was the first to eat the forbidden fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice criminal who gets no pay increase is carrying roughly two pounds.",
+     "walkthrough": "'About £2' looks like an approximate sum; 'about' really means 'around', with one pound on each side.",
+     "definitionFit": "Ground without a rise is flat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +725,58 @@
     "text": "A passage I'd turn in at",
     "enumeration": "4"
    },
-   "solution": "ADIT"
+   "solution": "ADIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A passage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 22,
+       "gives": "AT"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 14,
+         "note": "to turn is to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 10,
+         "gives": "ID"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker knows a side street they would take.",
+     "walkthrough": "This passage is not a street or a corridor: it is found in a mine.",
+     "definitionFit": "It is a nearly horizontal tunnel leading into a mine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +790,41 @@
     "text": "They sustain one paid to play an additional note",
     "enumeration": "5"
    },
-   "solution": "PROPS"
+   "solution": "PROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They sustain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one paid to play",
+       "at": 13,
+       "gives": "PRO",
+       "note": "a pro is a professional player"
+      },
+      {
+       "words": "an additional note",
+       "at": 30,
+       "gives": "PS",
+       "note": "a PS, or postscript, is a note added after a letter is signed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Listeners keep a hired musician going for one more note.",
+     "walkthrough": "The 'note' looks musical after 'paid to play', but it is written at the foot of a letter.",
+     "definitionFit": "Supports hold up, or sustain, whatever rests on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,6 +843,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SITUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tis what those who keep vigil do!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tis what those who keep vigil do!",
+       "at": 0,
+       "note": "to keep vigil is to stay awake through the night, out of bed and not lying down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watchers go about their solemn duty through the night.",
+     "walkthrough": "This is close to a plain definition: think of what a watcher at a bedside does all night.",
+     "definitionFit": "People keeping a vigil stay awake and out of bed late into the night."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -288,6 +883,12 @@
    "clue": {
     "text": "Without a has about",
     "enumeration": "14"
+   },
+   "solution": "LOWERPOSITIONS",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Without a has about (14)', stray words of the 13-across clue; the real clue is missing, no page image exists, and the answer's word lengths are unknown.",
+    "clue": "Without a has about",
+    "answer": "LOWERPOSITIONS"
    }
   },
   {
@@ -301,6 +902,34 @@
    "clue": {
     "text": "Part of Belgium holding land of sorrowful memory",
     "enumeration": "8"
+   },
+   "solution": "FLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Belgium holding land of sorrowful memory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of Belgium holding land of sorrowful memory",
+       "at": 0,
+       "note": "the sorrowful memory is of the First World War battlefields in this region"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corner of Belgium owns ground that people remember with grief.",
+     "walkthrough": "The name itself also holds the letters of 'land'. Ypres and Passchendaele are here, and John McCrae's poem made its fields and poppies famous.",
+     "definitionFit": "It is the Belgian region where hundreds of thousands of soldiers died in the First World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {
@@ -320,6 +949,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEEPINGCOUNSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the quiet",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Retaining",
+       "at": 0,
+       "gives": "KEEPING",
+       "note": "to retain something is to keep it"
+      },
+      {
+       "words": "barrister",
+       "at": 10,
+       "gives": "COUNSEL",
+       "note": "counsel is the name for a barrister acting in a case"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is secretly hiring a lawyer.",
+     "walkthrough": "A client pays a fee to retain a barrister, the British lawyer who argues in court; here 'retaining' just means holding on to.",
+     "definitionFit": "Someone who keeps their own counsel says nothing about their plans, so they stay quiet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Retaining"
+    }
    }
   },
   {
@@ -334,7 +999,48 @@
     "text": "Two directions about a flower from the Orient",
     "enumeration": "7"
    },
-   "solution": "EASTERN"
+   "solution": "EASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the Orient",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two directions",
+       "at": 0,
+       "gives": "EN",
+       "note": "E and N are the compass points east and north"
+      },
+      {
+       "words": "a flower",
+       "at": 21,
+       "gives": "ASTER",
+       "note": "an aster is a daisy-like garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has a pair of instructions for growing an Asian bloom.",
+     "walkthrough": "'Directions' reads like growing instructions, but they are points of the compass.",
+     "definitionFit": "The Orient is the East, so anything from there fits this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "directions"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1054,49 @@
     "text": "A listener hurried outside, pointedly hurt?",
     "enumeration": "7"
    },
-   "solution": "SPEARED"
+   "solution": "SPEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pointedly hurt",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 19,
+       "note": "outside puts one piece around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurried",
+       "at": 11,
+       "gives": "SPED",
+       "note": "sped means went fast"
+      },
+      {
+       "words": "A listener",
+       "at": 0,
+       "gives": "EAR",
+       "note": "an ear is what a person listens with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the audience rushes out, obviously offended.",
+     "walkthrough": "'Pointedly' normally means in a marked way; here the hurt comes from an actual point.",
+     "definitionFit": "Someone run through with a sharp weapon is hurt by its point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointedly"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,6 +1109,52 @@
    "clue": {
     "text": "A sample drink brought back in Tuscany",
     "enumeration": "4"
+   },
+   "solution": "PISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Tuscany",
+      "at": 28,
+      "note": "describes a place found in that Italian region"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought back",
+       "at": 15,
+       "note": "to bring something back is to return it, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "sample drink",
+         "at": 2,
+         "gives": "SIP",
+         "note": "a sip is a small taste of a drink"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist carries home a bottle of Italian wine.",
+     "definitionFit": "It is a city in that Italian region, known for its leaning tower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -375,7 +1169,29 @@
     "text": "Iron clasp",
     "enumeration": "5"
    },
-   "solution": "PRESS"
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iron",
+      "at": 0,
+      "meaning": "to smooth clothes with a hot iron"
+     },
+     {
+      "text": "clasp",
+      "at": 5,
+      "meaning": "to hold tightly, as in clasping someone to your chest"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Iron' looks like the metal of the clasp, but both words are verbs.",
+     "definitionFit": "One sense is to smooth clothes with heat, the other to squeeze or hug tightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Iron"
+    }
+   }
   },
   {
    "number": 23,
@@ -389,7 +1205,36 @@
     "text": "Half a record given in confidence?",
     "enumeration": "5"
    },
-   "solution": "ASIDE"
+   "solution": "ASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given in confidence",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A SIDE",
+     "parts": [
+      {
+       "words": "Half a record",
+       "at": 0,
+       "note": "a vinyl record has two faces, and this is one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone secretly hands over part of a file.",
+     "walkthrough": "The record is a vinyl disc, not a document.",
+     "definitionFit": "A remark spoken privately, not meant for everyone to hear, is given in confidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 24,
@@ -403,7 +1248,30 @@
     "text": "Three lucky draws for a gull!",
     "enumeration": "4"
    },
-   "solution": "TERN"
+   "solution": "TERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three lucky draws",
+      "at": 0,
+      "meaning": "in a lottery, a set of three winning numbers drawn together"
+     },
+     {
+      "text": "a gull",
+      "at": 22,
+      "meaning": "a seabird of the gull family, slender with a forked tail"
+     }
+    ],
+    "explanation": {
+     "surface": "A simpleton wins a raffle three times.",
+     "walkthrough": "'Gull' can mean a dupe, which suits the lucky draws, but here it is the bird. The lottery sense is rare; the word comes from the Latin for three each.",
+     "definitionFit": "It is both a winning set of three lottery numbers and a seabird related to the gulls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gull"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1285,47 @@
     "text": "Duty put on one type of passenger vehicle",
     "enumeration": "4"
    },
-   "solution": "TAXI"
+   "solution": "TAXI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of passenger vehicle",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 5,
+       "note": "in a down answer, a piece put on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Duty",
+       "at": 0,
+       "gives": "TAX",
+       "note": "a duty is a tax, such as customs duty"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government charges a levy on a certain kind of bus or car.",
+     "definitionFit": "It is a car that carries passengers for a fare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Duty"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1339,47 @@
     "text": "The best of men requires 'em to keep back!",
     "enumeration": "4"
    },
-   "solution": "STEM"
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to keep back",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "requires",
+       "at": 16,
+       "note": "requires means needs, so one piece needs the other added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The best of men",
+       "at": 0,
+       "gives": "ST",
+       "note": "a saint, shortened to ST, is a man of the greatest goodness"
+      },
+      {
+       "words": "'em",
+       "at": 25,
+       "gives": "EM",
+       "note": "the clue's own letters, short for 'them'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the finest man needs others to hold themselves in check.",
+     "definitionFit": "To hold back a flow, such as blood or a tide, is to check it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 27,
@@ -451,7 +1399,57 @@
      }
     ]
    },
-   "solution": "EWELAMB"
+   "solution": "EWELAMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a little ram",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 34,
+       "note": "round puts one piece on both sides of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 20,
+         "note": "somehow means in some way or other, so the letters may come in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amble",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "we",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group strolls about, no small sheep among them.",
+     "walkthrough": "The definition works by elimination: a young sheep that is not a little ram must be a little female.",
+     "definitionFit": "A young sheep that is not male must be female."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ram"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1469,31 @@
      }
     ]
    },
-   "solution": "NOTTRUE"
+   "solution": "NOTTRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False",
+      "at": 0,
+      "meaning": "untrue or incorrect"
+     },
+     {
+      "text": "description of the tower of 22 across",
+      "at": 6,
+      "meaning": "a builder calls a wall true when it is exactly upright, and this famous tower leans"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has given a wrong account of an Italian landmark.",
+     "walkthrough": "'False description' reads as one phrase; split it after 'False'. In building, 'true' means exactly upright.",
+     "definitionFit": "One sense is simply incorrect; the other, a builder's, is out of the vertical, like the leaning tower."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "False"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,7 +1507,41 @@
     "text": "Submitted to the Spanish guard?",
     "enumeration": "8"
    },
-   "solution": "SENTINEL"
+   "solution": "SENTINEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guard",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Submitted",
+       "at": 0,
+       "gives": "SENTIN",
+       "note": "sent in means submitted, as with an entry or a form"
+      },
+      {
+       "words": "the Spanish",
+       "at": 13,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone surrendered to a soldier from Spain.",
+     "walkthrough": "'Submitted' suggests giving in, but it means handed over, like an entry to a competition.",
+     "definitionFit": "A soldier posted to keep watch is a guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Submitted"
+    }
+   }
   },
   {
    "number": 30,
@@ -498,6 +1554,33 @@
    "clue": {
     "text": "Some forms",
     "enumeration": "5"
+   },
+   "solution": "MODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some forms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some forms",
+       "at": 0,
+       "note": "forms here are ways or manners in which something is done, more than one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: 'forms' could be papers to fill in or classes at a British school, but it has its plain sense of ways or manners.",
+     "definitionFit": "Different ways of doing or being something are different forms of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forms"
+    }
    }
   }
  ]
