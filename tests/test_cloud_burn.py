@@ -315,6 +315,22 @@ class Sending(Case):
         self.assertIn(": 4 crossword puzzles", said[0])
         self.assertEqual([cb.lead_of(f"times-{n}") for n in (1, 2, 4, 5)], ["times-1", "times-1", "times-4", "times-5"])
 
+    def test_the_sessions_model_is_off_until_set_and_can_be_for_one_batch(self):
+        def sent():
+            self.lend("batch-a", "times-1", "times-2")
+            _, [(cmd, brief)] = self.send(0)
+            cb.settle("landed", ["times-1", "times-2"])
+            self.assertIn("RUN opus medium", brief)   # the runs keep their own
+            return cmd[cmd.index("--hours") + 2:-1]
+        self.assertEqual(sent(), [])
+        cb.main(["session", "claude-haiku-5-5", "once"])
+        self.assertEqual([sent(), sent()], [["--model", "claude-haiku-5-5"], []])
+        cb.main(["session", "claude-haiku-5-5"])
+        self.assertEqual([sent(), sent()], [["--model", "claude-haiku-5-5"]] * 2)
+        self.assertEqual(cb.main(["session", "haiku"]), 2)
+        cb.main(["session", "off"])
+        self.assertEqual(sent(), [])
+
     def test_one_that_does_not_start_gives_them_back_and_rests(self):
         self.lend("batch-a", "times-1", "times-2")
         self.assertFalse(self.send(1)[0])

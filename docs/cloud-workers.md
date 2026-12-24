@@ -48,7 +48,13 @@ python3 tools/cloud_burn.py batches          # the setting: how many at once, ho
 python3 tools/cloud_burn.py batches 1 4      # one batch of four puzzles at a time
 python3 tools/cloud_burn.py batches 0        # off; what is out still comes home
 python3 tools/cloud_burn.py status           # what is out, back and landed
+python3 tools/cloud_burn.py session claude-haiku-5-5 once   # the next batch's own session on that model
+python3 tools/cloud_burn.py session off      # the default model again
 ```
+
+A batch's own session only starts the runs, waits and reports; `session` names its model, for one batch (`once`) or
+until it is set to off, which is the default. The runs that solve keep theirs. A batch whose session stops early is
+handled as any other: what its runs pushed is landed, and the rest goes back to the queue when its time is up.
 
 The setting is off by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this

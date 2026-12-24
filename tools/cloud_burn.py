@@ -16,6 +16,12 @@ what is out still comes home.
 
     python3 tools/cloud_burn.py batches [N [SIZE]]   # print the setting, or write it
 
+THE SESSION'S MODEL is a file beside it, `session`: "MODEL [once]", the model of a batch's own session, which only
+starts the runs, waits and reports (the runs name theirs). With `once` the next batch sent has it and the file is
+gone. No file is off: the session has the account's default.
+
+    python3 tools/cloud_burn.py session [off | MODEL [once]]   # print the setting, or write it
+
 ONE HOLDER. A puzzle lent out has a lease, the file lease/<id> in the same folder ("<epoch it ends> <batch>
 <the id its result comes under>"), made with O_EXCL under one lock, so two batches never hold one puzzle. Whoever starts a run at home asks
 first: the burn's launch and its bags (cloud_lane.sh cloud_leased, cloud_unleased), the nightly
@@ -100,6 +106,15 @@ def setting():
         return max(0, words[0]), max(1, words[1] if len(words) > 1 else DEFAULT_SIZE)
     except (OSError, ValueError, IndexError):
         return 0, DEFAULT_SIZE
+
+
+def session_model():
+    """(the model a batch's own session is started on, whether for one batch only); ("", False) when off."""
+    try:
+        words = (root() / "session").read_text().split()
+    except OSError:
+        return "", False
+    return (words[0], words[1:] == ["once"]) if words else ("", False)
 
 
 @contextlib.contextmanager
@@ -473,7 +488,10 @@ def send(batch, ids, run=subprocess.run):
             _batch_path(batch).unlink(missing_ok=True)
             return False
         # Written before the start, so a stop in the middle leaves the leases to run out, not a second sender.
-        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until)})
+        outer, once = session_model()
+        if once:
+            (root() / "session").unlink()   # under the lock, and before the start: one trial, whatever becomes of it
+        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until), **({"session": outer} if outer else {})})
     path = root() / f"brief-{batch}.txt"
     path.write_text(brief(batch, jobs, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium"))
     try:
@@ -482,7 +500,8 @@ def send(batch, ids, run=subprocess.run):
             import local_config
             tool = local_config.path("household_dir") + "/tools/cloud_worker.py"
         got = run([tool, "send", "--repo", os.environ.get("CT_MAIN_CHECKOUT") or str(REPO), "--label",
-                   f"Hint batch: {len(ids)} puzzles", "--hours", f"{HOURS:g}", str(path)],
+                   f"Hint batch: {len(ids)} puzzles", "--hours", f"{HOURS:g}",
+                   *(["--model", outer] if outer else []), str(path)],
                   capture_output=True, text=True, timeout=900)
         said, out = (got.stdout or "") + (got.stderr or ""), got.returncode == 0
     except subprocess.TimeoutExpired:
@@ -498,7 +517,8 @@ def send(batch, ids, run=subprocess.run):
             return False
         for p in ids:
             log("sent", batch, p)
-    print(f"cloud: batch {batch} is out with {len(ids)} puzzles, due back within {HOURS:g} h")
+    print(f"cloud: batch {batch} is out with {len(ids)} puzzles, due back within {HOURS:g} h"
+          + (f", its session on {outer}" if outer else ""))
     return True
 
 
@@ -852,6 +872,16 @@ def main(argv):
         if args:
             _replace(root() / "batches", " ".join(str(int(a)) for a in args) + "\n")
         print("{} batches at once, {} puzzles each".format(*setting()))
+    elif cmd == "session" and (len(args) <= 1 or args[1:] == ["once"]):
+        if args == ["off"]:
+            (root() / "session").unlink(missing_ok=True)
+        elif args and re.fullmatch(r"claude-[a-z0-9-]+", args[0]):
+            _replace(root() / "session", " ".join(args) + "\n")
+        elif args:
+            print(f"{args[0]!r} is no model id (claude-...)", file=sys.stderr)
+            return 2
+        model, once = session_model()
+        print(f"a batch's own session runs on {model or 'the default model'}" + (", the next batch only" if once else ""))
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
     elif cmd == "pick" and len(args) == 1:
