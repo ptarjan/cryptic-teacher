@@ -39,6 +39,13 @@ def test_a_word_past_the_cut_stays_on_its_line():
         fa.SUB_DROPPED.set(())
 
 
+def test_a_run_on_that_loses_a_line_is_not_taken():
+    assert fa.keeps_lines("DOWN\n1 Compensation for the\nwardrobe?", "DOWN\n1 Compensation for the wardrobe?")
+    assert not fa.keeps_lines("DOWN\n1 Fish takes", "DOWN but he won't\n1 Fish takes"), "the heading is run into"
+    assert not fa.keeps_lines("ACROSS\n1 Can hens\nDOWN", "DOWN"), "a column left out"
+    assert not fa.keeps_lines("DOWN\n1 Fish takes", "DOWN\n1 Fish takes\n13Flower"), "the list beside brought in"
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

@@ -4332,6 +4332,12 @@ def sub_columns(rows, height=None):
 NUMBER_PADDED = True
 
 
+def _whole(w):
+    """Whether nothing printed after the box `w` can go on its line: it ends on a clue's count, or is a list's heading."""
+    text = str(w[4])
+    return bool(_COUNT_END.search(text) or clue_text.heading_of(text))
+
+
 def _cut_rows(rows, cuts, height=None):
     """`rows` laid out in len(cuts) + 1 groups by their boxes' left edges against `cuts` (a box opening on a clue number counts
     its left edge a line's height further right: NUMBER_PADDED); empty rows dropped."""
@@ -4345,11 +4351,11 @@ def _cut_rows(rows, cuts, height=None):
     for k, c in enumerate(cuts):
         if any(abs(c - s) <= (height or 0) for s in SUB_SLICED.get()):
             # SUB_FOOT: a box past the cut that goes on a line from before it is that line's, not the next column's.
-            kept = [w for w in boxes if at[id(w)] <= k]
+            kept = [w for w in boxes if at[id(w)] <= k and not _whole(w)]
             for w in sorted((w for w in boxes if at[id(w)] == k + 1), key=lambda w: w[0]):
                 if not _OPENING_NUMBER.match(str(w[4])) and line_continued(w, kept, height or 0, r"\S"):
                     at[id(w)] = k
-                    kept.append(w)
+                    kept += [] if _whole(w) else [w]
     out = [[] for _ in range(len(cuts) + 1)]
     for part in rows:
         for k, group in enumerate(out):
@@ -4447,8 +4453,8 @@ def line_continued(w, kept, gutter, word=r"\w\w"):
 #: wardrobe?", the line ends left in a column of their own. A cut cuts clue lines where both hold: the window's own clue print (over
 #: the foot of its clue lists, window_feet) does not measure it, and that print's numbered lines run across it (runs_over). Such a
 #: cut still parts the columns (leaving it out ran the heading and the print beside the grid into the list); only a box past it that
-#: goes on a line from before it, a line-height's space at most and opening no clue number, stays with that line (_cut_rows). No
-#: box leaves a line it was in.
+#: goes on a line from before it, a line-height's space at most and opening no clue number, stays with that line (_cut_rows),
+#: unless that line is whole (_whole). No box leaves a line it was in.
 def window_feet(wins, grid, above=None, left=None, right=None, clues=False):
     """The y under which columns() lays no word in each window of `wins` (windows()' tuples); with `clues`, the y each window's clue
     lists end at: the same, but a ringed column over the grid (its middle within the grid's width) holds them over the grid only."""
@@ -4461,6 +4467,31 @@ def window_feet(wins, grid, above=None, left=None, right=None, clues=False):
 
 
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
+    """laid_columns' clue columns. Where SUB_FOOT ran lines on over a cut, they are taken so only if the reading's text is what it
+    was without with lines run on and nothing else changed (keeps_lines); else the columns laid without."""
+    args = (lines, grid, third, margin, above, left, split, lead, right, strip)
+    laid, sliced = laid_columns(*args), SUB_SLICED.get()
+    if not sliced:
+        return laid
+    SUB_SLICED.set(())
+    try:
+        without = laid_columns(*args)
+    finally:
+        SUB_SLICED.set(sliced)
+    return laid if keeps_lines(column_text(without), column_text(laid)) else without
+
+
+def keeps_lines(old, new):
+    """Whether the column text `new` is `old` with lines run on and nothing else: each line of `old` inside one of its lines, each
+    of its lines opening as one of `old`'s, the headings the same lines in the same order. A column the run-on took for a page's
+    prose, or out of it, is not that: it loses lines, or brings in the list printed beside."""
+    olds, news = old.split("\n"), new.split("\n")
+    return ([o for o in olds if clue_text.heading_of(o)] == [n for n in news if clue_text.heading_of(n)]
+            and all(any(o in n for n in news) for o in olds)
+            and all(not n or any(o and n.startswith(o) for o in olds) for n in news))
+
+
+def laid_columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
     it; see windows()): [[(y0, y1, x0,
