@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "RADIOHAM",
    "1-down": "RESIDE",
@@ -37,8 +37,28 @@
    "23-across": "KIDNAPPED",
    "24-down": "DITTO",
    "28-across": "TROUGH"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "DUMPS",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MAYDAY",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BROKE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +78,35 @@
      }
     ]
    },
-   "solution": "RADIOHAM"
+   "solution": "RADIOHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he ask for meat over the air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he ask for meat over the air",
+       "at": 0,
+       "note": "a kind of cured meat is also slang for an amateur who talks to strangers by wireless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry person calls out for a joint of meat.",
+     "walkthrough": "'Over the air' means by broadcast, and the meat is a slang name for the amateur operator, not something to eat.",
+     "definitionFit": "An amateur wireless operator puts out calls over the air, and shares a name with a cut of pork."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meat"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +120,46 @@
     "text": "Non-U remainder stay permanently",
     "enumeration": "6"
    },
-   "solution": "RESIDE"
+   "solution": "RESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stay permanently",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Non-U",
+       "at": 0,
+       "note": "non-U says that there is no U, so that letter is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remainder",
+       "at": 6,
+       "gives": "RESIDUE",
+       "note": "a residue is what is left over"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The socially inferior people who are left never move away.",
+     "walkthrough": "'Non-U' was a 1950s British label for speech and manners that were not upper-class; here it is taken literally.",
+     "definitionFit": "To live somewhere as a settled home is to stay there permanently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Non-U"
+    }
+   }
   },
   {
    "number": 2,
@@ -85,6 +172,60 @@
    "clue": {
     "text": "Made arrangements for a meeting and the rodents, when surrounded came up reduced",
     "enumeration": "9"
+   },
+   "solution": "DECIMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reduced",
+      "at": 73
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded",
+       "at": 54,
+       "note": "something surrounded has other things on every side, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Made arrangements for a meeting",
+       "at": 0,
+       "gives": "DATED",
+       "note": "dated can mean went out with someone by arrangement"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "came up",
+         "at": 65,
+         "note": "in a down answer, coming up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the rodents",
+         "at": 36,
+         "gives": "MICE",
+         "note": "mice are small rodents"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meeting is planned, and the encircled rats and mice appear in smaller numbers.",
+     "walkthrough": "The Roman punishment behind the word killed one soldier in ten, so 'reduced' describes a cut in numbers.",
+     "definitionFit": "A population or army cut drastically in number has been reduced this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meeting"
+    }
    }
   },
   {
@@ -98,6 +239,51 @@
    "clue": {
     "text": "Makes eyes at no broken legs",
     "enumeration": "5"
+   },
+   "solution": "OGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes eyes at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 14,
+       "gives": "O",
+       "note": "no can mean zero, written as the figure that looks like O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 17,
+         "note": "something broken is no longer in order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "legs",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flirt is interested only in people whose limbs are sound.",
+     "definitionFit": "To stare at someone flirtatiously or lustfully is to make eyes at them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -112,7 +298,47 @@
     "text": "Hold back from the sailor who has guilt",
     "enumeration": "7"
    },
-   "solution": "ABSTAIN"
+   "solution": "ABSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who has",
+       "at": 26,
+       "note": "having something suggests holding it alongside, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sailor",
+       "at": 15,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able seaman, or able-bodied"
+      },
+      {
+       "words": "guilt",
+       "at": 34,
+       "gives": "STAIN",
+       "note": "a stain can be a mark of guilt on someone's character"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep away from a seaman with a bad conscience.",
+     "definitionFit": "To hold back from something, such as drinking or voting, is to refrain from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hold"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +352,54 @@
     "text": "Lacking concentration I would come back with the instrument",
     "enumeration": "6"
    },
-   "solution": "DILUTE"
+   "solution": "DILUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking concentration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come back",
+         "at": 30,
+         "note": "to come back is to return, so what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I would",
+         "at": 22,
+         "gives": "ID",
+         "note": "I would is shortened to I'd in speech"
+        }
+       ]
+      },
+      {
+       "words": "the instrument",
+       "at": 45,
+       "gives": "LUTE",
+       "note": "a lute is a plucked string instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absent-minded player promises to return with their instrument.",
+     "walkthrough": "'Lacking concentration' suggests a wandering mind, but it is the concentration of a solution.",
+     "definitionFit": "A solution that has been watered down is weak, so it lacks concentration."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "concentration"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +419,41 @@
      }
     ]
    },
-   "solution": "IDLESTORY"
+   "solution": "IDLESTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the object of an unimportant tale",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is unoccupied",
+       "at": 0,
+       "gives": "IDLES",
+       "note": "someone who idles is doing nothing"
+      },
+      {
+       "words": "the politician",
+       "at": 18,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician with nothing to do becomes the subject of trivial gossip.",
+     "walkthrough": "The definition describes a tale of no importance. The clue's pieces divide in a different place from the two words of the answer.",
+     "definitionFit": "Worthless gossip told to pass the time is an unimportant tale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unoccupied"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +467,12 @@
     "text": "Limit the time when the organisation is illuminated?",
     "enumeration": "5"
    },
-   "solution": "UNTIL"
+   "solution": "UNTIL",
+   "annotationWithheld": {
+    "why": "Limit the time when the organisation is illuminated? The parse seems to be UN (the organisation) + LIT (illuminated) with LIT turned round to give TIL, but no clue word signals the reversal or a rearrangement.",
+    "clue": "Limit the time when the organisation is illuminated?",
+    "answer": "UNTIL"
+   }
   },
   {
    "number": 8,
@@ -174,7 +486,35 @@
     "text": "Trying to write?",
     "enumeration": "8"
    },
-   "solution": "ESSAYING"
+   "solution": "ESSAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trying to write",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trying to write",
+       "at": 0,
+       "note": "one verb means to attempt, and as a noun the same word is a short prose composition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be author is struggling to put pen to paper.",
+     "walkthrough": "The verb means attempting; the writing comes from the prose piece that shares its name.",
+     "definitionFit": "It means attempting, and it hints at composing a short piece of prose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trying"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,6 +527,40 @@
    "clue": {
     "text": "Feeble without wine",
     "enumeration": "8"
+   },
+   "solution": "SACKLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feeble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wine",
+       "at": 15,
+       "gives": "SACK",
+       "note": "sack is an old name for strong white wine from Spain and the Canaries, the drink Falstaff loved"
+      },
+      {
+       "words": "without",
+       "at": 7,
+       "gives": "LESS",
+       "note": "less can mean without, as in the ending of 'penniless'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has no strength until they are given a drink.",
+     "walkthrough": "The answer is an old and dialect word, found in Scots and northern English.",
+     "definitionFit": "The dialect word is used of a person who lacks energy or spirit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -201,7 +575,35 @@
     "text": "Pictures of food?",
     "enumeration": "6"
    },
-   "solution": "PLATES"
+   "solution": "PLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictures of food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pictures of food",
+       "at": 0,
+       "note": "one word names both the full-page illustrations in a book and helpings served at table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is looking at photographs of meals.",
+     "walkthrough": "The clue relies on two senses of one word: an illustration printed on special paper in a book, and a dish with a meal on it.",
+     "definitionFit": "Illustrations in a book are called this, and so are dishes filled with a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pictures"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,6 +616,40 @@
    "clue": {
     "text": "Certainty of finding pins upside down",
     "enumeration": "4"
+   },
+   "solution": "SNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 26,
+       "note": "in a down answer, upside down means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pins",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sure to come across pins the wrong way up.",
+     "walkthrough": "The definition is a racing and slang sense, not the usual small cut or bargain.",
+     "definitionFit": "In British slang it is a sure thing, such as an easy bet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pins"
+    }
    }
   },
   {
@@ -227,6 +663,31 @@
    "clue": {
     "text": "Deposits for low spirits",
     "enumeration": "5"
+   },
+   "solution": "DUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deposits",
+      "at": 0,
+      "meaning": "sets down, or drops in a heap"
+     },
+     {
+      "text": "low spirits",
+      "at": 13,
+      "meaning": "a state of gloom, as in feeling down in the mouth"
+     }
+    ],
+    "explanation": {
+     "surface": "Money is put down to buy some cheap alcohol.",
+     "walkthrough": "'Low spirits' looks like cheap drink but it is a gloomy mood.",
+     "definitionFit": "To drop a load somewhere is to deposit it, and a gloomy person is said to be down in them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
    }
   },
   {
@@ -247,7 +708,42 @@
      }
     ]
    },
-   "solution": "AUNTSALLY"
+   "solution": "AUNTSALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peppered with missiles",
+      "at": 20,
+      "note": "describes what happens to the fairground target, so it does not match the noun exactly"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A relative's",
+       "at": 0,
+       "gives": "AUNTS",
+       "note": "a parent's sister is a relative, and the possessive keeps its S"
+      },
+      {
+       "words": "friend",
+       "at": 13,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody close to the family has come under heavy fire.",
+     "walkthrough": "This is a British fairground game in which players throw sticks or balls at a figure of an old woman's head.",
+     "definitionFit": "The fairground figure is a target at which people throw sticks or balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missiles"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +757,30 @@
     "text": "Violent effort to produce music",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violent effort",
+      "at": 0,
+      "meaning": "a forceful exertion that pulls the muscles"
+     },
+     {
+      "text": "music",
+      "at": 26,
+      "meaning": "a passage of melody, as in hearing a tune drift across from a band"
+     }
+    ],
+    "explanation": {
+     "surface": "A musician struggles fiercely to get a tune out.",
+     "walkthrough": "The two halves read as one struggle at an instrument, but each defines the answer separately.",
+     "definitionFit": "Pushing hard with the muscles is one sense, and a tune or melody is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Violent"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +794,47 @@
     "text": "Girl comes over part of London with industrial process",
     "enumeration": "9"
    },
-   "solution": "ANNEALING"
+   "solution": "ANNEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "industrial process",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes over",
+       "at": 5,
+       "note": "in a down answer, coming over something means being written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      },
+      {
+       "words": "part of London",
+       "at": 16,
+       "gives": "EALING",
+       "note": "Ealing is a district in west London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman arrives in the capital with a manufacturing technique.",
+     "definitionFit": "Metal or glass is heated and slowly cooled in this treatment to toughen it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +848,49 @@
     "text": "Proclaim without the Church, to indicate without naming",
     "enumeration": "7"
    },
-   "solution": "PRONOUN"
+   "solution": "PRONOUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to indicate without naming",
+      "at": 29,
+      "note": "gives the job the word does in a sentence, though the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without means lacking, so something is taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Proclaim",
+       "at": 0,
+       "gives": "PRONOUNCE",
+       "note": "to pronounce is to declare formally"
+      },
+      {
+       "words": "the Church",
+       "at": 17,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A preacher makes an announcement outside the church and names nobody.",
+     "walkthrough": "'Without' is printed twice: the first is a wordplay signal, the second is part of the definition.",
+     "definitionFit": "Words such as 'he' or 'it' point to a person or thing in place of its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Church"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,6 +903,34 @@
    "clue": {
     "text": "I roar a lot in the manner of a speaker",
     "enumeration": "9"
+   },
+   "solution": "ORATORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the manner of a speaker",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I roar a lot",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy person bellows as if addressing a crowd.",
+     "walkthrough": "The words also describe a bellowing public speaker, but their job is to supply the letters.",
+     "definitionFit": "An orator is a public speaker, and the ending makes an adjective of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roar"
+    }
    }
   },
   {
@@ -321,6 +950,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BACKSEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the journey",
+      "at": 34,
+      "note": "says where the passenger place is found, so it hints at the answer and does not match it exactly"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the players",
+       "at": 6,
+       "gives": "BACKS",
+       "note": "backs are players in football or rugby"
+      },
+      {
+       "words": "get refreshment",
+       "at": 18,
+       "gives": "EAT",
+       "note": "to eat is to take refreshment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touring team stops for a meal somewhere along the road.",
+     "walkthrough": "The pieces divide in a different place from the two words of the answer. 'Where' points to the place in a car that the definition hints at.",
+     "definitionFit": "It is where passengers may sit during a car trip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -335,7 +1001,42 @@
     "text": "Steady movement in addition to the stake",
     "enumeration": "7"
    },
-   "solution": "ANDANTE"
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steady movement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in addition to",
+       "at": 16,
+       "gives": "AND",
+       "note": "and joins one thing to another, as in 'bread and butter'"
+      },
+      {
+       "words": "the stake",
+       "at": 31,
+       "gives": "ANTE",
+       "note": "an ante is a stake put up by a poker player before the deal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler keeps moving steadily as well as placing a bet.",
+     "walkthrough": "The movement is a section of a symphony or sonata, here one played at a walking pace.",
+     "definitionFit": "In music it is a piece or section taken at a moderate, even pace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,6 +1049,48 @@
    "clue": {
     "text": "Observe and point to the agent",
     "enumeration": "4"
+   },
+   "solution": "ESPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 18,
+       "note": "one thing put to another is set against it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "point",
+       "at": 12,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a compass point"
+      },
+      {
+       "words": "the agent",
+       "at": 21,
+       "gives": "SPY",
+       "note": "a spy is a secret agent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch carefully and pick out the undercover operative.",
+     "walkthrough": "'Point' looks like a gesture, but it is a point of the compass.",
+     "definitionFit": "To catch sight of something is to observe it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -367,6 +1110,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAYDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surely not when socialists are in distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surely not when socialists are in distress",
+       "at": 0,
+       "note": "the date of the workers' annual holiday sounds and looks like the radio call sent by a ship in trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Left-wingers would hardly be suffering at a time like this.",
+     "walkthrough": "The first of the month is the international workers' festival, so socialists celebrate then; run together, the same words are the distress call.",
+     "definitionFit": "Socialists celebrate their festival then, although the name is also the call for help at sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "distress"
+    }
    }
   },
   {
@@ -381,7 +1153,42 @@
     "text": "Forced the rebels to take to drink",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to drink",
+      "at": 26,
+      "note": "names a thing for drinking, so the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forced",
+       "at": 0,
+       "gives": "MADE",
+       "note": "made can mean compelled, as in 'made to do it'"
+      },
+      {
+       "words": "the rebels",
+       "at": 7,
+       "gives": "IRA",
+       "note": "the IRA, the Irish Republican Army, fought against British rule"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harsh treatment turned the insurgents into alcoholics.",
+     "walkthrough": "'Take to drink' looks like falling into alcoholism, but the end of the clue simply points to something in a glass.",
+     "definitionFit": "It is a fortified wine from the Atlantic island of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,6 +1201,41 @@
    "clue": {
     "text": "Leave conclusion to rest",
     "enumeration": "6"
+   },
+   "solution": "DEPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to rest",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "DEP",
+       "note": "dep. is the timetable abbreviation for depart"
+      },
+      {
+       "words": "conclusion",
+       "at": 6,
+       "gives": "END",
+       "note": "an end is a conclusion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do not worry about how things finish.",
+     "walkthrough": "'To rest' suggests taking a break, but it is used as in 'our hopes rest on you'.",
+     "definitionFit": "To rest on something is to rely on it or be decided by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -408,7 +1250,40 @@
     "text": "Young goat slept and was taken",
     "enumeration": "9"
    },
-   "solution": "KIDNAPPED"
+   "solution": "KIDNAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was taken",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young goat",
+       "at": 0,
+       "gives": "KID",
+       "note": "a kid is a young goat"
+      },
+      {
+       "words": "slept",
+       "at": 11,
+       "gives": "NAPPED",
+       "note": "napped means had a short sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little farm animal dozed off and was stolen.",
+     "definitionFit": "Someone who was taken by force and held for ransom suffered this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1297,31 @@
     "text": "Do in like manner",
     "enumeration": "5"
    },
-   "solution": "DITTO"
+   "solution": "DITTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do",
+      "at": 0,
+      "meaning": "written with a full stop, do. is the old abbreviation used in lists to avoid repeating a word"
+     },
+     {
+      "text": "in like manner",
+      "at": 3,
+      "meaning": "similarly, or the same again"
+     }
+    ],
+    "explanation": {
+     "surface": "Copy the way that somebody else behaves.",
+     "walkthrough": "'Do' looks like a verb, but it is a short form found in lists and bills.",
+     "definitionFit": "The word is shortened to 'do.' in lists, and it means the same again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,6 +1334,30 @@
    "clue": {
     "text": "Negotiate although hard-up",
     "enumeration": "5"
+   },
+   "solution": "BROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Negotiate",
+      "at": 0,
+      "meaning": "to arrange a deal as a go-between"
+     },
+     {
+      "text": "hard-up",
+      "at": 19,
+      "meaning": "having no money at all"
+     }
+    ],
+    "explanation": {
+     "surface": "A person with no money still tries to strike a deal.",
+     "walkthrough": "The first sense is the rarer one: a verb meaning to act as a broker, given in larger dictionaries.",
+     "definitionFit": "As a verb it means to act as a middleman, and as an adjective it means penniless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Negotiate"
+    }
    }
   },
   {
@@ -448,6 +1371,45 @@
    "clue": {
     "text": "Wash when he follows the creature",
     "enumeration": "5"
+   },
+   "solution": "BATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 13,
+       "note": "to follow is to come next, so one piece is written after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the creature",
+       "at": 21,
+       "gives": "BAT",
+       "note": "a bat is a flying mammal"
+      },
+      {
+       "words": "he",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clean yourself after a man has gone after an animal.",
+     "definitionFit": "To clean a wound or a body with water is to wash it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -462,7 +1424,40 @@
     "text": "Let Ian arrange to bequeath",
     "enumeration": "6"
    },
-   "solution": "ENTAIL"
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bequeath",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrange",
+       "at": 8,
+       "note": "to arrange things is to put them in a new order, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Ian",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ian should be allowed to organise a legacy.",
+     "walkthrough": "The legal sense is needed here, not the everyday one of 'involve'.",
+     "definitionFit": "In law it is to settle land on a fixed line of heirs, a way of leaving property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrange"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,6 +1470,53 @@
    "clue": {
     "text": "Disputation brings back help to the race",
     "enumeration": "8"
+   },
+   "solution": "DIATRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disputation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brings back",
+         "at": 12,
+         "note": "to bring something back is to return it, so what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "help",
+         "at": 24,
+         "gives": "AID",
+         "note": "aid is help or support"
+        }
+       ]
+      },
+      {
+       "words": "the race",
+       "at": 32,
+       "gives": "TRIBE",
+       "note": "a tribe is a people sharing descent, like a race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel leads to assistance being given to the runners again.",
+     "walkthrough": "'Race' suggests a running contest, but it means a people. The definition uses an old sense of the answer, which now usually means a bitter tirade.",
+     "definitionFit": "In its older sense it is a critical discourse or argument, before it came to mean a rant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -489,7 +1531,41 @@
     "text": "From which one eats the meal which is crude?",
     "enumeration": "6"
    },
-   "solution": "TROUGH"
+   "solution": "TROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From which one eats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the meal",
+       "at": 20,
+       "gives": "T",
+       "note": "the afternoon meal, tea, is said just like this letter's name"
+      },
+      {
+       "words": "which is crude",
+       "at": 29,
+       "gives": "ROUGH",
+       "note": "something rough is crude or unfinished"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is served something badly cooked.",
+     "walkthrough": "The clue gives no separate signal that the meal's name stands for a single letter. The 'one' who eats is a farm animal.",
+     "definitionFit": "Pigs and cattle feed out of this long open container."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 29,
@@ -502,6 +1578,41 @@
    "clue": {
     "text": "The beautiful French coin is identifiable, it seems",
     "enumeration": "8"
+   },
+   "solution": "LABELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "identifiable, it seems",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The beautiful French",
+       "at": 0,
+       "gives": "LABELLE",
+       "note": "the French for 'the beautiful' is 'la belle'"
+      },
+      {
+       "words": "coin",
+       "at": 21,
+       "gives": "D",
+       "note": "D stood for a penny in Britain's old money, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovely piece of foreign currency can apparently be recognised.",
+     "walkthrough": "'French' applies to the words before it, not to the coin, which is an old British penny.",
+     "definitionFit": "Something with a tag or name attached can apparently be identified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   }
  ]
