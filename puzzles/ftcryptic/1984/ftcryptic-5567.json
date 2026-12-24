@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "2-down": "LAYERCAKE",
    "3-down": "REPENTATLEISURE",
@@ -39,8 +39,23 @@
    "26-across": "ROUND",
    "27-across": "ERASED",
    "28-across": "INEDIBLE"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "MIGHT",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "LIGHTBULB",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,6 +68,56 @@
    "clue": {
     "text": "It is all transposed into B-flat to give scope for dancing",
     "enumeration": "8"
+   },
+   "solution": "BALLROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scope for dancing",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "transposed into",
+       "at": 10,
+       "note": "transposed into means moved across to the inside, so one piece ends up within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "B",
+         "at": 26
+        },
+        {
+         "words": "flat",
+         "at": 28,
+         "gives": "ROOM",
+         "note": "a flat can be a single rented room, as in a bedsit"
+        }
+       ]
+      },
+      {
+       "words": "all",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music is moved to a new key so that people can dance to it.",
+     "walkthrough": "'B-flat' looks like a musical key and 'transposed' like a change of key; ignore the music and split the hyphen, leaving a letter and somewhere to live.",
+     "definitionFit": "Scope can mean space, and this is a large space set aside for waltzes and foxtrots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "B-flat"
+    }
    }
   },
   {
@@ -66,6 +131,60 @@
    "clue": {
     "text": "Wine — shop turnover deteriorated, then died",
     "enumeration": "6"
+   },
+   "solution": "BODEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine — shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turnover",
+       "at": 12,
+       "note": "turnover means turning round, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "then",
+         "at": 35,
+         "note": "then says that this piece follows the one before"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deteriorated",
+         "at": 21,
+         "gives": "AGED",
+         "note": "something that has aged has deteriorated with time"
+        },
+        {
+         "words": "died",
+         "at": 40,
+         "gives": "OB",
+         "note": "OB is short for the Latin obiit, meaning died"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An off-licence sold less and less until it closed down.",
+     "walkthrough": "'Shop turnover' looks like a business's takings; the shop belongs with the wine, across the dash, and 'turnover' is an instruction.",
+     "definitionFit": "It is the Spanish word for a cellar or store selling wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turnover"
+    }
    }
   },
   {
@@ -86,7 +205,34 @@
      }
     ]
    },
-   "solution": "LAYERCAKE"
+   "solution": "LAYERCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hen food?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hen food?",
+       "at": 0,
+       "note": "a hen is a bird that lays, so think of a food whose name seems to say it is meant for her"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hen lays eggs, so she is a 'layer', and the name of a sponge in tiers could be heard as a treat baked for her.",
+     "definitionFit": "A hen lays eggs, and this sponge with fillings between its tiers has a name that suggests it is baked for her."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hen"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +256,35 @@
      }
     ]
    },
-   "solution": "REPENTATLEISURE"
+   "solution": "REPENTATLEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one should do after rushing through a match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one should do after rushing through a match",
+       "at": 0,
+       "note": "a match can be a wedding, so recall the proverb about people who marry in haste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player who has hurried through a game needs some advice.",
+     "walkthrough": "The match is a marriage, not a game. The proverb runs 'Marry in haste, repent at leisure'.",
+     "definitionFit": "The proverb says that people who marry in haste will have plenty of time to regret it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +298,41 @@
     "text": "The end is not in reach",
     "enumeration": "7"
    },
-   "solution": "OUTCOME"
+   "solution": "OUTCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not in",
+       "at": 11,
+       "gives": "OUT",
+       "note": "someone who is not in is out"
+      },
+      {
+       "words": "reach",
+       "at": 18,
+       "gives": "COME",
+       "note": "to come to a place is to reach it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finish is still too far away to touch.",
+     "walkthrough": "'Not in reach' reads as one phrase, too far to touch; split it after 'in'.",
+     "definitionFit": "The way something ends is its result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,8 +343,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "The frst book is precise, with uncertainty indicated only at the end",
+    "text": "The first book is precise, with uncertainty indicated only at the end",
     "enumeration": "6"
+   },
+   "solution": "PRIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "only at the end",
+       "at": 54,
+       "note": "at the end means this piece comes last, behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "precise",
+       "at": 18,
+       "gives": "PRIM",
+       "note": "someone prim is precise and formal in manner"
+      },
+      {
+       "words": "uncertainty indicated",
+       "at": 32,
+       "gives": "ER",
+       "note": "ER is the hesitant noise of someone who is not sure what to say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening volume of a series is exact until doubt creeps in on the last pages.",
+     "walkthrough": "'The first book' suggests Genesis, or volume one of a set; it is the first book a pupil learns from.",
+     "definitionFit": "An elementary textbook is the first one a child is given when learning to read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
    }
   },
   {
@@ -156,6 +406,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROUNDSHOULDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in good shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "on here means added to the end of, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the routine",
+       "at": 34,
+       "gives": "ROUND",
+       "note": "a round is a regular routine, like a postman's or the daily round"
+      },
+      {
+       "words": "carried",
+       "at": 23,
+       "gives": "SHOULDERED",
+       "note": "to shoulder a load is to carry it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unfit but keeps up the usual exercises.",
+     "walkthrough": "'Carried on' reads as continued; split it, and a load is being carried.",
+     "definitionFit": "Someone with a stoop has a bent upper back, so the body is in poor shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
    }
   },
   {
@@ -169,6 +462,30 @@
    "clue": {
     "text": "Influence will perhaps",
     "enumeration": "5"
+   },
+   "solution": "MIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Influence",
+      "at": 0,
+      "meaning": "power or strength"
+     },
+     {
+      "text": "will perhaps",
+      "at": 10,
+      "meaning": "a verb that says something is possible but not certain"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody's power over others may be about to be used.",
+     "walkthrough": "'Will' may look like a legal document or a man's name; it is a verb, and 'perhaps' makes it less certain.",
+     "definitionFit": "As a noun it is power; as a verb, 'it will perhaps rain' says that rain is possible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -183,7 +500,41 @@
     "text": "Not anxious to talk about getting exhausted",
     "enumeration": "8"
    },
-   "solution": "RETIRING"
+   "solution": "RETIRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not anxious to talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 20,
+       "gives": "RE",
+       "note": "RE means about, as in the heading of a business letter"
+      },
+      {
+       "words": "getting exhausted",
+       "at": 26,
+       "gives": "TIRING",
+       "note": "someone who is tiring is running out of energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would rather not discuss being worn out.",
+     "walkthrough": "'Talk about getting exhausted' runs together; the definition stops after 'talk'.",
+     "definitionFit": "A shy person prefers to keep quiet in company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +548,51 @@
     "text": "Cut off one end of the stern",
     "enumeration": "6"
    },
-   "solution": "SEVERE"
+   "solution": "SEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stern",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut off",
+       "at": 0,
+       "gives": "SEVER",
+       "note": "to sever something is to cut it off"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "one end of",
+         "at": 8,
+         "note": "one end of a word is a letter at its edge, here the closing one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shipwright saws away part of the back of a boat.",
+     "walkthrough": "'Stern' looks like the back of a ship, but it is an adjective describing a strict person.",
+     "definitionFit": "A stern judge is strict and harsh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stern"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +612,30 @@
      }
     ]
    },
-   "solution": "DRYUP"
+   "solution": "DRYUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop talking",
+      "at": 0,
+      "meaning": "to fall silent, as an actor does on forgetting the lines"
+     },
+     {
+      "text": "finish the pots",
+      "at": 17,
+      "meaning": "to wipe the crockery and pans with a tea towel once they are washed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to be quiet and get on with the kitchen chores.",
+     "walkthrough": "In Britain 'the pots' are the dirty dishes, so finishing them is the job with the tea towel after the washing.",
+     "definitionFit": "One sense is to fall silent, the other to wipe the washed dishes with a tea towel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pots"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +655,68 @@
      }
     ]
    },
-   "solution": "THEBUDGET"
+   "solution": "THEBUDGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fiscal measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 40,
+       "note": "before puts what has just been made in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to reschedule",
+         "at": 16,
+         "note": "to reschedule is to arrange again in a new order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "huge debt",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 56,
+         "note": "starts points to the opening letter of what it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tax-year",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government sorts out its enormous borrowing in time for the new financial year.",
+     "walkthrough": "The whole clue stays on the subject: in Britain the Chancellor announces tax plans each spring, just before the tax year begins in April.",
+     "definitionFit": "It is the Chancellor's annual announcement of taxes and public spending."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reschedule"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,6 +729,47 @@
    "clue": {
     "text": "American military organised a benefit and firework display",
     "enumeration": "9"
+   },
+   "solution": "GIRANDOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firework display",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American military",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier, and the letters serve for the US military"
+      },
+      {
+       "words": "organised",
+       "at": 18,
+       "gives": "RAN",
+       "note": "someone who ran an event organised it"
+      },
+      {
+       "words": "a benefit",
+       "at": 28,
+       "gives": "DOLE",
+       "note": "the dole is the British name for unemployment benefit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "US forces put on a charity show with rockets and sparklers.",
+     "walkthrough": "'Benefit' looks like a charity event; it is state money for people out of work. The answer is better known as a branched candlestick.",
+     "definitionFit": "The word names a revolving discharge of rockets as well as a branched candle holder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "benefit"
+    }
    }
   },
   {
@@ -263,6 +783,48 @@
    "clue": {
     "text": "Discourage the German and French involvement",
     "enumeration": "5"
+   },
+   "solution": "DETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discourage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involvement",
+       "at": 33,
+       "note": "involvement means being wrapped up in something, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the German",
+       "at": 11,
+       "gives": "DER",
+       "note": "DER is a German word for 'the'"
+      },
+      {
+       "words": "and French",
+       "at": 22,
+       "gives": "ET",
+       "note": "ET is the French word for 'and'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants to keep two European countries from taking part.",
+     "walkthrough": "'German' and 'French' look like nationalities, but each tells you which language to put the small word beside it into.",
+     "definitionFit": "To discourage people from acting is to put them off, as a burglar alarm does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -277,7 +839,58 @@
     "text": "The going rate is about a pound (in place of a sovereign)",
     "enumeration": "6"
    },
-   "solution": "PALACE"
+   "solution": "PALACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of a sovereign",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The going rate",
+       "at": 0,
+       "gives": "PACE",
+       "note": "pace is the rate at which someone is going, a speed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24
+        },
+        {
+         "words": "pound",
+         "at": 26,
+         "gives": "L",
+         "note": "L is the abbreviation for pound, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pound is roughly what you would now be paid for an old gold coin.",
+     "walkthrough": "'Sovereign' looks like the British gold coin once worth a pound, and 'going rate' like a price; the one is a monarch and the other a speed.",
+     "definitionFit": "A monarch's official residence is where a king or queen lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +904,40 @@
     "text": "This particular group was in the creche longer",
     "enumeration": "7"
    },
-   "solution": "ECHELON"
+   "solution": "ECHELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This particular group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "was in",
+       "at": 22,
+       "note": "was in says that the letters lie inside the words that come next, in one run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the creche longer",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One set of children stayed late at the nursery.",
+     "walkthrough": "'Group' suggests toddlers at a nursery, but it is a grade or rank of people in an organisation.",
+     "definitionFit": "It is a level or rank in an organisation, so the people at one grade form a set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "group"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,6 +956,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIGHTBULB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requires shade",
+      "at": 0,
+      "meaning": "it is a thing in the home that needs a cover to soften its glare"
+     },
+     {
+      "text": "might then produce pale flower",
+      "at": 16,
+      "meaning": "a gardener could plant one, and if it were a pale kind the bloom would be pale too"
+     }
+    ],
+    "explanation": {
+     "surface": "A delicate plant kept out of the sun may bloom in a faint colour.",
+     "walkthrough": "The clue sounds like gardening advice throughout. The shade is the kind fitted to a lamp, and the second part takes the answer's two words as a gardener would.",
+     "definitionFit": "One is an electric lamp, which needs a lampshade; the other, a pale-coloured version of what tulips and daffodils grow from."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shade"
+    }
    }
   },
   {
@@ -324,7 +995,42 @@
     "text": "Euphemism for prison term?",
     "enumeration": "8"
    },
-   "solution": "NICKNAME"
+   "solution": "NICKNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Euphemism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prison",
+       "at": 14,
+       "gives": "NICK",
+       "note": "the nick is British slang for prison"
+      },
+      {
+       "words": "term",
+       "at": 21,
+       "gives": "NAME",
+       "note": "a term is a word for something, what it is called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a gentler way to describe time spent in jail.",
+     "walkthrough": "'Prison term' looks like a sentence served in jail; the term is only a word. 'Nick' is British slang for a jail.",
+     "definitionFit": "Both are substitutes for the proper word: an informal label used in place of the real one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "term"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +1044,29 @@
     "text": "In perfect conditions theoretically",
     "enumeration": "7"
    },
-   "solution": "IDEALLY"
+   "solution": "IDEALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In perfect conditions",
+      "at": 0,
+      "meaning": "if everything were just as one would wish"
+     },
+     {
+      "text": "theoretically",
+      "at": 22,
+      "meaning": "in the realm of ideas and not in practice"
+     }
+    ],
+    "explanation": {
+     "surface": "Something works only when nothing at all goes wrong.",
+     "walkthrough": "It reads as one statement about perfect conditions in theory; cut it before the last word and each part means the same.",
+     "definitionFit": "Both describe how things would be if everything were as it should be, on paper and not in practice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1080,53 @@
     "text": "Longs for new series after a time",
     "enumeration": "6"
    },
-   "solution": "YEARNS"
+   "solution": "YEARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Longs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 21,
+       "note": "after says that these pieces follow the one named next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a time",
+       "at": 27,
+       "gives": "YEAR",
+       "note": "a year is a period of time"
+      },
+      {
+       "words": "new",
+       "at": 10,
+       "gives": "N"
+      },
+      {
+       "words": "series",
+       "at": 14,
+       "gives": "S",
+       "note": "S is the abbreviation for series"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television fan has waited ages for more episodes.",
+     "walkthrough": "'Longs for' reads as one phrase, but 'for' only joins the definition to the wordplay.",
+     "definitionFit": "To long for something is to want it badly, to ache or pine for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "series"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,6 +1139,48 @@
    "clue": {
     "text": "Take it easy: there's nothing to rush about",
     "enumeration": "6"
+   },
+   "solution": "LOUNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take it easy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 38,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rush",
+       "at": 33,
+       "gives": "LUNGE",
+       "note": "to lunge is to rush forward suddenly"
+      },
+      {
+       "words": "nothing",
+       "at": 22,
+       "gives": "O",
+       "note": "O looks like a zero, the figure for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to relax because no job is urgent.",
+     "walkthrough": "'Nothing to rush about' reads as one soothing phrase; take 'nothing' as a figure and 'about' as a position.",
+     "definitionFit": "To laze on a sofa is to relax and do very little."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -385,7 +1201,40 @@
      }
     ]
    },
-   "solution": "LATERON"
+   "solution": "LATERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in future",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to diversify",
+       "at": 17,
+       "note": "to diversify is to become varied, so the letters take a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to learn",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person or business must pick up new skills to survive.",
+     "walkthrough": "'In future' looks like part of the advice, but it is the definition.",
+     "definitionFit": "Something that will happen in future will happen at a subsequent time, not now."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diversify"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1248,31 @@
     "text": "This hock shows promise",
     "enumeration": "6"
    },
-   "solution": "PLEDGE"
+   "solution": "PLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hock",
+      "at": 5,
+      "meaning": "to pawn something, handing it over as security for a loan"
+     },
+     {
+      "text": "promise",
+      "at": 16,
+      "meaning": "a solemn undertaking or vow"
+     }
+    ],
+    "explanation": {
+     "surface": "A wine taster thinks a young German white will turn out well.",
+     "walkthrough": "Hock is a British name for German white wine, so 'shows promise' sounds like a taster's verdict; here it is the pawnbroker's hock.",
+     "definitionFit": "To hock a watch is to leave it as security for a loan; a promise is a solemn vow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hock"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1286,44 @@
     "text": "Sounds like ideal implement for preparing food",
     "enumeration": "5"
    },
-   "solution": "KUKRI"
+   "solution": "KUKRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ideal implement",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KUKRI",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "preparing food",
+       "at": 32,
+       "gives": "COOKERY",
+       "note": "cookery is the business of preparing food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has found just the right gadget for the kitchen.",
+     "walkthrough": "The implement seems to belong in a kitchen, but it is the curved knife carried by Gurkha soldiers from Nepal. Only its name suits the chef.",
+     "definitionFit": "It is a curved Nepalese knife, a tool as well as the Gurkhas' weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "implement"
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1337,43 @@
     "text": "The fate of the Hindus is not as unsettled as it sounds",
     "enumeration": "5"
    },
-   "solution": "KARMA"
+   "solution": "KARMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fate of the Hindus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KARMA",
+     "indicators": [
+      {
+       "text": "as it sounds",
+       "at": 43,
+       "note": "as it sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not as unsettled",
+       "at": 26,
+       "gives": "CALMER",
+       "note": "something calmer is less unsettled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The future of a religious community is less uncertain than people say.",
+     "walkthrough": "'As it sounds' reads as 'as it seems'; it is about hearing. The match works in accents, such as southern British English, that drop the R.",
+     "definitionFit": "In Hindu belief a person's deeds decide what happens in the next life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1387,40 @@
     "text": "It's important I do talk about it; it's partly remedial",
     "enumeration": "9"
    },
-   "solution": "ANTIDOTAL"
+   "solution": "ANTIDOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remedial",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it's partly",
+       "at": 35,
+       "note": "partly says that only a part of the words is wanted, one unbroken run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's important I do talk about it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in distress feels that a conversation would help the healing.",
+     "walkthrough": "'Partly remedial' reads as one description, but 'partly' belongs to the wordplay and only 'remedial' defines.",
+     "definitionFit": "Something that counteracts a poison acts as a cure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partly"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,6 +1439,57 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRGUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has to shoot up there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 43,
+       "note": "otherwise means in another way, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 57,
+         "note": "lost means gone missing, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unerring aim",
+         "at": 30
+        },
+        {
+         "words": "I'm",
+         "at": 53,
+         "note": "these two letters go, with the apostrophe ignored"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marksman facing upwards knows that one miss will finish him.",
+     "walkthrough": "'I'm lost' sounds like the marksman's fear of dying, but it is an instruction about letters.",
+     "definitionFit": "'Up there' is the sky, where this member of a bomber's crew fires at enemy fighters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {
@@ -474,7 +1504,31 @@
     "text": "Cycle away from the square",
     "enumeration": "5"
    },
-   "solution": "ROUND"
+   "solution": "ROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cycle",
+      "at": 0,
+      "meaning": "a series of events that comes back to its start, such as a regular series of visits"
+     },
+     {
+      "text": "away from the square",
+      "at": 6,
+      "meaning": "having no corners, so far from being square in shape"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to pedal off from the middle of town.",
+     "walkthrough": "'Cycle' looks like an order to get on a bike and 'square' like a place in town; they are a recurring series and a shape.",
+     "definitionFit": "One is a recurring series, such as talks or visits; the other describes a circular shape, with no corners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 27,
@@ -488,7 +1542,47 @@
     "text": "Education which is behind the times is to be eliminated",
     "enumeration": "6"
    },
-   "solution": "ERASED"
+   "solution": "ERASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eliminated",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 19,
+       "note": "behind means coming after, so this piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the times",
+       "at": 26,
+       "gives": "ERAS",
+       "note": "eras are long periods of time"
+      },
+      {
+       "words": "Education",
+       "at": 0,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old-fashioned teaching is going to be abolished.",
+     "walkthrough": "'Behind the times' reads as old-fashioned; take 'behind' as a position and 'the times' as periods of history.",
+     "definitionFit": "Something rubbed out or wiped from a tape has been removed completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1596,41 @@
     "text": "Lie in bed: it could be tough otherwise",
     "enumeration": "8"
    },
-   "solution": "INEDIBLE"
+   "solution": "INEDIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could be tough",
+      "at": 12,
+      "note": "the clue gives a likely reason for the description: a tough steak may be impossible to eat"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 30,
+       "note": "otherwise means in another way, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lie in bed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stay under the covers, because getting up might be hard.",
+     "walkthrough": "'Tough' looks like a hard day ahead, but it is about food.",
+     "definitionFit": "Meat that is too tough to chew is not fit to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tough"
+    }
+   }
   }
  ]
 }
