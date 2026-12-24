@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -529,10 +530,34 @@
     "enumeration": "8"
    },
    "solution": "SENTINEL",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Ten lines on the watch': TEN LINES is an anagram of the answer and 'on the watch' defines it, but no word signals the anagram, which the check refuses.",
-    "clue": "Ten lines on the watch",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the watch",
+      "at": 10,
+      "note": "a phrase for the state of a person posted to look out for danger, used here for that person"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ten lines",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has engraved a short poem on a timepiece.",
+     "walkthrough": "'Watch' looks like something worn on the wrist; it is the duty of keeping a lookout.",
+     "definitionFit": "A guard posted to look out for danger is on the watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -634,28 +659,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 6,
-       "note": "for in the sense of exchange: the letters given are traded for a new arrangement"
-      }
-     ],
      "parts": [
       {
        "words": "Coins",
        "at": 0,
-       "note": "the five letters to work with"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Somebody is handing out small change to a relative.",
-     "walkthrough": "The only signal is the small word 'for', which looks like a mere joining word: COINS is rearranged.",
-     "definitionFit": "It means a descendant or young member, especially of a noble house."
+     "surface": "There is some pocket money for a relative.",
+     "walkthrough": "'For' only joins the two halves of the clue; it does not signal anything.",
+     "definitionFit": "It means a descendant or young member of a house, often a noble or wealthy one."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "Coins"
     }
    }
   },
@@ -715,8 +734,9 @@
    },
    "solution": "INARMOUR",
    "annotationWithheld": {
-    "why": "Clue as held is only 'See 1': the 1-across clue mentions this light by number but nothing defines or builds it.",
-    "clue": "See 1"
+    "why": "The clue as held is the bare cross-reference 'See 1': it prints no fodder, piece or indicator to parse, and the file does not link this light to 1-across as one answer.",
+    "clue": "See 1",
+    "answer": "INARMOUR"
    }
   },
   {
@@ -732,8 +752,9 @@
    },
    "solution": "CHIVALRY",
    "annotationWithheld": {
-    "why": "Clue as held is only 'See 1': the 1-across clue mentions this light by number but nothing defines or builds it.",
-    "clue": "See 1"
+    "why": "The clue as held is the bare cross-reference 'See 1': it prints no fodder, piece or indicator to parse, and the file does not link this light to 1-across as one answer.",
+    "clue": "See 1",
+    "answer": "CHIVALRY"
    }
   },
   {
@@ -839,8 +860,9 @@
    },
    "solution": "KNIGHTS",
    "annotationWithheld": {
-    "why": "Clue as held is only 'See 1': the 1-across clue mentions this light by number but nothing defines or builds it.",
-    "clue": "See 1"
+    "why": "The clue as held is the bare cross-reference 'See 1': it prints no fodder, piece or indicator to parse, and the file does not link this light to 1-across as one answer.",
+    "clue": "See 1",
+    "answer": "KNIGHTS"
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1186,10 +1187,32 @@
     "enumeration": "9"
    },
    "solution": "CONTADINO",
-   "annotationWithheld": {
-    "why": "Don't I con a peasant ? (9): CONTADINO is an anagram of DON'T I CON A, but no clue word signals the anagram and 'a' cannot be both fodder and part of the definition",
-    "clue": "Don't I con a peasant ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peasant",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Don't I con a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swindler boasts of cheating a simple country fellow.",
+     "walkthrough": "'A' seems to go with 'peasant', but its letter is needed with the words before it.",
+     "definitionFit": "It is the Italian word for a countryman who works the land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "con"
+    }
    }
   },
   {
@@ -1206,8 +1229,9 @@
    },
    "solution": "TRIAL",
    "annotationWithheld": {
-    "why": "Six short of 'trivial or four (5): TRIVIAL less VI or less IV gives TRIAL; the clue offers two alternative deletions and no definition, which one wordplay cannot express",
-    "clue": "Six short of 'trivial or four"
+    "why": "Six short of 'trivial or four: TRIVIAL less VI, or less IV. 'short of' is the only removal signal and serves both removals, so 'or four' is left without a signal of its own and the second way cannot be written without 'or' doing a job it does not do.",
+    "clue": "Six short of 'trivial or four",
+    "answer": "TRIAL"
    }
   },
   {

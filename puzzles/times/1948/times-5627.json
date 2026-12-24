@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -432,9 +433,9 @@
    },
    "solution": "SPARSE",
    "annotationWithheld": {
-    "why": "'Press \" A \" for it': an anagram of PRESS A, but no clue word indicates an anagram and none defines the answer.",
+    "why": "Press \" A \" for it: PRESS A rearranges to the answer, but 'for it' is left over. No clue word means sparse or thin, and 'for it' neither defines the answer nor signals an anagram, so it has no honest job.",
     "clue": "Press \" A \" for it",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+    "answer": "SPARSE"
    }
   },
   {
@@ -1025,10 +1026,34 @@
     "enumeration": "9"
    },
    "solution": "UTTERANCE",
-   "annotationWithheld": {
-    "why": "'Neuter cat, it is said': an anagram of NEUTER CAT defined by 'it is said', but no clue word is left to indicate the anagram.",
-    "clue": "Neuter cat, it is said",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it is said",
+      "at": 12,
+      "note": "a short clause describing the thing meant: something that is spoken"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Neuter cat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the family pet has been to the vet.",
+     "walkthrough": "'It is said' looks like the usual sign of a word taken by its sound. Here it is the definition, read literally.",
+     "definitionFit": "Anything a person speaks aloud, a remark or a statement, fits the description."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
    }
   },
   {

@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -952,10 +953,32 @@
     "enumeration": "7"
    },
    "solution": "ARSENIC",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Scare in poison'. The answer is an anagram of 'Scare in' defined by 'poison', but no word signals the anagram.",
-    "clue": "Scare in poison",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poison",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Scare in",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is alarm over a toxic substance.",
+     "walkthrough": "'In' looks like a sign that something goes inside 'poison'; it is simply two more of the letters needed.",
+     "definitionFit": "It is a toxic element, a favourite of murderers in detective fiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
