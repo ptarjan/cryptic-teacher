@@ -106,6 +106,25 @@ ok, probs = refused(S.order(p), "leave `spelling` out")
 check("the schema refuses a `spelling` equal to the derived answer", ok, probs[:3])
 a["spelling"] = annotation.display_answer(e, p).lower()
 check("and keeps one that differs", not any("spelling" in x for x in S.validate(S.order(p))))
+# A spelling held while the light had no answer goes when a write brings the solution.
+for differs in (False, True):
+    p = copy.deepcopy(new)
+    e, a, _ = first_tree(p)
+    said = annotation.display_answer(e, p)
+    said = said.lower() if differs else said
+    a["spelling"] = said
+    held = copy.deepcopy(p)
+    for x in held["entries"]:
+        if (x["number"], x["direction"]) == (e["number"], e["direction"]):
+            del x["solution"]
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / f"{p['id']}.json"
+        path.write_text(json.dumps(held), encoding="utf-8")
+        fp.write_puzzle_file(path, p)
+        got = [x.get("spelling") for _, h, x in S.annotations(fp.read_puzzle_file(path))
+               if (h["number"], h["direction"]) == (e["number"], e["direction"])]
+    check(f"writing a solution {'keeps a differing' if differs else 'drops a now-derived'} held `spelling`",
+          got == [said if differs else None], got)
 p = copy.deepcopy(new)
 p["prize"] = True
 check("a puzzle file may carry `prize` (a fact display_name needs)", S.validate(S.order(p)) == [], S.validate(p)[:3])

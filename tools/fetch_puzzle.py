@@ -1256,6 +1256,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # Every object's keys in the schema's order, so no writer's order survives.
     puzzle = puzzle_schema.order(puzzle)
     puzzle = kept_held_clues(old, puzzle, kept)
+    # A `spelling` held on a light with no answer becomes derived once a solve brings one.
+    puzzle_schema.drop_carried_spellings(old, puzzle)
     # Every write goes through the corpus sweep's per-puzzle checks, so no
     # fetcher can write what tools/puzzle_integrity.py would report.
     import puzzle_integrity  # lazy: it imports this module

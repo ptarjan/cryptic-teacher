@@ -354,13 +354,12 @@ def annotations(puzzle):
                    item["annotation"])
 
 
-def format_problems(puzzle):
-    """The derived fields only Python can see: a `spelling` equal to the
-    display answer the entry already gives."""
+def derived_spellings(puzzle):
+    """(path, holder entry, annotation) for every annotation whose `spelling`
+    is the display answer its entry already gives."""
     import annotation
-    out = []
     if not isinstance(puzzle, dict):
-        return out
+        return
     for at, held, ann in annotations(puzzle):
         if "spelling" in ann and held.get("solution"):
             try:
@@ -368,9 +367,27 @@ def format_problems(puzzle):
             except (KeyError, TypeError):
                 continue
             if ann["spelling"] == derived:
-                out.append(f"{at}.spelling: {ann['spelling']!r} is the solution spaced by its "
-                           f"enumeration, which annotation.view() derives; leave `spelling` out")
-    return out
+                yield at, held, ann
+
+
+def drop_carried_spellings(old, puzzle):
+    """Drop, in place, each `spelling` carried from the held file `old` that is
+    now derived: it was stored while the entry had no solution, and this write
+    brings one. A writer's own derived `spelling` is still refused."""
+    def key(held, ann):
+        return held.get("number"), held.get("direction"), ann.get("spelling")
+    carried = {key(held, ann) for _, held, ann in annotations(old or {}) if "spelling" in ann}
+    for _, held, ann in list(derived_spellings(puzzle)):
+        if key(held, ann) in carried:
+            del ann["spelling"]
+
+
+def format_problems(puzzle):
+    """The derived fields only Python can see: a `spelling` equal to the
+    display answer the entry already gives."""
+    return [f"{at}.spelling: {ann['spelling']!r} is the solution spaced by its "
+            f"enumeration, which annotation.view() derives; leave `spelling` out"
+            for at, _, ann in derived_spellings(puzzle)]
 
 
 # ------------------------------------------------------ enums and their sources
