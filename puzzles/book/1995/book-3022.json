@@ -26,8 +26,63 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "30 entries, 60 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "1-across": {
+    "answer": "RECOVERED",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "VALE",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "DAMPCOURSE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "CHAPS",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "HAIL",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SCREENED",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "PATIENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TIRED",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TURN",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ERNIE",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +96,30 @@
     "text": "Restored with fresh outer casing",
     "enumeration": "9"
    },
-   "solution": "RECOVERED"
+   "solution": "RECOVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restored",
+      "at": 0,
+      "meaning": "brought back to health or to a former state"
+     },
+     {
+      "text": "with fresh outer casing",
+      "at": 9,
+      "meaning": "given a new outside layer, as a worn sofa might be"
+     }
+    ],
+    "explanation": {
+     "surface": "An old object has been renovated and given a new shell.",
+     "walkthrough": "The whole clue sounds like one renovation job; the first word is about getting better, the rest about new upholstery.",
+     "definitionFit": "A patient restored to health has got well again; a sofa given new fabric has had its outside replaced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Restored"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,7 +133,41 @@
     "text": "Attain to some bizarre achievement",
     "enumeration": "5"
    },
-   "solution": "REACH"
+   "solution": "REACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 10,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bizarre achievement",
+       "at": 15,
+       "gives": "REACH",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody manages to pull off an odd feat.",
+     "definitionFit": "To attain a goal or a height is to get as far as it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +181,47 @@
     "text": "Sunday card game — brought about ruin of Italian monastery",
     "enumeration": "7"
    },
-   "solution": "CASSINO"
+   "solution": "CASSINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruin of Italian monastery",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought about",
+       "at": 19,
+       "note": "brought about can mean placed around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "card game",
+       "at": 7,
+       "gives": "CASINO",
+       "note": "casino is a card game in which players capture cards from the table"
+      },
+      {
+       "words": "Sunday",
+       "at": 0,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gambling on the Sabbath led to the downfall of a religious house in Italy.",
+     "walkthrough": "'Brought about' suggests causing the ruin, but it describes position. The abbey on its hill south of Rome was bombed to rubble in 1944.",
+     "definitionFit": "The abbey of Monte Cassino was destroyed by Allied bombing in the Second World War, and later rebuilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +235,30 @@
     "text": "Farewell to the world figuratively",
     "enumeration": "4"
    },
-   "solution": "VALE"
+   "solution": "VALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farewell",
+      "at": 0,
+      "meaning": "a Latin word said on parting"
+     },
+     {
+      "text": "the world figuratively",
+      "at": 12,
+      "meaning": "the earth pictured as a valley of tears, a place of sorrow"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone near death takes leave of life in a poetic manner.",
+     "walkthrough": "The two senses are pronounced differently: the Latin goodbye has two syllables, the valley only one.",
+     "definitionFit": "It is Latin for goodbye, and life on earth is traditionally called a valley of tears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Farewell"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +272,42 @@
     "text": "Partly smother a tendency to chide",
     "enumeration": "4"
    },
-   "solution": "RATE"
+   "solution": "RATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to chide",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Partly",
+       "at": 0,
+       "note": "Partly says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smother a tendency",
+       "at": 7,
+       "gives": "RATE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to hold back their habit of scolding people.",
+     "walkthrough": "The definition is an old-fashioned sense of the answer, still alive in 'berate'.",
+     "definitionFit": "In an older sense the verb means to scold someone angrily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Partly"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +327,31 @@
      }
     ]
    },
-   "solution": "DAMPCOURSE"
+   "solution": "DAMPCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy going for horses",
+      "at": 0,
+      "meaning": "wet ground at a racetrack, which is tiring to gallop on"
+     },
+     {
+      "text": "running round the house",
+      "at": 23,
+      "meaning": "a waterproof layer built into the walls just above the ground"
+     }
+    ],
+    "explanation": {
+     "surface": "Horses are struggling as they gallop around a building.",
+     "walkthrough": "The horses do not run round the house: that is a layer in the walls of British homes that stops moisture rising from the ground.",
+     "definitionFit": "Rain makes a racetrack wet and slow, and a waterproof layer in the brickwork goes all round a building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +365,30 @@
     "text": "Skin fissures seen on cowboy's legs?",
     "enumeration": "5"
    },
-   "solution": "CHAPS"
+   "solution": "CHAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skin fissures",
+      "at": 0,
+      "meaning": "cracks in the skin caused by cold or dry weather"
+     },
+     {
+      "text": "seen on cowboy's legs",
+      "at": 14,
+      "meaning": "leather coverings worn over trousers by ranch riders"
+     }
+    ],
+    "explanation": {
+     "surface": "A rider's legs are badly cracked from the weather.",
+     "walkthrough": "The surface puts the cracks on the cowboy's legs, but what he wears there is leather legwear.",
+     "definitionFit": "Cold weather cracks the lips and hands, and a ranch rider straps protective leather over his trousers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +402,48 @@
     "text": "Deign to climb down after swindle",
     "enumeration": "10"
    },
-   "solution": "CONDESCEND"
+   "solution": "CONDESCEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after says that one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swindle",
+       "at": 26,
+       "gives": "CON",
+       "note": "a con is a swindle, short for confidence trick"
+      },
+      {
+       "words": "climb down",
+       "at": 9,
+       "gives": "DESCEND",
+       "note": "to descend is to climb down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fraudster graciously agrees to back down once the deception is over.",
+     "walkthrough": "'Climb down' suggests admitting a mistake, but here it is simply going lower.",
+     "definitionFit": "To deign is to do something one considers beneath one's dignity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climb"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +457,53 @@
     "text": "Settle island rising for example",
     "enumeration": "7"
    },
-   "solution": "ARRANGE"
+   "solution": "ARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "island",
+       "at": 7,
+       "gives": "ARRAN",
+       "note": "Arran is an island off the west coast of Scotland"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 14,
+         "note": "rising means going up, so in a down clue the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 21,
+         "gives": "EG",
+         "note": "e.g. is the abbreviation for the Latin exempli gratia, for example"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People make their homes on land that is emerging from the sea.",
+     "walkthrough": "'Settle' suggests colonising an island, but the sense wanted is fixing the details of something.",
+     "definitionFit": "To settle a date or a meeting is to fix the plans for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +517,40 @@
     "text": "Plans to give Leeds such a development",
     "enumeration": "9"
    },
-   "solution": "SCHEDULES"
+   "solution": "SCHEDULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "development",
+       "at": 27,
+       "note": "development suggests changing into a new form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leeds such",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Yorkshire city is due to receive a new building project.",
+     "walkthrough": "Leeds is a city in northern England, and the surface is about town planning; the plans wanted are timetables.",
+     "definitionFit": "Plans that set out what will happen and when are timetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "development"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +570,51 @@
      }
     ]
    },
-   "solution": "ABSOLUTEMONARCH"
+   "solution": "ABSOLUTEMONARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "despotic ruler",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unlimited",
+       "at": 0,
+       "gives": "ABSOLUTE",
+       "note": "absolute means without any limit or restriction"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "problem",
+         "at": 19,
+         "note": "a problem is something in a muddle to be sorted out, so letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "charm no",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tyrant can turn on endless charm without any trouble.",
+     "walkthrough": "'No problem' looks like a stock phrase, but the two words must be split because they do different jobs.",
+     "definitionFit": "A despot governs with unrestricted power, like a king or queen bound by no parliament or constitution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "no"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +628,31 @@
     "text": "Call for a cold shower",
     "enumeration": "4"
    },
-   "solution": "HAIL"
+   "solution": "HAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call for",
+      "at": 0,
+      "meaning": "to shout to attract something, such as a taxi"
+     },
+     {
+      "text": "a cold shower",
+      "at": 9,
+      "meaning": "a fall of frozen pellets from the sky"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody demands a bracing wash in the bathroom.",
+     "walkthrough": "The bathroom is a decoy: this shower is weather, and it is cold because it falls as ice.",
+     "definitionFit": "You shout to summon a taxi with this word, and it also names a burst of icy pellets from the clouds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shower"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +666,29 @@
     "text": "Masked when subjected to vetting process",
     "enumeration": "8"
    },
-   "solution": "SCREENED"
+   "solution": "SCREENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masked",
+      "at": 0,
+      "meaning": "concealed from view, as if behind a partition"
+     },
+     {
+      "text": "subjected to vetting process",
+      "at": 12,
+      "meaning": "checked for suitability or security, as a job applicant may be"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wore a disguise while their background was being checked.",
+     "definitionFit": "A partition conceals what is behind it, and candidates for sensitive jobs are checked before they are appointed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Masked"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +702,42 @@
     "text": "Solemnly announce animal never stopped gorging",
     "enumeration": "10"
    },
-   "solution": "ASSEVERATE"
+   "solution": "ASSEVERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solemnly announce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "animal",
+       "at": 18,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "words": "never stopped gorging",
+       "at": 25,
+       "gives": "EVERATE",
+       "note": "someone who was always eating 'ever ate', with 'ever' in its old sense of always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a grave voice, someone reports that a beast would not stop eating.",
+     "walkthrough": "'Ever' in its older sense of 'always' is what makes the long phrase work.",
+     "definitionFit": "It is a formal verb for declaring something earnestly and firmly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "announce"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +757,39 @@
      }
     ]
    },
-   "solution": "PENALCODES"
+   "solution": "PENALCODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legal systems",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in subversion",
+       "at": 12,
+       "note": "subversion is the overturning of an established order, here the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleads once",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defendant enters a single plea while undermining the law.",
+     "definitionFit": "These are bodies of law that set out crimes and their punishments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subversion"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +803,51 @@
     "text": "First travel-writer to describe bride's outfit",
     "enumeration": "9"
    },
-   "solution": "TROUSSEAU"
+   "solution": "TROUSSEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bride's outfit",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First",
+         "at": 0,
+         "note": "first points to the opening letter of what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "travel",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "writer",
+       "at": 13,
+       "gives": "ROUSSEAU",
+       "note": "Jean-Jacques Rousseau was an 18th-century French philosopher and author"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pioneering author of travel books gives an account of a wedding dress.",
+     "walkthrough": "The hyphen in 'travel-writer' has to be ignored: the first half gives only a letter, and the second half is a French philosopher.",
+     "definitionFit": "It is the collection of clothes and linen a woman traditionally gathers for her marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +867,41 @@
      }
     ]
    },
-   "solution": "TAKEPLACE"
+   "solution": "TAKEPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "capture",
+       "at": 10,
+       "gives": "TAKE",
+       "note": "to take a town or a chess piece is to capture it"
+      },
+      {
+       "words": "town for example",
+       "at": 18,
+       "gives": "PLACE",
+       "note": "a town is an example of a place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers chance to seize a settlement during a campaign.",
+     "walkthrough": "'Happen to' reads as 'chance to', but the first word stands alone as the definition.",
+     "definitionFit": "An event that happens on a certain day occurs then."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Happen"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +915,48 @@
     "text": "About to put bobbin in basket",
     "enumeration": "5"
    },
-   "solution": "CREEL"
+   "solution": "CREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "basket",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to put",
+       "at": 6,
+       "note": "putting one thing beside another sets the pieces side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, meaning about"
+      },
+      {
+       "words": "bobbin",
+       "at": 13,
+       "gives": "REEL",
+       "note": "a reel, like a bobbin, is a cylinder on which thread is wound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is on the point of dropping a cotton reel into a sewing basket.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'about' stands alone as the approximate-date word. The basket belongs to an angler, not a sewer.",
+     "definitionFit": "An angler carries the catch in this wicker container."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +970,53 @@
     "text": "Writing fluid curdled by iron weapon",
     "enumeration": "5"
    },
-   "solution": "KNIFE"
+   "solution": "KNIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapon",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "curdled",
+         "at": 14,
+         "note": "curdled means turned and spoiled, so the letters change their arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Writing fluid",
+         "at": 0,
+         "gives": "INK",
+         "note": "ink is the liquid used in a pen"
+        }
+       ]
+      },
+      {
+       "words": "iron",
+       "at": 25,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ink has gone lumpy because of a metal weapon.",
+     "walkthrough": "The word to be disturbed is not printed: find the synonym for 'Writing fluid' first.",
+     "definitionFit": "A blade can be used for stabbing, so it counts as an example of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +1036,12 @@
      }
     ]
    },
-   "solution": "INTOKEN"
+   "solution": "INTOKEN",
+   "annotationWithheld": {
+    "why": "As a symbol: non-kite? (2,5): the answer is an anagram of NON-KITE, but no word of the clue signals an anagram",
+    "clue": "As a symbol: non-kite?",
+    "answer": "INTOKEN"
+   }
   },
   {
    "number": 18,
@@ -351,7 +1055,59 @@
     "text": "Sailor despatched to watch over those who are away",
     "enumeration": "9"
    },
-   "solution": "ABSENTEES"
+   "solution": "ABSENTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those who are away",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "despatched",
+       "at": 7,
+       "gives": "SENT",
+       "note": "sent means despatched"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 27,
+         "note": "over can mean turned over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "watch",
+         "at": 21,
+         "gives": "SEE",
+         "note": "to see something, such as a film, is to watch it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is sent to guard people who are not at home.",
+     "walkthrough": "'Watch over' looks like a single phrase meaning guard, but the two words must be separated.",
+     "definitionFit": "People missing from school or work are not present, so they are away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +1121,12 @@
     "text": "Object to mice traces being regularly found in one area",
     "enumeration": "7"
    },
-   "solution": "ENDEMIC"
+   "solution": "ENDEMIC",
+   "annotationWithheld": {
+    "why": "Object to mice traces being regularly found in one area (7): END (object) + an anagram of MICE, but the only word left to signal it is 'traces', which does not mean any rearrangement; probably a misprint, and no other print found",
+    "clue": "Object to mice traces being regularly found in one area",
+    "answer": "ENDEMIC"
+   }
   },
   {
    "number": 20,
@@ -379,7 +1140,35 @@
     "text": "Show girl card-game",
     "enumeration": "8"
    },
-   "solution": "PATIENCE"
+   "solution": "PATIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0,
+      "meaning": "a Gilbert and Sullivan comic opera of 1881"
+     },
+     {
+      "text": "girl",
+      "at": 5,
+      "meaning": "a female first name taken from a virtue"
+     },
+     {
+      "text": "card-game",
+      "at": 10,
+      "meaning": "a pastime with a pack for one player, called solitaire in America"
+     }
+    ],
+    "explanation": {
+     "surface": "A chorus dancer plays a hand of cards.",
+     "walkthrough": "'Show girl' looks like a stage dancer, but the words are separate, giving three definitions in all.",
+     "definitionFit": "It names a Gilbert and Sullivan operetta, is a woman's name, and is what the British call solitaire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1182,43 @@
     "text": "Prepare something for publication (about time!)",
     "enumeration": "4"
    },
-   "solution": "EDIT"
+   "solution": "EDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepare something for publication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean turned round, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 41,
+       "gives": "TIDE",
+       "note": "tide is an old word for time, as in Yuletide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of writing is at last being made ready for the press.",
+     "walkthrough": "'About time!' sounds like an impatient remark, but it is all of the wordplay.",
+     "definitionFit": "Correcting and arranging a text before it is printed is the job done at a newspaper or publisher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1232,30 @@
     "text": "Fatigued but got dressed",
     "enumeration": "5"
    },
-   "solution": "TIRED"
+   "solution": "TIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fatigued",
+      "at": 0,
+      "meaning": "weary and in need of rest"
+     },
+     {
+      "text": "got dressed",
+      "at": 13,
+      "meaning": "put clothes on, from an old verb shortened from 'attire'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone exhausted still managed to put their clothes on.",
+     "walkthrough": "The second sense is archaic: the old verb is a cut-down form of 'attire'.",
+     "definitionFit": "Someone weary needs sleep, and an obsolete verb related to 'attire' meant putting on clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dressed"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1269,30 @@
     "text": "Act of revolution",
     "enumeration": "4"
    },
-   "solution": "TURN"
+   "solution": "TURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act",
+      "at": 0,
+      "meaning": "a short performance by one entertainer in a variety show"
+     },
+     {
+      "text": "revolution",
+      "at": 7,
+      "meaning": "a single rotation, as of a wheel"
+     }
+    ],
+    "explanation": {
+     "surface": "Rebels commit a deed to overthrow the government.",
+     "walkthrough": "'Act of revolution' sounds political, but the act is on a variety stage and the revolution is a wheel's.",
+     "definitionFit": "A comedian's spot in a variety show and one rotation of a wheel share this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolution"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1306,12 @@
     "text": "First-year problem for oculist perhaps",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotationWithheld": {
+    "why": "First-year problem for oculist perhaps (4): the answer runs hidden across 'First-year', but no word of the clue signals a hidden word",
+    "clue": "First-year problem for oculist perhaps",
+    "answer": "STYE"
+   }
   },
   {
    "number": 25,
@@ -455,7 +1331,12 @@
      }
     ]
    },
-   "solution": "AWKWARDCUSTOMER"
+   "solution": "AWKWARDCUSTOMER",
+   "annotationWithheld": {
+    "why": "Clumsy person putting oar into warm duck stew? (7,8): the anagram needs all of OAR + WARM DUCK STEW, so 'stew' is both fodder and the only anagram signal; one word does two jobs",
+    "clue": "Clumsy person putting oar into warm duck stew?",
+    "answer": "AWKWARDCUSTOMER"
+   }
   },
   {
    "number": 26,
@@ -469,7 +1350,35 @@
     "text": "Could his interest be described as 'bondage'?",
     "enumeration": "5"
    },
-   "solution": "ERNIE"
+   "solution": "ERNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could his interest be described as 'bondage'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could his interest be described as 'bondage'",
+       "at": 0,
+       "note": "the interest is the money earned on savings bonds, paid out as prizes to numbers picked by a British machine with a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's private tastes may run to being tied up.",
+     "walkthrough": "Britain's Premium Bonds pay no ordinary interest: it funds prizes, and the winning numbers are drawn by a machine known by a man's name.",
+     "definitionFit": "The name stands for Electronic Random Number Indicator Equipment, which picks the winning Premium Bonds in Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bondage"
+    }
+   }
   },
   {
    "number": 27,
@@ -483,7 +1392,60 @@
     "text": "Despatch number to church within given time",
     "enumeration": "9"
    },
-   "solution": "SENTENCED"
+   "solution": "SENTENCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given time",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 26,
+       "note": "within means inside, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Despatch",
+       "at": 0,
+       "gives": "SEND",
+       "note": "to send something is to despatch it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "number",
+         "at": 9,
+         "gives": "TEN",
+         "note": "ten is a number"
+        },
+        {
+         "words": "church",
+         "at": 19,
+         "gives": "CE",
+         "note": "CE is the abbreviation for Church of England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A number must be delivered to the church before a deadline.",
+     "walkthrough": "'Within given time' reads as a deadline, but 'given time' stands apart: the time is served in prison.",
+     "definitionFit": "A convicted criminal who has been given time has had a prison term imposed by the judge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   }
  ]
 }
