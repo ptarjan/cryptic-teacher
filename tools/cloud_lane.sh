@@ -16,6 +16,9 @@
 # launch). Which those are, and when home takes everything, tools/cloud_burn.py says for the whole queue in one
 # python start beside the pool (cloud_ask); the queue keeps every puzzle, home's moved to the front of it.
 #
+# With `cloud_burn.py land cloud` a GitHub runner checks and publishes the results first (tools/cloud_publish.sh),
+# and only those it leaves come through cloud_land.
+#
 # With no setting and nothing out, every function here returns at once.
 CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
@@ -174,11 +177,81 @@ cloud_settle() {   # the id the result came under, the pid of the shell that lan
   fi
 }
 
+# The result in $1, of kind $2, laid out as a run of the pool that has ended leaves its work: its records beside
+# $RUNS/<first id>, its output beside /tmp/ct-prereset-<first id>, its annotations in tools/. $3... are its puzzles.
+cloud_unpack() {   # in kind id...
+  local in="$1" kind="$2" id part rec="$RUNS/$3" run="/tmp/ct-prereset-$3"
+  local -a keep=("${@:3}")
+  worker_forget "$rec.sid"
+  rm -f "$run".{txt,rc,apply,verdict,resume,resumed,look,asked}
+  for part in "${keep[@]}"; do rm -f "tools/_ann_$part.json" "tools/_withdrawn_$part.txt" "tools/_withdrawn_$part.grant"; done
+  for part in model effort by; do
+    rm -f "$rec.$part"
+    [ ! -s "$in/$part" ] || cp "$in/$part" "$rec.$part"
+  done
+  # The second look's calls the cloud session made itself: pool_ask_looks makes only what is not among them.
+  [ ! -s "$in/asked" ] || cp "$in/asked" "$run.asked"
+  if [ -e "$in/log" ]; then cp "$in/log" "$run.txt"; else : >"$run.txt"; fi
+  if [ "$kind" = solve ]; then
+    id="$3"
+    if [ -s "$in/fill.json" ]; then cp "$in/fill.json" "$rec.fill"; fi
+    if [ -s "$in/ann.json" ]; then cp "$in/ann.json" "tools/_ann_$id.json"; fi
+    for part in txt grant; do
+      [ ! -e "$in/withdrawn.$part" ] || cp "$in/withdrawn.$part" "tools/_withdrawn_$id.$part"
+    done
+    printf '%s solve\n' "$(<"$in/sid")" >"$rec.sid"
+  else
+    for id in "${keep[@]}"; do
+      for part in txt grant; do
+        [ ! -e "$in/withdrawn/$id.$part" ] || cp "$in/withdrawn/$id.$part" "tools/_withdrawn_$id.$part"
+      done
+    done
+    [ "$kind" != bag ] || printf '%s\n' "${keep[@]}" >"$rec.bag"
+    cat "$in/sid" >"$rec.sid"
+  fi
+}
+
+# The result in $1 (cloud_unpack) put on its committed puzzles, and the second look's calls that are still wanted
+# made. Leaves its exit status in the run's .rc, a solve's worker_apply status in its .apply.
+cloud_apply() {   # in kind id...
+  local in="$1" kind="$2" id="$3" run="/tmp/ct-prereset-$3" rc applied
+  rc=$(<"$in/rc")
+  if [ "$kind" = solve ]; then
+    if [ "$rc" -eq 0 ]; then
+      python3 tools/own_rows.py graft "$id" "$in/rows"
+      pool_apply_fill "$id"; applied=$?; echo "$applied" >"$run.apply"
+      [ "$applied" -ne 0 ] || pool_ask_looks "$id"
+    fi
+  # A bag stopped by its turn limit ships what it finished (handle_failed_run), as at home.
+  elif [ "$rc" -eq 0 ] || { [ "$kind" = bag ] && grep -q "Reached max turns" "$run.txt"; }; then
+    python3 tools/cloud_burn.py hints "$in" "${@:3}"
+    pool_ask_looks "$id"
+  fi
+  echo "$rc" >"$run.rc"
+  return "$rc"
+}
+
+# Puzzles a GitHub runner checked and published (tools/cloud_publish.sh; cloud_burn.py poll learns of them): what
+# their commit changes in the ledgers here, as worker_finish does for one committed here.
+cloud_published() {
+  local id
+  local -a ids=()
+  if [ ! -s "$CLOUD_DIR/.published" ]; then   # there when a stop came before the last ones were settled
+    [ -s "$CLOUD_DIR/published" ] || return 0
+    ( flock 7 && mv "$CLOUD_DIR/published" "$CLOUD_DIR/.published" ) 7>>"$CLOUD_DIR/lock" || return 0
+  fi
+  mapfile -t ids <"$CLOUD_DIR/.published"
+  worker_settle_clean "${ids[@]}"
+  for id in "${ids[@]}"; do pool_cold_forget "$id"; done
+  rm -f "$CLOUD_DIR/.published"
+  echo "  [${ids[*]}] checked and published in the cloud"
+}
+
 # Land the result in/$1. A puzzle of it that master changed since the run read it: the result is about another
 # puzzle, so its part goes and the puzzle is the queue's again. The rest are landed as one run of the pool, a
 # bag's under the first of them.
 cloud_land() {   # the id the result came under
-  local in="$CLOUD_DIR/in/$1" kind id ids=() moved=() keep=() specs=() rec run part changed
+  local in="$CLOUD_DIR/in/$1" kind id ids=() moved=() keep=() specs=() part changed
   [ -s "$in/ids" ] || echo "$1" >"$in/ids"
   mapfile -t ids <"$in/ids"
   kind=$(cat "$in/kind" 2>/dev/null || echo solve)
@@ -196,49 +269,11 @@ cloud_land() {   # the id the result came under
     queue=("${queue[@]:0:$at}" "${moved[@]}" "${queue[@]:$at}")
     [ ${#keep[@]} -gt 0 ] || return 0
   fi
-  id="${keep[0]}" rec="$RUNS/${keep[0]}" run="/tmp/ct-prereset-${keep[0]}"
-  worker_forget "$rec.sid"
-  rm -f "$run".{txt,rc,apply,verdict,resume,resumed,look,asked}
-  for part in "${keep[@]}"; do rm -f "tools/_ann_$part.json" "tools/_withdrawn_$part.txt" "tools/_withdrawn_$part.grant"; done
-  for part in model effort by; do
-    rm -f "$rec.$part"
-    [ ! -s "$in/$part" ] || cp "$in/$part" "$rec.$part"
-  done
-  # The second look's calls the cloud session made itself: pool_ask_looks makes only what is not among them.
-  [ ! -s "$in/asked" ] || cp "$in/asked" "$run.asked"
-  if [ -e "$in/log" ]; then cp "$in/log" "$run.txt"; else : >"$run.txt"; fi
-  if [ "$kind" = solve ]; then
-    if [ -s "$in/fill.json" ]; then cp "$in/fill.json" "$rec.fill"; fi
-    if [ -s "$in/ann.json" ]; then cp "$in/ann.json" "tools/_ann_$id.json"; fi
-    for part in txt grant; do
-      [ ! -e "$in/withdrawn.$part" ] || cp "$in/withdrawn.$part" "tools/_withdrawn_$id.$part"
-    done
-    printf '%s solve\n' "$(<"$in/sid")" >"$rec.sid"
-  else
-    for id in "${keep[@]}"; do
-      for part in txt grant; do
-        [ ! -e "$in/withdrawn/$id.$part" ] || cp "$in/withdrawn/$id.$part" "tools/_withdrawn_$id.$part"
-      done
-    done
-    id="${keep[0]}"
-    [ "$kind" != bag ] || printf '%s\n' "${keep[@]}" >"$rec.bag"
-    cat "$in/sid" >"$rec.sid"
-  fi
+  cloud_unpack "$in" "$kind" "${keep[@]}"
+  id="${keep[0]}"
   { echo "$$ $id"; for part in "${keep[@]}"; do echo "$part $(cloud_blob "$part")"; done; } >"$in/landing"
   pool_mark
-  { rc=$(<"$in/rc")
-    if [ "$kind" = solve ]; then
-      if [ "$rc" -eq 0 ]; then
-        python3 tools/own_rows.py graft "$id" "$in/rows"
-        pool_apply_fill "$id"; applied=$?; echo "$applied" >"$run.apply"
-        [ "$applied" -ne 0 ] || pool_ask_looks "$id"
-      fi
-    # A bag stopped by its turn limit ships what it finished (handle_failed_run), as at home.
-    elif [ "$rc" -eq 0 ] || { [ "$kind" = bag ] && grep -q "Reached max turns" "$run.txt"; }; then
-      python3 tools/cloud_burn.py hints "$in" "${keep[@]}"
-      pool_ask_looks "$id"
-    fi
-    echo "$rc" >"$run.rc"; exit "$rc"; } &
+  cloud_apply "$in" "$kind" "${keep[@]}" &
   [ "$kind" != solve ] || POOL_SOLVING[$!]=1
   POOL_RUNS[$!]="$id"
   POOL_CLOUD[$!]=1
@@ -330,6 +365,7 @@ cloud_tick() {   # stop
     held=$((held + 1))
     [ -e "$run.rc" ] || [ -e "$run.land.base" ] || busy=$((busy + 1))
   done
+  cloud_published
   [ "${1:-0}" = 0 ] || return 0
   cloud_requeue
   mapfile -t home < <(ls -tr "$CLOUD_DIR"/in/*/base 2>/dev/null)   # the longest home first

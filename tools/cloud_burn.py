@@ -15,6 +15,7 @@ once and how many puzzles each takes (DEFAULT_SIZE; a bag is never cut, so the l
 what is out still comes home.
 
     python3 tools/cloud_burn.py batches [N [SIZE]]   # print the setting, or write it
+    python3 tools/cloud_burn.py land [home|cloud]    # who checks and publishes the results first (cloud_landings.py)
 
 WHOSE A PUZZLE IS is decided here and nowhere else (class Whose): a pick, the burn's launch gate and `count` all ask
 it. While the cloud takes work, home starts only what is home's: what a cloud run cannot do (home_only), what the
@@ -106,6 +107,9 @@ KEEP_BRANCH_S = 6 * 3600
 UNREAD = (SystemExit, OSError, ValueError, LookupError, TypeError, AttributeError, subprocess.CalledProcessError)
 #: Where the burn keeps the note a stopped conversation is resumed with (ct-prereset-<id>.resume).
 RESUME_DIR = Path("/tmp")
+#: The batch that holds a puzzle a GitHub runner published (cloud_landings.py), until this tree has it or for this long:
+#: its file here is still the old one, and would be queued again.
+LANDED, LANDED_S = "landed", 86400
 MOST_BYTES = 2_000_000
 MOST_FILES = 40   # a puzzle
 
@@ -584,8 +588,10 @@ def brief(batch, jobs, model, effort):
 
 def send(batch, ids, run=subprocess.run):
     """Start the cloud session of `batch` for `ids`, already leased to it. True when it is out."""
+    import cloud_landings
     now = time.time()
     until = now + HOURS * 3600
+    land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
     with locked():
         ids = [p for p in ids if holds(p, batch)]
         jobs = jobs_of(batches().get(batch) or {"ids": ids}, set(ids))
@@ -600,7 +606,7 @@ def send(batch, ids, run=subprocess.run):
         outer, once = session_model()
         if once:
             (root() / "session").unlink()   # under the lock, and before the start: one trial, whatever becomes of it
-        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until), **({"session": outer} if outer else {})})
+        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until), **({"session": outer} if outer else {}), **land})
     path = root() / f"brief-{batch}.txt"
     path.write_text(brief(batch, jobs, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium"))
     try:
@@ -626,6 +632,8 @@ def send(batch, ids, run=subprocess.run):
             return False
         for p in ids:
             log("sent", batch, p)
+    if land:
+        cloud_landings.offer(batch, jobs, until)
     print(f"cloud: batch {batch} is out with {len(ids)} puzzles, due back within {HOURS:g} h"
           + (f", its session on {outer}" if outer else ""))
     return True
@@ -765,14 +773,68 @@ def record_usage(batch):
     return bool(report)
 
 
+def landed_there(batch, job, listed, said):
+    """A result a GitHub runner has published (cloud_landings.py): on the log, what the home burn does for a puzzle it
+    commits left to its shell (cloud_lane.sh cloud_published), and its lease held until this tree has it. `said` is
+    the ledger's word on it."""
+    import cloud_landings
+    import solve_misses
+    blobs = {rel: git("cat-file", "blob", listed[rel][1]) for rel in ("base", "log") if rel in listed}
+    if job["solve"]:
+        kept = root() / f".log-{job['ids'][0]}"
+        kept.write_text(blobs.get("log", ""))
+        solve_misses.keep_log(job["ids"][0], kept)
+        kept.unlink()
+    try:
+        cloud_landings.request_rereads(said.get("reread", {}), blobs["base"].strip())
+    except UNREAD as e:   # as at home, where a request that fails holds nothing up
+        print(f"cloud: [{job['ids'][0]}] its scan is not asked for again: {type(e).__name__}: {e}")
+    with locked():
+        waits = _landed_waits()
+        for pid in job["ids"]:
+            log("landed", batch, pid, by="cloud")
+            if holds(pid, batch):
+                _write_lease(pid, LANDED, time.time() + LANDED_S)
+                waits[pid] = blobs["base"].strip()
+        _replace(root() / "landed.json", json.dumps(waits))
+        with open(root() / "published", "a") as f:
+            f.writelines(pid + "\n" for pid in job["ids"])
+
+
+def _landed_waits():
+    """{pid: the commit its run read} of the puzzles whose published file this tree did not have when last asked."""
+    try:
+        return json.loads((root() / "landed.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def release_landed():
+    """End the leases of the published puzzles this tree's HEAD now has: their file is no longer as the run read it."""
+    waits = _landed_waits()
+    if not waits:
+        return
+    here = {}
+    for base in set(waits.values()):
+        with contextlib.suppress(subprocess.CalledProcessError):
+            here[base] = {Path(p).stem for p in git("diff", "--name-only", "--no-renames", base, "HEAD", "--", "puzzles").split()}
+    with locked():
+        waits = _landed_waits()
+        for pid in [p for p, base in waits.items() if p in here.get(base, ()) or not holds(p, LANDED)]:
+            _drop(pid, LANDED)
+            del waits[pid]
+        _replace(root() / "landed.json", json.dumps(waits))
+
+
 def fetch_batch(batch):
     # --refmap= : the commit a session cloned is fetched without moving this repo's origin/master.
     git("fetch", "-q", "--no-write-fetch-head", "--refmap=", "origin",
         f"+refs/heads/{BRANCH}{batch}:{REF + batch}", "refs/heads/master")
 
 
-def take_result(batch, job, listed):
-    """One pushed result home, or its puzzles back in the queue. Returns what became of it."""
+def take_result(batch, job, listed, left=None):
+    """One pushed result home, or its puzzles back in the queue. Returns what became of it. `left` is why a GitHub
+    runner left it to home ("" when it never looked): it is on the log as back since the runner was given it."""
     import failed_inputs
     ids = job["ids"]
     if not all(holds(p, batch) for p in ids):
@@ -794,18 +856,23 @@ def take_result(batch, job, listed):
         if why:
             _give_back(batch, ids, why)
             return why
-        store(job, files)
-        for p in ids:
+        store(job, {**files, "left": left.encode()} if left else files)
+        for p in ids if left is None else ():
             log("home", batch, p)
     return "home"
 
 
 def poll(now=None):
     """Bring home what the open batches pushed, close the finished and the overdue, delete spent branches."""
+    import cloud_landings
     now = now or time.time()
+    release_landed()
     recs = batches()
     if not recs:
         return
+    ledger, over = {}, []
+    if any(r.get("land") and not r.get("closed") for r in recs.values()):
+        ledger, _ = cloud_landings.read()
     heads = {}
     for row in git("ls-remote", "origin", f"refs/heads/{BRANCH}*").splitlines():
         sha, _, ref = row.partition("\t")
@@ -824,16 +891,28 @@ def poll(now=None):
                 subprocess.run(["git", "-C", str(REPO), "update-ref", "-d", ref], capture_output=True, check=False)
                 _batch_path(batch).unlink(missing_ok=True)
             continue
-        got = set(rec.get("got", ()))
-        if sha and sha != rec.get("sha"):
+        got, waiting, notes = set(rec.get("got", ())), 0, {}
+        fresh = sha and sha != rec.get("sha")
+        if fresh:
             fetch_batch(batch)
+        if fresh or (sha and rec.get("land")):
             lent = {j["ids"][0]: j for j in jobs_of(rec)}
-            for pid, listed in results(ref).items():
-                if pid in lent and pid not in got:
-                    what = take_result(batch, lent[pid], listed)
+            pushed = {pid: listed for pid, listed in results(ref).items() if pid in lent and pid not in got}
+            mine = dict.fromkeys(pushed)
+            if rec.get("land"):
+                with locked():   # back, whoever lands it: what says the cloud answers (not_taking) reads this
+                    for p in [p for pid in pushed if pid not in rec.get("seen", ()) for p in lent[pid]["ids"]]:
+                        log("home", batch, p)
+                there, mine, waiting = cloud_landings.sort_out(batch, rec, pushed, ledger, now)
+                notes = {k: rec[k] for k in ("seen", "nudged") if k in rec}
+                for pid, said in there.items():
+                    landed_there(batch, lent[pid], pushed[pid], said)
                     got.update(lent[pid]["ids"])
-                    if what != "home":
-                        print(f"cloud: [{' '.join(lent[pid]['ids'])}] of batch {batch} is not taken: {what}")
+            for pid, left in mine.items():
+                what = take_result(batch, lent[pid], pushed[pid], left)
+                got.update(lent[pid]["ids"])
+                if what != "home":
+                    print(f"cloud: [{' '.join(lent[pid]['ids'])}] of batch {batch} is not taken: {what}")
         done = bool(sha) and "\nCloud-Report: " in git("log", "-1", "--format=%B", ref)
         recorded = done and not rec.get("usage") and record_usage(batch)
         with locked():
@@ -841,16 +920,19 @@ def poll(now=None):
             rec = batches().get(batch)
             if rec is None:
                 continue
-            rec.update(sha=sha, got=sorted(got))
+            rec.update(sha=sha, got=sorted(got), **notes)
             if recorded:
                 rec["usage"] = True
-            if done or now > rec["until"]:
+            if (done or now > rec["until"]) and not waiting:
                 freed = _give_back(batch, [p for p in rec["ids"] if p not in got],
                                    "not in the batch's report" if done else "its lease ended")
                 rec["closed"] = int(now)
+                over += [batch] if rec.get("land") else []
                 print(f"cloud: batch {batch} {'reported' if done else 'ran out of time'}: "
                       f"{len(got)} of {len(rec['ids'])} came back, {len(freed)} are the queue's again")
             _save(batch, rec)
+    if over:
+        cloud_landings.forget(over)
 
 
 def note_poll(ok, at):
@@ -988,7 +1070,7 @@ def status(now=None):
     running = sum(1 for r in out.values() for p in r["ids"] if p not in r.get("got", ()))
     bits = [f"{len(out)} of {want} batches out", f"{running} puzzles there", f"{last.count('home')} back/h",
             f"{last.count('landed')} landed/h"]
-    bits += [f"{last.count(k)} {words}/h" for k, words in (("not-landed", "refused by our checks"), ("moved", "changed meanwhile"),
+    bits += [f"{last.count(k)} {words}/h" for k, words in (("not-landed", "not landed at home"), ("moved", "changed meanwhile"),
                                                           ("freed", "given back")) if k in last]
     why = want and not_taking()
     if why:
@@ -1020,6 +1102,11 @@ def main(argv):
             return 2
         model, once = session_model()
         print(f"a batch's own session runs on {model or 'the default model'}" + (", the next batch only" if once else ""))
+    elif cmd == "land" and len(args) <= 1:
+        import cloud_landings
+        if args:
+            cloud_landings.set_land(args[0])
+        print("results are landed by " + ("a GitHub runner, and at home when it does not" if cloud_landings.at_cloud() else "home"))
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
     elif cmd == "pick" and len(args) == 1:

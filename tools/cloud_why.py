@@ -2,8 +2,9 @@
 and the cause tools/burn_cloud.py counts it under.
 
 The first that exists: the run's own withdrawal, the refusal of its hints at home (apply_hints), the failure ledger's
-reason, the discards log's line, else the run's exit code and last log line. The ledger and the discards log outlive
-a run, so only what they got since the puzzle was sent counts.
+reason, the discards log's line, why a GitHub runner left it to home, else the run's exit code and last log line. The
+ledger and the discards log outlive a run, so only what they got since the puzzle was sent counts. They are home's, and
+so is every not-landed row: what a runner does not publish (tools/cloud_landings.py) is judged again at home first.
 """
 import contextlib
 import json
@@ -71,6 +72,9 @@ def why(folder, pid, since, discards_log):
         refusal = _text(folder / "refused" / f"{pid}.txt")
         said = (f"hints refused: {refusal}" if refusal
                 else _ledger(pid, since) or (discards_log and _discarded(discards_log, pid, since)))
+    left = _text(folder / "left")
+    if left and not said:
+        said = f"left by the runner: {left}"
     if not said:
         lines = []
         with contextlib.suppress(OSError):

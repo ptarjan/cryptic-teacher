@@ -538,8 +538,8 @@ class Intake(Case):
         self.assertIn("files", self.refused({**result(), **{f"x{n}": plain for n in range(50)}}))
 
 
-class Poll(Case):
-    """Against a real origin: the branch as tools/cloud_run.sh pushes it."""
+class Origin(Case):
+    """A real origin, and the branch as tools/cloud_run.sh pushes it."""
 
     def setUp(self):
         super().setUp()
@@ -574,6 +574,8 @@ class Poll(Case):
     def heads(self):
         return self.git("ls-remote", "origin", f"refs/heads/{cb.BRANCH}*").split()
 
+
+class Poll(Origin):
     def test_results_come_home_bad_ones_go_back(self):
         ok = result(base=self.base)
         self.lend("batch-a", "times-1", "times-2", "times-3", "times-4")

@@ -1,0 +1,87 @@
+# Checks the hint results that cloud sessions push (docs/cloud-workers.md) and publishes what passes, so
+# landing does not wait for the home machine. The script is tools/cloud_publish.sh; the division of the work between this and
+# home is tools/cloud_landings.py's (its docstring).
+#
+# Home starts it when it sends a batch, and again when a result has waited; a run goes on while any batch is out, and
+# starts the next one itself when its time is up. With home's setting off (the default) nothing starts it.
+#
+# Only this file's copy on master ever runs: a result branch shares no history with master and holds no workflow. It runs
+# master's code on that branch's files as data, for the jobs home wrote in the ledger.
+#
+# Its pushes are made with the workflow's own token, which starts no other workflow. So the script starts check.yml, by
+# dispatch, for each push, and that starts the site's build and, when it is called for, the suite, as on home's pushes.
+name: Land the cloud's hints
+
+on:
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Judge these batches again and publish nothing (names, separated by spaces)"
+        default: ""
+
+permissions:
+  contents: write
+  actions: write  # starts check.yml, and the next run of this
+
+# One publisher at a time. One more may wait; it takes over when this one ends.
+concurrency:
+  group: ${{ inputs.replay && format('cloud-landings-replay-{0}', github.run_id) || 'cloud-landings' }}
+  cancel-in-progress: false
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENCV_FOR_THREADS_NUM: "1"
+
+jobs:
+  land:
+    name: land
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      # The tree is 4 GB of small files, wanted in memory until they are all written (as in tests.yml).
+      - name: Let the disk writes wait
+        run: >-
+          sudo sysctl -q vm.dirty_background_ratio=70 vm.dirty_ratio=90
+          vm.dirty_expire_centisecs=90000 vm.dirty_writeback_centisecs=90000
+      # pages.yml saves its object store: with it the checkout takes seconds, from GitHub alone over five minutes.
+      - name: Restore the git store
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          key: git-store-${{ github.sha }}
+          restore-keys: git-store-
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config "http.$GITHUB_SERVER_URL/.extraheader" "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3; do
+            git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master && break
+            [ "$try" -lt 3 ] || exit 1
+            sleep 5
+          done
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          sudo sysctl -q vm.dirty_background_bytes=268435456 vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
+      - uses: ./.github/actions/setup
+      - name: Judge these batches again
+        if: inputs.replay
+        env:
+          REPLAY: ${{ inputs.replay }}
+        run: tools/cloud_publish.sh replay $REPLAY
+      - name: Check and publish
+        if: ${{ !inputs.replay }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          rc=0; tools/cloud_publish.sh run || rc=$?
+          [ "$rc" = 3 ] || exit "$rc"
+          gh workflow run cloud-landings.yml --ref master

@@ -8,7 +8,8 @@
 #   - one our checks refuse ends as not landed, and one whose puzzle changed meanwhile is dropped;
 #   - a bag is landed as one bagged run, without the puzzle of it that changed meanwhile;
 #   - a puzzle given back is next in the queue, once;
-#   - while the cloud takes work only home's puzzles start here, and every one when it does not.
+#   - while the cloud takes work only home's puzzles start here, and every one when it does not;
+#   - what a GitHub runner published (tools/cloud_landings.py) is settled in the ledgers here.
 #
 #     bash tests/test_cloud_lane.sh
 set -uo pipefail
@@ -65,6 +66,7 @@ queue=(done "$P-1" "$P-2" "$P-3" "$P-4")
 burn_model() { echo opus; }
 pool_mark() { :; }
 discard_puzzle() { echo "discard $1" >>"$d/calls"; }
+pool_cold_forget() { :; }
 pool_apply_fill() { echo "applied $1 by $(cat "$RUNS/$1.by") $(cat "$RUNS/$1.fill") $(cat "tools/_ann_$1.json")" >>"$d/calls"; return "$(cat "$d/apply-rc")"; }
 pool_ask_looks() { echo "$1" >>"$d/looked"; }   # the second look's calls, made before the run ends
 echo 0 >"$d/apply-rc"
@@ -288,5 +290,11 @@ check "an answer that fails keeps nothing from starting" "0 $P-31 $P-32" "$(next
 rm -f "$d/home-fails"; answer; echo 0 >"$CLOUD_DIR/batches"
 check "nor does a setting put back to 0" "0 $P-31 $P-32" "$(next)"
 wide=1
+# --- published by a runner -----------------------------------------------------------
+worker_settle_clean() { echo "settled $*" >>"$d/calls"; }
+: >"$d/calls"
+printf '%s\n' "$P-7" "$P-8" >"$CLOUD_DIR/published"
+cloud_tick 1 >/dev/null; cloud_tick 0 >/dev/null
+check "what a runner published is settled in the ledgers here, once" "settled $P-7 $P-8" "$(cat "$d/calls")"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

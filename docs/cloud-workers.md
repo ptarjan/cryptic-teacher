@@ -36,7 +36,7 @@ run gets, so a batch cannot publish anything by itself: a fill and its annotatio
 wrong on record is therefore never replaced, and one that does not spell the published answer is never written.
 A bag's puzzles are judged one by one, and one that `master` changed since is dropped and queued again. The
 leases that keep two machines off one puzzle are described in `tools/cloud_burn.py`. The branch is
-deleted some hours after its report.
+deleted some hours after its report. Who applies a result, home or a GitHub runner, is a setting: "Who lands", below.
 
 **What it cost.** `poll` writes the report's `Cloud-Usage` totals to the state folder's `log.jsonl`, which
 outlives the branch. The daily review prices them beside home's sessions (`tools/burn_cloud.py`).
@@ -56,7 +56,7 @@ A batch's own session only starts the runs, waits and reports; `session` names i
 until it is set to off, which is the default. The runs that solve keep theirs. A batch whose session stops early is
 handled as any other: what its runs pushed is landed, and the rest goes back to the queue when its time is up.
 
-The setting is off by default and read by the burn at every turn, so a change needs no restart. The width log
+The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
 repository: no page image to read, no blog post to compare with, no unread preamble and no grid search
 (`cloud_burn.home_only`). Puzzles with a few clues due go in bags, chosen as the burn chooses its own
@@ -75,3 +75,34 @@ result of the last fifty) brought nothing back, or the branches cannot be read. 
 everything: WHY". The next session that starts, or the next result that comes home, hands the work back. The rule
 is `tools/cloud_burn.py`'s (`Whose`, `not_taking`); an idle home with nothing of its own is no fault to the burn's
 alarm or the daily review, and an idle cloud with puzzles waiting is.
+
+## Who lands
+
+```sh
+python3 tools/cloud_burn.py land             # the setting: who checks and publishes what comes back
+python3 tools/cloud_burn.py land cloud       # a GitHub runner, for the batches sent from now on
+python3 tools/cloud_burn.py land home        # this machine, the default; it takes back what no runner has published
+tools/cloud_publish.sh replay BATCH...       # judge pushed batches from the commits they read, and publish nothing
+```
+
+With `cloud`, the workflow `.github/workflows/cloud-landings.yml` runs `tools/cloud_publish.sh`: `master`'s own
+code and the shell functions home lands with (`cloud_unpack`, `cloud_apply`, `worker_apply`), several results at a
+time, and one commit for all that passed in a turn. One run at a time, by the workflow's concurrency group. The
+session's branch is still only data, and the session still has no way to `master`.
+
+**The runner only publishes.** A puzzle that passes every check is published; anything else is left to home, which
+judges it again from the start and alone files failures, withdraws, mends, reopens an answer or asks a model.
+So a not-landed row is always home's, and so is its reason. A bag goes as a whole: one puzzle left leaves them all.
+
+**The ledger** is the branch `burn-landings`, one commit holding `landings.json`: the batches offered to the runner, and
+for each result `landed` or `home` with why. The runner moves it in the same atomic push as the puzzles, and every
+writer moves it only from the state it read, so a result is on `master` exactly when the ledger says `landed`. Home
+lands a result itself only after `home` stands there. It takes one back when the runner left it, when it has waited
+too long (`WAIT_S` in `tools/cloud_landings.py`), or when the setting is home again: a workflow that is down
+costs that wait and nothing else.
+
+**What home does after.** It reads the ledger at every poll, writes the landed rows, clears the puzzle's failures, asks
+for the scan of a misread clue again, and keeps the puzzle leased until its own tree has the published file.
+
+The workflow uses its own `github.token`, whose pushes start no other workflow, so the script starts `check.yml`
+itself after each push; that tests the commits and builds the site as any push does.

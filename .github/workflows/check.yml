@@ -31,6 +31,12 @@ on:
       - "tools/data/blog_compare.json"
       - "tools/data/blog_facts/inputs.sha256"
       - "tools/data/corroboration_ledger.json"
+  # A push made with a workflow's own token starts nothing: the workflow that made it (cloud-landings.yml) starts this.
+  workflow_dispatch:
+    inputs:
+      before:
+        description: "The commit master stood at before the push: before..master is checked"
+        required: true
 
 permissions:
   contents: read
@@ -84,7 +90,7 @@ jobs:
         id: base
         shell: bash
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || inputs.before }}
         run: |
           set -euo pipefail
           if [ "${BEFORE//0/}" = "" ] || ! git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE"; then
@@ -168,7 +174,7 @@ jobs:
         if: ${{ !cancelled() }}
         shell: bash
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || inputs.before }}
         run: python3 tools/clobber_guard.py --fetch "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$BEFORE" "$GITHUB_SHA"
       - name: Say what tests.yml still has to cover
         shell: bash

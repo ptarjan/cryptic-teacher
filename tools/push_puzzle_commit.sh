@@ -34,6 +34,11 @@
 # out by a commit on top, so the commits pushed stay patch-identical to the
 # callers' own, and the rest goes out. The push is never refused for a row.
 #
+# PUSH_WITH="<sha> <branch> <the sha the branch must be at, or nothing for no branch>" (with PUSH_NOW=1;
+# tools/cloud_publish.sh) moves a second branch in the same atomic push: both move or neither does. The commit
+# then goes out whole or not at all: a puzzle that conflicts or a row that does not hold fails it (exit 1 or
+# CONFLICT) with nothing pushed, and so does the second branch having moved.
+#
 # A 3-way merge rather than copying this commit's blobs over origin/master, so
 # an edit someone else pushed to the same file in the meantime is merged, or
 # refused as a conflict, instead of silently reverted.
@@ -247,8 +252,13 @@ $shown" ) >&2 9>&- || true
 # publish <sha> <base>: push <sha> if the window is open, else hold it as the
 # batch. 0: pushed or held; 2: lost a race, fetch and rebuild; 1: failed.
 publish() {
-  local sha="$1" base="$2" out left
-  if [ "$sha" = "$base" ]; then git update-ref -d "$BATCH_REF" 2>/dev/null; return 0; fi
+  local sha="$1" base="$2" out left with=()
+  if [ -n "${PUSH_WITH:-}" ]; then
+    local new branch old
+    read -r new branch old <<<"$PUSH_WITH"
+    [ "$sha" != "$base" ] || return 1
+    with=(--atomic "--force-with-lease=refs/heads/$branch:$old" "$new:refs/heads/$branch")
+  elif [ "$sha" = "$base" ]; then git update-ref -d "$BATCH_REF" 2>/dev/null; return 0; fi
   left=$(window_left)
   if [ "$left" -gt 0 ]; then
     git update-ref "$BATCH_REF" "$sha" || return 1
@@ -258,7 +268,11 @@ publish() {
   fi
   local rc
   check_rows "$sha" "$base"
-  out=$(net_git push -q --no-verify origin "$PUSH_SHA:refs/heads/master" 2>&1); rc=$?
+  if [ -n "${PUSH_WITH:-}" ] && [ -n "$ROW_REPORT" ]; then
+    printf 'push_puzzle_commit: not pushed, correction rows their puzzle files do not show:\n%s\n' "$ROW_REPORT" >&2
+    return 1
+  fi
+  out=$(net_git push -q --no-verify "${with[@]:0:2}" origin "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
   if [ "$rc" = 0 ]; then
     date +%s >"$stamp"
     git update-ref -d "$BATCH_REF" 2>/dev/null
@@ -269,6 +283,7 @@ publish() {
   # Killed by a signal, the push may or may not have landed: the rebuild
   # against a fresh fetch finds out ("origin/master already has").
   if [ "$rc" -gt 128 ]; then echo "push_puzzle_commit: trying again" >&2; return 2; fi
+  if [ -n "${PUSH_WITH:-}" ] && grep "stale info" >/dev/null <<<"$out"; then return 1; fi
   printf '%s' "$out" | grep -E "rejected|fetch first|non-fast-forward|cannot lock ref" >/dev/null || return 1
   echo "push_puzzle_commit: origin/master moved under us, rebuilding" >&2
   return 2
@@ -521,6 +536,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
          # puzzles that do not conflict are published anyway, and the conflicted
          # ones keep the commit failing (CONFLICT) as a lone one would, so one
          # bad puzzle never holds the rest of its batch back.
+         [ -z "${PUSH_WITH:-}" ] || exit "$CONFLICT"
          ctree=$REST_CTREE; paths=("${REST_PATHS[@]}")
          partial_tree=$(partial_replay "$ctree" "$onto" "${paths[@]}") || exit "$CONFLICT"
          if [ "$partial_tree" = "$(git rev-parse "$onto^{tree}")" ]; then exit "$CONFLICT"; fi
