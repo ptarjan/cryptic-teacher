@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -89,9 +90,53 @@
     "enumeration": "5"
    },
    "solution": "BOHEA",
-   "annotationWithheld": {
-    "why": "It is only half a mile away from Bohemia: BOHEMIA less MI gives BOHEA, but 'It is only' and 'a' are neither definition nor wordplay, so the clue has no defining word to annotate",
-    "clue": "It is only half a mile away from Bohemia"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It is",
+       "at": 0,
+       "note": "these words announce that what follows describes the word wanted, namely what is left over"
+      },
+      {
+       "text": "away from",
+       "at": 23,
+       "note": "something away from a place is absent from it, so letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bohemia",
+       "at": 33
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "only half a",
+         "at": 6,
+         "note": "only half means just the opening part of the word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mile",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere lies a mere half-mile from the old Bohemian border.",
+     "walkthrough": "The clue never defines its answer, as old Times clues sometimes did not. The word wanted is a black China tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mile"
+    }
    }
   },
   {
@@ -107,10 +152,32 @@
     "enumeration": "9"
    },
    "solution": "BLISTERED",
-   "annotationWithheld": {
-    "why": "Bacteriologist abed: LISTER inside BED, but 'abed' must give BED and also be the container indicator, one word doing two jobs",
-    "clue": "Bacteriologist abed",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "abed",
+       "at": 15,
+       "gives": "BED",
+       "note": "abed means in BED"
+      },
+      {
+       "words": "Bacteriologist",
+       "at": 0,
+       "gives": "LISTER",
+       "note": "Joseph Lister was the surgeon who applied the study of germs to antiseptic surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition, as old Times clues sometimes did not. The word wanted describes skin that has come up in sore bubbles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abed"
+    }
    }
   },
   {
@@ -347,10 +414,32 @@
     "enumeration": "9"
    },
    "solution": "SATIRISED",
-   "annotationWithheld": {
-    "why": "Sister Ida is held up to ridicule: SISTER IDA rearranged gives the answer and 'held up to ridicule' defines it, but no clue word signals the anagram ('is' can only be a link)",
-    "clue": "Sister Ida is held up to ridicule",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held up to ridicule",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sister Ida",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nun or nurse named Ida is being publicly mocked.",
+     "walkthrough": "'Sister Ida' looks like a person in the story, but she is there only for her letters.",
+     "definitionFit": "Mocking someone through wit or caricature exposes them to public scorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sister"
+    }
    }
   },
   {
