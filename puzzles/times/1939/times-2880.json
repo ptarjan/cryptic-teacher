@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "GARTER",
    "1-down": "GANYMEDE",
@@ -47,8 +47,23 @@
    "28-across": "TAMPERED",
    "30-across": "PINAFORE",
    "29-across": "MINNIE"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "COUNTESS",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "KIEFF",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,10 +74,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "An clastic order",
+    "text": "An elastic order",
     "enumeration": "6"
    },
-   "solution": "GARTER"
+   "solution": "GARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An elastic order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An elastic order",
+       "at": 0,
+       "note": "'order' is an order of chivalry here, and 'elastic' describes the stocking band it is named after"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a flexible command. The order is Britain's oldest order of knighthood, whose badge is a band worn below the knee.",
+     "definitionFit": "The stretchy band that holds up a stocking shares its name with Britain's senior order of knights."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +118,32 @@
     "text": "Rosalind's alias",
     "enumeration": "8"
    },
-   "solution": "GANYMEDE"
+   "solution": "GANYMEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rosalind's alias",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rosalind's alias",
+       "at": 0,
+       "note": "Rosalind is the heroine of Shakespeare's 'As You Like It', who goes about disguised as a youth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 'As You Like It' Rosalind dresses as a boy in the Forest of Arden and borrows the name of Jove's cupbearer.",
+     "definitionFit": "It is the name Rosalind uses in male disguise in Shakespeare's 'As You Like It'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +157,35 @@
     "text": "Young redbreast",
     "enumeration": "8"
    },
-   "solution": "ROBINSON"
+   "solution": "ROBINSON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "redbreast",
+       "at": 6,
+       "gives": "ROBIN",
+       "note": "a robin is the bird called redbreast"
+      },
+      {
+       "words": "Young",
+       "at": 0,
+       "gives": "SON",
+       "note": "young means offspring here, and a male one is a son"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, a common surname; the clue treats it as a bird's male child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Young"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +199,31 @@
     "text": "Very much indeed",
     "enumeration": "9"
    },
-   "solution": "EXTREMELY"
+   "solution": "EXTREMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very much indeed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very much indeed",
+       "at": 0,
+       "note": "a plain definition with no wordplay: an adverb of the highest degree"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both express the highest degree of something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +237,41 @@
     "text": "The character to take the top off the axis",
     "enumeration": "8"
    },
-   "solution": "SKIMPOLE"
+   "solution": "SKIMPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to take the top off",
+       "at": 14,
+       "gives": "SKIM",
+       "note": "to skim is to remove the top layer, as with cream from milk"
+      },
+      {
+       "words": "the axis",
+       "at": 34,
+       "gives": "POLE",
+       "note": "a pole can be the axis on which a thing turns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plans to slice the end from an axle.",
+     "walkthrough": "The character is Harold Skimpole, the sponger who claims to be a mere child in money matters in Dickens's 'Bleak House'.",
+     "definitionFit": "Harold Skimpole is a person in Dickens's novel 'Bleak House'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +285,32 @@
     "text": "A simple soul",
     "enumeration": "5"
    },
-   "solution": "KIPPS"
+   "solution": "KIPPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A simple soul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A simple soul",
+       "at": 0,
+       "note": "the words come from the subtitle of a novel by H. G. Wells"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as any unworldly person, but it quotes the subtitle of H. G. Wells's 1905 novel, 'The Story of a Simple Soul'.",
+     "definitionFit": "The draper's assistant in H. G. Wells's novel is called 'a simple soul' in its subtitle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -143,10 +321,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Partof theexplorer produces no gum",
+    "text": "Part of the explorer produces no gum",
     "enumeration": "5"
    },
-   "solution": "MUNGO"
+   "solution": "MUNGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the explorer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produces",
+       "at": 21,
+       "note": "to produce is to make something, so these letters are made up into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no gum",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of a traveller fails to yield any sticky stuff.",
+     "walkthrough": "The explorer is Mungo Park, the Scot who traced the River Niger, and 'part of' him is his first name.",
+     "definitionFit": "It is the first name of Mungo Park, the Scottish explorer of the Niger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +371,33 @@
     "text": "30 is one of these",
     "enumeration": "6"
    },
-   "solution": "OPERAS"
+   "solution": "OPERAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "30 is one of these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "30 is one of these",
+       "at": 0,
+       "note": "30 is the number of another light in this puzzle, and the kind of work it names is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number points to the light at 30, not to a quantity.",
+     "definitionFit": "The light at 30 names a comic stage work by Gilbert and Sullivan, and this is the class it belongs to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "30"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +411,34 @@
     "text": "Not the same as S.A.A. — ask a soldier",
     "enumeration": "6"
    },
-   "solution": "ESSAYS"
+   "solution": "ESSAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the same as S.A.A. — ask a soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the same as S.A.A. — ask a soldier",
+       "at": 0,
+       "note": "say the initials as letter names, one S and then the plural of A; to a soldier they mean something else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To a soldier S.A.A. is small arms ammunition. Take the letters as one S and a pair of As, name them aloud, and prose pieces appear.",
+     "definitionFit": "The letter names of S.A.A. sound like the word for short prose pieces, which differ from a soldier's small arms ammunition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "same"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,10 +449,53 @@
    },
    "length": 6,
    "clue": {
-    "text": "Grabthetwo telescopically",
+    "text": "Grab the two telescopically",
     "enumeration": "6"
    },
-   "solution": "NABOTH"
+   "solution": "NABOTH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "telescopically",
+       "at": 13,
+       "note": "the sections of a telescope slide into one another, so a letter shared at the join is written once"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Grab",
+         "at": 0,
+         "gives": "NAB",
+         "note": "to nab is to seize"
+        },
+        {
+         "words": "the two",
+         "at": 5,
+         "gives": "BOTH",
+         "note": "the two together are both"
+        }
+       ]
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to seize a pair by means of a long spyglass.",
+     "walkthrough": "No word defines the answer: he is the man in the Bible whose vineyard King Ahab coveted. The two parts share the letter where they meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "telescopically"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +509,33 @@
     "text": "Charles liked them",
     "enumeration": "8"
    },
-   "solution": "SPANIELS"
+   "solution": "SPANIELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charles liked them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charles liked them",
+       "at": 0,
+       "note": "Charles is King Charles II, and 'them' are the small dogs he was famous for keeping"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Charles could be anybody; he is the Stuart king who gave his name to a breed of toy dog.",
+     "definitionFit": "King Charles II was so fond of these dogs that a breed is named after him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charles"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +549,34 @@
     "text": "Eight brought to book",
     "enumeration": "6"
    },
-   "solution": "OCTAVO"
+   "solution": "OCTAVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eight brought to book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eight brought to book",
+       "at": 0,
+       "note": "eight is the number of leaves each printed sheet is folded into, and the book is a real one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Brought to book' suggests eight people punished. A printer's sheet folded into eight leaves gives this size of book.",
+     "definitionFit": "It is a book size made by folding each sheet into eight leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,10 +587,46 @@
    },
    "length": 5,
    "clue": {
-    "text": "A fellow south east NO",
+    "text": "A fellow south east HO",
     "enumeration": "5"
    },
-   "solution": "MANSE"
+   "solution": "MANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "HO",
+      "at": 20,
+      "note": "Ho. is an old written abbreviation for house"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "south east",
+       "at": 9,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like a sailor's cry to a mate as the ship turns south-east, in the manner of 'Westward Ho!'",
+     "walkthrough": "'Ho' looks like the cry in 'Westward Ho!', but it is short for house, and that is the definition.",
+     "definitionFit": "A Scottish minister's residence is a house, for which 'Ho.' is an abbreviation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "HO"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +640,58 @@
     "text": "Habitual like a swear-word to a girl",
     "enumeration": "9"
    },
-   "solution": "CUSTOMARY"
+   "solution": "CUSTOMARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CUS",
+       "indicators": [
+        {
+         "text": "like",
+         "at": 9,
+         "note": "like here means sounding similar, so the piece matches by ear and not by spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a swear-word",
+         "at": 14,
+         "gives": "CUSS",
+         "note": "a cuss is a swear-word"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 27
+      },
+      {
+       "words": "a girl",
+       "at": 30,
+       "gives": "MARY",
+       "note": "Mary is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is as routine as bad language used to a young woman.",
+     "walkthrough": "'Like' seems to be making a comparison, but it says that a piece only resembles its source: one S is lost in the spelling.",
+     "definitionFit": "Something habitual is what is usually done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +705,41 @@
     "text": "Valley to swindle somebody",
     "enumeration": "5"
    },
-   "solution": "DOONE"
+   "solution": "DOONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to swindle",
+       "at": 7,
+       "gives": "DO",
+       "note": "to do someone is to cheat them"
+      },
+      {
+       "words": "somebody",
+       "at": 18,
+       "gives": "ONE",
+       "note": "one is an indefinite person, somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A valley is out to cheat a visitor.",
+     "walkthrough": "The valley is on Exmoor in south-west England, named after the outlaw family in R. D. Blackmore's novel 'Lorna Doone'.",
+     "definitionFit": "Doone Valley on Exmoor is the outlaws' home in the novel 'Lorna Doone'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Valley"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +753,29 @@
     "text": "The flower of publication",
     "enumeration": "6"
    },
-   "solution": "ANNUAL"
+   "solution": "ANNUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower",
+      "at": 0,
+      "meaning": "a plant that lives for a single season"
+     },
+     {
+      "text": "publication",
+      "at": 14,
+      "meaning": "a book brought out once every year, such as a children's Christmas volume"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The flower of' suggests the finest of something, but it is a real garden plant.",
+     "definitionFit": "Both senses come from 'yearly': a plant lasting one year, and a book issued once a year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +789,41 @@
     "text": "A complete dearth of medicine? That's knotty",
     "enumeration": "6"
    },
-   "solution": "NODOSE"
+   "solution": "NODOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knotty",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A complete dearth of",
+       "at": 0,
+       "gives": "NO",
+       "note": "a complete dearth of something means there is no such thing"
+      },
+      {
+       "words": "medicine",
+       "at": 21,
+       "gives": "DOSE",
+       "note": "a dose is a portion of medicine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Running out of drugs altogether is a tricky problem.",
+     "walkthrough": "'Knotty' looks like 'difficult', but it is literal: having knots or swellings, as a stem may.",
+     "definitionFit": "A botanist uses the word for a stem with knots or swellings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knotty"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +837,34 @@
     "text": "Is he lonely by a fluke?",
     "enumeration": "9"
    },
-   "solution": "ANCHORITE"
+   "solution": "ANCHORITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he lonely by a fluke?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is he lonely by a fluke?",
+       "at": 0,
+       "note": "a fluke is a barbed arm of a ship's mooring iron as well as a lucky chance, and the lonely man is a hermit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'By a fluke' suggests chance. A fluke is also part of an anchor, which begins the word for this religious recluse.",
+     "definitionFit": "He is a religious recluse, and his name begins with the ship's gear that has flukes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fluke"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +878,51 @@
     "text": "I'd get round a mixed enigma",
     "enumeration": "8"
    },
-   "solution": "IMAGINED"
+   "solution": "IMAGINED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get round",
+       "at": 4,
+       "note": "to get round something is to surround it, so one piece goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a mixed",
+         "at": 14,
+         "note": "mixed means jumbled, so the letters it governs change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enigma",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker would find a way past a muddled puzzle.",
+     "walkthrough": "'Get round' suggests dodging a problem, but it is literal. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,6 +935,34 @@
    "clue": {
     "text": "A female enumerator?",
     "enumeration": "8"
+   },
+   "solution": "COUNTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A female enumerator?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A female enumerator?",
+       "at": 0,
+       "note": "an enumerator is someone who tells numbers, and the feminine form of such a person is imagined"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark warns of a pun: the title of a nobleman's wife is treated as the feminine of someone who adds things up.",
+     "definitionFit": "Adding '-ess' to 'count' would make a woman who counts, though really she is a noblewoman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "enumerator"
+    }
    }
   },
   {
@@ -338,10 +974,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not how 31 might be expected to ex press himself",
+    "text": "Not how 31 might be expected to express himself",
     "enumeration": "6"
    },
-   "solution": "BYWORD"
+   "solution": "BYWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not how 31 might be expected to express himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not how 31 might be expected to express himself",
+       "at": 0,
+       "note": "31 is another light, a man whose surname sounds like things done, so speech would not be his way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 31 first. Its surname suggests action, and the old saying sets actions against speech; split the answer in two to read it.",
+     "definitionFit": "Split in two, it says 'through speech', the opposite of expressing oneself through action."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "express"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1018,42 @@
     "text": "It's a relief to have arrived at nothing",
     "enumeration": "5"
    },
-   "solution": "CAMEO"
+   "solution": "CAMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to have arrived",
+       "at": 14,
+       "gives": "CAME",
+       "note": "came means arrived"
+      },
+      {
+       "words": "nothing",
+       "at": 33,
+       "gives": "O",
+       "note": "O is a zero, or nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is glad to have ended up with nothing at all.",
+     "walkthrough": "The relief is the sculptor's kind, a design standing out from its background.",
+     "definitionFit": "It is a small carving in relief, often a head on a brooch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 22,
@@ -368,6 +1066,40 @@
    "clue": {
     "text": "Pith is the product of this place",
     "enumeration": "6"
+   },
+   "solution": "ISHTIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this place",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the product of",
+       "at": 8,
+       "note": "a product is what is made out of raw material, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pith is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town makes its living from the stuff inside plant stems.",
+     "walkthrough": "The place is a town in Macedonia, now Štip; this is an older English form of its name.",
+     "definitionFit": "The town in Macedonia now written Štip appeared under this name in older English books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
    }
   },
   {
@@ -379,10 +1111,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Adarkie round two thousand",
+    "text": "A darkie round two thousand",
     "enumeration": "6"
    },
-   "solution": "COMMON"
+   "solution": "COMMON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 9,
+       "note": "round means surrounding, so one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A darkie",
+       "at": 0,
+       "gives": "COON",
+       "note": "a racist slur of the period, standing for another; both are offensive and are explained only because the 1939 clue used them"
+      },
+      {
+       "words": "two thousand",
+       "at": 15,
+       "gives": "MM",
+       "note": "M is the Roman numeral for a thousand, so a pair of them makes two thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue pictures a person near a crowd of two thousand, in the racist language of its time.",
+     "walkthrough": "The clue dates from 1939 and its opening words are a racist insult that no paper would print now. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 24,
@@ -396,7 +1163,31 @@
     "text": "Defences",
     "enumeration": "9"
    },
-   "solution": "STOCKADES"
+   "solution": "STOCKADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Defences",
+       "at": 0,
+       "note": "a plain definition with no wordplay: think of barriers made from upright posts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They are barriers of strong posts put up to protect a place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -409,6 +1200,32 @@
    "clue": {
     "text": "A holy city",
     "enumeration": "5"
+   },
+   "solution": "KIEFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A holy city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A holy city",
+       "at": 0,
+       "note": "a plain definition: think of a place of Orthodox pilgrimage on the River Dnieper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Jerusalem and Mecca come to mind first, but neither has five letters with these crossings. This is the older English spelling of Kyiv's name.",
+     "definitionFit": "Kyiv, spelt this way in older English books, drew Orthodox pilgrims to its cave monastery."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -420,10 +1237,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Awfu 'aurist",
+    "text": "Awful aurist",
     "enumeration": "5"
    },
-   "solution": "DREAR"
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "aurist",
+       "at": 6,
+       "gives": "DR",
+       "note": "an aurist is a medical specialist, and DR is the abbreviation for doctor"
+      },
+      {
+       "words": "aurist",
+       "at": 6,
+       "gives": "EAR",
+       "note": "the ear is the part of the body an aurist treats"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Aurist' is an old word for a hearing specialist; it gives both the title and the organ treated.",
+     "definitionFit": "Both can describe something dismal and wretched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 27,
@@ -437,7 +1287,34 @@
     "text": "It won't work without stopping",
     "enumeration": "5"
    },
-   "solution": "ORGAN"
+   "solution": "ORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It won't work without stopping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It won't work without stopping",
+       "at": 0,
+       "note": "stopping is what a musician does to control the pipes, not coming to a halt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a machine that keeps breaking down. A church instrument has stops, the knobs that bring its sets of pipes into use.",
+     "definitionFit": "This instrument sounds only when its stops, which admit wind to the pipes, are used."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stopping"
+    }
+   }
   },
   {
    "number": 28,
@@ -451,7 +1328,32 @@
     "text": "Mad Peter (anag.)",
     "enumeration": "8"
    },
-   "solution": "TAMPERED"
+   "solution": "TAMPERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "anag. is short for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mad Peter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only the letters and their label: no word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -465,7 +1367,31 @@
     "text": "Mickey's girl friend",
     "enumeration": "6"
    },
-   "solution": "MINNIE"
+   "solution": "MINNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mickey's girl friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mickey's girl friend",
+       "at": 0,
+       "note": "Mickey is the Disney cartoon mouse, and his sweetheart is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Mickey Mouse's sweetheart in the Disney cartoons has this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -479,7 +1405,34 @@
     "text": "The right opera to produce with an apron",
     "enumeration": "8"
    },
-   "solution": "PINAFORE"
+   "solution": "PINAFORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right opera to produce with an apron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right opera to produce with an apron",
+       "at": 0,
+       "note": "the apron suggests a garment that shares its name with a comic opera"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An apron stage juts out in front of the curtain, but this apron is the kind worn over a dress. The opera is by Gilbert and Sullivan.",
+     "definitionFit": "'HMS Pinafore' is a Gilbert and Sullivan opera, and the garment protects a dress as an apron does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "apron"
+    }
+   }
   },
   {
    "number": 31,
@@ -492,6 +1445,44 @@
    "clue": {
     "text": "Sir Wyndham sounds a man of action",
     "enumeration": "6"
+   },
+   "solution": "DEEDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir Wyndham",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DEEDES",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 12,
+       "note": "sounds says that the piece is to be matched by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a man of action",
+       "at": 19,
+       "gives": "DEEDS",
+       "note": "a man of action is known for deeds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight has the air of someone bold and energetic.",
+     "walkthrough": "Sir Wyndham was a British soldier and administrator, Chief Secretary in Palestine in the 1920s, whose surname is said like the things a man of action does.",
+     "definitionFit": "Brigadier-General Sir Wyndham Deedes was a well-known British officer of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
    }
   }
  ]
