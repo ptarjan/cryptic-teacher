@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "27 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "DELIBERATE",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LEFT",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TITANIC",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "RULING",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ELEPHANT",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PENANG",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,29 @@
    "clue": {
     "text": "Consider intentional",
     "enumeration": "10"
+   },
+   "solution": "DELIBERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consider",
+      "at": 0,
+      "meaning": "to weigh a matter up carefully, as a jury does"
+     },
+     {
+      "text": "intentional",
+      "at": 9,
+      "meaning": "done on purpose, not by accident"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like an instruction to think about something done on purpose; cut it in two and each word stands alone.",
+     "definitionFit": "The verb means to think a matter over at length, and the adjective describes an act that is planned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Consider"
+    }
    }
   },
   {
@@ -42,6 +103,12 @@
    "clue": {
     "text": "It supplies energy for Monday",
     "enumeration": "6"
+   },
+   "solution": "DYNAMO",
+   "annotationWithheld": {
+    "why": "It supplies energy for Monday (6): DYNAMO is an anagram of 'Monday' and is defined by 'It supplies energy', but no word signals the anagram ('for' is only a link).",
+    "clue": "It supplies energy for Monday",
+    "answer": "DYNAMO"
    }
   },
   {
@@ -55,6 +122,30 @@
    "clue": {
     "text": "The remaining side",
     "enumeration": "4"
+   },
+   "solution": "LEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remaining",
+      "at": 4,
+      "meaning": "still there when the rest has gone, like uneaten food"
+     },
+     {
+      "text": "side",
+      "at": 14,
+      "meaning": "one of the two hands or directions"
+     }
+    ],
+    "explanation": {
+     "surface": "One side has gone and the other is still there.",
+     "walkthrough": "'Remaining' looks like an adjective describing 'side'; take them as separate definitions.",
+     "definitionFit": "What has not been used up or taken is what remains, and this is also the side opposite the right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -68,6 +159,47 @@
    "clue": {
     "text": "Change a pound and help us on the door",
     "enumeration": "8"
+   },
+   "solution": "BELLPUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the door",
+      "at": 27,
+      "note": "the definition says where the thing is found, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pound",
+       "at": 7,
+       "gives": "LB",
+       "note": "lb is the abbreviation for a pound in weight"
+      },
+      {
+       "words": "help us",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody at the entrance is asked to break a pound and lend a hand.",
+     "walkthrough": "'Change a pound' suggests a banknote and coins, but this pound is a weight.",
+     "definitionFit": "It is the button a visitor presses, which is usually fixed at the entrance to a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -81,6 +213,48 @@
    "clue": {
     "text": "Survey or study in re birth",
     "enumeration": "14"
+   },
+   "solution": "RECONNAISSANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Survey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "re birth",
+       "at": 19,
+       "gives": "RENAISSANCE",
+       "note": "a rebirth, above all the great revival of art and learning in Europe"
+      },
+      {
+       "words": "study",
+       "at": 10,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to learn or pore over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is looking into the subject of birth.",
+     "walkthrough": "The clue prints 're birth' as two words, so that 're' reads as 'about'; join them to get 'rebirth'.",
+     "definitionFit": "It is a preliminary look over an area, especially one made by soldiers before an advance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "re"
+    }
    }
   },
   {
@@ -94,6 +268,35 @@
    "clue": {
     "text": "An enormous loss?",
     "enumeration": "7"
+   },
+   "solution": "TITANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An enormous loss?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An enormous loss",
+       "at": 0,
+       "note": "'enormous' describes the size of what was lost, and also gives the literal meaning of its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has suffered a huge financial setback or bereavement.",
+     "walkthrough": "The loss is a ship: the giant liner that struck an iceberg and sank in 1912. Its name is also an adjective meaning huge.",
+     "definitionFit": "The liner lost in the Atlantic in 1912 was vast, and its name is a word for gigantic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loss"
+    }
    }
   },
   {
@@ -107,6 +310,45 @@
    "clue": {
     "text": "Unctuous, as in colour",
     "enumeration": "6"
+   },
+   "solution": "GREASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unctuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 16,
+       "gives": "GREY",
+       "note": "grey is a colour between black and white"
+      },
+      {
+       "words": "as",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular shade has something oily about it.",
+     "definitionFit": "Both words mean oily, whether of a surface or of a person's ingratiating manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
    }
   },
   {
@@ -120,6 +362,35 @@
    "clue": {
     "text": "Class decision?",
     "enumeration": "6"
+   },
+   "solution": "RULING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Class decision?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Class decision",
+       "at": 0,
+       "note": "a decision such as a judge gives, and also the word that goes before 'class' to name those in power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils have voted on something at school.",
+     "walkthrough": "The class is not a school one: it is the group in society that holds power.",
+     "definitionFit": "A judge's or referee's decision is one, and the same word describes the class that governs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Class"
+    }
    }
   },
   {
@@ -133,6 +404,40 @@
    "clue": {
     "text": "Adjustment to Pippin's teacher-training course",
     "enumeration": "14"
+   },
+   "solution": "APPRENTICESHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "training course",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Adjustment to",
+       "at": 0,
+       "note": "an adjustment is a rearrangement, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pippin's teacher",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pippin is having the programme for future schoolteachers altered.",
+     "walkthrough": "'Teacher-training' looks like one unit, but the hyphen has to be broken: 'teacher' belongs with 'Pippin's' and 'training' with 'course'.",
+     "definitionFit": "It is a period spent learning a trade on the job under a skilled employer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "teacher"
+    }
    }
   },
   {
@@ -146,6 +451,47 @@
    "clue": {
     "text": "Happiness permitted among the psychic",
     "enumeration": "8"
+   },
+   "solution": "FELICITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happiness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 20,
+       "note": "among means in the midst of, so one piece has the other round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the psychic",
+       "at": 26,
+       "gives": "FEY",
+       "note": "fey can mean having second sight or clairvoyant powers"
+      },
+      {
+       "words": "permitted",
+       "at": 10,
+       "gives": "LICIT",
+       "note": "licit means allowed by law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clairvoyants are allowed to be cheerful.",
+     "definitionFit": "Both name a state of great contentment or bliss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "psychic"
+    }
    }
   },
   {
@@ -157,8 +503,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "Docs it have a trunk full of memories?",
+    "text": "Does it have a trunk full of memories?",
     "enumeration": "8"
+   },
+   "solution": "ELEPHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it have a trunk full of memories?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it have a trunk full of memories",
+       "at": 0,
+       "note": "the trunk is part of a body, and the memories recall a creature that is said never to forget"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a large old travelling box is packed with keepsakes.",
+     "walkthrough": "The trunk is a nose, not luggage. The saying is that this animal never forgets.",
+     "definitionFit": "The animal has a long nose called a trunk and is proverbial for its good memory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trunk"
+    }
    }
   },
   {
@@ -172,6 +547,35 @@
    "clue": {
     "text": "Its lawyers are sticky",
     "enumeration": "6"
+   },
+   "solution": "PENANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its lawyers are sticky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its lawyers are sticky",
+       "at": 0,
+       "note": "these lawyers are not people but walking sticks, named after the place they come from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The legal profession somewhere is covered in glue.",
+     "walkthrough": "A 'lawyer' from this Malaysian island is a heavy walking stick with a knobbed head, made from a local palm, so 'sticky' means 'like a stick'.",
+     "definitionFit": "The Malaysian island gave its name to a kind of palm-wood walking stick known as a lawyer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sticky"
+    }
    }
   },
   {
@@ -185,6 +589,53 @@
    "clue": {
     "text": "Lobby for returning North-African volcano",
     "enumeration": "8"
+   },
+   "solution": "ANTEROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lobby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 10,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "North-African",
+         "at": 20,
+         "gives": "MOOR",
+         "note": "a Moor is a member of a Muslim people of north-west Africa"
+        },
+        {
+         "words": "volcano",
+         "at": 34,
+         "gives": "ETNA",
+         "note": "Etna is the volcano in Sicily"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners want a volcano given back to North Africa.",
+     "walkthrough": "'North-African volcano' looks like one mountain, but the volcano is in Sicily and the North African is a person. 'Lobby' looks like a verb but is a place.",
+     "definitionFit": "Each is a small outer space where people wait before going into a main chamber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lobby"
+    }
    }
   },
   {
@@ -198,6 +649,63 @@
    "clue": {
     "text": "Neat back and high head produce laughter",
     "enumeration": "5"
+   },
+   "solution": "MIRTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laughter",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means the wrong way round, so what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Neat",
+         "at": 0,
+         "gives": "TRIM",
+         "note": "trim means tidy and in good order"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 19,
+         "note": "the head of a word is its front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "high",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's tidy back and lofty head make people giggle.",
+     "definitionFit": "Both words mean amusement of the kind that is heard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -211,6 +719,41 @@
    "clue": {
     "text": "Fashionable posture, for example",
     "enumeration": "8"
+   },
+   "solution": "INSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "example",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fashionable",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means in fashion"
+      },
+      {
+       "words": "posture",
+       "at": 12,
+       "gives": "STANCE",
+       "note": "a stance is a way of standing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trendy way of standing is offered as a sample.",
+     "walkthrough": "'For example' is an everyday phrase, but here 'for' only joins the wordplay to the definition.",
+     "definitionFit": "Each is a single case that shows what is typical, and either word can follow 'for' in the same phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "posture"
+    }
    }
   },
   {
@@ -224,6 +767,46 @@
    "clue": {
     "text": "Medical pioneer if inside a girl",
     "enumeration": "8"
+   },
+   "solution": "JENNIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 19,
+       "note": "inside puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medical pioneer",
+       "at": 0,
+       "gives": "JENNER",
+       "note": "Edward Jenner was the English doctor who pioneered vaccination against smallpox"
+      },
+      {
+       "words": "if",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pioneering doctor may be working within a girl's body.",
+     "walkthrough": "'Inside a girl' reads as one phrase, but 'inside' belongs to the word before it.",
+     "definitionFit": "It is a female first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -237,6 +820,41 @@
    "clue": {
     "text": "Bob's fork is grating",
     "enumeration": "8"
+   },
+   "solution": "STRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grating",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bob's",
+       "at": 0,
+       "gives": "S",
+       "note": "a bob was slang for a shilling, a coin in Britain and Australia before decimal money, shortened to s"
+      },
+      {
+       "words": "fork",
+       "at": 6,
+       "gives": "TRIDENT",
+       "note": "a trident is a three-pronged spear, like Neptune's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bob is scraping his cutlery unpleasantly.",
+     "walkthrough": "Bob looks like a man, but a bob is an old coin.",
+     "definitionFit": "Both describe a sound that is harsh and unpleasant to the ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob's"
+    }
    }
   },
   {
@@ -250,6 +868,47 @@
    "clue": {
     "text": "Unimportant number in test",
     "enumeration": "7"
+   },
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unimportant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "test",
+       "at": 22,
+       "gives": "TRIAL",
+       "note": "a trial is a test or try-out"
+      },
+      {
+       "words": "number",
+       "at": 12,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the figures in an exam does not matter.",
+     "definitionFit": "Both mean of little weight or consequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -263,6 +922,48 @@
    "clue": {
     "text": "Second weight on spring",
     "enumeration": "6"
+   },
+   "solution": "BOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spring",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on means on top of, and in a down answer the piece on top is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the second letter of the alphabet, and a second-class mark"
+      },
+      {
+       "words": "weight",
+       "at": 7,
+       "gives": "OUNCE",
+       "note": "an ounce is a small unit of weight, about 28 grams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another load has been put on a metal coil.",
+     "walkthrough": "'Second' invites S or MO, for a moment of time; here it is a place in an order. 'Spring' is not a coil or a season.",
+     "definitionFit": "Both mean to leap or rebound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -282,6 +983,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The peak of the show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two lights",
+       "at": 24,
+       "gives": "HIGH",
+       "note": "one of the pair is a highlight, given here without its 'light'"
+      },
+      {
+       "words": "two lights",
+       "at": 24,
+       "gives": "SPOT",
+       "note": "the other is a spotlight, also given without its 'light'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performance reaches its climax with a pair of lamps.",
+     "walkthrough": "Each half can be put in front of 'light' to make a word, so the answer is two kinds of light with that word left unsaid.",
+     "definitionFit": "It is the most memorable or exciting moment of an entertainment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lights"
+    }
    }
   },
   {
@@ -295,6 +1032,47 @@
    "clue": {
     "text": "Soldier with number allowed to drill",
     "enumeration": "6"
+   },
+   "solution": "GIMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drill",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "number",
+       "at": 13,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      },
+      {
+       "words": "allowed",
+       "at": 20,
+       "gives": "LET",
+       "note": "let means permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A numbered soldier has permission to practise on the parade ground.",
+     "walkthrough": "The army picture makes 'drill' marching practice, but it is a tool.",
+     "definitionFit": "It is a small hand tool with a screw point for boring holes in wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drill"
+    }
    }
   },
   {
@@ -308,6 +1086,51 @@
    "clue": {
     "text": "Bird and beast with one form",
     "enumeration": "6"
+   },
+   "solution": "PIGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beast",
+       "at": 9,
+       "gives": "PIG",
+       "note": "a pig is a farm animal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "form",
+         "at": 24,
+         "note": "to form something is to shape it, so the letters are shaped into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two creatures, feathered and four-legged, share a single body.",
+     "walkthrough": "'One form' reads as 'a single shape', but the two words do separate jobs.",
+     "definitionFit": "It is a common example, seen in flocks in city squares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -321,6 +1144,54 @@
    "clue": {
     "text": "Smith on very small points, like a girl",
     "enumeration": "8"
+   },
+   "solution": "FEMININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a girl",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on can mean next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smith",
+       "at": 0,
+       "gives": "FE",
+       "note": "F. E. Smith, later Lord Birkenhead, was a famous British lawyer and politician, known by his initials"
+      },
+      {
+       "words": "very small",
+       "at": 9,
+       "gives": "MINI",
+       "note": "mini means tiny"
+      },
+      {
+       "words": "points",
+       "at": 20,
+       "gives": "NE",
+       "note": "N and E are north and east, two points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metalworker balances on tiny spikes as a girl might.",
+     "walkthrough": "'Smith' suggests a blacksmith, but it is a surname.",
+     "definitionFit": "The adjective describes qualities traditionally linked with girls and women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smith"
+    }
    }
   },
   {
@@ -334,6 +1205,43 @@
    "clue": {
     "text": "Took flight, we hear, up the chimney?",
     "enumeration": "4"
+   },
+   "solution": "FLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up the chimney",
+      "at": 22,
+      "note": "the definition says where the thing is found, not what it is"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FLUE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 13,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Took flight",
+       "at": 0,
+       "gives": "FLEW",
+       "note": "flew is the past tense of fly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, perhaps Father Christmas, has soared away through the fireplace.",
+     "definitionFit": "It is the passage that carries smoke away from a fire, so that is where you would find it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -347,6 +1255,41 @@
    "clue": {
     "text": "Hurl gift out in the proper way",
     "enumeration": "8"
+   },
+   "solution": "RIGHTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the proper way",
+      "at": 14,
+      "note": "the definition is a phrase of manner, where the answer is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean out of place, so the letters are no longer in their printed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hurl gift",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told the correct technique for throwing away a present.",
+     "walkthrough": "The definition is loose: it would suit an adverb better.",
+     "definitionFit": "What is done in the proper way is just and legitimate, as a true owner's claim is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -360,6 +1303,54 @@
    "clue": {
     "text": "Oriental scholar on the smooth side",
     "enumeration": "6"
+   },
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "side",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on can mean next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "E is short for east or eastern"
+      },
+      {
+       "words": "scholar",
+       "at": 9,
+       "gives": "L",
+       "note": "L stands for learner, as on a learner driver's plate"
+      },
+      {
+       "words": "the smooth",
+       "at": 20,
+       "gives": "EVEN",
+       "note": "even means level, without bumps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic from the East is rather slick.",
+     "walkthrough": "The side is a sporting one, named for its number of players.",
+     "definitionFit": "A cricket or football team has this many players, so the number is used as a name for the team."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -373,6 +1364,12 @@
    "clue": {
     "text": "Superlatively tense in the upper cleft",
     "enumeration": "10"
+   },
+   "solution": "PLUPERFECT",
+   "annotationWithheld": {
+    "why": "Superlatively tense in the upper cleft (10): PLUPERFECT is an anagram of 'upper cleft' and is a tense, but no word signals the anagram; 'cleft' could signal it only by also being fodder.",
+    "clue": "Superlatively tense in the upper cleft",
+    "answer": "PLUPERFECT"
    }
   }
  ]

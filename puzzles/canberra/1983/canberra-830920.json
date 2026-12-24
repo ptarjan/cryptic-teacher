@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "27 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BITOFFLUFF",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "LEFTSPEECHLESS",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "FLATTER",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "MENOFWAR",
+    "sure": 94,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BONEIDLE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "INTEREST",
+    "sure": 92,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "OPERATE",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "GLAD",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +75,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Girl 'the cleaner left be hind",
+    "text": "Girl 'the cleaner left behind'",
     "enumeration": "3,2,5",
     "separators": [
      {
@@ -39,6 +87,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BITOFFLUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "dated slang, now thought sexist, for an attractive young woman"
+     },
+     {
+      "text": "the cleaner left behind",
+      "at": 6,
+      "meaning": "a small piece of dust or lint missed when the room was swept"
+     }
+    ],
+    "explanation": {
+     "surface": "A cleaner has gone off and abandoned a girl.",
+     "walkthrough": "'Left behind' suggests a girl who was deserted, but the cleaner merely missed some dust.",
+     "definitionFit": "Old slang used the phrase for a pretty young woman, and literally it is a scrap of lint missed in the dusting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -52,6 +125,44 @@
    "clue": {
     "text": "Outlaw who acted as censor, we hear",
     "enumeration": "6"
+   },
+   "solution": "BANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outlaw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BANDIT",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 28,
+       "note": "we hear means a phrase is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who acted as censor",
+       "at": 7,
+       "gives": "BANNEDIT",
+       "note": "a censor who had stopped a book or film could say that he had 'banned it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal is rumoured to have once decided what the public could see.",
+     "walkthrough": "'Outlaw' could be a verb meaning prohibit, which is close to what the censor did, but it is a noun here.",
+     "definitionFit": "Both words name a robber living beyond the reach of justice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Outlaw"
+    }
    }
   },
   {
@@ -65,6 +176,58 @@
    "clue": {
     "text": "Bring back volume from remote parts",
     "enumeration": "4"
+   },
+   "solution": "TOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring back volume from remote parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Bring back",
+       "at": 0,
+       "note": "bring back means return, so what is found is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 18,
+         "note": "from says that the letters are to be taken out of what is printed"
+        },
+        {
+         "text": "parts",
+         "at": 30,
+         "note": "parts means only some portions of the text are wanted, not all of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "remote",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is asked to fetch a book home from a distant region.",
+     "walkthrough": "The word that defines the answer, 'volume', sits in the middle, so the whole clue has to serve as the definition.",
+     "definitionFit": "A volume is a book, especially a large and scholarly one, and the clue describes fetching one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remote"
+    }
    }
   },
   {
@@ -78,6 +241,45 @@
    "clue": {
     "text": "Supporter and boy go to dance",
     "enumeration": "8"
+   },
+   "solution": "FANDANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supporter",
+       "at": 0,
+       "gives": "FAN",
+       "note": "a fan is a keen follower, for example of a football team"
+      },
+      {
+       "words": "boy",
+       "at": 14,
+       "gives": "DAN",
+       "note": "Dan is a boy's name, short for Daniel"
+      },
+      {
+       "words": "go",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football follower and a lad head out for an evening on the floor.",
+     "walkthrough": "'Go' looks like the verb of the sentence, but it is there for its own letters.",
+     "definitionFit": "It is a lively Spanish dance for a couple, usually with guitar and castanets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -97,6 +299,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEFTSPEECHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struck dumb at Tories having all the say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Struck dumb at Tories having all the say",
+       "at": 0,
+       "note": "Tories are Britain's Conservatives; if they do all the talking, think which side of politics gets no chance to talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is astonished that Conservatives are doing all the talking.",
+     "walkthrough": "The Tories are Britain's Conservative party, on the right; their opponents on the other wing cannot get a word in.",
+     "definitionFit": "Someone struck dumb is unable to talk, and so is the socialist wing when Conservatives do all the talking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tories"
+    }
    }
   },
   {
@@ -110,6 +341,31 @@
    "clue": {
     "text": "Not so inclined to overpraise",
     "enumeration": "7"
+   },
+   "solution": "FLATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so inclined",
+      "at": 0,
+      "meaning": "more level, with less of a slope"
+     },
+     {
+      "text": "to overpraise",
+      "at": 16,
+      "meaning": "to compliment someone too much or insincerely"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is less willing than others to gush.",
+     "walkthrough": "'Inclined' suggests willingness, but here it means sloping.",
+     "definitionFit": "A surface that slopes less is more level, and to compliment somebody excessively is to butter them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
    }
   },
   {
@@ -123,6 +379,51 @@
    "clue": {
     "text": "Hat for the iron road, perhaps",
     "enumeration": "6"
+   },
+   "solution": "FEDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "iron",
+       "at": 12,
+       "gives": "FE",
+       "note": "Fe is the chemical symbol for iron, from the Latin ferrum"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 23,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chooses headgear to wear on a railway journey.",
+     "walkthrough": "'Iron road' looks like a railway, but the two words do separate jobs.",
+     "definitionFit": "It is a soft felt trilby-like headgear with a brim and a creased crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
    }
   },
   {
@@ -136,6 +437,38 @@
    "clue": {
     "text": "It goes to make a selfish person",
     "enumeration": "6"
+   },
+   "solution": "EGOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a selfish person",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 8,
+       "note": "to make means to be built into something, so the letters are used as raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It goes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain quality is one ingredient of a self-centred character.",
+     "definitionFit": "Such a person is self-centred and puts their own interests first."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -159,6 +492,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONEARMEDBANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who doesn't keep all he takes",
+      "at": 18,
+      "note": "the 'he' is really a machine: it swallows coins but pays some of them back as winnings"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Disabled",
+       "at": 0,
+       "gives": "ONEARMED",
+       "note": "a person who has lost an upper limb is one example of someone disabled"
+      },
+      {
+       "words": "criminal",
+       "at": 9,
+       "gives": "BANDIT",
+       "note": "a bandit is a robber, one kind of criminal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief with a disability gives away some of his loot.",
+     "walkthrough": "The thief is a fruit machine, named for the single lever at its side and its habit of emptying players' pockets.",
+     "definitionFit": "A gambling machine worked by a lever takes players' coins but returns some as winnings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "criminal"
+    }
    }
   },
   {
@@ -182,6 +552,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MENOFWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers",
+      "at": 0,
+      "meaning": "fighting troops, described by what they do for a living"
+     },
+     {
+      "text": "ships",
+      "at": 12,
+      "meaning": "an old name for armed naval vessels"
+     }
+    ],
+    "explanation": {
+     "surface": "Troops are being carried by sea.",
+     "walkthrough": "The troops seem to be aboard, but 'in' only joins two separate meanings of one phrase.",
+     "definitionFit": "Troops are people who fight, and the same phrase is the traditional name for armed naval vessels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -201,6 +595,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BONEIDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like skeleton staff with nothing to do?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like skeleton staff with nothing to do?",
+       "at": 0,
+       "note": "a skeleton staff is a minimal workforce; here take the skeleton literally, and imagine what its workers are made of while they laze about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minimal workforce still finds itself without any work.",
+     "walkthrough": "A skeleton staff is normally the few people kept on, who would be busy; the pun takes the skeleton literally.",
+     "definitionFit": "The expression means utterly lazy, and a skeleton's workforce would be made of exactly that hard white material."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skeleton"
+    }
    }
   },
   {
@@ -212,8 +635,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "A set on board getting ad vantages",
+    "text": "A set on board getting advantages",
     "enumeration": "6"
+   },
+   "solution": "ASSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advantages",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "on board",
+         "at": 6,
+         "gives": "SS",
+         "note": "on board means in a ship, and SS (steamship) is the ship, so the other letters go in that; so it means in SS"
+        },
+        {
+         "words": "set",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of passengers on a ship is enjoying some perks.",
+     "walkthrough": "'On board' does the containing by itself: in crosswords it often means inside the letters SS, for steamship.",
+     "definitionFit": "Useful qualities or possessions that benefit their owner are described by both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -227,6 +692,60 @@
    "clue": {
     "text": "Empress returning wine to her husband",
     "enumeration": "8"
+   },
+   "solution": "TSARITSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 23,
+       "note": "to here means up against, so one part is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her husband",
+       "at": 26,
+       "gives": "TSAR",
+       "note": "the husband of a Russian empress was the tsar"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 8,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wine",
+         "at": 18,
+         "gives": "ASTI",
+         "note": "Asti is a sparkling wine from Piedmont in Italy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal wife hands a bottle back to her spouse.",
+     "walkthrough": "'Her' points back to the definition, so the husband can only be named once you know which country's empress is meant.",
+     "definitionFit": "This is a title for the wife of a Russian emperor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -240,6 +759,48 @@
    "clue": {
     "text": "Remains after sailor is put to shame",
     "enumeration": "5"
+   },
+   "solution": "ABASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put to shame",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after says that one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 14,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "Remains",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is what remains when something has been burnt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman has been disgraced, and what is left must follow.",
+     "walkthrough": "'Remains' looks like a verb meaning stays, but it is a noun: what a fire leaves.",
+     "definitionFit": "To make somebody feel embarrassed or disconcerted is to put them to shame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Remains"
+    }
    }
   },
   {
@@ -253,6 +814,36 @@
    "clue": {
     "text": "How to find out Stock Exchange secrets from hobgoblins?",
     "enumeration": "8"
+   },
+   "solution": "BUGBEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hobgoblins",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BUG BEARS",
+     "parts": [
+      {
+       "words": "How to find out Stock Exchange secrets",
+       "at": 0,
+       "note": "to plant hidden microphones on the pessimistic traders who sell shares expecting prices to fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mischievous sprites are asked for confidential financial tips.",
+     "walkthrough": "Stock market pessimists are named after an animal, and here somebody is listening in on them.",
+     "definitionFit": "Both words were used for imaginary goblins invoked to frighten children, and so for any object of dread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "secrets"
+    }
    }
   },
   {
@@ -266,6 +857,34 @@
    "clue": {
     "text": "Profitable partisanship",
     "enumeration": "8"
+   },
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profitable partisanship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Profitable partisanship",
+       "at": 0,
+       "note": "a person with a stake in a matter is not impartial, and money left in a bank earns a return that goes by the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking sides turns out to pay well.",
+     "walkthrough": "One word covers both a personal stake that makes someone biased and the return paid on savings.",
+     "definitionFit": "A stake in the outcome makes a person partisan, while the same word means the profit on money lent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Profitable"
+    }
    }
   },
   {
@@ -279,6 +898,57 @@
    "clue": {
     "text": "Girl does take the point but pretends not to see",
     "enumeration": "8"
+   },
+   "solution": "CONDONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretends not to see",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "CON",
+       "note": "Con is a short form of the name Constance"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "take",
+         "at": 10,
+         "note": "take means receive or accept, so one piece admits another within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "does",
+         "at": 5
+        },
+        {
+         "words": "the point",
+         "at": 15,
+         "gives": "N",
+         "note": "N is the abbreviation for north, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman understands perfectly well but acts as though she has noticed nothing.",
+     "walkthrough": "'Take the point' reads as understanding an argument, but the point is on a compass.",
+     "definitionFit": "To turn a blind eye to an offence is to overlook it and so tacitly allow it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -292,6 +962,35 @@
    "clue": {
     "text": "Work in the theatre?",
     "enumeration": "7"
+   },
+   "solution": "OPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work in the theatre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work in the theatre?",
+       "at": 0,
+       "note": "the question mark hints that this theatre is in a hospital, and the work is done by a surgeon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a job on the stage.",
+     "walkthrough": "In Britain the room where surgery is done is called a theatre.",
+     "definitionFit": "It is what surgeons do in the hospital room that the British call a theatre, and also simply means function."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
    }
   },
   {
@@ -305,6 +1004,41 @@
    "clue": {
     "text": "Make pleasing finish with organ",
     "enumeration": "6"
+   },
+   "solution": "ENDEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make pleasing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "finish",
+       "at": 14,
+       "gives": "END",
+       "note": "to end is to finish"
+      },
+      {
+       "words": "organ",
+       "at": 26,
+       "gives": "EAR",
+       "note": "the ear is an organ of the body, the one used for hearing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is told to close the recital beautifully on the pipes.",
+     "walkthrough": "'Organ' next to 'finish' suggests a church instrument, but it is a part of the body.",
+     "definitionFit": "To cause someone to be liked or loved is to make them pleasing to others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -324,6 +1058,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arbitrary arrogance",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "inebriated",
+       "at": 31,
+       "gives": "HIGH",
+       "note": "high is slang for intoxicated"
+      },
+      {
+       "words": "artisan",
+       "at": 42,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in a factory hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunken craftsman is behaving in an overbearing way.",
+     "definitionFit": "Acting in an overbearing manner, without consulting others, is described by this old phrase, better known now in its adjective ending in '-ed'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -337,6 +1104,12 @@
    "clue": {
     "text": "Passes easily along lids for example",
     "enumeration": "6"
+   },
+   "solution": "GLIDES",
+   "annotationWithheld": {
+    "why": "Passes easily along lids for example (6): GLIDES is LIDS plus EG (for example) rearranged, but 'Passes easily along' is the whole definition and no word is left to signal the anagram",
+    "clue": "Passes easily along lids for example",
+    "answer": "GLIDES"
    }
   },
   {
@@ -350,6 +1123,58 @@
    "clue": {
     "text": "Be back in time for the discussion",
     "enumeration": "6"
+   },
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the discussion",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 11,
+       "gives": "DATE",
+       "note": "a date is a particular point in time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 3,
+         "note": "back means in the opposite direction, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to return before the talks begin.",
+     "walkthrough": "'Be back in time' sounds like one instruction about punctuality; 'back' and 'in' are separate signals.",
+     "definitionFit": "A formal argument on a set question, as in parliament, is a type of discussion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -363,6 +1188,39 @@
    "clue": {
     "text": "Die great, like a bishop, perhaps",
     "enumeration": "8"
+   },
+   "solution": "GAITERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a bishop",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 26,
+       "note": "perhaps suggests other possibilities, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Die great",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to meet a noble end, as a churchman might.",
+     "walkthrough": "Bishops in the Church of England traditionally wore buttoned cloth or leather coverings on their lower legs.",
+     "definitionFit": "Anglican bishops' traditional dress included leg coverings buttoned from ankle to knee."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -376,6 +1234,30 @@
    "clue": {
     "text": "Happy little girl",
     "enumeration": "4"
+   },
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0,
+      "meaning": "cheerful or pleased"
+     },
+     {
+      "text": "little girl",
+      "at": 6,
+      "meaning": "a shortened form of the name Gladys, 'little' meaning cut down"
+     }
+    ],
+    "explanation": {
+     "surface": "A small child is in a cheerful mood.",
+     "walkthrough": "'Little' does not mean young: it says the girl's name, Gladys, has been shortened.",
+     "definitionFit": "One sense is pleased or cheerful, and the other is a pet form of the name Gladys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -389,6 +1271,56 @@
    "clue": {
     "text": "When rung does it cause awkward bend in hall?",
     "enumeration": "8"
+   },
+   "solution": "HANDBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When rung does it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hall",
+       "at": 40
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkward",
+         "at": 24,
+         "note": "awkward means clumsy or ungainly, so the letters are put out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bend",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders whether a ringing noise makes people stoop clumsily in the corridor.",
+     "walkthrough": "The definition is loose: it only asks about a thing that is rung, and 'cause' leads on to the wordplay.",
+     "definitionFit": "The 'it' that is rung is a small instrument swung by its grip to make it sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -402,6 +1334,58 @@
    "clue": {
     "text": "Make safe before fitful sun goes in",
     "enumeration": "6"
+   },
+   "solution": "ENSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make safe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes in",
+       "at": 28,
+       "note": "goes in means enters, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 10,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fitful",
+         "at": 17,
+         "note": "fitful means irregular and restless, so the letters do not keep their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sun",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You should secure everything while the intermittent sunshine lasts.",
+     "walkthrough": "The sun 'going in' means disappearing behind cloud on the surface, but here it is a literal entry.",
+     "definitionFit": "An older sense of the verb is to make secure, as in guarding someone against harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -415,6 +1399,40 @@
    "clue": {
     "text": "Set idea, but may provide special blessings",
     "enumeration": "10"
+   },
+   "solution": "BEATITUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "special blessings",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may provide",
+       "at": 14,
+       "note": "may provide says the letters are capable of supplying something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Set idea, but",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fixed notion might still bring unusual benefits.",
+     "walkthrough": "'But' looks like a joining word, yet its letters are needed too.",
+     "definitionFit": "They are the declarations in the Sermon on the Mount that begin 'Blessed are...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   }
  ]

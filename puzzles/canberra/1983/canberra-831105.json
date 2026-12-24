@@ -17,12 +17,32 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-10-09",
+  "date": "2026-12-24",
   "check": "28 entries, 54 crossings, 0 conflicts",
   "reopened": {
    "21-down": "ATTACK"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PASSROUNDTHEHAT",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ARTLESS",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "EVENS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +70,31 @@
      }
     ]
    },
-   "solution": "PASSROUNDTHEHAT"
+   "solution": "PASSROUNDTHEHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a collection",
+      "at": 0,
+      "meaning": "to gather money from the people present by sending a container among them"
+     },
+     {
+      "text": "give the bowler a miss",
+      "at": 22,
+      "meaning": "to steer past a piece of headgear, a bowler being a hard felt one"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gathers money from everyone except the cricketer who bowls.",
+     "walkthrough": "The bowler is no cricketer but a hard, round British hat, and to give it a miss is to walk past it on one side.",
+     "definitionFit": "Money is traditionally gathered by circulating headgear for contributions; avoiding a bowler means going past it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +108,51 @@
     "text": "Reveller in cab turning up with a song",
     "enumeration": "8"
    },
-   "solution": "BACCHANT"
+   "solution": "BACCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 16,
+         "note": "in a down answer, turning up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cab",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "a song",
+       "at": 32,
+       "gives": "CHANT",
+       "note": "a chant is a simple repetitive song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merrymaker arrives by taxi, singing.",
+     "walkthrough": "'Turning up' looks like arriving, but in a down clue it sends letters up the grid. The word comes from Bacchus, the Roman god of wine.",
+     "definitionFit": "Followers of the wine god Bacchus were known for drunken celebration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +166,44 @@
     "text": "23's odd appearance",
     "enumeration": "5"
    },
-   "solution": "SEVEN"
+   "solution": "SEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "23's odd appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd appearance",
+       "at": 5,
+       "note": "an odd appearance is a strange look, so the letters turn up in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "23's",
+       "at": 0,
+       "gives": "EVENS",
+       "note": "23 sends you to the answer at 23 down"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something about number 23 looks peculiar.",
+     "walkthrough": "The whole clue also describes the answer: it is an odd number that appears out of the word at 23 down.",
+     "definitionFit": "It is a number not divisible by two, so an odd thing to appear from that other answer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +217,47 @@
     "text": "Soldier goes to Yorkshire town to live there again",
     "enumeration": "8"
    },
-   "solution": "RESETTLE"
+   "solution": "RESETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to live there again",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 8,
+       "note": "one piece goes up to the next, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "Yorkshire town",
+       "at": 16,
+       "gives": "SETTLE",
+       "note": "Settle is a small market town in North Yorkshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man moves back to his old home in the north of England.",
+     "definitionFit": "Making a home in a place once more is going to live there again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soldier"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +271,45 @@
     "text": "Girl stopping short of the stars",
     "enumeration": "6"
    },
-   "solution": "STELLA"
+   "solution": "STELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "stopping short",
+       "at": 5,
+       "note": "stopping short means ending too soon, so the last letter is never reached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of the stars",
+       "at": 20,
+       "gives": "STELLAR",
+       "note": "stellar means relating to stars"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman fails to reach the heights of fame.",
+     "walkthrough": "'Of the stars' is a single adjective here, not the place where she stops.",
+     "definitionFit": "This is a female first name, from the Latin for star."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +323,41 @@
     "text": "I am to attempt a settlement at once",
     "enumeration": "9"
    },
-   "solution": "IMMEDIATE"
+   "solution": "IMMEDIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at once",
+      "at": 29,
+      "note": "the phrase is usually an adverb, but it can describe a thing that happens without delay"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "I am contracts to I'm"
+      },
+      {
+       "words": "attempt a settlement",
+       "at": 8,
+       "gives": "MEDIATE",
+       "note": "to mediate is to try to bring two sides to an agreement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that they must try to resolve a dispute straight away.",
+     "definitionFit": "Something that happens without any delay happens at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +371,51 @@
     "text": "Robin turns north — it's instinctive",
     "enumeration": "6"
    },
-   "solution": "INBORN"
+   "solution": "INBORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instinctive",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 6,
+         "note": "turns can mean changes about, so the letters take up new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Robin",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "north",
+       "at": 12,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a compass point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird heads for colder parts, driven by nature.",
+     "walkthrough": "'Turns north' reads as a change of direction, but 'turns' and 'north' do separate jobs.",
+     "definitionFit": "A natural quality present from birth is instinctive rather than learned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 8,
@@ -158,7 +439,56 @@
      }
     ]
    },
-   "solution": "PARTNERSINCRIME"
+   "solution": "PARTNERSINCRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bonnie and Clyde",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new edition of",
+       "at": 30,
+       "note": "a new edition is a revised version, so the letters are set again in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "bring out",
+         "at": 18,
+         "note": "to bring something out is to remove it from where it is"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American printers",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publishing house in the United States reissues the story of two famous outlaws.",
+     "walkthrough": "'Bring out a' looks like publishing; read it as taking away one letter. Bonnie Parker and Clyde Barrow were American bank robbers of the 1930s.",
+     "definitionFit": "The bank-robbing couple were accomplices, associates who broke the law together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "bring"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +502,58 @@
     "text": "Manet fails in getting across sordid humiliation",
     "enumeration": "9"
    },
-   "solution": "ABASEMENT"
+   "solution": "ABASEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "humiliation",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting across",
+       "at": 15,
+       "note": "getting across something means spanning it, so one piece lies on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fails",
+         "at": 6,
+         "note": "something that fails breaks down, so the letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Manet",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "sordid",
+       "at": 30,
+       "gives": "BASE",
+       "note": "base can mean morally low or sordid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French painter cannot convey a shabby disgrace on canvas.",
+     "walkthrough": "'Getting across' looks like communicating an idea; here it means stretching over something.",
+     "definitionFit": "To be brought low in rank or esteem is to suffer humiliation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +567,63 @@
     "text": "Return — the best end to Vietnam lunacy",
     "enumeration": "5"
    },
-   "solution": "MANIA"
+   "solution": "MANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lunacy",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the best",
+         "at": 9,
+         "gives": "AI",
+         "note": "A1, meaning first class, is written with I for the figure one"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end to",
+           "at": 18,
+           "note": "the end to a word is its closing stretch, here more than one letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Vietnam",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pulling the troops out would be the ideal finish to a mad war.",
+     "walkthrough": "'Return' acts on everything up to the definition. The end taken from 'Vietnam' is its last three letters, not just one.",
+     "definitionFit": "Both are words for madness or wild frenzy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 11,
@@ -200,7 +637,40 @@
     "text": "Stow away for the mysterious East",
     "enumeration": "7"
    },
-   "solution": "SECRETE"
+   "solution": "SECRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stow away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mysterious",
+       "at": 18,
+       "gives": "SECRET",
+       "note": "secret can describe something mysterious or kept from general knowledge"
+      },
+      {
+       "words": "East",
+       "at": 29,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller hides on a ship bound for the Orient.",
+     "walkthrough": "'Stow away' suggests someone hiding on a ship, but here it is something you do to an object.",
+     "definitionFit": "To hide something in a safe place is to stow it away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stow"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +684,41 @@
     "text": "General majority, extremely sheltered",
     "enumeration": "7"
    },
-   "solution": "LEEMOST"
+   "solution": "LEEMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extremely sheltered",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "General",
+       "at": 0,
+       "gives": "LEE",
+       "note": "Robert E. Lee was the Confederate general in the American Civil War"
+      },
+      {
+       "words": "majority",
+       "at": 8,
+       "gives": "MOST",
+       "note": "most means the greater part, or majority"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most people lead lives very well protected from danger.",
+     "walkthrough": "'General' looks like an adjective with 'majority', but it is a soldier's rank. The lee side is the one away from the wind.",
+     "definitionFit": "The lee side is out of the wind, so the furthest point that way is the most protected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "General"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +732,49 @@
     "text": "Testing ground for what may be hatched out by a newcomer to the game?",
     "enumeration": "4"
    },
-   "solution": "OVAL"
+   "solution": "OVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Testing ground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 43,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what may be hatched out",
+       "at": 19,
+       "gives": "OVA",
+       "note": "ova are eggs, from the Latin"
+      },
+      {
+       "words": "a newcomer to the game",
+       "at": 46,
+       "gives": "L",
+       "note": "L stands for learner, as on a British learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beginner's scheme is tried out in a trial area.",
+     "walkthrough": "'Testing' is about Test matches, internationals between cricketing nations; the ground is a famous one in London.",
+     "definitionFit": "This London cricket ground stages Test matches, so it is a ground for Testing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Testing"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +794,40 @@
      }
     ]
    },
-   "solution": "ATVARIANCE"
+   "solution": "ATVARIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not agreeing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to dematerialise",
+       "at": 13,
+       "note": "to dematerialise is to lose solid form, so the letters break up and take another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "via a trance",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to vanish by means of a hypnotic state.",
+     "definitionFit": "People in dispute or conflict over something are not agreeing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dematerialise"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +841,41 @@
     "text": "A lamp indeed — I'm so pleased!",
     "enumeration": "9"
    },
-   "solution": "DELIGHTED"
+   "solution": "DELIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm so pleased",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 7,
+       "gives": "DEED",
+       "note": "indeed is split in two, so it means placed in the word deed"
+      },
+      {
+       "words": "A lamp",
+       "at": 0,
+       "gives": "LIGHT",
+       "note": "a light is a lamp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrilled to be given a lamp.",
+     "walkthrough": "'Indeed' looks like mere emphasis; cut it into two words and it says where the lamp goes.",
+     "definitionFit": "As an exclamation, it is what a very happy person says of themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +895,46 @@
      }
     ]
    },
-   "solution": "NOTHERE"
+   "solution": "NOTHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what may be there",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean on either side of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "points",
+       "at": 6,
+       "gives": "NE",
+       "note": "N and E are north and east, points of the compass"
+      },
+      {
+       "words": "Other",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be further arguments to make about the contents of a place.",
+     "walkthrough": "'Points about' looks like remarks on a subject; they are compass points standing about a word.",
+     "definitionFit": "Something absent from this place may be in that other place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +948,30 @@
     "text": "Naive — or uncultured?",
     "enumeration": "7"
    },
-   "solution": "ARTLESS"
+   "solution": "ARTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naive",
+      "at": 0,
+      "meaning": "innocent, simple and without guile"
+     },
+     {
+      "text": "uncultured",
+      "at": 11,
+      "meaning": "having no paintings, music or other culture"
+     }
+    ],
+    "explanation": {
+     "surface": "Is this person merely innocent, or a philistine?",
+     "walkthrough": "The second sense takes the word literally: someone with no art in their life.",
+     "definitionFit": "A person without guile is naive; a person lacking painting and music is uncultured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +985,41 @@
     "text": "Rating wrong — not normal",
     "enumeration": "8"
    },
-   "solution": "ABERRANT"
+   "solution": "ABERRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not normal",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rating",
+       "at": 0,
+       "gives": "AB",
+       "note": "a rating is an ordinary sailor, and AB stands for able-bodied seaman"
+      },
+      {
+       "words": "wrong",
+       "at": 7,
+       "gives": "ERRANT",
+       "note": "errant means straying from the proper course, so wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An assessment is faulty and out of the ordinary.",
+     "walkthrough": "'Rating' looks like a score, but in the navy it is a sailor below officer rank.",
+     "definitionFit": "Behaviour that departs from the usual standard is not normal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rating"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +1033,70 @@
     "text": "Swallow drifts across the ruins of Crete and so on",
     "enumeration": "8"
    },
-   "solution": "ETCETERA"
+   "solution": "ETCETERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and so on",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "across",
+       "at": 15,
+       "note": "one piece lies across another, showing on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "drifts",
+         "at": 8,
+         "note": "to drift is to wander from a set place, so letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Swallow",
+         "at": 0,
+         "gives": "EAT",
+         "note": "to eat is to swallow food"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "the ruins of",
+         "at": 22,
+         "note": "ruins are what is left when something is broken up, so letters are in disarray"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crete",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird glides over ancient remains on a Greek island and continues its flight.",
+     "walkthrough": "'Swallow' is no bird but a verb, and it is a synonym of it that gets rearranged.",
+     "definitionFit": "The Latin phrase, meaning and the rest, ends a list that could continue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swallow"
+    }
+   }
   },
   {
    "number": 19,
@@ -338,7 +1110,71 @@
     "text": "Puts a stop to ermine, pointless and in bad taste",
     "enumeration": "10"
    },
-   "solution": "TERMINATES"
+   "solution": "TERMINATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts a stop to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 40,
+         "note": "bad can mean spoiled or gone wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "taste",
+         "at": 44
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "pointless",
+         "at": 23,
+         "note": "a point can be a compass direction, so pointless means losing one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ermine",
+         "at": 15
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bans the wearing of fur as futile and vulgar.",
+     "walkthrough": "'Pointless' looks like futile, but it means without a point of the compass, here east.",
+     "definitionFit": "To bring something to its close is to put a stop to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pointless"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1188,58 @@
     "text": "Dried fruit is going up in the fall",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dried fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fall",
+       "at": 27,
+       "gives": "RAIN",
+       "note": "rain is water that falls from the sky"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going up",
+         "at": 15,
+         "note": "in a down answer, going up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sultanas and the like will cost more this autumn.",
+     "walkthrough": "'The fall' looks like the American autumn, and 'going up' like a price rise; the fall is wet weather.",
+     "definitionFit": "This is a grape that has been dried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,6 +1252,52 @@
    "clue": {
     "text": "Black cat taking charge in retreat",
     "enumeration": "6"
+   },
+   "solution": "ATTACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charge",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 27,
+       "note": "to retreat is to go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 24,
+         "note": "in says that the letters lie inside the words it refers to"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Black cat taking",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dark feline takes command as an army pulls back.",
+     "walkthrough": "'Taking charge' looks like one phrase, but 'charge' stands alone as the definition. It sits in the middle of the clue, between the letters and their indicator.",
+     "definitionFit": "To charge is to rush at an enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -379,7 +1312,60 @@
     "text": "Observe — the flow of electricity is reversed between poles",
     "enumeration": "4"
    },
-   "solution": "SCAN"
+   "solution": "SCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 46,
+       "note": "between means with something on either side, so one piece separates two letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poles",
+       "at": 54,
+       "gives": "SN",
+       "note": "S and N are the south and north poles"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is reversed",
+         "at": 34,
+         "note": "something reversed is turned back to front, so its letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the flow of electricity",
+         "at": 10,
+         "gives": "AC",
+         "note": "AC stands for alternating current"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physics teacher points out a current changing direction between two terminals.",
+     "walkthrough": "The poles look like battery terminals, but they are the Earth's.",
+     "definitionFit": "To look carefully over something is to observe it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poles"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1379,34 @@
     "text": "Contradictory odds?",
     "enumeration": "5"
    },
-   "solution": "EVENS"
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contradictory odds?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Contradictory odds",
+       "at": 0,
+       "note": "odds are betting prices, and one price has a name that seems to say the opposite of odd"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At this price a winning bet returns a profit equal to the stake. Its name is the opposite of odd numbers, hence the contradiction.",
+     "definitionFit": "It is a betting price of one to one, so it is odds, yet its name means numbers that are not odd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odds"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1420,58 @@
     "text": "Prepare thee to accept mine description",
     "enumeration": "7"
    },
-   "solution": "EPITHET"
+   "solution": "EPITHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "description",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 13,
+       "note": "to accept something is to take it in, so one piece admits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Prepare",
+         "at": 0,
+         "note": "to prepare is to make ready, so the letters are worked into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thee",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "mine",
+       "at": 23,
+       "gives": "PIT",
+       "note": "a pit is a coal mine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaking in old-fashioned English asks another to trust their account.",
+     "walkthrough": "'Mine' looks like an old form of 'my' alongside 'thee', but it is a place to dig coal.",
+     "definitionFit": "It is an adjective or phrase that describes a person or thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1485,58 @@
     "text": "Clyde, for instance, absorbs extremely efficient shipyard worker",
     "enumeration": "7"
    },
-   "solution": "RIVETER"
+   "solution": "RIVETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shipyard worker",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbs",
+       "at": 21,
+       "note": "to absorb something is to take it in, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clyde, for instance",
+       "at": 0,
+       "gives": "RIVER",
+       "note": "the Clyde is a river in Scotland, running through Glasgow"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 29,
+         "note": "extremely points to the extremes of a word, its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "efficient",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glasgow's shipbuilding district takes on a very capable employee.",
+     "walkthrough": "The Clyde was famous for shipbuilding, so the wording is all of a piece, but it is only an example of a waterway.",
+     "definitionFit": "This tradesman fastened together the metal plates of a ship's hull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremely"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1550,46 @@
     "text": "Stand is in its plural form",
     "enumeration": "5"
    },
-   "solution": "ARISE"
+   "solution": "ARISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its plural form",
+       "at": 12,
+       "gives": "ARE",
+       "note": "are is the plural of the verb is"
+      },
+      {
+       "words": "is",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar note says the noun 'stand' appears in the plural.",
+     "walkthrough": "'Its' refers to the word 'is' itself: he is, they are.",
+     "definitionFit": "To get up on your feet is to stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1603,48 @@
     "text": "Mystery revealed in study — a French banger!",
     "enumeration": "9"
    },
-   "solution": "CONUNDRUM"
+   "solution": "CONUNDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mystery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 20,
+       "gives": "CON",
+       "note": "to con is an old word meaning to study or learn"
+      },
+      {
+       "words": "a French",
+       "at": 28,
+       "gives": "UN",
+       "note": "un is the French word for a"
+      },
+      {
+       "words": "banger",
+       "at": 37,
+       "gives": "DRUM",
+       "note": "a drum is something you bang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret comes out during research: a sausage from France!",
+     "walkthrough": "A banger in Britain is a sausage or an old car, but here it is a thing that is banged. 'A French' gives a word on its own.",
+     "definitionFit": "It is a puzzling problem or riddle, so a mystery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banger"
+    }
+   }
   }
  ]
 }
