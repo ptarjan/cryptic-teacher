@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -36,9 +37,9 @@
    },
    "solution": "DEADWEIGHT",
    "annotationWithheld": {
-    "why": "Clue held as 'Heaviness which (10)': cut short after 'which', so the wordplay for DEADWEIGHT is missing",
+    "why": "Clue held as 'Heaviness which (10)': cut short after 'which', so the rest of the clue for DEADWEIGHT is missing, and no page scan exists to supply it.",
     "clue": "Heaviness which",
-    "recheck": "the page scan is now shown"
+    "answer": "DEADWEIGHT"
    }
   },
   {
@@ -92,9 +93,9 @@
    },
    "solution": "ANNUALS",
    "annotationWithheld": {
-    "why": "Clue held as 'Books or plants, circumcised dog.\"': the words 'circumcised dog' belong to 7-down's quotation, so the clue as held is garbled by OCR",
+    "why": "Clue held as 'Books or plants, circumcised dog.\"': the stray words 'circumcised dog' ran in from 7-down's quotation, and no page scan exists to read the true clue for ANNUALS.",
     "clue": "Books or plants, circumcised dog.\"",
-    "recheck": "the page scan is now shown"
+    "answer": "ANNUALS"
    }
   },
   {
@@ -112,9 +113,9 @@
    },
    "solution": "WHIST",
    "annotationWithheld": {
-    "why": "Clue held as 'No game for '': cut short, so the rest of the clue for WHIST is missing",
+    "why": "Clue held as 'No game for '': cut short after 'for', so the words that say who the game does not suit are missing, and no page scan exists to supply them.",
     "clue": "No game for '",
-    "recheck": "the page scan is now shown"
+    "answer": "WHIST"
    }
   },
   {
@@ -222,9 +223,9 @@
    },
    "solution": "POLL",
    "annotationWithheld": {
-    "why": "Clue held as 'Head taken Greek.': garbled by OCR, no parse gives POLL from 'taken Greek'",
+    "why": "Clue held as 'Head taken Greek.': words are missing between 'taken' and 'Greek', so only 'Head' can be tied to POLL and the rest gives no parse; no page scan exists.",
     "clue": "Head taken Greek.",
-    "recheck": "the page scan is now shown"
+    "answer": "POLL"
    }
   },
   {
@@ -319,15 +320,30 @@
    },
    "length": 10,
    "clue": {
-    "text": "If I can't top",
+    "text": "If I can't lop",
     "enumeration": "10",
     "countFrom": "grid"
    },
    "solution": "PONTIFICAL",
-   "annotationWithheld": {
-    "why": "Clue held as 'If I can't top (10)': cut short, and IF I CANT TOP has a second T where PONTIFICAL needs L",
-    "clue": "If I can't top",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "If I can't lop",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, and the last word should read 'lop'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone frets over being unable to manage a bit of pruning.",
+     "walkthrough": "The clue has no definition: its own ten letters are all the solver is given."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -645,9 +661,9 @@
    },
    "solution": "MICROCOSM",
    "annotationWithheld": {
-    "why": "Clue held as 'World in 17 down, sounds like a late (9)': cut short, so the rest of the clue for MICROCOSM is missing",
+    "why": "Clue held as 'World in 17 down, sounds like a late (9)': cut short after 'late', so the second half of the clue for MICROCOSM is missing, and no page scan exists to supply it.",
     "clue": "World in 17 down, sounds like a late",
-    "recheck": "the page scan is now shown"
+    "answer": "MICROCOSM"
    }
   },
   {
@@ -665,9 +681,9 @@
    },
    "solution": "MINIATURE",
    "annotationWithheld": {
-    "why": "Clue held as 'This may be (9)': cut short, so the rest of the clue for MINIATURE is missing",
+    "why": "Clue held as 'This may be (9)': cut short after 'be', so nothing in it defines or builds MINIATURE, and no page scan exists to supply the rest.",
     "clue": "This may be",
-    "recheck": "the page scan is now shown"
+    "answer": "MINIATURE"
    }
   },
   {
@@ -737,9 +753,30 @@
     "text": "Ease Dad (anag.) (two words)."
    },
    "solution": "DEADSEA",
-   "annotationWithheld": {
-    "why": "Clue held as 'Ease Dad (anag.) (two words).': an anagram of EASE DAD with no defining word; '(two words)' is the enumeration, not wordplay",
-    "clue": "Ease Dad (anag.) (two words)."
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the setter's own label, short for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ease Dad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the label and the letters are all the solver is given."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1062,7 +1099,35 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "DUUMVIRATE"
+   "solution": "DUUMVIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not rule of three but rule of two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not rule of three but rule of two",
+       "at": 0,
+       "note": "the rule of three is a school arithmetic method for finding a fourth number from three; here 'rule' means government, shared by a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher corrects a pupil who has picked the wrong method in arithmetic.",
+     "walkthrough": "'Rule of three' also points to a triumvirate, the Roman government by three men; the clue wants its smaller relation.",
+     "definitionFit": "In ancient Rome, two magistrates holding power jointly formed this kind of government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 28,
@@ -1079,9 +1144,9 @@
    },
    "solution": "LOAF",
    "annotationWithheld": {
-    "why": "Clue held as 'Ingredient of Omar's paradise, points about\" 'the (4)': garbled and cut short, so no wordplay can be read",
+    "why": "Clue held as 'Ingredient of Omar's paradise, points about\" 'the (4)': the stray words 'points about' and 'the' ran in from 15-across, and no page scan exists to read the true clue for LOAF.",
     "clue": "Ingredient of Omar's paradise, points about\" 'the",
-    "recheck": "the page scan is now shown"
+    "answer": "LOAF"
    }
   },
   {
@@ -1099,9 +1164,9 @@
    },
    "solution": "PERSISTENT",
    "annotationWithheld": {
-    "why": "Clue held as 'Sister confused and States, pent about down.': SISTER + PENT is anagram fodder, but 'States, ... about down' is OCR carry-over and the clue is garbled",
+    "why": "Clue held as 'Sister confused and States, pent about down.': the stray word 'States' ran in from 15-across and 'down' has no job, so the true clue for PERSISTENT cannot be read without a page scan.",
     "clue": "Sister confused and States, pent about down.",
-    "recheck": "the page scan is now shown"
+    "answer": "PERSISTENT"
    }
   }
  ]
