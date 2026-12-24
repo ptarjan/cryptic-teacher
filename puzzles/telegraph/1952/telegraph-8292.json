@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,12 @@
     "text": "An American Jonah has something to hide his head in at first",
     "enumeration": "6"
    },
-   "solution": "HOODOO"
+   "solution": "HOODOO",
+   "annotationWithheld": {
+    "why": "An American Jonah has something to hide his head in at first: 'something to hide his head in' gives only HOOD, and no clue word accounts for the final OO",
+    "clue": "An American Jonah has something to hide his head in at first",
+    "answer": "HOODOO"
+   }
   },
   {
    "number": 2,
@@ -44,7 +52,31 @@
     "text": "Remuneration winged in part, it seems to fly anyway!",
     "enumeration": "6"
    },
-   "solution": "SALARY"
+   "solution": "SALARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remuneration",
+      "at": 0,
+      "meaning": "money paid for work done"
+     },
+     {
+      "text": "winged in part, it seems to fly anyway!",
+      "at": 13,
+      "meaning": "pay vanishes quickly, as if on wings; 'in part' adds that a stretch of the word, ALAR, means wing-like"
+     }
+    ],
+    "explanation": {
+     "surface": "A pay packet has sprouted half a pair of wings and is flapping away.",
+     "walkthrough": "'Alar' is a technical word for wing-like, and it sits inside the word wanted. That is an extra nudge and does not account for every letter.",
+     "definitionFit": "Regular pay from an employer is remuneration, and earnings famously disappear as soon as they arrive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +90,53 @@
     "text": "Do this servant as a rule",
     "enumeration": "6"
    },
-   "solution": "MINION"
+   "solution": "MINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "servant",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 3,
+       "note": "this stands for the word wanted, so the clue shows a longer word with that one inside it and the rest must come off"
+      },
+      {
+       "text": "as",
+       "at": 16,
+       "note": "as says what the pieces amount to when joined, so work back from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rule",
+       "at": 19,
+       "gives": "DOMINION",
+       "note": "dominion is rule or sovereignty"
+      },
+      {
+       "words": "Do",
+       "at": 0,
+       "gives": "DO",
+       "note": "these two letters are used just as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to cheat the household help as a regular habit.",
+     "walkthrough": "The clue runs backwards: put 'Do' in front of the word wanted and the result means 'rule'. 'As a rule' is not the phrase for 'usually' here.",
+     "definitionFit": "An underling who carries out a master's orders is a servant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +150,35 @@
     "text": "If you do not like their performance, reach for a six-shooter!",
     "enumeration": "6"
    },
-   "solution": "SEXTET"
+   "solution": "SEXTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you do not like their performance, reach for a six-shooter!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If you do not like their performance, reach for a six-shooter!",
+       "at": 0,
+       "note": "the gun holds one bullet for each performer, so count the players"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unhappy member of the audience goes for a revolver.",
+     "walkthrough": "The Wild West revolver matters only for its number: six chambers, one shot for every musician.",
+     "definitionFit": "A group of six musicians would need exactly the six bullets that a revolver holds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "six-shooter"
+    }
+   }
   },
   {
    "number": 5,
@@ -83,10 +189,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Spendor that would be ardent without the third letter",
+    "text": "Splendour that would be ardent without the third letter",
     "enumeration": "6"
    },
-   "solution": "FINERY"
+   "solution": "FINERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Splendour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that would be",
+       "at": 10,
+       "note": "would be says what the word wanted turns into, so the wordplay has to be worked back from that result"
+      },
+      {
+       "text": "without",
+       "at": 31,
+       "note": "without says the result lacks something, so to get back to the start the missing item must be put in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ardent",
+       "at": 24,
+       "gives": "FIERY",
+       "note": "fiery means ardent or passionate"
+      },
+      {
+       "words": "the third letter",
+       "at": 39,
+       "gives": "N",
+       "note": "N is what stands third in the word wanted, and is the letter that 'ardent' lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something magnificent would be passionate if only it lost a single letter.",
+     "walkthrough": "The clue runs backwards: it tells you what remains when the third letter of the word wanted is taken away.",
+     "definitionFit": "Showy, elegant clothes and decoration are splendour on display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +252,42 @@
     "text": "Thief's idea of the wrong thing to bow down to",
     "enumeration": "6"
    },
-   "solution": "FETISH"
+   "solution": "FETISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thing to bow down to",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "idea of the wrong",
+       "at": 8,
+       "note": "a wrong idea of something has it out of its true order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thief's",
+       "at": 0,
+       "gives": "THIEFS",
+       "note": "these letters are used as they stand, with the S and without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burglar has mistaken notions about what deserves worship.",
+     "walkthrough": "'Thief's idea of the wrong thing' reads as one phrase; cut it after 'wrong', because 'thing' starts the definition.",
+     "definitionFit": "An object believed to hold a spirit and revered for it is something its worshippers bow to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +302,68 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NURTURE"
+   "solution": "NURTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Training",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down entry, one piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 17,
+         "note": "this is a down entry, so up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "run",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "what is out",
+         "at": 23,
+         "note": "something that is out is not in its proper place, so these letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete's preparation is based on something untrue.",
+     "walkthrough": "'Training for run up' suggests athletics, but the training is the kind given to a growing child.",
+     "definitionFit": "Bringing up a child, with its care and education, is a form of training."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Training"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +377,35 @@
     "text": "They are torn down by motorists every day",
     "enumeration": "5"
    },
-   "solution": "ROADS"
+   "solution": "ROADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are torn down by motorists every day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are torn down by motorists every day",
+       "at": 0,
+       "note": "to tear down something can be to speed along it, not to demolish it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers wreck a set of structures daily.",
+     "walkthrough": "'Torn down' sounds like demolition, but drivers tear down these in the sense of racing along them.",
+     "definitionFit": "Motorists race along highways daily, so highways are what they tear down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,11 +416,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Coal es in such a way as to keep from spreading",
+    "text": "Coal lies in such a way as to keep from spreading",
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "LOCALISE"
+   "solution": "LOCALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to keep from spreading",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in such a way as",
+       "at": 10,
+       "note": "in such a way says the letters lie in some particular arrangement, not the one printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coal lies",
+       "at": 0,
+       "note": "these two words supply the letters exactly as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heap of fuel has been stacked so that it stays put.",
+     "definitionFit": "To confine something, such as a fire or an infection, to one area is to stop it spreading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lies"
+    }
+   }
   },
   {
    "number": 9,
@@ -155,10 +464,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Its co. ours are usually other than black and brown, though",
+    "text": "Its colours are usually other than black and brown, though",
     "enumeration": "6"
    },
-   "solution": "TARTAN"
+   "solution": "TARTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its colours are usually other than black and brown, though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 41,
+       "note": "and joins the two colours, one directly after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black",
+       "at": 35,
+       "gives": "TAR",
+       "note": "tar is a black substance, and stands here for the colour"
+      },
+      {
+       "words": "brown",
+       "at": 45,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some material normally comes in shades brighter than two dull ones.",
+     "walkthrough": "The whole clue describes the cloth, and its two colours also build the word. 'Though' admits the contradiction: the word is made of the very colours the cloth usually avoids.",
+     "definitionFit": "The checked cloth of Scottish clans is usually woven in reds, greens and blues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brown"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,7 +523,50 @@
     "text": "He may be practically useless, in spite of his catalogue of notions",
     "enumeration": "8"
    },
-   "solution": "IDEALIST"
+   "solution": "IDEALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be practically useless, in spite of his catalogue of notions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 40,
+       "note": "a catalogue of things can be named with the things first, as a price catalogue is, so that order is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notions",
+       "at": 60,
+       "gives": "IDEA",
+       "note": "a notion is an idea"
+      },
+      {
+       "words": "catalogue",
+       "at": 47,
+       "gives": "LIST",
+       "note": "a catalogue is a list"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man full of schemes turns out to be no help at all.",
+     "walkthrough": "The whole clue describes the person. 'Practically useless' means useless in practical matters, not 'almost useless'.",
+     "definitionFit": "Someone guided by high principles and visions may have plenty of plans but little practical sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "practically"
+    }
+   }
   },
   {
    "number": 11,
@@ -186,7 +580,33 @@
     "text": "The 9 across is worn here",
     "enumeration": "4"
    },
-   "solution": "UIST"
+   "solution": "UIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The 9 across is worn here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The 9 across is worn here",
+       "at": 0,
+       "note": "take the answer at 9 across as something to wear, and think of a Scottish island where it belongs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors are told where a certain garment is in fashion.",
+     "walkthrough": "The place is in the Outer Hebrides, off the west coast of Scotland, where there is a North and a South one.",
+     "definitionFit": "North and South Uist are Hebridean islands, where Highland dress is traditional."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +620,28 @@
     "text": "A river or a periodical",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A river",
+      "at": 0,
+      "meaning": "the name given to the Thames as it flows through Oxford"
+     },
+     {
+      "text": "a periodical",
+      "at": 11,
+      "meaning": "a magazine written by students at Oxford University"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both senses come from Oxford: the local name for the Thames there, and the university's student magazine.",
+     "definitionFit": "The Thames at Oxford bears this name, and so does a long-running student magazine."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +655,42 @@
     "text": "Change a stag to a Himalayan goat",
     "enumeration": "4"
    },
-   "solution": "TAHR"
+   "solution": "TAHR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Himalayan goat",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, so these letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stag",
+       "at": 7,
+       "gives": "HART",
+       "note": "a hart is a male deer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magician is asked to turn one horned animal into another.",
+     "walkthrough": "The word to be changed is not printed: first find another name for a stag, then rework it.",
+     "definitionFit": "This shaggy wild goat lives on the slopes of the Himalayas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +710,35 @@
      }
     ]
    },
-   "solution": "BODYSNATCHERS"
+   "solution": "BODYSNATCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their offences, though useful to science, were grave ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their offences, though useful to science, were grave ones",
+       "at": 0,
+       "note": "'grave' is a noun as well as an adjective, so think of crimes committed in a cemetery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some criminals did serious wrong, yet researchers benefited.",
+     "walkthrough": "'Grave' looks like 'serious', but it is the burial place. Such thieves dug up corpses and sold them to anatomy schools.",
+     "definitionFit": "People who stole corpses from graves supplied surgeons with subjects for dissection."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +752,35 @@
     "text": "All sorts of things crop up after he has been around",
     "enumeration": "5"
    },
-   "solution": "SOWER"
+   "solution": "SOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All sorts of things crop up after he has been around",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All sorts of things crop up after he has been around",
+       "at": 0,
+       "note": "'crop up' is to be taken literally, as what plants do in a field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble seems to follow one man wherever he goes.",
+     "walkthrough": "'Crop up' normally means to occur unexpectedly; here real crops come up in the field he has walked over.",
+     "definitionFit": "Someone who scatters seed is followed, in due season, by crops coming up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crop"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +794,35 @@
     "text": "It could easily be a life saver, if not broken",
     "enumeration": "5"
    },
-   "solution": "ALIBI"
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could easily be a life saver, if not broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could easily be a life saver, if not broken",
+       "at": 0,
+       "note": "think of a murder trial, and of a story that detectives try to break"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of rescue equipment works well as long as it is intact.",
+     "walkthrough": "It sounds like a lifebelt, but what may be broken is an accused person's story. When murder was a hanging offence, it could save a life.",
+     "definitionFit": "Proof of having been elsewhere could save an accused person from the gallows, unless it was disproved."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 17,
@@ -276,7 +836,42 @@
     "text": "Having attained it many pause to recover breath",
     "enumeration": "5"
    },
-   "solution": "CREST"
+   "solution": "CREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having attained it many pause to recover breath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 19,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100, used here for a large number"
+      },
+      {
+       "words": "pause",
+       "at": 24,
+       "gives": "REST",
+       "note": "a rest is a pause"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Climbers stop for air once they have reached the top.",
+     "walkthrough": "The whole clue describes the place, and its middle words 'many pause' also build it.",
+     "definitionFit": "The top of a hill is where climbers stop to get their wind back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 18,
@@ -287,11 +882,39 @@
    },
    "length": 5,
    "clue": {
-    "text": "What may this is a matter of con sequence",
+    "text": "What may this is a matter of consequence",
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ENSUE"
+   "solution": "ENSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What may this is a matter of consequence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What may this is a matter of consequence",
+       "at": 0,
+       "note": "'this' stands for the missing verb, and 'consequence' is to be read as a result that comes afterwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone solemnly declares that an issue is important.",
+     "walkthrough": "'A matter of consequence' normally means something important; here it is literally a matter of what comes after. Put the word wanted in place of 'this'.",
+     "definitionFit": "To follow as a result is to come as a consequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "consequence"
+    }
+   }
   },
   {
    "number": 19,
@@ -305,7 +928,35 @@
     "text": "A sound demonstration from the stalls",
     "enumeration": "5"
    },
-   "solution": "NEIGH"
+   "solution": "NEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sound demonstration from the stalls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sound demonstration from the stalls",
+       "at": 0,
+       "note": "'sound' is to be taken as a noise, and the stalls are in a stable, not a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatregoers in the good seats make a well-reasoned protest.",
+     "walkthrough": "In a British theatre the stalls are the ground-floor seats, but these stalls hold horses.",
+     "definitionFit": "A horse makes this noise from its stall in the stable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stalls"
+    }
+   }
   },
   {
    "number": 20,
@@ -319,7 +970,35 @@
     "text": "It may possibly goad one into climbing",
     "enumeration": "4"
    },
-   "solution": "SPUR"
+   "solution": "SPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may possibly goad one into climbing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may possibly goad one into climbing",
+       "at": 0,
+       "note": "one object fits both ideas: a rider's goad, and a ridge that juts out from a mountain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something provokes a person into going up a mountain.",
+     "walkthrough": "A rider uses one to goad a horse, and a climber may be tempted up another, a ridge running off a mountain.",
+     "definitionFit": "It is a rider's device for urging on a horse, and also a projecting mountain ridge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "goad"
+    }
+   }
   },
   {
    "number": 21,
@@ -333,7 +1012,35 @@
     "text": "The man who tells the workless that they do not exist is this sort of comforter",
     "enumeration": "4"
    },
-   "solution": "JOBS"
+   "solution": "JOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man who tells the workless that they do not exist is this sort of comforter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man who tells the workless that they do not exist is this sort of comforter",
+       "at": 0,
+       "note": "'they' are what the workless are looking for; add an apostrophe and a Biblical sufferer owns the comforter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel official informs the unemployed that they are not real.",
+     "walkthrough": "'They' seems to mean the workless, but it means the posts they seek. The Biblical comforter is one who makes misery worse while claiming to console.",
+     "definitionFit": "The unemployed want work, and a Job's comforter only adds to distress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "they"
+    }
+   }
   },
   {
    "number": 22,
@@ -347,7 +1054,35 @@
     "text": "They regard service as a matter of course",
     "enumeration": "7"
    },
-   "solution": "WAITERS"
+   "solution": "WAITERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They regard service as a matter of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They regard service as a matter of course",
+       "at": 0,
+       "note": "'course' is to be taken as part of a meal, and 'service' as what happens at table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people take being looked after for granted.",
+     "walkthrough": "'A matter of course' normally means something routine; here the courses are soup, fish and pudding.",
+     "definitionFit": "Restaurant staff serve a meal course by course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 23,
@@ -361,7 +1096,12 @@
     "text": "An inquiring point initially in favour",
     "enumeration": "5"
    },
-   "solution": "PROBE"
+   "solution": "PROBE",
+   "annotationWithheld": {
+    "why": "An inquiring point initially in favour: 'in favour' gives only PRO at the start, and no clue word accounts for the final BE",
+    "clue": "An inquiring point initially in favour",
+    "answer": "PROBE"
+   }
   },
   {
    "number": 24,
@@ -372,10 +1112,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "The bird that attacked another ons",
+    "text": "The bird that attacked another one",
     "enumeration": "7"
    },
-   "solution": "BITTERN"
+   "solution": "BITTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "attacked",
+       "at": 14,
+       "gives": "BIT",
+       "note": "bit is the past tense of bite, one way for an animal to attack"
+      },
+      {
+       "words": "another one",
+       "at": 23,
+       "gives": "TERN",
+       "note": "one refers back to the bird, so this is a second bird: a tern, a seabird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One feathered creature has set upon a second.",
+     "walkthrough": "'Another one' has to be read with the start of the clue: it is another bird.",
+     "definitionFit": "This wading bird of the heron family lives in reed beds and has a booming call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -403,7 +1177,42 @@
      }
     ]
    },
-   "solution": "BIRDINTHEHAND"
+   "solution": "BIRDINTHEHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of a proverb",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provides",
+       "at": 17,
+       "note": "provides says these words supply the material from which something else is to be made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red hind in bath",
+       "at": 0,
+       "note": "these four words supply every letter exactly as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female deer sitting in a tub has inspired an old saying.",
+     "walkthrough": "'Provides' is a gentle signal for an anagram; the thirteen letters before it are the giveaway. The proverb goes on to say what it is worth: two in the bush.",
+     "definitionFit": "The proverb says that this is worth two in the bush, so these words are only its opening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "provides"
+    }
+   }
   },
   {
    "number": 26,
@@ -417,7 +1226,33 @@
     "text": "A hardworked and downtrodden 3 down",
     "enumeration": "6"
    },
-   "solution": "DRUDGE"
+   "solution": "DRUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hardworked and downtrodden 3 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hardworked and downtrodden 3 down",
+       "at": 0,
+       "note": "take the answer at 3 down as the kind of person meant, then add endless toil and poor treatment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overworked underling is treated badly.",
+     "walkthrough": "Little is disguised here: it is a plain description that leans on the answer to 3 down.",
+     "definitionFit": "Someone made to do dull, menial toil is an overworked, ill-treated servant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -431,7 +1266,35 @@
     "text": "He has plenty of time yet, with experience, to form bad habits!",
     "enumeration": "6"
    },
-   "solution": "NOVICE"
+   "solution": "NOVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has plenty of time yet, with experience, to form bad habits!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has plenty of time yet, with experience, to form bad habits!",
+       "at": 0,
+       "note": "he is just starting out; the word for him, cut after its second letter, also claims he is free of any failing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man can look forward to years of going to the dogs.",
+     "walkthrough": "A beginner lacks experience. The bad habits are a second hint: split the word in two and it says he has none so far.",
+     "definitionFit": "A beginner has all his learning, and all his bad habits, still ahead of him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habits"
+    }
+   }
   },
   {
    "number": 28,
@@ -442,10 +1305,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Drive a hard bargain, and don't' hurry about it",
+    "text": "Drive a hard bargain, and don't hurry about it",
     "enumeration": "6"
    },
-   "solution": "HAGGLE"
+   "solution": "HAGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive a hard bargain, and don't hurry about it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drive a hard bargain, and don't hurry about it",
+       "at": 0,
+       "note": "think of a buyer and a seller in a market, taking their time over the price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrewd dealer is advised to take things slowly.",
+     "walkthrough": "Little is disguised here: it is a plain description of long arguing over a price.",
+     "definitionFit": "To dispute a price at length is to push for a good deal without haste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 29,
@@ -459,7 +1349,33 @@
     "text": "The seventh one is supposed to be the best",
     "enumeration": "6"
    },
-   "solution": "HEAVEN"
+   "solution": "HEAVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The seventh one is supposed to be the best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The seventh one is supposed to be the best",
+       "at": 0,
+       "note": "think of the phrase for perfect bliss, which has the word 'seventh' in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some series, number seven is reckoned the finest.",
+     "walkthrough": "In some old beliefs there were seven of these, one above another, with the highest the most blissful.",
+     "definitionFit": "To be in seventh heaven is to be supremely happy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -473,7 +1389,35 @@
     "text": "You will not find it in a theatre bar, not even for the gods",
     "enumeration": "6"
    },
-   "solution": "NECTAR"
+   "solution": "NECTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You will not find it in a theatre bar, not even for the gods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You will not find it in a theatre bar, not even for the gods",
+       "at": 0,
+       "note": "'the gods' are both the cheap top seats of a theatre and the deities of Greek myth, who had a drink of their own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playgoers in the cheapest seats cannot get the drink they want.",
+     "walkthrough": "In a British theatre 'the gods' is the highest gallery, but the drink belongs to the gods of Olympus.",
+     "definitionFit": "In Greek myth this was the drink of the gods, and no theatre bar stocks it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gods"
+    }
+   }
   },
   {
    "number": 31,
@@ -484,10 +1428,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "If this is sa sign of anything, it's of no use, of course",
+    "text": "If this is a sign of anything, it's of no use, of course",
     "enumeration": "4"
    },
-   "solution": "RUST"
+   "solution": "RUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this is a sign of anything, it's of no use, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this is a sign of anything, it's of no use, of course",
+       "at": 0,
+       "note": "'no use' is to be read as 'not being used', so think of what appears on neglected metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dismisses a supposed omen as worthless.",
+     "walkthrough": "'Of no use' looks like 'worthless', but it is what the sign shows: the metal has had no use.",
+     "definitionFit": "The reddish coating on iron shows that a tool has been left unused."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "use"
+    }
+   }
   },
   {
    "number": 32,
@@ -501,7 +1473,33 @@
     "text": "The House of this is an eerie tale",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The House of this is an eerie tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The House of this is an eerie tale",
+       "at": 0,
+       "note": "'this' stands for the family name in the title of a horror story by Edgar Allan Poe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spooky story is told about an old home.",
+     "walkthrough": "The tale is by Edgar Allan Poe, and its title tells of the fall of the house.",
+     "definitionFit": "Poe's story 'The Fall of the House of Usher' is a classic of Gothic horror."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -515,7 +1513,35 @@
     "text": "This involves tramp, tramp, tramp",
     "enumeration": "8"
    },
-   "solution": "VAGRANCY"
+   "solution": "VAGRANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This involves tramp, tramp, tramp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This involves tramp, tramp, tramp",
+       "at": 0,
+       "note": "a tramp is a homeless wanderer as well as a heavy step"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers march heavily along.",
+     "walkthrough": "The repeated word sounds like marching feet, but it is also the name for a person who wanders without a home.",
+     "definitionFit": "The state of wandering homeless is the life of a tramp, forever on foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tramp"
+    }
+   }
   },
   {
    "number": 34,
@@ -529,7 +1555,12 @@
     "text": "Perhaps the line of continuity in what we last part",
     "enumeration": "6"
    },
-   "solution": "THREAD"
+   "solution": "THREAD",
+   "annotationWithheld": {
+    "why": "Perhaps the line of continuity in what we last part: the end of the clue is garbled ('what we last part' makes no sense), and there is no scan or reprint to supply the printed words",
+    "clue": "Perhaps the line of continuity in what we last part",
+    "answer": "THREAD"
+   }
   },
   {
    "number": 35,
@@ -553,7 +1584,35 @@
      }
     ]
    },
-   "solution": "CULDESAC"
+   "solution": "CULDESAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The officer choosing this way is destined to become a returning officer!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The officer choosing this way is destined to become a returning officer!",
+       "at": 0,
+       "note": "'way' is a road, and 'returning' is to be taken literally as coming back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier's career choice leads to a job running elections.",
+     "walkthrough": "In Britain a returning officer is the official who runs an election; here he is simply an officer who has to turn back.",
+     "definitionFit": "Anyone who goes down a dead-end street has to come back the same way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 36,
@@ -567,7 +1626,35 @@
     "text": "Fawn evidently showing timidity",
     "enumeration": "6"
    },
-   "solution": "CRINGE"
+   "solution": "CRINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fawn evidently showing timidity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fawn evidently showing timidity",
+       "at": 0,
+       "note": "'fawn' is a verb here, meaning to behave in a servile way, and a shrinking movement shows the fear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young deer is plainly nervous.",
+     "walkthrough": "'Fawn' looks like a young deer, but it is the verb for grovelling.",
+     "definitionFit": "To shrink back in fear or to grovel before someone is to fawn timidly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fawn"
+    }
+   }
   }
  ]
 }
