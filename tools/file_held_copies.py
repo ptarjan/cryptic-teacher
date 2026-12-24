@@ -9,6 +9,7 @@ is not filed (right_edge). Nothing is read, asked or fetched. Only a puzzle no f
 so no filed copy is ever written over; a puzzle a gate would file only with a light blanked is not filed.
 
 List only unless --file: the writes are write_puzzle_file's dry run, which runs the same gates and writes nothing.
+Every run needs CT_DOWNLOADS=<the local copy of the scans> in its environment.
 
     python3 tools/file_held_copies.py --out held.jsonl --minutes 20      # list; run again to go on
     python3 tools/file_held_copies.py --out held.jsonl --file            # file what the list says is whole
@@ -380,7 +381,8 @@ def main(argv=None):
     ap.add_argument("--most-bad", type=int, default=4, help="skip a copy with more blank or suspect lights than this")
     ap.add_argument("--minutes", type=float, help="stop after this long (a chunk); run again to go on")
     args = ap.parse_args(argv)
-    os.environ.setdefault("CT_DOWNLOADS", "/data/home/media_local/cryptic-setter-data")  # this machine's copy
+    if not os.environ.get("CT_DOWNLOADS"):
+        ap.error("set CT_DOWNLOADS to this machine's copy of the scans: judging reads whole pages, too much for the share")
     import file_archive_org_puzzles as fa
     import edition_commit
     import scan_queue
