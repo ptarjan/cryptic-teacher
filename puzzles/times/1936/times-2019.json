@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -148,9 +149,9 @@
    },
    "solution": "ANTONIO",
    "annotationWithheld": {
-    "why": "Clue held as 'He nearly lost a two pound in weight words': stray 'two' and 'words' from OCR leave the cryptic definition of Antonio (Merchant of Venice) unrecoverable as printed.",
+    "why": "Clue held as 'He nearly lost a two pound in weight words': the stray words 'two' and 'words' have run in from a neighbouring clue, and no page image exists to read the clue off.",
     "clue": "He nearly lost a two pound in weight words",
-    "recheck": "the page scan is now shown"
+    "answer": "ANTONIO"
    }
   },
   {
@@ -167,9 +168,9 @@
    },
    "solution": "KNIGHTS",
    "annotationWithheld": {
-    "why": "Clue held as 'Men in orders, per': cut short after 'per', so the rest of the clue is missing.",
+    "why": "Clue held as 'Men in orders, per': cut short after 'per', so the rest of the clue is missing, and no page image exists to supply it.",
     "clue": "Men in orders, per",
-    "recheck": "the page scan is now shown"
+    "answer": "KNIGHTS"
    }
   },
   {
@@ -275,10 +276,50 @@
     "enumeration": "7"
    },
    "solution": "AERATES",
-   "annotationWithheld": {
-    "why": "Clue held as 'Speed in a rising sea': RATE inside reversed SEA gives the letters, but no word is left to define the answer, so the definition is missing.",
-    "clue": "Speed in a rising sea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 6,
+       "note": "in says that one piece sits within another, the article merely leading on to what surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 11,
+         "note": "rising means going up, so in a down clue the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Speed",
+       "at": 0,
+       "gives": "RATE",
+       "note": "a rate is a measure of how fast something goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship keeps up its pace while the waves get higher.",
+     "walkthrough": "Like some clues of its day, this one has no defining word: the wordplay is all there is, so the crossing letters help confirm it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -351,9 +392,9 @@
    },
    "solution": "STROLLER",
    "annotationWithheld": {
-    "why": "Clue held as 'A moving per': cut short after 'per', so the rest of the clue is missing.",
+    "why": "Clue held as 'A moving per': cut short after 'per' (person, perambulator and others all fit), so the rest of the clue is missing, and no page image exists to supply it.",
     "clue": "A moving per",
-    "recheck": "the page scan is now shown"
+    "answer": "STROLLER"
    }
   },
   {
@@ -418,9 +459,9 @@
    },
    "solution": "RATTING",
    "annotationWithheld": {
-    "why": "Clue held as 'A verminous pur': cut short after 'pur', so the rest of the clue is missing.",
+    "why": "Clue held as 'A verminous pur': cut short after 'pur', so the rest of the clue is missing, and no page image exists to supply it.",
     "clue": "A verminous pur",
-    "recheck": "the page scan is now shown"
+    "answer": "RATTING"
    }
   },
   {
@@ -521,9 +562,9 @@
    },
    "solution": "NETBALL",
    "annotationWithheld": {
-    "why": "Clue held as 'What every dis baller tries to do is inherited person child's play': the text of 25-across is spliced into it by OCR, so the clue as printed is lost.",
+    "why": "Clue held as 'What every dis baller tries to do is inherited person child's play': the stray words 'every dis', 'inherited person' from 25-across are run into it, and no page image exists to read the clue off.",
     "clue": "What every dis baller tries to do is inherited person child's play",
-    "recheck": "the page scan is now shown"
+    "answer": "NETBALL"
    }
   },
   {
@@ -631,7 +672,35 @@
      }
     ]
    },
-   "solution": "BREEDINGGROUND"
+   "solution": "BREEDINGGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place used for many generations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place used for many generations",
+       "at": 0,
+       "note": "generations suggests a long stretch of years, but it can also mean acts of generating, that is, of producing young"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like an old family home, handed down from parents to children over the centuries.",
+     "walkthrough": "'Many generations' looks like a measure of time; take 'generation' as the act of producing offspring, and the place is where animals go to do it.",
+     "definitionFit": "Animals return to such a site to mate and raise their young, so many acts of generation happen there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "generations"
+    }
+   }
   },
   {
    "number": 17,
@@ -646,10 +715,33 @@
     "enumeration": "7"
    },
    "solution": "ELAMITE",
-   "annotationWithheld": {
-    "why": "Clue held as 'Lime tea for a Biblical people': an anagram of LIME TEA gives the letters but no word signals the anagram, so the indicator is missing or garbled.",
-    "clue": "Lime tea for a Biblical people",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Biblical people",
+      "at": 13,
+      "note": "the clue names the nation, while the answer is one member of it or the adjective for it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lime tea",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A citrus-flavoured brew is served to a nation from scripture.",
+     "walkthrough": "The drink is only there for its letters. The nation lived in what is now south-west Iran, and is mentioned in Genesis and Ezra.",
+     "definitionFit": "Elam was an ancient kingdom east of Babylon that appears in the Old Testament, and this is the name for its inhabitants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lime"
+    }
    }
   },
   {
@@ -666,9 +758,9 @@
    },
    "solution": "DISEASE",
    "annotationWithheld": {
-    "why": "Clue held as 'Round the oceans former the die is cast': DIE round SEAS gives the letters, but 'former the die is cast' is garbled, so no definition can be found.",
+    "why": "Clue held as 'Round the oceans former the die is cast': the stray word 'former' has run into the middle of it from elsewhere on the page and has no job in the wordplay (DIE round SEAS); no page image exists to read the clue off.",
     "clue": "Round the oceans former the die is cast",
-    "recheck": "the page scan is now shown"
+    "answer": "DISEASE"
    }
   },
   {
@@ -691,9 +783,9 @@
    },
    "solution": "OLDBLUE",
    "annotationWithheld": {
-    "why": "Clue held as 'Woad, perhaps, an athlete (two apparently two words)': stray words from OCR inside the enumeration leave the clue garbled.",
+    "why": "Clue held as 'Woad, perhaps, an athlete (two apparently two words)': the stray words 'two apparently' from 9-down are run into it, and no page image exists to read the clue off.",
     "clue": "Woad, perhaps, an athlete (two apparently two words)",
-    "recheck": "the page scan is now shown"
+    "answer": "OLDBLUE"
    }
   },
   {
@@ -756,9 +848,9 @@
    },
    "solution": "ANGLES",
    "annotationWithheld": {
-    "why": "Clue held as 'Fishes, but one must have two Biblical people': the words 'Biblical people' from 17-down are spliced in by OCR, so the clue as printed is lost.",
+    "why": "Clue held as 'Fishes, but one must have two Biblical people': the stray words 'Biblical people' from 17-down are run into it, and no page image exists to read the clue off.",
     "clue": "Fishes, but one must have two Biblical people",
-    "recheck": "the page scan is now shown"
+    "answer": "ANGLES"
    }
   },
   {
@@ -775,9 +867,9 @@
    },
    "solution": "TRANSIT",
    "annotationWithheld": {
-    "why": "Clue held as 'Made by Venus known to youth every now and then': 'known to youth' from 5-across is spliced in by OCR, so the clue as printed is lost.",
+    "why": "Clue held as 'Made by Venus known to youth every now and then': the stray words 'known to youth' from 5-across are run into it, and no page image exists to read the clue off.",
     "clue": "Made by Venus known to youth every now and then",
-    "recheck": "the page scan is now shown"
+    "answer": "TRANSIT"
    }
   },
   {
@@ -931,9 +1023,9 @@
    },
    "solution": "EYELET",
    "annotationWithheld": {
-    "why": "Clue held as 'Look at 15 in a worker's com small opening': 'in a worker's com' from 14-across is spliced in by OCR, so the clue as printed is lost.",
+    "why": "Clue held as 'Look at 15 in a worker's com small opening': the stray words 'in a worker's com' from 14-across are run into it, and no page image exists to read the clue off.",
     "clue": "Look at 15 in a worker's com small opening",
-    "recheck": "the page scan is now shown"
+    "answer": "EYELET"
    }
   },
   {
