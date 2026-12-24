@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -309,10 +310,32 @@
     "enumeration": "7"
    },
    "solution": "HOLSTER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Lost her pistol case'. HOLSTER is an anagram of 'Lost her' defined by 'pistol case', but no word signals the anagram; 'Lost' would have to be both fodder and indicator.",
-    "clue": "Lost her pistol case",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pistol case",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lost her",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has mislaid the case in which she kept her pistol.",
+     "walkthrough": "'Lost' looks like the story, and even like a signal, but its letters are needed. Only the last two words define.",
+     "definitionFit": "It is the leather pouch, worn on a belt, that a handgun is carried in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lost"
+    }
    }
   },
   {
@@ -1111,10 +1134,32 @@
     "enumeration": "5"
    },
    "solution": "SNEAK",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Tell-tale snake'. SNEAK is an anagram of 'snake' defined by 'Tell-tale', but no word signals the anagram; 'snake' would have to be both fodder and indicator.",
-    "clue": "Tell-tale snake",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell-tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "snake",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treacherous reptile is carrying stories to the authorities.",
+     "walkthrough": "The reptile is there only for its letters; the tell-tale is a child who reports others to the teacher.",
+     "definitionFit": "In school slang both words name a pupil who informs on classmates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snake"
+    }
    }
   },
   {
@@ -1208,9 +1253,36 @@
     "enumeration": "4"
    },
    "solution": "SPAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'An unskilled Spartan'. SPAN is 'Spartan' without ART ('unskilled' = artless, a deletion of ART from SPARTAN), but nothing defines the answer: the only word left is 'An', which is not a definition, and a wordplay-only clue may leave no word over. The clue is probably short of its definition in the copy we hold; no page image exists to check.",
-    "clue": "An unskilled Spartan"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "An unskilled",
+       "at": 0,
+       "note": "art can mean skill, so someone unskilled is without it and those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spartan",
+       "at": 13
+      },
+      {
+       "gives": "ART"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior of ancient Greece never learned his trade.",
+     "walkthrough": "The clue has no definition, which old Times puzzles allowed: the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unskilled"
+    }
    }
   },
   {

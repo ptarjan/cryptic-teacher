@@ -70,7 +70,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -249,11 +250,34 @@
     "enumeration": "6"
    },
    "solution": "OUTBID",
-   "annotationWithheld": {
-    "why": "The scan prints 'Superior call I doubt' (6), the same words as held. 'Superior call' defines the answer and 'I doubt' is an exact anagram of it, but no word signals the anagram: 'doubt' would have to be both indicator and fodder.",
-    "clue": "Superior call. I doubt",
-    "answer": "OUTBID",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior call",
+      "at": 0,
+      "note": "a call here is an offer in an auction or at cards, and superior means higher; the answer is the verb for making one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I doubt",
+       "at": 15,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is unsure about a summons from their boss.",
+     "walkthrough": "'Superior' suggests the boss, and 'call' a summons; think instead of the card table, where a call can be beaten by a higher one.",
+     "definitionFit": "In bridge or at an auction, it is to beat a rival by making a higher offer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
    }
   },
   {
