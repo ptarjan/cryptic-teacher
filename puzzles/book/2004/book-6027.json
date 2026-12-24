@@ -26,8 +26,93 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "40 entries, 64 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "1-across": {
+    "answer": "BREACH",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "REGATTA",
+    "sure": 99,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "FIANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "ADVENT",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ORDERED",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "FINE",
+    "sure": 87,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "IDEAS",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "NEGLECT",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "CLEARED",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CROSSES",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "REVOLVE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "DIRECT",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "LEGS",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "OVER",
+    "sure": 97,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "FACE",
+    "sure": 94,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "STRESS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +126,30 @@
     "text": "Opening quarrel?",
     "enumeration": "6"
    },
-   "solution": "BREACH"
+   "solution": "BREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0,
+      "meaning": "a gap broken through a wall or a line of defence"
+     },
+     {
+      "text": "quarrel",
+      "at": 8,
+      "meaning": "a falling-out that ends friendly relations"
+     }
+    ],
+    "explanation": {
+     "surface": "An argument is just getting under way, the first of several.",
+     "walkthrough": "'Opening' looks like an adjective describing the row; it is a noun, the hole a besieging army makes.",
+     "definitionFit": "A gap made in a wall, and a rift between friends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Opening"
+    }
+   }
   },
   {
    "number": 2,
@@ -52,10 +160,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Accrafty contest",
+    "text": "A crafty contest",
     "enumeration": "7"
    },
-   "solution": "REGATTA"
+   "solution": "REGATTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A crafty contest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A crafty contest",
+       "at": 0,
+       "note": "crafty is read as 'to do with craft', meaning boats, so this is a competition on the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sly rivals are trying to outwit each other in a competition.",
+     "walkthrough": "'Crafty' normally means cunning; here it is a made-up adjective from 'craft' in the sense of vessels.",
+     "definitionFit": "It is a meeting for boat races, so the event is full of craft."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crafty"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +205,41 @@
     "text": "It's a wine coming up",
     "enumeration": "4"
    },
-   "solution": "ASTI"
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a wine coming up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 12,
+       "note": "in a down answer, coming up means the letters climb the column, so they are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A waiter announces that a glass is on its way.",
+     "walkthrough": "The whole clue does both jobs: every word is used in the wordplay, and together they describe a drink from Piedmont in Italy.",
+     "definitionFit": "The Italian town gives its name to a sparkling white, whose bubbles rise in the glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +253,41 @@
     "text": "Sharpen a pen and show candour",
     "enumeration": "7"
    },
-   "solution": "HONESTY"
+   "solution": "HONESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "candour",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sharpen",
+       "at": 0,
+       "gives": "HONE",
+       "note": "to hone a blade is to put a keen edge on it"
+      },
+      {
+       "words": "a pen",
+       "at": 8,
+       "gives": "STY",
+       "note": "a sty is an enclosure for pigs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone readies a quill to write down frank opinions.",
+     "walkthrough": "'Sharpen' makes the pen look like a writing tool; it is the farmyard kind.",
+     "definitionFit": "Both words name the quality of being truthful and frank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +301,36 @@
     "text": "He's been promised a hand",
     "enumeration": "6"
    },
-   "solution": "FIANCE"
+   "solution": "FIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's been promised a hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's been promised a hand",
+       "at": 0,
+       "note": "a hand can be help with a job, but a lady's hand is what a suitor asks for"
+      }
+     ]
+    },
+    "spelling": "FIANCÉ",
+    "explanation": {
+     "surface": "Someone has offered to help a man with his work.",
+     "walkthrough": "The hand is not assistance: to ask for a woman's hand is to propose to her.",
+     "definitionFit": "He is engaged, so his future wife has pledged him her hand in marriage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +344,41 @@
     "text": "Note recorded as beaten",
     "enumeration": "7"
    },
-   "solution": "FLOGGED"
+   "solution": "FLOGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beaten",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "F",
+       "note": "F is one of the notes of the musical scale"
+      },
+      {
+       "words": "recorded",
+       "at": 5,
+       "gives": "LOGGED",
+       "note": "logged means entered in an official record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A memo has been filed under the list of defeats.",
+     "walkthrough": "'Note' looks like a written message, but it is a musical one; 'beaten' is physical punishment, not defeat in a match.",
+     "definitionFit": "Both describe someone who has been whipped as a punishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +392,41 @@
     "text": "Assistant gives help to point",
     "enumeration": "4"
    },
-   "solution": "AIDE"
+   "solution": "AIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "help",
+       "at": 16,
+       "gives": "AID",
+       "note": "aid is another word for help"
+      },
+      {
+       "words": "point",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helper assists someone in making an argument.",
+     "walkthrough": "The 'point' is one on the compass, not one in an argument.",
+     "definitionFit": "Each is a person who helps someone more senior, such as a general or a minister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +440,47 @@
     "text": "Cereal on ice? No — it's in the frieze!",
     "enumeration": "7"
    },
-   "solution": "CORNICE"
+   "solution": "CORNICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No — it's in the frieze!",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "this is a down answer, so one piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cereal",
+       "at": 0,
+       "gives": "CORN",
+       "note": "corn is a cereal crop"
+      },
+      {
+       "words": "ice",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's breakfast has been put in the wrong cold place.",
+     "walkthrough": "'Frieze' sounds like 'freeze', which keeps the breakfast joke going, but it is the decorated band round the top of a wall.",
+     "definitionFit": "It is the ornamental moulding along the top of a wall, found with the frieze in classical architecture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "frieze"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +494,43 @@
     "text": "Bids from heartless offenders",
     "enumeration": "6"
    },
-   "solution": "OFFERS"
+   "solution": "OFFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 10,
+       "note": "to be heartless is to lack a heart, so the central letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "offenders",
+       "at": 20
+      },
+      {
+       "gives": "END"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cruel criminals are putting in prices at an auction.",
+     "walkthrough": "'Heartless' reads as cruel, but it is an instruction about the middle of a word. Here three letters go, not one.",
+     "definitionFit": "Each is a price put forward by someone hoping to buy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +544,40 @@
     "text": "An unusually low hooter",
     "enumeration": "3"
    },
-   "solution": "OWL"
+   "solution": "OWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hooter",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 3,
+       "note": "unusually means not in the normal way, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "low",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car horn or siren has a surprisingly deep note.",
+     "walkthrough": "'Hooter' suggests a horn or siren; it is the bird that hoots at night.",
+     "definitionFit": "This night bird is known for its hooting call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hooter"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +591,30 @@
     "text": "Coming for a time before Christmas",
     "enumeration": "6"
    },
-   "solution": "ADVENT"
+   "solution": "ADVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming",
+      "at": 0,
+      "meaning": "an arrival, especially of something important"
+     },
+     {
+      "text": "a time before Christmas",
+      "at": 11,
+      "meaning": "the church season that covers the four Sundays leading up to 25 December"
+     }
+    ],
+    "explanation": {
+     "surface": "A visitor will be staying for a while in December.",
+     "walkthrough": "'Coming' looks like a verb with a visitor as its subject; it is a noun meaning arrival, the original sense of the season's name.",
+     "definitionFit": "An arrival, and the season of the church year that leads up to 25 December."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coming"
+    }
+   }
   },
   {
    "number": 11,
@@ -201,7 +634,40 @@
      }
     ]
    },
-   "solution": "FIGHTON"
+   "solution": "FIGHTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue the battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 29,
+       "note": "perhaps suggests one possibility among several, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of night",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers may have to keep going in a struggle after dark.",
+     "walkthrough": "'The battle of night' tempts you to read one phrase; the definition stops at 'battle'.",
+     "definitionFit": "Each tells troops to keep struggling and not surrender."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 12,
@@ -215,7 +681,29 @@
     "text": "Arranged, but not voluntarily",
     "enumeration": "7"
    },
-   "solution": "ORDERED"
+   "solution": "ORDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arranged",
+      "at": 0,
+      "meaning": "put into a neat or logical sequence"
+     },
+     {
+      "text": "not voluntarily",
+      "at": 14,
+      "meaning": "done because someone in authority commanded it"
+     }
+    ],
+    "explanation": {
+     "surface": "A meeting was set up by people who had no choice.",
+     "definitionFit": "Things put in sequence are arranged; someone commanded to act does not do it by choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arranged"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,7 +717,40 @@
     "text": "Puts away in great style",
     "enumeration": "4"
    },
-   "solution": "EATS"
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you to look inside the words that come next, where the letters run in sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "great style",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tidies up, or locks up villains, with real flair.",
+     "walkthrough": "'Puts away' is the informal sense, to finish off food.",
+     "definitionFit": "To put away a meal is an informal way of saying to consume it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Puts"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +764,38 @@
     "text": "A custom makes us grow old",
     "enumeration": "5"
    },
-   "solution": "USAGE"
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A custom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "us",
+       "at": 15
+      },
+      {
+       "words": "grow old",
+       "at": 18,
+       "gives": "AGE",
+       "note": "to age is to grow old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tradition is wearing us out before our time.",
+     "definitionFit": "Both mean an established practice, the way something is habitually done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,7 +809,35 @@
     "text": "Yet a first offender may think it a bit thick!",
     "enumeration": "4"
    },
-   "solution": "FINE"
+   "solution": "FINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet a first offender may think it a bit thick!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet a first offender may think it a bit thick!",
+       "at": 0,
+       "note": "'a bit thick' is British slang for unfair, and thick is also the opposite of thin; a court's money penalty is described by a word that means thin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in trouble for the first time grumbles about being treated unfairly.",
+     "walkthrough": "'A bit thick' is a British complaint that something is unfair. 'Yet' marks the paradox: the penalty's name also means the opposite of thick.",
+     "definitionFit": "A court makes an offender pay this sum, and someone with a clean record may find it harsh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thick"
+    }
+   }
   },
   {
    "number": 16,
@@ -271,7 +851,35 @@
     "text": "One can't imagine being without them",
     "enumeration": "5"
    },
-   "solution": "IDEAS"
+   "solution": "IDEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't imagine being without them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't imagine being without them",
+       "at": 0,
+       "note": "it sounds like fondness, but take it literally: without these, the act of imagining cannot happen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is devoted to dear companions and dreads losing them.",
+     "walkthrough": "The phrase is what people say of loved ones; read literally, it is about what the mind needs to imagine anything at all.",
+     "definitionFit": "They are thoughts, the raw material of imagination."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imagine"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +893,39 @@
     "text": "Grey as a layer",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 5
+      },
+      {
+       "words": "a layer",
+       "at": 8,
+       "gives": "HEN",
+       "note": "a hen lays eggs, so it is a layer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has the dull colour of a coat of dust.",
+     "walkthrough": "The 'layer' is a bird that lays, not a coating.",
+     "definitionFit": "Both describe a pale colour, like the remains of a fire or a shocked face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "layer"
+    }
+   }
   },
   {
    "number": 18,
@@ -305,7 +945,41 @@
      }
     ]
    },
-   "solution": "STANDBY"
+   "solution": "STANDBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be ready",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Don't sit",
+       "at": 0,
+       "gives": "STAND",
+       "note": "if you are told not to sit, you stay on your feet"
+      },
+      {
+       "words": "near",
+       "at": 10,
+       "gives": "BY",
+       "note": "by can mean near, as in a house by the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep their distance while staying prepared.",
+     "walkthrough": "'Don't sit near' reads as one order; split it after 'sit'.",
+     "definitionFit": "Both tell someone to wait, prepared to act when called."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near"
+    }
+   }
   },
   {
    "number": 19,
@@ -319,7 +993,39 @@
     "text": "Also comes to nothing",
     "enumeration": "3"
    },
-   "solution": "TOO"
+   "solution": "TOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Also",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 11
+      },
+      {
+       "words": "nothing",
+       "at": 14,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another plan ends in failure as well.",
+     "walkthrough": "'Comes to nothing' reads as one phrase meaning fails, but 'to' and 'nothing' are separate pieces.",
+     "definitionFit": "Both mean in addition, or as well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 20,
@@ -333,7 +1039,43 @@
     "text": "Returned locked as a final course",
     "enumeration": "7"
    },
-   "solution": "DESSERT"
+   "solution": "DESSERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a final course",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Returned",
+       "at": 0,
+       "note": "returned means gone back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "locked",
+       "at": 9,
+       "gives": "TRESSED",
+       "note": "locks are tresses of hair, so someone with locks is tressed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student comes back to find the last class shut.",
+     "walkthrough": "'Locked' has nothing to do with keys: it is read as 'having locks', the hair kind.",
+     "definitionFit": "It is the sweet dish served at the end of a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "locked"
+    }
+   }
   },
   {
    "number": 21,
@@ -347,7 +1089,39 @@
     "text": "Be sorry for piece of cruelty",
     "enumeration": "3"
    },
-   "solution": "RUE"
+   "solution": "RUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be sorry for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "piece of",
+       "at": 13,
+       "note": "a piece of something is only part of it, so a run of letters is cut from inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cruelty",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should apologise for an unkind act.",
+     "definitionFit": "Both mean to regret something one has done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,7 +1135,41 @@
     "text": "Get in touch to study diplomacy",
     "enumeration": "7"
    },
-   "solution": "CONTACT"
+   "solution": "CONTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get in touch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 16,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "diplomacy",
+       "at": 22,
+       "gives": "TACT",
+       "note": "tact is skill in dealing with people without giving offence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes off for a course on becoming an ambassador.",
+     "walkthrough": "'Con' for 'study' is rare outside crosswords, but it is a stock crossword usage.",
+     "definitionFit": "To write to or telephone someone is to get in touch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 22,
@@ -375,7 +1183,48 @@
     "text": "Inexperienced animal swallows everything",
     "enumeration": "6"
    },
-   "solution": "CALLOW"
+   "solution": "CALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexperienced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 21,
+       "note": "to swallow is to take something inside, so one piece holds the other within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 14,
+       "gives": "COW",
+       "note": "a cow is a farm animal"
+      },
+      {
+       "words": "everything",
+       "at": 30,
+       "gives": "ALL",
+       "note": "all means everything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young beast has not yet learned what is good to eat.",
+     "walkthrough": "'Inexperienced' seems to describe the animal, but it stands alone as the definition.",
+     "definitionFit": "Both describe someone young and immature, such as a youth new to the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inexperienced"
+    }
+   }
   },
   {
    "number": 23,
@@ -389,7 +1238,30 @@
     "text": "Slight oversight",
     "enumeration": "7"
    },
-   "solution": "NEGLECT"
+   "solution": "NEGLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slight",
+      "at": 0,
+      "meaning": "as a verb, to treat someone as not worth attention"
+     },
+     {
+      "text": "oversight",
+      "at": 7,
+      "meaning": "a failure to attend to something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has made a small mistake.",
+     "walkthrough": "'Slight' looks like an adjective meaning small; it is a verb, to ignore or disregard.",
+     "definitionFit": "To slight people is to disregard them, and an oversight is a failure to take care of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slight"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,10 +1272,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Anumber sure about holdings",
+    "text": "A number sure about holdings",
     "enumeration": "7"
    },
-   "solution": "TENURES"
+   "solution": "TENURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holdings",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "TEN",
+       "note": "ten is a number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sure",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several investors are confident of the shares they own.",
+     "walkthrough": "'A number' suggests several people; it is one particular number.",
+     "definitionFit": "Both refer to the possession of land or of a post."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1333,30 @@
     "text": "Brightened up when found not guilty",
     "enumeration": "7"
    },
-   "solution": "CLEARED"
+   "solution": "CLEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brightened up",
+      "at": 0,
+      "meaning": "said of the sky when the clouds have gone"
+     },
+     {
+      "text": "found not guilty",
+      "at": 19,
+      "meaning": "acquitted by a court"
+     }
+    ],
+    "explanation": {
+     "surface": "A defendant smiles with relief at the verdict.",
+     "walkthrough": "'Brightened up' looks like the defendant's mood; it is about the weather.",
+     "definitionFit": "The sky does this when clouds go, and a court does it to an acquitted defendant's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brightened"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1370,30 @@
     "text": "Gets over life's burdens",
     "enumeration": "7"
    },
-   "solution": "CROSSES"
+   "solution": "CROSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets over",
+      "at": 0,
+      "meaning": "goes from one side to the other, as with a road or river"
+     },
+     {
+      "text": "life's burdens",
+      "at": 10,
+      "meaning": "troubles people have to bear, from the one carried to Calvary"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone recovers from the troubles they have been through.",
+     "walkthrough": "'Gets over' suggests recovering; here it is plain movement to the other side.",
+     "definitionFit": "To get over a road is to go to its far side, and people have these troubles to bear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gets"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,7 +1407,35 @@
     "text": "Move in a roundabout way",
     "enumeration": "7"
    },
-   "solution": "REVOLVE"
+   "solution": "REVOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move in a roundabout way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Move in a roundabout way",
+       "at": 0,
+       "note": "roundabout usually means indirect, but take it literally: round about, in circles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller avoids the direct route and goes by winding lanes.",
+     "walkthrough": "'Roundabout' normally means indirect; here it is literal, going round like the fairground ride or the British traffic circle.",
+     "definitionFit": "It means to turn in a circle, as a wheel does about its axle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 27,
@@ -459,7 +1449,30 @@
     "text": "Guide in simple fashion",
     "enumeration": "6"
    },
-   "solution": "DIRECT"
+   "solution": "DIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0,
+      "meaning": "to show someone the way or tell them what to do"
+     },
+     {
+      "text": "in simple fashion",
+      "at": 6,
+      "meaning": "in a straightforward way, without detours"
+     }
+    ],
+    "explanation": {
+     "surface": "A handbook has been written in easy language.",
+     "walkthrough": "'Guide' looks like a noun, a book or a person; it is a verb.",
+     "definitionFit": "One sense is to show the way; the other is an adverb meaning straight, with no complication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guide"
+    }
+   }
   },
   {
    "number": 28,
@@ -473,7 +1486,34 @@
     "text": "Supporting members",
     "enumeration": "4"
    },
-   "solution": "LEGS"
+   "solution": "LEGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporting members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supporting members",
+       "at": 0,
+       "note": "a member can be a limb as well as someone who belongs to a club, and these ones hold up the body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like loyal people in a club or party; 'member' is an old word for a limb.",
+     "definitionFit": "They are the limbs that hold the body up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
+   }
   },
   {
    "number": 29,
@@ -487,7 +1527,46 @@
     "text": "A negative in any trouble",
     "enumeration": "5"
    },
-   "solution": "ANNOY"
+   "solution": "ANNOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trouble",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 14
+      },
+      {
+       "words": "A negative",
+       "at": 0,
+       "gives": "NO",
+       "note": "no is a negative reply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographic negative might help if things go wrong.",
+     "walkthrough": "'Any trouble' reads as one phrase; cut it, because 'trouble' alone is the definition, and it is a verb.",
+     "definitionFit": "Both are verbs meaning to bother or pester someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "negative"
+    }
+   }
   },
   {
    "number": 30,
@@ -501,7 +1580,29 @@
     "text": "Finished with a surplus?",
     "enumeration": "4"
    },
-   "solution": "OVER"
+   "solution": "OVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finished",
+      "at": 0,
+      "meaning": "at an end, as a match is when the whistle goes"
+     },
+     {
+      "text": "with a surplus",
+      "at": 9,
+      "meaning": "having some left when the rest has been used"
+     }
+    ],
+    "explanation": {
+     "surface": "A business ended its year with money to spare.",
+     "definitionFit": "What has ended is finished, and what remains beyond the need is a surplus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Finished"
+    }
+   }
   },
   {
    "number": 31,
@@ -515,7 +1616,31 @@
     "text": "Effrontery — more than cheek",
     "enumeration": "4"
    },
-   "solution": "FACE"
+   "solution": "FACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Effrontery",
+      "at": 0,
+      "meaning": "bold impudence, the nerve to do something shameless"
+     },
+     {
+      "text": "more than cheek",
+      "at": 13,
+      "meaning": "the part of the head that includes the cheeks along with the nose, mouth and eyes"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's behaviour goes well beyond ordinary impudence.",
+     "walkthrough": "After 'effrontery', 'cheek' looks like another word for impudence; it is the part of the body.",
+     "definitionFit": "One sense is impudence, as in having the nerve to do something; the other is the whole front of the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 32,
@@ -529,7 +1654,48 @@
     "text": "Be under impression charge is over a pound",
     "enumeration": "4"
    },
-   "solution": "FEEL"
+   "solution": "FEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be under impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is over",
+       "at": 27,
+       "note": "this is a down answer, so a piece that is over another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 20,
+       "gives": "FEE",
+       "note": "a fee is a charge for a service"
+      },
+      {
+       "words": "a pound",
+       "at": 35,
+       "gives": "L",
+       "note": "L stands for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer believes that something costs more than a pound.",
+     "walkthrough": "'Over a pound' looks like a price; 'over' gives the position of one piece in the column.",
+     "definitionFit": "Both mean to have a belief or sense that something is so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 33,
@@ -549,7 +1715,40 @@
      }
     ]
    },
-   "solution": "OPENAIR"
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outside",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Start",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "to open a meeting or a show is to start it"
+      },
+      {
+       "words": "a tune",
+       "at": 11,
+       "gives": "AIR",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band begins its concert on the lawn.",
+     "definitionFit": "Both describe events held out of doors, such as a theatre in a park."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 34,
@@ -563,7 +1762,56 @@
     "text": "She has to call back at the paint-shop, presumably",
     "enumeration": "7"
    },
-   "solution": "SHELLAC"
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the paint-shop, presumably",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has to",
+       "at": 4,
+       "note": "has to shows one piece possessing the next, so they are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "back means in the opposite direction, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "call",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman must pay a second visit to the decorator's supplier.",
+     "walkthrough": "'Call back' reads as making a return visit; 'back' is an instruction about the letters.",
+     "definitionFit": "It is a varnish, so a shop selling paint would be expected to stock it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 35,
@@ -577,7 +1825,45 @@
     "text": "She's always cut short",
     "enumeration": "3"
    },
-   "solution": "EVE"
+   "solution": "EVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut short",
+       "at": 13,
+       "note": "to cut something short is to stop it before its end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "always",
+       "at": 6,
+       "gives": "EVER",
+       "note": "ever can mean always, as in 'for ever'"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is never allowed to finish what she is saying.",
+     "walkthrough": "'She' could be any woman; here it is the first one, in Genesis.",
+     "definitionFit": "In the Bible she is the first woman, Adam's wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 36,
@@ -591,7 +1877,30 @@
     "text": "The force of emphasis",
     "enumeration": "6"
    },
-   "solution": "STRESS"
+   "solution": "STRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The force",
+      "at": 0,
+      "meaning": "in physics and engineering, the load acting on a material, measured per unit of area"
+     },
+     {
+      "text": "emphasis",
+      "at": 13,
+      "meaning": "extra weight given to a word or syllable in speech"
+     }
+    ],
+    "explanation": {
+     "surface": "A speaker makes a point with great vigour.",
+     "walkthrough": "The clue reads as one phrase about powerful speaking, but the first half belongs to engineering.",
+     "definitionFit": "An engineer measures it as the load on a beam; a speaker lays it on an important word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 37,
@@ -605,7 +1914,51 @@
     "text": "Its disorder brings troubled sleep to the north",
     "enumeration": "6"
    },
-   "solution": "SPLEEN"
+   "solution": "SPLEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its disorder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 20,
+         "note": "troubled means disturbed, so the letters are stirred out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sleep",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "the north",
+       "at": 38,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unrest in a region gives people up there bad nights.",
+     "walkthrough": "'Its' has nothing to refer to until you have the answer, a part of the body. Ill temper was once blamed on that organ.",
+     "definitionFit": "It is a bodily organ, and also the old name for the bad temper or melancholy blamed on its being out of order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
+   }
   }
  ]
 }
