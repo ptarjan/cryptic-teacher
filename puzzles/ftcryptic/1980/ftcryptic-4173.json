@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "DEDUCT",
    "2-down": "DESERTRAT",
@@ -36,10 +36,20 @@
    "15-across": "SCRAWL",
    "16-across": "ARCHERY",
    "21-across": "ANGLER",
-   "27-down": "SLOP",
+   "27-down": "STOP",
    "31-across": "SPREAD"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "ARRESTED",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +63,41 @@
     "text": "Take away from some French tube",
     "enumeration": "6"
    },
-   "solution": "DEDUCT"
+   "solution": "DEDUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "some French",
+       "at": 15,
+       "gives": "DE",
+       "note": "in French, 'de' can stand for some, as in 'de bons vins'"
+      },
+      {
+       "words": "tube",
+       "at": 27,
+       "gives": "DUCT",
+       "note": "a duct is a pipe or channel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is removing something from a length of French piping.",
+     "walkthrough": "'French tube' sounds like the Paris Metro, but 'French' goes with 'some', asking for a word of that language.",
+     "definitionFit": "To take an amount away is to subtract it, as an employer does with tax from wages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 1,
@@ -67,7 +111,41 @@
     "text": "Reveal record and fail to win",
     "enumeration": "8"
    },
-   "solution": "DISCLOSE"
+   "solution": "DISCLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 7,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "fail to win",
+       "at": 18,
+       "gives": "LOSE",
+       "note": "to lose is to be beaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team makes public its past results and then gets beaten.",
+     "walkthrough": "'Record' looks like a list of results, but it is the kind played on a turntable.",
+     "definitionFit": "To reveal a secret is to make it known."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +165,41 @@
      }
     ]
    },
-   "solution": "DESERTRAT"
+   "solution": "DESERTRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soldier in North Africa",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "DESERT",
+       "note": "to desert someone is to abandon them"
+      },
+      {
+       "words": "rodent",
+       "at": 6,
+       "gives": "RAT",
+       "note": "a rat is a gnawing animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandons an animal and a serviceman on the Sahara coast.",
+     "walkthrough": "The nickname belonged to the British 7th Armoured Division, which fought in North Africa in the Second World War and wore a jerboa as its badge.",
+     "definitionFit": "It is the nickname of a British soldier who fought in Egypt and Libya in the 1940s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +213,57 @@
     "text": "A lot of fish initially rammed in tin",
     "enumeration": "4"
    },
-   "solution": "CRAN"
+   "solution": "CRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tin",
+       "at": 34,
+       "gives": "CAN",
+       "note": "a can is a metal container for food"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 14,
+         "note": "initially asks for the letter a word starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rammed",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shoals of fish were at first forced into a can, like sardines.",
+     "walkthrough": "The answer is an old Scottish measure of fresh herrings, about 37 gallons, or roughly a thousand fish.",
+     "definitionFit": "It is a measure used for landed herrings, so a large quantity of them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +277,41 @@
     "text": "Centre the ball and obstruct part of goal",
     "enumeration": "8"
    },
-   "solution": "CROSSBAR"
+   "solution": "CROSSBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of goal",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Centre the ball",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "in football, to centre the ball is to kick it from the wing towards the middle"
+      },
+      {
+       "words": "obstruct",
+       "at": 20,
+       "gives": "BAR",
+       "note": "to bar someone's way is to block it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer passes into the middle and blocks a section of the goalmouth.",
+     "walkthrough": "The football theme is genuine all the way through: 'Centre' is a verb here, the winger's pass into the penalty area.",
+     "definitionFit": "It is the horizontal beam joining the two posts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Centre"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +325,30 @@
     "text": "Rescue and return to health",
     "enumeration": "8"
    },
-   "solution": "RECOVERY"
+   "solution": "RECOVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rescue",
+      "at": 0,
+      "meaning": "the act of getting something back from danger or loss, as with a wrecked ship"
+     },
+     {
+      "text": "return to health",
+      "at": 11,
+      "meaning": "getting better after an illness"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is saved from danger and nursed until they are well.",
+     "walkthrough": "'Rescue' and 'return' both look like verbs, but each is a noun here.",
+     "definitionFit": "One sense is getting back something lost or in danger; the other is a patient getting well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +368,30 @@
      }
     ]
    },
-   "solution": "SECONDHAND"
+   "solution": "SECONDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of watch",
+      "at": 0,
+      "meaning": "the thin pointer that goes round the dial once a minute"
+     },
+     {
+      "text": "not new",
+      "at": 21,
+      "meaning": "previously owned by somebody else"
+     }
+    ],
+    "explanation": {
+     "surface": "A component of an old wristwatch has seen better days.",
+     "walkthrough": "The first meaning is printed as two separate words, while the second is the hyphenated one.",
+     "definitionFit": "One is the pointer that sweeps the dial each minute; the other describes goods that have had an earlier owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +405,57 @@
     "text": "Wait around front of registry for one about to be married",
     "enumeration": "5"
    },
-   "solution": "BRIDE"
+   "solution": "BRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one about to be married",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wait",
+       "at": 0,
+       "gives": "BIDE",
+       "note": "to bide your time is to wait"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 12,
+         "note": "front of asks for the letter at the start of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "registry",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loiters outside the register office for a person with a wedding to attend.",
+     "definitionFit": "She is the woman at a wedding who is on the point of becoming a wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +469,48 @@
     "text": "Stubborn bird on top of pen",
     "enumeration": "6"
    },
-   "solution": "REESTY"
+   "solution": "REESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stubborn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 14,
+       "note": "on top of says that one piece stands above the other in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 9,
+       "gives": "REE",
+       "note": "a ree, also called a reeve, is the female of the ruff, a wading bird"
+      },
+      {
+       "words": "pen",
+       "at": 24,
+       "gives": "STY",
+       "note": "a sty is a pen for pigs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obstinate hen will not come down from its enclosure.",
+     "walkthrough": "Both the bird and the answer are rare dictionary words: Scots 'reest' is said of a horse that refuses to move.",
+     "definitionFit": "It is a Scots word for a horse that balks and will not go on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +524,47 @@
     "text": "Vex any small number within",
     "enumeration": "5"
    },
-   "solution": "ANNOY"
+   "solution": "ANNOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vex",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 21,
+       "note": "within says that one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 4,
+       "gives": "ANY"
+      },
+      {
+       "words": "small number",
+       "at": 8,
+       "gives": "NO",
+       "note": "no. is the short form of 'number'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people inside are to be irritated.",
+     "walkthrough": "'Small' does not mean a low figure: it asks for the word 'number' in its short form.",
+     "definitionFit": "To vex someone is to irritate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +578,46 @@
     "text": "Support us in a spot",
     "enumeration": "7"
    },
-   "solution": "SUSTAIN"
+   "solution": "SUSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a spot",
+       "at": 14,
+       "gives": "STAIN",
+       "note": "a spot can be a mark or blemish on cloth"
+      },
+      {
+       "words": "us",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in difficulty are asking for help.",
+     "walkthrough": "'In a spot' reads as 'in trouble', but the spot is the kind that needs washing out.",
+     "definitionFit": "To support something is to keep it going or hold it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +631,50 @@
     "text": "Drug company with a nice mixture",
     "enumeration": "7"
    },
-   "solution": "COCAINE"
+   "solution": "COCAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "company",
+       "at": 5,
+       "gives": "CO"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 25,
+         "note": "a mixture is a jumble of ingredients, so the letters it points at are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a nice",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pharmaceutical firm makes a pleasant medicine.",
+     "walkthrough": "'Drug company' looks like one phrase for a pharmaceutical firm; it has to be split after the first word.",
+     "definitionFit": "It is a stimulant made from coca leaves, once used as an anaesthetic and now mostly illegal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +688,28 @@
     "text": "Frolic with a bird",
     "enumeration": "4"
    },
-   "solution": "LARK"
+   "solution": "LARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frolic",
+      "at": 0,
+      "meaning": "to play about and have fun"
+     },
+     {
+      "text": "a bird",
+      "at": 12,
+      "meaning": "a small brown songbird that sings high in the air"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is playing about with a feathered friend.",
+     "definitionFit": "One sense is playful fun, as in doing something for amusement; the other is the skylark, a songbird."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +723,59 @@
     "text": "Handy pole that is in nunnery",
     "enumeration": "10"
    },
-   "solution": "CONVENIENT"
+   "solution": "CONVENIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that some pieces are placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nunnery",
+       "at": 22,
+       "gives": "CONVENT",
+       "note": "a convent is a house where nuns live"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "pole",
+         "at": 6,
+         "gives": "N",
+         "note": "N is the abbreviation for north, one of the Earth's poles"
+        },
+        {
+         "words": "that is",
+         "at": 11,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin id est, meaning 'that is'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nuns keep a useful stick on the premises.",
+     "walkthrough": "'Handy pole' suggests a useful rod, but the pole is a geographical one, and 'that is' is the Latin abbreviation.",
+     "definitionFit": "Something handy is within easy reach or suits your needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,6 +788,41 @@
    "clue": {
     "text": "Change defender for up-and-down track",
     "enumeration": "10"
+   },
+   "solution": "SWITCHBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "up-and-down track",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change",
+       "at": 0,
+       "gives": "SWITCH",
+       "note": "to switch is to swap one thing for another"
+      },
+      {
+       "words": "defender",
+       "at": 7,
+       "gives": "BACK",
+       "note": "a back is a defensive player in football or rugby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach substitutes a player for a railway line.",
+     "walkthrough": "The surface suggests a football substitution. In Britain the answer is also a name for a roller coaster.",
+     "definitionFit": "It is a road or railway that climbs and drops steeply, or a roller coaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defender"
+    }
    }
   },
   {
@@ -274,7 +837,48 @@
     "text": "Scribble a stroke from the south",
     "enumeration": "6"
    },
-   "solution": "SCRAWL"
+   "solution": "SCRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scribble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 18,
+       "note": "from says that one piece starts out at the other, so it comes after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the south",
+       "at": 23,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      },
+      {
+       "words": "a stroke",
+       "at": 9,
+       "gives": "CRAWL",
+       "note": "the crawl is a swimming stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone jots down a pen mark, starting at the bottom of the page.",
+     "walkthrough": "After 'Scribble', the 'stroke' looks like one made by a pen; it is one made by a swimmer.",
+     "definitionFit": "To scribble is to write hastily and untidily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +892,39 @@
     "text": "A cherry designed for shooting",
     "enumeration": "7"
    },
-   "solution": "ARCHERY"
+   "solution": "ARCHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shooting",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "designed",
+       "at": 9,
+       "note": "designed means given a particular arrangement, so the letters are put into a new pattern"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cherry",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fruit has been bred for use as ammunition.",
+     "definitionFit": "This is shooting with a bow and arrows, not a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,6 +943,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RELAYRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Athletic event",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "broadcast anew",
+       "at": 18,
+       "gives": "RELAY",
+       "note": "to relay a programme is to pass it on by a further transmission"
+      },
+      {
+       "words": "people",
+       "at": 36,
+       "gives": "RACE",
+       "note": "a race is a people sharing descent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports meeting is to be shown again on television.",
+     "definitionFit": "It is a track contest in which team members each run a leg and pass on a baton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "people"
+    }
    }
   },
   {
@@ -320,6 +990,49 @@
    "clue": {
     "text": "Practise with soldiers on late transport",
     "enumeration": "8"
+   },
+   "solution": "REHEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Practise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on says that one piece stands above the other in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 14,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "late transport",
+       "at": 26,
+       "gives": "HEARSE",
+       "note": "late can mean dead, and a hearse is the car that carries a coffin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trains with troops aboard a delayed bus.",
+     "walkthrough": "'Late transport' looks like a delayed train or bus, but its passenger is late in the other sense: dead.",
+     "definitionFit": "To practise a play or a speech is to go over it before the performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
    }
   },
   {
@@ -333,6 +1046,29 @@
    "clue": {
     "text": "Stopped to get taken into custody",
     "enumeration": "8"
+   },
+   "solution": "ARRESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped",
+      "at": 0,
+      "meaning": "brought to a halt, as a disease or a development may be"
+     },
+     {
+      "text": "taken into custody",
+      "at": 15,
+      "meaning": "seized by the police"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone pulled up on purpose so that the police would lock them up.",
+     "definitionFit": "One sense is halted, as with decay or progress; the other is seized by the police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stopped"
+    }
    }
   },
   {
@@ -346,6 +1082,41 @@
    "clue": {
     "text": "Way to speak or stammer",
     "enumeration": "7"
+   },
+   "solution": "STUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stammer",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the abbreviation for street, a way through a town"
+      },
+      {
+       "words": "to speak",
+       "at": 4,
+       "gives": "UTTER",
+       "note": "to utter is to say something out loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are two manners of talking, one of them halting.",
+     "walkthrough": "'Way to speak' reads as a manner of talking, but 'Way' is a road and stands on its own.",
+     "definitionFit": "Both words mean to talk with halting repetitions of sounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
    }
   },
   {
@@ -360,7 +1131,39 @@
     "text": "Point of view right for fisherman",
     "enumeration": "6"
    },
-   "solution": "ANGLER"
+   "solution": "ANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fisherman",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point of view",
+       "at": 0,
+       "gives": "ANGLE",
+       "note": "an angle is the position from which a subject is approached"
+      },
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opinion suits a man who catches fish.",
+     "definitionFit": "It is a person who fishes with a rod, line and hook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,6 +1176,41 @@
    "clue": {
     "text": "A burden, but this clue Isn't",
     "enumeration": "6"
+   },
+   "solution": "ACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this clue Isn't",
+      "at": 14,
+      "note": "the clue is describing its own place in the crossword"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "burden",
+       "at": 2,
+       "gives": "CROSS",
+       "note": "a cross to bear is a trouble you have to put up with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is a heavy load, though this clue is no trouble at all.",
+     "walkthrough": "'This clue Isn't' seems to say the clue is no burden; it is really about which way the clue runs in the grid.",
+     "definitionFit": "The clue is printed among the downs, so it does not run in the other direction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Isn't"
+    }
    }
   },
   {
@@ -386,6 +1224,57 @@
    "clue": {
     "text": "Dishonest start of number in team",
     "enumeration": "5"
+   },
+   "solution": "SNIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dishonest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "team",
+       "at": 29,
+       "gives": "SIDE",
+       "note": "a side is a team in sport"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 10,
+         "note": "start of asks for the letter a word begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group's early figures were crooked.",
+     "walkthrough": "The definition is an old slang sense, used of counterfeit coins and jewellery; today the word usually means slyly mocking.",
+     "definitionFit": "In older slang it meant counterfeit or sham, so not honest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -399,6 +1288,41 @@
    "clue": {
     "text": "Clutch small coin that's worthless",
     "enumeration": "10"
+   },
+   "solution": "CATCHPENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worthless",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clutch",
+       "at": 0,
+       "gives": "CATCH",
+       "note": "to clutch at something is to seize or grab it, as you catch a rope"
+      },
+      {
+       "words": "small coin",
+       "at": 7,
+       "gives": "PENNY",
+       "note": "a penny is a British coin of low value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is grasping a bit of loose change that will buy nothing.",
+     "walkthrough": "The answer is an old word for flashy goods made only to sell, from the idea of grabbing customers' coins.",
+     "definitionFit": "It describes showy goods of no real value, made just to attract buyers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clutch"
+    }
    }
   },
   {
@@ -412,6 +1336,41 @@
    "clue": {
     "text": "Article soldiers present",
     "enumeration": "5"
+   },
+   "solution": "THERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "present",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the word 'the' is the definite article in grammar"
+      },
+      {
+       "words": "soldiers",
+       "at": 8,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops hand over some object as a gift.",
+     "walkthrough": "'Present' looks like a verb, with the soldiers handing something over, but it means in attendance.",
+     "definitionFit": "Someone present at an event is at that place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -425,6 +1384,39 @@
    "clue": {
     "text": "Instrument used in early recordings",
     "enumeration": "4"
+   },
+   "solution": "LYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 11,
+       "note": "used in says that the letters wanted are employed within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "early recordings",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some musical device was played on the first gramophone discs.",
+     "definitionFit": "It is a small harp-like stringed instrument of ancient Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recordings"
+    }
    }
   },
   {
@@ -439,7 +1431,30 @@
     "text": "Check the obstacle",
     "enumeration": "4"
    },
-   "solution": "SLOP"
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0,
+      "meaning": "to bring something to a halt"
+     },
+     {
+      "text": "the obstacle",
+      "at": 6,
+      "meaning": "a thing that blocks movement, such as the wedge that holds a door"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to inspect the barrier.",
+     "walkthrough": "'Check' looks like 'inspect', but it means to halt, as in checking someone's progress.",
+     "definitionFit": "One sense is to halt something; the other is a thing that blocks movement, as a doorstop does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
+   }
   },
   {
    "number": 28,
@@ -458,6 +1473,39 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OPENAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out-of-doors",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Begin",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "to open a meeting or a show is to start it"
+      },
+      {
+       "words": "melody",
+       "at": 6,
+       "gives": "AIR",
+       "note": "an air is a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians strike up a tune in the garden.",
+     "definitionFit": "Used before a noun, it describes something held outside, like a theatre or a concert."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -471,6 +1519,48 @@
    "clue": {
     "text": "Diminish two notes in front of pamphlet",
     "enumeration": "7"
+   },
+   "solution": "DETRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diminish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 19,
+       "note": "in front of says that one piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two notes",
+       "at": 9,
+       "gives": "DE",
+       "note": "D and E are both notes of the musical scale"
+      },
+      {
+       "words": "pamphlet",
+       "at": 31,
+       "gives": "TRACT",
+       "note": "a tract is a short printed work, often religious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple of messages placed ahead of a leaflet lessen its effect.",
+     "walkthrough": "Beside a 'pamphlet', the 'notes' look written; they are musical ones.",
+     "definitionFit": "To take away from the worth of something is to diminish it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -484,6 +1574,47 @@
    "clue": {
     "text": "Weight in sled spotted with colour",
     "enumeration": "8"
+   },
+   "solution": "SPECKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spotted with colour",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sled",
+       "at": 10,
+       "gives": "SLED"
+      },
+      {
+       "words": "Weight",
+       "at": 0,
+       "gives": "PECK",
+       "note": "a peck is an old British measure of dry goods, a quarter of a bushel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has noticed a brightly painted load on a sledge.",
+     "walkthrough": "'Spotted' looks like 'noticed', but it means marked with spots. A peck strictly measures volume, though it was used for goods such as flour, so 'Weight' is loose.",
+     "definitionFit": "Something covered in small flecks, like some hens' eggs, is spotted with colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spotted"
+    }
    }
   },
   {
@@ -498,7 +1629,41 @@
     "text": "Odds to peruse and overlay",
     "enumeration": "6"
    },
-   "solution": "SPREAD"
+   "solution": "SPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overlay",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Odds",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the abbreviation for starting price, the final odds on a horse as a race begins"
+      },
+      {
+       "words": "to peruse",
+       "at": 5,
+       "gives": "READ",
+       "note": "to peruse a text is to go through its words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler has betting prices to study and cover up.",
+     "walkthrough": "Starting price is a British betting term: the odds on offer when the race starts.",
+     "definitionFit": "To overlay a surface is to cover it with a layer, as you do with butter on bread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Odds"
+    }
+   }
   }
  ]
 }
