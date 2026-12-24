@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -414,9 +415,30 @@
     "enumeration": "8"
    },
    "solution": "CAVORTED",
-   "annotationWithheld": {
-    "why": "'Dover cat (anag.) (8)' is a bare anagram with no defining word, as early Times clues sometimes were; the schema needs a def or a preamble and the clue has neither",
-    "clue": "Dover cat (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the setter's abbreviation says outright that the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dover cat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the clue gives only the letters and a label, as early Times puzzles sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -762,9 +784,30 @@
     "enumeration": "12"
    },
    "solution": "OBLITERATION",
-   "annotationWithheld": {
-    "why": "'Let air in boot (anag.) (12)' is a bare anagram with no defining word; the schema needs a def or a preamble and the clue has neither",
-    "clue": "Let air in boot (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "the setter's abbreviation says outright that the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let air in boot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the clue gives only the letters and a label, as early Times puzzles sometimes did."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -827,27 +870,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 9,
-       "note": "a word made from other letters is formed out of them in a new order"
-      }
-     ],
      "parts": [
       {
        "words": "Sole ran",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A flatfish escapes from town.",
-     "walkthrough": "'Sole ran' looks like a fish fleeing, but 'from' says the city is formed out of those seven letters.",
-     "definitionFit": "A French city on the Loire, famous for Joan of Arc's relief of its siege."
+     "surface": "A flatfish made its escape out of town.",
+     "walkthrough": "The city is in France, on the Loire, and is linked with Joan of Arc. Setters of this period often printed an anagram with no signal.",
+     "definitionFit": "It is a French city on the Loire, relieved from siege by Joan of Arc."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "absurd",
      "misdirectedWord": "Sole"
     }
    }
@@ -963,9 +1001,50 @@
     "enumeration": "6"
    },
    "solution": "FLINTY",
-   "annotationWithheld": {
-    "why": "'Sharply intelligent about a broken tin (6)' is all wordplay (FLY round an anagram of TIN) with no defining word left for FLINTY; the schema needs a def",
-    "clue": "Sharply intelligent about a broken tin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sharply intelligent",
+       "at": 0,
+       "gives": "FLY",
+       "note": "fly is an informal British word for knowing and quick-witted"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 26,
+         "note": "something broken is no longer in its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very clever on the subject of a damaged can.",
+     "walkthrough": "There is no definition, which Times clues of this period sometimes left out. 'About' looks like 'on the subject of', but it means surrounding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -981,9 +1060,37 @@
     "enumeration": "4"
    },
    "solution": "SAGO",
-   "annotationWithheld": {
-    "why": "'Go to South Africa (4)' is all wordplay (GO after SA) with no defining word for SAGO; the schema needs a def",
-    "clue": "Go to South Africa"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 3,
+       "note": "to shows one piece being brought up to another, so it joins on at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 6,
+       "gives": "SA"
+      },
+      {
+       "words": "Go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to travel to a distant country.",
+     "walkthrough": "There is no definition, which Times clues of this period sometimes left out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
    }
   },
   {
@@ -1079,9 +1186,32 @@
     "enumeration": "6"
    },
    "solution": "RETUSE",
-   "annotationWithheld": {
-    "why": "'It is indispensable in any ferret used for rabbiting (6)' hides RETUSE in 'ferRET USEd' but has no defining word; the schema needs a def",
-    "clue": "It is indispensable in any ferret used for rabbiting"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is indispensable in",
+       "at": 0,
+       "note": "what is indispensable in something is a necessary part of it, so look for a run of letters inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any ferret used for rabbiting",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of equipment is essential when hunting with a small animal.",
+     "walkthrough": "There is no definition, which Times clues of this period sometimes left out. The answer is a botanical word for a leaf with a blunt, slightly notched tip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indispensable"
+    }
    }
   },
   {

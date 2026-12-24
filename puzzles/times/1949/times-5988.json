@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "A person with second sight has a private vision of the future that nobody else shares."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "view"
@@ -100,7 +100,6 @@
      "definitionFit": "The idiom for being emotionally hurt is also the literal description of a surgeon's incisions."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -119,9 +118,36 @@
     "enumeration": "7"
    },
    "solution": "ANISEED",
-   "annotationWithheld": {
-    "why": "Clue held as 'I see, and all round it, too' (scan agrees): the wordplay is I SEE inside AND, but no word in the clue defines the answer.",
-    "clue": "I see, and all round it, too"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "all round it, too",
+       "at": 11,
+       "note": "all round it says that one piece surrounds another, on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and",
+       "at": 7
+      },
+      {
+       "words": "I see",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a clear view of an object and of its surroundings as well.",
+     "walkthrough": "There is no definition, which Times clues of this period sometimes left out. 'And' looks like a mere joining word, but its letters are needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -159,7 +185,6 @@
      "definitionFit": "A survey of past events is a backward look, easy for someone who can see even the future."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -177,9 +202,32 @@
     "enumeration": "6"
    },
    "solution": "ORDAIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Road in ruin' (scan agrees): the letters of ROAD IN rearrange, but no word in the clue defines the answer.",
-    "clue": "Road in ruin"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruin",
+       "at": 8,
+       "note": "a ruin is something broken up, so the letters are thrown into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Road in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A highway has fallen into a terrible state.",
+     "walkthrough": "There is no definition, which Times clues of this period sometimes left out. 'In' looks like part of the phrase 'in ruin', but its letters are needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -217,7 +265,6 @@
      "definitionFit": "The bright star in Bootes is named in the King James Book of Job, chapter 38."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -257,7 +304,6 @@
      "definitionFit": "The surname belongs both to a famous English cricket bowler and to the London art gallery."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "gallery"
@@ -299,7 +345,6 @@
      "definitionFit": "Needlework from sewn-together scraps would make Hamlet's 'king of shreds and patches'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -339,7 +384,6 @@
      "definitionFit": "A railway signalman's levers pull wires to change the trackside indicators."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "wire-puller"
@@ -381,7 +425,6 @@
      "definitionFit": "A verb coined from the Dickens orphan's surname yields a word for bent or contorted."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -423,7 +466,6 @@
      "definitionFit": "The plant name splits into a feline word and a word for the place where coins are stamped."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "struck"
@@ -464,7 +506,6 @@
      "definitionFit": "The Latin root means early-ripened, and the word describes a child showing adult abilities ahead of time."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -527,7 +568,6 @@
      "definitionFit": "The unit is a twelfth of a foot, so it stands for a tiny amount or margin."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "china"
     }
@@ -568,7 +608,6 @@
      "definitionFit": "Being present everywhere matches the regiment's Latin motto."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -609,7 +648,6 @@
      "definitionFit": "Being sick of something is the idiom; the literal sense, well fed, mocks the meagre 1940s meat ration."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -694,7 +732,6 @@
      "definitionFit": "The name belongs to an aristocrat Trollope created in his Barsetshire series of novels."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "arranged"
     }
@@ -744,7 +781,6 @@
      "definitionFit": "Plumbago, or leadwort, is a flowering plant, so the word belongs to botany."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -784,7 +820,6 @@
      "definitionFit": "Mockery is a word one slip away from the old name for a small handbag, the kind of swap Mrs Malaprop makes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -825,7 +860,6 @@
      "definitionFit": "Her famous saying names the flood as what comes after her."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -860,7 +894,6 @@
      "definitionFit": "A charlatan doctor is opposed by health officials, and a duck's call is the same word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "ducky"
@@ -902,7 +935,6 @@
      "definitionFit": "The old alchemist's vessel was used for distilling liquids."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Still"
     }
@@ -943,7 +975,6 @@
      "definitionFit": "The falconry term for a male hawk, about a third smaller than the female."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -996,7 +1027,6 @@
      "definitionFit": "Troubles and misfortunes are what demands for payment mostly bring."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1035,7 +1065,6 @@
      "definitionFit": "A hindrance or obstruction is exactly something that blocks progress."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1075,7 +1104,6 @@
      "definitionFit": "Rubber wheel coverings rotate on cars, the second sense of 'go round'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1111,7 +1139,6 @@
      "definitionFit": "The reference abbreviation means 'in the same place', and split up it is a bidder's phrase at auction."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -1130,41 +1157,10 @@
     "enumeration": "7"
    },
    "solution": "ALGEBRA",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Real bag in this",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in this",
-       "at": 9,
-       "note": "in the branch of mathematics where symbols are shuffled about, so the letters are rearranged"
-      }
-     ],
-     "parts": [
-      {
-       "words": "Real bag",
-       "at": 0,
-       "note": "taken as written"
-      }
-     ]
-    },
-    "andLit": true,
-    "explanation": {
-     "surface": "Something genuine is contained in this, a bag of letters.",
-     "walkthrough": "REAL BAG rearranged gives the word; the whole clue says letters are moved around in this subject, as symbols are in equations.",
-     "definitionFit": "The branch of mathematics uses letters for numbers and manipulates them in equations."
-    },
-    "features": {
-     "answerInScene": false,
-     "aptDefinition": false,
-     "misdirectedWord": "bag"
-    }
+   "annotationWithheld": {
+    "why": "'Real bag in this' (7): REAL BAG is an anagram of ALGEBRA, but the leftover 'in this' neither signals an anagram nor defines the answer, so it has no honest job, and wordplayOnly allows no leftover words",
+    "clue": "Real bag in this",
+    "answer": "ALGEBRA"
    }
   },
   {
@@ -1217,7 +1213,6 @@
      "definitionFit": "The clue only says 'it'; the iron lever is the thing whose name joins the bird and the barrier."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "provides"
     }
@@ -1266,7 +1261,6 @@
      "definitionFit": "The word is an old name for bagpipes, an instrument that makes music."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "arranged"
     }

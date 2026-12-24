@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -632,9 +633,32 @@
     "enumeration": "5"
    },
    "solution": "HOSES",
-   "annotationWithheld": {
-    "why": "'Shoes need sorting' (5): an anagram of SHOES with no defining word for HOSES in the clue",
-    "clue": "Shoes need sorting"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "need sorting",
+       "at": 6,
+       "note": "things that need sorting are out of order, so the letters must be arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shoes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heap of footwear is in a muddle.",
+     "walkthrough": "There is no definition, which Times clues of this period sometimes left out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoes"
+    }
    }
   },
   {
@@ -788,28 +812,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 10,
-       "note": "the letters are set in a new form, so what they spell is rearranged into another word"
-      }
-     ],
      "parts": [
       {
        "words": "I rob Ian",
        "at": 0,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A confession to robbing Ian somewhere.",
-     "walkthrough": "'in' signals that IROBIAN is to be rearranged, giving the capital of Kenya.",
-     "definitionFit": "Nairobi is the capital city of Kenya."
+     "surface": "A thief confesses to stealing from a man in town.",
+     "walkthrough": "Setters of this period often printed an anagram with no signal, so the confession is only a supply of letters.",
+     "definitionFit": "It is the capital of Kenya."
     },
     "features": {
      "aptDefinition": false,
+     "joke": "absurd",
      "misdirectedWord": "rob"
     }
    }
@@ -1163,38 +1181,10 @@
     "enumeration": "7"
    },
    "solution": "ACONITE",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "flower",
-      "at": 16
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "Do",
-       "at": 0,
-       "note": "to do something over is to rework it, so these letters are reworked into a new order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "notice a",
-       "at": 7
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A question asking whether you have spotted a bloom.",
-     "walkthrough": "'Do' signals that NOTICEA is to be worked over and rearranged; 'you' is a link in the question.",
-     "definitionFit": "Aconite, also called monkshood or wolfsbane, is a poisonous flowering plant."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "notice"
-    }
+   "annotationWithheld": {
+    "why": "'Do you notice a flower?' (7): NOTICE A is an anagram of ACONITE, defined by 'flower', but the leftover 'Do you' neither signals an anagram nor belongs to the definition, so the clue has words with no honest job",
+    "clue": "Do you notice a flower?",
+    "answer": "ACONITE"
    }
   },
   {
@@ -1210,9 +1200,30 @@
     "enumeration": "7"
    },
    "solution": "GAMBOGE",
-   "annotationWithheld": {
-    "why": "'Bog game (anag.)' (7): the anagram of BOGGAME is given but nothing in the clue defines GAMBOGE",
-    "clue": "Bog game (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the setter's abbreviation says outright that the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bog game",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the clue gives only the letters and a label, as early Times puzzles sometimes did. The answer is a yellow pigment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
