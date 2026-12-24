@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -41,9 +42,9 @@
    },
    "solution": "HUMBLEBEES",
    "annotationWithheld": {
-    "why": "'Her-was sects (two words)' is OCR garble: 'Her-was' is a fragment of the 21-across quotation and nothing in it defines or builds the answer",
+    "why": "Held as 'Her-was sects (two words)': 'Her-was' is a stray fragment of the 21-across quotation, 'sects' looks like the tail of a cut word, and no page image exists to read the rest.",
     "clue": "Her-was sects (two words)",
-    "recheck": "the page scan is now shown"
+    "answer": "HUMBLEBEES"
    }
   },
   {
@@ -60,9 +61,9 @@
    },
    "solution": "HEIGHT",
    "annotationWithheld": {
-    "why": "'One thing one can't get down to charming' is OCR garble: 'can't get down to charming' belongs to 7-down's clue, so the held clue does not define or build the answer",
+    "why": "Held as 'One thing one can't get down to charming': 'can't get down to charming' has run in from 7-down or beside it, the clue's own ending is lost, and no page image exists to read it.",
     "clue": "One thing one can't get down to charming",
-    "recheck": "the page scan is now shown"
+    "answer": "HEIGHT"
    }
   },
   {
@@ -290,9 +291,9 @@
    },
    "solution": "ENTRANCE",
    "annotationWithheld": {
-    "why": "'Way to appear can't get down to charming' is OCR garble: 'can't get down to' is interpolated from another clue, leaving 'Way to appear' and 'charming' without an honest join",
+    "why": "Held as 'Way to appear can't get down to charming': 'can't get down to' is stray text from 1-down, so where this clue's own words begin and end is unknown, and no page image exists.",
     "clue": "Way to appear can't get down to charming",
-    "recheck": "the page scan is now shown"
+    "answer": "ENTRANCE"
    }
   },
   {
@@ -353,9 +354,9 @@
    },
    "solution": "INSECURITY",
    "annotationWithheld": {
-    "why": "'There's danger in tennyson a tiny cruise' is OCR garble: 'tennyson' is interpolated, and repairing it needs more than three letters changed; the anagram of 'tiny cruise' is all that survives",
+    "why": "Held as 'There's danger in tennyson a tiny cruise': 'tennyson' is a stray word from 21-across standing where the clue's own words were; 'tiny cruise' is the anagram fodder but its signal is lost, and no page image exists.",
     "clue": "There's danger in tennyson a tiny cruise",
-    "recheck": "the page scan is now shown"
+    "answer": "INSECURITY"
    }
   },
   {
@@ -419,9 +420,9 @@
    },
    "solution": "ETCHER",
    "annotationWithheld": {
-    "why": "'Hair fasteners is certainly impressive' is OCR garble: 'Hair fasteners' is 3-down's clue, so the held clue does not define or build the answer",
+    "why": "Held as 'Hair fasteners is certainly impressive': 'Hair fasteners' is stray text from 3-down, the opening of this clue is lost, and no page image exists to read it.",
     "clue": "Hair fasteners is certainly impressive",
-    "recheck": "the page scan is now shown"
+    "answer": "ETCHER"
    }
   },
   {
@@ -562,9 +563,9 @@
    },
    "solution": "THOMAS",
    "annotationWithheld": {
-    "why": "'Just the fellow to nudism in the sham' is OCR garble: 'nudism in the' is interpolated from 4-down, so nothing in the held clue builds the answer",
+    "why": "Held as 'Just the fellow to nudism in the sham': 'nudism in the' is stray text from 4-down; 'to sham' would be the fodder without it, but no page image exists to confirm the print.",
     "clue": "Just the fellow to nudism in the sham",
-    "recheck": "the page scan is now shown"
+    "answer": "THOMAS"
    }
   },
   {
@@ -742,9 +743,9 @@
    },
    "solution": "LONDON",
    "annotationWithheld": {
-    "why": "'Takes pride in the marine two garden' is OCR garble: words from other clues are mixed in and nothing honest defines or builds the answer",
+    "why": "Held as 'Takes pride in the marine two garden': 'marine two' is stray text from 30-across, the words it displaced are lost, and no page image exists to read them.",
     "clue": "Takes pride in the marine two garden",
-    "recheck": "the page scan is now shown"
+    "answer": "LONDON"
    }
   },
   {
@@ -756,14 +757,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Her was pure; her life serene; God gave her peace; her land reposed \" (Tennyson)",
+    "text": "\"Her — was pure; her life serene; God gave her peace; her land reposed\" (Tennyson)",
     "enumeration": "5"
    },
    "solution": "COURT",
-   "annotationWithheld": {
-    "why": "the held clue is a Tennyson quotation with no blank or wordplay shown, and 'Her' appears to be part of the cut 1-across; the clue is garbled",
-    "clue": "\" Her was pure; her life serene; God gave her peace; her land reposed \" (Tennyson)",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Her — was pure; her life serene; God gave her peace; her land reposed\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Her — was pure; her life serene; God gave her peace; her land reposed\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation with one word missing at the dash: what a queen keeps around her, in Tennyson's praise of a virtuous reign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet praises a blameless queen whose reign brought calm to her country.",
+     "walkthrough": "The line is from 'To the Queen', Tennyson's 1851 dedication to Victoria. The clue simply asks for the missing word; there is no other wordplay.",
+     "definitionFit": "Tennyson's missing word is the sovereign's household and attendants, whose morals he praises before turning to her private life."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -863,9 +885,9 @@
    },
    "solution": "THIRST",
    "annotationWithheld": {
-    "why": "the held clue is the single word 'this', cut short by OCR; nothing defines or builds the answer",
+    "why": "Held as the single word 'this': the rest of the clue was cut off, nothing left defines or builds the answer, and no page image exists to read it.",
     "clue": "this",
-    "recheck": "the page scan is now shown"
+    "answer": "THIRST"
    }
   },
   {
@@ -923,9 +945,9 @@
    },
    "solution": "DUTCH",
    "annotationWithheld": {
-    "why": "'Operatic flying-man college' is OCR garble: words of other clues run together and nothing honest builds the answer",
+    "why": "Held as 'Operatic flying-man college': 'college' is a stray word from 10-across, too long to repair as a misread, and no page image exists to confirm how the clue was printed.",
     "clue": "Operatic flying-man college",
-    "recheck": "the page scan is now shown"
+    "answer": "DUTCH"
    }
   },
   {
@@ -940,7 +962,48 @@
     "text": "It's not cheerful to give attention to the doctor",
     "enumeration": "5"
    },
-   "solution": "DREAR"
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not cheerful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to give",
+       "at": 18,
+       "note": "giving hands something over, so one piece is handed on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the doctor",
+       "at": 39,
+       "gives": "DR",
+       "note": "Dr is the abbreviated title of a doctor"
+      },
+      {
+       "words": "attention",
+       "at": 26,
+       "gives": "EAR",
+       "note": "to lend someone your ear is to pay them attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Listening to what the physician has to say is a gloomy business.",
+     "walkthrough": "The answer is a mainly poetic short form of a commoner word for gloomy.",
+     "definitionFit": "Something bleak or gloomy is the opposite of cheerful; the word is a literary form of 'dreary'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attention"
+    }
+   }
   },
   {
    "number": 27,
@@ -956,9 +1019,9 @@
    },
    "solution": "AXIS",
    "annotationWithheld": {
-    "why": "'A kiss is the turn-meetings' is OCR garble: only fragments survive and nothing honest builds the answer",
+    "why": "Held as 'A kiss is the turn-meetings': 'meetings' is a stray word from 12-across, and the definition breaks off at the hyphen of 'turn-'; no page image exists to read its ending.",
     "clue": "A kiss is the turn-meetings",
-    "recheck": "the page scan is now shown"
+    "answer": "AXIS"
    }
   },
   {
