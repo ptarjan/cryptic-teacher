@@ -51,6 +51,7 @@ scripts holding quotes and braces). `--patch FILE` merges any other file the sam
 import argparse
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
@@ -1194,6 +1195,10 @@ def main():
     print(f"wrote {len(puzzle['entries'])} solutions into {path} (marked unofficial)")
     if args.view:
         print_view(puzzle["id"])
+    elif os.environ.get("CT_TASK_PUZZLE"):
+        # A puzzle's own session (puzzle_worker.sh worker_annotate): its caller applies the fill again and rebuilds the
+        # index when its run ends. Rebuilt here it digested the view of every puzzle for one: 15 minutes (12-24).
+        print("the index is left to the run's caller; --view prints the copy to annotate")
     elif not args.no_reindex:
         reindex()
 

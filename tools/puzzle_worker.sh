@@ -1923,7 +1923,7 @@ _worker_finish() {
 # commit and its push are ten python and git starts whether they carry one puzzle or eight, ~15 s in turn, so one by
 # one at most ~240 puzzles an hour landed (12-24). Whoever has the turn commits all that wait (worker_commit_batch, as
 # a bag's); each finds its own done when its turn comes. A commit that is refused is each one's own again.
-WORKER_COMMIT_MOST=12
+WORKER_COMMIT_MOST=16
 worker_commit_soon() {   # id what partial verdict pending
   local dir
   dir=$(git rev-parse --git-path ct-commit-waiting 2>/dev/null) && [ -n "$dir" ] && mkdir -p "$dir" 2>/dev/null ||
@@ -1931,6 +1931,7 @@ worker_commit_soon() {   # id what partial verdict pending
   rm -f "$dir/$1.done"
   printf '%s\n%s\n%s\n' "$BASHPID" "$2" "$3|$4|${5//$'\n'/ }" >"$dir/$1.tmp"
   mv "$dir/$1.tmp" "$dir/$1.wait"
+  if declare -F on_commit_turn >/dev/null; then on_commit_turn; fi
   worker_in_turn worker_commit_waiting "$dir" "$@"
 }
 worker_commit_waiting() {   # dir id what partial verdict pending

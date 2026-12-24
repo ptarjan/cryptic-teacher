@@ -58,6 +58,9 @@ POOL_PSI_FILE=/dev/null     # the machine's own memory pressure is not the test'
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
 COLD_HELD_TTL=600
 declare -A COLD_HELD=() COLD_HELD_AT=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
+declare -A AHEAD_PID=() AHEAD_F=() AHEAD_TOLD=()   # the windows read ahead; the script declares them at top level
+AHEAD_WIN=() AHEAD_OUT="" AHEAD_RC=1
+pool_is_tail() { return 1; }   # bags are tests/test_zero_clue_bag.sh's
 REFUSED_WHY=""
 COLD_STATE_FILE=""
 pool_held_sig() { echo "sig-${HOLD_SIG:-0}"; }   # the signature of the hold's files: a git and a stat call, set by the test
@@ -68,10 +71,11 @@ ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at t
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
-          pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_adopted_done pool_nothing_due \
+          pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done pool_nothing_due \
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
-          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap; do
+          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
+          pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
   eval "$block"
@@ -632,6 +636,8 @@ lane_pick() (
   sleep 30 >/dev/null & b=$!
   POOL_RUNS[$b]="pooltest-$$-b" POOL_LANDING[$b]=run
   next                                              # both lanes taken
+  : >"/tmp/ct-prereset-pooltest-$$-b.land.turn"; next   # one waits to commit: its lane is free
+  rm "/tmp/ct-prereset-pooltest-$$-b.land.turn"
   echo 1 >"/tmp/ct-prereset-pooltest-$$-new.rc"; next   # a failure needs no lane
   printf 'x\ny\n' >"$RUNS/pooltest-$$-new.bag"; echo "Error: Reached max turns (52)" >"/tmp/ct-prereset-pooltest-$$-new.txt"
   next                                              # a bag out of turns is landed, so it does
@@ -641,7 +647,7 @@ lane_pick() (
   rm -f "$RUNS/pooltest-$$-new.bag"
 )
 check "the oldest finished first, none past the lanes or while the tree waits to move, a failure at once, an ended landing before all" \
-  "old old none new none b none" "$(lane_pick 2>/dev/null | xargs)"
+  "old old none old new none b none" "$(lane_pick 2>/dev/null | xargs)"
 
 # The width counts sessions: a run going, and a landing only at its fix run; not a finished run in
 # line or at its second look's calls, a landing's checks or a cloud result's.
@@ -682,6 +688,27 @@ slow_look() (
 )
 check "a run waiting for its second look holds neither the slot nor the lane, and its landing is given the replies" \
   "start-w1 look-w1 start-w2 look-w2 land-w2 land-w1 1" "$(slow_look)"
+# A launch whose window is being read says so at once while there is something in flight, goes on when it is in, and
+# reads anew for a puzzle the window does not have.
+ahead() (
+  local a b
+  POOL_RUNS=([1]=x) queue=(p1 p2 p3 p4) at=0 POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() RELOAD_ASKED=0 POOL_TURN_SECS=60
+  slow() { until [ -e "$tree/go" ]; do sleep 0.05; done; sed 's/$/!/'; }
+  rm -f "$tree/go"
+  pool_ahead t 2 p1 slow; a=$?
+  pool_ahead t 2 p1 slow; echo "$a $?"
+  : >"$tree/go"
+  sleep 60 >/dev/null 2>&1 & b=$!; POOL_RUNS=([$b]="pooltest-$$-ahead")
+  pool_reap; echo "$((SECONDS < 40))"
+  pool_ahead_over; echo "told again $?"
+  pool_ahead t 2 p1 slow; echo "$? $AHEAD_RC ${AHEAD_WIN[*]} $(xargs <<<"$AHEAD_OUT")"
+  pool_ahead t 2 p1 slow; until pool_ahead_over; do sleep 0.05; done
+  rm "$tree/go"; at=2; pool_ahead t 2 p3 slow; echo "moved on $?"
+  : >"$tree/go"; kill "$b"; POOL_RUNS=()
+  pool_ahead t 2 p3 slow; echo "nothing in flight $? ${AHEAD_WIN[*]}"
+)
+check "a window is read beside the pool, and waited for only when nothing is in flight" \
+  "1 1 1 told again 1 0 0 p1 p2 p1! p2! moved on 1 nothing in flight 0 p3 p4" "$(SECONDS=0; ahead 2>/dev/null | xargs)"
 # The loop has its turn though nothing ended.
 idle_turn() (
   POOL_RUNS=() POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() POOL_TURN_SECS=1 POOL_POLL_SECS=0.2 RELOAD_ASKED=0
@@ -786,20 +813,24 @@ eval "$(grep -E '^(declare -A )?POOL_[A-Z_]+=' "$SCRIPT")"
 declare -A NOTHING_DUE=()   # pool_nothing_due keeps its answers here; the script declares it at top level
 COLD_HELD_TTL=600
 declare -A COLD_HELD=() COLD_HELD_AT=() LAUNCH_CHECK=() LAUNCH_PATH=()   # the launch window answers; the script declares them at top level
+declare -A AHEAD_PID=() AHEAD_F=() AHEAD_TOLD=()   # the windows read ahead; the script declares them at top level
+AHEAD_WIN=() AHEAD_OUT="" AHEAD_RC=1
+pool_is_tail() { return 1; }
 REFUSED_WHY=""
 POOL_PSI_FILE=/dev/null
 pool_ask_looks() { :; }     # the second look's calls are tested above
 pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
-          pool_session pool_over pool_rc pool_turn_limited pool_finished pool_land pool_land_job pool_landed pool_sync_due \
-          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill; do
+          pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
+          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
+          pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }
   eval "$block"
 done
 eval "$(sed -n '/^REEXEC_VARS=(/,/)$/p' "$SCRIPT")"
-POOL_LAUNCH_GAP_US=100000 POOL_CHECK_SECS=0 POOL_SYNC_SECS=1 POOL_POLL_SECS=0.2
+POOL_LAUNCH_GAP_US=100000 POOL_CHECK_SECS=600 POOL_SYNC_SECS=1 POOL_POLL_SECS=0.2   # a checkpoint has the window read again, a turn's wait
 RELOAD_ASKED=0 WATCH_PID=""
 declare -A SHAPE_RULE_OF=()
 ROUND_LAUNCHED=0 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # top-level state REEXEC_VARS carries
@@ -850,7 +881,8 @@ python3() {
     tools/unit_queue.py) return 1 ;;   # the nightly is annotating none of these
     tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools answer
     tools/clues_only.py|tools/clue_answer_fit.py|tools/grid_halfturn.py|tools/quick_set_held.py) return 0 ;;   # no check refuses
-    tools/prereset_plan.py) return 1 ;;   # --media-held: the media disk is there
+    # the window: none is held; --media-held: the media disk is there
+    tools/prereset_plan.py) [ "$2" = --cold-held-many ] ;;
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
   esac
 }

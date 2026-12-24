@@ -834,7 +834,7 @@ POOL_PSI_SINCE_US=0      # when the launch first held for memory pressure, this 
 POOL_PSI_FILE=/proc/pressure/memory
 POOL_DONE=0             # runs finished since the checkpoint
 POOL_FIXING=0            # 1 while a fix run of commit_puzzle, in this shell, holds it
-POOL_LANES="${CT_LAND_LANES:-8}"  # landings at once: each is one python of the checks at a time (up to ~200 MB), ~45 s in all
+POOL_LANES="${CT_LAND_LANES:-5}"  # landings at their checks at once: one python each at a time (up to ~200 MB), ~25 s
 declare -A POOL_LANDING=()  # pid -> "run" or "turn" (a bag out of turns), with " again" for a second try: each of POOL_RUNS that lands a finished run
 declare -A POOL_CLOUD=()  # pid -> 1 for each of POOL_RUNS that files what a cloud session wrote (cloud_land): python, no session here
 declare -A POOL_ENDED=()  # pid -> 1 for each of POOL_RUNS whose end pool_mark has counted
@@ -912,25 +912,74 @@ pool_nothing_due() {
   [ "${NOTHING_DUE[$id]:-0}" = 1 ]
 }
 
-# Whether the burn starts no cold solve of $1 now (the hold, prereset_plan.cold_held_many): one python
+# The launch's window answers are read beside this shell: the reads run at the lowest share of the CPU and the disk
+# (low_cpu.sh), so on a busy machine one takes from 25 s to over two minutes, and this shell, waiting for it, landed
+# nothing meanwhile (12-24: blocked in 26 of 29 samples, 23 finished runs in line for free lanes).
+# pool_ahead NAME N ID CMD...: 0 when CMD's answer for a window with ID in it is in hand (AHEAD_WIN its ids, AHEAD_OUT
+# the output, AHEAD_RC the status), 1 while it is being read, and the launch then asks again (pool_launch's 2). With
+# nothing in flight there is nothing to keep waiting: it waits.
+declare -A AHEAD_PID=() AHEAD_F=() AHEAD_TOLD=()
+AHEAD_WIN=() AHEAD_OUT="" AHEAD_RC=1
+pool_ahead() {
+  local name="$1" n="$2" id="$3" f fresh=0
+  shift 3
+  while :; do
+    if [ -z "${AHEAD_PID[$name]:-}" ]; then
+      [ "$fresh" = 0 ] || return 1
+      fresh=1
+      f="${TMPDIR:-/tmp}/ct-prereset-ahead.$name.${EPOCHREALTIME/[.,]/}"   # its own: a re-exec may leave one behind, still read
+      printf '%s\n' "$id" "${queue[@]:$((at + 1)):$((n - 1))}" >"$f.in"
+      ( "$@" <"$f.in" >"$f.out" 2>/dev/null; echo "$?" >"$f.rc" ) 9>&- &
+      AHEAD_PID[$name]=$! AHEAD_F[$name]=$f
+    fi
+    f="${AHEAD_F[$name]}"
+    [ ${#POOL_RUNS[@]} -gt 0 ] || wait "${AHEAD_PID[$name]}" 2>/dev/null
+    ! pool_ahead_going "$name" || return 1
+    AHEAD_RC=1
+    [ ! -s "$f.rc" ] || read -r AHEAD_RC <"$f.rc"
+    mapfile -t AHEAD_WIN <"$f.in"
+    AHEAD_OUT=$(<"$f.out")
+    pool_ahead_drop "$name"
+    # The queue moved on to an id this window did not have: read the one it is in.
+    case " ${AHEAD_WIN[*]} " in *" $id "*) return 0 ;; esac
+  done
+}
+pool_ahead_going() { [ ! -s "${AHEAD_F[$1]}.rc" ] && kill -0 "${AHEAD_PID[$1]}" 2>/dev/null; }   # name
+# Forget window $1, read or not: what it was read from has changed.
+pool_ahead_drop() {
+  [ -n "${AHEAD_F[$1]:-}" ] || return 0
+  rm -f "${AHEAD_F[$1]}".{in,out,rc}
+  unset "AHEAD_PID[$1]" "AHEAD_F[$1]" "AHEAD_TOLD[$1]"
+}
+# 0, once a window, when it is in and the launch that waits for it can go on (pool_reap).
+pool_ahead_over() {
+  local name over=1
+  for name in "${!AHEAD_PID[@]}"; do
+    [ -z "${AHEAD_TOLD[$name]:-}" ] && ! pool_ahead_going "$name" || continue
+    AHEAD_TOLD[$name]=1 over=0
+  done
+  return "$over"
+}
+
+# Whether the burn starts no cold solve of $1 now (the hold, prereset_plan.cold_held_many; 2: not known yet): one python
 # start per window of the queue ahead, as pool_nothing_due, answers kept in COLD_HELD until the hold or
 # its release list changes (pool_held_tick clears them). Same gate as the re-plan's drop, release included.
 # A failed read asks the one id (--cold-held), which fails closed: a broken gate never starts a solve.
 declare -A COLD_HELD=() COLD_HELD_AT=()
 COLD_HELD_TTL=600   # a kept answer is asked again after this many seconds (a solve filed by any writer ends a hold)
 pool_cold_held() {
-  local id="$1" k out win
+  local id="$1" k
   # A held answer is kept for COLD_HELD_TTL only: a puzzle solved by the nightly, a hand fill or a pull after the
   # window was read stayed "held" for the whole run (12-16 times-2950: all 30 answers filed, skipped "no answers yet").
   [ "${COLD_HELD[$id]:-0}" != 1 ] || [ $(( EPOCHSECONDS - ${COLD_HELD_AT[$id]:-0} )) -lt "$COLD_HELD_TTL" ] || pool_cold_forget "$id"
   if [ -z "${COLD_HELD[$id]:-}" ]; then
-    win=("$id" "${queue[@]:$((at + 1)):399}")
-    if out=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/prereset_plan.py --cold-held-many 2>/dev/null); then
-      for k in "${win[@]}"; do COLD_HELD[$k]=0; COLD_HELD_AT[$k]=$EPOCHSECONDS; done
-      while read -r k; do [ -n "$k" ] && COLD_HELD[$k]=1; done <<<"$out"
+    pool_ahead cold 400 "$id" tools/low_cpu.sh python3 tools/prereset_plan.py --cold-held-many || return 2
+    if [ "$AHEAD_RC" = 0 ]; then
+      for k in "${AHEAD_WIN[@]}"; do COLD_HELD[$k]=0; COLD_HELD_AT[$k]=$EPOCHSECONDS; done
+      while read -r k; do [ -n "$k" ] && COLD_HELD[$k]=1; done <<<"$AHEAD_OUT"
     else
-      python3 tools/prereset_plan.py --cold-held "$id" 2>/dev/null
-      return
+      python3 tools/prereset_plan.py --cold-held "$id" 2>/dev/null || return 1
+      return 0
     fi
   fi
   [ "${COLD_HELD[$id]:-1}" = 1 ]
@@ -962,18 +1011,18 @@ pool_what() {
 # LAUNCH_CHECK[id] holds the refusing checks as "kind<TAB>why" lines, or "!" when the window could not be
 # read, and the single-id tools are asked instead, as before.
 declare -A LAUNCH_CHECK=() LAUNCH_PATH=()
-pool_checks_of() {
-  local id="$1" win k kind why out
+pool_checks_of() {   # id; 2 when they are not known yet
+  local id="$1" k kind why
   [ -z "${LAUNCH_CHECK[$id]+x}" ] || return 0
-  win=("$id" "${queue[@]:$((at + 1)):59}")
-  if out=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/launch_checks.py 2>/dev/null); then
-    for k in "${win[@]}"; do LAUNCH_CHECK[$k]=""; LAUNCH_PATH[$k]=""; done
+  pool_ahead checks 60 "$id" tools/low_cpu.sh python3 tools/launch_checks.py || return 2
+  if [ "$AHEAD_RC" = 0 ]; then
+    for k in "${AHEAD_WIN[@]}"; do LAUNCH_CHECK[$k]=""; LAUNCH_PATH[$k]=""; done
     while IFS=$'\t' read -r k kind why; do
       [ -n "$k" ] || continue
       if [ "$kind" = path ]; then LAUNCH_PATH[$k]=$why; else LAUNCH_CHECK[$k]+="$kind"$'\t'"$why"$'\n'; fi
-    done <<<"$out"
+    done <<<"$AHEAD_OUT"
   else
-    for k in "${win[@]}"; do LAUNCH_CHECK[$k]="!"; done
+    for k in "${AHEAD_WIN[@]}"; do LAUNCH_CHECK[$k]="!"; done
   fi
 }
 pool_path() {   # the puzzle's file, from the window (pool_checks_of must have run, outside this subshell)
@@ -1012,7 +1061,14 @@ pool_launch() {
   local id="$1" prompt wait_us fill="" pfile
   [ "$DRY_RUN" != 1 ] && cloud_leased "$id" && { echo "  [$id] skipped: a cloud session has it"; return 1; }
   # A queued id whose file is gone from this tree (renamed or unfiled since the plan was read): no run, no alert.
-  pool_checks_of "$id"
+  # The reads the launch wants are all begun before any is waited for (2: not in hand yet, asked again next turn).
+  local cold=1 tail=0
+  if [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ]; then
+    if [ ! -s "$RUNS/$id.fill" ] && [ "$(worker_kind "$RUNS/$id.sid")" != solve ]; then pool_cold_held "$id"; cold=$?; fi
+    [ -s "$RUNS/$id.sid" ] || { pool_is_tail "$id"; tail=$?; }
+  fi
+  pool_checks_of "$id" || return 2
+  [ "$cold" != 2 ] && [ "$tail" != 2 ] || return 2
   pfile=$(pool_path "$id")
   [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
   # A clues-only file (clues_only/) is a puzzle only to the Annotate pool, which solves it first (needs_solve);
@@ -1024,8 +1080,7 @@ pool_launch() {
   # without all its answers unless it is a hand request or the release rule lets it go. A conversation
   # that began with a solve and a finished fill finish. First of the checks, and answered from a window
   # (pool_cold_held): a held id costs no process, and pool_held_tick drops them from the queue at once.
-  [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
-    [ "$(worker_kind "$RUNS/$id.sid")" != solve ] && pool_cold_held "$id" &&
+  [ "$cold" = 0 ] &&
     { echo "  [$id] skipped: no answers yet, so its solution is awaited (cold solves are held)"; return 1; }
   # The nightly's own unit for this puzzle is running (its lock is held): it
   # buys the annotation, so the burn does not buy it a second time (12-05
@@ -1186,17 +1241,16 @@ pool_bags() {
 # Whether $1 is a tail by the index (clue_bag.py --tails), from one python start per window of
 # 400 queued ids rather than one per launch: a leader that is no tail bags nothing (bag_of
 # returns just [leader]), so the Annotate launcher need not start clue_bag.py (~3 s, serial,
-# at every launch: 12-03 it held in-flight at ~14 runs) to learn that.
+# at every launch: 12-03 it held in-flight at ~14 runs) to learn that. 2 when it is not known yet.
 declare -A TAIL_OF=()
 pool_is_tail() {
   local id="$1" k
   if [ -z "${TAIL_OF[$id]:-}" ]; then
-    local win=("$id" "${queue[@]:$((at + 1)):399}")
-    local tails
-    # A failed read leaves the window unanswered (treated as a tail: clue_bag.py decides, as before).
-    tails=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/clue_bag.py --tails 2>/dev/null) || return 0
-    for k in "${win[@]}"; do TAIL_OF[$k]=0; done
-    while read -r k; do [ -n "$k" ] && TAIL_OF[$k]=1; done <<<"$tails"
+    pool_ahead tails 400 "$id" tools/low_cpu.sh python3 tools/clue_bag.py --tails || return 2
+    # A failed read is a tail's: clue_bag.py decides, and the next puzzle's launch asks again.
+    [ "$AHEAD_RC" = 0 ] || { TAIL_OF[$id]=1; return 0; }
+    for k in "${AHEAD_WIN[@]}"; do TAIL_OF[$k]=0; done
+    while read -r k; do [ -n "$k" ] && TAIL_OF[$k]=1; done <<<"$AHEAD_OUT"
   fi
   [ "${TAIL_OF[$id]:-1}" = 1 ]
 }
@@ -1273,6 +1327,16 @@ pool_rc() {   # id
   [ ! -s "/tmp/ct-prereset-$1.rc" ] || read -r POOL_RC <"/tmp/ct-prereset-$1.rc"
   case "$POOL_RC" in ''|*[!0-9]*) POOL_RC=1 ;; esac
 }
+# Whether another landing may start its checks. One that waits for its turn to commit (on_commit_turn) holds no
+# lane: with the lanes all in that line, the next ones' checks began only when the turn was over (12-24). Up to
+# three times the lanes are under way in all.
+pool_lane_free() {
+  local p busy=0
+  [ ${#POOL_LANDING[@]} -lt $((POOL_LANES * 3)) ] || return 1
+  for p in "${!POOL_LANDING[@]}"; do [ -e "/tmp/ct-prereset-${POOL_RUNS[$p]}.land.turn" ] || busy=$((busy + 1)); done
+  [ "$busy" -lt "$POOL_LANES" ]
+}
+on_commit_turn() { [ -z "$POOL_LANDER" ] || : >"/tmp/ct-prereset-$POOL_LANDER.land.turn"; }
 # The next of POOL_RUNS pool_reap can do something about now: a landing that ended, a run that failed, or, with a
 # lane free, the run that finished first. The others that finished wait where they are, their .rc file kept.
 pool_finished() {
@@ -1283,7 +1347,7 @@ pool_finished() {
     id="${POOL_RUNS[$p]}"
     pool_rc "$id"
     [ "$POOL_RC" = 0 ] || pool_turn_limited "$id" || { echo "$p"; return; }
-    [ "$POOL_LAND_HOLD" = 0 ] && [ ${#POOL_LANDING[@]} -lt "$POOL_LANES" ] || continue
+    [ "$POOL_LAND_HOLD" = 0 ] && pool_lane_free || continue
     [ -z "$first" ] || [ "/tmp/ct-prereset-$id.rc" -ot "$first_rc" ] || continue
     first=$p first_rc="/tmp/ct-prereset-$id.rc"
   done
@@ -1305,6 +1369,7 @@ pool_reap() {
     pool_mark
     [ "$(pool_live)" -ge "$before" ] || return
     reload_due && return
+    ! pool_ahead_over || return
     [ $(( ${EPOCHREALTIME/[.,]/} - since )) -lt $(( POOL_TURN_SECS * 1000000 )) ] || return
     mine=()
     for p in "${!POOL_RUNS[@]}"; do
@@ -1316,6 +1381,7 @@ pool_reap() {
     # session over, its second look to come): a sleep is waited for beside the rest.
     { [ -n "$POOL_NAP" ] && kill -0 "$POOL_NAP" 2>/dev/null; } || { sleep "$POOL_POLL_SECS" >/dev/null 2>&1 9>&- & POOL_NAP=$!; }
     mine+=("$POOL_NAP")
+    for p in "${!AHEAD_PID[@]}"; do ! pool_ahead_going "$p" || mine+=("${AHEAD_PID[$p]}"); done
     wait -n -p pid "${mine[@]}" 2>/dev/null
     # No pid: a USR1 (or HUP) ended the wait, and reload_due sends it back to run_pool (reload_burn), or
     # one finished between the look and the wait, and the next look finds it.
@@ -1355,7 +1421,7 @@ pool_reap() {
 pool_land() {   # id what mode (POOL_LANDING's words)
   local f="/tmp/ct-prereset-$1.land"
   if [ "$DRY_RUN" = 1 ]; then echo "  would commit $2 $1"; return 0; fi
-  rm -f "$f" "$f".{out,fix,tmp,base}
+  rm -f "$f" "$f".{out,fix,tmp,base,turn}
   git rev-parse HEAD >"$f.base"
   pool_mark
   ( pool_land_job "$@" ) >"$f.out" 2>&1 &
@@ -1382,7 +1448,7 @@ pool_landed() {   # pid
   [ ! -s "$f.out" ] || cat "$f.out"
   if [ -s "$f" ]; then
     { read -r rc; read -r again; read -r requeue; } <"$f"
-    rm -f "$f" "$f".{out,fix,tmp,base} "/tmp/ct-prereset-$id.asked"
+    rm -f "$f" "$f".{out,fix,tmp,base,turn} "/tmp/ct-prereset-$id.asked"
     for a in $again; do pool_cold_forget "$a"; done
     finished_puzzle "$id" "$what" "$rc" "$again" "$requeue"
     # A bag out of turns is a failure of the wave as well, judged now that what it finished is in.
@@ -1390,7 +1456,7 @@ pool_landed() {   # pid
     return 0
   fi
   base=$(cat "$f.base" 2>/dev/null)
-  rm -f "$f".{out,fix,tmp,base}
+  rm -f "$f".{out,fix,tmp,base,turn}
   if ! worker_land_rest "$id" "$RUNS/$id.sid" "$base"; then
     echo "  [$id] its landing was stopped after its last commit"
   elif [ "${mode% again}" = "$mode" ]; then
@@ -1624,6 +1690,7 @@ pool_held_tick() {
   sig=$(pool_held_sig)
   [ "$sig" != "$POOL_HELD_SIG" ] || return 0
   COLD_HELD=() COLD_HELD_AT=()   # the launch's window answers were for the old list
+  pool_ahead_drop cold
   POOL_HELD_F=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-held.XXXXXX") || return 0
   POOL_HELD_NEW_SIG=$sig
   printf '%s\n' "${queue[@]:$at}" >"$POOL_HELD_F.in"
@@ -1709,7 +1776,7 @@ pool_topup() {
   while [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
         pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
-    [ $? -ne 2 ] || break   # held for memory
+    [ $? -ne 2 ] || break   # held for memory, or its reads are not in
     at=$((at + 1))
   done
 }
@@ -2021,7 +2088,7 @@ pool_sync_due() {
   [ $(( ${EPOCHREALTIME/[.,]/} - POOL_SYNCED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ]
 }
 run_pool() {
-  local stop=0 yield_why
+  local stop=0 yield_why n
   if [ "$POOL_RESUMING" = 1 ]; then
     # Re-execed mid-pool: the pool's state, its runs in flight among it, is the
     # shell's before the exec.
@@ -2090,6 +2157,8 @@ run_pool() {
     trim_tick   # small footprint: finished sessions' page images cut
     footprint_hold
     [ "$stop" = 0 ] && pool_held_tick   # the held ids, off the queue in one go when the hold changes
+    # What has ended is landed before anything is started: every free lane, not one a turn.
+    for (( n = 0; n < POOL_LANES * 2; n++ )); do [ -n "$(pool_finished)" ] || break; pool_reap; done
     local launched=0 tried=0 launch_rc=0
     # The width bounds the runs RUNNING: a finished run waiting for a landing lane, and a landing,
     # hold no claude session, so they hold no slot. Up to twice the width may be held in all, so a
@@ -2107,7 +2176,7 @@ run_pool() {
       # waiting behind 8 skips and each skip a python start). What ended meanwhile is
       # seen to at once (pool_finished), then the loop goes on past the skips.
       pool_launch "${queue[$at]}"; launch_rc=$?
-      [ "$launch_rc" -ne 2 ] || break   # held for memory: asked again next turn
+      [ "$launch_rc" -ne 2 ] || break   # held for memory, or its reads are not in: asked again next turn
       if [ "$launch_rc" -eq 0 ]; then
         launched=$((launched + 1))
         at=$((at + 1))

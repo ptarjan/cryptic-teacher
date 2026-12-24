@@ -61,7 +61,7 @@ The hourly job is `tools/prereset_backfill.sh`.
 
 Its shell keeps the planned number of model runs going and does nothing slow
 itself. A run that finished is landed (checked, committed, pushed, its queue rows
-settled) in a background subshell, at most `CT_LAND_LANES` (8) at once, the oldest
+settled) in a background subshell, at most `CT_LAND_LANES` (5) at their checks at once, the oldest
 finished first:
 
 - **Side by side:** the checks. A bag's puzzles share one validator and one loss

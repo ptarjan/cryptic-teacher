@@ -74,11 +74,11 @@ def refused(record, why):
     fails.append(f"a clues-only record with {why} was written")
 
 
-def apply(pid, fill, scratch, check_only=False):
+def apply(pid, fill, scratch, check_only=False, flags=("--no-reindex",)):
     path = Path(scratch) / "fill.json"
     path.write_text(json.dumps(fill))
     sys.argv = ["apply_solution.py", pid, "--fill", str(path), "--model", "test",
-                "--no-reindex"] + (["--check-only"] if check_only else [])
+                *flags] + (["--check-only"] if check_only else [])
     out = io.StringIO()
     try:
         with contextlib.redirect_stdout(out):
@@ -121,7 +121,12 @@ with tempfile.TemporaryDirectory() as scratch:
     if code == 0 or not path.exists() or any(puzzle_paths.PUZZLE_DIR.rglob("*.json")):
         fails.append(f"a fill no grid holds was applied: {said}")
 
-    code, said = apply("book-8001", answers(source), scratch)
+    # As a puzzle's own session may type it, with no flag: the index of the whole corpus is its caller's.
+    whole, apply_solution.reindex = apply_solution.reindex, lambda: fails.append("a puzzle's session rebuilt the index")
+    os.environ["CT_TASK_PUZZLE"] = "book-8001"
+    code, said = apply("book-8001", answers(source), scratch, flags=())
+    del os.environ["CT_TASK_PUZZLE"]
+    apply_solution.reindex = whole
     if code != 0:
         fails.append(f"the right answers were refused: {said}")
     else:
