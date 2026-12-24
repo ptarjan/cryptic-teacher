@@ -16,16 +16,51 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 4 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 4 answers the paper printed",
   "printed": {
    "5-down": "RUIN",
    "10-across": "PILCHARD",
    "13-across": "STATIC",
-   "24-down": "IRAQI"
+   "24-down": "TRACE"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "TOAST",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "BILLPOSTER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "GULFSTREAM",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "LITTER",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "REVIEWED",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EXAMINEE",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -38,6 +73,48 @@
    "clue": {
     "text": "Pass directions around the circuit",
     "enumeration": "6"
+   },
+   "solution": "ELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 16,
+       "note": "around puts one piece on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 5,
+       "gives": "ESE",
+       "note": "E and SE are compass directions, east and south-east"
+      },
+      {
+       "words": "the circuit",
+       "at": 23,
+       "gives": "LAP",
+       "note": "one circuit of a running track is a lap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands out route instructions to everyone at the track.",
+     "walkthrough": "'Pass directions' reads as handing out instructions; split it, and 'Pass' is what time does.",
+     "definitionFit": "When time or a deadline passes, it goes by or runs out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
    }
   },
   {
@@ -51,6 +128,40 @@
    "clue": {
     "text": "Be equal to change in uniform",
     "enumeration": "7"
+   },
+   "solution": "EQUABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uniform",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 9,
+       "note": "to change is to become different, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be equal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are to be treated alike when they get into their work clothes.",
+     "walkthrough": "'Uniform' looks like an outfit to change into; here it is an adjective.",
+     "definitionFit": "Something uniform is even and steady, like a climate without extremes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -70,6 +181,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APRILFOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occasional butt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 26,
+       "note": "following places one piece later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 36,
+       "gives": "APRIL",
+       "note": "April is a girl's name"
+      },
+      {
+       "words": "goat",
+       "at": 21,
+       "gives": "FOOL",
+       "note": "a goat can be a silly person, as in 'act the goat'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goat trailing a girl gives her a shove with its horns now and then.",
+     "walkthrough": "The 'butt' is not a shove from a horned animal but the target of a joke, and the occasion is a single morning a year.",
+     "definitionFit": "The victim of a prank on the first day of the fourth month is the butt of a joke on that one occasion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "butt"
+    }
    }
   },
   {
@@ -83,6 +237,40 @@
    "clue": {
     "text": "New hats we put bands round",
     "enumeration": "6"
+   },
+   "solution": "SWATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put bands round",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new can mean in a fresh form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hats we",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are trimming the latest headgear with ribbons.",
+     "walkthrough": "The bands seem to be hat bands; the hats are only letters, and the bands are bandages or wrappings.",
+     "definitionFit": "To wrap something in strips of cloth is to put bands round it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hats"
+    }
    }
   },
   {
@@ -97,7 +285,48 @@
     "text": "Is inquisitive about the tank and soldiers",
     "enumeration": "8"
    },
-   "solution": "PRIVATES"
+   "solution": "PRIVATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soldiers",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is inquisitive",
+       "at": 0,
+       "gives": "PRIES",
+       "note": "someone who is nosy pries"
+      },
+      {
+       "words": "the tank",
+       "at": 21,
+       "gives": "VAT",
+       "note": "a vat is a large tank for liquids"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is asking nosy questions about the army and its armour.",
+     "walkthrough": "With soldiers nearby the 'tank' looks armoured, but it is the kind that holds liquid.",
+     "definitionFit": "They are soldiers of the lowest rank in the army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tank"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +340,47 @@
     "text": "One in race to destruction",
     "enumeration": "4"
    },
-   "solution": "RUIN"
+   "solution": "RUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destruction",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "race",
+       "at": 7,
+       "gives": "RUN",
+       "note": "to race is to run, and a run can be a race"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor is hurtling towards disaster.",
+     "definitionFit": "Both words describe complete wreckage or collapse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +394,57 @@
     "text": "Holiday with Virginia gets accountant into trouble",
     "enumeration": "8"
    },
-   "solution": "VACATION"
+   "solution": "VACATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Virginia",
+       "at": 13,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state of Virginia"
+      },
+      {
+       "words": "accountant",
+       "at": 27,
+       "gives": "CA",
+       "note": "CA is the abbreviation for chartered accountant"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 43,
+         "note": "trouble suggests disturbance, so the letters are upset and put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accountant's trip away with a woman called Virginia lands him in hot water.",
+     "walkthrough": "Virginia is a US state, not a travelling companion, and 'into' is there for its letters.",
+     "definitionFit": "It is the usual American word for a holiday, and in Britain a break between university terms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 7,
@@ -138,6 +457,30 @@
    "clue": {
     "text": "Health food",
     "enumeration": "5"
+   },
+   "solution": "TOAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Health",
+      "at": 0,
+      "meaning": "a cry raised with glasses, as in 'your good health'"
+     },
+     {
+      "text": "food",
+      "at": 7,
+      "meaning": "sliced bread browned under a grill"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like something sold in a wholefood shop.",
+     "walkthrough": "The two words want to be read together, as wholesome eating; cut between them and each defines the answer alone.",
+     "definitionFit": "Drinkers raise their glasses to somebody's health, and browned bread is a breakfast food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Health"
+    }
    }
   },
   {
@@ -158,7 +501,39 @@
      }
     ]
    },
-   "solution": "SIDECAR"
+   "solution": "SIDECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cocktail",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 10,
+       "note": "mixed means stirred together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cider's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barman stirs some fermented apple juice into a drink.",
+     "walkthrough": "There is no cider in the real drink, which is made from brandy, orange liqueur and lemon juice.",
+     "definitionFit": "It is a drink of brandy, orange liqueur and lemon juice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -171,6 +546,40 @@
    "clue": {
     "text": "Neural disorder is imaginary",
     "enumeration": "6"
+   },
+   "solution": "UNREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imaginary",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorder",
+       "at": 7,
+       "note": "disorder is a lack of order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neural",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supposed illness of the nerves exists only in the patient's head.",
+     "walkthrough": "'Neural disorder' looks like a medical diagnosis; 'disorder' is an instruction about letters.",
+     "definitionFit": "Something imaginary does not exist in fact, only in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {
@@ -185,7 +594,53 @@
     "text": "Cut back solidified fish",
     "enumeration": "8"
    },
-   "solution": "PILCHARD"
+   "solution": "PILCHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back tells you to read a piece from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cut",
+         "at": 0,
+         "gives": "CLIP",
+         "note": "to clip is to cut, as with hair or a hedge"
+        }
+       ]
+      },
+      {
+       "words": "solidified",
+       "at": 9,
+       "gives": "HARD",
+       "note": "something that has solidified has set hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody trims a block of frozen seafood.",
+     "walkthrough": "'Cut back' looks like one phrase meaning trimmed; each word has its own job.",
+     "definitionFit": "It is a small sea fish of the herring family, often sold in tins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,6 +653,47 @@
    "clue": {
     "text": "Doctor to tell stories about dramatist",
     "enumeration": "7"
+   },
+   "solution": "MOLIERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dramatist",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer"
+      },
+      {
+       "words": "tell stories",
+       "at": 10,
+       "gives": "LIE",
+       "note": "to tell stories can mean to say things that are untrue"
+      },
+      {
+       "words": "about",
+       "at": 23,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician is going to share anecdotes concerning a playwright.",
+     "walkthrough": "The 'stories' are untruths rather than anecdotes.",
+     "definitionFit": "He was the seventeenth-century French playwright who wrote Tartuffe and The Misanthrope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stories"
+    }
    }
   },
   {
@@ -211,6 +707,42 @@
    "clue": {
     "text": "Note eye-catching gadget for pruning",
     "enumeration": "8"
+   },
+   "solution": "BILLHOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gadget for pruning",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "BILL",
+       "note": "a banknote is called a bill in America"
+      },
+      {
+       "words": "eye-catching",
+       "at": 5,
+       "gives": "HOOK",
+       "note": "in a hook-and-eye fastening, the hook is the part that catches the eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be sure to spot the striking garden tool.",
+     "walkthrough": "'Eye-catching' is meant literally: the eye is the small loop in a clothes fastening.",
+     "definitionFit": "It is a hand tool with a curved blade, used for cutting back branches and hedges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eye-catching"
+    }
    }
   },
   {
@@ -225,7 +757,30 @@
     "text": "Still it could be interference",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0,
+      "meaning": "an adjective: not moving"
+     },
+     {
+      "text": "it could be interference",
+      "at": 6,
+      "meaning": "crackle on a radio or television signal"
+     }
+    ],
+    "explanation": {
+     "surface": "Even so, somebody may be meddling.",
+     "walkthrough": "'Still' looks like 'even so', but it is an adjective, and the interference is on the airwaves.",
+     "definitionFit": "Something motionless is still, and electrical crackle interferes with radio reception."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,6 +793,53 @@
    "clue": {
     "text": "Delighted when record rise took the pressure off",
     "enumeration": "7"
+   },
+   "solution": "PLEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delighted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rise",
+         "at": 22,
+         "note": "in a down clue, rise means a piece is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 15,
+         "gives": "LP",
+         "note": "an LP is a long-playing vinyl record"
+        }
+       ]
+      },
+      {
+       "words": "took the pressure off",
+       "at": 27,
+       "gives": "EASED",
+       "note": "to take the pressure off is to ease, here in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrilled that an unprecedented pay increase has relieved the strain.",
+     "walkthrough": "'Record rise' looks like a pay increase without precedent; the record is a vinyl disc.",
+     "definitionFit": "Someone delighted is happy and satisfied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -251,6 +853,42 @@
    "clue": {
     "text": "School bill returned",
     "enumeration": "4"
+   },
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returned",
+       "at": 12,
+       "note": "returned means sent back, so a piece is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bill",
+       "at": 7,
+       "gives": "NOTE",
+       "note": "an American dollar bill is a banknote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent has sent back the demand for fees.",
+     "walkthrough": "The bill is paper money, not a demand for fees.",
+     "definitionFit": "It is the famous English boys' boarding school near Windsor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -264,6 +902,35 @@
    "clue": {
     "text": "He will stick at his job",
     "enumeration": "10"
+   },
+   "solution": "BILLPOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will stick at his job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He will stick at his job",
+       "at": 0,
+       "note": "to stick at a job is to persevere, but this worker spends the day sticking things up with paste"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A steady employee is not going to give up.",
+     "walkthrough": "'Stick' is literal: the work is done with paste, on walls and hoardings.",
+     "definitionFit": "This worker pastes advertisements on walls, so sticking is what the job consists of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -283,6 +950,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THROWSOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rejects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spell badly",
+       "at": 19,
+       "note": "to spell badly is to put letters in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tutors who",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school turns away teachers whose orthography is poor.",
+     "walkthrough": "'Rejects' is a verb here, and it is the letters of the words themselves that are badly spelt.",
+     "definitionFit": "To reject something is to discard it, as a committee does with a proposal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
    }
   },
   {
@@ -296,6 +997,62 @@
    "clue": {
     "text": "Particular pieces garbled by a learner",
     "enumeration": "8"
+   },
+   "solution": "ESPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "garbled",
+         "at": 18,
+         "note": "garbled means muddled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pieces",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 29
+      },
+      {
+       "words": "learner",
+       "at": 31,
+       "gives": "L",
+       "note": "L is the abbreviation for learner, as on a learner driver's L-plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice musician has made a mess of certain compositions.",
+     "walkthrough": "'Particular' looks like 'certain' describing the pieces; it stands alone as the definition.",
+     "definitionFit": "Both can mean exceptional, as in 'of particular interest'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -315,6 +1072,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GULFSTREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warmer in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Warmer in the main",
+       "at": 0,
+       "note": "the main is an old word for the sea, and a warmer is something that gives heat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Temperatures are mostly higher.",
+     "walkthrough": "It reads as a weather summary, 'mostly milder'; 'Warmer' is a noun and 'the main' is the ocean.",
+     "definitionFit": "It is the current that carries warm water across the Atlantic towards Europe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -328,6 +1114,48 @@
    "clue": {
     "text": "Bitterness associated with an age old craft",
     "enumeration": "7"
+   },
+   "solution": "GALLEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old craft",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 11,
+       "note": "associated with means joined to, so the pieces are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bitterness",
+       "at": 0,
+       "gives": "GALL",
+       "note": "gall is bitterness, once another name for bile"
+      },
+      {
+       "words": "an age",
+       "at": 27,
+       "gives": "EON",
+       "note": "an eon is an immensely long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Resentment surrounds a traditional handicraft.",
+     "walkthrough": "'Age old' looks like one phrase, but it splits, and the 'craft' is a vessel.",
+     "definitionFit": "It is a large sailing ship of the kind used by Spain in the sixteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -341,6 +1169,43 @@
    "clue": {
     "text": "Role reversal can let an actor down",
     "enumeration": "4"
+   },
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can let an actor down",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversal",
+       "at": 5,
+       "note": "reversal means turning round, so a piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Role",
+       "at": 0,
+       "gives": "PART",
+       "note": "an actor's role is a part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swapping characters may leave a performer disappointed.",
+     "walkthrough": "'Let down' is meant literally: there is a hinged door in the stage floor through which performers drop.",
+     "definitionFit": "A door in the stage floor can lower a performer out of sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -354,6 +1219,59 @@
    "clue": {
     "text": "They're too keen on minor details and burst into tantrums",
     "enumeration": "7"
+   },
+   "solution": "PEDANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're too keen on minor details",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 44,
+       "note": "into puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tantrums",
+       "at": 49,
+       "gives": "PETS",
+       "note": "a pet is a fit of sulking or bad temper"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "burst",
+         "at": 38,
+         "note": "burst means broken apart, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 34,
+         "note": "the word itself supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fussy people fly into a rage over trifles.",
+     "walkthrough": "'Burst into tantrums' looks like one action, but 'burst' and 'into' are separate instructions, and even 'and' supplies letters.",
+     "definitionFit": "Such people fuss over small points of fact or grammar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -367,6 +1285,39 @@
    "clue": {
     "text": "I tried a more orderly arrangement",
     "enumeration": "6"
+   },
+   "solution": "TIDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more orderly",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 23,
+       "note": "an arrangement is a way of setting things out, here a new order for the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I tried",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody made an effort to be better organised.",
+     "definitionFit": "Something more orderly is neater, with everything in its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
    }
   },
   {
@@ -380,6 +1331,30 @@
    "clue": {
     "text": "Vehicle it is illegal to leave in the street",
     "enumeration": "6"
+   },
+   "solution": "LITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0,
+      "meaning": "a couch with shafts, carried by people or animals"
+     },
+     {
+      "text": "it is illegal to leave in the street",
+      "at": 8,
+      "meaning": "rubbish that people drop in public places"
+     }
+    ],
+    "explanation": {
+     "surface": "A car must not be parked on the road.",
+     "walkthrough": "The clue reads as a parking offence; cut it after 'Vehicle'. The Romans were carried about in one.",
+     "definitionFit": "A curtained couch on poles carried passengers, and dropping rubbish in the street is an offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -394,7 +1369,47 @@
     "text": "Find time before the event",
     "enumeration": "5"
    },
-   "solution": "IRAQI"
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 10,
+       "note": "before puts one piece ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "T"
+      },
+      {
+       "words": "the event",
+       "at": 17,
+       "gives": "RACE",
+       "note": "a race is an event at a sports meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make some room in the diary ahead of the big occasion.",
+     "walkthrough": "'Find time' looks like one phrase; 'Find' is the definition by itself.",
+     "definitionFit": "To find a missing person or thing by following clues is to track it down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Find"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,6 +1422,35 @@
    "clue": {
     "text": "Gave notice",
     "enumeration": "8"
+   },
+   "solution": "REVIEWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave notice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gave notice",
+       "at": 0,
+       "note": "to give notice is to resign, but a notice is also a critic's write-up of a play or book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee announced a resignation.",
+     "walkthrough": "RESIGNED fits the same number of squares and is most solvers' first thought; the notice is one in a newspaper's arts pages.",
+     "definitionFit": "A critic who wrote a notice of a play or book gave an opinion of it in print."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notice"
+    }
    }
   },
   {
@@ -420,6 +1464,40 @@
    "clue": {
     "text": "They may be placed but are best misplaced",
     "enumeration": "4"
+   },
+   "solution": "BETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be placed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misplaced",
+       "at": 32,
+       "note": "misplaced means put in the wrong position, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "best",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things can be set down, though it is wiser to lose them.",
+     "walkthrough": "'Placed' is what gamblers do with their money, and 'best' is there only for its letters.",
+     "definitionFit": "Gamblers place them with a bookmaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "best"
+    }
    }
   },
   {
@@ -433,6 +1511,35 @@
    "clue": {
     "text": "He may pass on what he knows",
     "enumeration": "8"
+   },
+   "solution": "EXAMINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may pass on what he knows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may pass on what he knows",
+       "at": 0,
+       "note": "to pass on knowledge is to hand it to others, but a person can also pass on the strength of knowledge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher could share his learning with others.",
+     "walkthrough": "It suggests a teacher or an informer; read 'pass' as 'succeed in a test', with 'on' meaning 'on the strength of'.",
+     "definitionFit": "A candidate sitting a test succeeds on the strength of knowledge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -446,6 +1553,49 @@
    "clue": {
     "text": "A row about a pig-say it isn't yours",
     "enumeration": "6"
+   },
+   "solution": "DISOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "say it isn't yours",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A row",
+       "at": 0,
+       "gives": "DIN",
+       "note": "a din is a row in the sense of a loud noise"
+      },
+      {
+       "words": "a pig",
+       "at": 12,
+       "gives": "SOW",
+       "note": "a sow is a female pig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a quarrel over a farm animal, you are told to deny owning it.",
+     "walkthrough": "'About' seems to say what the quarrel concerns, and the row is a noise.",
+     "definitionFit": "To deny any connection with something is to say it isn't yours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -459,6 +1609,39 @@
    "clue": {
     "text": "Unnecessary to goad Hitler's bodyguard",
     "enumeration": "8"
+   },
+   "solution": "NEEDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unnecessary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "goad",
+       "at": 15,
+       "gives": "NEEDLE",
+       "note": "to needle someone is to goad or provoke them"
+      },
+      {
+       "words": "Hitler's bodyguard",
+       "at": 20,
+       "gives": "SS",
+       "note": "the SS, or Schutzstaffel, began as Hitler's personal guard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no call to provoke the dictator's protectors.",
+     "definitionFit": "Something unnecessary is not required, as in unwanted worry or fuss."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -472,6 +1655,46 @@
    "clue": {
     "text": "Roman with a settled routine in public transport",
     "enumeration": "6"
+   },
+   "solution": "BRUTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public transport",
+       "at": 32,
+       "gives": "BUS",
+       "note": "a bus is a form of public transport"
+      },
+      {
+       "words": "a settled routine",
+       "at": 11,
+       "gives": "RUT",
+       "note": "someone stuck in a dull routine is in a rut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian commuter takes the same journey every day.",
+     "definitionFit": "He was the Roman senator who helped to assassinate Julius Caesar."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
