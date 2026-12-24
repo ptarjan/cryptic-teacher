@@ -10,6 +10,8 @@ the week to 2026-12-24, tools/ci_reds.py):
   * a changed tests/test_*.py calls the tests it defines (tests/test_tests_are_called.py);
   * the SOURCE_CLUE_WRONG and SOURCE_ANSWER_WRONG rows of a changed puzzle, and the rows added or edited, hold
     against the puzzle file and sit in their own shard (tests/_source_rows.py);
+  * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
+    (tools/provenance.py's check);
   * a changed .py or .sh under tools/, tests/ or sync/:
       - parses (a .py);
       - binds no name of a module it imports to something else and then uses it as the module;
@@ -312,6 +314,23 @@ def ledger_problems(base, first, changed):
     return sorted(misfiled | {f"{table} {p}" for (table, _), f in faults.items() for p in f.problems})
 
 
+def provenance_problems(base, changed):
+    """What the changed puzzles' provenance says wrong at HEAD that it did not at `base`, one line each."""
+    import provenance
+
+    now = blobs(HEAD, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
+    # By id, so a puzzle moved to another year's folder is held against its old file.
+    paths = puzzle_paths(base, {Path(p).stem for p in now})
+    old = blobs(base, paths.values())
+
+    def findings(source):
+        puzzle = json.loads(source) if source else None
+        return provenance.check(puzzle) if isinstance(puzzle, dict) and "entries" in puzzle else []
+
+    return [f"{path}: {finding}" for path, source in sorted(now.items())
+            for finding in new_only(findings(source), findings(old.get(paths.get(Path(path).stem))))]
+
+
 def hold(base, tip):
     """(the commit to push for `tip`, what was held out of it, what goes out wrong), the last two one line each."""
     changed = git("diff-tree", "-r", "--no-renames", "--name-only", base, tip, text=True).split("\n")
@@ -358,6 +377,7 @@ def main(argv):
     bad += uncalled_problems(tests) if tests else []
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
+        bad += provenance_problems(base, changed)
     bad += script_problems(base, changed)
     for problem in bad:
         print(f"push_checks: {problem}")

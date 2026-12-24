@@ -5,6 +5,7 @@
 import _calls
 import _path  # puts tools/ on sys.path
 import ast
+import json
 import subprocess
 
 import push_checks
@@ -94,6 +95,24 @@ def test_what_the_base_already_had_is_not_refused(tmp_path, monkeypatch):
                   "tools/job.sh": "set -o pipefail\nps | grep -q x\n"}
     assert problems(tmp_path, monkeypatch, bad, {"tools/helper.py": "import fcntl\nimport os\n",
                                                  "tools/job.sh": "# moved down a line\n" + bad["tools/job.sh"]}) == []
+
+
+def test_a_puzzle_marked_unsolved_that_holds_an_answer(tmp_path, monkeypatch):
+    path = "puzzles/telegraph/1950/telegraph-7688.json"
+
+    def puzzle(origin):
+        return json.dumps({"id": "telegraph-7688", "number": 7688, "source": {}, "solutions": {"origin": origin},
+                           "entries": [{"number": 1, "direction": "across", "solution": "WORD"}]})
+
+    def refused(repo, origin):
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        push(repo, {"README": "x"})
+        push(repo, {path: puzzle(origin)})
+        monkeypatch.setattr(push_checks, "REPO", repo)
+        return [p for p in push_checks.provenance_problems("HEAD^", [path]) if "solutions.origin" in p]
+
+    assert len(refused(tmp_path / "unsolved", "unsolved")) == 1
+    assert refused(tmp_path / "published", "published") == []
 
 
 if __name__ == "__main__":
