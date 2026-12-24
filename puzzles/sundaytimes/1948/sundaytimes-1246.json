@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -120,10 +121,33 @@
     ]
    },
    "solution": "NORWAYANDSWEDEN",
-   "annotationWithheld": {
-    "why": "'There's new sand now ready here.': NEW SAND NOW READY is an exact anagram of the answer, but every one of those words is fodder and no other word signals an anagram, so 'new' or 'ready' would have to do two jobs",
-    "clue": "There's new sand now ready here.",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 27,
+      "note": "the place where the scene is set, left for the letters to name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "new sand now ready",
+       "at": 8,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beach has just had a fresh delivery and is open to visitors.",
+     "walkthrough": "'here' gives almost nothing away, so the letters and the enumeration must do the work: look for two neighbouring countries joined by a short word.",
+     "definitionFit": "The adverb points to a location, and these two Scandinavian neighbours together are the location meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sand"
+    }
    }
   },
   {
@@ -897,40 +921,10 @@
     "enumeration": "4"
    },
    "solution": "TOWN",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "A place",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 8,
-       "note": "in says the letters are all to be found within something, though not in the same order"
-      }
-     ],
-     "parts": [
-      {
-       "words": "1 across",
-       "at": 11,
-       "gives": "WONT",
-       "note": "this points to the answer at 1 across, which is WONT"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Directions are given to a spot somewhere across the way.",
-     "walkthrough": "The signal is a thin one: 'in' says only that the letters can be found there, and the solver has to see that their order changes.",
-     "definitionFit": "A settlement such as Reading or Swindon is one kind of place."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "across"
-    }
+   "annotationWithheld": {
+    "why": "'A place in 1 across': the answer is an anagram of WONT, the solution at 1 across, but no word signals the anagram, and the fodder is a cross-reference and not printed in the clue, so the old unsignalled-anagram convention does not cover it.",
+    "clue": "A place in 1 across.",
+    "answer": "TOWN"
    }
   },
   {
