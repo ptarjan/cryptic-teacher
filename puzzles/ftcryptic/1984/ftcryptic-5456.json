@@ -15,8 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
+  "printed": {
+   "1-across": "HARDWARE",
+   "2-down": "RUNNINGIN",
+   "4-down": "RIOTOUS",
+   "5-across": "ICICLE",
+   "7-down": "CHAIR",
+   "8-down": "EPHEMERA",
+   "9-down": "ATOMIC",
+   "10-across": "MINER",
+   "11-across": "OSTEOPATH",
+   "12-across": "RAINSTORM",
+   "13-across": "SCRUM",
+   "22-across": "SINEW"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "WORDSWORDSWORDS",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CROSSWORDPUZZLE",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CHOPPER",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "NYLON",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ERNEST",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +77,58 @@
     "text": "Computer equipment to go fast about random draw",
     "enumeration": "8"
    },
-   "solution": "HARDWARE"
+   "solution": "HARDWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Computer equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to go fast",
+       "at": 19,
+       "gives": "HARE",
+       "note": "to hare is to run very quickly, like the animal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "random",
+         "at": 36,
+         "note": "random means in no fixed order, so the letters it describes are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "draw",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Computing gear is set to race through a lottery-style draw.",
+     "walkthrough": "'About' looks like 'concerning', but here it means surrounding; 'draw' is not a lottery, just four letters to jumble.",
+     "definitionFit": "The physical parts of a machine, as opposed to its programs, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +141,52 @@
    "clue": {
     "text": "Comedy I heard in the bones",
     "enumeration": "6"
+   },
+   "solution": "HUMERI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bones",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "HUMER",
+       "indicators": [
+        {
+         "text": "heard",
+         "at": 9,
+         "note": "heard means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Comedy",
+         "at": 0,
+         "gives": "HUMOUR",
+         "note": "comedy is humour, in the British spelling"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels a funny show deep in their skeleton.",
+     "walkthrough": "The answer is a Latin plural, so it ends in I. These are the long bones above the elbow, traditionally linked with the 'funny bone'.",
+     "definitionFit": "These are the upper-arm parts of the skeleton, one running from each shoulder to the elbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bones"
+    }
    }
   },
   {
@@ -63,7 +207,31 @@
      }
     ]
    },
-   "solution": "RUNNINGIN"
+   "solution": "RUNNINGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arresting",
+      "at": 0,
+      "meaning": "police slang for taking a suspect to the station"
+     },
+     {
+      "text": "so please pass?",
+      "at": 11,
+      "meaning": "British drivers of a new car once put a notice in the back window asking others to overtake, as the engine had to be driven gently at first"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody striking to look at asks politely to be let by.",
+     "walkthrough": "'Arresting' looks like 'striking', but it is what the police do. The second half recalls the old British car sticker that ended 'please pass'.",
+     "definitionFit": "Police officers do this to suspects, and it is also what a gently driven new engine is doing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Arresting"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,6 +254,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WORDSWORDSWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Hamlet speech",
+      "at": 0,
+      "meaning": "the prince's reply when Polonius asks what he is reading, in Act 2 of the play"
+     },
+     {
+      "text": "you see all around",
+      "at": 22,
+      "meaning": "look about you on this page and this is what is printed everywhere, clue after clue"
+     }
+    ],
+    "explanation": {
+     "surface": "A line of Shakespeare's prince seems to be on display everywhere.",
+     "walkthrough": "Hamlet's famous soliloquy is the tempting place to look, but this is his curt answer to Polonius about his book.",
+     "definitionFit": "Hamlet says it when asked what he reads, and it also describes the text surrounding any reader."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -100,7 +293,45 @@
     "text": "Causing disturbance port to America",
     "enumeration": "7"
    },
-   "solution": "RIOTOUS"
+   "solution": "RIOTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Causing disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "port",
+       "at": 20,
+       "gives": "RIO",
+       "note": "Rio is the everyday name of a large Brazilian seaport"
+      },
+      {
+       "words": "to",
+       "at": 25
+      },
+      {
+       "words": "America",
+       "at": 28,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble is brewing over a harbour, or a drink, sent to the States.",
+     "walkthrough": "'Port to America' sounds like a shipment, but it is read straight through as three short pieces.",
+     "definitionFit": "A mob that disturbs the peace is behaving this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +345,35 @@
     "text": "It gives one a chill, keeps in suspense",
     "enumeration": "6"
    },
-   "solution": "ICICLE"
+   "solution": "ICICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives one a chill, keeps in suspense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives one a chill, keeps in suspense",
+       "at": 0,
+       "note": "the chill is real cold and the suspense is literal hanging, as from a gutter in winter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thriller frightens its audience and holds them on edge.",
+     "walkthrough": "It reads like praise for a horror film; take both 'chill' and 'suspense' physically.",
+     "definitionFit": "A frozen spike of water is cold to the touch and stays hanging from a roof edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspense"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,6 +392,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CROSSWORDPUZZLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is it, so fill it in!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is it, so fill it in!",
+       "at": 0,
+       "note": "'this' is the very thing in front of the solver, with its blank squares waiting for letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official pushes a form across the desk and demands it be completed.",
+     "walkthrough": "It could be any form, but 'this' points at the page you are looking at.",
+     "definitionFit": "The solver is holding one, and its empty grid has to be completed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "This"
+    }
    }
   },
   {
@@ -147,7 +435,48 @@
     "text": "Tea about one for the professor",
     "enumeration": "5"
    },
-   "solution": "CHAIR"
+   "solution": "CHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the professor",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tea",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "char is British slang for tea, from the Chinese word"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic is served a cup at around one o'clock.",
+     "walkthrough": "'About one' looks like a time of day; split it, and 'about' describes one piece wrapped round another.",
+     "definitionFit": "A university post held by a professor, and by extension the person who holds it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +490,39 @@
     "text": "Mere heap in bad state that's short-lived",
     "enumeration": "8"
    },
-   "solution": "EPHEMERA"
+   "solution": "EPHEMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's short-lived",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in bad state",
+       "at": 10,
+       "note": "something in a bad state is in disorder, so the letters it describes are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mere heap",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rickety pile of junk will not last long.",
+     "definitionFit": "Things such as tickets and posters are meant to last only briefly, and mayflies share the name for the same reason."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heap"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,7 +536,35 @@
     "text": "Descriptive of pile or the energy making it",
     "enumeration": "6"
    },
-   "solution": "ATOMIC"
+   "solution": "ATOMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of pile or the energy making it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of pile or the energy making it",
+       "at": 0,
+       "note": "the pile is an early nuclear reactor, built of stacked graphite blocks, and the same adjective goes with its kind of power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a heap, or the hard work of building it up.",
+     "walkthrough": "'Pile' suggests a heap or a fortune; it is the old name for a nuclear reactor.",
+     "definitionFit": "The adjective goes before both 'pile', an early reactor, and 'energy', nuclear power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pile"
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +578,42 @@
     "text": "Underground man contributes to steam, in error",
     "enumeration": "5"
    },
-   "solution": "MINER"
+   "solution": "MINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underground man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contributes to",
+       "at": 16,
+       "note": "contributes to says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steam, in error",
+       "at": 31,
+       "gives": "MINER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London Tube worker lets off steam by mistake.",
+     "walkthrough": "'Underground' suggests the London Tube railway, but this man works at a coalface.",
+     "definitionFit": "Someone who digs coal works below the surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underground"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,7 +627,35 @@
     "text": "One who manipulates people",
     "enumeration": "9"
    },
-   "solution": "OSTEOPATH"
+   "solution": "OSTEOPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who manipulates people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who manipulates people",
+       "at": 0,
+       "note": "the manipulating is done by hand, on joints and muscles, to relieve pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schemer bends others to their will.",
+     "walkthrough": "It sounds like a cunning plotter, but the manipulation is physical and the people are patients.",
+     "definitionFit": "This practitioner treats patients by moving and pressing their bones and muscles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "manipulates"
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +669,47 @@
     "text": "Artist in row comes down heavily",
     "enumeration": "9"
    },
-   "solution": "RAINSTORM"
+   "solution": "RAINSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comes down heavily",
+      "at": 14,
+      "note": "a verb phrase standing for a noun: it says what this kind of weather does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "in",
+       "at": 7
+      },
+      {
+       "words": "row",
+       "at": 10,
+       "gives": "STORM",
+       "note": "a row, rhyming with 'cow', is a noisy quarrel or uproar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter caught up in a quarrel takes a very stern line.",
+     "walkthrough": "'Comes down heavily' sounds like a stern judgement, but it is meant literally, of weather.",
+     "definitionFit": "A downpour is water falling hard from the sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heavily"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,7 +723,58 @@
     "text": "Forward characters of side cleverly roughing up, mauling here?",
     "enumeration": "5"
    },
-   "solution": "SCRUM"
+   "solution": "SCRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forward characters of side cleverly roughing up, mauling here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Forward characters of",
+       "at": 0,
+       "note": "characters are letters, and the forward ones are those at the front of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "side",
+       "at": 22
+      },
+      {
+       "words": "cleverly",
+       "at": 27
+      },
+      {
+       "words": "roughing",
+       "at": 36
+      },
+      {
+       "words": "up",
+       "at": 45
+      },
+      {
+       "words": "mauling",
+       "at": 49
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Rugby forwards craftily rough up the opposition in a melee.",
+     "walkthrough": "The whole clue is also the definition. In rugby the forwards are the heavy players who bind together and push against the other side's.",
+     "definitionFit": "In rugby this is where the forwards of each side pack down and shove, with some sly rough play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,6 +787,55 @@
    "clue": {
     "text": "First of 5 sticks, we hear, for living in?",
     "enumeration": "6"
+   },
+   "solution": "IGLOOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for living in?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First of 5",
+       "at": 0,
+       "gives": "I",
+       "note": "counting to five, the first number is one, written as the Roman numeral I"
+      },
+      {
+       "op": "homophone",
+       "spelt": "GLOOS",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 19,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sticks",
+         "at": 11,
+         "gives": "GLUES",
+         "note": "sticks here is a verb, meaning fastens with adhesive"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has the first of five sticks to build a home with.",
+     "walkthrough": "'Sticks' looks like a bundle of wood, but it is a verb.",
+     "definitionFit": "They are Inuit dwellings built from blocks of snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sticks"
+    }
    }
   },
   {
@@ -257,6 +849,35 @@
    "clue": {
     "text": "Butcher's bicycle?",
     "enumeration": "7"
+   },
+   "solution": "CHOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butcher's bicycle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Butcher's bicycle?",
+       "at": 0,
+       "note": "one word names both a meat-cutter's cleaver and a 1970s British child's bike with high handlebars, made by Raleigh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The butcher's delivery bike stands outside the shop.",
+     "walkthrough": "It suggests the old delivery bike with a basket; think instead of the butcher's heavy blade.",
+     "definitionFit": "It is a cleaver for cutting meat, and also a Raleigh bike with a long seat and tall handlebars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bicycle"
+    }
    }
   },
   {
@@ -270,6 +891,58 @@
    "clue": {
     "text": "Old stages since broken down in boat",
     "enumeration": "9"
+   },
+   "solution": "PROSCENIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old stages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boat",
+       "at": 32,
+       "gives": "PROA",
+       "note": "a proa is a Malay or Pacific sailing craft with an outrigger"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken down",
+         "at": 17,
+         "note": "broken down means taken to bits, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "since",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former legs of a voyage came to grief when the vessel failed.",
+     "walkthrough": "'Old stages' suggests phases of a journey or the past; these ones are in theatres, and the answer is a Latin plural.",
+     "definitionFit": "In ancient theatres these were the platforms on which the actors performed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stages"
+    }
    }
   },
   {
@@ -283,6 +956,69 @@
    "clue": {
     "text": "He's in County initially to acquire temporary use. County?",
     "enumeration": "8"
+   },
+   "solution": "CHESHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County?",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 15,
+           "note": "initially asks for just the opening letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "County",
+           "at": 8
+          }
+         ]
+        },
+        {
+         "words": "to acquire temporary use",
+         "at": 25,
+         "gives": "HIRE",
+         "note": "to hire something is to pay to use it for a while"
+        }
+       ]
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HES",
+       "note": "the apostrophe is ignored, leaving three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man visits a shire, at first only to rent somewhere for a while.",
+     "walkthrough": "'County' appears twice: the first supplies only a letter, and the second is the definition.",
+     "definitionFit": "It is an example of an English county, in the north-west and known for its cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "County"
+    }
    }
   },
   {
@@ -296,6 +1032,56 @@
    "clue": {
     "text": "I will leave hag doing scrubbing, downcast",
     "enumeration": "7"
+   },
+   "solution": "HANGDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "downcast",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scrubbing",
+       "at": 23,
+       "note": "scrubbing is vigorous rubbing about, so the letters are churned into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "will leave",
+         "at": 2,
+         "note": "something that will leave goes away, so it is taken out of what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hag doing",
+         "at": 13
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gloomily walks away from an old crone cleaning the floor.",
+     "walkthrough": "'I' looks like the speaker, but it is just a letter to be removed before the rest are rearranged.",
+     "definitionFit": "Someone with a dejected or shamefaced look has this kind of expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -309,6 +1095,40 @@
    "clue": {
     "text": "Language singer manfully takes in",
     "enumeration": "6"
+   },
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 25,
+       "note": "to take in is to contain, so the answer lies within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer manfully",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist bravely masters a foreign tongue.",
+     "walkthrough": "'Takes in' sounds like 'understands', but here it means 'contains'.",
+     "definitionFit": "It is the tongue spoken in Berlin and Vienna."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -322,6 +1142,51 @@
    "clue": {
     "text": "What can entertain the masses? Six does, explosively",
     "enumeration": "6"
+   },
+   "solution": "VIDEOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What can entertain the masses?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Six",
+       "at": 31,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "explosively",
+         "at": 41,
+         "note": "explosively suggests things blown apart, so the letters land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "does",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Six female deer put on a dynamite show for the crowd.",
+     "walkthrough": "'Does' can look like female deer after a number, but it is only fodder.",
+     "definitionFit": "Recorded films and clips are popular viewing for a wide public."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
    }
   },
   {
@@ -335,6 +1200,60 @@
    "clue": {
     "text": "Cooker is running without top for the meat",
     "enumeration": "7"
+   },
+   "solution": "VENISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the meat",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without top",
+         "at": 18,
+         "note": "without top means the first letter is missing, as this is a down clue"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cooker",
+         "at": 0,
+         "gives": "OVEN",
+         "note": "an oven is a kitchen appliance for baking and roasting"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 7
+      },
+      {
+       "words": "running",
+       "at": 10,
+       "gives": "ON",
+       "note": "a machine that is running is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The stove is going with its lid off to do the roast.",
+     "walkthrough": "The surface keeps 'is running' together, but the two words supply separate pieces.",
+     "definitionFit": "It is the flesh of deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -348,6 +1267,64 @@
    "clue": {
     "text": "Headless giant swallows badly. It's grating",
     "enumeration": "6"
+   },
+   "solution": "GRILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's grating",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 15,
+       "note": "swallows means takes inside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Headless",
+         "at": 0,
+         "note": "headless means the opening letter has been cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "giant",
+         "at": 9,
+         "gives": "OGRE",
+         "note": "an ogre is a man-eating giant of fairy tales"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "words": "badly",
+       "at": 24,
+       "gives": "ILL",
+       "note": "ill can be an adverb meaning badly, as in 'ill-treated'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decapitated monster makes an unpleasant noise as it gulps.",
+     "walkthrough": "'Grating' looks like a description of an irritating noise, but it is a noun.",
+     "definitionFit": "A framework of metal bars covering an opening, such as a window or vent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grating"
+    }
    }
   },
   {
@@ -362,7 +1339,51 @@
     "text": "Tissue is coming back fresh",
     "enumeration": "5"
    },
-   "solution": "PINER"
+   "solution": "SINEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tissue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 10,
+         "note": "coming back means returning, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "fresh",
+       "at": 22,
+       "gives": "NEW",
+       "note": "fresh means recently made or not used before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A paper handkerchief has returned from the wash as good as new.",
+     "walkthrough": "'Tissue' suggests a paper handkerchief, but it is the kind found in the body.",
+     "definitionFit": "It is the tough fibrous material, a tendon, that joins muscle to bone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tissue"
+    }
+   }
   },
   {
    "number": 23,
@@ -375,6 +1396,35 @@
    "clue": {
     "text": "A yarn associated with a leg pull",
     "enumeration": "5"
+   },
+   "solution": "NYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A yarn associated with a leg pull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A yarn associated with a leg pull",
+       "at": 0,
+       "note": "the yarn is a synthetic thread, and the leg pull is the tugging on of a stocking made from it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spins a tall story to tease a friend.",
+     "walkthrough": "'Yarn' and 'leg pull' both suggest a hoax; take the yarn as thread and the pull as dressing.",
+     "definitionFit": "This synthetic fibre is what stockings, pulled on over the legs, are often made of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yarn"
+    }
    }
   },
   {
@@ -388,6 +1438,44 @@
    "clue": {
     "text": "Coe — runner, unexpectedly one who gives up?",
     "enumeration": "9"
+   },
+   "solution": "RENOUNCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who gives up?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unexpectedly",
+       "at": 14,
+       "note": "unexpectedly means not in the way foreseen, so the letters turn up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coe",
+       "at": 0
+      },
+      {
+       "words": "runner",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The athlete Sebastian Coe surprises everyone by dropping out of a race.",
+     "walkthrough": "Sebastian Coe was a British middle-distance champion, who won Olympic 1500 metres gold in 1980 and 1984. His name is only fodder here.",
+     "definitionFit": "Somebody who formally abandons a claim, a right or a habit does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -401,6 +1489,44 @@
    "clue": {
     "text": "\"Misuses\" till rates affected",
     "enumeration": "9"
+   },
+   "solution": "ILLTREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misuses",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "affected",
+       "at": 21,
+       "note": "affected means altered by something, so the letters end up in a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "till",
+       "at": 10
+      },
+      {
+       "words": "rates",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Abuses at the cash desk have had an effect on prices.",
+     "walkthrough": "'Till' and 'rates' suggest shop money, but both words are only letters to rearrange.",
+     "definitionFit": "Someone who abuses a person or animal handles them cruelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "till"
+    }
    }
   },
   {
@@ -412,8 +1538,70 @@
    },
    "length": 5,
    "clue": {
-    "text": "Enthusiasm gets number back for English in a reign",
+    "text": "Enthusiasm gets number back for English in a region",
     "enumeration": "5"
+   },
+   "solution": "ZONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a region",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "gets says that something new is received into the word"
+      },
+      {
+       "text": "for",
+       "at": 28,
+       "note": "for means in place of, so one thing is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enthusiasm",
+       "at": 0,
+       "gives": "ZEAL",
+       "note": "zeal is eager devotion to a cause"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 23,
+         "note": "back means going the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 16,
+         "gives": "NO",
+         "note": "no is the abbreviation for number, from the Latin numero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local keenness earns a performer an encore, to English delight.",
+     "walkthrough": "'For' looks like 'on behalf of', but it means 'in exchange for': one piece replaces another.",
+     "definitionFit": "The adjective describes something belonging to a particular area or belt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -427,6 +1615,35 @@
    "clue": {
     "text": "He's important in a play",
     "enumeration": "6"
+   },
+   "solution": "ERNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's important in a play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's important in a play",
+       "at": 0,
+       "note": "it points to the title of Oscar Wilde's comedy, where being a man of this name, or sounding like one, is what matters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading actor has a major role on stage.",
+     "walkthrough": "It could be any leading role; 'important' nods to Wilde's 'The Importance of Being Earnest', whose title puns on a man's name.",
+     "definitionFit": "In Wilde's comedy it is the name both young men claim, because their sweethearts insist on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "important"
+    }
    }
   },
   {
@@ -440,6 +1657,59 @@
    "clue": {
     "text": "Heath — one in stake before time?",
     "enumeration": "8"
+   },
+   "solution": "ANTEDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before time?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stake",
+       "at": 15,
+       "gives": "ANTE",
+       "note": "an ante is a stake put up in poker before the deal"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Heath",
+         "at": 0,
+         "gives": "TED",
+         "note": "Ted, or Edward, Heath was the British prime minister from 1970 to 1974"
+        },
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "A",
+         "note": "a can stand for one, as in 'a dozen'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The former prime minister Heath joins a gamble too early.",
+     "walkthrough": "'Heath' could be moorland, but it is the politician.",
+     "definitionFit": "To put an earlier day on a document than the true one is to place it ahead of its time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heath"
+    }
    }
   }
  ]
