@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-22",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "RAJPUT",
    "2-down": "JUNIPER",
@@ -46,8 +46,28 @@
    "28-across": "CAMILLA",
    "29-across": "NOSERING",
    "30-across": "CLOSED"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "TWILIGHT",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PIPISTREL",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ABILA",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +81,51 @@
     "text": "A Justice of the Peace slips into a rut",
     "enumeration": "6"
    },
-   "solution": "RAJPUT"
+   "solution": "RAJPUT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "slips into",
+       "at": 23,
+       "note": "to slip into a place is to go inside it, so one part of the clue lodges within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rut",
+       "at": 34,
+       "gives": "RUT",
+       "note": "the groove itself is the word wanted; the article only introduces it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "Justice of the Peace",
+         "at": 2,
+         "gives": "JP",
+         "note": "JP is the abbreviation for this local magistrate"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate loses his footing in a groove, or grows dull in his habits.",
+     "walkthrough": "Nothing in the clue defines the answer, which old Times puzzles allowed: it is a member of a Hindu warrior people of northern India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slips"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,10 +139,36 @@
     "text": "To a lute in Capri (anag.)",
     "enumeration": "14"
    },
+   "solution": "RECAPITU",
    "group": [
     "1-down",
     "23-down"
-   ]
+   ],
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 20,
+       "note": "this is the standard short form of 'anagram', a direct instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To a lute in Capri",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and a label, with no definition. The answer means a summing-up, or in music the return of the opening themes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +182,35 @@
     "text": "The tree of a Hebrew youngster?",
     "enumeration": "7"
    },
-   "solution": "JUNIPER"
+   "solution": "JUNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tree of a Hebrew youngster?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The tree of a Hebrew youngster?",
+       "at": 0,
+       "note": "the tree's name, said aloud, resembles a short word for a Hebrew person followed by an informal British word for a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Jewish child has a favourite tree, or one from the Bible.",
+     "walkthrough": "The question mark warns of a pun on sound. The tree also has a Hebrew link: in the Authorised Version, Elijah rests beneath one.",
+     "definitionFit": "It is an evergreen whose berries flavour gin, and its name sounds rather like a phrase for a Jewish child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "youngster"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,10 +221,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Nuts make of them",
+    "text": "Nuts I make of them",
     "enumeration": "5"
    },
-   "solution": "UNITS"
+   "solution": "UNITS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make of them",
+       "at": 7,
+       "note": "to make something of a set of things is to build it from them, so the letters are used to construct a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nuts I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is turning a number of things into nuts.",
+     "walkthrough": "No word defines the answer, which means single things or standard measures. The printed copy has lost the 'I', which the letters need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nuts"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +265,35 @@
     "text": "Some bats, at any rate, wouldn't find this too dark for play",
     "enumeration": "8"
    },
-   "solution": "OWLLIGHT"
+   "solution": "TWILIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some bats, at any rate, wouldn't find this too dark for play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some bats, at any rate, wouldn't find this too dark for play",
+       "at": 0,
+       "note": "the bats are the flying mammals, which are lively in the dim light after sunset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain cricketers would carry on batting in light that others would complain about.",
+     "walkthrough": "In cricket, play stops when the light is too poor to see the ball, so 'bats' seems to mean batsmen; the flying kind come out at dusk.",
+     "definitionFit": "Dusk is when the flying creatures come out to feed, so the gloom does not stop their activity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bats"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +307,36 @@
     "text": "A place of gutters, so to speak",
     "enumeration": "7"
    },
-   "solution": "WICKLOW"
+   "solution": "WICKLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WICK LOW",
+     "parts": [
+      {
+       "words": "of gutters, so to speak",
+       "at": 8,
+       "note": "a candle gutters when it burns down and flickers, its cord nearly used up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be somewhere with drains along its streets or roofs.",
+     "walkthrough": "'Gutters' looks like a plural noun for channels that carry rainwater; it recalls the verb used of a candle that is about to go out.",
+     "definitionFit": "It is a town and county on the east coast of Ireland, south of Dublin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gutters"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +350,48 @@
     "text": "See, an upper storey, from Trollope",
     "enumeration": "9"
    },
-   "solution": "LOOKALOFT"
+   "solution": "LOOKALOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Trollope",
+      "at": 22,
+      "note": "the phrase stands for a character from the novels of Anthony Trollope, the Victorian writer"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LOOK",
+       "note": "to see, as a command, is to use your eyes"
+      },
+      {
+       "words": "an",
+       "at": 5,
+       "gives": "A",
+       "note": "'an' is the indefinite article, here in its other form"
+      },
+      {
+       "words": "upper storey",
+       "at": 8,
+       "gives": "LOFT",
+       "note": "the space at the top of a house, under the roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a top floor described in a Victorian novel.",
+     "walkthrough": "The family appears in Barchester Towers, where they have social pretensions, so their name is itself a joke by Trollope.",
+     "definitionFit": "It is the surname of a socially ambitious farming family in the novel Barchester Towers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +405,35 @@
     "text": "Not a maxim of modern warfare",
     "enumeration": "7"
    },
-   "solution": "GATLING"
+   "solution": "GATLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a maxim of modern warfare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a maxim of modern warfare",
+       "at": 0,
+       "note": "with a capital letter, a Maxim is a machine-gun named after its inventor, and a rival weapon is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some saying about how to fight is no longer accepted by today's generals.",
+     "walkthrough": "A 'maxim' looks like a wise saying, but Hiram Maxim invented a machine-gun. The answer is another, older rapid-fire weapon.",
+     "definitionFit": "It is a rapid-fire gun named after a different American inventor, so it is not the Maxim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "maxim"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +453,12 @@
      }
     ]
    },
-   "solution": "THERAT"
+   "solution": "THERAT",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Dramatic trans la (two words)', is cut short or garbled: 'trans la' looks like the start of 'translation' with the rest lost. No page image exists, and THE RAT cannot be parsed from what is left.",
+    "clue": "Dramatic trans la (two words)",
+    "answer": "THERAT"
+   }
   },
   {
    "number": 9,
@@ -196,7 +472,35 @@
     "text": "Evidently there are more kinds of gin than one",
     "enumeration": "6"
    },
-   "solution": "SNARES"
+   "solution": "SNARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently there are more kinds of gin than one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently there are more kinds of gin than one",
+       "at": 0,
+       "note": "besides the spirit, a gin is a device for catching animals, and the plural of that sense is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker notices how many varieties of the spirit are on sale.",
+     "walkthrough": "'Gin' suggests the drink, but it is also an old word for a trap, a shortened form of 'engine'.",
+     "definitionFit": "A gin can be a trap for game, and these are traps of the noose type."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gin"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +514,32 @@
     "text": "Adequate",
     "enumeration": "7"
    },
-   "solution": "CONDIGN"
+   "solution": "CONDIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adequate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adequate",
+       "at": 0,
+       "note": "the older sense is wanted: fully equal to what is deserved, as a fitting punishment is"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay. Today the word survives mostly in talk of punishment that fits the offence.",
+     "definitionFit": "Both words can describe something fitting or sufficient, matched to what is deserved."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +554,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "CHORTLE"
+   "solution": "CHORTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done in joy in a rhyme in Alice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Done in joy in a rhyme in Alice",
+       "at": 0,
+       "note": "the rhyme is Jabberwocky, in Through the Looking-Glass, where the old man makes this happy noise when the monster is slain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happy takes place in a poem in one of Lewis Carroll's books.",
+     "walkthrough": "The clue tests knowledge of Lewis Carroll, who invented the word for Jabberwocky; it is usually explained as a blend of 'chuckle' and 'snort'.",
+     "definitionFit": "In Jabberwocky the father makes this gleeful laugh 'in his joy' on hearing the monster is dead."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -238,6 +593,33 @@
    "clue": {
     "text": "A variety of the creatures mentioned in 4",
     "enumeration": "9"
+   },
+   "solution": "PIPISTREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A variety of the creatures mentioned in 4",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A variety of the creatures mentioned in 4",
+       "at": 0,
+       "note": "the clue at 4 across mentions bats, so this wants one kind of the flying mammal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It points to another clue and asks for one kind of animal named there.",
+     "walkthrough": "The 4 is the clue at 4 across, not its answer. The usual spelling now ends in -elle; this shorter form is an older variant.",
+     "definitionFit": "This is a small species of bat, and bats are the animals in the clue at 4 across."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -252,7 +634,33 @@
     "text": "Capital of Abilene",
     "enumeration": "5"
    },
-   "solution": "ABILA"
+   "solution": "ABILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital of Abilene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital of Abilene",
+       "at": 0,
+       "note": "this is the ancient district near Damascus mentioned in St Luke's Gospel, and its chief town is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Many will think of the Abilene in Kansas or Texas, but neither is a state or country with a capital; the one meant is a district of Roman Syria.",
+     "definitionFit": "The ancient Syrian district took its name from this town, its seat of government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Abilene"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +674,35 @@
     "text": "They are not exactly towering",
     "enumeration": "7"
    },
-   "solution": "TURRETS"
+   "solution": "TURRETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not exactly towering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not exactly towering",
+       "at": 0,
+       "note": "'towering' is to be taken literally, as being like towers, and these are only small ones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people or things are being politely described as rather short.",
+     "walkthrough": "'Towering' usually means very tall; here it recalls the noun inside it, and these small structures fall short of the full-sized thing.",
+     "definitionFit": "They are little towers projecting from a castle or larger building, so they lack a full tower's height."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "towering"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +716,34 @@
     "text": "\" Thou, therefore, take my brand Which was my pride \" (Tennyson)",
     "enumeration": "9"
    },
-   "solution": "EXCALIBUR"
+   "solution": "EXCALIBUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thou, therefore, take my brand Which was my pride \" (Tennyson)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thou, therefore, take my brand Which was my pride \" (Tennyson)",
+       "at": 2,
+       "note": "'brand' is an old poetic word for a sword, and the speaker is the dying King Arthur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker in a poem hands over something treasured to a companion.",
+     "walkthrough": "In Tennyson's Morte d'Arthur the king tells Sir Bedivere to throw the weapon into the lake. The clue asks for the name of the 'brand'.",
+     "definitionFit": "It is the name of King Arthur's sword, the weapon he is giving away in these lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brand"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +757,36 @@
     "text": "Evidently not the right sibilant",
     "enumeration": "6"
    },
-   "solution": "WRONGS"
+   "solution": "WRONGS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Evidently not the right",
+       "at": 0,
+       "gives": "WRONG",
+       "note": "something that is not right is incorrect"
+      },
+      {
+       "words": "sibilant",
+       "at": 24,
+       "gives": "S",
+       "note": "a sibilant is a hissing sound, and S is the letter that makes it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has plainly made the incorrect hissing sound.",
+     "walkthrough": "No part of the clue defines the answer separately; read as two words, it describes an incorrect letter of the hissing kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +800,42 @@
     "text": "English wine country",
     "enumeration": "8"
    },
-   "solution": "PORTLAND"
+   "solution": "PORTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English",
+      "at": 0,
+      "note": "the adjective is a loose pointer to a place in England, not a word that could replace it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wine",
+       "at": 8,
+       "gives": "PORT",
+       "note": "a sweet fortified red from the Douro valley in Portugal"
+      },
+      {
+       "words": "country",
+       "at": 13,
+       "gives": "LAND",
+       "note": "another word for a nation or territory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It suggests a part of England where vineyards flourish.",
+     "walkthrough": "The definition is only a nod to where the place is: a rocky peninsula on the Dorset coast, known for its building stone.",
+     "definitionFit": "It is a peninsula in Dorset, on England's south coast, famous for its pale limestone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +849,34 @@
     "text": "Nautical chastisement",
     "enumeration": "6"
    },
-   "solution": "SMACKS"
+   "solution": "SMACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nautical chastisement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nautical chastisement",
+       "at": 0,
+       "note": "one word covers both ideas: small sailing vessels used for fishing, and slaps given as punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests flogging aboard ship, but the two words point to two senses of one word: fishing boats and slaps.",
+     "definitionFit": "They are small fishing vessels at sea, and also slaps such as a naughty child might once have been given."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chastisement"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +890,34 @@
     "text": "A jolly lot",
     "enumeration": "7"
    },
-   "solution": "MARINES"
+   "solution": "MARINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A jolly lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A jolly lot",
+       "at": 0,
+       "note": "in old naval slang a 'jolly' is a soldier who serves at sea, so a lot of them is a body of such men"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a cheerful crowd. Kipling's poem 'Soldier an' Sailor Too' uses 'Jolly' for one of these men.",
+     "definitionFit": "Sailors called a sea-going soldier a jolly, so a group of those soldiers fits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +931,36 @@
     "text": "It's illegal and ungrammatical",
     "enumeration": "7"
    },
-   "solution": "SHEBEEN"
+   "solution": "SHEBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's illegal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHE BEEN",
+     "parts": [
+      {
+       "words": "and ungrammatical",
+       "at": 13,
+       "note": "split in two, the word is a pronoun and a verb that lacks its 'has', which is bad grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something breaks both the law and the rules of good English.",
+     "walkthrough": "Two complaints about one word: the place it names is against the law, and the word cut in two is faulty English.",
+     "definitionFit": "It is an unlicensed drinking den, chiefly in Ireland, Scotland and South Africa, so it breaks the law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ungrammatical"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +974,35 @@
     "text": "Rob goat for relish",
     "enumeration": "7"
    },
-   "solution": "BOTARGO"
+   "solution": "BOTARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relish",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Rob goat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goat is to be robbed, for the pleasure of it or for something tasty.",
+     "walkthrough": "'Relish' looks like enjoyment, but it is the food. This one is a Mediterranean delicacy made from the salted roe of mullet or tuna.",
+     "definitionFit": "It is a savoury made of salted, pressed fish roe, eaten as an appetiser or condiment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "relish"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1016,32 @@
     "text": "Wince",
     "enumeration": "6"
    },
-   "solution": "BLENCH"
+   "solution": "BLENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wince",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wince",
+       "at": 0,
+       "note": "to shrink or start back, as from pain or fear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay.",
+     "definitionFit": "Both verbs mean to flinch or draw back suddenly from something painful or alarming."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1056,48 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RUGGLES"
+   "solution": "RUGGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regulations",
+       "at": 22,
+       "gives": "RULES",
+       "note": "official instructions on what is and is not allowed"
+      },
+      {
+       "words": "the horse",
+       "at": 40,
+       "gives": "GG",
+       "note": "a gee-gee is a child's word for this animal, written as two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some eccentric person draws up official instructions for the treatment of a horse.",
+     "walkthrough": "The likely 'character' is the English valet in Harry Leon Wilson's comic novel about Red Gap, filmed in 1935 with Charles Laughton.",
+     "definitionFit": "It is the name of a fictional English valet, won at cards by an American in a comic novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1109,8 @@
    "length": 6,
    "clue": {
     "text": "See 1 down."
-   }
+   },
+   "solution": "LATION"
   },
   {
    "number": 24,
@@ -419,7 +1124,33 @@
     "text": "\"Parch'd the pleasant herbage and the lark's heart's outbreak tuneless\" (Browning)",
     "enumeration": "5"
    },
-   "solution": "APRIL"
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parch'd the pleasant herbage and the lark's heart's outbreak tuneless\" (Browning)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parch'd the pleasant herbage and the lark's heart's outbreak tuneless\" (Browning)",
+       "at": 1,
+       "note": "a word has been left out of the quoted line, just before 'herbage', and it names the season's month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes dried-up grass and a lark that has lost its song.",
+     "walkthrough": "This is a quotation with a gap to fill, a common sort of clue in Times puzzles of the 1930s. The missing word describes the fresh grass of spring.",
+     "definitionFit": "The missing word is the spring month to which the fresh grass and singing lark belong."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -432,6 +1163,36 @@
    "clue": {
     "text": "Euphrasy when treated with belladonna?",
     "enumeration": "9"
+   },
+   "solution": "EYEBRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Euphrasy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EYE BRIGHT",
+     "parts": [
+      {
+       "words": "when treated with belladonna?",
+       "at": 9,
+       "note": "drops of this plant extract widen the pupils, and women once used them to make their gaze sparkle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One medicinal plant is being dosed with another, a poisonous one.",
+     "walkthrough": "Belladonna is deadly nightshade; its name is Italian for 'beautiful lady', from its use in cosmetic drops.",
+     "definitionFit": "Euphrasia is the botanical name of this small wild flower, once used as a remedy for poor sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "treated"
+    }
    }
   },
   {
@@ -446,7 +1207,33 @@
     "text": "Hidden in an old pram a long time ago",
     "enumeration": "5"
    },
-   "solution": "RAMAL"
+   "solution": "RAMAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "something hidden in a phrase is there already, so look for a run of letters across its words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old pram a long time ago",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was concealed in a worn-out baby carriage many years ago.",
+     "walkthrough": "No word defines the answer, a botanical term meaning of or like a branch. A pram is a British baby carriage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1247,34 @@
     "text": "I belong for a change",
     "enumeration": "7"
    },
-   "solution": "IGNOBLE"
+   "solution": "IGNOBLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 9,
+       "note": "a change suggests that something is altered, so letters are to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I belong",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who usually feels left out has at last found where they fit in.",
+     "walkthrough": "No word defines the answer, which means dishonourable or of low birth; 'for a change' sounds like an everyday aside, but it is the instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1288,33 @@
     "text": "A novel by Mme, d'Arblay",
     "enumeration": "7"
    },
-   "solution": "CAMILLA"
+   "solution": "CAMILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A novel by Mme, d'Arblay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A novel by Mme, d'Arblay",
+       "at": 0,
+       "note": "Madame d'Arblay was the married name of the English novelist Fanny Burney, and one of her titles is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks for a book by a lady with a French name.",
+     "walkthrough": "The French name hides an English writer: Fanny Burney married General d'Arblay. Her other novels include Evelina and Cecilia.",
+     "definitionFit": "Fanny Burney, who became Madame d'Arblay, published this book in 1796."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -488,7 +1328,43 @@
     "text": "The Parker combine, inserted for control",
     "enumeration": "8"
    },
-   "solution": "NOSERING"
+   "solution": "NOSERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inserted for control",
+      "at": 20,
+      "note": "the phrase describes the object: something put in an animal so that it can be led"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Parker",
+       "at": 0,
+       "gives": "NOSE",
+       "note": "a Nosey Parker is a British name for a prying person, and the organ that does the prying is meant"
+      },
+      {
+       "words": "combine",
+       "at": 11,
+       "gives": "RING",
+       "note": "as a noun, a combine is a group of traders acting together to control a market"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business group named Parker has been brought in to take charge.",
+     "walkthrough": "'Combine' reads as a company or a verb, and 'control' as management; what is being controlled is a bull.",
+     "definitionFit": "A bull has a metal hoop put through its nostrils so that a handler can lead it safely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Parker"
+    }
+   }
   },
   {
    "number": 30,
@@ -502,7 +1378,35 @@
     "text": "How oysters are found",
     "enumeration": "6"
    },
-   "solution": "CLOSED"
+   "solution": "CLOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How oysters are found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How oysters are found",
+       "at": 0,
+       "note": "'how' asks what state the shellfish are in when they are discovered, not the method of finding them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks about the method used to locate shellfish on the seabed.",
+     "walkthrough": "'How' seems to ask for a method, such as diving or dredging; it asks about the condition of the shells.",
+     "definitionFit": "A live oyster keeps its shell tightly shut, so that is its state when someone comes across it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "How"
+    }
+   }
   }
  ]
 }

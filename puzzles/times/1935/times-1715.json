@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-31",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "PAGEBOYS",
    "1-down": "PLOUGH",
@@ -44,8 +44,33 @@
    "5-across": "HEIFER",
    "24-across": "SORE",
    "27-across": "MAGAZINE"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "REVEAL",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "DIVINGSUIT",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "MARS",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "NEWSREEL",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +84,35 @@
     "text": "One might think these lads are bound to be brought to book",
     "enumeration": "8"
    },
-   "solution": "PAGEBOYS"
+   "solution": "PAGEBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might think these lads are bound to be brought to book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might think these lads are bound to be brought to book",
+       "at": 0,
+       "note": "young attendants whose job title begins with a leaf of paper, so 'bound' and 'book' suit them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some young rascals seem certain to be punished for their misdeeds.",
+     "walkthrough": "'Bound' means certain and 'brought to book' means called to account, until you think of a bookbinder: the lads are named after the leaves of a volume.",
+     "definitionFit": "These uniformed attendants at hotels or weddings have a name suggesting leaves, which are bound into books."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +126,35 @@
     "text": "Stars of use to landsmen",
     "enumeration": "6"
    },
-   "solution": "PLOUGH"
+   "solution": "PLOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stars of use to landsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stars of use to landsmen",
+       "at": 0,
+       "note": "a group of stars that shares its name with a farm implement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some stars help people ashore rather than sailors.",
+     "walkthrough": "Stars usually guide sailors; these suit 'landsmen' because the constellation, called the Big Dipper in America, is named in Britain after a farmer's tool.",
+     "definitionFit": "It is the British name for seven bright stars in the Great Bear, and a tool for turning soil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landsmen"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +169,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "GOTHAM"
+   "solution": "GOTHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Notts",
+      "at": 14,
+      "note": "this phrase says where the place is, rather than naming it; Notts is short for Nottinghamshire"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Procured",
+       "at": 0,
+       "gives": "GOT",
+       "note": "procured means obtained"
+      },
+      {
+       "words": "meat",
+       "at": 9,
+       "gives": "HAM",
+       "note": "ham is meat from a pig's leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bought a joint in an English county.",
+     "walkthrough": "Long before it was a nickname for New York, this was a Nottinghamshire village, famous for its foolish 'wise men'.",
+     "definitionFit": "The village lies in Nottinghamshire, an English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Procured"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +218,42 @@
     "text": "Dress up for a game",
     "enumeration": "4"
    },
-   "solution": "BRAG"
+   "solution": "BRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a game",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "up in a down entry means the letters climb the grid, so they are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress",
+       "at": 0,
+       "gives": "GARB",
+       "note": "garb is clothing, or to clothe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts on smart clothes before a match.",
+     "walkthrough": "'Dress up' looks like one phrase; separate the two words, since 'up' is a direction in a down entry.",
+     "definitionFit": "It is an old card game of betting and bluffing, an ancestor of poker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +267,34 @@
     "text": "Ye old song",
     "enumeration": "5"
    },
-   "solution": "YODEL"
+   "solution": "YODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ye old",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a quaint ballad from long ago.",
+     "walkthrough": "'Ye old' has a mock-antique look, but it is simply the five letters needed.",
+     "definitionFit": "It is singing that jumps between the normal voice and falsetto, as in the Alps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +308,34 @@
     "text": "This beast has no calves",
     "enumeration": "6"
    },
-   "solution": "HEIFER"
+   "solution": "HEIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This beast has no calves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This beast has no calves",
+       "at": 0,
+       "note": "a farm animal too young to be a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's legs lack the fleshy part below the knee.",
+     "walkthrough": "'Calves' could be parts of the leg; here they are the offspring of a cow.",
+     "definitionFit": "The word names a young cow that has not yet given birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calves"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +349,55 @@
     "text": "At the end of the passage I get on in drawing",
     "enumeration": "10"
    },
-   "solution": "EXTRACTION"
+   "solution": "EXTRACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drawing",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "At the end of",
+       "at": 0,
+       "note": "this places what comes next at the finish of the piece named here"
+      },
+      {
+       "text": "get",
+       "at": 28,
+       "note": "to get is to acquire, so one piece gains the next at its side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the passage",
+       "at": 14,
+       "gives": "EXTRACT",
+       "note": "a passage chosen from a book is an extract"
+      },
+      {
+       "words": "I",
+       "at": 26
+      },
+      {
+       "words": "on",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Down a corridor, a pupil makes progress in art lessons.",
+     "walkthrough": "'Passage' is a piece of text, not a corridor, and 'drawing' has nothing to do with art.",
+     "definitionFit": "Drawing a tooth means pulling it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +411,36 @@
     "text": "They like to keep their engagements",
     "enumeration": "8"
    },
-   "solution": "FIANCEES"
+   "solution": "FIANCEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They like to keep their engagements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They like to keep their engagements",
+       "at": 0,
+       "note": "these engagements are promises of marriage, not appointments"
+      }
+     ]
+    },
+    "spelling": "FIANCÉES",
+    "explanation": {
+     "surface": "Some punctual people never miss an appointment.",
+     "walkthrough": "'Engagements' suggests dates in a diary; these are the kind sealed with a ring.",
+     "definitionFit": "These are women who have promised to marry and hope the match will last."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engagements"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +454,58 @@
     "text": "The traveller has broken rest by the way",
     "enumeration": "8"
    },
-   "solution": "ROADSTER"
+   "solution": "ROADSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the way",
+       "at": 33,
+       "gives": "ROAD",
+       "note": "a way is a route, such as a road"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "has broken",
+         "at": 14,
+         "note": "something broken has come apart, so the letters may be put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weary wanderer stops for a disturbed nap beside his route.",
+     "walkthrough": "'By the way' reads as at the wayside, but the way itself supplies letters. The answer is now usually an open car; the traveller is an older sense.",
+     "definitionFit": "In older use the word meant a person used to journeying by highway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +519,35 @@
     "text": "Not for in-patients, presumably",
     "enumeration": "8"
    },
-   "solution": "OUTWARDS"
+   "solution": "OUTWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not for in-patients, presumably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not for in-patients, presumably",
+       "at": 0,
+       "note": "split the word in two and it sounds like hospital rooms for people who do not stay overnight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hospital arrangement does not apply to people staying in overnight.",
+     "walkthrough": "The word really means towards the exterior; the clue pretends it names the rooms where out-patients would be treated.",
+     "definitionFit": "If in-patients lie in ordinary hospital rooms, these would presumably be the ones for day visitors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in-patients"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +561,40 @@
     "text": "Here a tart's a turnover",
     "enumeration": "6"
    },
-   "solution": "STRATA"
+   "solution": "STRATA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Here",
+       "at": 0,
+       "note": "here points to this very spot, where the change the clue describes can be seen to happen"
+      },
+      {
+       "text": "a turnover",
+       "at": 14,
+       "note": "a turnover is something turned right round, so the letters run the opposite way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tart's",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this bakery, one kind of pastry passes for another.",
+     "walkthrough": "A tart and a turnover are both pastries, but only the tart supplies letters. No word defines the answer, layers of rock: old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +608,35 @@
     "text": "Frigid musician",
     "enumeration": "6"
    },
-   "solution": "CORNET"
+   "solution": "CORNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frigid musician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frigid musician",
+       "at": 0,
+       "note": "one word serves for a holder of ice cream and for a brass player"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer has a cold and unfriendly manner.",
+     "walkthrough": "'Frigid' seems to describe a personality, but it is the ice cream: in Britain the word is used for an ice-cream cone.",
+     "definitionFit": "It is a wafer cone of ice cream, and also a brass instrument or its player in an orchestra."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Frigid"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +650,42 @@
     "text": "It's changing this that causes rage",
     "enumeration": "4"
    },
-   "solution": "GEAR"
+   "solution": "GEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's changing this that causes rage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 5,
+       "note": "changing means altering, so the letters take up a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rage",
+       "at": 31
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Altering something or other makes people furious.",
+     "walkthrough": "The whole clue also describes the answer: a driver's clumsy shift of the car's cogs could well cause fury, especially in the 1930s, when it took skill.",
+     "definitionFit": "It is what a motorist changes while driving, often noisily and with bad temper in early cars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "changing"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +699,40 @@
     "text": "So we can all make grants",
     "enumeration": "10"
    },
-   "solution": "ALLOWANCES"
+   "solution": "ALLOWANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grants",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 14,
+       "note": "make means construct, so the letters are used as material to build something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So we can all",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone is therefore in a position to award money.",
+     "walkthrough": "'Make grants' reads as one phrase, but 'make' is the instruction and only 'grants' defines the answer.",
+     "definitionFit": "Both are sums of money given to someone for a purpose, such as a student's upkeep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +752,34 @@
      }
     ]
    },
-   "solution": "GERMANBAND"
+   "solution": "GERMANBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where not to look nowadays for a Jew's harp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where not to look nowadays for a Jew's harp",
+       "at": 0,
+       "note": "a jew's harp is a small instrument held in the teeth; here the words are taken literally, as a harp owned by a Jewish player, and 'nowadays' is 1935"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hunting for a small twanging instrument that has become scarce.",
+     "walkthrough": "This is a grim topical reference: by 1935 the Nazis had driven Jewish musicians out of the country's orchestras. Such groups had also been familiar street players in Britain.",
+     "definitionFit": "Under Nazi persecution in 1935, no Jewish musician could expect a place in such an ensemble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harp"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +803,35 @@
      }
     ]
    },
-   "solution": "HEREANDTHERE"
+   "solution": "HEREANDTHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In two places at once apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In two places at once apparently",
+       "at": 0,
+       "note": "a stock phrase meaning in various spots, which names one nearby and one farther off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to have managed the impossible feat of being in two spots.",
+     "walkthrough": "The everyday phrase means scattered about; taken word by word, it claims both this spot and that one.",
+     "definitionFit": "The phrase joins this spot and that spot, so it literally puts something in both."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "apparently"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +845,34 @@
     "text": "Silent change",
     "enumeration": "6"
    },
-   "solution": "ENLIST"
+   "solution": "ENLIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 7,
+       "note": "change means alter, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something altered without a sound.",
+     "walkthrough": "No word defines the answer, which means to join up: old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Silent"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +886,35 @@
     "text": "Beach wear?",
     "enumeration": "8"
    },
-   "solution": "SANDBAGS"
+   "solution": "SANDBAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beach wear?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beach wear?",
+       "at": 0,
+       "note": "take the clothing as a bag-like covering or loose trousers, made of what a beach is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is clothing for a day at the seaside.",
+     "walkthrough": "'Bags' is old British slang for loose trousers, so the answer pretends to be trousers for the shore. Its real meaning is a defence against floods or bullets.",
+     "definitionFit": "A beach is made of grains, and 'bags' was slang for trousers, popular in the 1920s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wear"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +928,32 @@
     "text": "Cleanse",
     "enumeration": "8"
    },
-   "solution": "SCAVENGE"
+   "solution": "SCAVENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleanse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cleanse",
+       "at": 0,
+       "note": "a plain definition with no wordplay: to clear away dirt or refuse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes give a bare definition. This is the older sense of the verb; today it usually means to search through rubbish.",
+     "definitionFit": "The verb once meant to remove filth from streets, the work of a public refuse collector."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +967,33 @@
     "text": "Store",
     "enumeration": "12"
    },
-   "solution": "ACCUMULATION"
+   "solution": "ACCUMULATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Store",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Store",
+       "at": 0,
+       "note": "a plain definition with no wordplay: a store as a stock that has been built up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes give a bare definition. 'Store' could be a shop or a verb; here it is a hoard.",
+     "definitionFit": "A store in the sense of a hoard is a quantity gathered up over time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Store"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,6 +1006,42 @@
    "clue": {
     "text": "Express a choice about four",
     "enumeration": "6"
+   },
+   "solution": "VOTIVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Express a choice",
+       "at": 0,
+       "gives": "VOTE",
+       "note": "to vote is to express a choice"
+      },
+      {
+       "words": "four",
+       "at": 23,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says which they prefer out of roughly four options.",
+     "walkthrough": "'About four' looks like an estimate, but 'about' means round. No word defines the answer, which means offered in fulfilment of a vow: old Times clues sometimes give wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -368,6 +1055,32 @@
    "clue": {
     "text": "Disclose",
     "enumeration": "6"
+   },
+   "solution": "REVEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disclose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disclose",
+       "at": 0,
+       "note": "a plain definition with no wordplay: to make something known"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times puzzles sometimes give a bare definition, and this is one.",
+     "definitionFit": "Both verbs mean to make known something that was secret."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -387,6 +1100,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DIVINGSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is worn for divers reasons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is worn for divers reasons",
+       "at": 0,
+       "note": "'divers' is an old word for various, but it also names people who work under water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have various motives for putting on a certain garment.",
+     "walkthrough": "'Divers' is an old spelling of 'diverse', meaning several; read it as the people who go under water and the garment is plain.",
+     "definitionFit": "It is the waterproof outfit put on by people who work beneath the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "divers"
+    }
    }
   },
   {
@@ -400,6 +1142,45 @@
    "clue": {
     "text": "A beheaded marauder is not pleased",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not pleased",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 2,
+       "note": "beheaded means having lost the head, so the first letter is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marauder",
+       "at": 11,
+       "gives": "PIRATE",
+       "note": "a pirate is a marauder at sea"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raider who has had his head cut off is understandably unhappy.",
+     "definitionFit": "Someone very angry is certainly not pleased; the clue understates it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -414,7 +1195,41 @@
     "text": "My! this is a town",
     "enumeration": "4"
    },
-   "solution": "SORE"
+   "solution": "SORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this is",
+       "at": 4,
+       "note": "'this' stands for the answer, which makes the longer name only when the clue's other word is put with it, so that word is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a town",
+       "at": 12,
+       "gives": "MYSORE",
+       "note": "Mysore is a city in southern India"
+      },
+      {
+       "words": "My",
+       "at": 0,
+       "note": "the clue's exclamation, used as its own two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor is impressed by the size of the place.",
+     "walkthrough": "Put 'My' in front of the answer and you have Mysore, the Indian city. Nothing in the clue defines the answer itself, which means painful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "My"
+    }
+   }
   },
   {
    "number": 25,
@@ -427,6 +1242,31 @@
    "clue": {
     "text": "Spoils of war",
     "enumeration": "4"
+   },
+   "solution": "MARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoils",
+      "at": 0,
+      "meaning": "a verb here: damages or disfigures"
+     },
+     {
+      "text": "war",
+      "at": 10,
+      "meaning": "the Roman god of battle, whose name is used by poets for fighting itself"
+     }
+    ],
+    "explanation": {
+     "surface": "A victorious army carries off its plunder.",
+     "walkthrough": "'Spoils of war' is a set phrase for plunder, where 'spoils' is a noun; here it is a verb.",
+     "definitionFit": "To spoil something is to damage it, and the Roman god stands for armed conflict."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Spoils"
+    }
    }
   },
   {
@@ -441,7 +1281,61 @@
     "text": "A Queen takes nearly all in temper",
     "enumeration": "6"
    },
-   "solution": "ANNEAL"
+   "solution": "ANNEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "temper",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 8,
+       "note": "takes means acquires, so one piece picks up the next and holds it at its side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Queen",
+       "at": 0,
+       "gives": "ANNE",
+       "note": "Anne was Queen of Great Britain from 1702 to 1714"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 14,
+         "note": "nearly means not quite completely, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 21
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry monarch grabs almost everything.",
+     "walkthrough": "'In temper' suggests a royal rage, but 'temper' is a verb from metalwork.",
+     "definitionFit": "To temper metal or glass is to toughen it by heating and cooling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "temper"
+    }
+   }
   },
   {
    "number": 27,
@@ -455,7 +1349,35 @@
     "text": "Explosive literature",
     "enumeration": "8"
    },
-   "solution": "MAGAZINE"
+   "solution": "MAGAZINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosive literature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Explosive literature",
+       "at": 0,
+       "note": "one word serves both for a store of gunpowder and for something to read"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some piece of writing is likely to cause an outrage.",
+     "walkthrough": "'Explosive' looks like a figure of speech for controversial, but it is literal: ammunition is kept in one kind, articles in the other.",
+     "definitionFit": "It is a periodical to read, and also a place where ammunition and gunpowder are stored."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Explosive"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1391,35 @@
     "text": "A stable-hand should be",
     "enumeration": "6"
    },
-   "solution": "STEADY"
+   "solution": "STEADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stable-hand should be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stable-hand should be",
+       "at": 0,
+       "note": "forget the horses and take 'stable' as an adjective: what is a hand that does not shake?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who looks after horses ought to have a certain quality.",
+     "walkthrough": "A stable-hand is a groom, but 'stable' also means firm, so a stable hand is one that does not tremble.",
+     "definitionFit": "Stable means firm and unshaking, which is what such a hand must be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable-hand"
+    }
+   }
   },
   {
    "number": 29,
@@ -482,6 +1432,35 @@
    "clue": {
     "text": "It gives moving information to those in the dark",
     "enumeration": "8"
+   },
+   "solution": "NEWSREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives moving information to those in the dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives moving information to those in the dark",
+       "at": 0,
+       "note": "'moving' as in moving pictures, and 'in the dark' as in a cinema audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Touching facts are revealed to people who knew nothing.",
+     "walkthrough": "'Moving' seems to mean emotional and 'in the dark' ignorant; both are literal, because the setting is a cinema.",
+     "definitionFit": "Before television, this short film showed current events to audiences sitting in darkened cinemas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   }
  ]
