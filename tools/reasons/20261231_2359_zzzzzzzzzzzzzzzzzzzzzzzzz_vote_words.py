@@ -14,7 +14,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "held puzzle with a clue short of a word or cited number its readings print, or a stray mark: voted again"
-REREAD = "2026-12-24T06:00:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
+REREAD = "2026-12-24T05:06:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
 # A "&" glued to one word, a clue number read onto a capital "A", a line-end hyphen read "=".
 MARKED = re.compile(r"(?<![A-Za-z&])&(?!c\b)[A-Za-z]|[a-z]&(?![A-Za-z])|^LA |[a-z]= ")
 LIST = Path(__file__).resolve().parent.parent / "data" / "vote_words_due.tsv"

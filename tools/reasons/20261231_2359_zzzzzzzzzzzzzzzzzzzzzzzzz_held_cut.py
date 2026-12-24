@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose held clues lack the ends its own cached readings show cut at a column's edge, read again to the column's far edge"
-REREAD = "2026-12-31T23:59:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
+REREAD = "2026-12-24T05:06:00+00:00"  # ahead on purpose: the lander stamps the push minute (UTC)
 
 
 @functools.lru_cache(maxsize=None)
