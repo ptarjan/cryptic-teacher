@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "BIRDBATH",
+   "1-down": "BIGAMY",
+   "2-down": "RELISH",
+   "3-down": "BADGER",
+   "4-down": "TASSEL",
+   "6-down": "OVERTURN",
+   "7-down": "SEAPORTS",
+   "8-down": "LANDLORD",
+   "9-across": "GOLDDUST",
+   "11-across": "MUSTERED",
+   "12-down": "DOUGHTY",
+   "13-across": "STROLL",
+   "14-across": "LOG",
+   "15-down": "PET",
+   "17-down": "UMBRELLA",
+   "18-down": "ASTERISK",
+   "19-across": "PENGUIN",
+   "19-down": "POTHOUSE",
+   "20-across": "MASCOT",
+   "21-across": "ETC",
+   "22-down": "CORNEA",
+   "23-down": "INVERT",
+   "24-down": "IMPALE",
+   "25-down": "UNSEEN",
+   "26-across": "REECHO",
+   "27-across": "YOUNGMAN",
+   "28-across": "LAIDUP",
+   "30-across": "ANKLET",
+   "31-across": "PANTHEON"
+  },
+  "looked": {
+   "16-across": {
+    "answer": "WRITER",
+    "sure": 95,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "UNDERAGE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +85,35 @@
      }
     ]
    },
-   "solution": "BIRDBATH"
+   "solution": "BIRDBATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unlike the human kind, our feathered friends do not sing in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unlike the human kind, our feathered friends do not sing in it",
+       "at": 0,
+       "note": "people are known for singing while they soak in the tub; think of the garden version, where the users only splash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People and songsters are compared, and oddly it is the songsters who stay silent.",
+     "walkthrough": "'It' is a place to wash. Humans sing in theirs, while the creatures famous for song use the garden one just for splashing.",
+     "definitionFit": "Garden visitors wash and splash in this shallow basin, saving their singing for the trees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "sing"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +127,42 @@
     "text": "Such a crime would not befit a little girl, of course",
     "enumeration": "6"
    },
-   "solution": "BIGAMY"
+   "solution": "BIGAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "would not befit a little",
+       "at": 13,
+       "gives": "BIG",
+       "note": "what is not right for somebody little must be the opposite, large"
+      },
+      {
+       "words": "girl, of course",
+       "at": 38,
+       "gives": "AMY",
+       "note": "Amy is a girl's name, as in Little Women; 'of course' only adds emphasis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child is far too innocent for such an offence.",
+     "walkthrough": "The offence seems too grown-up for a child. The joke is in the name: cut the answer after three letters and it describes a girl who is not little.",
+     "definitionFit": "Marrying a second person while still married to the first is an offence in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +176,71 @@
     "text": "It upsets a lady about half the silver, what a sauce!",
     "enumeration": "6"
    },
-   "solution": "RELISH"
+   "solution": "RELISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a sauce",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "It upsets",
+       "at": 0,
+       "note": "to upset is to overturn, and in a down clue that sends the letters upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lady",
+         "at": 10,
+         "gives": "HER",
+         "note": "her is the pronoun for a lady"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half the",
+           "at": 23,
+           "note": "half tells you to keep only three of six letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "silver",
+           "at": 32
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady is outraged by something to do with the silver, and thinks it a cheek.",
+     "walkthrough": "'What a sauce!' sounds like a protest at someone's cheek, but the sauce is the kind you eat.",
+     "definitionFit": "A spicy condiment served with food is a kind of sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +254,31 @@
     "text": "Obviously an animal that won't give one any peace",
     "enumeration": "6"
    },
-   "solution": "BADGER"
+   "solution": "BADGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously an animal",
+      "at": 0,
+      "meaning": "a black-and-white striped creature that lives in a sett"
+     },
+     {
+      "text": "that won't give one any peace",
+      "at": 20,
+      "meaning": "as a verb, to pester someone again and again"
+     }
+    ],
+    "explanation": {
+     "surface": "Some troublesome creature keeps bothering its owner.",
+     "walkthrough": "The clue seems to describe one tiresome creature. The second half is really the verb, to pester.",
+     "definitionFit": "One sense is a striped burrowing creature, the other is to pester someone without letting up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "animal"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +292,35 @@
     "text": "One of those decorative hangers-on",
     "enumeration": "6"
    },
-   "solution": "TASSEL"
+   "solution": "TASSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those decorative hangers-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those decorative hangers-on",
+       "at": 0,
+       "note": "take hangers-on literally: a thing that hangs on a cushion, a curtain cord or a cap as an ornament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A good-looking parasite lives off somebody rich.",
+     "walkthrough": "'Hangers-on' are usually people who cling to the rich or famous. Here the thing really does hang, for ornament.",
+     "definitionFit": "A tuft of threads dangling from a cushion or curtain is there for ornament."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangers-on"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,6 +333,41 @@
    "clue": {
     "text": "A bit of a code number",
     "enumeration": "6"
+   },
+   "solution": "MORSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a code",
+       "at": 9,
+       "gives": "MORSE",
+       "note": "Morse is the dot-and-dash code used in telegraphy"
+      },
+      {
+       "words": "number",
+       "at": 16,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a fragment of a secret cipher number.",
+     "walkthrough": "'Code number' reads as one phrase, but the code and the number are separate pieces.",
+     "definitionFit": "A small piece of something, especially of food, is a bit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -119,7 +382,41 @@
     "text": "Unconcealed vessel to upset",
     "enumeration": "8"
    },
-   "solution": "OVERTURN"
+   "solution": "OVERTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to upset",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unconcealed",
+       "at": 0,
+       "gives": "OVERT",
+       "note": "overt means open, not hidden"
+      },
+      {
+       "words": "vessel",
+       "at": 12,
+       "gives": "URN",
+       "note": "an urn is a vase, or a large container for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat in plain view is about to be capsized.",
+     "walkthrough": "'Vessel to upset' suggests a ship about to capsize, but this vessel is a container.",
+     "definitionFit": "To upset a cup or a cart is to tip it upside down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +436,35 @@
      }
     ]
    },
-   "solution": "SEAPORTS"
+   "solution": "SEABOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But would sailors wear them to show disapproval in the theatre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But would sailors wear them to show disapproval in the theatre?",
+       "at": 0,
+       "note": "think of a mariner's tall waterproof footwear, whose name has inside it the noise made by an unhappy audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mariners consider what to put on for a protest at a bad play.",
+     "walkthrough": "The shout of an unhappy audience, BOO, sits inside the name of the footwear, so the setter asks if sailors would put them on to jeer.",
+     "definitionFit": "Sailors wear this high waterproof footwear on a wet deck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disapproval"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +478,36 @@
     "text": "The property owner who must have given the Gaiety girls ideas!",
     "enumeration": "8"
    },
-   "solution": "LANDLORD"
+   "solution": "LANDLORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The property owner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAND LORD",
+     "parts": [
+      {
+       "words": "who must have given the Gaiety girls ideas",
+       "at": 19,
+       "note": "the Gaiety girls were London chorus girls, several of whom married peers, so think of an order to catch a nobleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of property puts notions into the heads of some chorus girls.",
+     "walkthrough": "The Gaiety girls danced in shows at London's Gaiety Theatre from the 1890s, and several married into the peerage. Cut in two, the answer sounds like their ambition.",
+     "definitionFit": "Someone who lets out a house or flat owns the property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ideas"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +527,41 @@
      }
     ]
    },
-   "solution": "GOLDDUST"
+   "solution": "GOLDDUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this panned out nicely",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the setter's own abbreviation, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dug to L.S.D.",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Digging down to the money turned out very well.",
+     "walkthrough": "L.S.D. is pounds, shillings and pence, Britain's money before 1971. 'Panned out' is meant literally: prospectors swirl river gravel in a pan.",
+     "definitionFit": "Prospectors find these fine precious grains by washing river gravel in a pan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "panned"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,6 +574,40 @@
    "clue": {
     "text": "The marine comes to stay",
     "enumeration": "6"
+   },
+   "solution": "REMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stay",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 11,
+       "note": "comes to can mean turns into, so the letters end up as something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marine",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea-going soldier arrives for a visit.",
+     "walkthrough": "'Comes to stay' sounds like one phrase about a visitor; split it, and only 'stay' is the definition.",
+     "definitionFit": "Both verbs mean to stop where you are and not leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
    }
   },
   {
@@ -200,7 +622,44 @@
     "text": "Paraded like seasoned troops, by the sound of it",
     "enumeration": "8"
    },
-   "solution": "MUSTERED"
+   "solution": "MUSTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paraded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MUSTERED",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 30,
+       "note": "this phrase asks you to go by what the ear hears, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like seasoned troops",
+       "at": 8,
+       "gives": "MUSTARD",
+       "note": "seasoned is taken as in cookery: mustard is a hot seasoning, and keen as mustard is a stock phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Veteran soldiers can be heard marching past on parade.",
+     "walkthrough": "'Seasoned' suggests experienced soldiers, but the setter is thinking of the condiment.",
+     "definitionFit": "Soldiers who were assembled for inspection were paraded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seasoned"
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +673,35 @@
     "text": "Though brave, was on the way to loaf at first",
     "enumeration": "7"
    },
-   "solution": "DOUGHTY"
+   "solution": "DOUGHTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though brave, was on the way to loaf at first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though brave, was on the way to loaf at first",
+       "at": 0,
+       "note": "'at first' points to the opening five letters, which name what a loaf is before it is baked; the whole word means brave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courageous person set off meaning to idle about.",
+     "walkthrough": "'Loaf' looks like the verb, to idle, but it is bread. The clue accounts only for the first five letters, DOUGH, and leaves the last two to the definition.",
+     "definitionFit": "It is an old-fashioned word for being valiant and stout-hearted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loaf"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +715,34 @@
     "text": "All to wander and mostly to sing",
     "enumeration": "6"
    },
-   "solution": "STROLL"
+   "solution": "STROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All to wander and mostly to sing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All to wander and mostly to sing",
+       "at": 0,
+       "note": "'all' and 'mostly' measure the word you want: the whole of it means to amble, and most of it, without its first letter, means to sing heartily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone is off for a ramble, singing most of the way.",
+     "walkthrough": "'All' and 'mostly' are about the answer itself. Take off its first letter and TROLL is left, an old verb for singing in a full, rolling voice.",
+     "definitionFit": "To amble along at leisure is to wander."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +756,29 @@
     "text": "Fuel record?",
     "enumeration": "3"
    },
-   "solution": "LOG"
+   "solution": "LOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel",
+      "at": 0,
+      "meaning": "a piece of wood for the fire"
+     },
+     {
+      "text": "record",
+      "at": 5,
+      "meaning": "a written account, such as a ship's captain keeps"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one thing, a note of petrol or coal used; cut it in two and each half defines the answer.",
+     "definitionFit": "Wood burnt on the hearth, and a journal of a voyage, share one name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +792,30 @@
     "text": "Paddy to lavish care on",
     "enumeration": "3"
    },
-   "solution": "PET"
+   "solution": "PET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paddy",
+      "at": 0,
+      "meaning": "a British informal word for a fit of temper or a sulk"
+     },
+     {
+      "text": "to lavish care on",
+      "at": 6,
+      "meaning": "to stroke, pamper or make a fuss of"
+     }
+    ],
+    "explanation": {
+     "surface": "An Irishman is to be given plenty of loving attention.",
+     "walkthrough": "'Paddy' looks like an Irishman's name, but in British slang it is a tantrum, a sense the answer shares.",
+     "definitionFit": "A fit of bad temper goes by this name, and so does fondling or pampering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paddy"
+    }
+   }
   },
   {
    "number": 16,
@@ -269,6 +828,35 @@
    "clue": {
     "text": "What Orpen might have become had there been no alternative suggestion",
     "enumeration": "6"
+   },
+   "solution": "WRITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Orpen might have become had there been no alternative suggestion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Orpen might have become had there been no alternative suggestion",
+       "at": 0,
+       "note": "the word that suggests an alternative is 'or'; remove it from the surname and a pen is left, so think who works with one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous artist might have followed another career if nobody had advised him differently.",
+     "walkthrough": "Sir William Orpen was an Irish portrait painter. The 'alternative' is the word OR inside his own name, and without it he holds a pen, not a brush.",
+     "definitionFit": "Someone whose trade is the pen is an author, where the real Orpen used a brush."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {
@@ -282,6 +870,47 @@
    "clue": {
     "text": "On a horse it is followed by hers",
     "enumeration": "3"
+   },
+   "solution": "WIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On a horse it is followed by hers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it is followed by",
+       "at": 11,
+       "note": "the answer has something coming after it to make a longer word, so that ending must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On a horse",
+       "at": 0,
+       "gives": "WITHERS",
+       "note": "the ridge between a horse's shoulders is the withers"
+      },
+      {
+       "words": "hers",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A rider's mount is trailed by one belonging to a woman.",
+     "walkthrough": "The whole clue describes the answer: add 'hers' and you have a part of a horse. Nothing defines its everyday sense of humour or cleverness.",
+     "definitionFit": "These three letters, with 'hers' after them, spell the ridge between a horse's shoulders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hers"
+    }
    }
   },
   {
@@ -296,7 +925,49 @@
     "text": "It is some distance in the shadow and most useful under a cloud",
     "enumeration": "8"
    },
-   "solution": "UMBRELLA"
+   "solution": "UMBRELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most useful under a cloud",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the shadow",
+       "at": 23,
+       "gives": "UMBRA",
+       "note": "umbra is the Latin word for shadow, used of the darkest part in an eclipse"
+      },
+      {
+       "words": "some distance",
+       "at": 6,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length, 45 inches in England, used for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something far off in the gloom comes into its own in bad times.",
+     "walkthrough": "'Under a cloud' usually means in disgrace; here the cloud is a real one, about to rain.",
+     "definitionFit": "It keeps you dry when a rain cloud is overhead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cloud"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +981,45 @@
     "text": "A judicious mingling of tear and kiss is the making of a star",
     "enumeration": "8"
    },
-   "solution": "ASTERISK"
+   "solution": "ASTERISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a star",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A judicious mingling of",
+       "at": 0,
+       "note": "mingling is mixing together, so the letters are to be blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tear",
+       "at": 24
+      },
+      {
+       "words": "kiss",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crying and kissing in the right proportions will make an actress famous.",
+     "walkthrough": "The 'star' seems to be a film actress; it is the printed one that marks a footnote.",
+     "definitionFit": "The printer's mark * is shaped like a little star."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +1033,35 @@
     "text": "To this one 1 across means cold salt water",
     "enumeration": "7"
    },
-   "solution": "PENGUIN"
+   "solution": "PENGUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To this one 1 across means cold salt water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To this one 1 across means cold salt water",
+       "at": 0,
+       "note": "1 across is a place to wash; ask which creature has only an icy sea for the purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has to do their washing in chilly brine.",
+     "walkthrough": "You need 1 across first. Then the question is which kind of bird would take its dip in a freezing ocean.",
+     "definitionFit": "This flightless swimmer of the Antarctic does its bathing in the icy sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1081,34 @@
      }
     ]
    },
-   "solution": "POTHOUSE"
+   "solution": "POTHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old local?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The old local?",
+       "at": 0,
+       "note": "a local is the British word for the neighbourhood pub, so think of an outdated name for a drinking place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Old local' suggests an elderly villager. In Britain a 'local' is also the nearest pub, and 'old' says the name for it is dated.",
+     "definitionFit": "It is a dated word for a tavern or alehouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "local"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1122,42 @@
     "text": "An erudite northerner to bring you luck",
     "enumeration": "6"
    },
-   "solution": "MASCOT"
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to bring you luck",
+      "at": 22,
+      "note": "the phrase gives the purpose of the thing, though the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An erudite",
+       "at": 0,
+       "gives": "MA",
+       "note": "someone erudite may hold the degree of Master of Arts, MA"
+      },
+      {
+       "words": "northerner",
+       "at": 11,
+       "gives": "SCOT",
+       "note": "a Scot comes from the north of Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A learned person from up north arrives as a good omen.",
+     "walkthrough": "'Erudite' looks like an adjective, but it stands for a learned person, a Master of Arts.",
+     "definitionFit": "A team or regiment keeps such an animal or figure as a lucky charm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "erudite"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1171,33 @@
     "text": "The enumeration saver",
     "enumeration": "3"
    },
-   "solution": "ETC"
+   "solution": "ETC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The enumeration saver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The enumeration saver",
+       "at": 0,
+       "note": "think of what you write at the end of a list so as not to have to go through all the rest of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'saver' suggests someone thrifty with money; what is saved here is the trouble of listing everything.",
+     "definitionFit": "This abbreviation, meaning 'and the rest', spares you from listing every item."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "saver"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1211,35 @@
     "text": "This is in the eye, but the first part comes from the ears",
     "enumeration": "6"
    },
-   "solution": "CORNEA"
+   "solution": "CORNEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is in the eye, but the first part comes from the ears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is in the eye, but the first part comes from the ears",
+       "at": 0,
+       "note": "the ears are those of a cereal crop, whose grain gives the first four letters; the whole is a part of the eyeball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical oddity in the eye starts out in the ears.",
+     "walkthrough": "The 'ears' are of wheat or barley, not on a head, and CORN comes from them. The clue leaves the last two letters to the definition.",
+     "definitionFit": "It is the transparent layer at the front of the eyeball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ears"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1253,33 @@
     "text": "Means the same as 6 down",
     "enumeration": "6"
    },
-   "solution": "INVERT"
+   "solution": "INVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means the same as 6 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Means the same as 6 down",
+       "at": 0,
+       "note": "solve 6 down first, then look for another word for tipping something upside down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two entries in this puzzle share a single meaning.",
+     "walkthrough": "There is no wordplay: the clue only sends you to 6 down for a synonym.",
+     "definitionFit": "Both verbs mean to put something upside down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1293,35 @@
     "text": "Put on a stake, but you bet it will hurt!",
     "enumeration": "6"
    },
-   "solution": "IMPALE"
+   "solution": "IMPALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on a stake, but you bet it will hurt!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put on a stake, but you bet it will hurt!",
+       "at": 0,
+       "note": "the stake is a sharpened post, not money, and somebody is being stuck on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler places a wager that is sure to end in a painful loss.",
+     "walkthrough": "'Put on a stake' and 'you bet' both suggest gambling; the stake is a pointed post.",
+     "definitionFit": "To run someone through with a sharp post is to fix them on it, painfully."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stake"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1335,30 @@
     "text": "Hidden reference to unprepared translation?",
     "enumeration": "6"
    },
-   "solution": "UNSEEN"
+   "solution": "UNSEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hidden",
+      "at": 0,
+      "meaning": "out of sight"
+     },
+     {
+      "text": "reference to unprepared translation",
+      "at": 7,
+      "meaning": "in British schools, a passage set for translating without having studied it beforehand"
+     }
+    ],
+    "explanation": {
+     "surface": "A secret allusion was made to a version done without preparation.",
+     "walkthrough": "In British schools an exam passage to be translated at sight, often from Latin, goes by this name.",
+     "definitionFit": "Something out of sight, and a passage a pupil must translate at sight, share the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hidden"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1372,35 @@
     "text": "Make more than one sound return",
     "enumeration": "6"
    },
-   "solution": "REECHO"
+   "solution": "REECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make more than one sound return",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make more than one sound return",
+       "at": 0,
+       "note": "the return is a noise bouncing back off a wall or cliff, and it does so again and again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor earns several solid profits.",
+     "walkthrough": "'Sound return' looks like a reliable profit on an investment; 'sound' is really noise, and it comes back repeatedly.",
+     "definitionFit": "To resound again and again is to send a noise back more than once."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1420,35 @@
      }
     ]
    },
-   "solution": "YOUNGMAN"
+   "solution": "YOUNGMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If one talks of majorities he is possibly 29 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If one talks of majorities he is possibly 29 across",
+       "at": 0,
+       "note": "majority here is the legal age of adulthood, which this fellow may not have reached yet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Election results are discussed, with a hint about one of the candidates.",
+     "walkthrough": "'Majorities' suggests votes, but reaching your majority is coming of age, which was 21 in Britain when this puzzle appeared. 29 across completes the thought.",
+     "definitionFit": "A youth may not yet have come of age in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "majorities"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1468,30 @@
      }
     ]
    },
-   "solution": "LAIDUP"
+   "solution": "LAIDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporarily out of use",
+      "at": 0,
+      "meaning": "said of a ship or a car put away for a time"
+     },
+     {
+      "text": "perhaps through disability",
+      "at": 24,
+      "meaning": "said of a person kept in bed by illness or injury"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of equipment has broken down for the time being.",
+     "walkthrough": "The first half suits a boat or car in storage, the second a patient confined to bed.",
+     "definitionFit": "A boat stored for the winter and a patient confined to bed are both described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disability"
+    }
+   }
   },
   {
    "number": 29,
@@ -501,6 +1510,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNDERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reason why a two-year-old does not run in the Derby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reason why a two-year-old does not run in the Derby",
+       "at": 0,
+       "note": "the Derby is a race for three-year-old horses only, so think what bars a colt with one birthday fewer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toddler is kept out of a famous horse race.",
+     "walkthrough": "The Derby is the great English flat race at Epsom, open only to three-year-olds. The 'two-year-old' is a horse, not a toddler.",
+     "definitionFit": "A horse of two is too young to be entered, as the race is for three-year-olds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "two-year-old"
+    }
    }
   },
   {
@@ -515,7 +1552,35 @@
     "text": "A band just over a foot",
     "enumeration": "6"
    },
-   "solution": "ANKLET"
+   "solution": "ANKLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A band just over a foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A band just over a foot",
+       "at": 0,
+       "note": "over means above, and the foot is the one at the end of your leg, so think of jewellery worn there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strip of something measures slightly more than twelve inches.",
+     "walkthrough": "'Just over a foot' sounds like thirteen inches or so; it is a position on the body, not a length.",
+     "definitionFit": "This ornamental chain or ring is worn round the leg, right above the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 31,
@@ -529,7 +1594,40 @@
     "text": "Path none take to get to a temple",
     "enumeration": "8"
    },
-   "solution": "PANTHEON"
+   "solution": "PANTHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a temple",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "take to get to",
+       "at": 10,
+       "note": "what you take to get somewhere is turned into the destination, so the letters are to be reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Path none",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a route to a shrine that nobody ever uses.",
+     "walkthrough": "'Path none take' sounds like a deserted track; the two words 'Path none' are only raw letters.",
+     "definitionFit": "The most famous example is the domed building in Rome, dedicated to all the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Path"
+    }
+   }
   }
  ]
 }
