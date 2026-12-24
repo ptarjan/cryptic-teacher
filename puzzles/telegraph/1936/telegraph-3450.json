@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -160,10 +161,42 @@
     "enumeration": "4"
    },
    "solution": "TEND",
-   "annotationWithheld": {
-    "why": "'One should this part of 17 down a 17 down divided (4)' is garbled in the OCR: words are missing or misplaced and no parse gives TEND",
-    "clue": "One should this part of 17 down a 17 down divided",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should this part of 17 down a 17 down divided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 16,
+       "note": "only a portion is wanted, so look for a run of letters inside something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "17 down",
+       "at": 24,
+       "gives": "TENDERFOOT",
+       "note": "this sends you to the solution at that number in the grid"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone gives baffling advice about a piece of another clue.",
+     "walkthrough": "'this' stands for the answer, used as a verb. Split the solution at 17 down into two words and the clue is sound advice about a sore part of the body.",
+     "definitionFit": "Put the answer in place of 'this' and the clue says one ought to look after a sore extremity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -664,10 +697,33 @@
     "enumeration": "5"
    },
    "solution": "STIFF",
-   "annotationWithheld": {
-    "why": "'Describes perhaps the lovers' manner after the this beheaded (5)' is garbled in the OCR ('after the this'): the clue as held does not say what is beheaded",
-    "clue": "Describes perhaps the lovers' manner after the this beheaded",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes perhaps the lovers' manner after the this beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describes perhaps the lovers' manner after the this beheaded",
+       "at": 0,
+       "note": "'this' stands for the answer: without its first letter it is a petty quarrel, and the whole word tells how a couple might behave after one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lovers behave oddly after an execution.",
+     "walkthrough": "'beheaded' suggests an execution, but it is only a word that loses its first letter.",
+     "definitionFit": "After a quarrel, a couple may be cold and formal with each other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -783,9 +839,9 @@
    },
    "solution": "END",
    "annotationWithheld": {
-    "why": "'Part of 17 down (3)' gives only a cross-reference: END is a run of the letters of the 17-down answer, and no clue word holds them",
+    "why": "'Part of 17 down (3)': END is a run of letters in the 17-down answer TENDERFOOT, but the clue is only that cross-reference and no word defines END",
     "clue": "Part of 17 down",
-    "recheck": "its clue holds another clue's words, so the page scan is to be read"
+    "answer": "END"
    }
   },
   {
@@ -1022,14 +1078,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Were I to go the idea, apparently, would he off",
+    "text": "Were I to go, the idea, apparently, would be off",
     "enumeration": "6"
    },
    "solution": "NOTION",
-   "annotationWithheld": {
-    "why": "'Were I to go the idea, apparently, would he off (6)' is garbled in the OCR (punctuation misplaced, 'he' for 'be'); the device, NOTION without I reading as 'not on', cannot be quoted from the clue as held",
-    "clue": "Were I to go the idea, apparently, would he off",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the idea",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Were",
+       "at": 0,
+       "note": "were sets up a supposition about a departure, so before it happens the letter is still in its place inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apparently, would be off",
+       "at": 24,
+       "gives": "NOTON",
+       "note": "something that would be off, by all appearances, is said to be NOT ON"
+      },
+      {
+       "words": "I to go",
+       "at": 5,
+       "gives": "I",
+       "note": "the letter I is the one whose going is imagined, so it is present in the full word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's departure would mean the plan was cancelled.",
+     "walkthrough": "It also works in the other direction: were the letter I to leave the answer, what remains would say that the plan is off.",
+     "definitionFit": "Both mean a thought or a conception in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -1188,9 +1281,9 @@
    },
    "solution": "COMA",
    "annotationWithheld": {
-    "why": "'The coma mi one Of cause hes la (4)' is garbled in the OCR beyond reading",
+    "why": "'The coma mi one Of cause hes la (4)' is garbled by the OCR beyond reading; no page image exists and a search found no copy of the clue",
     "clue": "The coma mi one Of cause hes la",
-    "recheck": "the page scan is now shown"
+    "answer": "COMA"
    }
   },
   {
