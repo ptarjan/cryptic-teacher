@@ -69,7 +69,7 @@ class Case(unittest.TestCase):
         self.said = out.__enter__()
         self.addCleanup(out.__exit__, None, None, None)
 
-    def pick(self, batch, size, queue, home=(), refused=(), now=None, tails=None, cold=(), looks=None):
+    def pick(self, batch, size, queue, home=(), refused=(), now=None, tails=None, cold=(), looks=None, ahead=()):
         """A pick with the puzzles' files stubbed. `tails`, {id: clues due}, are hinted puzzles short of a few."""
         tails = tails or {}
 
@@ -81,6 +81,7 @@ class Case(unittest.TestCase):
              mock.patch.object(cb, "solves", lambda pid: pid not in tails), \
              mock.patch.object(cb, "cold_held", lambda ids: set(cold) & set(ids)), \
              mock.patch.object(cb, "refused_at_home", lambda ids: set(refused) & set(ids)), \
+             mock.patch.object(cb, "unpushed", lambda: set(ahead)), \
              mock.patch.object(prereset_plan, "index_rows_of", lambda ids: {p: {"id": p} for p in ids if p in tails}), \
              mock.patch.object(clue_bag, "ledger_skipped", lambda only: set()), \
              mock.patch.object(clue_bag, "row_is_tail", lambda row: bool(row) and tails[row["id"]] <= clue_bag.MAX_DUE), \
@@ -234,6 +235,13 @@ class Choice(Case):
             got = self.pick("batch-a", 8, queue, home={"times-0"}, refused={"times-1"})
         self.assertEqual(got, queue[2:7])
         self.assertFalse(cb.leased("times-1") or cb.leased("times-0") or cb.leased("times-7"))
+
+    def test_a_puzzle_master_does_not_have_yet_waits_for_the_push(self):
+        queue = [f"times-{n}" for n in range(4)]
+        self.assertEqual(self.pick("batch-a", 3, queue, ahead={"times-1"}), ["times-0", "times-2", "times-3"])
+        self.assertFalse(cb.leased("times-1"))
+        self.assertEqual(self.home(["times-1"])[2], [])   # still the cloud's, not home's
+        self.assertEqual(self.pick("batch-b", 1, ["times-1"]), ["times-1"])
 
     def test_too_few_are_not_worth_a_session(self):
         self.assertEqual(self.pick("batch-a", 20, ["times-1", "times-2"]), [])

@@ -61,7 +61,9 @@ carries the same status words. A batch takes the first puzzles in the burn's ord
 repository: no page image to read, no blog post to compare with, no unread preamble and no grid search
 (`cloud_burn.home_only`). Puzzles with a few clues due go in bags, chosen as the burn chooses its own
 (`tools/clue_bag.py`); a bag is never cut, so a batch may pass its size by the rest of one, and a bag of only a
-few clues stays in the burn's queue while whole puzzles are queued (its docstring, "THE HOLD"). What must stay home is
+few clues stays in the burn's queue while whole puzzles are queued (its docstring, "THE HOLD"). A puzzle whose
+commit still waits for the burn's push is passed over until master has it, as the session reads master's file
+(`cloud_burn.unpushed`). What must stay home is
 remembered for a day and does not count against the next pick, so a long stretch of it does not hold up what
 stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how many can go and why the rest cannot.
 

@@ -319,6 +319,18 @@ def cold_held(ids):
     return set(prereset_plan.cold_held_many([i for i in ids if puzzle_paths.find_listed(i)]))
 
 
+def unpushed():
+    """The ids whose file is committed here and not on master yet. A session reads master's: an answer sent back
+    for a second solve, still in the burn's waiting push (up to half an hour), had its whole puzzle solved again
+    off the old file, and that result was dropped here because the puzzle had changed (12-24: 16 of 19 dropped)."""
+    def names(*args):
+        return {Path(line).stem for line in git(*args, "--name-only", "--no-renames", "--", "puzzles", "clues_only").split()}
+    try:   # a commit the push has replayed onto master stays in the range until the tree moves: its files are the same
+        return names("log", "--format=", "origin/master..HEAD") & names("diff", "origin/master", "HEAD")
+    except subprocess.CalledProcessError:
+        return set()   # a tree with no origin/master has nothing waiting to be pushed there
+
+
 def refused_at_home(ids):
     """The ids of `ids` the burn's own launch would not start: tools/launch_checks.py, and one with nothing due."""
     import annotate_check
@@ -411,11 +423,12 @@ def pick(batch, size, queue, now=None):
     fits, mine, jobs, looked, cut, bag = set(), set(), [], 0, False, None
     cold, judged = set(), set()
     waiting = set()
+    ahead = unpushed()   # not remembered as home's: the cloud's once the push is done
 
     def fit(pid):
         """Whether the cloud can do `pid`. No for the rest once this pick has read its share."""
         nonlocal looked, cut
-        if pid in mine:
+        if pid in mine or pid in ahead:
             return False
         if pid in fits:
             return True
