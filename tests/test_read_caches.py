@@ -7,6 +7,8 @@ import os
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+os.environ["CT_HOLD_FILE"] = os.devnull   # no live hold in the expected lists
+
 import json
 import sys
 import tempfile

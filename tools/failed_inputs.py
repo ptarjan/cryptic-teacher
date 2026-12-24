@@ -17,6 +17,9 @@ in whichever tree reads the ledger once it holds the fix. `clear` is left for
 an item that succeeded, or a retry wanted for any other reason. There is no
 timer. A record made with --hold is released by `clear` alone.
 
+This ledger is one machine's. A hold every machine must see is an `all` line of the tracked hold list
+(tools/data/cold_hold.tsv, solutions_wanted.COLD_HOLD): skipped() adds those ids to each kind, failed() does not.
+
 The exception is an annotate run that withdrew its own work (its reason starts
 WITHDRAWN). Its reason is a judgement about the puzzle ("1-down has no clean
 parse"), and a code edit does not answer it: 11-03 19:24-20:05 ABT about 50 of
@@ -487,7 +490,19 @@ def alone(cmd):
     return run
 
 
+def full_held(only=None):
+    """Ids the tracked hold list keeps from everything today (solutions_wanted.COLD_HOLD, `all`), of `only` when given."""
+    import solutions_wanted
+    held = set(solutions_wanted.full_held())
+    return held if only is None else held & set(only)
+
+
 def skipped(data, kind, only=None):
+    """The ids no picker takes for `kind`: those failed() on this ledger and those full_held(). `only`: of those ids."""
+    return sorted(set(failed(data, kind, only)) | full_held(only))
+
+
+def failed(data, kind, only=None):
     """Ids whose recorded failure is on the puzzle as it is now. `only`: of those ids alone, each other
     record left unread (judging one reads its puzzle, and the ledger holds a thousand)."""
     recs = data[kind] if only is None else {i: data[kind][i] for i in only if i in data[kind]}
@@ -502,7 +517,7 @@ def spent_retry(held, data, pid):
     if not held or held[0] != "puzzle":
         return False
     import provenance
-    return bool(provenance.model_partial(held[1])) and pid not in skipped(data, "solve")
+    return bool(provenance.model_partial(held[1])) and pid not in failed(data, "solve")
 
 
 @alone
@@ -595,9 +610,15 @@ def skipped_fingerprint(data):
     return [_stat(LEDGER), code, (_git(ROOT, "rev-parse", "HEAD") or "").strip(), files]
 
 
-def skipped_all(data, now=None, cache=None):
-    """{kind: skipped(data, kind)} for every kind, off a cache under ~/.cache
-    while its fingerprint holds and it is under SKIPPED_TTL_S old."""
+def skipped_all(data, now=None, cache=None, holds=True):
+    """{kind: skipped(data, kind)} for every kind, the failures off a cache under ~/.cache
+    while its fingerprint holds and it is under SKIPPED_TTL_S old; the hold list is read each call.
+    holds=False: failed(data, kind) alone."""
+    full = full_held() if holds else set()
+    return {kind: sorted(set(ids) | full) for kind, ids in _failed_all(data, now, cache).items()}
+
+
+def _failed_all(data, now, cache):
     import time
     now = time.time() if now is None else now
     cache = skipped_cache_path() if cache is None else Path(cache)
@@ -609,7 +630,7 @@ def skipped_all(data, now=None, cache=None):
             return saved["skipped"]
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    out = {kind: skipped(data, kind) for kind in KINDS}
+    out = {kind: failed(data, kind) for kind in KINDS}
     try:
         cache.parent.mkdir(parents=True, exist_ok=True)
         tmp = cache.with_suffix(".tmp")

@@ -17,7 +17,8 @@ the Canberra Times' "Solution" article from Trove's index) and a status:
 
 Release rule (released). Owner 12-15: nothing waits for nothing ("if you aren't actively looking for a solution how is
 waiting helpful"), so only a puzzle whose solution is really being looked for waits, and only to a date:
-  * COLD_HOLD (tools/data/cold_hold.tsv: id, until, why) is the only record of that looking. A line holds its puzzle,
+  * COLD_HOLD (tools/data/cold_hold.tsv: id, until, why) is the only record of that looking. A line holds its puzzle
+    from a cold solve; a fourth column `all` holds it from hints too (hold_lines),
     whatever its status and however recent it is, on every day before `until` (YYYY-MM-DD, exclusive). From that day it
     holds nothing, with nobody editing the file. A line without a valid date holds nothing and fails the self-test
     (hold_errors): no hold is open-ended. A pending reread (an open request or a registered fix reason) that is not on
@@ -103,9 +104,15 @@ def require_full_corpus(path=None, root=None):
 MOSTLY = 0.8
 #: id, tab, why: puzzles whose printed solution was looked for and is nowhere we can reach. The only road to status n.
 NO_SOURCE = Path(__file__).resolve().parent / "data" / "no_solution_source.tsv"
-#: id, tab, until (YYYY-MM-DD, exclusive), tab, why: the puzzles whose printed solution is being looked for, read again or
-#: fixed, each held from a cold solve until its own date (hold_lines).
-COLD_HOLD = Path(__file__).resolve().parent / "data" / "cold_hold.tsv"
+#: The hold list, tracked so every machine's checkout shares it. One puzzle a line, tab-separated:
+#:     id, until (YYYY-MM-DD, exclusive), why            held from a cold solve until that day
+#:     id, until (YYYY-MM-DD, exclusive), why, all       held from everything until that day: cold solve, hints, redo
+#: A line without `all` is for a puzzle whose printed solution is being looked for; `all` is for one no run may read yet
+#: (its clues are being read again). A full hold ranks as a --hold row of tools/failed_inputs.py does, over hand
+#: requests too, and every picker asks it there (full_held). Runs in flight finish. CT_HOLD_FILE: the tests' list.
+COLD_HOLD = Path(os.environ.get("CT_HOLD_FILE") or Path(__file__).resolve().parent / "data" / "cold_hold.tsv")
+#: The fourth column of a full hold.
+FULL = "all"
 #: Series with no edition rule (blog-, setter-, book- or PDF-keyed): status u until a key lands or NO_SOURCE rules it out.
 UNVERIFIED = {"genius", "toughie", "iosconcise", "nation", "cyclops", "azed", "book", "tls", "timesclub", "timesquick"}
 #: A host date the paper did not print (a holiday) hands its solution to the next issue, at most this many days on.
@@ -128,24 +135,24 @@ def no_source():
 
 
 def hold_lines():
-    """({puzzle id: (until, why)}, [what is wrong with a line]) of COLD_HOLD (read each call: a test points COLD_HOLD at
+    """({puzzle id: (until, why, full)}, [what is wrong with a line]) of COLD_HOLD (read each call: a test points COLD_HOLD at
     a temp file). A wrong line is in no hold."""
     holds, errors = {}, []
     text = COLD_HOLD.read_text(encoding="utf-8") if COLD_HOLD.exists() else ""
     for number, line in enumerate(text.splitlines(), 1):
         parts = line.split("\t")
         until = None
-        if len(parts) == 3 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", parts[1]):
+        if (len(parts) == 3 or parts[3:] == [FULL]) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", parts[1]):
             try:
                 until = datetime.date.fromisoformat(parts[1])
             except ValueError:
                 pass
         if not (until and parts[0].strip() and parts[2].strip()):
-            errors.append(f"line {number}: want id, until (YYYY-MM-DD), why, tab-separated: {line!r}")
+            errors.append(f"line {number}: want id, until (YYYY-MM-DD), why and optionally {FULL!r}, tab-separated: {line!r}")
         elif parts[0] in holds:
             errors.append(f"line {number}: {parts[0]} is listed twice")
         else:
-            holds[parts[0]] = (until, parts[2])
+            holds[parts[0]] = (until, parts[2], len(parts) == 4)
     return holds, errors
 
 
@@ -157,7 +164,13 @@ def hold_errors():
 def held_list(today=None):
     """{puzzle id: why} of the COLD_HOLD lines holding on `today`: those whose `until` is after it."""
     today = today or datetime.date.today()
-    return {pid: why for pid, (until, why) in hold_lines()[0].items() if today < until}
+    return {pid: why for pid, (until, why, _) in hold_lines()[0].items() if today < until}
+
+
+def full_held(today=None):
+    """{puzzle id: until} of the full holds (`all`) standing on `today`."""
+    today = today or datetime.date.today()
+    return {pid: until for pid, (until, _, full) in hold_lines()[0].items() if full and today < until}
 
 
 def rules_sig(today=None):
@@ -494,6 +507,9 @@ def self_test_hold():
                            f"times-4\t{end}\t\n\ntimes-5\t{end}\te\ntimes-5\t{end}\tf\n", encoding="utf-8")
             if len(sw.hold_errors()) != 7 or set(sw.held_list(before)) != {"times-5"}:
                 bad.append(("lines without a valid date", sw.hold_errors(), sorted(sw.held_list(before))))
+            # A full hold (`all`) stops hints and solves, hand requests too; a line without it stops the cold solve
+            # alone; an expired one stops neither; the ledger's cached answer notices an edit at once.
+            bad += self_test_full(sw, prereset_plan, lst, Path(t) / "skipped.json")
             # An empty list holds nothing.
             lst.write_text("")
             sw.refresh(rows, today=before, state=st, classified=cl, answered=no_answers)
@@ -526,6 +542,45 @@ def self_test_hold():
     finally:
         sw.COLD_HOLD, sw.state_path, sw.refresh, sw.classify_rows, prereset_plan.held_rows, sys.argv = saved
     return [("hold",) + (b if isinstance(b, tuple) else (b,)) for b in bad]
+
+
+def self_test_full(sw, prereset_plan, lst, cache):
+    """The failures of the full hold, on the temp list `lst` self_test_hold points sw.COLD_HOLD at."""
+    import failed_inputs
+    bad = []
+    past, far = datetime.date(2000, 1, 1), datetime.date(9999, 1, 1)
+    ids = ["times-1", "times-2", "times-3"]
+    none = {"annotate": {}, "solve": {}}
+
+    def ask():
+        return failed_inputs.skipped_all(none, now=1000, cache=cache)
+
+    def queued(got):
+        rows = [{"id": i, "series": "times", "annotated": False, "hasSolutions": True} for i in ids]
+        return sorted(p["id"] for p in prereset_plan.backlog(rows, got["annotate"], got["solve"]))
+
+    lst.write_text("")
+    if ask() != {"annotate": [], "solve": []}:
+        bad.append("no hold, nothing skipped")
+    lst.write_text(f"times-1\t{far}\twhy\tall\ntimes-2\t{far}\twhy\ntimes-3\t{past}\twhy\tall\n", encoding="utf-8")
+    got = ask()   # the same ledger, cache and clock: only the list changed
+    if sw.hold_errors() or got != {"annotate": ["times-1"], "solve": ["times-1"]}:
+        bad.append(("full hold skipped", got, sw.hold_errors()))
+    if queued(got) != ["times-2", "times-3"]:
+        bad.append(("a full hold keeps hints off the queue", queued(got)))
+    if set(sw.held_list()) != {"times-1", "times-2"}:
+        bad.append(("cold solve holds", sorted(sw.held_list())))
+    if failed_inputs.skipped(none, "annotate", ["times-2", "times-3"]) or failed_inputs.failed(none, "solve"):
+        bad.append("only= and the ledger's own failures")
+    drop = prereset_plan.waiting_ids(ids, ("times-2",), ("times-1",), {}, full=failed_inputs.full_held(ids))
+    if drop != ["times-1"]:
+        bad.append(("the re-plan drops a full hold, a hand request too", drop))
+    if prereset_plan.waiting_ids(ids, ("times-1",), (), {}, full={"times-1"}):
+        bad.append("a run under way is not dropped")
+    lst.write_text(f"times-1\t{far}\twhy\tAll\ntimes-2\t{far}\twhy\t\ntimes-3\t{far}\twhy\tall\tx\n", encoding="utf-8")
+    if len(sw.hold_errors()) != 3:
+        bad.append(("a fourth column other than `all` is refused", sw.hold_errors()))
+    return bad
 
 
 def self_test_mostly(sw, rows, cl, tmp):
@@ -625,6 +680,11 @@ def self_test():
 
 
 def main():
+    if "--held-until" in sys.argv:   # ID: exit 1 and print the date when it is held from everything (pool_refused)
+        until = full_held().get(sys.argv[sys.argv.index("--held-until") + 1])
+        if until:
+            print(until.isoformat())
+        return 1 if until else 0
     if "--self-test" in sys.argv:
         return 1 if self_test() else 0
     if "--tsv" in sys.argv:

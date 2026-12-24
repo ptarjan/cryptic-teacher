@@ -16,6 +16,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+os.environ["CT_HOLD_FILE"] = os.devnull   # no live hold in the expected lists
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import failed_inputs
 import index_store

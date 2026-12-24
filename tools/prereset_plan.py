@@ -4388,7 +4388,7 @@ def solve_owed(puzzle):
         # is hinted round its blank lights, not solved again: one retry for the same inputs.
         if provenance.model_partial(puzzle):
             import failed_inputs
-            return not failed_inputs.skipped(failed_inputs.load(), "solve", [puzzle["id"]])
+            return not failed_inputs.failed(failed_inputs.load(), "solve", [puzzle["id"]])
         return True
     return False
 
@@ -4575,7 +4575,7 @@ def held_rows():
     from fetch_puzzle import clue_index
     rows = fresh_rows(index_rows(INDEX))
     rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
-    solve = failed_inputs.skipped_all(failed_inputs.load())["solve"]
+    solve = failed_inputs.skipped_all(failed_inputs.load(), holds=False)["solve"]
     asked = set(requested(rows))
     return [r for r in rows if r["id"] not in asked and cold_start_row(r, solve)]
 
@@ -4630,7 +4630,7 @@ def solve_held_out(rows):
     solve alone: the others' records are not judged."""
     import failed_inputs
     partial = [r["id"] for r in rows if r.get("modelPartial")]
-    return failed_inputs.skipped(failed_inputs.load(), "solve", partial) if partial else []
+    return failed_inputs.failed(failed_inputs.load(), "solve", partial) if partial else []
 
 
 def cold_held_many(given, rows=None, asked=None, unknown=None, solve=None):
@@ -4977,14 +4977,15 @@ def _early(ordered):
         tmp.replace(path)
 
 
-def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=()):
+def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), full=()):
     """The ids of `given` (in order, once each) the burn's re-plan takes off its queue: still waiting on a solution
     reread (reread_waiting), or `cold`: lacking answers while cold solves are held (cold_hold). A cold solve let go (`free`, cold_let_go) waits on no reread. The lockout
-    cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else requested()) stay. The rereads
+    cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else requested()) stay, but a hand request
+    held from everything (`full`, failed_inputs.full_held) goes too, as backlog() leaves it out. The rereads
     return through --backlog once their edition has been read; a held cold solve when the hold lifts for it."""
     given = list(dict.fromkeys(given))
     asked = set(requested([]) if asked is None else asked) | set(pinned)
-    gone = reread_waiting([{"id": i} for i in given], asked, sources) - set(free) | (set(cold) - asked)
+    gone = reread_waiting([{"id": i} for i in given], asked, sources) - set(free) | (set(cold) - asked) | (set(full) - set(pinned))
     return [i for i in given if i in gone]
 
 
@@ -5078,7 +5079,8 @@ def second_look_lights(limit, rows, scan, skip, index_path, lights=float("inf"))
         done = set(second_look.scanned_path().read_text(encoding="utf-8").split())
     except OSError:
         done = set()
-    skip = set(skip) | done
+    import failed_inputs
+    skip = set(skip) | done | failed_inputs.full_held()
     rows = sorted((r for r in rows if r.get("annotated") and r.get("hasSolutions")
                    and r.get("solutionsUnofficial") and not r.get("numeric") and r["id"] not in skip),
                   key=lambda r: r.get("date") or "", reverse=True)
@@ -5112,7 +5114,9 @@ def plan_command():
         rows = cold_rows(given)
         solve = solve_held_out(rows)
         cold = cold_hold(rows, (), solve)
-        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve)):
+        import failed_inputs
+        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold, free=cold_let_go(rows, cold, solve),
+                               full=failed_inputs.full_held(given)):
             print(pid)
         return 0
     if "--cover-first" in sys.argv:

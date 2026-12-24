@@ -28,6 +28,7 @@ ln -s "$REPO/tools" "$sand/tools"
 mkdir -p "$sand/puzzles"
 export FAILED_INPUTS_FILE="$sand/ledger.json"
 export FAILED_INPUTS_PUZZLES="$sand/puzzles"
+export CT_HOLD_FILE=/dev/null   # no live hold in the expected lists
 ledger() { python3 tools/failed_inputs.py "$@"; }
 
 puzzle() {  # id answer [definition: half an annotation] — one-entry, undated puzzle file

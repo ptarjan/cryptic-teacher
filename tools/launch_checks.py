@@ -12,6 +12,7 @@ prints, for each id, one line "ID<TAB>path<TAB>PATH" (PATH is the puzzle's file 
 clues-only file under clues_only/, which only the implausible check reads; empty when it has neither)
 and one line "ID<TAB>KIND<TAB>WHY" for every check that refuses it, KIND one of:
   nightly      the nightly's unit for it is running (WHY empty)
+  held         the hold list keeps it from everything (solutions_wanted.full_held; WHY the day that ends)
   implausible  no grid can hold its clue list (clues_only.not_solvable_why): a solve is not paid for
   misfiled     its clues belong to another puzzle than its answers (clue_answer_fit.misfiled)
   gridcut      a scan-read grid that is not half-turn symmetric (grid_halfturn.held)
@@ -39,16 +40,20 @@ def _lines_for(pids):
     import clues_only
     import grid_halfturn
     import puzzle_paths
+    import solutions_wanted
     import quick_set_held
     import unit_queue
     daily = unit_queue.Ledger("daily")
     reviewed = clue_answer_fit.reviewed_ok()
+    held = solutions_wanted.full_held()
     for pid in pids:
         filed = puzzle_paths.find(pid)
         # A puzzle held as its clues alone (clues_only/) is the burn's cold solve: its file is the
         # clues-only record when puzzles/ has none, as tools/puzzle_paths.py's own command answers.
         path = filed or clues_only.find(pid) or ""
         yield pid, "path", str(path)
+        if pid in held:
+            yield pid, "held", held[pid].isoformat()
         try:
             if daily.running(f"annotate:{pid}"):
                 yield pid, "nightly", ""

@@ -1046,6 +1046,7 @@ pool_refused() {   # id kind: 0 when that check refuses the id, its reason in RE
       misfiled) REFUSED_WHY=$(python3 tools/clue_answer_fit.py check "$id") && return 1 ;;
       gridcut) REFUSED_WHY=$(python3 tools/grid_halfturn.py check "$id") && return 1 ;;
       quickset) REFUSED_WHY=$(python3 tools/quick_set_held.py check "$id") && return 1 ;;
+      held) REFUSED_WHY=$(python3 tools/solutions_wanted.py --held-until "$id") && return 1 ;;
     esac
     [ -n "$REFUSED_WHY" ]
     return
@@ -1075,6 +1076,11 @@ pool_launch() {
   fi
   pool_checks_of "$id" || return 2
   [ "$cold" != 2 ] && [ "$tail" != 2 ] || return 2
+  # Held from everything (the `all` lines of tools/data/cold_hold.tsv): no new conversation, in any phase; one
+  # under way or a finished fill finishes. The window's answer is the day the hold ends.
+  [ ! -s "$RUNS/$id.sid" ] && [ ! -s "$RUNS/$id.fill" ] && [ ! -s "/tmp/ct-prereset-$id.resume" ] &&
+    pool_refused "$id" held && [[ $(printf '%(%F)T' -1) < $REFUSED_WHY ]] &&
+    { echo "  [$id] skipped: held until $REFUSED_WHY (tools/data/cold_hold.tsv)"; return 1; }
   pfile=$(pool_path "$id")
   [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
   # A clues-only file (clues_only/) is a puzzle only to the Annotate pool, which solves it first (needs_solve);
@@ -1757,6 +1763,7 @@ pool_held_tick() {
   sig=$(pool_held_sig)
   [ "$sig" != "$POOL_HELD_SIG" ] || return 0
   COLD_HELD=() COLD_HELD_AT=()   # the launch's window answers were for the old list
+  LAUNCH_CHECK=() LAUNCH_PATH=()
   pool_ahead_drop cold
   POOL_HELD_F=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-held.XXXXXX") || return 0
   POOL_HELD_NEW_SIG=$sig
