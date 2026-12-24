@@ -202,6 +202,7 @@ import scan_queue
 import series as series_meta
 import pale_grid
 import trove_grid
+import listed_solution
 import trove_solution_ocr
 import ocr_retry
 import vlm_reader as vlm
@@ -9411,6 +9412,9 @@ def scan_anywhere(d):
     found = cited_titled(d, found)
     # A page whose title only a late titler settled: its solution headings read again against that title (SOL_AFTER_TITLE).
     found = sol_after_title(d, found)
+    # The day before's answers printed as a list of words under the grid, caption and all (LISTED_LOOKED): last, so a
+    # solution grid's heading any pass above reads keeps its number.
+    found = listed_solutions(d, found)
     # Read whole and no title found (grid_first_scan reads such a page whole): a GF_TITLE rescan is done.
     if not found.get("failed") and not any(not p.get("fromSolutions") for p in found["puzzles"]):
         found = {**found, WHOLE_UNTITLED: True}
@@ -21172,6 +21176,8 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     # their Gale headings linked, went to a full read that files the grid's answers unchecked.
     if not sol:
         return None
+    if sol.get("textList"):
+        return _list_answers_only(d, found, hit, solutions)
     # The cell classifier reads only a print it was trained on (CELLS_CLASSIFIED, PRINT_CLASSIFIED): on any other
     # paper's the grid's reading, the held answers, the enumerations and the clues are the evidence (no crop is
     # given to a step, so none asks the classifier, and a strip has no probabilities to be judged by).
@@ -27211,6 +27217,72 @@ def list_texts(sol):
     return vlm.read_all([vlm.crop(img, box) for box in list_windows(img, sol["box"]) if not vlm.too_small(box)])
 
 
+def listed_words(d, leaf, box):
+    """{reader: its printed lines} of the strip `box` of leaf `leaf`, each read once and cached (LISTED_SOLUTION)."""
+    img = page(d, leaf)
+    out = {}
+    for which in PAGE_READERS:
+        path = CROPS / "lists" / f"{d.parent.name}_{d.name}_{leaf}_{'_'.join(map(str, box))}.{reader_key(which)}.json"
+        try:
+            words = [(*w[:4], mend_misreads(w[4])) for w in band_words(img, box, which, path)]
+        except subprocess.TimeoutExpired:
+            continue
+        out[which] = [" ".join(w[4] for w in ln) for ln in printed_lines(words)]
+    return out
+
+
+#: LISTED_SOLUTION: the stamp of a scan listed_solutions looked over: its rescan is done.
+LISTED_LOOKED = "listedLooked"
+
+
+def listed_solutions(d, found):
+    """Scan `found` of edition directory `d` with the text list of the day before's answers linked (listed_solution): the
+    strip under each grid of a titled leaf, where a reader reads "Yesterday's solution ... ACROSS" there. The list is puzzle
+    N's, N one before the leaf's title, and only where the series files N under the issue before this one (a Sunday left out):
+    the caption names the day, and the grid's own lengths and crossings are checked as the list is read (listed_answers).
+    Stamped LISTED_LOOKED. Outside scan(), whose key a change here would move."""
+    if found.get("failed") or not found.get("puzzles"):
+        return found
+    stamped = {**found, LISTED_LOOKED: True}
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+        held = held_dates(filing_series(paper_of(d)))
+    except (ValueError, KeyError):
+        return stamped
+    before = day - datetime.timedelta(2 if day.weekday() == 0 else 1)
+    have = {s["number"] for s in found.get("solutions") or ()}
+    added = []
+    for p in found["puzzles"]:
+        number = p["number"] - 1
+        if "fromSolutions" in p or number in have or held.get(number) != before:
+            continue
+        img = page(d, p["leaf"])
+        for grid in grids_on(img, shaped=lambda b: shaped_on(img, b)):
+            box = listed_solution.window(grid, img.size)
+            if any(listed_solution.list_text(lines) for lines in listed_words(d, p["leaf"], box).values()):
+                have.add(number)
+                added.append({"number": number, "leaf": p["leaf"], "box": list(box), "textList": True})
+                break
+    return {**stamped, "solutions": [*(found.get("solutions") or ()), *added]}
+
+
+def listed_answers(sol, entries):
+    """({"12-across": word}, info) of a puzzle's `entries` off the text list `sol` links (listed_solutions): each reader's
+    list checked against the lights' lengths and crossings (list_answers), then word by word (listed_solution.agreed);
+    ({}, {}) where no reader's list is this puzzle's."""
+    texts = {}
+    for box in listed_solution.widened(tuple(sol["box"]), page(sol["dir"], sol["leaf"]).size):
+        for which, lines in listed_words(sol["dir"], sol["leaf"], box).items():
+            texts.setdefault(which, []).append(listed_solution.list_text(lines))
+    fits = [(a, i) for a, i in (list_answers(entries, [t for t in ts if t]) for ts in texts.values()) if a]
+    if not fits:
+        return {}, {}
+    enums = trove_solution_ocr.light_enums(entries)
+    answers = listed_solution.agreed([a for a, _ in fits],
+                                     lambda light, w: worded(w, enums.get((int(light.split("-")[0]), light.split("-")[1]))))
+    return answers, {**fits[0][1], "accepted": len(answers)}
+
+
 def _list_answers_only(d, found, hit, solutions):
     """_answers_only of a Gale Sunday Telegraph puzzle (HOSTLESS_ASKS): its held file (this tool's, from this
     page, every clue worded) answered from the text lists of the heading that links it (SUNDAY_TEL_WINNERS,
@@ -27218,7 +27290,7 @@ def _list_answers_only(d, found, hit, solutions):
     where nothing is linked, no held file stands to be answered, or no list fits."""
     number, _, why = filed_number(d, found, hit)
     sol = solutions.get(number) if number is not None and not why and solutions else None
-    if not sol or d.name in _KEEP_VLM["names"] or not vlm.wanted():
+    if not sol or d.name in _KEEP_VLM["names"] or not (sol.get("textList") or vlm.wanted()):
         return None
     paper = paper_of(d)
     old = held_file(filing_series(paper), number)
@@ -27231,7 +27303,7 @@ def _list_answers_only(d, found, hit, solutions):
     if filled(old)[0] != len(es) or any(duplicated_clues(es)) or faults(old):
         return None
     _ANSWERS_TRIED["held"] = True
-    answers, info = list_answers(es, list_texts(sol))
+    answers, info = listed_answers(sol, es) if sol.get("textList") else list_answers(es, list_texts(sol))
     if not answers:
         return None
     puzzle = copy.deepcopy(old)
@@ -30709,6 +30781,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             info = {"refused": "no text list under the heading fits the puzzle"}
         verdict["solutionFrom"] = solution_source(sol)
         verdict["solution"] = info
+        verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
+    elif sol and sol.get("textList"):
+        answers, info = listed_answers(sol, puzzle["entries"])
+        verdict["solutionFrom"] = solution_source(sol)
+        verdict["solution"] = info or {"refused": "no text list under the grid fits the puzzle"}
         verdict["answers"] = trove_solution_ocr.fill(puzzle, answers)
     elif sol:
         enums_here = full_read_enums(puzzle)
