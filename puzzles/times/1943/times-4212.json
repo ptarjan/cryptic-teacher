@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -542,10 +543,32 @@
     "enumeration": "5"
    },
    "solution": "SOOTH",
-   "annotationWithheld": {
-    "why": "'Shoot, in fact': SOOTH is an anagram of 'Shoot' defined by 'fact', but the clue has no anagram indicator",
-    "clue": "Shoot, in fact",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fact",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Shoot",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to fire is made more emphatic.",
+     "walkthrough": "The answer is an archaic word, now met mostly in old plays and inside the word for a fortune-teller.",
+     "definitionFit": "It is an old word for truth or reality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
    }
   },
   {

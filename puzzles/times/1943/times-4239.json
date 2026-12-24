@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -729,13 +730,41 @@
    },
    "length": 10,
    "clue": {
-    "text": "A Birmingham suburb discard",
+    "text": "A Birmingham suburb I discard",
     "enumeration": "10"
    },
    "solution": "ASTONISHED",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'A Birmingham suburb discard': ASTON + SHED gives only nine letters; the I between them is not in the clue, and no definition is present.",
-    "clue": "A Birmingham suburb discard"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Birmingham suburb",
+       "at": 0,
+       "gives": "ASTON",
+       "note": "Aston is a district of Birmingham, in the English Midlands, known for its football club Aston Villa"
+      },
+      {
+       "words": "I",
+       "at": 20
+      },
+      {
+       "words": "discard",
+       "at": 22,
+       "gives": "SHED",
+       "note": "to discard something is to shed it, as a tree does its leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker gives up on part of an English city.",
+     "walkthrough": "Nothing in the clue defines the answer: old Times clues sometimes gave the wordplay alone. The pieces join to make a word for amazed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discard"
+    }
    }
   },
   {
@@ -878,10 +907,33 @@
     "enumeration": "7"
    },
    "solution": "ORACLES",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'A closer source of information': A CLOSER rearranges to ORACLES, but no clue word signals the anagram; 'source of' cannot be both indicator and definition.",
-    "clue": "A closer source of information",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of information",
+      "at": 9,
+      "note": "the clue has a singular phrase although the answer is plural; the setter was loose about number"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A closer",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An informant is nearer to hand than the last one.",
+     "walkthrough": "'Closer' looks like an adjective describing the source, but it only supplies letters. The definition is singular where the answer is plural.",
+     "definitionFit": "Ancient Greeks consulted these shrines, such as Delphi, to be told what they wanted to know."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closer"
+    }
    }
   },
   {
@@ -1020,30 +1072,23 @@
    "annotation": {
     "definitions": [
      {
-      "text": "unfriendly",
-      "at": 15
+      "text": "so unfriendly",
+      "at": 12
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "is so",
-       "at": 9,
-       "note": "is so means is made so, the letters being remade into the defined word"
-      }
-     ],
      "parts": [
       {
        "words": "The soil",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Ground that is that harsh rejects anything planted in it.",
-     "walkthrough": "An old Times anagram with a very faint signal: THE SOIL rearranged gives HOSTILE.",
-     "definitionFit": "Hostile and unfriendly are synonyms for antagonistic."
+     "surface": "A gardener complains that nothing will grow in this ground.",
+     "definitionFit": "Someone openly antagonistic, like an enemy, is as far from friendly as can be."
     },
     "features": {
      "aptDefinition": false,

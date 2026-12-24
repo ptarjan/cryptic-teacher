@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -778,10 +779,31 @@
     "enumeration": "7"
    },
    "solution": "DEFRAYS",
-   "annotationWithheld": {
-    "why": "Say Fred, who pays ?: the answer is an anagram of SAY FRED with 'pays' as definition, but the clue has no word to signal the anagram.",
-    "clue": "Say Fred, who pays ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pays",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Say Fred",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fred is asked who is settling the bill.",
+     "definitionFit": "Both verbs mean meets the cost of something, as in covering someone's expenses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {
