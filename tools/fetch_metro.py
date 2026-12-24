@@ -7,7 +7,7 @@ Usage:
   python3 tools/fetch_metro.py --force    # re-fetch and overwrite today's file
   python3 tools/fetch_metro.py --latest   # same fetch, wired for daily_update.sh:
                                            # up-to-date <id> / exit 3 when nothing
-                                           # new, else reindex() and print the id
+                                           # new, else print the id
   python3 tools/fetch_metro.py --wayback [--dry-run]
                                            # walk every Wayback Machine capture
                                            # of the live URL below and write
@@ -35,13 +35,8 @@ UK-served and the fetching machine's notion of "today" can be a day off near UK
 midnight. Until 2026-10-11 the id was metro-YYYYMMDD; those ids still resolve
 (series.legacy_ids(), tools/data/renamed_ids.json).
 
-Bare invocation and --force write only the one puzzle file and never touch
-puzzles/index.* — same as every other fetcher's single-puzzle commands, so a
-one-off manual fetch doesn't also rebuild the site's index. --latest is the
-exception, because it's the one daily_update.sh actually drives: it calls the
-shared reindex() on success, matching the contract every other fetcher's
---latest honours (exit 3 + "up-to-date <id>" for nothing new, exit 0 + a
-reindex + the bare id for a new puzzle).
+No single-puzzle command touches puzzles/index.*: fetching one puzzle does not
+rebuild the site's index (tools/fetch_common.report_latest).
 """
 
 import datetime
@@ -52,8 +47,9 @@ import time
 import urllib.error
 
 import enumeration  # a clue's printed counts; tools/enumeration.py
+import fetch_common  # the --latest contract the daily fetchers share
 from fetch_puzzle import (enumeration_separators, flatten_clue, http_bytes, has_words,
-                          puzzle_path, write_puzzle_file)
+                          merge_annotations, puzzle_path, read_puzzle_file, write_puzzle_file)
 from fetch_wayback import maybe_gunzip  # shared Wayback plumbing
 import series as series_meta  # puzzle_id(), default_setter(), day_count_number()
 from groups import entry_id
@@ -283,8 +279,10 @@ def fetch_today(force=False):
     puzzle = convert(data)
     path = puzzle_path(puzzle["series"], puzzle["number"])
 
-    if path.exists() and not force:
-        return puzzle, False
+    if path.exists():
+        if not force:
+            return puzzle, False
+        merge_annotations(puzzle, read_puzzle_file(path))
 
     write_puzzle_file(path, puzzle, generator="tools/fetch_metro.py")
     return puzzle, True
@@ -343,9 +341,8 @@ def backfill_wayback(dry_run=False):
     the walk, matching fetch_wayback.py's fetch_one(): a capture whose page
     has since changed shape past what extract_starting_puzzle/convert can
     read, and a capture that lands on a day already written (by an earlier
-    capture in this same walk, or by a previous run). reindex() is not called
-    here — see the module docstring on why --latest is the only mode that
-    touches the site index.
+    capture in this same walk, or by a previous run). The site index is not
+    rebuilt here.
     """
     written = already = failed = 0
     planned = set()  # paths already queued this run — dry-run never touches disk,
@@ -384,21 +381,23 @@ def backfill_wayback(dry_run=False):
     return written
 
 
+def latest():
+    """Today's puzzle if we don't already have it, or None for "nothing new"."""
+    puzzle, is_new = fetch_today()
+    if not is_new:
+        print(f"up-to-date {puzzle['id']}")
+        return None
+    return puzzle
+
+
 def main(argv):
+    # Not fetch_common.command_line: here no argument fetches today's puzzle.
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
 
     if argv and argv[0] == "--latest":
-        puzzle, is_new = fetch_today()
-        if not is_new:
-            print(f"up-to-date {puzzle['id']}")
-            return 3
-        # No reindex here: recording one puzzle must not cost a whole-corpus pass
-        # (it ran a daily unit past its limit). The filers do not reindex; the index
-        # is untracked and rebuilt when the next unit's tree starts (ct_generated).
-        print(puzzle["id"])
-        return 0
+        return fetch_common.report_latest(latest())
 
     if argv and argv[0] == "--wayback":
         backfill_wayback(dry_run="--dry-run" in argv[1:])

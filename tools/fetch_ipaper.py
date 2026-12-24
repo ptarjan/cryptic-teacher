@@ -46,8 +46,9 @@ from zoneinfo import ZoneInfo
 
 from validate_base import letters  # an answer's A-Z, accents folded
 import enumeration  # a clue's printed counts; tools/enumeration.py
-from fetch_puzzle import (flatten_clue, http_bytes, puzzle_files, puzzle_path, read_puzzle_file,
-                          separators, write_puzzle_file)
+import fetch_common  # the command line the daily fetchers share
+from fetch_puzzle import (flatten_clue, http_bytes, merge_annotations, puzzle_files, puzzle_path,
+                          read_puzzle_file, separators, write_puzzle_file)
 import series as series_meta
 
 SERIES = "ipaper"
@@ -178,6 +179,7 @@ def file_day(day, posts, held):
         before = read_puzzle_file(old)
         if before.get("setter") or not puzzle["setter"]:
             return None
+        merge_annotations(puzzle, before)
         if before["id"] != puzzle["id"]:
             print(f"renumbered {before['id']} -> {puzzle['id']} ({day}): the blog's number")
             old.unlink()
@@ -202,31 +204,35 @@ def latest():
     return [pid for d in days if (pid := file_day(d, posts, held))]
 
 
-def main(argv):
-    if not argv or argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
-    if argv[0] == "--check":
-        day = uk_today()
-        while series_meta.counted_issue(SERIES, day) is None:
-            day -= timedelta(days=1)
-        data = game(fetch_bundle(day))
-        if data is None:
-            raise SystemExit(f"feed has no cryptic (game {GAME_ID}) on {day}")
-        print(f"feed ok: {day}, {len(data['hor']) + len(data['ver'])} clues")
-        return 0
-    if argv[0] == "--latest":
-        written = latest()
-        if not written:
-            print("up-to-date ipaper")
-            return 3
-        for pid in written:
-            print(pid)
-        return 0
+def latest_command():
+    written = latest()
+    if not written:
+        print("up-to-date ipaper")
+        return 3
+    for pid in written:
+        print(pid)
+    return 0
+
+
+def check():
+    day = uk_today()
+    while series_meta.counted_issue(SERIES, day) is None:
+        day -= timedelta(days=1)
+    data = game(fetch_bundle(day))
+    if data is None:
+        raise SystemExit(f"feed has no cryptic (game {GAME_ID}) on {day}")
+    print(f"feed ok: {day}, {len(data['hor']) + len(data['ver'])} clues")
+
+
+def one_date(argv):
     day = date.fromisoformat(argv[0])
     pid = file_day(day, fetch_posts(day - timedelta(days=1)), held_by_day())
     print(pid or f"nothing to file for {day}")
-    return 0
+
+
+def main(argv):
+    return fetch_common.command_line(argv, __doc__, latest=latest_command,
+                                     commands={"--check": lambda rest: check()}, otherwise=one_date)
 
 
 if __name__ == "__main__":

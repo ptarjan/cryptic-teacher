@@ -21,10 +21,13 @@ import _path  # puts tools/ on sys.path
 import fetch_common
 import fetch_globeandmail as fg
 import fetch_independent as fi
+import fetch_ipaper as ip
+import fetch_metro as mt
 import fetch_observer as obs
 import fetch_privateeye as pe
 import fetch_puzzle
 import puzzle_integrity
+import series as series_meta
 
 failures = []
 
@@ -306,6 +309,58 @@ check("globe --extend at the floor", run(fg, "--extend", "3", *OUT)[1][0][:40],
       "already at the archive floor (2025-11-16")
 check("globe --help", run(fg, "--help")[0], 0)
 check("globe bad date", refused(fg, "soon"), "Expected a YYYY-MM-DD date, got: soon")
+
+# ---------- the i Paper ----------
+
+ipaper = Path(tempfile.mkdtemp())
+BUNDLE = json.load(open("tests/fixtures/ipaper-2026-11-28.json", encoding="utf-8"))
+ip.uk_today = lambda: date(2026, 11, 28)
+ip.fetch_bundle = lambda day: BUNDLE
+ip.fetch_posts = lambda since: []
+ip.puzzle_files = lambda name: sorted(ipaper.glob("*.json"))
+ip.puzzle_path = lambda name, num: ipaper / f"{name}-{num}.json"
+ip.write_puzzle_file = write
+FILED = "ipaper-4934 (2026-11-28, setter "
+
+check("ipaper --latest, new", run(ip, "--latest"), (0, [f"fetched {FILED}not yet named)", "ipaper-4934"]))
+check("ipaper generator", written[-1], ("ipaper-4934", "tools/fetch_ipaper.py"))
+check("ipaper --latest, held", run(ip, "--latest"), (3, ["up-to-date ipaper"]))
+held_ipaper = ipaper / "ipaper-4934.json"
+puzzle = json.loads(held_ipaper.read_text())
+puzzle["entries"][0]["annotation"] = {"note": "ours"}
+held_ipaper.write_text(json.dumps(puzzle))
+body = "".join(f"<b>{e['answer']}</b> " for e in ip.game(BUNDLE)["hor"] + ip.game(BUNDLE)["ver"])
+ip.fetch_posts = lambda since: [{"title": {"rendered": "The i Paper Cryptic Crossword 4934 by eimi"},
+                                 "content": {"rendered": body}, "link": "https://example/"}]
+check("ipaper --latest, setter named", run(ip, "--latest"), (0, [f"refreshed {FILED}eimi)", "ipaper-4934"]))
+check("ipaper keeps our annotation", json.loads(held_ipaper.read_text())["entries"][0].get("annotation"),
+      {"note": "ours"})
+check("ipaper one date", run(ip, "2026-11-28"), (0, ["nothing to file for 2026-11-28"]))
+check("ipaper --check", run(ip, "--check"), (0, ["feed ok: 2026-11-28, 28 clues"]))
+check("ipaper --help", run(ip, "--help")[0], 0)
+
+# ---------- Metro ----------
+
+metro = Path(tempfile.mkdtemp())
+STARTING = {"rdate": "17 Sep 2026", "pml_id": 1,
+            "game_data": {"rows": 1, "cols": 5, "items": [
+                {"num": 1, "start": 1, "dir": 0, "answer": "SOLVE", "clue": "Work out this one (5)"}]}}
+mt.http_get = lambda url: f"starting_puzzle: {json.dumps(STARTING)}"
+mt.puzzle_path = lambda name, num: metro / f"{name}-{num}.json"
+mt.write_puzzle_file = write
+pid = f"metro-{series_meta.day_count_number('metro', date(2026, 9, 17))}"
+
+check("metro --latest, new", run(mt, "--latest"), (0, [pid]))
+check("metro generator", written[-1], (pid, "tools/fetch_metro.py"))
+check("metro --latest, held", run(mt, "--latest"), (3, [f"up-to-date {pid}"]))
+check("metro bare, held", run(mt), (3, [f"up-to-date {pid}"]))
+held_metro = metro / f"{pid}.json"
+puzzle = json.loads(held_metro.read_text())
+puzzle["entries"][0]["annotation"] = {"note": "ours"}
+held_metro.write_text(json.dumps(puzzle))
+check("metro --force", run(mt, "--force"), (0, [f"fetched {pid}"]))
+check("metro --force keeps our annotation",
+      json.loads(held_metro.read_text())["entries"][0].get("annotation"), {"note": "ours"})
 
 if failures:
     print("\n".join(failures))
