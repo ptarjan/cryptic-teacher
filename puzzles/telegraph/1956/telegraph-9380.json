@@ -15,8 +15,101 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "6-down": {
+    "answer": "COMPARISON",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CONTACTING",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PITY",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "WHATSYOURS",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "NORMANKING",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "OSTRICH",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "HARRY",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ASPIC",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "BANQUET",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TESTUDO",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ASFARAS",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TEENAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "EGG",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "HARPY",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "COCK",
+    "sure": 85,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "QUARTERING",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "EXPEDITION",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +122,12 @@
    "clue": {
     "text": "The Normans as a rule",
     "enumeration": "4"
+   },
+   "solution": "NORM",
+   "annotationWithheld": {
+    "why": "The Normans as a rule: NORM is defined by 'a rule' and stands at the front of 'Normans', but no word of the clue signals taking only part of that word",
+    "clue": "The Normans as a rule",
+    "answer": "NORM"
    }
   },
   {
@@ -42,6 +141,53 @@
    "clue": {
     "text": "Bridge builder in association, covering the ground",
     "enumeration": "4"
+   },
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ground",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one part inside another"
+      },
+      {
+       "text": "covering",
+       "at": 31,
+       "note": "covering means enclosing, so one part lies on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "association",
+       "at": 18,
+       "gives": "AA",
+       "note": "AA stands for Automobile Association, the British motorists' club"
+      },
+      {
+       "words": "Bridge builder",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for Royal Engineers, the British Army corps that builds bridges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A society of construction firms has the whole territory under its care.",
+     "walkthrough": "'Covering the ground' reads as one phrase about thoroughness; 'covering' describes how the pieces fit, leaving 'the ground' to define.",
+     "definitionFit": "Ground here means a stretch of land, or the extent of a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "covering"
+    }
    }
   },
   {
@@ -55,6 +201,41 @@
    "clue": {
     "text": "Old South African custom at the dinner table perhaps",
     "enumeration": "7"
+   },
+   "solution": "SAUSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the dinner table perhaps",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old South African",
+       "at": 0,
+       "gives": "SA",
+       "note": "SA is the abbreviation for South African"
+      },
+      {
+       "words": "custom",
+       "at": 18,
+       "gives": "USAGE",
+       "note": "usage means customary practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boer settlers once followed a certain tradition when dining.",
+     "walkthrough": "The surface describes table manners; the definition only hints at something that may be served there.",
+     "definitionFit": "It is a food, so it may well be found on the plate at a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "custom"
+    }
    }
   },
   {
@@ -68,6 +249,53 @@
    "clue": {
     "text": "We are not told who puts the net up here",
     "enumeration": "5"
+   },
+   "solution": "TENBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the net",
+         "at": 25,
+         "gives": "NET",
+         "note": "the net is wanted as the plain word itself"
+        }
+       ]
+      },
+      {
+       "words": "We are not told who puts",
+       "at": 0,
+       "gives": "BY",
+       "note": "'by' introduces the person who did something, and here nobody is named after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody will say who prepares the tennis court at this place.",
+     "walkthrough": "'Here' is a real place, a seaside resort in Pembrokeshire, Wales. The unnamed person is suggested by a 'by' with nothing after it.",
+     "definitionFit": "'Here' stands for a place, in this case a harbour town on the Welsh coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -81,6 +309,40 @@
    "clue": {
     "text": "Shape taken by a car in a bend?",
     "enumeration": "3"
+   },
+   "solution": "ARC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bend",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Shape taken by a",
+       "at": 0,
+       "note": "taking a shape means being formed anew, so letters are put into a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist's vehicle leans into the curve as it takes a corner.",
+     "walkthrough": "'Shape taken by a car' looks like a question about bodywork; only 'car' is reshaped.",
+     "definitionFit": "A curve, such as part of a circle, is a line that bends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shape"
+    }
    }
   },
   {
@@ -94,6 +356,40 @@
    "clue": {
     "text": "This tea makes a change for the disbeliever",
     "enumeration": "7"
+   },
+   "solution": "ATHEIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the disbeliever",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes a change for",
+       "at": 9,
+       "note": "making a change means altering, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This tea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sceptic finds a new brew a pleasant variation.",
+     "walkthrough": "'Makes a change' sounds like a welcome novelty at the tea table; it is an instruction to alter the letters.",
+     "definitionFit": "Someone who does not believe in any god is a disbeliever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -107,6 +403,34 @@
    "clue": {
     "text": "It is admittedly odious",
     "enumeration": "10"
+   },
+   "solution": "COMPARISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is admittedly odious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is admittedly odious",
+       "at": 0,
+       "note": "recall the proverb about what is odious: judging one thing against another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody concedes that a thing is thoroughly hateful.",
+     "walkthrough": "The proverb is 'Comparisons are odious', and 'admittedly' points to its being a common saying.",
+     "definitionFit": "A well-known proverb says that likening one person or thing to another is hateful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odious"
+    }
    }
   },
   {
@@ -120,6 +444,33 @@
    "clue": {
     "text": "Getting into touch with",
     "enumeration": "10"
+   },
+   "solution": "CONTACTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting into touch with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting into touch with",
+       "at": 0,
+       "note": "think of telephoning or writing to somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making themselves known to a person by letter or telephone.",
+     "walkthrough": "This is a plain definition with no wordplay.",
+     "definitionFit": "To reach someone by telephone or letter is to get into touch with them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -133,6 +484,66 @@
    "clue": {
     "text": "The navy give a pious assent in all-French competition",
     "enumeration": "10"
+   },
+   "solution": "TOURNAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "competition",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in puts one part inside another, which wraps round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all-French",
+       "at": 32,
+       "gives": "TOUT",
+       "note": "the French word for 'all' is tout"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "give",
+         "at": 9,
+         "note": "one piece hands on to the next, so the two stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The navy",
+         "at": 0,
+         "gives": "RN",
+         "note": "RN stands for Royal Navy, Britain's fleet"
+        },
+        {
+         "words": "a pious assent",
+         "at": 14,
+         "gives": "AMEN",
+         "note": "amen is said at the end of a prayer to show agreement"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors solemnly agree to take part in a contest open only to the French.",
+     "walkthrough": "'All-French' looks like a contest closed to foreigners; it asks for the French word meaning 'all'.",
+     "definitionFit": "A sporting event with a series of matches is a contest between many players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all-French"
+    }
    }
   },
   {
@@ -146,6 +557,35 @@
    "clue": {
     "text": "They have cattle on their shields here",
     "enumeration": "4"
+   },
+   "solution": "OXON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OX ON",
+     "parts": [
+      {
+       "words": "They have cattle on their shields",
+       "at": 0,
+       "note": "their coat of arms bears a beast of the farm, so say which animal is found upon the shield"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warriors of some place carry shields decorated with cows.",
+     "walkthrough": "The place is an English county, given by its traditional short form; its county town's coat of arms shows the animal crossing a ford.",
+     "definitionFit": "'Here' points to the place whose arms are described, Oxfordshire in its abbreviated form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -159,6 +599,47 @@
    "clue": {
     "text": "Little rogue like a furry animal blocking the way",
     "enumeration": "10"
+   },
+   "solution": "IMPASSABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blocking the way",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little rogue",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a mischievous child or small devil"
+      },
+      {
+       "words": "like",
+       "at": 13,
+       "gives": "AS",
+       "note": "as can mean like, in the way that"
+      },
+      {
+       "words": "a furry animal",
+       "at": 18,
+       "gives": "SABLE",
+       "note": "a sable is a marten prized for its dark fur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small scamp stands in the path like some shaggy beast.",
+     "walkthrough": "'Like a furry animal' reads as a comparison; 'like' is a piece on its own and the animal another.",
+     "definitionFit": "Something that blocks the way, such as a snowdrift across a road, cannot be got past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -172,6 +653,41 @@
    "clue": {
     "text": "Sit awkwardly in possession",
     "enumeration": "3"
+   },
+   "solution": "ITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in possession",
+      "at": 14,
+      "note": "a possessive word, showing that something belongs to a thing"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkwardly",
+       "at": 4,
+       "note": "awkwardly means clumsily, so the letters fall out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An occupier is uneasily perched in a property they hold.",
+     "walkthrough": "'Sit in possession' suggests a squatter; 'possession' is meant in the grammatical sense.",
+     "definitionFit": "It is the possessive form of 'it', so it shows ownership."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possession"
+    }
    }
   },
   {
@@ -185,6 +701,35 @@
    "clue": {
     "text": "Ruth's modern name?",
     "enumeration": "4"
+   },
+   "solution": "PITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruth's modern name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ruth's modern name",
+       "at": 0,
+       "note": "ruth is also an old noun, surviving in 'ruthless', so ask what that feeling is called today"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Ruth has changed her name to something more up to date.",
+     "walkthrough": "The capital letter makes Ruth a woman; the archaic common noun is what has been renamed.",
+     "definitionFit": "Ruth is an archaic word for compassion, which we now call by this commoner word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ruth's"
+    }
    }
   },
   {
@@ -198,6 +743,48 @@
    "clue": {
     "text": "A place wise about the pale",
     "enumeration": "7"
+   },
+   "solution": "SWANAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wise",
+       "at": 8,
+       "gives": "SAGE",
+       "note": "sage means wise, as in sage advice"
+      },
+      {
+       "words": "the pale",
+       "at": 19,
+       "gives": "WAN",
+       "note": "wan means pale, as a sickly face is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere shows good sense in its dealings with the pallid.",
+     "walkthrough": "The place is a seaside town in Dorset, on the south coast of England.",
+     "definitionFit": "It is a town, a seaside resort in Dorset, so a place on the map."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -217,6 +804,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHATSYOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genial colloquial greeting",
+      "at": 0,
+      "meaning": "a friend at the bar says this when offering to buy you a drink"
+     },
+     {
+      "text": "to start a talk on property",
+      "at": 27,
+      "meaning": "taken literally, a question about which things belong to you"
+     }
+    ],
+    "spelling": "WHAT'S YOURS",
+    "explanation": {
+     "surface": "A friendly hello opens a lecture about houses and land.",
+     "walkthrough": "In a British pub these words ask which drink you would like. Taken literally they ask about your belongings.",
+     "definitionFit": "It is a friendly offer of a drink, and literally a question about what a person owns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "property"
+    }
    }
   },
   {
@@ -236,6 +849,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NORMANKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "William the instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "William the instance",
+       "at": 0,
+       "note": "it echoes the usual title of William I, and 'instance' asks what sort of monarch he is an example of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named William bears an odd title in the style of a monarch.",
+     "walkthrough": "'William the' leads you to expect 'Conqueror'; 'instance' says he is an example, so name the class he belongs to.",
+     "definitionFit": "William the Conqueror, who took England in 1066, is an example of such a monarch, as was his son William Rufus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "instance"
+    }
    }
   },
   {
@@ -249,6 +891,12 @@
    "clue": {
     "text": "Unsilenced shelves?",
     "enumeration": "5"
+   },
+   "solution": "ELVES",
+   "annotationWithheld": {
+    "why": "Unsilenced shelves?: ELVES is 'shelves' without SH, and every word is wordplay; no word of the clue defines the answer",
+    "clue": "Unsilenced shelves?",
+    "answer": "ELVES"
    }
   },
   {
@@ -262,6 +910,35 @@
    "clue": {
     "text": "Its name shows that its tail is valuable",
     "enumeration": "7"
+   },
+   "solution": "OSTRICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its name shows that its tail is valuable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its name shows that its tail is valuable",
+       "at": 0,
+       "note": "the tail is both the plumage at the back of a bird and the closing letters of its name, which spell a word for wealthy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature's very name tells you that its rear end is worth money.",
+     "walkthrough": "The tail feathers were once costly trimmings for hats, and the end of the word itself says 'wealthy'.",
+     "definitionFit": "The bird's tail plumes were prized by milliners, and its name ends with a word meaning wealthy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -275,6 +952,12 @@
    "clue": {
     "text": "Mendelssohn wrote one-at the beginning of French?",
     "enumeration": "5"
+   },
+   "solution": "OCTET",
+   "annotationWithheld": {
+    "why": "Mendelssohn wrote one-at the beginning of French?: OCTET fits 'Mendelssohn wrote one', but 'at the beginning of French' gives no letters or meaning as held; words may be missing or misread at the dash",
+    "clue": "Mendelssohn wrote one-at the beginning of French?",
+    "answer": "OCTET"
    }
   },
   {
@@ -288,6 +971,39 @@
    "clue": {
     "text": "The bit of an electric iron to choose",
     "enumeration": "5"
+   },
+   "solution": "ELECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to choose",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "The bit of",
+       "at": 0,
+       "note": "a bit of something is a fragment, so only part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an electric iron",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper wonders which component of a household appliance to pick.",
+     "definitionFit": "To vote someone into office is to pick them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -301,6 +1017,30 @@
    "clue": {
     "text": "Name to worry one's enemies with",
     "enumeration": "5"
+   },
+   "solution": "HARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0,
+      "meaning": "a man's first name, often a familiar form of Henry"
+     },
+     {
+      "text": "to worry one's enemies with",
+      "at": 5,
+      "meaning": "a verb for pestering a foe with repeated attacks"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants a title fearsome enough to alarm their foes.",
+     "walkthrough": "It reads as one phrase, a frightening name; cut it after 'Name' and each part gives the same word.",
+     "definitionFit": "It is a familiar form of Henry, and as a verb it means to torment or attack repeatedly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worry"
+    }
    }
   },
   {
@@ -314,6 +1054,35 @@
    "clue": {
     "text": "There is a bite to it at the start but it all goes down palatably",
     "enumeration": "5"
+   },
+   "solution": "ASPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is a bite to it at the start but it all goes down palatably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is a bite to it at the start but it all goes down palatably",
+       "at": 0,
+       "note": "the word opens with the name of a venomous snake, hence the bite, yet the whole is something tasty to swallow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish tastes sharp at first but slips down pleasantly.",
+     "walkthrough": "The bite is not sharpness of flavour: the first three letters name the snake said to have killed Cleopatra.",
+     "definitionFit": "It is a savoury jelly served with cold meat, which slips down easily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bite"
+    }
    }
   },
   {
@@ -327,6 +1096,48 @@
    "clue": {
     "text": "Everybody may not wear it but it is a good bet about Sappers",
     "enumeration": "5"
+   },
+   "solution": "BERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everybody may not wear it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 47,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it is a good bet",
+       "at": 30,
+       "gives": "BET",
+       "note": "the wager is wanted as the plain word bet itself"
+      },
+      {
+       "words": "Sappers",
+       "at": 53,
+       "gives": "RE",
+       "note": "sappers are the Royal Engineers of the British Army, abbreviated RE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not all soldiers wear it, but one can safely wager on the engineers.",
+     "walkthrough": "'About Sappers' seems to mean concerning the engineers; here it means standing round them. 'But' merely joins the two parts.",
+     "definitionFit": "It is a soft round cap, worn by some soldiers and civilians but not by all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -340,6 +1151,35 @@
    "clue": {
     "text": "Though forbidding at the start it may all be uproarious",
     "enumeration": "7"
+   },
+   "solution": "BANQUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though forbidding at the start it may all be uproarious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though forbidding at the start it may all be uproarious",
+       "at": 0,
+       "note": "the word opens with three letters that mean a prohibition, yet the whole is a festive occasion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An event begins in a stern mood but ends in riotous laughter.",
+     "walkthrough": "'Forbidding' suggests a grim manner; it means prohibiting, and 'the start' is the start of the word.",
+     "definitionFit": "It is a lavish feast, which may well grow noisy and merry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forbidding"
+    }
    }
   },
   {
@@ -353,6 +1193,34 @@
    "clue": {
     "text": "Classical tortoise of service at times in mines",
     "enumeration": "7"
+   },
+   "solution": "TESTUDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical tortoise of service at times in mines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Classical tortoise of service at times in mines",
+       "at": 0,
+       "note": "the Latin word for a tortoise also named the Roman soldiers' roof of shields, and later a protective screen for miners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient Greek or Roman pet is occasionally put to work underground.",
+     "walkthrough": "'Classical' means Latin here. The animal's shell gave its name to a shelter used by troops and by miners in ground likely to fall in.",
+     "definitionFit": "It is Latin for tortoise, and also a shelter protecting people who dig underground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tortoise"
+    }
    }
   },
   {
@@ -376,6 +1244,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASFARAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Up to",
+       "at": 0,
+       "note": "think of distance: reaching a certain point and going no further"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay; the 2,3,2 pattern is the main help.",
+     "definitionFit": "Both phrases mark a limit of distance: walk up to the gate and no further."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -389,6 +1283,34 @@
    "clue": {
     "text": "Adolescent in modern parlance",
     "enumeration": "7"
+   },
+   "solution": "TEENAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adolescent in modern parlance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adolescent in modern parlance",
+       "at": 0,
+       "note": "take 'adolescent' as an adjective and ask for the newer, more everyday word for being thirteen to nineteen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster is up to date with the latest slang.",
+     "walkthrough": "This is a straight definition: the word was still a fairly new import from America in the 1950s.",
+     "definitionFit": "Both adjectives describe someone between thirteen and nineteen, and this was the newer word in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Adolescent"
+    }
    }
   },
   {
@@ -402,6 +1324,33 @@
    "clue": {
     "text": "This spoon is not suitable for soup",
     "enumeration": "3"
+   },
+   "solution": "EGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This spoon is not suitable for soup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This spoon is not suitable for soup",
+       "at": 0,
+       "note": "think of the small spoon used at breakfast, named after the food eaten with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner has been given the wrong piece of cutlery for the first course.",
+     "walkthrough": "The clue wants the word that goes before 'spoon': a very small one, hopeless for soup.",
+     "definitionFit": "The word describes a tiny spoon meant for a boiled breakfast item, too small for soup."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1364,31 @@
    "clue": {
     "text": "Musical monster?",
     "enumeration": "5"
+   },
+   "solution": "HARPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical",
+      "at": 0,
+      "meaning": "a playful adjective: resembling a large stringed instrument that is plucked"
+     },
+     {
+      "text": "monster",
+      "at": 8,
+      "meaning": "a creature of Greek myth, part woman and part bird"
+     }
+    ],
+    "explanation": {
+     "surface": "A terrifying beast turns out to be good at singing.",
+     "walkthrough": "The musical half is a coined adjective, made from an instrument's name as 'reedy' is from 'reed'.",
+     "definitionFit": "It is a winged creature of Greek myth, and playfully could mean 'like a plucked instrument'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Musical"
+    }
    }
   },
   {
@@ -428,6 +1402,33 @@
    "clue": {
     "text": "Turn it for water control",
     "enumeration": "4"
+   },
+   "solution": "COCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn it for water control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turn it for water control",
+       "at": 0,
+       "note": "think of plumbing: a tap or valve is turned to start or stop the flow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer operates a wheel to manage a reservoir.",
+     "walkthrough": "This is a straight description of a plumbing fitting; the word is familiar in 'stopcock' and 'ballcock'.",
+     "definitionFit": "It is a tap or valve, turned by hand to let water through or shut it off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -441,6 +1442,31 @@
    "clue": {
     "text": "Old barbarous practice still regarded with favour by nobility",
     "enumeration": "10"
+   },
+   "solution": "QUARTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old barbarous practice",
+      "at": 0,
+      "meaning": "part of the old punishment for treason, when the body was cut into four after hanging and drawing"
+     },
+     {
+      "text": "still regarded with favour by nobility",
+      "at": 23,
+      "meaning": "in heraldry, dividing a shield to show the arms of several families"
+     }
+    ],
+    "explanation": {
+     "surface": "Aristocrats still approve of a cruel custom from the distant past.",
+     "walkthrough": "The nobles seem to relish cruelty, but theirs is the heraldic sense: a divided shield shows off distinguished ancestry.",
+     "definitionFit": "Traitors' bodies were cut into four, and noble families divide a shield into sections to display inherited arms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "practice"
+    }
    }
   },
   {
@@ -454,6 +1480,40 @@
    "clue": {
     "text": "The feminine portion of truth",
     "enumeration": "4"
+   },
+   "solution": "RUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The feminine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "portion of",
+       "at": 13,
+       "note": "a portion is a share of something, so only part of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truth",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women are said to have their own share of what is true.",
+     "walkthrough": "'The feminine portion' looks like one phrase; 'feminine' alone points to a girl's name.",
+     "definitionFit": "It is a woman's name, borne by a book of the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feminine"
+    }
    }
   },
   {
@@ -467,6 +1527,36 @@
    "clue": {
     "text": "One gets no approval from this corner of the house",
     "enumeration": "4"
+   },
+   "solution": "NOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this corner of the house",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO OK",
+     "parts": [
+      {
+       "words": "One gets no approval",
+       "at": 0,
+       "note": "approval can be the two-letter word of assent, and here there is none of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the family in one part of the home never praises anyone.",
+     "walkthrough": "'This corner of the house' sounds like a disapproving person sitting there; it is simply the place.",
+     "definitionFit": "It is a small recess in a room, such as the place by a fireplace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -480,6 +1570,12 @@
    "clue": {
     "text": "A river buried in 8 across",
     "enumeration": "4"
+   },
+   "solution": "ARUN",
+   "annotationWithheld": {
+    "why": "A river buried in 8 across: ARUN fits the crossings, and TOURNAMENT holds its letters only in the order URNA; the clue has no word that signals a rearrangement of the buried run",
+    "clue": "A river buried in 8 across",
+    "answer": "ARUN"
    }
   },
   {
@@ -493,6 +1589,29 @@
    "clue": {
     "text": "A journey to take with all haste",
     "enumeration": "10"
+   },
+   "solution": "EXPEDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A journey to take",
+      "at": 0,
+      "meaning": "an organised trip, such as explorers make to the Pole"
+     },
+     {
+      "text": "all haste",
+      "at": 23,
+      "meaning": "promptness or speed in getting something done"
+     }
+    ],
+    "explanation": {
+     "surface": "A traveller must set off at once and hurry all the way.",
+     "walkthrough": "The clue reads as one hurried trip; the trip and the hurry are separate senses of the same word.",
+     "definitionFit": "It is an organised voyage, and in formal English also means speed or promptness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -506,6 +1625,56 @@
    "clue": {
     "text": "Obtain it from the ends of 23 across",
     "enumeration": "3"
+   },
+   "solution": "GET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "it from",
+       "at": 7,
+       "note": "taking it from the ends lets you begin at the back and carry on round to the front"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the ends of",
+         "at": 15,
+         "note": "only the extremities are kept, so the middle is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "23 across",
+         "at": 27,
+         "gives": "TEENAGE",
+         "note": "this sends you to the answer at 23 across"
+        },
+        {
+         "gives": "EENA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told to fetch something from either side of another answer.",
+     "walkthrough": "The ends are uneven: one letter from the front and two from the back, and the back pair is read first.",
+     "definitionFit": "To obtain something is to acquire it or come by it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
