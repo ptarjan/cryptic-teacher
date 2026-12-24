@@ -843,7 +843,8 @@ POOL_LAND_HOLD=0         # 1 while the tree waits to move: no landing starts
 POOL_LANDER=""           # in a landing: the id its run goes by
 POOL_NEW_WORK=0          # 1 when new work landed and the tree waits to move for it
 POOL_REPLANNED_US=0      # when the queue was last re-read and re-ordered
-POOL_REPLAN_DUE=0        # 1 after a reload (reload_burn, reexec_load) or an abandoned re-plan: due again sooner
+POOL_REPLAN_DUE=0        # 1 after a reload that moved what decides the order (pool_plan_due): due again sooner
+POOL_PLAN_KEY=""         # pool_plan_key of the last order taken
 POOL_REPLAN_MIN_SECS="${POOL_REPLAN_MIN_SECS:-600}"  # but not within this long of the last start
 POOL_POLL_SECS=5         # how often pool_reap looks for an adopted run's end, and for a lane or slot a run gave up without ending
 POOL_TURN_SECS=10        # the longest it waits before run_pool's loop has its turn: what comes home from the cloud, a held launch
@@ -1530,6 +1531,20 @@ pool_drain() {
   ledger_tick
 }
 
+# What decides the queue's order, apart from the puzzles: the planner's ordering files, the hand
+# requests, the hold list and the shell that applies the order. A reload makes the re-plan due early
+# only when this moved; otherwise the queue, carried across it, keeps the order until the hourly
+# re-plan, which is also when new puzzle data is read, reload or none. Deliberately not all the code
+# the planner reaches: that is ~270 files, and nearly every reload touched one.
+pool_plan_key() {
+  local f files=()
+  for f in prereset_plan.py indicator_cover.py solutions_wanted.py clue_bag.py failed_inputs.py shape_queue.py \
+           showcase.py data/burn_requests.json data/cold_hold.tsv; do
+    files+=("tools/$f")
+  done
+  { git --no-optional-locks ls-tree HEAD -- "${files[@]}" 2>/dev/null; declare -f pool_replan pool_plan_mismatch; } | cksum
+}
+pool_plan_due() { [ "$(pool_plan_key)" = "$POOL_PLAN_KEY" ] || POOL_REPLAN_DUE=1; }
 # The re-plan, bounded. It reads the backlog again and re-sorts queue[at..] in
 # a background subshell (which runs functions, as `timeout` cannot), while this
 # shell keeps the pool topped up at the width already in force and lands what
@@ -1540,12 +1555,15 @@ pool_drain() {
 POOL_PLAN_SECS="${POOL_PLAN_SECS:-600}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 pool_replan() {
-  local f pid id t0 waited p why planner_s
+  local f pid id t0 waited p why planner_s key
   local -A held=() pending=() placed=()
   local rest=()
   f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-plan.XXXXXX") || return
   POOL_LAND_HOLD=0  # the tree moves once this is over: what finishes meanwhile is landed
-  POOL_PLAN_BUSY=1  # a USR1 waits (reload_due): an exec now would orphan the planner
+  # A USR1 waits (reload_due) for the plan to end: an exec now would orphan the planner, and a plan
+  # killed for a reload was minutes of CPU thrown away and begun again (12-24: 15 of 26).
+  POOL_PLAN_BUSY=1
+  key=$(pool_plan_key)  # of the tree the planner reads: it does not move until the plan is over
   printf '%s\n' "${queue[@]:$at}" >"$f.in"
   : >"$f.new"
   t0=${EPOCHREALTIME/[.,]/}
@@ -1624,27 +1642,18 @@ pool_replan() {
       echo "--- re-plan still running after ${waited}s: stopped, the queue keeps its order ---"
       break
     fi
-    # A reload was asked (USR1/HUP): reload_due holds it while POOL_PLAN_BUSY, so a slow outage kept
-    # old, broken code running for the whole budget. The planner is killed, the queue keeps its
-    # order, and run_pool's loop top reloads.
-    if [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ]; then
-      pool_kill_tree "$pid"
-      echo "--- re-plan abandoned: a reload was asked, the queue keeps its order ---"
-      POOL_REPLAN_DUE=1   # the reload must not push the next one an hour off
-      break
-    fi
     cloud_tick 0
     pool_topup
     # Not past the budget: the turn must come back round to the check above. Nor past an order that
     # is ready: the pool launches off the old one until it is taken.
-    while [ ! -e "$f.done" ] && [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] && [ "$RELOAD_ASKED" != 1 ] &&
+    while [ ! -e "$f.done" ] && [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] &&
           p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
     sleep "$POOL_PLAN_POLL"
   done
   wait "$pid" 2>/dev/null
   # A planner stopped at its limit, here or by its own timeout, may have worked the order out
   # already, all but the indicator cover (prereset_plan._early): that order is taken.
-  if [ "$RELOAD_ASKED" != 1 ] && [ -s "$f.early" ] && [ "$(cat "$f.rc" 2>/dev/null)" != 0 ]; then
+  if [ -s "$f.early" ] && [ "$(cat "$f.rc" 2>/dev/null)" != 0 ]; then
     mv "$f.early" "$f.out"
     echo 0 >"$f.rc"
     touch "$f.done"
@@ -1676,6 +1685,7 @@ pool_replan() {
         [ -n "${placed[$id]:-}" ] || { placed[$id]=1; rest+=("$id"); }
       done
       queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
+      POOL_PLAN_KEY=$key
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s): order taken, $(grep -c . "$f.wait" 2>/dev/null || true) waiting on a reread left the queue, next ${queue[*]:$at:5} ---"
     else
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded, the queue keeps its order: $why ---"
@@ -1687,7 +1697,7 @@ pool_replan() {
 }
 # The held ids leave the queue in one go when the hold or its release list changes (owner 12-10: the
 # cold hold left ~3,000 held ids in the queue, which the launch skipped one at a time until the hourly
-# re-plan, and a reload, which abandons a re-plan, pushed that back another hour). The signature is the
+# re-plan). The signature is the
 # release state file (solutions_wanted.refresh writes it) and the three files that hold the rules (the
 # hold list tools/data/cold_hold.tsv among them); a start
 # or a reload leaves it empty, so the first tick after either drops what the hold now keeps. The drop is
@@ -2312,7 +2322,7 @@ SHELL_SUM=$(shell_sum)
 # The state the main sequence and run_pool carry across the exec.
 REEXEC_VARS=(queue at requeued resumed WAVE_FAILED_IDS WAVE_WHAT POOL_TMPL
   POOL_REORDER POOL_PLANNED POOL_RUNS POOL_SOLVING POOL_CLOUD POOL_ENDED POOL_RUN_US POOL_MARK_US POOL_STARTED_US
-  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_BEFORE POOL_FOOT_SHORT wide
+  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_PLAN_KEY POOL_BEFORE POOL_FOOT_SHORT wide
   resets_in RESET_AT STOP_AT POOL_PHASE fields field_i burn_stopped
   SHAPE_RULE_OF SHAPE_SWEPT ROUND_LAUNCHED BURN_ROUND annotate_stopped POOL_WAITING
   CLOUD_PICKING CLOUD_PICK_PID CLOUD_SKIPPED CLOUD_GATE CLOUD_HOME CLOUD_BACK CLOUD_SAID)
@@ -2362,9 +2372,9 @@ reload_burn() {
   POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
   ledger_tick
   # The hold's rules and the queue's order may have moved with the tree: the held ids are dropped again
-  # and the queue re-planned (pool_held_tick, pool_interval_start).
+  # (pool_held_tick), and the queue re-planned if what decides its order moved (pool_plan_due).
   POOL_HELD_SIG=""
-  POOL_REPLAN_DUE=1
+  pool_plan_due
   reload_watch
 }
 reload_watch() {  # one watcher at a time, firing once; reload_burn starts the next
@@ -2385,7 +2395,7 @@ reexec_load() {
   local p
   eval "$(cat "$1")" || return 1
   rm -f "$1"
-  POOL_REPLAN_DUE=1   # onto new code: the held ids are dropped (POOL_HELD_SIG starts empty) and the queue re-planned
+  pool_plan_due   # onto new code: the held ids are dropped (POOL_HELD_SIG starts empty); re-planned only if the order's inputs moved
   for p in "${!POOL_RUNS[@]}"; do POOL_ADOPTED[$p]=1; done
   POOL_RESUMING=1
 }

@@ -74,7 +74,7 @@ ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at t
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
-          pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done pool_nothing_due \
+          pool_replan pool_plan_key pool_plan_due pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done pool_nothing_due \
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
@@ -562,26 +562,32 @@ ready=$(ready_replan 2>/dev/null)
 check "an order that is ready is taken before another finished run is seen to" "1 queue=a3 a2 a1" \
   "$(( $(printf '%s\n' "$ready" | grep -c '^reaped') <= 1 )) $(printf '%s\n' "$ready" | grep '^queue=')"
 check "the cloud's results are seen to while a re-plan runs" 1 "$(( $(printf '%s\n' "$ready" | grep -c '^cloud turn') > 0 ))"
-# A reload asked (USR1/HUP) while the planner runs abandons the re-plan at once, instead of
-# waiting out POOL_PLAN_SECS with old code (reload_due holds while POOL_PLAN_BUSY): the planner is
-# killed, the queue keeps its order, and the busy mark is cleared for run_pool's reload.
-abandon_replan() {
-  local t0=$SECONDS
-  queue=(a1 a2 a3) at=0
-  echo "start x 0" >"$EVENTS"   # the stub planner hangs once a run has started
-  RELOAD_ASKED=1 POOL_PLANNED=0 PLAN_HANG="2000.$$" POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
-  echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} secs=$(( SECONDS - t0 ))"
+# A reload asked (USR1/HUP) while the planner runs waits for it: the order is taken, not thrown away
+# and worked out again, and the reload comes due once the busy mark is cleared.
+reload_replan() {
+  queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""
+  RELOAD_ASKED=1 POOL_HOLD=0 POOL_PLANNED=0 PLAN_REVERSE=1 POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
+  local due=no; reload_due && due=yes
+  echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} due=$due kept=$([ "$POOL_PLAN_KEY" = "$(pool_plan_key)" ] && echo yes)"
 }
-# stderr apart: bash writes a killed job's "Terminated" line in pieces, and one landing inside the
-# pool's own line hides it from the count (12-15, one red run; the cause is inferred, not seen).
-abandoned=$(abandon_replan 2>"$tree/abandon-err")
-check "a reload asked mid re-plan abandons it, the queue keeps its order, the busy mark is cleared" \
-  "1 queue=a1 a2 a3 busy= 1" \
-  "$(printf '%s\n' "$abandoned" | grep -c '^--- re-plan abandoned: a reload was asked') $(printf '%s\n' "$abandoned" | grep '^queue=' | sed 's/ secs=.*//') $(printf '%s\n' "$abandoned" | sed -n 's/.* secs=\([0-9]*\)$/\1/p' | awk '{ print ($1 < 300) }')"
-case "$abandoned" in *"--- re-plan abandoned: a reload was asked"*) ;; *)
-  printf 'the re-plan said: %s\nits stderr: %s\nevents: %s\n' "$abandoned" "$(cat "$tree/abandon-err")" "$(cat "$EVENTS")" ;;
-esac
-check "and the hung planner's sleep is gone" 0 "$(gone "2000.$$")"
+resumed_plan=$(reload_replan 2>/dev/null)
+check "a reload asked mid re-plan waits for it: the order is taken, then the reload is due" \
+  "queue=a3 a2 a1 busy= due=yes kept=yes" "$(printf '%s\n' "$resumed_plan" | grep '^queue=')"
+# After the reload the re-plan is due only when what decides the order moved.
+plan_keys() (
+  repo="$tree/keyrepo"; mkdir -p "$repo/tools/data"; cd "$repo" || exit
+  git init -q .
+  save() { git add -A && git -c user.email=t@t -c user.name=t commit -qm x; }
+  echo 1 >tools/prereset_plan.py; echo '[]' >tools/data/burn_requests.json; echo 1 >tools/other.py; save
+  due() { POOL_REPLAN_DUE=0; pool_plan_due; printf '%s=%s ' "$1" "$POOL_REPLAN_DUE"; POOL_PLAN_KEY=$(pool_plan_key); }
+  POOL_PLAN_KEY=$(pool_plan_key)
+  due same
+  echo 2 >tools/other.py; save; due other
+  echo '["x"]' >tools/data/burn_requests.json; save; due request
+  echo 2 >tools/prereset_plan.py; save; due planner
+)
+check "unchanged planner inputs make no re-plan due; a hand request or a changed planner does" \
+  "same=0 other=0 request=1 planner=1 " "$(plan_keys)"
 # The re-read backlog re-admits an id this run already finished once it is
 # due again (10-14: quiptic-71/166/230/321, repaired after their runs failed,
 # waited for the next burn), and adds one filed since. An id still queued or in
@@ -634,11 +640,11 @@ check "a finished fill, or a conversation begun with a solve, is not dropped" "q
   "$(grep '^queue=' <<<"$held_say")"
 rm -f "$RUNS/hq2.fill" "$RUNS/hq1.sid"
 # A reload asks for the drop and a re-plan again.
-POOL_HELD_SIG=x POOL_REPLAN_DUE=0 RELOAD_ASKED=1 POOL_HOLD=0
+POOL_HELD_SIG=x POOL_REPLAN_DUE=0 RELOAD_ASKED=1 POOL_HOLD=0 POOL_PLAN_KEY=of-older-code
 eval "$(sed -n '/^reload_burn() {/,/^}/p' "$SCRIPT")"
 reload_watch() { :; }
 reload_burn >/dev/null 2>&1
-check "a reload empties the hold's signature and makes the re-plan due" "|1" "$POOL_HELD_SIG|$POOL_REPLAN_DUE"
+check "a reload empties the hold's signature, and moved ordering code makes the re-plan due" "|1" "$POOL_HELD_SIG|$POOL_REPLAN_DUE"
 # The pool: 6 held ids ahead of and among 6 others, a width of 2. The held start nothing, the others each run once.
 HOLD_SIG=3 HELD_IDS="" POOL_HELD_SIG="" POOL_HELD_PID="" POOL_HELD_CHECK_US=0 POOL_HELD_SECS=0 COLD_HELD=()
 : >"$EVENTS"; handled=0
@@ -928,7 +934,7 @@ pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
           pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
-          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
+          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_plan_key pool_plan_due pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
           pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over pool_release_tails; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }
