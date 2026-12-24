@@ -10945,22 +10945,19 @@ check("strip_short: 3 short is not", False, f.strip_short({"lights": 30, "accept
 check("strip_short: strips kept is not", False, f.strip_short({"lights": 30, "accepted": 29, "blocks": 0.99, "readStrips": {}}))
 check("strip_stale: a marked reading is not", False, f.strip_stale({"stripped": True, "stats": {"lights": 30, "accepted": 29, "blocks": 0.99}}))
 check("strip_stale: an unmarked short reading is", True, f.strip_stale({"stats": {"lights": 30, "accepted": 29, "blocks": 0.99}}))
+# RUN_ON_FOOT: a Quick clue set run on under the cryptic's own ACROSS/DOWN ends the window (Gale Sunday Telegraph Two-in-One).
+_rog = (250, 3610, 970, 4336)
+_roc = [[(1115, 4124, 1240, 4150, "ACROSS")], [(1502, 4124, 1600, 4150, "DOWN")],
+        [(1000, 4170, 1360, 4200, "1 Stop at kiosk to this day (10)")]]
+_roq = [[(999, 4988, 1360, 5016, "ACROsS1Incessantly (3,3,4) 6")], [(1372, 4987, 1740, 5016, "DOWN 1 Too (4) 2 Sluggish (9) 3")]]
+_rob = [[(1261, 4930, 1450, 4960, "Quickle 1500")]]
+check("run_on_foot: the first run-on line under a heading", 4987, f.run_on_foot(_roc + _roq, _rog))
+check("run_on_foot: the Quickie band over it", 4930, f.run_on_foot(_roc + _rob + _roq, _rog))
+check("run_on_foot: the cryptic alone has none", None, f.run_on_foot(_roc, _rog))
+check("run_on_foot: a run-on line under no heading is the cryptic's own", None, f.run_on_foot(_roq, _rog))
 print(out)
 lines = out.splitlines()
 if fails or "FAILS 0" not in lines or any(ln.startswith("FAILS ") and ln[6:7] in "123456789" for ln in lines):
     print("test_file_archive_org_puzzles: failed")
     sys.exit(1)
 print("test_file_archive_org_puzzles: all passed")
-
-
-def test_run_on_foot_ends_the_window_at_a_quick_set_run_on_under_the_columns():
-    grid = (250, 3610, 970, 4336)
-    cryptic = [[(1115, 4124, 1240, 4150, "ACROSS")], [(1502, 4124, 1600, 4150, "DOWN")],
-               [(1000, 4170, 1360, 4200, "1 Stop at kiosk to this day (10)")]]
-    quick = [[(999, 4988, 1360, 5016, "ACROsS1Incessantly (3,3,4) 6")], [(1372, 4987, 1740, 5016, "DOWN 1 Too (4) 2 Sluggish (9) 3")]]
-    assert f.run_on_foot(cryptic + quick, grid) == 4987
-    band = [[(1261, 4930, 1450, 4960, "Quickle 1500")]]
-    assert f.run_on_foot(cryptic + band + quick, grid) == 4930
-    assert f.run_on_foot(cryptic, grid) is None
-    # a run-on line under no heading of its own line is the cryptic's own head
-    assert f.run_on_foot(quick, grid) is None
