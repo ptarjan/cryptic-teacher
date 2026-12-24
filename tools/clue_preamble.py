@@ -30,6 +30,7 @@ read voted.
 """
 import re
 import statistics
+from collections import Counter
 
 import gale_preamble as gp
 import ocr_clues
@@ -202,7 +203,7 @@ def top_over(boxes, heading, window, med):
             run = []
         run.append(w)
     runs.append(run)
-    notes =[r for r in runs if r and abs(r[0][0] - left) <= WIDE_LEFT * med
+    notes = [r for r in runs if r and abs(r[0][0] - left) <= WIDE_LEFT * med
              and sentence(gp.joined([(w[1], w[1], w[4].strip()) for w in r]))]
     if len(notes) != 1:
         return []
@@ -296,6 +297,19 @@ def clue_block(head, grid_windows):
     return mine[0], max([mine[1], *same])
 
 
+def word_ends(text):
+    """The places `text` ends a word, counted in its characters without the spaces."""
+    return {len("".join(text.split()[:i + 1])) for i in range(len(text.split()))}
+
+
+def spaced_as_most(text, others):
+    """`text` with a space at each place two or more of the `others` end a word that it runs on. No character changes."""
+    counts = Counter(c for o in others for c in word_ends(gp.respaced(text, o)))
+    letters = "".join(text.split())
+    cuts = sorted(word_ends(text) | {c for c, n in counts.items() if n >= 2})
+    return " ".join(letters[a:b] for a, b in zip([0, *cuts], cuts))
+
+
 def preamble(readers, grid_windows):
     """The page's printed instruction (a string) or None. `readers` {reader: (words, columns)}: each reader's boxes
     and its columns() output ([[(y0, y1, x0, x1, text)]]); `grid_windows` the clue windows' (x0, x1, ...)."""
@@ -311,6 +325,8 @@ def preamble(readers, grid_windows):
     got = [(t, f) for t, f in zip(texts, fams) if t]
     if not got or len(got) * 2 <= len(texts):
         return None
+    # The vote prints a stretch in the first reading's spacing, which may run words together ("wordplaywith").
+    got[0] = (spaced_as_most(got[0][0], [t for t, _ in got[1:]]), got[0][1])
     text = gp.vote([t for t, _ in got], [f for _, f in got])
     if not text:
         # The vote takes the first reading's spacing as the base: one that runs words together ("the13lettersnotindicated")
