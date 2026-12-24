@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 15 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
   "printed": {
    "3-down": "LOOKIN",
    "5-down": "CAIN",
@@ -35,8 +35,48 @@
    "23-across": "CLASSY",
    "24-down": "AWARD",
    "27-across": "FLAGRANT"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FINALE",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "FACULTY",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PACIFIC",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "PULL",
+    "sure": 86,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TAKEAPEW",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "ONER",
+    "sure": 85,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "KEEPER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,8 +87,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Show -stopping number",
+    "text": "Show-stopping number",
     "enumeration": "6"
+   },
+   "solution": "FINALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show-stopping number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Show-stopping number",
+       "at": 0,
+       "note": "a number is a musical item, and this one stops the show because nothing comes after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A song goes down so well that the applause halts the performance.",
+     "walkthrough": "'Show-stopping' usually praises a hit so good that applause interrupts it; here the number stops the show by ending it.",
+     "definitionFit": "It is the last musical item, the one that brings a performance to its close."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Show-stopping"
+    }
    }
   },
   {
@@ -62,6 +131,30 @@
    "clue": {
     "text": "Capacity of university department",
     "enumeration": "7"
+   },
+   "solution": "FACULTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capacity",
+      "at": 0,
+      "meaning": "a natural power of the mind or body, such as sight or reason"
+     },
+     {
+      "text": "university department",
+      "at": 12,
+      "meaning": "a division of a university, such as Law or Medicine"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks how many students part of a college can hold.",
+     "walkthrough": "'Capacity' suggests how many people fit in, but here it is an ability.",
+     "definitionFit": "An inborn ability such as speech, and a branch of a university such as Arts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capacity"
+    }
    }
   },
   {
@@ -82,7 +175,40 @@
      }
     ]
    },
-   "solution": "NAMEPLATE"
+   "solution": "NAMEPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a panel",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyway",
+       "at": 12,
+       "note": "anyway is read as 'in any way', so the letters may go in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Team panel",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of experts is, whatever you call it, still a committee.",
+     "walkthrough": "'Panel' appears twice: first only for its letters, then as a flat piece of metal or wood, not a group of experts.",
+     "definitionFit": "It is a flat piece of metal or plastic fixed to a door, showing who is inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "panel"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +219,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Chance to, watch TV",
+    "text": "Chance to watch TV",
     "enumeration": "4,2",
     "separators": [
      {
@@ -102,7 +228,29 @@
      }
     ]
    },
-   "solution": "LOOKIN"
+   "solution": "LOOKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chance",
+      "at": 0,
+      "meaning": "an opportunity to take part or succeed, as in 'the others never got one'"
+     },
+     {
+      "text": "watch TV",
+      "at": 10,
+      "meaning": "an old broadcasters' phrase for tuning in to a television programme"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gets an opportunity to sit in front of the television.",
+     "walkthrough": "The first is a noun, often in 'not get a look-in'. The second is dated: announcers once used it of viewers as they said 'listen in' of radio.",
+     "definitionFit": "One is an opportunity to take part; the other is a dated term for viewing a programme."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -115,6 +263,42 @@
    "clue": {
     "text": "Case of the non-striking poet",
     "enumeration": "8"
+   },
+   "solution": "SCABBARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "non-striking",
+       "at": 12,
+       "gives": "SCAB",
+       "note": "a scab is a worker who refuses to join a strike"
+      },
+      {
+       "words": "poet",
+       "at": 25,
+       "gives": "BARD",
+       "note": "bard is an old word for a poet, as in Shakespeare, the Bard of Avon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse who stayed at work during a dispute is under investigation.",
+     "walkthrough": "'Case' suggests a detective's or a lawyer's matter, but it is a physical holder, one made for a blade.",
+     "definitionFit": "It is the sheath in which a sword or dagger is kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Case"
+    }
    }
   },
   {
@@ -126,10 +310,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "A damson. raised, to make trouble",
+    "text": "A damson raised to make trouble",
     "enumeration": "4"
    },
-   "solution": "CAIN"
+   "solution": "CAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A damson raised to make trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A damson raised to make trouble",
+       "at": 0,
+       "note": "move the space in the first two words and they name a child of the first man; people raise him when they cause an uproar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grows a plum tree just to annoy the neighbours.",
+     "walkthrough": "Run 'A damson' together and it says Adam's son. To raise his name is an idiom for making a great disturbance.",
+     "definitionFit": "He was the first child of Adam and Eve, and causing an uproar is called raising him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "damson"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +355,31 @@
     "text": "Yorkshire must be severely beaten",
     "enumeration": "8"
    },
-   "solution": "BATTERED"
+   "solution": "BATTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yorkshire must be",
+      "at": 0,
+      "meaning": "Yorkshire pudding, eaten with roast beef in Britain, is made from a mix of flour, eggs and milk"
+     },
+     {
+      "text": "severely beaten",
+      "at": 18,
+      "meaning": "hit again and again, as by a violent attacker"
+     }
+    ],
+    "explanation": {
+     "surface": "A northern English county's team deserves a crushing defeat.",
+     "walkthrough": "'Yorkshire' looks like the English county or its cricket team, but it is the pudding, made from flour, eggs and milk.",
+     "definitionFit": "One is a pun on the mixture that a Yorkshire pudding is made with; the other means struck repeatedly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Yorkshire"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +393,39 @@
     "text": "Scene of action found in square naturally",
     "enumeration": "5"
    },
-   "solution": "ARENA"
+   "solution": "ARENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 16,
+       "note": "found in says the answer is sitting inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "square naturally",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something exciting is happening in a town square, as you would expect.",
+     "definitionFit": "It is a place where contests or events happen, such as a sports ground or the political stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +439,35 @@
     "text": "Quite enough on one's plate",
     "enumeration": "7"
    },
-   "solution": "DISHFUL"
+   "solution": "DISHFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite enough on one's plate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite enough on one's plate",
+       "at": 0,
+       "note": "to have enough on your plate is to be busy, but here it is a real plate and the amount of food it holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too busy to take on any more work.",
+     "walkthrough": "The idiom means having plenty of work to do; take the plate literally and it is a matter of how much food it holds.",
+     "definitionFit": "It is the amount of food that a serving plate can hold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +487,30 @@
      }
     ]
    },
-   "solution": "COMEON"
+   "solution": "COMEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurry up",
+      "at": 0,
+      "meaning": "said to someone who is dawdling, to get them moving"
+     },
+     {
+      "text": "progress",
+      "at": 10,
+      "meaning": "to improve or advance, as a pupil or a young plant may"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is impatient for things to move forward faster.",
+     "walkthrough": "The two halves look like one impatient order, but each stands alone as a meaning.",
+     "definitionFit": "Both are everyday senses: an impatient cry to a slowcoach, and to develop well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +524,42 @@
     "text": "Remove hair in trouble",
     "enumeration": "8"
    },
-   "solution": "DISTRESS"
+   "solution": "DISTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trouble",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Remove",
+       "at": 0,
+       "gives": "DIS",
+       "note": "dis- is the prefix for taking something away, as in disarm or disrobe"
+      },
+      {
+       "words": "hair",
+       "at": 7,
+       "gives": "TRESS",
+       "note": "a tress is a long lock of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to get rid of tangled locks that are causing problems.",
+     "walkthrough": "The setter invents a verb: as to disarm is to take away arms, so this would be to take away a tress.",
+     "definitionFit": "Both words name a state of suffering or difficulty, as with a ship at sea calling for help."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Remove"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +573,48 @@
     "text": "One enters immovable property in all truth",
     "enumeration": "7"
    },
-   "solution": "REALITY"
+   "solution": "REALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "truth",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 4,
+       "note": "enters means goes in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "immovable property",
+       "at": 11,
+       "gives": "REALTY",
+       "note": "realty is the legal word for land and buildings, which cannot be moved"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone truly does walk into a house or some land.",
+     "walkthrough": "'In all truth' reads as a phrase meaning honestly, but only its last word defines the answer.",
+     "definitionFit": "Both mean the state of things as they actually are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enters"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +628,40 @@
     "text": "Did slope somehow become unbalanced?",
     "enumeration": "8"
    },
-   "solution": "LOPSIDED"
+   "solution": "LOPSIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbalanced",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow become",
+       "at": 10,
+       "note": "somehow become says the letters turn, in some unstated way, into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Did slope",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hillside or floor seems to have tilted, and nobody knows why.",
+     "walkthrough": "The question reads as a puzzled remark about a tilting floor, and what it describes fits the answer too.",
+     "definitionFit": "Something leaning to one side, heavier or larger there, is out of balance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,8 +672,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "-Told 'to play stand-off in one's own' interests",
+    "text": "Told to play stand-off in one's own interests",
     "enumeration": "6"
+   },
+   "solution": "BEHALF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "interests",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Told to play",
+       "at": 0,
+       "gives": "BE",
+       "note": "to play a part is to be it, and the order given to an actor would be this verb"
+      },
+      {
+       "words": "stand-off",
+       "at": 13,
+       "gives": "HALF",
+       "note": "the stand-off, or fly-half, is one of the two half-backs in a rugby team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby player is ordered into a position for the player's own good.",
+     "walkthrough": "'Stand-off' looks like a tense deadlock, but it is a rugby position. 'In one's own' leads to the definition, as in acting in one's own interests.",
+     "definitionFit": "To act for someone's benefit or advantage is to act on their part, which is what the word names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stand-off"
+    }
    }
   },
   {
@@ -260,7 +724,29 @@
     "text": "Escape? Don't be silly",
     "enumeration": "7"
    },
-   "solution": "GETAWAY"
+   "solution": "GETAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escape",
+      "at": 0,
+      "meaning": "a flight from the scene, as made by bank robbers in a fast car"
+     },
+     {
+      "text": "Don't be silly",
+      "at": 8,
+      "meaning": "an exclamation of disbelief at what someone has just said"
+     }
+    ],
+    "explanation": {
+     "surface": "A prisoner's plan to break out is dismissed as ridiculous.",
+     "walkthrough": "The clue reads as a question and a scornful reply, but each part gives the answer separately. The second is said in disbelief.",
+     "definitionFit": "One is a flight from a crime; the other is what you say to someone whose story you do not believe."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -271,8 +757,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "You ' old-fashioned artist returning for a period",
+    "text": "You old-fashioned artist returning for a period",
     "enumeration": "4"
+   },
+   "solution": "YEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a period",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You old-fashioned",
+       "at": 0,
+       "gives": "YE",
+       "note": "ye is an old word for you, as in 'O come, all ye faithful'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 25,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 18,
+         "gives": "RA",
+         "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone teases a traditional painter who has come back for a while.",
+     "walkthrough": "'You old-fashioned artist' sounds like a friendly insult, but 'old-fashioned' describes the word 'you', not the artist.",
+     "definitionFit": "It is a stretch of time, twelve months long."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old-fashioned"
+    }
    }
   },
   {
@@ -292,6 +825,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLUEPENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "censor",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "depressed",
+       "at": 7,
+       "gives": "BLUE",
+       "note": "blue means sad or low in spirits"
+      },
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "PENCIL",
+       "note": "a writer here is a thing that writes, not a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is made miserable by an official cutting the text.",
+     "walkthrough": "'Writer' is an implement, not an author. Editors and censors traditionally marked their cuts in this colour, which gave the verb.",
+     "definitionFit": "As a verb it means to cut or alter a text, as an official removing objectionable passages does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Writer"
+    }
    }
   },
   {
@@ -311,6 +887,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHUMPCHOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "idiot",
+       "at": 9,
+       "gives": "CHUMP",
+       "note": "a chump is a foolish person"
+      },
+      {
+       "words": "cut",
+       "at": 18,
+       "gives": "CHOP",
+       "note": "to chop is to cut with a blade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool is given a joint to carve.",
+     "definitionFit": "It is a cut of lamb, mutton or pork from the thick end of the loin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "idiot"
+    }
    }
   },
   {
@@ -325,7 +935,31 @@
     "text": "Material for pallet coming to flower",
     "enumeration": "8"
    },
-   "solution": "BEDSTRAW"
+   "solution": "BEDSTRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material for pallet",
+      "at": 0,
+      "meaning": "a pallet is a simple mattress, and this is the dry stalks that fill it"
+     },
+     {
+      "text": "flower",
+      "at": 30,
+      "meaning": "a wild plant with small yellow or white blooms, once used to stuff mattresses"
+     }
+    ],
+    "explanation": {
+     "surface": "Wood for a loading platform is on the way to a blossom.",
+     "walkthrough": "A 'pallet' is not the wooden platform used by forklifts but a rough mattress, once filled with dry stalks.",
+     "definitionFit": "One is the filling of a rough mattress; the other is a wild plant, such as the yellow lady's kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pallet"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +979,31 @@
      }
     ]
    },
-   "solution": "PRESENTDAY"
+   "solution": "PRESENTDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "December 25",
+      "at": 0,
+      "meaning": "Christmas, thought of as the date when gifts are given"
+     },
+     {
+      "text": "modern",
+      "at": 15,
+      "meaning": "belonging to the time we live in now"
+     }
+    ],
+    "explanation": {
+     "surface": "Christmas has moved with the times.",
+     "walkthrough": "Christmas is not a dictionary meaning here: the setter names it by the gifts that are handed out on it.",
+     "definitionFit": "Christmas is when people exchange gifts, and something modern belongs to the current time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "December"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,6 +1016,31 @@
    "clue": {
     "text": "Fight shy of sea area",
     "enumeration": "7"
+   },
+   "solution": "PACIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight shy",
+      "at": 0,
+      "meaning": "read as an invented adjective, shy of a fight, so peace-loving"
+     },
+     {
+      "text": "sea area",
+      "at": 13,
+      "meaning": "the largest ocean, between Asia and the Americas"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone avoids going near a stretch of water.",
+     "walkthrough": "'Fight shy of' is an idiom for avoid; cut it before 'of' and it describes someone who is shy of fighting.",
+     "definitionFit": "One describes a person who dislikes conflict; the other is the world's largest ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shy"
+    }
    }
   },
   {
@@ -371,6 +1054,30 @@
    "clue": {
     "text": "Influence in force",
     "enumeration": "4"
+   },
+   "solution": "PULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Influence",
+      "at": 0,
+      "meaning": "power to get favours, as someone with friends in high places has"
+     },
+     {
+      "text": "force",
+      "at": 13,
+      "meaning": "the effect that draws one thing towards another, as gravity does"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has power over the police or the army.",
+     "walkthrough": "'In force' looks like a phrase for a law that applies, but 'force' stands alone as the second meaning.",
+     "definitionFit": "Having sway with important people, and a tug such as gravity's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -390,6 +1097,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOWGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used in driving",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Disreputable",
+       "at": 0,
+       "gives": "LOW",
+       "note": "low can mean dishonourable or vulgar, as in low company"
+      },
+      {
+       "words": "outfit",
+       "at": 13,
+       "gives": "GEAR",
+       "note": "gear is an informal word for clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wears shabby clothes at the wheel of a car.",
+     "walkthrough": "'Outfit' could be a shady firm, but it is clothing.",
+     "definitionFit": "It is what a motorist selects for starting off or for climbing a steep hill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outfit"
+    }
    }
   },
   {
@@ -403,6 +1145,41 @@
    "clue": {
     "text": "Composed appointment in south-east",
     "enumeration": "6"
+   },
+   "solution": "SEDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "south-east",
+       "at": 24,
+       "gives": "SE",
+       "note": "SE is the abbreviation for south-east, a compass point"
+      },
+      {
+       "words": "appointment",
+       "at": 9,
+       "gives": "DATE",
+       "note": "a date is an arranged meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wrote a piece of music about a meeting in Kent.",
+     "walkthrough": "'Composed' looks like a verb about writing music, but it is an adjective describing a person's manner.",
+     "definitionFit": "Both describe someone calm, dignified and unhurried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Composed"
+    }
    }
   },
   {
@@ -417,7 +1194,51 @@
     "text": "Stylish set you begin",
     "enumeration": "6"
    },
-   "solution": "CLASSY"
+   "solution": "CLASSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stylish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "set",
+       "at": 8,
+       "gives": "CLASS",
+       "note": "a set is a group of pupils taught together, sorted by ability in British schools"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "begin",
+         "at": 16,
+         "note": "begin points to the start of a word, so only its opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elegant group of people is being started by you.",
+     "walkthrough": "'Set' seems to be a smart social crowd, but it is a school teaching group.",
+     "definitionFit": "Both describe something elegant and of high quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1252,52 @@
     "text": "A conflict over key prize",
     "enumeration": "5"
    },
-   "solution": "AWARD"
+   "solution": "AWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prize",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 11,
+       "note": "over means on top of, and in a down answer the upper piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "conflict",
+       "at": 2,
+       "gives": "WAR",
+       "note": "a war is an armed conflict"
+      },
+      {
+       "words": "key",
+       "at": 16,
+       "gives": "D",
+       "note": "D is a musical key, as in D major"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People quarrel about a trophy that everyone badly wants.",
+     "walkthrough": "'Key prize' looks like an important trophy, but 'key' is a musical one and only 'prize' defines.",
+     "definitionFit": "Both name something given to a winner or for merit, such as a medal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1308,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sit down but not' necessarily in church",
+    "text": "Sit down but not necessarily in church",
     "enumeration": "4,1,3",
     "separators": [
      {
@@ -454,6 +1320,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEAPEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sit down but not necessarily in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sit down but not necessarily in church",
+       "at": 0,
+       "note": "an invitation to be seated that names a church bench, though people say it in any room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are free to be seated, whether at a service or elsewhere.",
+     "walkthrough": "The phrase is a homely British invitation to be seated. Its last word means a church bench, but any chair will do.",
+     "definitionFit": "It is an informal invitation to have a seat, borrowed from the benches used by worshippers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "church"
+    }
    }
   },
   {
@@ -467,6 +1362,35 @@
    "clue": {
     "text": "Single-minded expert",
     "enumeration": "4"
+   },
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Single-minded expert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Single-minded expert",
+       "at": 0,
+       "note": "an old informal word for an outstanding or unique person, which starts with the number that single suggests"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brilliant pursues a goal with total determination.",
+     "walkthrough": "'Single-minded' normally means determined; here it points to the number at the heart of an old slang word for someone unique or outstanding.",
+     "definitionFit": "It is an informal British word for a person who is unique or remarkably skilled, built on the lowest whole number."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Single-minded"
+    }
    }
   },
   {
@@ -478,10 +1402,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Disgraceful jingoistic bomb-bast",
+    "text": "Disgraceful jingoistic bombast",
     "enumeration": "8"
    },
-   "solution": "FLAGRANT"
+   "solution": "FLAGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgraceful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "jingoistic",
+       "at": 12,
+       "gives": "FLAG",
+       "note": "a flag stands for loud patriotism, the kind that waves the national banner"
+      },
+      {
+       "words": "bombast",
+       "at": 23,
+       "gives": "RANT",
+       "note": "a rant is loud, wild, empty talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's overblown patriotic speech is shameful.",
+     "walkthrough": "'Jingoistic' is an adjective and its piece a noun used like one: the two pieces together picture a banner-waving speech.",
+     "definitionFit": "An offence so called is glaring and scandalous, done with no attempt to hide it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -494,6 +1451,41 @@
    "clue": {
     "text": "Mums hasten to club",
     "enumeration": "6"
+   },
+   "solution": "MASHIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "club",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mums",
+       "at": 0,
+       "gives": "MAS",
+       "note": "ma is an informal word for a mother, here in the plural"
+      },
+      {
+       "words": "hasten",
+       "at": 5,
+       "gives": "HIE",
+       "note": "to hie is an old word for to hurry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mothers rush off to a social gathering.",
+     "walkthrough": "The 'club' is neither a nightspot nor a society; it is a piece of old golfing equipment.",
+     "definitionFit": "It is an old iron golf club, roughly the modern five-iron, used for medium distances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -513,6 +1505,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CODEWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key to puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "switch",
+       "at": 38,
+       "note": "switch means to change places, so the letters trade positions with one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cord",
+       "at": 25
+      },
+      {
+       "words": "do we",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to swap to a different rope that promises a solution.",
+     "walkthrough": "The dash and question mark make 'do we switch?' look like a separate question, but two of its words supply letters.",
+     "definitionFit": "It is the secret term that unlocks a cipher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
    }
   },
   {
@@ -524,8 +1554,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Footballer-who doesn't go off",
+    "text": "Footballer who doesn't go off",
     "enumeration": "6"
+   },
+   "solution": "KEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballer",
+      "at": 0,
+      "meaning": "the player in goal, who guards the net"
+     },
+     {
+      "text": "who doesn't go off",
+      "at": 11,
+      "meaning": "to go off is to turn bad, so this is one that stays fresh, like a good storing apple"
+     }
+    ],
+    "explanation": {
+     "surface": "A player stays on the pitch for the whole match.",
+     "walkthrough": "'Go off' suggests leaving the pitch, but it is what stale food does. An apple that stores well has this name.",
+     "definitionFit": "One stands in goal; the other is a fruit that stays good for a long time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   }
  ]

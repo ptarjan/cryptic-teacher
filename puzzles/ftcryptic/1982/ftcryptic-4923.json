@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed; printed-crossing fills: 1-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "TALLOW",
    "3-down": "ODDSON",
@@ -41,8 +41,28 @@
    "28-across": "IMPLICIT",
    "29-across": "ACCORD",
    "30-across": "TARLATAN"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "LEGMEN",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SLEEPER",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "MANIFOLD",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,10 +73,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Every one in low could be fat",
+    "text": "Every one in tow could be fat",
     "enumeration": "6"
    },
-   "solution": "TALLOW"
+   "solution": "TALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fat",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tow",
+       "at": 13
+      },
+      {
+       "words": "Every one",
+       "at": 0,
+       "gives": "ALL",
+       "note": "every one of a group is the whole lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A string of people being dragged along might all be overweight.",
+     "walkthrough": "'Fat' reads as an adjective for the people being pulled, but it is the noun, the kind once used for candles.",
+     "definitionFit": "It is the hard animal fat melted down to make candles and soap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fat"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +135,42 @@
      }
     ]
    },
-   "solution": "TAILGATE"
+   "solution": "TAILGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the back of a vehicle",
+      "at": 17,
+      "note": "a description of where the thing is found, standing for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Follow",
+       "at": 0,
+       "gives": "TAIL",
+       "note": "to tail someone is to follow them, as a detective does"
+      },
+      {
+       "words": "the crowd",
+       "at": 7,
+       "gives": "GATE",
+       "note": "the gate is the number of people attending a sports match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trails along behind everybody else at the rear of a car or van.",
+     "walkthrough": "'Follow the crowd' looks like one idiom for doing as others do; split it, and the crowd is the attendance at a football match.",
+     "definitionFit": "It is the hinged panel at the rear of a lorry, van or estate car."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowd"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +181,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Plane in motion has to manoeuvre into a horizontal fight path",
+    "text": "Plane in motion has to manoeuvre into a horizontal flight path",
     "enumeration": "5,3",
     "separators": [
      {
@@ -95,6 +189,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEVELOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manoeuvre into a horizontal flight path",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plane",
+       "at": 0,
+       "gives": "LEVEL",
+       "note": "plane can be an adjective for a flat, even surface"
+      },
+      {
+       "words": "in motion",
+       "at": 6,
+       "gives": "OFF",
+       "note": "something that has started moving is off, as in 'they're off!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft already moving must change to flying straight along.",
+     "walkthrough": "'Plane' is surely the aircraft in this flying scene, but in the wordplay it is the geometer's flat surface.",
+     "definitionFit": "A pilot does this at the end of a climb or dive, to fly at a steady height."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plane"
+    }
    }
   },
   {
@@ -106,7 +235,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Strange nativefavoured by the punter?",
+    "text": "Strange native favoured by the punter?",
     "enumeration": "4-2",
     "separators": [
      {
@@ -115,7 +244,41 @@
      }
     ]
    },
-   "solution": "ODDSON"
+   "solution": "ODDSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "favoured by the punter",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strange",
+       "at": 0,
+       "gives": "ODD",
+       "note": "something strange is odd"
+      },
+      {
+       "words": "native",
+       "at": 8,
+       "gives": "SON",
+       "note": "a native of a place is one of its sons, as in 'a son of Yorkshire'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar local happens to be popular with a gambler.",
+     "walkthrough": "A punter is British slang for someone who bets. The favourite is priced so short that a win returns less than the stake.",
+     "definitionFit": "The horse most backed by gamblers has the shortest price, so it is the likeliest winner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +292,30 @@
     "text": "Material having a body",
     "enumeration": "8"
    },
-   "solution": "CORPORAL"
+   "solution": "CORPORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0,
+      "meaning": "a church fabric: the linen cloth on which the bread and wine are placed at communion"
+     },
+     {
+      "text": "having a body",
+      "at": 9,
+      "meaning": "relating to the physical body, as in punishment by caning"
+     }
+    ],
+    "explanation": {
+     "surface": "A fabric has a good firm weight to it.",
+     "walkthrough": "'Body' suggests the thickness of a fabric, but it is the human one. The cloth is an altar linen, a sense many solvers will not know.",
+     "definitionFit": "One sense is an altar linen used at communion; the other is an adjective meaning bodily or physical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +329,51 @@
     "text": "Leave out doctor turning up with it",
     "enumeration": "4"
    },
-   "solution": "OMIT"
+   "solution": "OMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 17,
+         "note": "in a down clue, turning up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 10,
+         "gives": "MO",
+         "note": "an MO is a medical officer, an army doctor"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do not include the physician who arrives bringing something along.",
+     "walkthrough": "'Turning up' looks like arriving, but in a down clue it can be taken literally as facing upwards.",
+     "definitionFit": "To leave something out is to fail to include it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,8 +384,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Boxer or another dog I I record",
+    "text": "Boxer or another dog I record",
     "enumeration": "8"
+   },
+   "solution": "PUGILIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "another dog",
+       "at": 9,
+       "gives": "PUG",
+       "note": "a pug is a small flat-nosed breed of dog"
+      },
+      {
+       "words": "I",
+       "at": 21
+      },
+      {
+       "words": "record",
+       "at": 23,
+       "gives": "LIST",
+       "note": "to record items one by one is to list them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is noting down a boxer dog, or some different breed.",
+     "walkthrough": "'Another dog' makes the boxer look like the breed, but this one fights in a ring.",
+     "definitionFit": "Someone who fights with the fists for sport, from the Latin for a fist-fighter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Boxer"
+    }
    }
   },
   {
@@ -170,7 +440,46 @@
     "text": "Dried fruit is to be seen in wet weather",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dried fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be seen in",
+       "at": 15,
+       "note": "to be seen in something is to appear inside it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wet weather",
+       "at": 29,
+       "gives": "RAIN",
+       "note": "rain is wet weather"
+      },
+      {
+       "words": "is",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some preserved fruit has been left out in a downpour.",
+     "definitionFit": "It is a grape that has been dried in the sun or by heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "seen"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,6 +492,30 @@
    "clue": {
     "text": "American reporters employed to run errands ?",
     "enumeration": "6"
+   },
+   "solution": "LEGMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American reporters",
+      "at": 0,
+      "meaning": "US newspaper slang for journalists who go out and gather the facts on the spot"
+     },
+     {
+      "text": "employed to run errands",
+      "at": 19,
+      "meaning": "assistants hired to go about fetching and carrying"
+     }
+    ],
+    "explanation": {
+     "surface": "Journalists in the United States are reduced to doing menial jobs.",
+     "walkthrough": "Both senses are American and both rest on the walking involved. In the newsroom, others wrote up what these reporters brought in.",
+     "definitionFit": "US journalists who collect news on foot, and assistants who fetch and carry, are both known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -197,7 +530,39 @@
     "text": "Attack, and I've become confused",
     "enumeration": "6"
    },
-   "solution": "INVADE"
+   "solution": "INVADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become confused",
+       "at": 17,
+       "note": "to become confused is to lose proper order, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and I've",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets muddled after telling others to launch an assault.",
+     "definitionFit": "To enter a country with an army is to attack it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Attack"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +576,41 @@
     "text": "An assortment of Chinese pottery with fish added",
     "enumeration": "8"
    },
-   "solution": "MINGLING"
+   "solution": "MINGLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An assortment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chinese pottery",
+       "at": 17,
+       "gives": "MING",
+       "note": "Ming is the porcelain of the Chinese dynasty of that name"
+      },
+      {
+       "words": "fish",
+       "at": 38,
+       "gives": "LING",
+       "note": "a ling is a long, slender fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A varied collection of oriental ceramics has some seafood thrown in.",
+     "definitionFit": "A mixture of different things put together is an assortment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +624,49 @@
     "text": "Dressing musicians on time",
     "enumeration": "7"
    },
-   "solution": "BANDAGE"
+   "solution": "BANDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down clue, one piece on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musicians",
+       "at": 9,
+       "gives": "BAND",
+       "note": "a band is a group of musicians"
+      },
+      {
+       "words": "time",
+       "at": 22,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Punctual players are getting into their concert clothes.",
+     "walkthrough": "'Dressing' looks like putting on clothes and 'on time' like punctual; here the dressing is the medical kind.",
+     "definitionFit": "A dressing is a covering put over a wound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dressing"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +680,48 @@
     "text": "Let in lively horse",
     "enumeration": "8"
    },
-   "solution": "GALLOWAY"
+   "solution": "GALLOWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lively",
+       "at": 7,
+       "gives": "GAY",
+       "note": "gay in its older sense means lively and merry"
+      },
+      {
+       "words": "Let",
+       "at": 0,
+       "gives": "ALLOW",
+       "note": "to let someone do something is to allow it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens up for a frisky animal.",
+     "walkthrough": "'Let in' looks like one phrase meaning admit; split it, and 'in' joins 'let' to 'lively'.",
+     "definitionFit": "It is a small, strong breed of horse, now extinct, from the south-west of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +735,46 @@
     "text": "I must get into position for fish",
     "enumeration": "6"
    },
-   "solution": "PLAICE"
+   "solution": "PLAICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must get into",
+       "at": 2,
+       "note": "to get into something is to go inside it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "position",
+       "at": 16,
+       "gives": "PLACE",
+       "note": "a position is a place"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler needs to find the right spot to make a catch.",
+     "walkthrough": "'Fish' looks like the verb, what the angler wants to do, but it is the creature.",
+     "definitionFit": "It is a flatfish with orange spots, popular in British fish and chip shops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,6 +787,31 @@
    "clue": {
     "text": "One who is resting on or under the rails",
     "enumeration": "7"
+   },
+   "solution": "SLEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is resting",
+      "at": 0,
+      "meaning": "someone in bed for the night"
+     },
+     {
+      "text": "on or under the rails",
+      "at": 19,
+      "meaning": "on them, a railway carriage with beds; under them, one of the beams that hold the track up"
+     }
+    ],
+    "explanation": {
+     "surface": "A person has lain down dangerously on or beneath a railway line.",
+     "walkthrough": "The second half does double duty: the same railway word names a coach with beds and, in Britain, the beam Americans call a tie.",
+     "definitionFit": "A person in bed, a train's bedroom carriage and a beam supporting the track all share the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resting"
+    }
    }
   },
   {
@@ -280,7 +826,29 @@
     "text": "Drink a dram and squabble",
     "enumeration": "4"
    },
-   "solution": "TIFF"
+   "solution": "TIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink a dram",
+      "at": 0,
+      "meaning": "an old verb for sipping a little liquor"
+     },
+     {
+      "text": "squabble",
+      "at": 17,
+      "meaning": "a petty quarrel"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a small whisky and then starts a row.",
+     "walkthrough": "The quarrel is the familiar sense; the drinking one is old and rare, though the dictionaries still list it.",
+     "definitionFit": "The word is an archaic verb for sipping liquor and an everyday noun for a minor argument."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -293,6 +861,45 @@
    "clue": {
     "text": "Worshipper I cause to enroll",
     "enumeration": "7"
+   },
+   "solution": "IDOLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worshipper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 11
+      },
+      {
+       "words": "cause",
+       "at": 13,
+       "gives": "DO",
+       "note": "to cause harm or good is to do it"
+      },
+      {
+       "words": "to enroll",
+       "at": 19,
+       "gives": "LIST",
+       "note": "to list someone is an old way of saying to enrol them, as for a soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchgoer is being persuaded by the speaker to sign up.",
+     "walkthrough": "'I cause to enroll' reads as making someone else join up, but each verb is a separate piece.",
+     "definitionFit": "It is a rare word for someone who bows down to images or false gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
    }
   },
   {
@@ -307,7 +914,43 @@
     "text": "Song in a divided state",
     "enumeration": "8"
    },
-   "solution": "CAROLINA"
+   "solution": "CAROLINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divided state",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Song",
+       "at": 0,
+       "gives": "CAROL",
+       "note": "a carol is a song, especially one for Christmas"
+      },
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "words": "a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune is heard in a country split in two.",
+     "walkthrough": "'Divided' is a matter of history: the American colony was split into North and South, now two separate states.",
+     "definitionFit": "The name is shared by two US states, one North and one South."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,6 +963,30 @@
    "clue": {
     "text": "Carbon-copy having many features",
     "enumeration": "8"
+   },
+   "solution": "MANIFOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carbon-copy",
+      "at": 0,
+      "meaning": "a duplicate made with carbon paper, one of several sheets typed at once"
+     },
+     {
+      "text": "having many features",
+      "at": 12,
+      "meaning": "of many kinds, or with many different parts"
+     }
+    ],
+    "explanation": {
+     "surface": "A duplicate document comes with lots of clever extras.",
+     "walkthrough": "The first sense dates from the typewriter: carbon paper between sheets gave several copies at once.",
+     "definitionFit": "One sense is a duplicate produced in multiple copies; the other is an adjective meaning numerous and varied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "features"
+    }
    }
   },
   {
@@ -333,6 +1000,41 @@
    "clue": {
     "text": "Fragrant plant from 'the French seller",
     "enumeration": "8"
+   },
+   "solution": "LAVENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragrant plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 21,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      },
+      {
+       "words": "seller",
+       "at": 32,
+       "gives": "VENDER",
+       "note": "vender is a less common spelling of vendor, one who sells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet-smelling pot plant has been bought from a Parisian merchant.",
+     "walkthrough": "'The French seller' looks like a florist from France, but only 'the' is to be put into French.",
+     "definitionFit": "It is a purple-flowered shrub whose scent is used in perfume and soap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -346,6 +1048,41 @@
    "clue": {
     "text": "Trapped in a confused mass of seaweed and died",
     "enumeration": "7"
+   },
+   "solution": "TANGLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trapped in a confused mass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seaweed",
+       "at": 30,
+       "gives": "TANGLE",
+       "note": "tangle is a name for a large brown seaweed"
+      },
+      {
+       "words": "died",
+       "at": 42,
+       "gives": "D",
+       "note": "d. is the abbreviation for died, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimmer got caught up in marine weeds and drowned.",
+     "walkthrough": "The definition runs only as far as 'mass'; the seaweed belongs to the wordplay.",
+     "definitionFit": "Something caught up in a knotted, muddled heap is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "died"
+    }
    }
   },
   {
@@ -360,7 +1097,50 @@
     "text": "A convict returning in festivity",
     "enumeration": "4"
    },
-   "solution": "GALA"
+   "solution": "GALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "festivity",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 10,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "convict",
+         "at": 2,
+         "gives": "LAG",
+         "note": "lag is British slang for a convict, as in 'an old lag'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former prisoner comes home to a party.",
+     "definitionFit": "It is a festive occasion, such as a fete or a lavish party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1154,48 @@
     "text": "Race showing Pole on photograph",
     "enumeration": "6"
    },
-   "solution": "SPRINT"
+   "solution": "SPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "in a down clue, one piece on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 13,
+       "gives": "S",
+       "note": "S is the abbreviation for south, one of the Earth's poles"
+      },
+      {
+       "words": "photograph",
+       "at": 21,
+       "gives": "PRINT",
+       "note": "a print is a photograph on paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture of a sporting contest has someone from Warsaw in it.",
+     "walkthrough": "The capital in 'Pole' suggests a person from Poland, but the pole is a geographical one.",
+     "definitionFit": "It is a short race run at full speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1209,40 @@
     "text": "Type of bass should feel right",
     "enumeration": "6"
    },
-   "solution": "GROPER"
+   "solution": "GROPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of bass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "feel",
+       "at": 20,
+       "gives": "GROPE",
+       "note": "to grope is to feel about with the hands"
+      },
+      {
+       "words": "right",
+       "at": 25,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of guitar ought to be comfortable in the hands.",
+     "walkthrough": "'Bass' sounds like a guitar or a voice, but it is the fish, and the word rhymes with 'mass'.",
+     "definitionFit": "It is a variant spelling of the name of a large sea fish in the sea bass family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bass"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1256,29 @@
     "text": "A portion to apportion",
     "enumeration": "6"
    },
-   "solution": "PARCEL"
+   "solution": "PARCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A portion",
+      "at": 0,
+      "meaning": "a piece of something, especially of land"
+     },
+     {
+      "text": "to apportion",
+      "at": 10,
+      "meaning": "to divide up and share out, usually followed by 'out'"
+     }
+    ],
+    "explanation": {
+     "surface": "One helping is waiting to be shared out.",
+     "walkthrough": "The two halves look nearly the same in print, but the first is a noun and the second a verb.",
+     "definitionFit": "As a noun it can be a plot or piece of land; as a verb it means to divide into shares."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1292,46 @@
     "text": "Forgive American associate getting on",
     "enumeration": "6"
    },
-   "solution": "PARDON"
+   "solution": "PARDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 27,
+       "note": "getting means acquiring, so one piece takes another on at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American associate",
+       "at": 8,
+       "gives": "PARD",
+       "note": "pard is US slang for a partner, as cowboys say it"
+      },
+      {
+       "words": "on",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be kind to a colleague from the States who is growing old.",
+     "walkthrough": "'Getting on' looks like ageing or succeeding; split it, and only 'on' gives letters.",
+     "definitionFit": "To forgive someone is to excuse them for an offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "getting"
+    }
+   }
   },
   {
    "number": 26,
@@ -429,6 +1344,40 @@
    "clue": {
     "text": "Analgesic contained in case from the south-east,",
     "enumeration": "8"
+   },
+   "solution": "SEDATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Analgesic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "south-east",
+       "at": 37,
+       "gives": "SE"
+      },
+      {
+       "words": "case",
+       "at": 23,
+       "gives": "DATIVE",
+       "note": "the dative is a grammatical case, used in Latin and German for an indirect object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some painkillers are packed in a box sent from Kent or Sussex.",
+     "walkthrough": "'Case' looks like a box or piece of luggage, but it is a case in grammar, such as Latin has.",
+     "definitionFit": "Strictly this drug calms rather than kills pain, but both soothe a patient and the clue treats them as equals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -443,7 +1392,39 @@
     "text": "Mail reproduced in capital",
     "enumeration": "4"
    },
-   "solution": "LIMA"
+   "solution": "LIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reproduced",
+       "at": 5,
+       "note": "reproduced can be read as produced again, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mail",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper is printed again in the country's main city.",
+     "definitionFit": "It is the capital city of Peru."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mail"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,7 +1438,48 @@
     "text": "Little devil with lawful following that's signified",
     "enumeration": "8"
    },
-   "solution": "IMPLICIT"
+   "solution": "IMPLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's signified",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 25,
+       "note": "following means coming after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little devil",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a small demon"
+      },
+      {
+       "words": "lawful",
+       "at": 18,
+       "gives": "LICIT",
+       "note": "licit means allowed by law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty child has a law-abiding set of disciples.",
+     "walkthrough": "'Following' looks like a noun, a band of supporters, but it only sets the order of the pieces.",
+     "definitionFit": "Something signified without being put into words is suggested or understood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 29,
@@ -471,7 +1493,41 @@
     "text": "Harmony from airman with string accompaniment",
     "enumeration": "6"
    },
-   "solution": "ACCORD"
+   "solution": "ACCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harmony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "airman",
+       "at": 13,
+       "gives": "AC",
+       "note": "an AC is an aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "string",
+       "at": 25,
+       "gives": "CORD",
+       "note": "cord is thick string"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An RAF man sings tunefully while violins play behind him.",
+     "walkthrough": "The music is all surface: the string is the kind that ties parcels, and the harmony is between people.",
+     "definitionFit": "People in harmony are in agreement with one another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "string"
+    }
+   }
   },
   {
    "number": 30,
@@ -485,7 +1541,48 @@
     "text": "Muslin the French put in checked material",
     "enumeration": "8"
    },
-   "solution": "TARLATAN"
+   "solution": "TARLATAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muslin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 18,
+       "note": "to put something in is to insert it, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "checked material",
+       "at": 25,
+       "gives": "TARTAN",
+       "note": "tartan is the checked cloth of Scottish kilts"
+      },
+      {
+       "words": "the French",
+       "at": 7,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France mixed one fabric into another patterned one.",
+     "walkthrough": "'The French' looks like the nation, but it asks only for a French word for 'the'.",
+     "definitionFit": "It is a thin, stiffened, open-weave muslin used for ball gowns and ballet skirts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 31,
@@ -498,6 +1595,48 @@
    "clue": {
     "text": "Inclined plane taking direction from aircraft",
     "enumeration": "6"
+   },
+   "solution": "GLIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aircraft",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 15,
+       "note": "taking means acquiring, so one piece gains another at its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inclined plane",
+       "at": 0,
+       "gives": "GLIDE",
+       "note": "a glide is an aircraft's smooth descent along a slope"
+      },
+      {
+       "words": "direction",
+       "at": 22,
+       "gives": "R",
+       "note": "R is the abbreviation for right, a direction to turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tilted aeroplane is being guided by another one.",
+     "walkthrough": "An inclined plane is a slope in physics. A glide is the sloping path of an unpowered descent, so the match is a loose one.",
+     "definitionFit": "It is an aeroplane without an engine, which rides on air currents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plane"
+    }
    }
   }
  ]
