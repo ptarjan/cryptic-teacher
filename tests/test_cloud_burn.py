@@ -583,6 +583,27 @@ class Origin(Case):
         return self.git("ls-remote", "origin", f"refs/heads/{cb.BRANCH}*").split()
 
 
+class Unpushed(Origin):
+    def test_only_what_master_does_not_hold_yet(self):
+        def commit(name, text):
+            path = self.repo / "puzzles" / "times" / f"{name}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+            self.git("add", "-A")
+            self.git("commit", "-q", "-m", name)
+        self.assertEqual(cb.unpushed(), set())
+        commit("times-1", "1")
+        commit("times-2", "2")
+        self.assertEqual(cb.unpushed(), {"times-1", "times-2"})
+        # A push replays a commit onto master, so master holds times-1 under a commit of its own, and more besides.
+        self.git("checkout", "-q", "-b", "there", "origin/master")
+        commit("times-3", "3")
+        commit("times-1", "1")
+        self.git("push", "-q", "origin", "HEAD:refs/heads/master")
+        self.git("checkout", "-q", "-")
+        self.assertEqual(cb.unpushed(), {"times-2"})
+
+
 class Poll(Origin):
     def test_results_come_home_bad_ones_go_back(self):
         ok = result(base=self.base)
