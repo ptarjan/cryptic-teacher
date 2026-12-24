@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "1-across": "GADGET",
+   "3-down": "ERENOW",
+   "4-across": "CRIBBAGE",
+   "5-down": "RAIN",
+   "7-down": "ALIEN",
+   "9-across": "OYSTER",
+   "10-across": "VILLAINS",
+   "12-across": "PROROGUE",
+   "13-across": "CHANCE",
+   "15-across": "REED",
+   "16-across": "STAGNATION",
+   "20-across": "USER",
+   "24-down": "TAPER",
+   "26-down": "MEAN",
+   "29-across": "STRAYING",
+   "30-across": "VENTED"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "BALDHEAD",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "INSOLVENT",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RETIRE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +71,40 @@
     "text": "Wander about to obtain a what-d'ye-call-it",
     "enumeration": "6"
    },
-   "solution": "GADGET"
+   "solution": "GADGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a what-d'ye-call-it",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wander about",
+       "at": 0,
+       "gives": "GAD",
+       "note": "to gad is to roam around in search of amusement"
+      },
+      {
+       "words": "to obtain",
+       "at": 13,
+       "gives": "GET",
+       "note": "to obtain something is to get it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone roams the shops hunting for an item whose name escapes them.",
+     "definitionFit": "Both are vague names for some handy device whose proper name you cannot recall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +117,48 @@
    "clue": {
     "text": "Team goes to East Riding for fish",
     "enumeration": "7"
+   },
+   "solution": "GROUPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 5,
+       "note": "one piece goes up to the next, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Team",
+       "at": 0,
+       "gives": "GROUP",
+       "note": "a team is a group of people working together"
+      },
+      {
+       "words": "East Riding",
+       "at": 13,
+       "gives": "ER",
+       "note": "the initials of the East Riding, a division of Yorkshire in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of anglers travels to Yorkshire to try the waters.",
+     "walkthrough": "'For fish' looks like the purpose of the trip, but it only points to the definition.",
+     "definitionFit": "It is a large food fish of warm seas, related to the sea bass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -56,6 +172,57 @@
    "clue": {
     "text": "Find record above your head",
     "enumeration": "9"
+   },
+   "solution": "DISCOVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 5,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "above",
+       "at": 12,
+       "gives": "OVER",
+       "note": "over means above"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 23,
+         "note": "the head of a word is its top, the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to look for an LP on a high shelf.",
+     "walkthrough": "'Find' looks like an order, but it is a noun: a find.",
+     "definitionFit": "As a noun, a find is something newly come upon, such as an archaeologist's treasure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Find"
+    }
    }
   },
   {
@@ -70,7 +237,40 @@
     "text": "Formerly in the \"Renown\"",
     "enumeration": "6"
    },
-   "solution": "ERENOW"
+   "solution": "ERENOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "the letters sit in the words that come next, running across the gap between them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the \"Renown\"",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor used to serve on a famous warship.",
+     "walkthrough": "HMS Renown was a British battlecruiser, which is why the name is in quotation marks. The answer is an archaic word.",
+     "definitionFit": "It is an old literary word meaning before this time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Renown"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,7 +284,64 @@
     "text": "Pilfer sack to take a bit of early game",
     "enumeration": "8"
    },
-   "solution": "CRIBBAGE"
+   "solution": "CRIBBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 12,
+       "note": "one piece takes the next, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pilfer",
+       "at": 0,
+       "gives": "CRIB",
+       "note": "to crib is to steal, especially someone else's work"
+      },
+      {
+       "words": "sack",
+       "at": 7,
+       "gives": "BAG",
+       "note": "a sack is a bag"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 20,
+         "note": "only a small bit of the word is wanted, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "early",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief makes off with a sack holding part of the first birds or animals shot that day.",
+     "walkthrough": "'Early game' reads as one phrase, about hunting or the start of a match; split it, and the game is played with cards and a pegboard.",
+     "definitionFit": "A card game for two or more, scored with pegs on a board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,7 +355,49 @@
     "text": "Navy accepting first-class downfall",
     "enumeration": "4"
    },
-   "solution": "RAIN"
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "downfall",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 5,
+       "note": "accepting means taking in, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Navy",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy, Britain's fleet"
+      },
+      {
+       "words": "first-class",
+       "at": 15,
+       "gives": "AI",
+       "note": "A1 means first-class, and the figure 1 looks like the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fleet resigns itself to a spectacular defeat.",
+     "walkthrough": "'Downfall' looks like ruin, but here it is something that falls down out of the sky.",
+     "definitionFit": "Water that falls down from the clouds is literally a downfall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downfall"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,6 +416,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BALDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's no heir-apparent as the Cockney would say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's no heir-apparent as the Cockney would say",
+       "at": 0,
+       "note": "a Cockney, a working-class Londoner, drops the letter H, so 'hair' comes out sounding like 'heir': no hair is apparent on this man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner remarks that some man is not next in line to the throne.",
+     "walkthrough": "'Heir-apparent' looks like the next in line to a title; say it as a Londoner says 'hair apparent', and the man has none to be seen.",
+     "definitionFit": "Someone with nothing growing on top has no hair apparent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heir-apparent"
+    }
    }
   },
   {
@@ -131,7 +459,47 @@
     "text": "Foreigner has to rest in one",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      },
+      {
+       "words": "to rest",
+       "at": 14,
+       "gives": "LIE",
+       "note": "to lie down is to rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor from abroad must sleep in a single room.",
+     "definitionFit": "Both are words for a person who belongs to another country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,6 +512,47 @@
    "clue": {
     "text": "Oriental feast to name",
     "enumeration": "7"
+   },
+   "solution": "EASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 15,
+       "note": "one piece is added to the other, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feast",
+       "at": 9,
+       "gives": "EASTER",
+       "note": "Easter is a great feast of the Christian church"
+      },
+      {
+       "words": "name",
+       "at": 18,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to give the name of a banquet from Asia.",
+     "walkthrough": "'Oriental feast' suggests a banquet, but the feast is a Christian festival.",
+     "definitionFit": "The Orient is the lands where the sun rises, so the adjective describes that side of the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feast"
+    }
    }
   },
   {
@@ -158,7 +567,41 @@
     "text": "Native in Sepoy's Territory",
     "enumeration": "6"
    },
-   "solution": "OYSTER"
+   "solution": "OYSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "the letters sit in the words that come next, running across the gap between them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sepoy's Territory",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local person lives in the lands of an Indian soldier.",
+     "walkthrough": "'Native' looks like a person of the country, but in Britain it is also a shellfish raised in home waters, such as those of Whitstable or Colchester.",
+     "definitionFit": "In Britain a native is a shellfish reared in local beds, especially in Kent and Essex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Native"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,7 +615,52 @@
     "text": "Evil-doers taking house in the south",
     "enumeration": "8"
    },
-   "solution": "VILLAINS"
+   "solution": "VILLAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evil-doers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 11,
+       "note": "one piece takes on the next, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "house",
+       "at": 18,
+       "gives": "VILLA",
+       "note": "a villa is a kind of house"
+      },
+      {
+       "words": "in",
+       "at": 24,
+       "gives": "IN"
+      },
+      {
+       "words": "the south",
+       "at": 27,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooks rent or seize a home somewhere sunny.",
+     "definitionFit": "Both words name wicked people, the bad characters of a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,6 +679,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DUSTPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waste collector",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to powder",
+       "at": 20,
+       "gives": "DUST",
+       "note": "to dust something, such as a cake with sugar, is to powder it"
+      },
+      {
+       "words": "face",
+       "at": 30,
+       "gives": "PAN",
+       "note": "pan is a slang word for the face, as in deadpan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refuse worker must put on make-up.",
+     "walkthrough": "'Waste collector' looks like a refuse worker, but it is a household object.",
+     "definitionFit": "Sweepings are brushed into it from the floor, so it collects waste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "collector"
+    }
    }
   },
   {
@@ -205,7 +729,41 @@
     "text": "Adjourn in favour of evil-doer",
     "enumeration": "8"
    },
-   "solution": "PROROGUE"
+   "solution": "PROROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adjourn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in favour of",
+       "at": 8,
+       "gives": "PRO",
+       "note": "pro means for, the opposite of anti"
+      },
+      {
+       "words": "evil-doer",
+       "at": 21,
+       "gives": "ROGUE",
+       "note": "a rogue is a wicked or dishonest person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meeting breaks up so that a criminal can have his way.",
+     "walkthrough": "'In favour of' seems to say why the meeting stopped; it is simply 'for'. The answer is the formal word for ending a session of Parliament without dissolving it.",
+     "definitionFit": "To suspend a session of Parliament until a later date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +777,30 @@
     "text": "Risk a fortune",
     "enumeration": "6"
    },
-   "solution": "CHANCE"
+   "solution": "CHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk",
+      "at": 0,
+      "meaning": "to venture or gamble on something"
+     },
+     {
+      "text": "a fortune",
+      "at": 5,
+      "meaning": "luck, or what fate happens to bring"
+     }
+    ],
+    "explanation": {
+     "surface": "A gambler stakes a huge sum of money.",
+     "walkthrough": "'Fortune' looks like a pile of money, but here it is luck.",
+     "definitionFit": "To gamble on something is to take the hazard, and fortune in the sense of luck is the same word as a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fortune"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,6 +813,39 @@
    "clue": {
     "text": "Being fiend-like and spilling his gore",
     "enumeration": "7"
+   },
+   "solution": "OGREISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being fiend-like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spilling",
+       "at": 21,
+       "note": "spilling scatters things about, so the letters it points at fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his gore",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monster sheds a man's blood.",
+     "definitionFit": "A man-eating giant of fairy tales is a fiend, and this adjective describes behaving like one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spilling"
+    }
    }
   },
   {
@@ -246,7 +860,43 @@
     "text": "Animal returns in a rush .",
     "enumeration": "4"
    },
-   "solution": "REED"
+   "solution": "REED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rush",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 7,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "DEER",
+       "note": "a deer is an antlered animal of woods and parks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast comes hurrying home.",
+     "walkthrough": "'In a rush' sounds like hurrying; the rush is a plant.",
+     "definitionFit": "Both are tall, stiff plants that grow in marshes and at the water's edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rush"
+    }
+   }
   },
   {
    "number": 16,
@@ -260,7 +910,49 @@
     "text": "… and the same animal goes to race in vegetation",
     "enumeration": "10"
    },
-   "solution": "STAGNATION"
+   "solution": "STAGNATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetation",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 22,
+       "note": "one piece goes up to the next, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the same animal",
+       "at": 6,
+       "gives": "STAG",
+       "note": "the animal of the clue before is a deer, and a stag is the male"
+      },
+      {
+       "words": "race",
+       "at": 30,
+       "gives": "NATION",
+       "note": "a race of people can be called a nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The beast from the clue before now runs through the undergrowth.",
+     "walkthrough": "'Vegetation' wants to be plants, but it is what a person does who vegetates; and the race is a people, not a run.",
+     "definitionFit": "Vegetation here is the state of someone who vegetates: dull, idle and making no progress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vegetation"
+    }
+   }
   },
   {
    "number": 17,
@@ -273,6 +965,31 @@
    "clue": {
     "text": "Soaked, and without money",
     "enumeration": "9"
+   },
+   "solution": "INSOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soaked",
+      "at": 0,
+      "meaning": "read as two words, it describes something steeping in a liquid that dissolves things"
+     },
+     {
+      "text": "without money",
+      "at": 12,
+      "meaning": "unable to pay one's debts"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is drenched by the rain and penniless too.",
+     "walkthrough": "Split the answer after its second letter for the first half: a thing left to soak may be sitting in a dissolving liquid.",
+     "definitionFit": "Anything steeping in a liquid that dissolves is soaked, and a bankrupt has no money to pay debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Soaked"
+    }
    }
   },
   {
@@ -286,6 +1003,47 @@
    "clue": {
     "text": "Shortage creating mark on metropolis .",
     "enumeration": "8"
+   },
+   "solution": "SCARCITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on puts one piece on top of the other, as they stand in a down light"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mark",
+       "at": 18,
+       "gives": "SCAR",
+       "note": "a scar is a mark left by a wound"
+      },
+      {
+       "words": "metropolis",
+       "at": 26,
+       "gives": "CITY",
+       "note": "a metropolis is a large city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lack of supplies leaves its effect on a great town.",
+     "definitionFit": "Both mean that there is not enough of something to go round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -299,6 +1057,55 @@
    "clue": {
     "text": "New potato from Scottish Island we hear — that's high!",
     "enumeration": "10"
+   },
+   "solution": "SKYSCRAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's high!",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SKY",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 32,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scottish Island",
+         "at": 16,
+         "gives": "SKYE",
+         "note": "Skye is a large island off the west coast of Scotland"
+        }
+       ]
+      },
+      {
+       "words": "New potato",
+       "at": 0,
+       "gives": "SCRAPER",
+       "note": "new potatoes have thin skins that are scraped off instead of peeled, so one is a scraper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh spud arrives from the Hebrides and smells rather strong.",
+     "walkthrough": "A cook scrapes a new potato where an old one is peeled, so a new one 'from' the island comes after the island's name.",
+     "definitionFit": "It is a building so tall that it seems to touch the clouds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
    }
   },
   {
@@ -312,6 +1119,41 @@
    "clue": {
     "text": "… and the reverse on most French",
     "enumeration": "7"
+   },
+   "solution": "SURPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the reverse",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 18,
+       "gives": "SUR",
+       "note": "'on' is to be put into French, where it is sur"
+      },
+      {
+       "words": "most French",
+       "at": 21,
+       "gives": "PLUS",
+       "note": "plus is French for more, and le plus is most"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opposite effect was felt by the majority of people in France.",
+     "walkthrough": "'The reverse' points back to the clue before, whose answer is a shortage: this is its opposite. 'French' covers both 'on' and 'most'.",
+     "definitionFit": "The clue before is about having too little, and the opposite is having more than is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -326,7 +1168,48 @@
     "text": "Employer requiring us to hesitate …",
     "enumeration": "4"
    },
-   "solution": "BALE"
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "requiring",
+       "at": 9,
+       "note": "one piece needs the other with it, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us",
+       "at": 19,
+       "gives": "US",
+       "note": "the word is taken as it stands"
+      },
+      {
+       "words": "to hesitate",
+       "at": 22,
+       "gives": "ER",
+       "note": "er is the sound of someone pausing for words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss wants the staff to think twice before acting.",
+     "walkthrough": "'Employer' looks like a boss, but it is anyone who employs a thing, a tool as much as a worker.",
+     "definitionFit": "To employ something is to make use of it, so whoever does so is its employer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employer"
+    }
+   }
   },
   {
    "number": 21,
@@ -345,6 +1228,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "REDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ginger nut",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 17,
+       "note": "one piece takes on the other, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Socialist",
+       "at": 0,
+       "gives": "RED",
+       "note": "red is the colour of the left, so a socialist is a red"
+      },
+      {
+       "words": "leader",
+       "at": 10,
+       "gives": "HEAD",
+       "note": "the head of a body is its leader"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief of a left-wing party helps himself to a biscuit.",
+     "walkthrough": "A ginger nut is a hard British biscuit, but 'nut' is also slang for the head and 'ginger' a British word for this hair colour.",
+     "definitionFit": "Nut is slang for the top of the body, and ginger is the colour of the hair on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nut"
+    }
    }
   },
   {
@@ -358,6 +1284,49 @@
    "clue": {
     "text": "Run to me with a flower arrangement",
     "enumeration": "6"
+   },
+   "solution": "RACEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flower arrangement",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 4,
+       "note": "one piece goes up to the other, so they are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "RACE",
+       "note": "to race is to run in competition"
+      },
+      {
+       "words": "me",
+       "at": 7,
+       "gives": "ME",
+       "note": "the word is taken as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a bouquet rushed round to them.",
+     "walkthrough": "'Flower arrangement' suggests a vase, but it is a botanist's term for how blooms are arranged on a stem.",
+     "definitionFit": "In botany it is a cluster of blooms on short stalks along one stem, as in the lupin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arrangement"
+    }
    }
   },
   {
@@ -371,6 +1340,28 @@
    "clue": {
     "text": "… and stop working and go to bed",
     "enumeration": "6"
+   },
+   "solution": "RETIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stop working",
+      "at": 6,
+      "meaning": "to give up one's job for good, usually with a pension"
+     },
+     {
+      "text": "go to bed",
+      "at": 23,
+      "meaning": "to turn in for the night"
+     }
+    ],
+    "explanation": {
+     "surface": "At the end of the day someone downs tools and turns in.",
+     "definitionFit": "One verb covers both leaving your career for good and turning in for the night."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -385,7 +1376,31 @@
     "text": "Come to a point that's lighter",
     "enumeration": "5"
    },
-   "solution": "LACER"
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come to a point",
+      "at": 0,
+      "meaning": "to grow gradually narrower towards one end"
+     },
+     {
+      "text": "lighter",
+      "at": 23,
+      "meaning": "a thin wax candle or waxed wick, used for carrying a flame to lamps and fires"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is urged to move on to a less serious matter.",
+     "walkthrough": "'Lighter' seems to mean less heavy, but it is a thing that lights.",
+     "definitionFit": "To narrow towards the end is to come to a point, and a waxed wick was used for lighting lamps and fires."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lighter"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,6 +1413,40 @@
    "clue": {
     "text": "Fool was indisposed but attacked",
     "enumeration": "8"
+   },
+   "solution": "ASSAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attacked",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a stupid person"
+      },
+      {
+       "words": "was indisposed",
+       "at": 5,
+       "gives": "AILED",
+       "note": "to ail is to be unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly person was ill, yet somebody set upon them.",
+     "definitionFit": "Both mean set upon violently, with blows or with words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indisposed"
+    }
    }
   },
   {
@@ -412,7 +1461,48 @@
     "text": "Stingy one comes after me",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stingy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes after",
+       "at": 11,
+       "note": "one piece is placed following the other in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 23,
+       "gives": "ME",
+       "note": "the word is taken as it stands"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miser is chasing the speaker.",
+     "walkthrough": "'Stingy one' looks like a miser, but only 'Stingy' is the definition.",
+     "definitionFit": "Both describe someone who hates spending or giving away money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 27,
@@ -431,6 +1521,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOPSIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbalanced",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut",
+       "at": 0,
+       "gives": "LOP",
+       "note": "to lop is to cut off, as with branches"
+      },
+      {
+       "words": "team",
+       "at": 4,
+       "gives": "SIDE",
+       "note": "a side is a team in a match"
+      },
+      {
+       "words": "dead",
+       "at": 9,
+       "gives": "D",
+       "note": "D is the abbreviation for died or dead, as in dates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players dropped from the squad die because someone is unhinged.",
+     "walkthrough": "'Unbalanced' suggests a disturbed mind; here it is a matter of weight or shape.",
+     "definitionFit": "Something heavier or lower on one flank leans over, out of balance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unbalanced"
+    }
    }
   },
   {
@@ -444,6 +1575,41 @@
    "clue": {
     "text": "Vicar before worship",
     "enumeration": "6"
+   },
+   "solution": "REVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worship",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vicar",
+       "at": 0,
+       "gives": "REV",
+       "note": "Rev. is short for Reverend, a clergyman's title"
+      },
+      {
+       "words": "before",
+       "at": 6,
+       "gives": "ERE",
+       "note": "ere is an old and poetic word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman waits for the church service to begin.",
+     "walkthrough": "'Worship' looks like the church service, a noun, but it is a verb.",
+     "definitionFit": "As verbs, both mean to regard with deep, almost religious respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worship"
+    }
    }
   },
   {
@@ -458,7 +1624,47 @@
     "text": "Remaining right inside but digressing",
     "enumeration": "8"
    },
-   "solution": "STRAYING"
+   "solution": "STRAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "digressing",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 16,
+       "note": "inside means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Remaining",
+       "at": 0,
+       "gives": "STAYING",
+       "note": "to remain is to stay"
+      },
+      {
+       "words": "right",
+       "at": 10,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker keeps indoors but wanders off the subject.",
+     "walkthrough": "'Right inside' reads as 'well within', but the two words do separate jobs.",
+     "definitionFit": "Both mean wandering off, whether from a path or from the subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 30,
@@ -472,7 +1678,40 @@
     "text": "Published opening edition",
     "enumeration": "6"
    },
-   "solution": "VENTED"
+   "solution": "VENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Published",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opening",
+       "at": 10,
+       "gives": "VENT",
+       "note": "a vent is a hole that lets air or smoke through"
+      },
+      {
+       "words": "edition",
+       "at": 18,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper brings out its very first issue.",
+     "walkthrough": "'Opening edition' looks like the first issue of a paper, but the opening is a hole.",
+     "definitionFit": "To publish a grievance is to make it known, giving it an outlet in public."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   }
  ]
 }
