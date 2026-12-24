@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -93,9 +94,9 @@
    },
    "solution": "NUGGET",
    "annotationWithheld": {
-    "why": "Clue held as 'Not a lump that can able London street,' is garbled OCR merging other clues; the wordplay for NUGGET is missing.",
+    "why": "Held as 'Not a lump that can able London street,': the stray words 'able London street,' come from 8-down ('suitable London street') and the clue's own ending after 'that can' is lost; no page image exists.",
     "clue": "Not a lump that can able London street,",
-    "recheck": "the page scan is now shown"
+    "answer": "NUGGET"
    }
   },
   {
@@ -159,10 +160,30 @@
     "enumeration": "7"
    },
    "solution": "OCTOBER",
-   "annotationWithheld": {
-    "why": "Clue held as '24 month' leans on 24-across, whose clue is garbled; the wordplay for OCTOBER cannot be recovered.",
-    "clue": "24 month",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "24 month",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "24 month",
+       "at": 0,
+       "note": "put the answer to 24 across in front of 'month' and it means the month just gone; the puzzle appeared in November 1935"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue depends on the day it was printed: solvers opened this puzzle in November, so the month just gone is the one wanted.",
+     "definitionFit": "For a solver in November 1935, the month before the current one was the tenth of the year."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -490,14 +511,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Does he live in Ken who",
+    "text": "Does he live in Ken wood",
     "enumeration": "6"
    },
    "solution": "KENELM",
-   "annotationWithheld": {
-    "why": "Clue held as 'Does he live in Ken who' is cut short by OCR; the rest of the wordplay for KENELM is missing.",
-    "clue": "Does he live in Ken who",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he live in Ken wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ken",
+       "at": 16
+      },
+      {
+       "words": "wood",
+       "at": 20,
+       "gives": "ELM",
+       "note": "elm is a kind of timber"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a man has his home at Ken Wood, the estate beside Hampstead Heath in London.",
+     "walkthrough": "Ken Wood is a real London estate, which hides the join: keep 'Ken' as it stands and name a particular wood. The whole question also points to the man.",
+     "definitionFit": "It is an old English male first name, borne by a Saxon saint, so it can be the 'he' asked about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -757,9 +807,9 @@
    },
    "solution": "TASMANIA",
    "annotationWithheld": {
-    "why": "Clue held as 'Island that has a at' is cut short by OCR; the wordplay for TASMANIA is missing.",
+    "why": "Held as 'Island that has a at': one or more words are lost between 'a' and 'at' or after it, so the wordplay for TASMANIA is missing; no page image exists and a search finds no other print.",
     "clue": "Island that has a at",
-    "recheck": "the page scan is now shown"
+    "answer": "TASMANIA"
    }
   },
   {
@@ -862,9 +912,9 @@
    },
    "solution": "ALOE",
    "annotationWithheld": {
-    "why": "Clue held as 'A literary pseudo movement for a plant' shares words with the garbled 27-down; no wordplay for ALOE can be recovered.",
+    "why": "Held as 'A literary pseudo movement for a plant': the stray word 'movement' belongs to 27-down and has replaced the end of 'pseudonym'. Probably 'A literary pseudonym for a plant' (A.L.O.E., 'A Lady of England', was the pen name of Charlotte Maria Tucker), but no page image confirms it.",
     "clue": "A literary pseudo movement for a plant",
-    "recheck": "the page scan is now shown"
+    "answer": "ALOE"
    }
   },
   {
@@ -881,9 +931,9 @@
    },
    "solution": "TAFFETA",
    "annotationWithheld": {
-    "why": "Clue held as 'Would it suit a made' is cut short by OCR; the wordplay for TAFFETA is missing.",
+    "why": "Held as 'Would it suit a made': the stray word 'made' belongs to 29-down, which holds this clue's last word 'welshman?'. Probably 'Would it suit a Welshman?' (Taffy), but no page image confirms it.",
     "clue": "Would it suit a made",
-    "recheck": "the page scan is now shown"
+    "answer": "TAFFETA"
    }
   },
   {
@@ -898,7 +948,34 @@
     "text": "1934 was such a year",
     "enumeration": "6"
    },
-   "solution": "YESTER"
+   "solution": "YESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1934 was such a year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1934 was such a year",
+       "at": 0,
+       "note": "the puzzle appeared in 1935, so 1934 was the year just gone; the word wanted goes in front of 'year' to say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks back on 1934 as a year of a particular, unnamed kind.",
+     "walkthrough": "It sounds like a verdict on what 1934 was like, but only its place in the calendar matters: it was last year when this puzzle was printed.",
+     "definitionFit": "Joined to 'year' it makes the old poetic word for last year, or for times past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "such"
+    }
+   }
   },
   {
    "number": 25,
@@ -914,9 +991,9 @@
    },
    "solution": "ELATED",
    "annotationWithheld": {
-    "why": "Clue held as 'Feeling a bit above he' is cut short by OCR; the wordplay for ELATED is missing.",
+    "why": "Held as 'Feeling a bit above he': the last word is cut short after 'he' and anything following it is lost, so the clue for ELATED cannot be fixed; no page image exists and a search finds no other print.",
     "clue": "Feeling a bit above he",
-    "recheck": "the page scan is now shown"
+    "answer": "ELATED"
    }
   },
   {
@@ -988,9 +1065,9 @@
    },
    "solution": "GHETTO",
    "annotationWithheld": {
-    "why": "\"2 simply hates this on part of the slow\": the OCR text is garbled (2 is HITLER, itself 'See 27'); nothing in the words as held builds or defines GHETTO.",
+    "why": "Held as '2 simply hates this on part of the slow': the last word 'movement' was run into 22-down. Probably '... part of the slow movement' (the end of LARGHETTO), but no page image confirms it, and 'on' may be misread as well.",
     "clue": "2 simply hates this on part of the slow",
-    "recheck": "the page scan is now shown"
+    "answer": "GHETTO"
    }
   },
   {
@@ -1007,9 +1084,9 @@
    },
    "solution": "LATEEN",
    "annotationWithheld": {
-    "why": "Clue held as 'Sail-' is cut short by OCR; the wordplay for LATEEN is missing.",
+    "why": "Held as 'Sail-': the clue breaks off at a hyphen, so whatever followed is lost and no wordplay for LATEEN remains; no page image exists.",
     "clue": "Sail-",
-    "recheck": "the page scan is now shown"
+    "answer": "LATEEN"
    }
   },
   {
@@ -1026,9 +1103,9 @@
    },
    "solution": "BERTHA",
    "annotationWithheld": {
-    "why": "Clue held as 'One who is easily made out of breath welshman?' merges another clue's words in OCR, so its definition cannot be fixed.",
+    "why": "Held as 'One who is easily made out of breath welshman?': the stray word 'welshman?' belongs to 23-down. Probably 'One who is easily made out of breath' (anagram of BREATH), but no page image confirms where the clue ends.",
     "clue": "One who is easily made out of breath welshman?",
-    "recheck": "the page scan is now shown"
+    "answer": "BERTHA"
    }
   },
   {
@@ -1083,10 +1160,32 @@
     "enumeration": "6"
    },
    "solution": "HEAVEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'My novel destination' gives no wordplay for HEAVEN and may be cut short by OCR.",
-    "clue": "My novel destination",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My novel destination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My novel destination",
+       "at": 0,
+       "note": "a novel by Thornton Wilder, new when this puzzle appeared, has a title saying where the speaker is bound, and it ends 'My Destination'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book: Thornton Wilder's story of a pious travelling salesman, published in the mid-1930s.",
+     "definitionFit": "In the title of Wilder's book, this is the place the devout narrator says he is going to: paradise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -1195,7 +1294,35 @@
     "text": "He gets a move on",
     "enumeration": "6"
    },
-   "solution": "DRIVER"
+   "solution": "DRIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gets a move on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gets a move on",
+       "at": 0,
+       "note": "to get a move on usually means to hurry; here he is the person who gets a vehicle moving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hurrying up to avoid being late.",
+     "walkthrough": "The idiom suggests haste, but take it literally: he sets something in motion.",
+     "definitionFit": "The person at the wheel is the one who makes a car or bus go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "move"
+    }
+   }
   },
   {
    "number": 35,
@@ -1215,7 +1342,32 @@
      }
     ]
    },
-   "solution": "SALOONBAR"
+   "solution": "SALOONBAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of 'anagram', telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Baron also",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition, only the letters to rearrange. The result is the more comfortable room of a British pub, as opposed to the plainer public bar."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
