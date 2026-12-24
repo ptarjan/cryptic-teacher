@@ -2394,9 +2394,9 @@ def vote(clue, others, keep_known=False, families=None, rates=None, clues=(), nu
         # A split saves a word the vote would else lose: it overturns no
         # refusal (the parted word may have been all that held a junk clue,
         # and the print agree() re-lays reads it better), and stands only
-        # where the vote then holds two words in the one's place.
+        # where the vote then holds more words, two in the one's place.
         got = voted(apart)
-        if got[0] is not None and parts_held(clue, apart, got[0]):
+        if got[0] is not None and len(tokens(got[0])) > len(tokens(whole[0])) and parts_held(clue, apart, got[0]):
             return got
     return whole
 
@@ -3892,7 +3892,7 @@ def split_joined(clue, others):
             continue
         before, after = low[i - 1] if i else None, low[i + 1] if i + 1 < len(low) else None
 
-        def beside(put, j, n):
+        def beside(put, j, n, before=before, after=after):
             """Whether the `n` words of `put` at `j` have the clue's word before or after them."""
             return j and put[j - 1] == before or put[j + n:j + n + 1] == [after]
 
@@ -3936,11 +3936,12 @@ def split_joined(clue, others):
 def parts_held(clue, apart, text):
     """Whether `text`, the vote of `apart` (`clue` with words parted by
     split_joined), holds two known words, side by side, where each parted
-    word stood (a letter alone only "a" or "I")."""
+    word stood (a letter alone only "a" or "I"), and not two pieces that
+    spell a word ("con sideration", the second piece voted from a garble)."""
     def words(t):
         return [w.lower() for w in marked(t) if w not in MARKS]
     whole, parts, out = words(clue), words(apart), words(text)
-    pair = dict((i, j) for i, j in align(parts, out) if i is not None and j is not None)
+    pair = {i: j for i, j in align(parts, out) if i is not None and j is not None}
     i = 0
     for w in whole:
         if i < len(parts) and parts[i] == w:
@@ -3948,7 +3949,8 @@ def parts_held(clue, apart, text):
             continue
         j = pair.get(i)
         if j is None or pair.get(i + 1) != j + 1 or not all(
-                v in ("a", "i") or len(v) > 1 and known(v) for v in out[j:j + 2]):
+                v in ("a", "i") or len(v) > 1 and known(v) for v in out[j:j + 2]) \
+                or min(map(len, out[j:j + 2])) > 1 and is_word(out[j] + out[j + 1]):
             return False
         i += 2
     return True

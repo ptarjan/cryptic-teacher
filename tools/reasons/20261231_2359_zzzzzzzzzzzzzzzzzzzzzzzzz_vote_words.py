@@ -44,7 +44,7 @@ def differs(one, other):
     return False
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def shows(crops, key):
     """differs() of the cached ch and en5 words of page `key`'s first window; False where either is not cached."""
     texts = []

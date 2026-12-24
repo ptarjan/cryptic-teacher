@@ -28,6 +28,8 @@ assert ocr_clues.parts_held("A fguretbat has it", "A fgure tbat has it", "A figu
 assert voted("As gay as a road-up sgn may be", "As gay as a road-up son may be",
              "As gay as a road-up son may be") == "As gay as a road-up son may be"
 
+assert ocr_clues.parts_held("under consideracion", "under con sideracion", "under con sideration") is False
+
 # A cited number two readings print is put back; one reading's, or a tie, is not.
 two = ["13 A number in 12 across (3)", "513 A number in 12 across (8)"]
 assert ocr_clues.cited_back("A number in across", two) == "A number in 12 across"
