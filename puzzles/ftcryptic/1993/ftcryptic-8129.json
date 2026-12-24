@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 21-down",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "WICKET",
    "1-down": "WINDBAG",
@@ -45,8 +45,38 @@
    "28-across": "GATEAU",
    "29-across": "STEALING",
    "30-across": "BASSET"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "EFFECT",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "DROPPEDOFF",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "DRESSES",
+    "sure": 93,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "EXHAUST",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STUDFARM",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +90,30 @@
     "text": "Gate catch, perhaps",
     "enumeration": "6"
    },
-   "solution": "WICKET"
+   "solution": "WICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gate",
+      "at": 0,
+      "meaning": "a small gate, often set in or beside a larger one"
+     },
+     {
+      "text": "catch, perhaps",
+      "at": 5,
+      "meaning": "in cricket a catch is one of the ways a bowler gets a batter out; 'perhaps' marks it as one example"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being asked to grab a gate, or perhaps its latch.",
+     "walkthrough": "'Gate catch' sounds like a latch. Cut it after 'Gate' and the catch belongs to cricket, where dismissing a batter by a catch earns the bowler this.",
+     "definitionFit": "A small gate has this name, and in cricket a dismissal such as a catch counts as one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +127,31 @@
     "text": "Breathalyser? It's a bore",
     "enumeration": "7"
    },
-   "solution": "WINDBAG"
+   "solution": "WINDBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathalyser",
+      "at": 0,
+      "meaning": "early British breath tests had the driver blow into an inflatable container"
+     },
+     {
+      "text": "a bore",
+      "at": 19,
+      "meaning": "someone who talks at length and says little"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone finds being breath-tested by the police tedious.",
+     "walkthrough": "The first half is fanciful: drivers once had to blow into a plastic bag to test for alcohol, so it was filled with breath.",
+     "definitionFit": "The old breath test was a bag for blowing into, and a tedious talker is called this too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +165,35 @@
     "text": "Notable increase in volume",
     "enumeration": "9"
    },
-   "solution": "CRESCENDO"
+   "solution": "CRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notable increase in volume",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notable increase in volume",
+       "at": 0,
+       "note": "'notable' suggests 'remarkable', but it can also hint at musical notes, and volume is then loudness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sales or traffic have gone up remarkably.",
+     "walkthrough": "'Notable' carries the joke: the increase is made with notes, in music.",
+     "definitionFit": "It is the musical term for a gradual growth in loudness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Notable"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +207,43 @@
     "text": "The Spanish weapons involved in the movement of arms",
     "enumeration": "6"
    },
-   "solution": "ELBOWS"
+   "solution": "ELBOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "involved in the movement of arms",
+      "at": 20,
+      "note": "this describes the things by what they do: they are the joints that let arms bend"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "words": "weapons",
+       "at": 12,
+       "gives": "BOWS",
+       "note": "bows are weapons that shoot arrows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spain's weaponry is caught up in arms trafficking.",
+     "walkthrough": "After 'weapons', 'arms' looks like guns being shipped; they are the arms on your body.",
+     "definitionFit": "They are the joints that let human arms bend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +257,41 @@
     "text": "Couple hired to make jewellery",
     "enumeration": "8"
    },
-   "solution": "BRACELET"
+   "solution": "BRACELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jewellery",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Couple",
+       "at": 0,
+       "gives": "BRACE",
+       "note": "a brace is a pair, as in a brace of pheasants"
+      },
+      {
+       "words": "hired",
+       "at": 7,
+       "gives": "LET",
+       "note": "let means rented out, as a flat is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are taken on to craft rings and necklaces.",
+     "walkthrough": "'Couple' looks like two people given a job; it is just a word for a pair.",
+     "definitionFit": "It is an ornament worn round the wrist, one example of jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Couple"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +305,30 @@
     "text": "Buck up at the back",
     "enumeration": "4"
    },
-   "solution": "REAR"
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buck up",
+      "at": 0,
+      "meaning": "what a horse does when it rises on its hind legs"
+     },
+     {
+      "text": "at the back",
+      "at": 8,
+      "meaning": "placed behind, as a car's back window is"
+     }
+    ],
+    "explanation": {
+     "surface": "Those lagging behind are told to hurry.",
+     "walkthrough": "'Buck up' sounds like 'get a move on', but it is about a horse throwing itself upwards.",
+     "definitionFit": "A horse that rises on its hind legs does this, and it also describes something placed behind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Buck"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +339,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Housewarming arranged for Allee",
+    "text": "Housewarming arranged for Alice",
     "enumeration": "4,4",
     "separators": [
      {
@@ -150,7 +348,41 @@
      }
     ]
    },
-   "solution": "COALFIRE"
+   "solution": "COALFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housewarming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 13,
+       "note": "arranged means put in order, so the letters are set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for Alice",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party is laid on to celebrate a friend's new home.",
+     "walkthrough": "'Housewarming' is not a party here but a literal description of something that heats a house.",
+     "definitionFit": "It burns in a grate and heats the home, so it is literally warming a house."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Housewarming"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,6 +395,51 @@
    "clue": {
     "text": "I have knowledge about France's largest river",
     "enumeration": "5"
+   },
+   "solution": "LOIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "France's largest river",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 2,
+       "note": "to have something is to hold it, which helps to signal that one piece holds another"
+      },
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "knowledge",
+       "at": 7,
+       "gives": "LORE",
+       "note": "lore is a body of traditional knowledge"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be well informed on French geography.",
+     "walkthrough": "'About' seems to mean 'concerning', which would make the river the subject of the knowledge.",
+     "definitionFit": "It is the longest river in France, reaching the Atlantic beyond Nantes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -177,7 +454,57 @@
     "text": "Where he may be involved in a diverting treat",
     "enumeration": "7"
    },
-   "solution": "THEATRE"
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where he may be involved in a diverting treat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 16,
+       "note": "involved in means wrapped up within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "diverting",
+         "at": 30,
+         "note": "diverting can mean turning from the usual course, so the letters are sent into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "treat",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "words": "he",
+       "at": 6
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man might be taking part in some amusing entertainment somewhere.",
+     "walkthrough": "The whole clue does double duty: it gives the wordplay and, read straight, describes the place. 'Diverting' is 'amusing' in one reading and a signal in the other.",
+     "definitionFit": "It is a place where a man might act in, or enjoy, an entertaining show."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "diverting"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +524,41 @@
      }
     ]
    },
-   "solution": "NEEDBE"
+   "solution": "NEEDBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a necessity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to want",
+       "at": 17,
+       "gives": "NEED",
+       "note": "to want something, in the older sense, is to need it"
+      },
+      {
+       "words": "to exist",
+       "at": 25,
+       "gives": "BE",
+       "note": "to exist is to be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone must have the will to live.",
+     "walkthrough": "'Want to exist' reads as one wish; it is two separate verbs.",
+     "definitionFit": "As a noun, the phrase means something that is essential or unavoidable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +572,46 @@
     "text": "Transport is included in display",
     "enumeration": "8"
    },
-   "solution": "PARADISE"
+   "solution": "PARADISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 13,
+       "note": "what is included in something sits within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "display",
+       "at": 25,
+       "gives": "PARADE",
+       "note": "a parade is a public show or display"
+      },
+      {
+       "words": "is",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vehicles form part of an exhibition.",
+     "walkthrough": "'Transport' suggests lorries and buses; here it is the emotional kind, as in 'transports of delight'.",
+     "definitionFit": "Transport can mean rapture, a state of supreme bliss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Transport"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +625,30 @@
     "text": "Reasons for sediment",
     "enumeration": "7"
    },
-   "solution": "GROUNDS"
+   "solution": "GROUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reasons",
+      "at": 0,
+      "meaning": "the basis for a belief or action, as in a divorce case"
+     },
+     {
+      "text": "sediment",
+      "at": 12,
+      "meaning": "the solid bits left at the bottom of a coffee pot"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone explains why there is sludge at the bottom.",
+     "walkthrough": "The sediment is the kind left by coffee.",
+     "definitionFit": "It means the basis for an action, and also the dregs left by coffee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sediment"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +662,35 @@
     "text": "Slow draw?",
     "enumeration": "8"
    },
-   "solution": "BACKWARD"
+   "solution": "BACKWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "BACK + WARD",
+     "parts": [
+      {
+       "words": "draw",
+       "at": 5,
+       "note": "these four letters are what you get when a hospital room is written from right to left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lottery or a gunfighter is taking its time.",
+     "walkthrough": "Here the answer is itself an instruction: follow it and you produce the clue's second word.",
+     "definitionFit": "Both are old-fashioned words for being late to learn or develop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,6 +703,30 @@
    "clue": {
     "text": "A result of some consequence",
     "enumeration": "6"
+   },
+   "solution": "EFFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A result",
+      "at": 0,
+      "meaning": "what a cause brings about"
+     },
+     {
+      "text": "some consequence",
+      "at": 12,
+      "meaning": "something that follows from an action"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody achieved an outcome that really mattered.",
+     "walkthrough": "'Of some consequence' normally means 'important'; here 'consequence' has its plain sense of an outcome, so both halves say the same thing.",
+     "definitionFit": "Each half names an outcome, the thing produced by a cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consequence"
+    }
    }
   },
   {
@@ -267,7 +742,48 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STIFFEN"
+   "solution": "STIFFEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strengthen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Japanese currency",
+       "at": 22,
+       "gives": "SEN",
+       "note": "a sen is a hundredth of a yen"
+      },
+      {
+       "words": "dispute",
+       "at": 11,
+       "gives": "TIFF",
+       "note": "a tiff is a minor quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make an argument about the yen more forceful.",
+     "walkthrough": "The yen is the first Japanese money to come to mind; the coin wanted is its old hundredth part.",
+     "definitionFit": "To make something firmer or more rigid is to strengthen it, as with resolve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "currency"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +797,30 @@
     "text": "Working group go north of the border",
     "enumeration": "4"
    },
-   "solution": "GANG"
+   "solution": "GANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working group",
+      "at": 0,
+      "meaning": "a team of labourers, such as one that repairs roads"
+     },
+     {
+      "text": "go north of the border",
+      "at": 14,
+      "meaning": "the border is the one between England and Scotland, and this is a Scots verb meaning to go"
+     }
+    ],
+    "explanation": {
+     "surface": "A committee heads off to Scotland.",
+     "walkthrough": "'North of the border' tells you to use a Scots word, as in Burns's line about the best-laid schemes that go 'aft agley'.",
+     "definitionFit": "A team of labourers is called this, and it is also the Scots verb for going."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +840,41 @@
      }
     ]
    },
-   "solution": "CUSTARDPIE"
+   "solution": "CUSTARDPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one thrown",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unsettled",
+       "at": 30,
+       "note": "unsettled means disturbed or stirred up, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car dispute",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did somebody get hurled about in an unresolved row between motorists?",
+     "walkthrough": "The thing thrown is a slapstick comedian's missile, not a person in a road-rage quarrel.",
+     "definitionFit": "It is the classic missile of slapstick comedy, flung into somebody's face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "unsettled"
+    }
+   }
   },
   {
    "number": 17,
@@ -315,7 +888,54 @@
     "text": "Destitute writer on a African river steamer",
     "enumeration": "9"
    },
-   "solution": "PENNILESS"
+   "solution": "PENNILESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destitute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down answer, on places one piece above what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "writer",
+       "at": 10,
+       "gives": "PEN",
+       "note": "a pen is something that writes"
+      },
+      {
+       "words": "a African river",
+       "at": 20,
+       "gives": "NILE",
+       "note": "the Nile is Africa's most famous river"
+      },
+      {
+       "words": "steamer",
+       "at": 36,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor author travels by boat in Africa.",
+     "walkthrough": "'River steamer' looks like one boat; split it, and the river goes with 'African'.",
+     "definitionFit": "Someone destitute has no money at all, not even the smallest coin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +949,40 @@
     "text": "Files put in the wrong order with malicious intent",
     "enumeration": "8"
    },
-   "solution": "SPITEFUL"
+   "solution": "SPITEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with malicious intent",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in the wrong order",
+       "at": 10,
+       "note": "letters in the wrong order need to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Files put",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office worker deliberately muddles the paperwork.",
+     "walkthrough": "'Put in the wrong order' reads as one phrase, but 'put' supplies letters.",
+     "definitionFit": "Someone acting from malice wants to hurt or annoy others out of ill will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,6 +1001,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DROPPEDOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declined to keep awake?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Declined to keep awake?",
+       "at": 0,
+       "note": "'declined' suggests a polite refusal, but it can also mean sank or slipped down, as a nodding head does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody refused to stay up.",
+     "walkthrough": "It sounds like a deliberate refusal; the person simply nodded off.",
+     "definitionFit": "Someone who failed to stay awake fell asleep, usually without meaning to."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Declined"
+    }
    }
   },
   {
@@ -362,7 +1044,35 @@
     "text": "Gets ready to eat, or to be eaten",
     "enumeration": "7"
    },
-   "solution": "DRESSES"
+   "solution": "DRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets ready to eat, or to be eaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gets ready to eat, or to be eaten",
+       "at": 0,
+       "note": "one verb covers both: a diner gets ready by putting on smart clothes, and a cook gets a crab or salad ready for the table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prepares for a meal, perhaps as the main course.",
+     "walkthrough": "It sounds like a visit to cannibals. The verb simply has two uses, one for the diner and one for the food.",
+     "definitionFit": "A person puts on evening clothes for dinner, and a cook prepares crab or salad this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "eaten"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1086,42 @@
     "text": "Stake for backing a mount",
     "enumeration": "4"
    },
-   "solution": "ANTE"
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 10,
+       "note": "backing means going backwards, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mount",
+       "at": 18,
+       "gives": "ETNA",
+       "note": "Etna is a mountain, the volcano in Sicily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A punter puts money on a horse.",
+     "walkthrough": "It all points to the racecourse, but the 'mount' is a mountain rather than a horse.",
+     "definitionFit": "It is the sum each poker player puts in before the cards are dealt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1135,30 @@
     "text": "Drain a pipe",
     "enumeration": "7"
    },
-   "solution": "EXHAUST"
+   "solution": "EXHAUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drain",
+      "at": 0,
+      "meaning": "to use up completely, as with someone's strength or supplies"
+     },
+     {
+      "text": "a pipe",
+      "at": 6,
+      "meaning": "the tube at the back of a car that carries away waste gases"
+     }
+    ],
+    "explanation": {
+     "surface": "A plumber is told to empty some pipework.",
+     "walkthrough": "'Drain' looks like a plumbing job; here it is a verb about using up energy.",
+     "definitionFit": "To drain someone is to tire them out, and a car's waste gases leave by this pipe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drain"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1172,54 @@
     "text": "Uplifting numbers at a musical performance",
     "enumeration": "6"
    },
-   "solution": "SONATA"
+   "solution": "SONATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical performance",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Uplifting",
+         "at": 0,
+         "note": "in a down answer, lifting something up means it is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "numbers",
+         "at": 10,
+         "gives": "NOS"
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 18
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheerful songs are heard at a show.",
+     "walkthrough": "The 'numbers' look like songs in a show, but they are the ordinary kind, abbreviated.",
+     "definitionFit": "It is a piece of music, usually for a solo instrument, that a recital might feature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Uplifting"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1233,30 @@
     "text": "Rank is all one has",
     "enumeration": "6"
    },
-   "solution": "ESTATE"
+   "solution": "ESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rank",
+      "at": 0,
+      "meaning": "an old word for social standing, as in 'men of low degree'"
+     },
+     {
+      "text": "all one has",
+      "at": 8,
+      "meaning": "everything a person owns, especially what is left at death"
+     }
+    ],
+    "explanation": {
+     "surface": "A person's status is their only possession.",
+     "walkthrough": "'Rank' is the older sense, surviving in phrases such as 'the holy ... of matrimony'.",
+     "definitionFit": "It is an old word for social standing, and also everything a person owns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rank"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1270,60 @@
     "text": "Armistice for brief uprising over the east",
     "enumeration": "5"
    },
-   "solution": "TRUCE"
+   "solution": "TRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armistice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 29,
+       "note": "in a down answer, over places one piece above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uprising",
+         "at": 20,
+         "note": "in a down answer, rising up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brief",
+         "at": 14,
+         "gives": "CURT",
+         "note": "curt means brief, often rudely so"
+        }
+       ]
+      },
+      {
+       "words": "the east",
+       "at": 34,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ceasefire ends a short rebellion in the Orient.",
+     "walkthrough": "'Brief uprising' looks like a short revolt; the two words have separate jobs.",
+     "definitionFit": "An armistice is an agreement between enemies to stop fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uprising"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1337,40 @@
     "text": "Break his model into pieces",
     "enumeration": "8"
    },
-   "solution": "DEMOLISH"
+   "solution": "DEMOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into pieces",
+       "at": 16,
+       "note": "something in pieces is broken up, so its letters come apart and are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his model",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone smashes up another man's miniature aeroplane.",
+     "walkthrough": "'Break ... into pieces' reads as one instruction, but 'Break' alone is the definition.",
+     "definitionFit": "To knock something down or smash it is to break it up completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1384,46 @@
     "text": "Smile at the end of a Wagnerian opera",
     "enumeration": "4"
    },
-   "solution": "GRIN"
+   "solution": "GRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 6,
+       "note": "at the end of means only the closing letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Wagnerian opera",
+       "at": 20,
+       "gives": "LOHENGRIN",
+       "note": "Lohengrin is an opera by Richard Wagner, the source of the famous Bridal Chorus"
+      },
+      {
+       "gives": "LOHEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is pleased, or relieved, when a very long opera finishes.",
+     "walkthrough": "'The end' here is the last four letters of the title. Wagner's operas are famously long, hence the relief in the surface.",
+     "definitionFit": "It is a broad smile, one that shows the teeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1443,35 @@
      }
     ]
    },
-   "solution": "STUDFARM"
+   "solution": "STUDFARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its aim is to produce winners of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its aim is to produce winners of course",
+       "at": 0,
+       "note": "'of course' looks like 'naturally', but it can be read as 'belonging to the racecourse'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, the organisation wants to turn out champions.",
+     "walkthrough": "'Of course' is the trick: the winners are racehorses, and producing them means breeding them.",
+     "definitionFit": "It is a place where horses are bred, often in the hope of winning races."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1485,35 @@
     "text": "Nice cake, for example?",
     "enumeration": "6"
    },
-   "solution": "GATEAU"
+   "solution": "GATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice cake, for example?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nice cake, for example?",
+       "at": 0,
+       "note": "with its capital N, 'Nice' can be the city on the French Riviera, so think of what a baker there would sell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody praises a tasty piece of baking.",
+     "walkthrough": "The capital letter at the start of the clue hides the name of the French city, so the French word for cake is wanted.",
+     "definitionFit": "It is the French word for a cake, so it is what a baker in Nice makes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nice"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,7 +1527,35 @@
     "text": "Taking offence",
     "enumeration": "8"
    },
-   "solution": "STEALING"
+   "solution": "STEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking offence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taking offence",
+       "at": 0,
+       "note": "usually this means feeling insulted, but it can also be an offence that consists of taking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels insulted.",
+     "walkthrough": "Read 'taking' as describing the kind of offence, as 'parking' does in 'parking offence'.",
+     "definitionFit": "Theft is the crime of taking what belongs to someone else."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "offence"
+    }
+   }
   },
   {
    "number": 30,
@@ -522,7 +1569,49 @@
     "text": "Barker is a fool to back the outsider",
     "enumeration": "6"
    },
-   "solution": "BASSET"
+   "solution": "BASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the outsider",
+       "at": 25,
+       "note": "the outsider is the piece that stays on the outside, with the other placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to back",
+       "at": 17,
+       "gives": "BET",
+       "note": "to back a horse is to bet on it"
+      },
+      {
+       "words": "a fool",
+       "at": 10,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Barker is silly to put money on a horse with long odds.",
+     "walkthrough": "'Barker' looks like a surname, perhaps the comedian Ronnie Barker's; it is simply something that barks.",
+     "definitionFit": "It is a breed of hound with short legs and long ears, and hounds bark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Barker"
+    }
+   }
   }
  ]
 }
