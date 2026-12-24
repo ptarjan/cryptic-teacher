@@ -18,7 +18,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-07",
-  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed, 27-across left blank (its definition is mid-clue)",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "BREEZEBLOCK",
    "1-down": "BACKSEAT",
@@ -44,9 +44,6 @@
    "24-across": "SOBSISTER",
    "26-across": "OCTET"
   },
-  "partial": [
-   "27-across"
-  ],
   "looked": {
    "7-across": {
     "answer": "HAW",
@@ -76,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1416,10 +1414,42 @@
     "text": "Put Nosey in the back-room",
     "enumeration": "3"
    },
-   "annotationWithheld": {
-    "why": "Put Nosey in the back-room: the scan agrees with the held clue, the answer is unpublished, and no parse was found for N?B; BEN (inner room) turned back gives NEB but leaves 'Put' and the definition 'Nosey' mid-clue",
-    "clue": "Put Nosey in the back-room",
-    "recheck": "a definition in the middle of a clue now stands when the wordplay proves the answer"
+   "solution": "NEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nosey",
+      "at": 4,
+      "note": "a nickname for someone known by a prominent nose, standing here for the nose itself"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 17,
+       "note": "back can mean going backwards, so what it points at is read from its last letter to its first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "room",
+       "at": 22,
+       "gives": "BEN",
+       "note": "a ben is the inner room of a two-roomed Scottish cottage, the outer one being the but"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone inquisitive is to be shut away in a room at the rear of the house.",
+     "walkthrough": "The hyphen makes 'back-room' look like one place; split it. The definition sits in the middle, and 'Put ... in the' only says that it is to be found in the rest.",
+     "definitionFit": "In Scots and northern English dialect this is a word for the beak or snout, the feature that earns a person such a nickname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
