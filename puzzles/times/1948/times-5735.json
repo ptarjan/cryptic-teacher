@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -274,10 +275,33 @@
     "enumeration": "5"
    },
    "solution": "MOIRA",
-   "annotationWithheld": {
-    "why": "The clue as held, 'A girl,-or am I?', is an anagram of 'or am I' defined by 'A girl', but no word signals the anagram; only the question mark hints at it.",
-    "clue": "A girl,-or am I?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "or am I",
+       "at": 8,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be a girl, then has doubts about it.",
+     "walkthrough": "The question sounds like self-doubt, but its words simply supply the letters.",
+     "definitionFit": "It is a female forename, especially common in Ireland and Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "or"
+    }
    }
   },
   {

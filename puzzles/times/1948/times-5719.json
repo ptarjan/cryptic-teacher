@@ -67,7 +67,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1023,10 +1024,32 @@
     "enumeration": "5"
    },
    "solution": "ROOMS",
-   "annotationWithheld": {
-    "why": "Held as 'Moor's quarters': ROOMS (quarters) is an anagram of MOORS, but no clue word signals an anagram or a reversal.",
-    "clue": "Moor's quarters",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quarters",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Moor's",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is where Othello lodges.",
+     "walkthrough": "'Quarters' could be fourths or compass points, but here it is lodgings.",
+     "definitionFit": "Both words can mean lodgings, the place where someone lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
    }
   },
   {

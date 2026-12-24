@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -747,10 +748,33 @@
     "enumeration": "8"
    },
    "solution": "GRENOBLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Glee born in France'. GRENOBLE is an anagram of GLEE BORN and 'in France' is the definition, but no word is left to signal the anagram.",
-    "clue": "Glee born in France",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in France",
+      "at": 10,
+      "note": "a location stands in for the thing located there, a particular city"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Glee born",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Joy first came into being among the French.",
+     "walkthrough": "The definition only says where the place is; it is a city at the foot of the Alps.",
+     "definitionFit": "It is an Alpine city in the south-east of that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "born"
+    }
    }
   },
   {
