@@ -253,6 +253,72 @@ def parse(text, per_list=False):
 
 #: A line that starts a clue: its number, then its words.
 LINE_CLUE = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s+(\S.*)$")
+#: A note the list prints in the bracket of a light's number or count, saying
+#: how its answer is entered: "rev.", "anag.", "reversed", a direction letter
+#: in square brackets ("[R]", its closing one sometimes read "l"), "in 5"
+#: (set inside that light). gale_listener's paragraph lists read their number
+#: brackets by it too.
+NOTE = r"(?:(?:[Rr]ev|[Aa]nag)(?![a-z])\.?\**|[Rr]eversed(?![a-z])|\[[A-Z][\]l]|(?<![A-Za-z])in\s?\d{1,2}[A-Z]?(?!\d))"
+#: A note held between these from the list's line until the clue is voted on
+#: (notes_taken), so the vote reads the clue's words alone.
+HELD = re.compile("\u27e8([^\u27e9]*)\u27e9 ?")
+#: A count printed with a note, closing its line: "(5, rev.).", "(6 anag.)",
+#: "(15, anag., two words)". No answer runs past 20 cells, so a larger figure
+#: is a clue's number ("(38 rev.)"), and "See (15 rev.)" cites one.
+NOTED_COUNT = re.compile(
+    rf"(?<=\S)(?<![Ss]ee)[ \t]*\([ \t]*(?P<count>(?:1\d|20|[1-9])(?:[ \t]*[,\-][ \t]*(?:1\d|20|[1-9]))*)"
+    rf"[ \t]*[,;.]?[ \t]*(?P<note>{NOTE})(?P<words>{clue_text.COUNT_WORDS})?[ \t]*\)(?=\W{{0,2}}$)", re.MULTILINE)
+
+
+def note_read(note):
+    """A NOTE match as the clue keeps it: "Rev", "rev.*" are "rev.", "[Rl" is "[R]", "in3" is "in 3"."""
+    if note.startswith("["):
+        return f"[{note[1]}]"
+    if m := re.match(r"in\s?(\w+)", note):
+        return f"in {m.group(1)}"
+    word = note.rstrip(".*").lower()
+    return word if word == "reversed" else f"{word}."
+
+
+def held(note):
+    return f"\u27e8{note}\u27e9"
+
+
+def notes_taken(text):
+    """(`text`, {light: (note, ...)}): the lists' `text` (text_of) with each
+    held note and each NOTED_COUNT's note taken out, the count left bare, and
+    the notes under the light of the numbered line they follow."""
+    text = NOTED_COUNT.sub(lambda m: f" {held(note_read(m['note']))} ({m['count']}{m['words'] or ''})", text)
+    notes, out, side, lid = {}, [], None, None
+    for line in text.split("\n"):
+        if head := clue_text.heading_of(line.strip()):
+            side, lid = head.lower(), None
+        elif m := LINE_CLUE.match(line):
+            lid = side and f"{m.group(1)}-{side}"
+        if found := HELD.findall(line):
+            if lid:
+                notes[lid] = notes.get(lid, ()) + tuple(found)
+            line = HELD.sub("", line).rstrip()
+        out.append(line)
+    return "\n".join(out), notes
+
+
+def noted(notes, words):
+    """A clue's `words` headed by the `notes` printed with its number or
+    count: "rev. Its ...", "[R] French ...", "(in 3) Really ...", "(rev., in
+    42) Alleged ...". The words opening on a note already ("Rev A leopard",
+    its stop unread) do not have it twice."""
+    for n in notes:
+        if n in ("rev.", "anag."):
+            words = re.sub(rf"^([*\u2020\u2021]?)(?i:{n[:-1]})(?![a-z])[.,;:]?\s+(?=[A-Z\"'\u2018])", r"\1", words)
+    if not notes:
+        return words
+    head = ", ".join(notes)
+    if len(notes) > 1 or re.search(r"\d", head):
+        head = f"({head})"
+    return f"{head} {words}"
+
+
 #: One clue for two lights, the first entered reversed or not: "20 rev.,
 #: 24. Charade: ..." (No 97), "29, 39. In wonderful poem" (No 103). The
 #: words after LINE_CLUE's number.
@@ -861,7 +927,8 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     words one reading doubled once (undoubled); tools/gale_listener.py's
     lists. Shared by every Listener page reader (tools/gale_listener.py's too)."""
     cols = cols or columns
-    raws = {k: ellipsis_heads(text_of(cols(w))) for k, w in words.items()}
+    taken = {k: notes_taken(text_of(cols(w))) for k, w in words.items()}
+    raws = {k: ellipsis_heads(t) for k, (t, _) in taken.items()}
     texts = unjoined({k: fa.tidy(t) for k, t in raws.items()})
     stars = starred(raws.values())
     tried = []
@@ -916,6 +983,13 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     # Each filed clue as the readings print it: its count's shape, each
     # word's capital, hyphen and spelling.
     laid, blank = ocr_clues.as_printed(texts, laid, blank, parse, lengths, uncounted=uncounted)
+    # Each light's notes as most readings print them, the readers losing one
+    # far oftener than they make one.
+    notes = {}
+    for k in (t[2] for t in tried):
+        for lid, got in taken[k][1].items():
+            notes.setdefault(lid, []).append(got)
+    notes = {lid: max(got, key=got.count) for lid, got in notes.items()}
     for lid, (t, e, g) in laid.items():
         t = ocr_clues.ligatured(ocr_clues.letter_put_back(ocr_clues.paired(t)),
                                 [(ly.get(lid) or ("",))[0] for ly in lays])
@@ -972,6 +1046,9 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     for lid, (t, e, g) in list(laid.items()):
         if t and lid in stars and not t.startswith(("*", "\u2020")):
             laid[lid] = ("*" + t, e, g)  # the print's asterisk (clues "contain hints"), kept as the filed lists keep it
+    for lid, (t, e, g) in list(laid.items()):
+        if t and lid in notes:
+            laid[lid] = (noted(notes[lid], t), e, g)
     verdict["clues"] = len(laid)
     verdict["agreed"] = sum(1 for t, _, _ in laid.values() if t)
     if blank:

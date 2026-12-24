@@ -719,8 +719,16 @@ def rule_clues(lst, lo, hi):
 #: cartwheel" (the second light's own clue says "See 5"), "(23, rev.) Castled if English" (No 530: the first clue's words took
 #: the next clue's number run on, and both lights lost their clues). The lights are joined by ",", "-", "and" or "&"; "rev."
 #: or "anag." follows with or without a comma.
-PARA_MARK = re.compile(r"(?<![\w(])(?:\([*†‡]*(?:Anag\.\s?)?)?(\d{1,2})([A-Z]?)(?:(?:,\s?|-|\s(?:and|&)\s)\d{1,2}[A-Z]?)*(?:-s)?"
-                       r"(?:,?\s?(?:anag|rev)\.?\s?)?(?:\s?in\s\d{1,2}\s?)?\)([*†‡!¥]*)(?![a-z\d_)])")
+#: The notes (al.NOTE) stand after any of the bracket's numbers, "(38 rev.,
+#: 46)", "(42, 41 rev.)"; "with" and "after" join lights too, "(14 with 24
+#: rev.)". A bracket naming a light's direction, "(45 Down rev.)", cites it
+#: and numbers no clue.
+PARA_NOTE = rf"[,.]?\s?{al.NOTE}"
+PARA_MARK = re.compile(r"(?<![\w(])(?:\([*†‡]*(?:Anag\.\s?)?)?(\d{1,2})([A-Z]?)"
+                       rf"(?:(?:,\s?|-|\s?&\s?|\s(?:and|with|after)\s)\d{{1,2}}[A-Z]?|{PARA_NOTE}|-s)*"
+                       r"\s?\)([*†‡!¥]*)(?![a-z\d_)])")
+#: A note in a PARA_MARK bracket, or one of its lights' numbers.
+PARA_NOTED = re.compile(rf"(?P<note>(?<![A-Za-z])Anag\.|{al.NOTE})|(?P<light>\d{{1,2}})[A-Z]?")
 #: A clue's number in its bracket with a figure read as a letter: "(Is)"
 #: for (15), "(3o)", "(z1)", "(i7)", "(1g rev.)", "(Io rev.)", "(s rev.)"
 #: (No 261, 1935: 9 of its 29 numbers so read by one reader or another).
@@ -728,7 +736,7 @@ PARA_MARK = re.compile(r"(?<![\w(])(?:\([*†‡]*(?:Anag\.\s?)?)?(\d{1,2})([A-Z
 #: it is two letters opening on I or l ("(II)", "(Io)"): "(I)", "(so)" and
 #: "(is)" are words. So too the first of lights clued together, a figure
 #: following: "(II, 40) Leads 'proof'" (No 254, 1935).
-MARK_LIKE = re.compile(r"(?<![\w(])\([*†‡]*([\dIlioOzZsSg]{1,2})(?=[A-Z]?\)|(,?\s?(?:anag|rev)\b)|(,\s?\d{1,2}[A-Z]?[,)]))")
+MARK_LIKE = re.compile(r"(?<![\w(])\([*†‡]*([\dIlioOzZsSg]{1,2})(?=[A-Z]?\)|(,?\s?(?:anag|rev)\b|\s?\[[A-Z][\]l])|(,\s?\d{1,2}[A-Z]?[,)]))")
 #: A clue's number whose closing bracket a reading lost, its capital after
 #: a space: "(1 Protects the arm", "(33 Dukedom of London" (No 245, 1934);
 #: not a light a clue cites by its direction, "(43 Ac.)", "(32 Down)".
@@ -924,7 +932,7 @@ def paragraph_columns(words, marks=PARA_MARKS):
             text = figures_read(text)
         marks = list(mark.finditer(text))
         last = 0
-        clue = None  # [number, start of its words, row]
+        clue = None  # [number, start of its words, row, second light, notes]
         for i, m in enumerate(marks):
             n = int(m.group(1))
             if n <= last and (later := [k for k in map(int, re.findall(r"\d+", m.group(0))) if k > last]):
@@ -936,6 +944,7 @@ def paragraph_columns(words, marks=PARA_MARKS):
                 continue  # a count, the next clue's number right after it: "Scotland (7) (5) Puts" (No 582)
             if clue and PARA_GROUP.match(text[marks[i - 1].end():m.start()]) and clue[1] == marks[i - 1].end():
                 clue[1] = m.end()  # one more light of the same clue
+                clue[4] += [f"{n} {note}" for note in para_notes(m.group(0)) if mark is PARA_MARK]
                 if not LETTERED.search(marks[i - 1].group(0) + m.group(0)):
                     clue[3] = clue[3] or int(m.group(1))
                 continue
@@ -954,7 +963,8 @@ def paragraph_columns(words, marks=PARA_MARKS):
                 side = "DOWN"  # its heading unread: the down list starts again at 1
             last = n
             row = next(r for off, r in reversed(boxes) if off <= m.start())
-            clue = [n, m.end(), row, para_linked(m, side) if n == int(m.group(1)) else None]
+            clue = [n, m.end(), row, para_linked(m, side) if n == int(m.group(1)) else None,
+                    para_notes(m.group(0)) if mark is PARA_MARK else []]
         if clue:
             lists[side].append(para_line(clue, text[clue[1]:]))
     if min(len(lists["ACROSS"]), len(lists["DOWN"])) < COLUMN_MIN:
@@ -1076,12 +1086,25 @@ def para_rows(words, height):
              " ".join(w[4] for w in sorted(ws, key=lambda w: w[0]))) for _, ws in rows]
 
 
+def para_notes(bracket):
+    """The notes PARA_MARK's `bracket` prints (al.note_read), one after a
+    later light's number naming it: "(42, 41 rev.)" gives ["41 rev."]."""
+    out, first, last = [], None, None
+    for m in PARA_NOTED.finditer(bracket):
+        if m["light"]:
+            first, last = first or m["light"], m["light"]
+            continue
+        note = al.note_read(m["note"])
+        out.append(f"{last} {note}" if last not in (None, first) and not note.startswith("in ") else note)
+    return out
+
+
 def para_line(clue, words):
     """paragraph_columns' line for one clue: its first row's box, "N. words",
     or "N, M. words" for a clue of two lights (al.LINKED_PLAIN)."""
-    n, _, row, linked = clue
+    n, _, row, linked, notes = clue
     head = f"{n}, {linked}" if linked else f"{n}"
-    return (row[0], row[1], row[2], row[3], f"{head}. {' '.join(words.lstrip(' ,').split())}")
+    return (row[0], row[1], row[2], row[3], f"{head}. {''.join(f'{al.held(n)} ' for n in notes)}{' '.join(words.lstrip(' ,').split())}")
 
 
 #: The second light of a clue PARA_MARK brackets with its first: "(10, 39)",
@@ -3102,6 +3125,7 @@ def read_one(p, h, idx, rows, store, out=sys.stdout, reader=read_file, before=No
     import scan_queue
     entry = {"file": p.name, "version": VERSION, "listFix": LIST_FIX, "joinFix": JOIN_FIX, "flipFix": FLIP_FIX, "headFix": HEAD_FIX,
              "gapFix": GAP_FIX, "colFix": COL_FIX, "susFix": SUS_FIX, "lostFix": LOST_FIX, "fillFix": FILL_FIX, "cropFix": CROP_FIX, "enumFix": ENUM_FIX, "ownFix": OWN_FIX, "blockFix": BLOCK_FIX, "ruleFix": RULE_FIX, "paraFix": PARA_FIX,
+             "noteFix": NOTE_FIX,
              "readOn": datetime.datetime.now().astimezone().date().isoformat()}
     m = None
     failed = False
@@ -3306,7 +3330,8 @@ def plan(inbox=SAVED, store=STORE):
                                  or (p.name in own_fix_names() and (row or {}).get("ownFix", 0) < OWN_FIX)
                                  or (p.name in block_fix_names() and (row or {}).get("blockFix", 0) < BLOCK_FIX)
                                  or (p.name in rule_fix_names() and (row or {}).get("ruleFix", 0) < RULE_FIX)
-                                 or (p.name in para_fix_names() and (row or {}).get("paraFix", 0) < PARA_FIX))
+                                 or (p.name in para_fix_names() and (row or {}).get("paraFix", 0) < PARA_FIX)
+                                 or note_fix_due(row))
                        and not is_times(p) else TIMES_REREAD) if (row or {}).get("version") == VERSION
                    else due_reason(row))
                   for p, row in todo.items()),
@@ -3682,6 +3707,23 @@ def para_fix_names():
     return _PARA_FIX_NAMES
 
 
+#: Bumped when the lists keep the note printed with a clue's number or count ("(31 [R])", "(5, rev.)", "(12 in 3)";
+#: al.NOTE): a count so printed ends its clue, and a number so bracketed starts one (No 536's 31A and 10D). Only the
+#: pages of the numbers whose clues it changes on the cached words (tools/data/listener_note_clues.json) are read
+#: again; numbers, not names, which the words' cache does not keep.
+NOTE_FIX = 1
+NOTE_FIX_FILE = ROOT / "tools" / "data" / "listener_note_clues.json"
+_NOTE_FIX_NUMBERS = None
+
+
+def note_fix_due(row):
+    """Whether last ledger `row` is of a number NOTE_FIX changes, read before it."""
+    global _NOTE_FIX_NUMBERS
+    if _NOTE_FIX_NUMBERS is None:
+        _NOTE_FIX_NUMBERS = gi.committed_names(NOTE_FIX_FILE)
+    return (row or {}).get("noteFix", 0) < NOTE_FIX and (row or {}).get("number") in _NOTE_FIX_NUMBERS
+
+
 #: Bumped when listener_gaps.fill_columns takes a blank light's clue the page's own OCR line for its number spells
 #: out (the words the OCR misreads, or a clue that repeats another's, no longer refuse it). Only the pages of the
 #: refused numbers it gains clues for (tools/data/listener_own_clues.json, found on the cached VLM replies) are read
@@ -3719,7 +3761,8 @@ def current(p, row):
             and not (row.get("ownFix", 0) < OWN_FIX and p.name in own_fix_names())
             and not (row.get("blockFix", 0) < BLOCK_FIX and p.name in block_fix_names())
             and not (row.get("ruleFix", 0) < RULE_FIX and p.name in rule_fix_names())
-            and not (row.get("paraFix", 0) < PARA_FIX and p.name in para_fix_names()))
+            and not (row.get("paraFix", 0) < PARA_FIX and p.name in para_fix_names())
+            and not note_fix_due(row))
 
 
 def due_reason(row):

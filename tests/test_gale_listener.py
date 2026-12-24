@@ -1193,7 +1193,7 @@ check("No 242's lists: run on above the heading in the next column, a report bel
 cols = g.paragraph_columns(para_words(no242[:-3] + [(1154, 765, "37 Across. (12 in 3) Really a kind"),
                                                     (1176, 765, "of sand-stars. (14) If you are in.")] + no242[-2:]))
 check("No 242's (12 in 3) numbers its clue, set inside 3 unreversed",
-      ["11. See 37 Across.", "12. Really a kind of sand-stars."], cols and [l[4] for l in cols[1][3:5]])
+      ["11. See 37 Across.", "12. \u27e8in 3\u27e9 Really a kind of sand-stars."], cols and [l[4] for l in cols[1][3:5]])
 # No 273's (1935): a plural's bracket, an anagram's, lettered links, and a
 # later light's figure read as a letter.
 no273 = [(1744, 300, "CLUESACROSS"),
@@ -1205,7 +1205,7 @@ no273 = [(1744, 300, "CLUESACROSS"),
 cols = g.paragraph_columns(para_words(no273))
 check("No 273's lists: (8-s), (9-IoD), (Anag. 28B), (2-4oA) and (3-s) number their clues",
       [["1. Whitsun 13.", "8. Proverbs at these.", "9, 10. 'Heaven will make a feast'.", "24, 27. See 36, 25D.",
-        "28. With 39A, Ceremony.", "30. With second letter."],
+        "28. \u27e8anag.\u27e9 With 39A, Ceremony.", "30. With second letter."],
        ["1. Whitsun symbol.", "2, 40. Some affirm.", "3. Whit Sunday.", "25, 31. Frolicked it.", "29, 35. See 19.",
         "33. Its anagram."]], cols and [[l[4] for l in c] for c in cols])
 check("a lettered link joins a light of its list's own way, or the other list's lettered so",
@@ -1253,7 +1253,7 @@ cols = g.paragraph_columns(para_words(no261))
 check("No 261's lists: figures read as letters in a bracket, a capital hard on it, a See (N) no clue",
       [[12, 13, 15, 16, 19, 21, 26, 31], [1, 2, 3, 4, 5]], cols and [[int(l[4].split(".")[0].split(",")[0]) for l in c] for c in cols])
 check("its 3 down is the See, its 26 across the words after the bracket",
-      ["3. See (31) Down.", "26. Muddled corpse-cover."],
+      ["3. See (31) Down.", "26. \u27e8rev.\u27e9 Muddled corpse-cover."],
       cols and [next(l[4] for l in cols[1] if l[4].startswith("3.")), next(l[4] for l in cols[0] if l[4].startswith("26."))])
 check("a word in brackets stays a word (mirror)", "(I) and (so) and (is)", g.figures_read("(I) and (so) and (is)"))
 # No 245's (1934): the across list runs on at the next column's top, above
@@ -1569,6 +1569,47 @@ try:
         g.ocr_clues.read_words = _kept_rw
 finally:
     g.ocr_clues.tesseract_words = _kept_tw
+
+# A number's or a count's printed note ("(31 [R])", "(5, rev.)", "(12 in 3)")
+# is kept at the head of its clue, held apart while the clue is voted on.
+brackets = ("(5 rev.)", "(6 anag.)", "(12 in 3)", "(43 rev. in 42)", "(31 [R])", "(10 [Rl)", "(38 rev., 46)",
+            "(42, 41 rev.)", "(45 rev.*)", "(Anag. 28B)", "(29-35U)")
+check("a paragraph number's notes",
+      [["rev."], ["anag."], ["in 3"], ["rev.", "in 42"], ["[R]"], ["[R]"], ["rev."], ["41 rev."], ["rev."], ["anag."], []],
+      [g.para_notes(g.PARA_MARK.match(b).group(0)) for b in brackets])
+check("a bracket naming a light's direction cites it", None, g.PARA_MARK.match("(45 Down rev.)"))
+noted_list = [(1744, 300, "CLUESACROSS"),
+              (1772, 88, "(1) Bird. (5 rev.) Fish in a"), (1794, 88, "pond. (7 [R]) Tree."),
+              (1816, 88, "(9 anag.) Stone (cut). (11)"), (1838, 88, "Ten of them, a decade."),
+              (1751, 765, "Long river."), (1773, 765, "(12 in 3) Plant."), (1795, 900, "DOWN"),
+              (1817, 765, "(1) Cart. (2) Song (5)."), (1839, 765, "(3) Mule. (4) Lamb.")]
+text = g.al.text_of(g.paragraph_columns(para_words(noted_list)))
+bare, notes = g.al.notes_taken(text)
+check("the notes are taken out of the lists by light",
+      {"5-across": ("rev.",), "7-across": ("[R]",), "9-across": ("anag.",), "12-across": ("in 3",)}, notes)
+check("leaving the clues' words as they were without them", ["5. Fish in a pond.", "7. Tree.", "12. Plant."],
+      [l for l in bare.split("\n") if l.split(".")[0] in ("5", "7", "12")])
+_, voted = g.al.vote({k: para_words(noted_list) for k in ("ch", "en5")}, {}, cols=g.page_columns)
+check("and the voted clue opens on them",
+      ["rev. Fish in a pond.", "[R] Tree.", "anag. Stone (cut).", "(in 3) Plant."],
+      [(voted or {}).get(f"{n}-across", ("",))[0] for n in (5, 7, 9, 12)])
+counted = ("ACROSS\n1 Friend of Charlie (5, rev.).\n4 Remote (3).\n6 Help (6 anag.)\n7 See (15 rev.)\n"
+           "DOWN\n1 Last one (15, anag., two words).\n2 Back (4, reversed).\n3 Dean backs (4, abbrev.)")
+bare, notes = g.al.notes_taken(counted)
+check("a count's note is taken from it",
+      {"1-across": ("rev.",), "6-across": ("anag.",), "1-down": ("anag.",), "2-down": ("reversed",)}, notes)
+check("the count left to end the clue, a cited light's note left",
+      ["1 Friend of Charlie (5).", "7 See (15 rev.)", "1 Last one (15, two words)."],
+      [bare.split("\n")[i] for i in (1, 4, 6)])
+check("a note is not repeated, and figures or two notes are bracketed",
+      ["rev. A leopard.", "(rev., in 42) Alleged.", "(41 rev.) Both."],
+      [g.al.noted(("rev.",), "Rev A leopard."), g.al.noted(("rev.", "in 42"), "Alleged."),
+       g.al.noted(("41 rev.",), "Both.")])
+
+row = {"number": 536, "version": g.VERSION}
+check("a page of a number NOTE_FIX changes is read again, once; another number's stands",
+      [False, True, True],
+      [g.current(Path("x.pdf"), r) for r in (row, {**row, "noteFix": g.NOTE_FIX}, {**row, "number": 4})])
 
 # A Through heading alone on the line of ACROSS heads a third list (No 1177's five squares): the page is not read.
 three = [(314, 2435, 407, 2470, "Across"), (744, 2435, 832, 2471, "Down"), (1153, 2432, 1272, 2471, "Through"),
