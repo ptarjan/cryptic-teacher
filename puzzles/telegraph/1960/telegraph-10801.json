@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "TYPE",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "GIRAFFE",
+    "sure": 99,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "STRAIGHTGRAIN",
+    "sure": 94,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "AUCTION",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "FLIGHTOFFANCY",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "PRIDE",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "DOORMAT",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "THISTLE",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "AVERAGE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "STANDINGORDER",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SPAR",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PROJECT",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RAKE",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "CELLS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,31 @@
    "clue": {
     "text": "Kind letters!",
     "enumeration": "4"
+   },
+   "solution": "TYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind",
+      "at": 0,
+      "meaning": "a sort or variety, not a gentle nature"
+     },
+     {
+      "text": "letters",
+      "at": 5,
+      "meaning": "the metal characters a printer sets, taken together"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being thanked for writing warm and friendly correspondence.",
+     "walkthrough": "'Kind' looks like an adjective praising the correspondence; it is a noun, and the letters belong in a printer's tray.",
+     "definitionFit": "A sort of thing is one sense; the characters used in printing are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Kind"
+    }
    }
   },
   {
@@ -42,6 +145,42 @@
    "clue": {
     "text": "Vehicle which, capsized, will break",
     "enumeration": "4"
+   },
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "capsized",
+       "at": 15,
+       "note": "capsized means turned upside down, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "break",
+       "at": 30,
+       "gives": "PART",
+       "note": "to part is to break, as a rope does under strain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car or lorry that overturns is going to be smashed.",
+     "walkthrough": "The reversal could be read either way round; the crossing letters confirm that 'Vehicle' is the definition.",
+     "definitionFit": "It is a light two-wheeled carriage drawn by a horse or pony."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -55,6 +194,48 @@
    "clue": {
     "text": "Harvested about fifty and preserved them in vinegar",
     "enumeration": "7"
+   },
+   "solution": "PICKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "preserved them in vinegar",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Harvested",
+       "at": 0,
+       "gives": "PICKED",
+       "note": "picked means harvested, as with fruit"
+      },
+      {
+       "words": "fifty",
+       "at": 16,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener gathered some fifty vegetables and bottled them for later.",
+     "walkthrough": "'about fifty' reads as 'roughly fifty'; separate the two words, because the number is exact.",
+     "definitionFit": "Onions and gherkins are kept in vinegar in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -68,6 +249,35 @@
    "clue": {
     "text": "Motto for the Christian era",
     "enumeration": "5"
+   },
+   "solution": "ADAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motto",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AD AGE",
+     "parts": [
+      {
+       "words": "the Christian era",
+       "at": 10,
+       "note": "years since the birth of Christ carry a two-letter label, and an era is a long span of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Christians of our times are offered a slogan to live by.",
+     "walkthrough": "The answer splits after its second letter: the label used on dates, then a word for a long period.",
+     "definitionFit": "Both are short traditional sayings that express a general truth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -82,6 +292,39 @@
     "text": "Not indeed marked out",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "DENOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marked out",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 4,
+       "gives": "DEED",
+       "note": "indeed means in a deed: split it into 'in' and the noun, so that noun goes outside"
+      },
+      {
+       "words": "Not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was really not shown by any boundary.",
+     "walkthrough": "'Not indeed' sounds like emphatic denial; 'indeed' has to be broken into two words.",
+     "definitionFit": "To mark something out is to indicate or signify it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
@@ -95,6 +338,35 @@
    "clue": {
     "text": "It looks down on other animals",
     "enumeration": "7"
+   },
+   "solution": "GIRAFFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It looks down on other animals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It looks down on other animals",
+       "at": 0,
+       "note": "'looks down on' is meant literally, as a matter of height and not of scorn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snobbish creature despises the rest of the animal kingdom.",
+     "walkthrough": "'looks down on' suggests contempt, but this creature simply has the longest neck.",
+     "definitionFit": "The tallest living animal sees all the others from above."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
    }
   },
   {
@@ -108,6 +380,42 @@
    "clue": {
     "text": "Back favourites for pace",
     "enumeration": "4"
+   },
+   "solution": "STEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pace",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "back tells you to go the other way, so letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favourites",
+       "at": 5,
+       "gives": "PETS",
+       "note": "pets are favourites, as in a teacher's pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racegoer is advised to bet on the fancied horses because they are fast.",
+     "walkthrough": "'Back' looks like an instruction to place a bet, and 'pace' like speed; here it is a single stride.",
+     "definitionFit": "A pace is one movement of the foot in walking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -127,6 +435,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TRAMCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a ride?",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 26,
+       "note": "taken in by means received within, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sailor",
+       "at": 38,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a sailor"
+      },
+      {
+       "words": "Army doctors collectively",
+       "at": 0,
+       "gives": "RAMC",
+       "note": "RAMC is the Royal Army Medical Corps, the British Army's doctors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman hoodwinks a whole group of military medics.",
+     "walkthrough": "'taken in' and taken 'for a ride' both suggest being swindled; one is an instruction and the other means real transport.",
+     "definitionFit": "This public vehicle on rails is something passengers board for a ride."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ride"
+    }
    }
   },
   {
@@ -140,6 +491,43 @@
    "clue": {
     "text": "Statesman who sounds as though he provided work underground",
     "enumeration": "4"
+   },
+   "solution": "PITT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PITT",
+     "indicators": [
+      {
+       "text": "sounds as though",
+       "at": 14,
+       "note": "sounds as though means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he provided work underground",
+       "at": 31,
+       "gives": "PIT",
+       "note": "a pit is a coal mine, which gives miners their work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician talks as if he once employed miners.",
+     "walkthrough": "Two British prime ministers, father and son, both named William, bore this surname.",
+     "definitionFit": "This was the surname of two eighteenth-century British prime ministers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -159,6 +547,85 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WINGCOMMANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 25,
+       "note": "get means acquire, so what comes next is added on"
+      },
+      {
+       "text": "get his",
+       "at": 39,
+       "pick": 2,
+       "note": "get his means acquire, so what comes next is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "win",
+       "at": 11,
+       "gives": "WIN",
+       "note": "win is used just as it stands"
+      },
+      {
+       "words": "the G.C.",
+       "at": 15,
+       "gives": "GC",
+       "note": "GC is the George Cross, a British medal for bravery"
+      },
+      {
+       "words": "the O.M.",
+       "at": 29,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "man",
+       "at": 47,
+       "gives": "MAN",
+       "note": "man is used just as it stands"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 56,
+         "note": "turn up means go upwards, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coloured",
+         "at": 64,
+         "gives": "RED",
+         "note": "red is an example of a colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A much-decorated serviceman catches his quarry and arrives blushing.",
+     "walkthrough": "The George Cross and the Order of Merit are real British honours, used here only for their initials.",
+     "definitionFit": "This is a rank in the Royal Air Force, above squadron leader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -178,6 +645,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STRAIGHTGRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What farmers like to see in fields",
+      "at": 0,
+      "meaning": "a cereal crop standing upright, not flattened by wind and rain"
+     },
+     {
+      "text": "carpenters in the wood",
+      "at": 40,
+      "meaning": "carpenters like to see fibres that run evenly along a plank"
+     }
+    ],
+    "explanation": {
+     "surface": "Farmers enjoy the view of their land while joiners go walking among trees.",
+     "walkthrough": "'the wood' looks like a group of trees beside the fields; it is the plank on the carpenter's bench.",
+     "definitionFit": "Upright cereal is easy to harvest, and timber with even fibres is easy to work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -191,6 +683,31 @@
    "clue": {
     "text": "The kind of bridge lots are put up for",
     "enumeration": "7"
+   },
+   "solution": "AUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of bridge",
+      "at": 0,
+      "meaning": "a form of the card game, in which players bid for the contract"
+     },
+     {
+      "text": "lots are put up for",
+      "at": 19,
+      "meaning": "items numbered for bidders are offered at this sort of sale"
+     }
+    ],
+    "explanation": {
+     "surface": "Many crossings over a river are being built to one particular design.",
+     "walkthrough": "The bridge is a card game, not a structure, and 'lots' are sale items, not a large number.",
+     "definitionFit": "One variety of the card game bridge has this name, and so does a sale where goods go to the highest bidder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -204,6 +721,40 @@
    "clue": {
     "text": "T. Carter turns to draw back",
     "enumeration": "7"
+   },
+   "solution": "RETRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "draw back",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 10,
+       "note": "turns can mean changes or twists about, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "T. Carter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Carter swings round in order to pull away.",
+     "walkthrough": "'turns' suggests reading the name backwards, but that gives no word; it signals a rearrangement of the initial and surname.",
+     "definitionFit": "To pull something in again, as a cat does its claws, is to draw it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -227,6 +778,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLIGHTOFFANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air journey of one's preference",
+      "at": 0,
+      "meaning": "a trip by plane that a traveller would like to choose, taken word by word"
+     },
+     {
+      "text": "a mere day-dream",
+      "at": 35,
+      "meaning": "an idle product of the imagination"
+     }
+    ],
+    "explanation": {
+     "surface": "A traveller can only imagine the plane trip they would love to take.",
+     "walkthrough": "The first half takes the familiar expression literally, as a plane trip that one fancies.",
+     "definitionFit": "Literally it is a plane trip one would like; idiomatically it is an unrealistic imaginative idea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "journey"
+    }
    }
   },
   {
@@ -240,6 +816,31 @@
    "clue": {
     "text": "Lions before the Fall?",
     "enumeration": "5"
+   },
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lions",
+      "at": 0,
+      "meaning": "the family group in which these big cats live"
+     },
+     {
+      "text": "before the Fall",
+      "at": 6,
+      "meaning": "the proverb names the fault that comes ahead of a tumble"
+     }
+    ],
+    "explanation": {
+     "surface": "Big cats roam the Garden of Eden before Adam and Eve sin.",
+     "walkthrough": "The capital in 'Fall' suggests Eden; the proverb adapted from the Bible is what is wanted.",
+     "definitionFit": "It is the collective noun for lions, and proverbially it goes before a fall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fall"
+    }
    }
   },
   {
@@ -253,6 +854,35 @@
    "clue": {
     "text": "An acacia is everything I have",
     "enumeration": "5"
+   },
+   "solution": "MYALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An acacia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MY ALL",
+     "parts": [
+      {
+       "words": "everything I have",
+       "at": 13,
+       "note": "the speaker's entire possessions, said in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker owns nothing in the world except one tree.",
+     "walkthrough": "The answer splits after its second letter. The tree is Australian, with a name from an Aboriginal language.",
+     "definitionFit": "It is an Australian wattle tree with hard, scented wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "everything"
+    }
    }
   },
   {
@@ -266,6 +896,66 @@
    "clue": {
     "text": "Timber perch in which the editor joins the Warrant Officer",
     "enumeration": "7"
+   },
+   "solution": "REDWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 13,
+       "note": "in which says that other letters are to be placed within this piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perch",
+       "at": 7,
+       "gives": "ROD",
+       "note": "a rod and a perch are names for the same old British measure, five and a half yards"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "joins",
+         "at": 33,
+         "note": "joins means links up with, so one abbreviation is set directly beside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the editor",
+         "at": 22,
+         "gives": "ED",
+         "note": "ED is the abbreviation for editor"
+        },
+        {
+         "words": "the Warrant Officer",
+         "at": 39,
+         "gives": "WO",
+         "note": "WO is the abbreviation for Warrant Officer, a senior military rank"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaperman climbs up to sit beside a soldier on a wooden roost.",
+     "walkthrough": "'Timber perch' reads as one wooden roost; split it, and the perch is an old unit of length.",
+     "definitionFit": "This giant Californian conifer yields a reddish building wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perch"
+    }
    }
   },
   {
@@ -279,6 +969,59 @@
    "clue": {
     "text": "For example turning in early, and not tardily either",
     "enumeration": "7"
+   },
+   "solution": "EAGERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not tardily either",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "early",
+       "at": 23,
+       "gives": "EARLY"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 12,
+         "note": "turning means going round to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "For example",
+         "at": 0,
+         "gives": "EG",
+         "note": "e.g. is the abbreviation for the Latin exempli gratia, used to mean for example"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody goes to bed in good time and does not get up late.",
+     "walkthrough": "'turning in' reads as going to bed; split it, and each word gives its own instruction.",
+     "definitionFit": "Someone keen to act does so promptly and without delay, the opposite of tardily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -298,6 +1041,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOORMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should step on it before making an entrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One should step on it before making an entrance",
+       "at": 0,
+       "note": "'step on it' is meant literally: feet are wiped here before going into a house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is told to hurry up before walking on stage.",
+     "walkthrough": "'step on it' usually means hurry, and 'making an entrance' suggests the theatre; take both plainly, with dirty shoes.",
+     "definitionFit": "Visitors wipe their shoes on this before they come into a house."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "step"
+    }
    }
   },
   {
@@ -311,6 +1083,36 @@
    "clue": {
     "text": "The prospect apparently requires no insight",
     "enumeration": "7"
+   },
+   "solution": "OUTLOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The prospect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT LOOK",
+     "parts": [
+      {
+       "words": "apparently requires no insight",
+       "at": 13,
+       "note": "'insight' is taken as 'in' plus 'sight'; without the 'in', the sight has to be the opposite kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What lies ahead can seemingly be understood by anybody.",
+     "walkthrough": "'insight' has to be broken in two: the first part is contradicted, and 'sight' is swapped for a word meaning a glance.",
+     "definitionFit": "Both can mean a view from a place, or what is expected in the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "insight"
+    }
    }
   },
   {
@@ -324,6 +1126,35 @@
    "clue": {
     "text": "This is most of the plant",
     "enumeration": "7"
+   },
+   "solution": "THISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is most of the plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is most of the plant",
+       "at": 0,
+       "note": "'This' is to be taken as a written word, whose letters make up the greater part of the plant's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener points to the largest part of something growing.",
+     "walkthrough": "'This' points at itself: its four letters begin the seven-letter name of a prickly plant, Scotland's emblem.",
+     "definitionFit": "It is a prickly wild plant, and the clue's first word supplies four of its seven letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "This"
+    }
    }
   },
   {
@@ -337,6 +1168,36 @@
    "clue": {
     "text": "Maybe a moral danger in anyone's life; a disaster in mine!",
     "enumeration": "7"
+   },
+   "solution": "PITFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe a moral danger in anyone's life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PIT FALL",
+     "parts": [
+      {
+       "words": "a disaster in mine",
+       "at": 39,
+       "note": "a mine is a colliery, and the disaster is a collapse of its roof or sides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Temptation threatens everybody, and it has already ruined the speaker's life.",
+     "walkthrough": "After 'anyone's life', 'mine' reads as 'my life'; it is a coal mine. The answer splits after its third letter.",
+     "definitionFit": "It is a hidden trap or unsuspected hazard, and a moral one may catch anybody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -350,6 +1211,36 @@
    "clue": {
     "text": "The end of the hog is usually smoked",
     "enumeration": "7"
+   },
+   "solution": "PIGTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "usually smoked",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PIG TAIL",
+     "parts": [
+      {
+       "words": "The end of the hog",
+       "at": 0,
+       "note": "a hog is a farm animal, and its end is the curly part at the back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rear part of a pig is generally cured like bacon.",
+     "walkthrough": "Smoking suggests bacon, but what is smoked here is tobacco. The answer splits after its third letter.",
+     "definitionFit": "It is tobacco twisted into a thin rope, sold for the pipe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoked"
+    }
    }
   },
   {
@@ -363,6 +1254,35 @@
    "clue": {
     "text": "It's really mean!",
     "enumeration": "7"
+   },
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's really mean!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's really mean",
+       "at": 0,
+       "note": "'mean' is the mathematical term, not a word for stingy or unkind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains about a very unkind or stingy act.",
+     "walkthrough": "The exclamation mark pushes 'mean' towards nastiness; it belongs in arithmetic.",
+     "definitionFit": "The mean of a set of numbers is their total divided by how many there are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
@@ -382,6 +1302,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDINGORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given by a regular customer it should help a tradesman to get on his feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given by a regular customer it should help a tradesman to get on his feet",
+       "at": 0,
+       "note": "a repeated request for goods brings steady business; 'on his feet' also plays on being upright"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal shopper's kindness helps a struggling shopkeeper to recover.",
+     "walkthrough": "'get on his feet' means become prosperous, but it also sounds like a command to rise, which the answer could be too.",
+     "definitionFit": "A regular customer's instruction to supply goods repeatedly gives a trader dependable income."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -395,6 +1344,31 @@
    "clue": {
     "text": "Fight that is rigged?",
     "enumeration": "4"
+   },
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0,
+      "meaning": "to box, or to practise boxing"
+     },
+     {
+      "text": "that is rigged",
+      "at": 6,
+      "meaning": "a ship's pole, such as a mast or boom, that is fitted with ropes and sails"
+     }
+    ],
+    "explanation": {
+     "surface": "A boxing match has been dishonestly fixed in advance.",
+     "walkthrough": "'rigged' suggests a fixed match; it refers to the rigging of a sailing ship.",
+     "definitionFit": "It means to box, and it is also a pole that carries a ship's sails and rigging."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rigged"
+    }
    }
   },
   {
@@ -408,6 +1382,40 @@
    "clue": {
     "text": "It probably enjoys shade from the inferno",
     "enumeration": "4"
+   },
+   "solution": "FERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It probably enjoys shade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 25,
+       "note": "from says the letters are to be taken out of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the inferno",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is glad to find shelter from terrible heat.",
+     "walkthrough": "'shade from the inferno' reads as one phrase; stop after 'shade', where the definition ends.",
+     "definitionFit": "This leafy, flowerless plant grows well in damp woodland out of the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inferno"
+    }
    }
   },
   {
@@ -421,6 +1429,30 @@
    "clue": {
     "text": "Stick out the plan",
     "enumeration": "7"
+   },
+   "solution": "PROJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick out",
+      "at": 0,
+      "meaning": "to jut or protrude, a verb stressed on its second syllable"
+     },
+     {
+      "text": "the plan",
+      "at": 10,
+      "meaning": "a scheme or undertaking, a noun stressed on its first syllable"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is urged to endure a scheme to its end.",
+     "walkthrough": "'Stick out the plan' reads as an order to persevere; cut it after 'out' and each part stands alone.",
+     "definitionFit": "As a verb it means to jut; as a noun it is a scheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
    }
   },
   {
@@ -434,6 +1466,40 @@
    "clue": {
     "text": "Lively amentia disorder",
     "enumeration": "7"
+   },
+   "solution": "ANIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorder",
+       "at": 15,
+       "note": "disorder means lack of arrangement, so the letters are put into a different sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amentia",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical condition of the mind takes an energetic form.",
+     "walkthrough": "'Amentia' is an old medical term for severe mental deficiency; only its letters matter here.",
+     "definitionFit": "As an adjective it means living or full of life, an older sense of lively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {
@@ -447,6 +1513,31 @@
    "clue": {
     "text": "The scoundrel who can turn over many old leaves?",
     "enumeration": "4"
+   },
+   "solution": "RAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scoundrel",
+      "at": 0,
+      "meaning": "a dissolute, immoral man of fashion"
+     },
+     {
+      "text": "who can turn over many old leaves",
+      "at": 14,
+      "meaning": "a garden tool that gathers up what trees drop in autumn"
+     }
+    ],
+    "explanation": {
+     "surface": "A villain keeps promising to reform, over and over again.",
+     "walkthrough": "To 'turn over a new leaf' is to reform; here the leaves are old ones lying on a lawn.",
+     "definitionFit": "It is an old word for a dissolute man, and also the toothed tool for clearing fallen leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -460,6 +1551,35 @@
    "clue": {
     "text": "Current sources of Communist activity?",
     "enumeration": "5"
+   },
+   "solution": "CELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current sources of Communist activity?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Current sources of Communist activity",
+       "at": 0,
+       "note": "'current' can be electric as well as present-day, and party members were organised in small local groups"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks where Communists are at work at the present time.",
+     "walkthrough": "'Current' looks like 'present-day', but batteries supply current too. The Communist party's basic local units share the name.",
+     "definitionFit": "Batteries supply electric current, and small groups of party members carry on Communist work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Current"
+    }
    }
   },
   {
@@ -473,6 +1593,42 @@
    "clue": {
     "text": "Churchman who could be originally a native of Denmark",
     "enumeration": "4"
+   },
+   "solution": "DEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be originally",
+       "at": 14,
+       "note": "could be originally says the letters may once have stood in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a native of Denmark",
+       "at": 34,
+       "gives": "DANE",
+       "note": "a Dane is a person from Denmark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman may have been born in Scandinavia.",
+     "walkthrough": "The anagram works on a word for the native, not on letters printed in the clue.",
+     "definitionFit": "This senior clergyman is head of a cathedral's chapter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
    }
   }
  ]
