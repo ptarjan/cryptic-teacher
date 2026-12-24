@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -154,11 +155,39 @@
     "enumeration": "6"
    },
    "solution": "DESPOT",
-   "annotationWithheld": {
-    "why": "Bob stored for a tyrant (6): the scan confirms the wording. The parse is S (bob, a shilling) inside DEPOT, but 'stored' is the only word for both the container DEPOT and the insertion, so it does two jobs.",
-    "clue": "Bob stored for a tyrant",
-    "answer": "DESPOT",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tyrant",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "stored",
+       "at": 4,
+       "gives": "DEPOT",
+       "note": "stored means in a depot, a place where goods are kept"
+      },
+      {
+       "words": "Bob",
+       "at": 0,
+       "gives": "S",
+       "note": "a bob was a British shilling, abbreviated to S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bob has been put away until a dictator wants him.",
+     "walkthrough": "Bob is not a man but old British money: slang for a shilling.",
+     "definitionFit": "Each is a ruler who wields absolute power cruelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {

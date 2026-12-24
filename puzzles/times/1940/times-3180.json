@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -165,10 +166,34 @@
     "enumeration": "5"
    },
    "solution": "BOSUN",
-   "annotationWithheld": {
-    "why": "'No bus for him — of course not': NO BUS is an anagram of BOSUN and 'him' is the sailor, but no word in the clue signals the anagram",
-    "clue": "No bus for him — of course not",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him — of course not",
+      "at": 11,
+      "note": "the pronoun stands for a man, and the aside remarks that road transport is not his kind"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No bus",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man would naturally never travel by public transport.",
+     "walkthrough": "'Of course not' hints at his calling: he travels by ship, so road transport is no use to him.",
+     "definitionFit": "He is a ship's petty officer, so naturally he goes by sea and not by road."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "him"
+    }
    }
   },
   {
