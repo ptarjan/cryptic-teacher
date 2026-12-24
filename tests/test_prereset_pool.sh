@@ -566,7 +566,8 @@ check "the cloud's results are seen to while a re-plan runs" 1 "$(( $(printf '%s
 # and worked out again, and the reload comes due once the busy mark is cleared.
 reload_replan() {
   queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""
-  RELOAD_ASKED=1 POOL_HOLD=0 POOL_PLANNED=0 PLAN_REVERSE=1 POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
+  RELOAD_ASKED=1 POOL_HOLD=0   # asked and still standing after the plan: not on the call, where it would end with it
+  POOL_PLANNED=0 PLAN_REVERSE=1 POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
   local due=no; reload_due && due=yes
   echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} due=$due kept=$([ "$POOL_PLAN_KEY" = "$(pool_plan_key)" ] && echo yes)"
 }
@@ -575,6 +576,7 @@ check "a reload asked mid re-plan waits for it: the order is taken, then the rel
   "queue=a3 a2 a1 busy= due=yes kept=yes" "$(printf '%s\n' "$resumed_plan" | grep '^queue=')"
 # After the reload the re-plan is due only when what decides the order moved.
 plan_keys() (
+  unset -f git   # the key is git's blob ids: the pool's stub lists none
   repo="$tree/keyrepo"; mkdir -p "$repo/tools/data"; cd "$repo" || exit
   git init -q .
   save() { git add -A && git -c user.email=t@t -c user.name=t commit -qm x; }
