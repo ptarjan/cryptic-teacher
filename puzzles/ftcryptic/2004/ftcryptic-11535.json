@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "MEASURE",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EQUUS",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ALTOGETHER",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "DRYLAND",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,12 @@
    "clue": {
     "text": "Eponymous?",
     "enumeration": "6"
+   },
+   "solution": "MICKEY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Eponymous?'. MICKEY is only a guess from the crossings M_C_E_; no wordplay or definition in the single word 'Eponymous' accounts for it, and words may be missing from the feed.",
+    "clue": "Eponymous?",
+    "answer": "MICKEY"
    }
   },
   {
@@ -43,6 +77,31 @@
    "clue": {
     "text": "Bar worth its weight in Shakespeare?",
     "enumeration": "7"
+   },
+   "solution": "MEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar",
+      "at": 0,
+      "meaning": "a unit of written music, marked off by vertical lines"
+     },
+     {
+      "text": "worth its weight in Shakespeare?",
+      "at": 4,
+      "meaning": "one of Shakespeare's plays has a title that sets this word equal to itself, with 'for' between"
+     }
+    ],
+    "explanation": {
+     "surface": "An ingot is valued by the playwright's standards.",
+     "walkthrough": "'Bar' looks like gold bullion. The play is Measure for Measure, whose title gives the word in exchange for an equal amount of itself.",
+     "definitionFit": "In music it is a bar, and the title 'Measure for Measure' trades one for its equal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bar"
+    }
    }
   },
   {
@@ -62,6 +121,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COLDSWEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sign of anxiety",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 11,
+       "note": "confused means muddled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Waldo sect",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Followers of Waldo have misread a symptom of nerves.",
+     "walkthrough": "'confused' looks like a verb for what the sect did to the sign, but it acts on the letters before it.",
+     "definitionFit": "Clammy skin brought on by fear or nerves shows that someone is anxious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -75,6 +168,57 @@
    "clue": {
     "text": "Mate detailed to lift frame",
     "enumeration": "6"
+   },
+   "solution": "ENTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frame",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to lift",
+       "at": 14,
+       "note": "to lift is to raise, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 5,
+         "note": "read as 'de-tailed', it means the tail, or last letter, has been cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mate",
+         "at": 0,
+         "gives": "PARTNER",
+         "note": "a mate is a companion or spouse, a partner"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is ordered to hoist a structure.",
+     "walkthrough": "'detailed' looks like 'assigned to a task', and 'frame' like something made of wood; here to frame is to set someone up.",
+     "definitionFit": "To frame an innocent person is to set them up, luring them into apparent guilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "detailed"
+    }
    }
   },
   {
@@ -88,6 +232,41 @@
    "clue": {
     "text": "Someone pale, seen as Gurkha",
     "enumeration": "8"
+   },
+   "solution": "NEPALESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gurkha",
+      "at": 22,
+      "note": "the Gurkhas are soldiers recruited from Nepal"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "as",
+       "at": 19,
+       "note": "as presents the phrase in another guise, telling you to look within its own letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Someone pale, seen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pallid person is mistaken for a soldier from the Himalayas.",
+     "walkthrough": "'seen as' looks like the instruction, but 'seen' lends its first letters to the run, so only the small word 'as' points to it, which is a loose signal.",
+     "definitionFit": "Gurkhas come from Nepal, so a Gurkha is a citizen of that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pale"
+    }
    }
   },
   {
@@ -101,6 +280,49 @@
    "clue": {
     "text": "Singer writing euro-articles?",
     "enumeration": "4"
+   },
+   "solution": "ELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "writing",
+       "at": 7,
+       "note": "writing means setting words down, one straight after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "euro-articles",
+       "at": 15,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "words": "euro-articles",
+       "at": 15,
+       "gives": "LA",
+       "note": "la is a word for 'the' in Spanish, French and Italian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist contributes newspaper pieces about the currency.",
+     "walkthrough": "'articles' are not journalism but grammar: two European words for 'the'.",
+     "definitionFit": "Ella Fitzgerald was a celebrated American jazz vocalist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "euro-articles"
+    }
    }
   },
   {
@@ -114,6 +336,48 @@
    "clue": {
     "text": "Hero who fell sick, pains all around",
     "enumeration": "8"
+   },
+   "solution": "ACHILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero who fell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "all around",
+       "at": 26,
+       "note": "all around means on every side, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pains",
+       "at": 20,
+       "gives": "ACHES",
+       "note": "aches are dull, lasting pains"
+      },
+      {
+       "words": "sick",
+       "at": 14,
+       "gives": "ILL",
+       "note": "ill means unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion became unwell and hurt all over.",
+     "walkthrough": "'fell sick' reads as one phrase; split it, and the hero fell in battle.",
+     "definitionFit": "The Greek warrior of the Iliad was killed at Troy, by an arrow in the heel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fell"
+    }
    }
   },
   {
@@ -127,6 +391,35 @@
    "clue": {
     "text": "Horseplay?",
     "enumeration": "5"
+   },
+   "solution": "EQUUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horseplay?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horseplay",
+       "at": 0,
+       "note": "split the word in two: a drama for the theatre that concerns horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boisterous fooling about.",
+     "walkthrough": "Peter Shaffer's 1973 stage drama is about a boy with an obsession with horses, and its title is the Latin word for the animal.",
+     "definitionFit": "Peter Shaffer's drama about a stable boy is literally a play about horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Horseplay"
+    }
    }
   },
   {
@@ -140,6 +433,60 @@
    "clue": {
     "text": "Queen having fat-free eggs turned around",
     "enumeration": "7"
+   },
+   "solution": "ELEANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 6,
+       "note": "having means possessing, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned around",
+         "at": 27,
+         "note": "turned around means facing the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eggs",
+         "at": 22,
+         "gives": "ROE",
+         "note": "roe is a mass of fish eggs"
+        }
+       ]
+      },
+      {
+       "words": "fat-free",
+       "at": 13,
+       "gives": "LEAN",
+       "note": "lean meat has little or no fat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The monarch's healthy breakfast is flipped in the pan.",
+     "walkthrough": "The eggs come from a fish, not a hen.",
+     "definitionFit": "Eleanor of Aquitaine, wife of Henry II of England, is one of several queens so named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eggs"
+    }
    }
   },
   {
@@ -153,6 +500,41 @@
    "clue": {
     "text": "Salt slow to wear away",
     "enumeration": "6"
+   },
+   "solution": "ABLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wear away",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salt",
+       "at": 0,
+       "gives": "AB",
+       "note": "a salt is a sailor, and AB stands for able-bodied seaman"
+      },
+      {
+       "words": "slow",
+       "at": 5,
+       "gives": "LATE",
+       "note": "late can describe someone slow to arrive or behind time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mineral takes ages to erode.",
+     "walkthrough": "'Salt' suggests something chemical that erodes slowly; it is a sailor.",
+     "definitionFit": "Both verbs mean to erode or remove a surface gradually, as heat does to a spacecraft's shield."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Salt"
+    }
    }
   },
   {
@@ -166,6 +548,52 @@
    "clue": {
     "text": "Boozer in a hole that's terrible end",
     "enumeration": "8"
+   },
+   "solution": "ALEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boozer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that's terrible",
+         "at": 17,
+         "note": "something terrible is in a dreadful state, so the letters it describes are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a hole",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "end",
+       "at": 33,
+       "gives": "USE",
+       "note": "an end is a purpose, as in 'to what end?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy drinker meets a grim finish down a pit.",
+     "walkthrough": "'Boozer' looks like a drunk, but it is also British slang for a pub.",
+     "definitionFit": "Boozer is British slang for a pub, a place that serves beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Boozer"
+    }
    }
   },
   {
@@ -179,6 +607,48 @@
    "clue": {
     "text": "Man of cloth about to don silver",
     "enumeration": "7"
+   },
+   "solution": "PRELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to don",
+       "at": 19,
+       "note": "to don is to put on as clothing, so one piece wears another round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "silver",
+       "at": 26,
+       "gives": "PLATE",
+       "note": "plate is tableware made of or coated with silver"
+      },
+      {
+       "words": "about",
+       "at": 13,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor is getting ready to put on something shiny.",
+     "walkthrough": "'about to' looks like 'on the point of', but 'about' stands alone. 'Man of cloth' suggests a tailor; it is a churchman.",
+     "definitionFit": "The cloth is the clergy, and this is one of its senior members, such as a bishop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -192,6 +662,51 @@
    "clue": {
     "text": "Puts rocky songs on first floor",
     "enumeration": "8"
+   },
+   "solution": "UPSTAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on first floor",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rocky",
+         "at": 5,
+         "note": "rocky means unsteady or shaky, so the letters it describes are jolted about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Puts",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "songs",
+       "at": 11,
+       "gives": "AIRS",
+       "note": "airs are tunes or melodies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plays loud guitar music one storey up.",
+     "walkthrough": "'rocky songs' sounds like one kind of music, but 'rocky' belongs with the word before it. In Britain the first floor is the one above the ground floor.",
+     "definitionFit": "In a British house the first floor is one flight above the ground, reached by climbing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocky"
+    }
    }
   },
   {
@@ -205,6 +720,41 @@
    "clue": {
     "text": "Boxer boy and girl",
     "enumeration": "6"
+   },
+   "solution": "ALISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boxer",
+       "at": 0,
+       "gives": "ALI",
+       "note": "Muhammad Ali was the heavyweight champion"
+      },
+      {
+       "words": "boy",
+       "at": 6,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young fighter is out with a girlfriend.",
+     "walkthrough": "'Boxer boy' reads as one young fighter; split it into a famous champion and a male child.",
+     "definitionFit": "It is a female first name, so the girl is an example of someone who bears it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    }
    }
   },
   {
@@ -218,6 +768,56 @@
    "clue": {
     "text": "Fellow providing encryption for Mister A?",
     "enumeration": "7"
+   },
+   "solution": "COMRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "providing",
+       "at": 7,
+       "note": "providing means supplying cover here, so one piece is wrapped round others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "encryption",
+       "at": 17,
+       "gives": "CODE",
+       "note": "a code is a system of secret writing"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Mister",
+         "at": 32,
+         "gives": "MR"
+        },
+        {
+         "words": "A",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap supplies secret ciphers to a mysterious agent.",
+     "walkthrough": "'Fellow' looks like just any man; it is a companion or associate.",
+     "definitionFit": "A fellow can be an associate or companion, as in fellow soldiers or party members."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fellow"
+    }
    }
   },
   {
@@ -231,6 +831,51 @@
    "clue": {
     "text": "Still night's onset, night's onset",
     "enumeration": "4"
+   },
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "night's onset",
+       "at": 6,
+       "gives": "EVE",
+       "note": "the eve, or ..., is when night begins"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "onset",
+         "at": 29,
+         "note": "an onset is a beginning, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night's",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Darkness begins to fall on a quiet evening, and falls again.",
+     "walkthrough": "The repeated phrase does two different jobs: once for its meaning, and once as an instruction about the word itself.",
+     "definitionFit": "Both can stress a comparison: 'still better' says the same as the answer followed by 'better'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -244,6 +889,30 @@
    "clue": {
     "text": "Completely nude",
     "enumeration": "10"
+   },
+   "solution": "ALTOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Completely",
+      "at": 0,
+      "meaning": "in every respect, or wholly"
+     },
+     {
+      "text": "nude",
+      "at": 11,
+      "meaning": "to be 'in the' this is an old informal way of saying stark naked"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has not a stitch on.",
+     "walkthrough": "It reads as one phrase, stark naked; cut it in two and each word leads to the same answer.",
+     "definitionFit": "As an adverb it means wholly, and the phrase 'in the altogether' means naked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Completely"
+    }
    }
   },
   {
@@ -257,6 +926,12 @@
    "clue": {
     "text": "A broomstick is misused by CONTUSE women",
     "enumeration": "9"
+   },
+   "solution": "HAGRIDDEN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A broomstick is misused by CONTUSE women'. The capitalised verb CONTUSE makes no sense before 'women', so the feed has garbled the word that should describe the hags; no page image exists to read it from.",
+    "clue": "A broomstick is misused by CONTUSE women",
+    "answer": "HAGRIDDEN"
    }
   },
   {
@@ -270,6 +945,40 @@
    "clue": {
     "text": "Best get rates revised",
     "enumeration": "8"
+   },
+   "solution": "GREATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 15,
+       "note": "revised means altered, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "get rates",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer hopes for a better deal after the prices are changed.",
+     "walkthrough": "'Best get' reads like advice, with 'get' as the verb; 'Best' stands alone.",
+     "definitionFit": "Both are superlatives for something that surpasses all others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Best"
+    }
    }
   },
   {
@@ -283,6 +992,72 @@
    "clue": {
     "text": "Bait to trap it with muse almost works",
     "enumeration": "10"
+   },
+   "solution": "LITERATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "works",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to trap",
+       "at": 5,
+       "note": "to trap something is to hold it inside, so one piece closes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bait",
+       "at": 0,
+       "gives": "LURE",
+       "note": "a lure is something used to tempt prey"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "it",
+         "at": 13
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "almost",
+           "at": 26,
+           "note": "almost means not quite all, so the last letter is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "muse",
+           "at": 21,
+           "gives": "ERATO",
+           "note": "Erato was the Greek muse of lyric poetry"
+          },
+          {
+           "gives": "O"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter uses a goddess to tempt a beast, and very nearly succeeds.",
+     "walkthrough": "'almost works' looks like a plan that just fails, but 'almost' belongs to the muse and 'works' stands alone as a noun.",
+     "definitionFit": "Works here are writings, such as novels, plays and poems, taken together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
    }
   },
   {
@@ -302,6 +1077,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIFTOFF",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Aim for the stars when ti S oo driver won't take you?'. The words 'ti S oo' are garbled by the feed, and no page image exists to show what kind of driver was printed.",
+    "clue": "Aim for the stars when ti S oo driver won't take you?",
+    "answer": "LIFTOFF"
    }
   },
   {
@@ -315,6 +1096,40 @@
    "clue": {
     "text": "Very old field of Armageddon",
     "enumeration": "4"
+   },
+   "solution": "AGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "field of",
+       "at": 9,
+       "note": "the field of a word is the ground it covers, so look within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Armageddon",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ancient site of the last great battle is described.",
+     "walkthrough": "'Very old' seems to describe the battlefield, but it is the definition on its own.",
+     "definitionFit": "Someone described this way is elderly, or advanced in years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
    }
   },
   {
@@ -326,7 +1141,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Country cubless?",
+    "text": "Country publess?",
     "enumeration": "3,4",
     "separators": [
      {
@@ -334,6 +1149,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRYLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country publess?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Country publess",
+       "at": 0,
+       "note": "a nation where no alcohol is sold could be described with a word for alcohol-free and a word for a nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation has nowhere to go for a pint.",
+     "walkthrough": "A place where alcohol is banned is 'dry'. The usual meaning of the answer, solid ground as opposed to sea, is ignored for the pun.",
+     "definitionFit": "With no pubs a country is alcohol-free, and so literally a dry nation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "publess"
+    }
    }
   },
   {
@@ -353,6 +1197,64 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONETWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at both ends",
+       "at": 23,
+       "note": "at both ends means the same piece stands at the start and at the finish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ball",
+       "at": 18,
+       "gives": "O",
+       "note": "O is round like a ball"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 10,
+         "note": "astray means off course, so the letters wander from their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "went",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "ball",
+       "at": 18,
+       "gives": "O",
+       "note": "the same round letter is used a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer's delivery goes wide, on a pitch with too many balls.",
+     "walkthrough": "In football, this is a quick exchange in which a player passes and at once gets the ball back.",
+     "definitionFit": "In football it is a quick exchange of the ball between two players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -366,6 +1268,48 @@
    "clue": {
     "text": "Enemy chief losing a hand",
     "enumeration": "6"
+   },
+   "solution": "FOEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enemy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 12,
+       "note": "losing something means it goes missing, so a letter drops out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chief",
+       "at": 6,
+       "gives": "FOREMAN",
+       "note": "a foreman is the boss of a gang of workers"
+      },
+      {
+       "words": "a hand",
+       "at": 19,
+       "gives": "R",
+       "note": "R stands for right, one of the two hands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opposing commander is maimed in battle.",
+     "walkthrough": "'Enemy chief' reads as one person, the opposing general; the chief is really a boss at work.",
+     "definitionFit": "It is an old or literary word for an adversary in war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -379,6 +1323,62 @@
    "clue": {
     "text": "Short extension starts in office and lobby, winning praise",
     "enumeration": "5"
+   },
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "praise",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "winning",
+       "at": 44,
+       "note": "winning means gaining, so one piece acquires more letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short extension",
+       "at": 0,
+       "gives": "EXT",
+       "note": "ext. is the shortened form of extension, as with a telephone number"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts in",
+         "at": 16,
+         "note": "the starts are the beginnings, so take each opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "office",
+         "at": 26
+        },
+        {
+         "words": "lobby",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work begins on a small addition to a company building, and everyone approves.",
+     "walkthrough": "'extension' looks like building work, but this one is on a telephone list. 'praise' is a verb.",
+     "definitionFit": "Both verbs mean to speak of something with high approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -392,6 +1392,59 @@
    "clue": {
     "text": "One god to bind holy books in likeness",
     "enumeration": "8"
+   },
+   "solution": "IDENTITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "likeness",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to bind",
+         "at": 8,
+         "note": "to bind is to tie round, so one piece wraps another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "god",
+         "at": 4,
+         "gives": "DEITY",
+         "note": "a deity is a divine being"
+        },
+        {
+         "words": "holy books",
+         "at": 16,
+         "gives": "NT",
+         "note": "NT is the New Testament, a collection of books in the Bible"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single divinity gathers the scriptures together in its own image.",
+     "walkthrough": "'bind' suggests a bookbinder at work on the scriptures.",
+     "definitionFit": "In the sense of complete sameness: two things that are exactly alike share it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bind"
+    }
    }
   },
   {
@@ -405,6 +1458,42 @@
    "clue": {
     "text": "One chases women upstream",
     "enumeration": "4"
+   },
+   "solution": "WOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One chases women",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 17,
+       "note": "up means climbing, so in a down entry the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stream",
+       "at": 19,
+       "gives": "FLOW",
+       "note": "a stream is a current, a flow of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man pursues female swimmers against the current.",
+     "walkthrough": "'upstream' has to be cut into two words, the first of them an instruction.",
+     "definitionFit": "It is a slang name for a predatory seducer, the kind who whistles at women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upstream"
+    }
    }
   },
   {
@@ -428,6 +1517,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEJOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at work",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Working",
+       "at": 0,
+       "note": "a thing that is working is in motion, so the letters it governs move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be John",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's employment consists of impersonating John at the office.",
+     "walkthrough": "'Working' could itself define the answer, which hides its real role as an instruction.",
+     "definitionFit": "Someone busy at their place of employment is said to be this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Working"
+    }
    }
   },
   {
@@ -441,6 +1564,40 @@
    "clue": {
     "text": "Games here, but data is lost",
     "enumeration": "6"
+   },
+   "solution": "STADIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Games here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "lost",
+       "at": 24,
+       "note": "something lost has strayed from its proper place, so the letters go astray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "data is",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The match is on at this venue, but its statistics have vanished.",
+     "walkthrough": "'but' only joins the two halves of the clue.",
+     "definitionFit": "Sports grounds are where games are held."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {
@@ -454,6 +1611,41 @@
    "clue": {
     "text": "River man he's often played",
     "enumeration": "8"
+   },
+   "solution": "FALSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's often played",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "FAL",
+       "note": "the Fal is a river in Cornwall, in south-west England"
+      },
+      {
+       "words": "man",
+       "at": 6,
+       "gives": "STAFF",
+       "note": "to man a post is to staff it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap who lives by the water is a regular in the team.",
+     "walkthrough": "'man' is a verb here, and 'played' belongs to the stage: this is the fat knight in Shakespeare's Henry IV plays.",
+     "definitionFit": "Shakespeare's fat knight is a favourite stage role, and the title part in a Verdi opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -467,6 +1659,56 @@
    "clue": {
     "text": "Judge in to enter work of reference with link",
     "enumeration": "6"
+   },
+   "solution": "JOINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with link",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Judge",
+       "at": 0,
+       "gives": "J"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to enter",
+         "at": 9,
+         "note": "to enter is to go inside, so one piece goes into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work of reference",
+         "at": 18,
+         "gives": "OED",
+         "note": "OED is the Oxford English Dictionary"
+        },
+        {
+         "words": "in",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate is about to be listed in an encyclopedia that has a web connection.",
+     "walkthrough": "'in' looks like a small instruction, but it supplies its own letters.",
+     "definitionFit": "Things with a link between them are connected or coupled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   }
  ]
