@@ -64,7 +64,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -468,10 +469,33 @@
     "enumeration": "5"
    },
    "solution": "LOADS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Sold a great quantity of stuff'. 'Sold a' has exactly the letters of LOADS and 'great quantity of stuff' defines it, but no word of the clue signals an anagram, so the wordplay has no indicator.",
-    "clue": "Sold a great quantity of stuff",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great quantity of stuff",
+      "at": 7,
+      "note": "a singular phrase for an informal plural that means a large amount"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sold a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader has done very good business.",
+     "walkthrough": "'Sold a great quantity' reads as one phrase, but the definition starts only at 'great'.",
+     "definitionFit": "Informally, both mean a large amount, as in having heaps of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sold"
+    }
    }
   },
   {
