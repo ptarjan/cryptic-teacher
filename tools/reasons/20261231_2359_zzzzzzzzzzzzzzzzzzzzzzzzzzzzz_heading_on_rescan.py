@@ -1,6 +1,8 @@
 """Gale Telegraph pages whose "SOLUTION No. N" heading the scan code of today links and their ledger rows lack: read before
 the passes that link it (tele_sol_run_on, sol_after_title) or titled by a later one. Each was scanned again by hand on
 12-24 (fa.scan_anywhere) and linked the puzzle's solution grid.
+Only the editions the queue would not come to by itself are named (the live plan of 12-24 held the others that
+link; it did not hold 1959-11-06's).
 Due: one of those editions, read before the stamp, its scan still without that number."""
 from fix_reasons import Reason
 
@@ -9,16 +11,10 @@ REREAD = "2026-12-24T18:00:00+00:00"  # the lander stamps the push minute (UTC)
 
 #: {edition: the number whose solution heading a rescan of it linked (12-24)}.
 LINKS = {
-    "GaleTelegraph1934UKEnglish/1934-10-20": 2819,
     "GaleTelegraph1936UKEnglish/1936-11-18": 3464,
     "GaleTelegraph1936UKEnglish/1936-11-27": 3472,
-    "GaleTelegraph1950UKEnglish/1950-08-15": 7722,
-    "GaleTelegraph1953UKEnglish/1953-04-24": 8556,
-    "GaleTelegraph1953UKEnglish/1953-05-14": 8573,
     "GaleTelegraph1959UKEnglish/1959-11-06": 10563,
     "GaleTelegraph1962UKEnglish/1962-09-07": 11442,
-    "GaleTelegraph1963UKEnglish/1963-10-25": 11793,
-    "GaleTelegraph1973UKEnglish/1973-12-28": 14936,
 }
 
 
