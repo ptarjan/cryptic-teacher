@@ -15,8 +15,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "MEDICATE",
+   "2-down": "DIXIELAND",
+   "4-down": "TRODDEN",
+   "5-across": "KOPECK",
+   "8-down": "KITEMARK",
+   "10-across": "MAXIM",
+   "12-across": "ADENOIDAL",
+   "13-across": "RHEUM",
+   "15-across": "WHATFOR",
+   "16-down": "FIGHTBACK",
+   "17-down": "CHITCHAT",
+   "19-down": "STANZA",
+   "20-across": "DOINGS",
+   "20-down": "DOMINGO",
+   "21-down": "DRAGON",
+   "22-across": "TAMIL",
+   "23-down": "MOLAR",
+   "26-across": "ORANG",
+   "27-across": "TURKEY",
+   "28-across": "GOATSKIN"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "EAGLE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "OVERSIGHT",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +70,66 @@
     "text": "Treat associate of Persian cat following one inside",
     "enumeration": "8"
    },
-   "solution": "MEDICATE"
+   "solution": "MEDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 45,
+       "note": "inside says that one part of the wordplay is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "associate of Persian",
+       "at": 6,
+       "gives": "MEDE",
+       "note": "the Medes were an ancient people always paired with the Persians, as in 'the laws of the Medes and Persians'"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "following",
+         "at": 31,
+         "note": "following tells us that one piece comes directly behind another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 41,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "cat",
+         "at": 27,
+         "gives": "CAT",
+         "note": "cat is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pampered long-haired pet comes indoors behind its companion and deserves a treat.",
+     "walkthrough": "'Persian cat' looks like a breed, but the words belong to different pieces: this Persian is a citizen of the ancient empire.",
+     "definitionFit": "To treat a patient can mean to give them drugs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Persian"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +142,57 @@
    "clue": {
     "text": "Start of Monday morning, bad start for animal",
     "enumeration": "6"
+   },
+   "solution": "MAMMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start of",
+         "at": 0,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Monday",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "morning",
+       "at": 16,
+       "gives": "AM",
+       "note": "AM is the abbreviation for the hours before noon"
+      },
+      {
+       "words": "bad start",
+       "at": 25,
+       "gives": "MAL",
+       "note": "mal- is a prefix meaning bad, so it is found at the start of words such as 'malfunction'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The working week gets off to a poor beginning for some creature.",
+     "walkthrough": "'Bad start' reads as an unlucky beginning; here it is a beginning that means 'bad'.",
+     "definitionFit": "It is a warm-blooded creature that suckles its young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -57,7 +207,41 @@
     "text": "Jazz from cauldron country?",
     "enumeration": "9"
    },
-   "solution": "DIXIELAND"
+   "solution": "DIXIELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jazz",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cauldron",
+       "at": 10,
+       "gives": "DIXIE",
+       "note": "a dixie is a large iron cooking pot used by the British army"
+      },
+      {
+       "words": "country",
+       "at": 19,
+       "gives": "LAND",
+       "note": "a land is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Music has arrived from a place full of witches' pots.",
+     "walkthrough": "The cauldron is an army camp pot, a word British soldiers brought back from India.",
+     "definitionFit": "It is the traditional style of jazz that began in New Orleans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 3,
@@ -76,6 +260,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMMONKNOWLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no secret",
+      "at": 66
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 50,
+       "note": "in a down answer, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Business",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      },
+      {
+       "words": "stammering religious man",
+       "at": 14,
+       "gives": "MMONK",
+       "note": "a monk is a religious man, and a stammer repeats his first letter"
+      },
+      {
+       "words": "at present",
+       "at": 39,
+       "gives": "NOW",
+       "note": "at present means now"
+      },
+      {
+       "words": "the shelf",
+       "at": 53,
+       "gives": "LEDGE",
+       "note": "a ledge is a narrow shelf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone knows that a deal with a nervous priest has been put on hold.",
+     "walkthrough": "'On the shelf' suggests something postponed, but the shelf is a real one.",
+     "definitionFit": "If everybody is aware of a fact, it is not a secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stammering"
+    }
    }
   },
   {
@@ -90,7 +329,49 @@
     "text": "Curious -in most of a river it is under a foot",
     "enumeration": "7"
    },
-   "solution": "TRODDEN"
+   "solution": "TRODDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "under a foot",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in tells us that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "most of a river",
+       "at": 12,
+       "gives": "TREN",
+       "note": "the Trent is a river in the English Midlands, and most of it leaves off the last letter"
+      },
+      {
+       "words": "Curious",
+       "at": 0,
+       "gives": "ODD",
+       "note": "curious means odd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inquisitive person wades into a stream and finds it surprisingly shallow.",
+     "walkthrough": "'Under a foot' suggests a depth of less than twelve inches; this foot is the one you walk on.",
+     "definitionFit": "Something stepped on has been pressed beneath somebody's foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +385,47 @@
     "text": "Russian money for kings, including exporters of oil",
     "enumeration": "6"
    },
-   "solution": "KOPECK"
+   "solution": "KOPECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 25,
+       "note": "including means having something within, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kings",
+       "at": 18,
+       "gives": "KK",
+       "note": "K is the chess abbreviation for king, so two of them make the plural"
+      },
+      {
+       "words": "exporters of oil",
+       "at": 35,
+       "gives": "OPEC",
+       "note": "OPEC is the Organization of the Petroleum Exporting Countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Moscow pays off various monarchs, some of them oil-rich.",
+     "definitionFit": "It is a small coin, a hundredth part of a rouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kings"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,6 +444,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OBSERVATIONPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coign of vantage",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "in a down answer, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Comment",
+       "at": 0,
+       "gives": "OBSERVATION",
+       "note": "a remark or comment is an observation"
+      },
+      {
+       "words": "letters",
+       "at": 11,
+       "gives": "POST",
+       "note": "letters sent and delivered are the post, the British word for mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone well placed is asked to give an opinion on the mail.",
+     "walkthrough": "'Coign of vantage' is a phrase from Shakespeare's Macbeth for a good place to look out from.",
+     "definitionFit": "A coign of vantage is a place that gives a good view, such as a military lookout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -136,6 +499,35 @@
    "clue": {
     "text": "Bird of prey below par or standard",
     "enumeration": "5"
+   },
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird of prey",
+      "at": 0,
+      "meaning": "a large hunter with a hooked beak and keen sight"
+     },
+     {
+      "text": "below par",
+      "at": 13,
+      "meaning": "a golf score of two strokes under par for a hole"
+     },
+     {
+      "text": "standard",
+      "at": 26,
+      "meaning": "the emblem carried on a pole by a Roman legion"
+     }
+    ],
+    "explanation": {
+     "surface": "A hawk is unwell, or at best only average.",
+     "walkthrough": "'Below par or standard' reads as one phrase for poor quality, but it holds two separate definitions, one from golf and one from the Roman army.",
+     "definitionFit": "The golden sort is a raptor, two under par on a hole is a golf score, and Roman legions carried its image as their standard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "par"
+    }
    }
   },
   {
@@ -156,7 +548,41 @@
      }
     ]
    },
-   "solution": "KITEMARK"
+   "solution": "KITEMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "standard",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird of prey",
+       "at": 0,
+       "gives": "KITE",
+       "note": "a kite is a bird of prey with a forked tail"
+      },
+      {
+       "words": "money",
+       "at": 18,
+       "gives": "MARK",
+       "note": "the mark was the German currency before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hawk has enough cash to pay the usual price.",
+     "walkthrough": "In Britain this sign on a product shows that it meets the official safety and quality standard.",
+     "definitionFit": "It is the British Standards Institution's sign of approved quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,6 +595,48 @@
    "clue": {
     "text": "Shout \"a length in front!\"",
     "enumeration": "6"
+   },
+   "solution": "BELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in tells us that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "front",
+       "at": 19,
+       "gives": "BOW",
+       "note": "the bow is the front of a ship"
+      },
+      {
+       "words": "a length",
+       "at": 7,
+       "gives": "ELL",
+       "note": "an ell is an old measure of cloth, 45 inches in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racegoer calls out that a horse is winning clearly.",
+     "walkthrough": "At the races 'a length in front' is a winning lead; here the length is an old cloth measure and the front belongs to a ship.",
+     "definitionFit": "To shout in a deep roar, like a bull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "length"
+    }
    }
   },
   {
@@ -183,7 +651,29 @@
     "text": "Automatic saw?",
     "enumeration": "5"
    },
-   "solution": "MAXIM"
+   "solution": "MAXIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Automatic",
+      "at": 0,
+      "meaning": "an early machine gun, named after its inventor Hiram"
+     },
+     {
+      "text": "saw",
+      "at": 10,
+      "meaning": "an old saying or proverb"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like a power tool, but 'Automatic' is a noun for a gun and 'saw' is a wise saying.",
+     "definitionFit": "Hiram's invention was the first fully automatic machine gun, and a saw is a proverb or rule of conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saw"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,6 +686,29 @@
    "clue": {
     "text": "Something neglected in supervision",
     "enumeration": "9"
+   },
+   "solution": "OVERSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something neglected",
+      "at": 0,
+      "meaning": "a thing missed or left undone by mistake"
+     },
+     {
+      "text": "supervision",
+      "at": 23,
+      "meaning": "the act of watching over work or people"
+     }
+    ],
+    "explanation": {
+     "surface": "A manager has failed to attend to part of the job.",
+     "walkthrough": "The two senses are near opposites: failing to notice, and keeping careful watch.",
+     "definitionFit": "One sense is an accidental omission, the other is the job of keeping watch over something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -210,7 +723,51 @@
     "text": "Sounding nasal and breathless? You need a port with a lido, perhaps",
     "enumeration": "9"
    },
-   "solution": "ADENOIDAL"
+   "solution": "ADENOIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounding nasal and breathless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a port",
+       "at": 40,
+       "gives": "ADEN",
+       "note": "Aden is a port in Yemen"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 60,
+         "note": "perhaps suggests other possibilities, so letters may be arranged in another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lido",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a blocked nose is advised to take a seaside holiday with swimming.",
+     "walkthrough": "A lido is a British open-air swimming pool, but only its letters matter here.",
+     "definitionFit": "Swollen tissue at the back of the nose makes a person talk thickly and struggle for air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +781,43 @@
     "text": "Discharge from chamber, we hear",
     "enumeration": "5"
    },
-   "solution": "RHEUM"
+   "solution": "RHEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHEUM",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 24,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chamber",
+       "at": 15,
+       "gives": "ROOM",
+       "note": "a chamber is a room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun is reported to have gone off.",
+     "walkthrough": "'Discharge' and 'chamber' suggest a firearm; the discharge is the watery sort.",
+     "definitionFit": "It is watery mucus that runs from the nose or eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Discharge"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,6 +830,40 @@
    "clue": {
     "text": "Leave car at home to get cake",
     "enumeration": "6"
+   },
+   "solution": "PARKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cake",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave car",
+       "at": 0,
+       "gives": "PARK",
+       "note": "to leave a car somewhere is to park it"
+      },
+      {
+       "words": "at home",
+       "at": 10,
+       "gives": "IN",
+       "note": "at home means in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks to the baker's rather than driving.",
+     "walkthrough": "The cake is a sticky oatmeal and treacle gingerbread from the north of England.",
+     "definitionFit": "It is a kind of gingerbread made with oatmeal, traditional in Yorkshire."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -257,7 +884,31 @@
      }
     ]
    },
-   "solution": "WHATFOR"
+   "solution": "WHATFOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purpose",
+      "at": 0,
+      "meaning": "the question 'why?' put in two words, asking the reason for something"
+     },
+     {
+      "text": "punishment",
+      "at": 11,
+      "meaning": "an informal British word for a scolding or a beating"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders what penalties are meant to achieve.",
+     "walkthrough": "Asked as a question, the two words enquire about a purpose; to 'give someone' this is British slang for punishing them severely.",
+     "definitionFit": "As a question it asks the reason for something, and as a slang noun it means a severe telling-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Purpose"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +928,40 @@
      }
     ]
    },
-   "solution": "FIGHTBACK"
+   "solution": "FIGHTBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attempt to recover",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boxing match",
+       "at": 0,
+       "gives": "FIGHT",
+       "note": "a boxing match is a fight"
+      },
+      {
+       "words": "put money on",
+       "at": 14,
+       "gives": "BACK",
+       "note": "to back a horse is to put money on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler bets on a bout, hoping to win back his losses.",
+     "definitionFit": "A losing team's rally is an effort to recover its position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recover"
+    }
+   }
   },
   {
    "number": 17,
@@ -291,7 +975,47 @@
     "text": "Gossip is a snag in a pet",
     "enumeration": "8"
    },
-   "solution": "CHITCHAT"
+   "solution": "CHITCHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gossip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in tells us that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pet",
+       "at": 20,
+       "gives": "CAT",
+       "note": "a cat is a common pet"
+      },
+      {
+       "words": "a snag",
+       "at": 10,
+       "gives": "HITCH",
+       "note": "a snag is a hitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumours spoil an otherwise lovable favourite.",
+     "definitionFit": "Both words are used of light, idle talk about everyday things or other people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snag"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,6 +1028,46 @@
    "clue": {
     "text": "Call to God, Latin American, very ugly",
     "enumeration": "7"
+   },
+   "solution": "HIDEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very ugly",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a call to attract attention"
+      },
+      {
+       "words": "to God, Latin",
+       "at": 5,
+       "gives": "DEO",
+       "note": "deo is Latin for 'to God', as in 'Deo gratias', thanks be to God"
+      },
+      {
+       "words": "American",
+       "at": 19,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American's prayer is extremely unpleasant.",
+     "walkthrough": "'Latin American' looks like one phrase; split it, and 'Latin' tells you the language of 'to God'.",
+     "definitionFit": "Something repulsive to look at is extremely ugly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
    }
   },
   {
@@ -318,7 +1082,55 @@
     "text": "South African country, mostly, part of poem",
     "enumeration": "6"
    },
-   "solution": "STANZA"
+   "solution": "STANZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of poem",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 23,
+         "note": "mostly means that only the greater part of a word is used, and its ending is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "African country",
+         "at": 6,
+         "gives": "TANZANIA",
+         "note": "Tanzania is a country in East Africa"
+        },
+        {
+         "gives": "NIA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verse is largely about the land of Cape Town and Johannesburg.",
+     "walkthrough": "'South African country' suggests one nation; separate 'South' and look for a country further north.",
+     "definitionFit": "A poem is divided into verses, groups of lines set apart by a space."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "South"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1147,30 @@
      "thingamubob"
     ]
    },
-   "solution": "DOINGS"
+   "solution": "DOINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deeds",
+      "at": 0,
+      "meaning": "actions, the things a person has done"
+     },
+     {
+      "text": "thingamubob",
+      "at": 9,
+      "meaning": "an informal British word for an object whose name you cannot recall"
+     }
+    ],
+    "explanation": {
+     "surface": "Some nameless character's exploits are recounted.",
+     "walkthrough": "In British slang the plural word can stand for a single object whose name escapes you.",
+     "definitionFit": "One sense is a person's actions, the other a vague name for an object, like 'whatsit'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deeds"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,7 +1184,47 @@
     "text": "Note: little time to leave singer",
     "enumeration": "7"
    },
-   "solution": "DOMINGO"
+   "solution": "DOMINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singer",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "DO",
+       "note": "do is the first note of the sol-fa scale"
+      },
+      {
+       "words": "little time",
+       "at": 6,
+       "gives": "MIN",
+       "note": "min is the abbreviation for minute"
+      },
+      {
+       "words": "to leave",
+       "at": 18,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reminder that a performer must be off the stage very soon.",
+     "walkthrough": "'Note:' reads like a memo heading, but this note is one to be sung.",
+     "definitionFit": "Plácido is the Spanish tenor, one of the Three Tenors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1238,36 @@
     "text": "Monster to seem interminable?",
     "enumeration": "6"
    },
-   "solution": "DRAGON"
+   "solution": "DRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DRAG ON",
+     "parts": [
+      {
+       "words": "to seem interminable",
+       "at": 8,
+       "note": "said of a dull speech that goes on for far too long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast looks as though it has no end.",
+     "walkthrough": "Split the monster after its fourth letter and it becomes a phrase used of tedious events.",
+     "definitionFit": "It is the fire-breathing monster of legend, slain by St George."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interminable"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1281,48 @@
     "text": "Man of Madras, maybe, with follower outside his capital",
     "enumeration": "5"
    },
-   "solution": "TAMIL"
+   "solution": "TAMIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of Madras, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 36,
+       "note": "outside means that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "follower",
+       "at": 27,
+       "gives": "TAIL",
+       "note": "a tail is someone who follows and watches another person"
+      },
+      {
+       "words": "his capital",
+       "at": 44,
+       "gives": "M",
+       "note": "the capital letter at the front of Madras (and of Man) is M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian and his disciple are travelling beyond the city.",
+     "walkthrough": "'His capital' suggests a seat of government, but it is only a capital letter.",
+     "definitionFit": "Madras, now Chennai, is the chief city of the state where this people mostly live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1336,41 @@
     "text": "Moral order in gum",
     "enumeration": "5"
    },
-   "solution": "MOLAR"
+   "solution": "MOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in gum",
+      "at": 12,
+      "note": "it points to a thing by its place, something fixed in the gum of the mouth"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 6,
+       "note": "order can mean to arrange, so some letters are to be put in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moral",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ethical principles have become stuck in something sticky.",
+     "walkthrough": "'Gum' suggests glue or something to chew, but it is the flesh of the mouth.",
+     "definitionFit": "It is a grinding tooth, which is rooted in the gum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gum"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,6 +1383,49 @@
    "clue": {
     "text": "Carpet laid across church?",
     "enumeration": "9"
+   },
+   "solution": "AXMINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carpet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "laid",
+       "at": 7,
+       "note": "laid suggests the pieces are set down next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "across",
+       "at": 12,
+       "gives": "AX",
+       "note": "split it as 'a cross', and a cross is the shape of the letter X"
+      },
+      {
+       "words": "church",
+       "at": 19,
+       "gives": "MINSTER",
+       "note": "a minster is a large church, such as the one at York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A floor covering stretches from one side of the nave to the other.",
+     "walkthrough": "'Across' has to be split into two words, 'a cross', before it gives its letters.",
+     "definitionFit": "It is a patterned type of carpet named after the Devon town where it was first made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -423,6 +1445,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HALFDOZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Six",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point five",
+       "at": 4,
+       "gives": "HALF",
+       "note": "0.5 is a half"
+      },
+      {
+       "words": "sleep",
+       "at": 15,
+       "gives": "DOZE",
+       "note": "to doze is to sleep lightly"
+      },
+      {
+       "words": "pole",
+       "at": 24,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the two poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handful of people somehow manage to slumber on top of a post.",
+     "walkthrough": "'Six point five' reads as one number, 6.5; stop after 'Six' and the rest is 0.5.",
+     "definitionFit": "Twelve divided by two is six, the number of eggs in a small box."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -437,7 +1501,44 @@
     "text": "Ape takes a lot of fruit",
     "enumeration": "5"
    },
-   "solution": "ORANG"
+   "solution": "ORANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a lot of",
+       "at": 10,
+       "note": "a lot of means most but not all, so a word loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 19,
+       "gives": "ORANGE",
+       "note": "an orange is a citrus fruit"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy primate helps itself to bananas and the like.",
+     "definitionFit": "It is a short form of the name of the red-haired ape of Borneo and Sumatra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 27,
@@ -451,7 +1552,29 @@
     "text": "Country bird",
     "enumeration": "6"
    },
-   "solution": "TURKEY"
+   "solution": "TURKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0,
+      "meaning": "a republic that lies partly in Europe and partly in Asia"
+     },
+     {
+      "text": "bird",
+      "at": 8,
+      "meaning": "a large fowl often roasted at Christmas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a rural bird, but each word defines the answer separately.",
+     "definitionFit": "One is the nation whose capital is Ankara, the other the fowl served at Christmas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1588,40 @@
     "text": "Asking to change a rug?",
     "enumeration": "8"
    },
-   "solution": "GOATSKIN"
+   "solution": "GOATSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rug",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 10,
+       "note": "change tells us to alter the order of some letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Asking to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer wants to swap a floor covering at the shop.",
+     "walkthrough": "'to' looks like part of 'to change', but it is needed among the letters to be mixed.",
+     "definitionFit": "The hide of a farm animal, with its hair left on, can serve as a floor covering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   }
  ]
 }
