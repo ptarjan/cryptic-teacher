@@ -15,8 +15,39 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "26 entries, 41 crossings, 0 conflicts",
+  "reopened": {
+   "7-across": "RANGE"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "STUDY",
+    "sure": 95,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "BARGE",
+    "sure": 12,
+    "flag": true
+   },
+   "22-across": {
+    "answer": "UNRUFFLED",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "MOUTH",
+    "sure": 85,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +66,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAMILYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's very domesticated",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Has made",
+       "at": 0,
+       "note": "something made is constructed from its materials, so these letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many a film",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prolific film-maker turns out to be a homebody.",
+     "walkthrough": "The clue suggests a director or a star, but the films only supply letters.",
+     "definitionFit": "A husband and father devoted to home life is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -48,6 +113,41 @@
    "clue": {
     "text": "Harmonise skilfully and pleasantly",
     "enumeration": "9"
+   },
+   "solution": "AGREEABLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pleasantly",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Harmonise",
+       "at": 0,
+       "gives": "AGREE",
+       "note": "to harmonise is to agree or be in accord"
+      },
+      {
+       "words": "skilfully",
+       "at": 10,
+       "gives": "ABLY",
+       "note": "to do something skilfully is to do it ably"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singers are told to blend their voices with skill and charm.",
+     "walkthrough": "'Harmonise' suggests singing, but here it means to be in accord.",
+     "definitionFit": "Both adverbs describe something done in a nice, enjoyable manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Harmonise"
+    }
    }
   },
   {
@@ -62,10 +162,16 @@
     "text": "As a 12 there can be few lower",
     "enumeration": "8"
    },
+   "solution": "WERE",
    "group": [
     "3-down",
     "18-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "'As a 12 there can be few lower' (8): the clue is sound: WEREWOLF is an anagram of 'few lower', signalled by 'there can be', and 'As a 12' is the definition. The tool cannot file it: apply_annotations.keep_spelling looks up only the leader's light WERE, stamps the spelling WE'RE on it, and the validator then tests the anagram against WERE. File that parse once keep_spelling reads the whole linked answer",
+    "clue": "As a 12 there can be few lower",
+    "answer": "WERE"
+   }
   },
   {
    "number": 4,
@@ -78,6 +184,53 @@
    "clue": {
     "text": "Going bad for the journalist going round writing music, perhaps …",
     "enumeration": "11"
+   },
+   "solution": "DECOMPOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going round",
+         "at": 29,
+         "note": "to go round is to turn about, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the journalist",
+         "at": 14,
+         "gives": "ED",
+         "note": "ED is short for editor, a senior journalist"
+        }
+       ]
+      },
+      {
+       "words": "writing music, perhaps",
+       "at": 41,
+       "gives": "COMPOSING",
+       "note": "a person writing music is composing, and 'perhaps' marks it as one example of the activity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are turning sour for a reporter who tours about creating tunes.",
+     "walkthrough": "'Going round' seems to put one piece about another; here it turns the journalist to face the other way.",
+     "definitionFit": "Food or a body that is going bad is rotting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -91,6 +244,30 @@
    "clue": {
     "text": "… with an etude to learn",
     "enumeration": "5"
+   },
+   "solution": "STUDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an etude",
+      "at": 7,
+      "meaning": "a short piece of music written to practise a technique"
+     },
+     {
+      "text": "to learn",
+      "at": 16,
+      "meaning": "to apply yourself to a subject, as a student does"
+     }
+    ],
+    "explanation": {
+     "surface": "A music student has a short piece to master.",
+     "walkthrough": "The clue runs on from 4 down, which is about writing music. 'Etude' is the French word for the answer.",
+     "definitionFit": "A piano exercise by Chopin has this English name, and a student does this to gain knowledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "learn"
+    }
    }
   },
   {
@@ -104,6 +281,41 @@
    "clue": {
     "text": "Take heart from the common thrush for part of the year",
     "enumeration": "5"
+   },
+   "solution": "MONTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the year",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Take heart from",
+       "at": 0,
+       "note": "to take the heart from something is to extract letters from its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the common thrush",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A familiar songbird cheers people up for a season.",
+     "walkthrough": "'Take heart' normally means be encouraged; here it is a literal instruction.",
+     "definitionFit": "The calendar divides the year into twelve of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -127,7 +339,42 @@
    },
    "length": 9,
    "clue": {
-    "text": "Ide range of choice in massive Southern poll"
+    "text": "Wide range of choice in massive Southern poll"
+   },
+   "solution": "SELECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wide range of choice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "massive Southern",
+       "at": 24,
+       "gives": "S",
+       "note": "S is the abbreviation for Southern, and 'massive' suggests writing it large, as a capital"
+      },
+      {
+       "words": "poll",
+       "at": 41,
+       "gives": "ELECTION",
+       "note": "a poll is a vote held to choose a government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voters in a huge ballot down south have plenty of candidates to pick from.",
+     "walkthrough": "The electoral picture runs through the clue, and 'choice' seems part of the voting; it belongs to the definition.",
+     "definitionFit": "A shop with a varied assortment offers customers plenty of things to pick from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "massive"
+    }
    }
   },
   {
@@ -141,6 +388,53 @@
    "clue": {
     "text": "This is a company 25 perhaps, and none return to the Queen",
     "enumeration": "5"
+   },
+   "solution": "LINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is a company 25 perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 39,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "none",
+         "at": 34,
+         "gives": "NIL",
+         "note": "nil means none, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "the Queen",
+       "at": 49,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm sends its people off, and not one of them comes back to Her Majesty.",
+     "walkthrough": "The 25 is the answer at 25 across, a kind of vessel.",
+     "definitionFit": "Shipping companies ran large passenger vessels, many of them driven by steam, on regular routes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -154,6 +448,40 @@
    "clue": {
     "text": "Direct one in a way that's obscure",
     "enumeration": "9"
+   },
+   "solution": "RECONDITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obscure",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 11,
+       "note": "in a way means after a fashion, so the letters can be arranged in another manner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Direct one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is giving a visitor directions that are hard to follow.",
+     "walkthrough": "'Direct' reads as an instruction to give someone the way, but it only supplies letters.",
+     "definitionFit": "Knowledge that is little known or hard to understand is described by both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direct"
+    }
    }
   },
   {
@@ -167,6 +495,47 @@
    "clue": {
     "text": "Inclined to hold aloof from a stall of sea-food",
     "enumeration": "11"
+   },
+   "solution": "STANDOFFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to hold aloof",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a stall",
+       "at": 28,
+       "gives": "STAND",
+       "note": "a stand is a stall where goods are sold"
+      },
+      {
+       "words": "of",
+       "at": 36,
+       "gives": "OF"
+      },
+      {
+       "words": "sea-food",
+       "at": 39,
+       "gives": "FISH",
+       "note": "fish is food from the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A haughty person keeps well away from a stand selling prawns and crab.",
+     "walkthrough": "The stall and its wares, said as one phrase, run together to make a single adjective.",
+     "definitionFit": "A person like this is distant and unfriendly, and keeps away from others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stall"
+    }
    }
   },
   {
@@ -180,6 +549,45 @@
    "clue": {
     "text": "When a toper and Lynch get together he's a 3 18",
     "enumeration": "11"
+   },
+   "solution": "LYCANTHROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's a 3 18",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get together",
+       "at": 23,
+       "note": "to get together is to mingle, so the letters of the separate parts mix into one new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a toper",
+       "at": 5
+      },
+      {
+       "words": "Lynch",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker meets a man called Lynch, and the pair turn into something else.",
+     "walkthrough": "The 3 18 is the answer at 3 down and 18 across. 'Lynch' looks like a surname or a hanging, but only its letters matter.",
+     "definitionFit": "The word, from Greek for wolf and man, names a person who changes into a beast at full moon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Lynch"
+    }
    }
   },
   {
@@ -193,6 +601,43 @@
    "clue": {
     "text": "Say the frill is harsh",
     "enumeration": "5"
+   },
+   "solution": "ROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harsh",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ROUGH",
+     "indicators": [
+      {
+       "text": "Say",
+       "at": 0,
+       "note": "say asks for a word to be spoken, so its sound matters and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the frill",
+       "at": 4,
+       "gives": "RUFF",
+       "note": "a ruff is the pleated frill worn round the neck in Elizabethan times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that a piece of trimming scratches the skin.",
+     "walkthrough": "'Say the frill is harsh' looks like a remark to repeat; only the frill is to be spoken.",
+     "definitionFit": "Harsh treatment or a harsh voice is severe or grating, not gentle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frill"
+    }
    }
   },
   {
@@ -206,6 +651,42 @@
    "clue": {
     "text": "The bird Edward took in …",
     "enumeration": "9"
+   },
+   "solution": "SWALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "took in",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The bird",
+       "at": 0,
+       "gives": "SWALLOW",
+       "note": "a swallow is a small migrating bird with a forked tail"
+      },
+      {
+       "words": "Edward",
+       "at": 9,
+       "gives": "ED",
+       "note": "Ed is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward gave shelter to a stray bird.",
+     "walkthrough": "'Took in' looks like offering a home; here it means sending something down the throat.",
+     "definitionFit": "Food or drink that you took in went down your throat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "took"
+    }
    }
   },
   {
@@ -219,6 +700,40 @@
    "clue": {
     "text": "… as a dull commonplace, turned into a lit-up date",
     "enumeration": "9"
+   },
+   "solution": "PLATITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dull commonplace",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned into",
+       "at": 25,
+       "note": "to be turned into something is to be changed, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lit-up date",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boring routine became a sparkling evening out with someone.",
+     "walkthrough": "The clue contrasts dull with lit up; the bright 'date' only supplies letters.",
+     "definitionFit": "A trite, unoriginal remark such as 'time will tell' is a commonplace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "date"
+    }
    }
   },
   {
@@ -232,6 +747,44 @@
    "clue": {
     "text": "Sound man for the post?",
     "enumeration": "4"
+   },
+   "solution": "MAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the post",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MAIL",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound points to how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 6,
+       "gives": "MALE",
+       "note": "a man is a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable fellow is being considered for a job.",
+     "walkthrough": "'Sound' looks like 'dependable' and 'post' like a job; the post here is letters and parcels.",
+     "definitionFit": "In Britain and Australia the post is the letters and parcels delivered to your door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -243,8 +796,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "In the Inferno, unsaintly words arc used",
+    "text": "In the Inferno, unsaintly words are used",
     "enumeration": "5"
+   },
+   "solution": "NOUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "words",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that the answer lies within the words that come next"
+      },
+      {
+       "text": "are used",
+       "at": 32,
+       "note": "are used confirms that some of the letters printed here are put to work"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Inferno, unsaintly",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dante's poem about Hell contains some unholy language.",
+     "walkthrough": "'Unsaintly words' suggests swearing, but the adjective belongs with the poem's title, and the comma between them is ignored.",
+     "definitionFit": "Things are named by this class of vocabulary, so the clue gives the general category for the particular kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unsaintly"
+    }
    }
   },
   {
@@ -257,7 +849,8 @@
    "length": 4,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "WOLF"
   },
   {
    "number": 19,
@@ -276,6 +869,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTHINGLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not at all unwilling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "duck",
+       "at": 24,
+       "gives": "NOTHING",
+       "note": "a duck is a score of zero in cricket"
+      },
+      {
+       "words": "a great many",
+       "at": 29,
+       "gives": "LOT",
+       "note": "a lot is a large number"
+      },
+      {
+       "words": "that could be horrific",
+       "at": 42,
+       "gives": "H",
+       "note": "H was the British film certificate for horror pictures, and stood for 'horrific'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quite ready to dodge a whole crowd of possible terrors.",
+     "walkthrough": "'Duck' looks like a verb meaning dodge; it is the batsman's score of zero. The British H film certificate ran from the 1930s to 1951.",
+     "definitionFit": "'Loth' means reluctant, and 'nothing' is an old adverb for 'in no way', so the phrase means quite ready."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -289,6 +923,48 @@
    "clue": {
     "text": "French, one admits it, can make one",
     "enumeration": "5"
+   },
+   "solution": "UNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make one",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 12,
+       "note": "to admit is to let in, so one piece allows another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French, one",
+       "at": 0,
+       "gives": "UNE",
+       "note": "une is a French word for one"
+      },
+      {
+       "words": "it",
+       "at": 19,
+       "gives": "IT",
+       "note": "the word it is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French person confesses to being able to produce something.",
+     "walkthrough": "'One admits it' reads like a confession; here 'admits' means lets in.",
+     "definitionFit": "To join separate things together is to turn them into a single whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admits"
+    }
    }
   },
   {
@@ -302,6 +978,41 @@
    "clue": {
     "text": "Take the mountains of the country",
     "enumeration": "5"
+   },
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the country",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for the Latin 'recipe', meaning take, as written on prescriptions"
+      },
+      {
+       "words": "the mountains",
+       "at": 5,
+       "gives": "URAL",
+       "note": "the Ural Mountains run through Russia, between Europe and Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is advised to choose a nation's high peaks.",
+     "walkthrough": "'The mountains of the country' looks like one phrase; the country here is the countryside, not a nation.",
+     "definitionFit": "The word describes farms, fields and villages, as opposed to the town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -315,6 +1026,31 @@
    "clue": {
     "text": "Calm and without frills",
     "enumeration": "9"
+   },
+   "solution": "UNRUFFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calm",
+      "at": 0,
+      "meaning": "composed and not upset by events"
+     },
+     {
+      "text": "without frills",
+      "at": 9,
+      "meaning": "taken literally, a garment lacking gathered strips of trimming"
+     }
+    ],
+    "explanation": {
+     "surface": "Something or someone is peaceful and plain.",
+     "walkthrough": "'Without frills' usually means basic or plain; here the frills are real ones, sewn on clothes.",
+     "definitionFit": "A composed person is not flustered, and a dress with no gathered trimming has no ruffles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "frills"
+    }
    }
   },
   {
@@ -328,6 +1064,42 @@
    "clue": {
     "text": "Wrong to be up?",
     "enumeration": "4"
+   },
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 12,
+       "note": "up suits a down entry, where a word read upwards runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be",
+       "at": 6,
+       "gives": "LIVE",
+       "note": "to be means to exist or live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether it is a mistake to be out of bed.",
+     "walkthrough": "'To be up' looks like being out of bed; split it, and 'up' is a direction in the grid.",
+     "definitionFit": "As nouns or adjectives, both words describe what is morally bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -341,6 +1113,31 @@
    "clue": {
     "text": "Grimace of a consumer",
     "enumeration": "5"
+   },
+   "solution": "MOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grimace",
+      "at": 0,
+      "meaning": "a twisted expression, or to pull such a face"
+     },
+     {
+      "text": "a consumer",
+      "at": 11,
+      "meaning": "something that takes in food"
+     }
+    ],
+    "explanation": {
+     "surface": "A dissatisfied customer pulls a face.",
+     "walkthrough": "'Consumer' suggests a shopper; here the consuming is eating.",
+     "definitionFit": "As an old word it means a pulled face, and it is also the part of the body that eats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumer"
+    }
    }
   },
   {
@@ -354,6 +1151,39 @@
    "clue": {
     "text": "Is HMS Peta possibly a 9",
     "enumeration": "9"
+   },
+   "solution": "STEAMSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a 9",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 12,
+       "note": "possibly says the letters might be arranged in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is HMS Peta",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a naval ship called Peta is of a certain type.",
+     "walkthrough": "The 9 is the answer at 9 across, a passenger vessel. HMS is the prefix of British naval ships, so the letters suit their subject.",
+     "definitionFit": "Many of the great ocean passenger vessels had engines driven by boilers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -367,6 +1197,51 @@
    "clue": {
     "text": "Want you to start poor",
     "enumeration": "5"
+   },
+   "solution": "NEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poor",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Want",
+       "at": 0,
+       "gives": "NEED",
+       "note": "to want something can mean to need it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to start",
+         "at": 9,
+         "note": "to start points to the opening letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would like you to begin life with no money.",
+     "walkthrough": "'Want you to start' reads as one wish; cut it after 'Want'.",
+     "definitionFit": "People who are poor lack the basic things of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   }
  ]
