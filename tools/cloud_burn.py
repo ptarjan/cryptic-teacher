@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """The hint burn's cloud batches: who holds which puzzle, and what a batch brought back.
 
-The burn (tools/prereset_backfill.sh, its cloud lane tools/cloud_lane.sh) can lend cold solves of its queue to
-Claude Code cloud sessions. Those solve and annotate them with the burn's own worker (tools/cloud_run.sh)
-and push what each run left to a branch of their own, claude/burn-<batch>, never master. Home lands them. The
-protocol a session follows is docs/cloud-workers.md.
+The burn (tools/prereset_backfill.sh, its cloud lane tools/cloud_lane.sh) can lend puzzles of its queue to
+Claude Code cloud sessions. Those run them with the burn's own worker (tools/cloud_run.sh) and push what each
+run left to a branch of their own, claude/burn-<batch>, never master. Home lands them. The protocol a session
+follows is docs/cloud-workers.md.
+
+THE JOBS of a batch are the runs the burn itself would start: a cold solve; the hints of a puzzle whose
+answers are held; or a bag, several puzzles with a few clues due in one session (tools/clue_bag.py chooses
+them, as at home). A bag is leased, sent, brought home and landed as one, under its first puzzle's id.
 
 THE SETTING is one file, ~/.cryptic-teacher/cloud/batches: "N [SIZE]", how many batches are kept out at
-once and how many puzzles each takes (DEFAULT_SIZE). No file, or 0, is off: nothing new is sent, and
+once and how many puzzles each takes (DEFAULT_SIZE; a bag is never cut, so the last one may pass it). No file, or 0, is off: nothing new is sent, and
 what is out still comes home.
 
     python3 tools/cloud_burn.py batches [N [SIZE]]   # print the setting, or write it
 
-ONE HOLDER. A puzzle lent out has a lease, the file lease/<id> in the same folder ("<epoch it ends> <batch>"),
-made with O_EXCL under one lock, so two batches never hold one puzzle. Whoever starts a run at home asks
+ONE HOLDER. A puzzle lent out has a lease, the file lease/<id> in the same folder ("<epoch it ends> <batch>
+<the id its result comes under>"), made with O_EXCL under one lock, so two batches never hold one puzzle. Whoever starts a run at home asks
 first: the burn's launch and its bags (cloud_lane.sh cloud_leased, cloud_unleased), the nightly
 (tools/daily_update.sh). A pick leases first and looks at the nightly's own lock after; the nightly takes that
 lock first and looks for a lease after; so one of the two always sees the other. A result is taken only while the
@@ -25,17 +29,21 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py send BATCH ID...        # start the session for them (a failed start frees them)
     cloud_burn.py poll                    # fetch what the batches pushed; free what will not come
     cloud_burn.py free BATCH ID...        # give ids back
-    cloud_burn.py settle ID OUTCOME       # a result was landed or judged: its lease ends
+    cloud_burn.py settle OUTCOME ID...    # their results were landed or judged: their leases end
+    cloud_burn.py hints DIR ID...         # put the hints of the result in DIR on the committed puzzles (apply_hints)
+    ids | cloud_burn.py count             # of a queue, how many the cloud can do, and how many stay home for what
     cloud_burn.py leased ID               # exit 0 while ID is lent out, 3 when it is free (an ended lease is removed)
     cloud_burn.py status                  # the width log's words; nothing when no batch was out lately
-    cloud_burn.py pack ID DIR             # in the cloud: trim what a run leaves to what home takes
+    cloud_burn.py pack DIR ID...          # in the cloud: trim what a run leaves to what home takes
 
-A result is data and is read as a stranger's (read_result): only the files a cold solve leaves, of plain type
-and bounded size, tables that parse, and never the puzzle's own file or tools/fetch_puzzle.py. Home applies the
-fill and the annotations to the committed puzzle with the checks a local run's get (puzzle_worker.sh worker_apply).
+A result is data and is read as a stranger's (read_result): only the files such a run leaves, of plain type
+and bounded size, tables that parse, and never the puzzle's own file or tools/fetch_puzzle.py. Home applies it
+to the committed puzzle with the checks a local run's work gets: a fill and its annotations in puzzle_worker.sh
+worker_apply, hints on answers already held in apply_hints, and then both in worker_finish.
 """
 import contextlib
 import fcntl
+import io
 import json
 import os
 import re
@@ -55,20 +63,25 @@ DEFAULT_SIZE = 60
 HOURS = 3.0
 #: A batch leased but never sent (the burn was stopped between the two) is given back after this.
 UNSENT_S = 900
-#: Ids of the queue looked at for one batch.
-LOOK = 900
+#: Puzzles read for one pick, and the seconds it may take. An id whose answer is remembered is no look, so
+#: a pick goes on past what earlier ones ruled out, however long that stretch is.
+LOOK, LOOK_S = 900, 240
 #: Fewer puzzles than this are not worth a session, unless the setting asks for so few.
 LEAST = 5
 #: A puzzle goes to the cloud once in this long: one that came back undone is the home burn's.
 ONCE_S = 7 * 86400
 #: Nothing is picked for this long after a session that would not start.
 REST_S = 1800
-#: Why a puzzle must stay home is not asked again for this long.
-MEMO_S = 86400
+#: Why a puzzle must stay home is not asked again for this long; nor one the launch checks refused, for this.
+MEMO_S, REFUSED_S = 86400, 3600
 #: A closed batch's branch is deleted after this: the session's report has been read by then.
 KEEP_BRANCH_S = 6 * 3600
+#: What reading a puzzle, or a stranger's annotations of one, ends with when it cannot be done.
+UNREAD = (SystemExit, OSError, ValueError, LookupError, TypeError, AttributeError, subprocess.CalledProcessError)
+#: Where the burn keeps the note a stopped conversation is resumed with (ct-prereset-<id>.resume).
+RESUME_DIR = Path("/tmp")
 MOST_BYTES = 2_000_000
-MOST_FILES = 40
+MOST_FILES = 40   # a puzzle
 
 
 def root():
@@ -121,6 +134,15 @@ def lease_of(pid):
         return int(time.time()) + 60, ""
 
 
+def lead_of(pid):
+    """The id `pid`'s result comes under: its bag's first, or its own."""
+    try:
+        words = _lease_path(pid).read_text().split()
+    except FileNotFoundError:
+        return pid
+    return words[2] if len(words) > 2 else pid
+
+
 def holds(pid, batch):
     held = lease_of(pid)
     return held is not None and held[1] == batch
@@ -129,7 +151,7 @@ def holds(pid, batch):
 def leased(pid, now=None):
     """Whether `pid` is lent out: its lease runs, or its result is home and waits to be landed."""
     held = lease_of(pid)
-    return held is not None and (held[0] > (now or time.time()) or (root() / "in" / pid).is_dir())
+    return held is not None and (held[0] > (now or time.time()) or (root() / "in" / lead_of(pid)).is_dir())
 
 
 def _take(pid, batch, until, now=None):
@@ -146,6 +168,11 @@ def _take(pid, batch, until, now=None):
     with os.fdopen(fd, "w") as f:
         f.write(f"{int(until)} {batch}\n")
     return True
+
+
+def _write_lease(pid, batch, until, lead=""):
+    """Give `pid`'s standing lease a new end. The caller has the lock."""
+    _replace(_lease_path(pid), f"{int(until)} {batch} {lead}".rstrip() + "\n")
 
 
 def _drop(pid, batch):
@@ -217,7 +244,6 @@ def home_only(pid):
     """Why `pid` must be hinted at home, or None when a cloud run has all that a home run would: the repo."""
     import annotate_check
     import corroborate
-    import prereset_plan
     import puzzle_paths
     from fetch_puzzle import read_puzzle_file
 
@@ -226,10 +252,6 @@ def home_only(pid):
     if path is None:
         return "held as clues alone: its grid search uses the home network" if clues_only.find(pid) else "no file"
     puzzle = read_puzzle_file(path)
-    if any(e.get("annotation") for e in puzzle["entries"]):
-        return "partly hinted: it shares a home session with others"
-    if not prereset_plan.unsolved(pid):
-        return "its answers are published: only a cold solve is judged whole from the committed puzzle"
     if puzzle.get("preamble") and "preambleGrants" not in puzzle:
         return "its preamble is read, and that committed, before a run"
     if (Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO) / ".failed_fills" / f"{pid}.reuse").exists():
@@ -241,61 +263,158 @@ def home_only(pid):
     return None
 
 
-def refused_at_home(ids):
-    """The ids of `ids` the burn's own launch would not start (tools/launch_checks.py, the cold hold)."""
-    import launch_checks
+def solves(pid):
+    """Whether the run on `pid` solves it cold first, as the burn's launch asks (needs_solve)."""
     import prereset_plan
-    return {pid for pid, kind, _ in launch_checks.lines_for(ids) if kind != "path"} | set(prereset_plan.cold_held_many(ids))
+    return prereset_plan.unsolved(pid)
+
+
+def cold_held(ids):
+    """The ids of `ids` whose cold solve the burn starts none of now (its cold hold). One pass over the index
+    and the solution ledgers, a minute and more on a busy box, so a pick asks once, for its whole queue."""
+    import prereset_plan
+    return set(prereset_plan.cold_held_many(ids))
+
+
+def refused_at_home(ids):
+    """The ids of `ids` the burn's own launch would not start: tools/launch_checks.py, and one with nothing due."""
+    import annotate_check
+    import launch_checks
+    bad = {pid for pid, kind, _ in launch_checks.lines_for(ids) if kind != "path"}
+    return bad | {pid for pid in ids if pid not in bad and annotate_check.nothing_due_id(pid)}
+
+
+def bagger(runs):
+    """bag(lead, rest, fit): `lead` and the puzzles of `rest` (ids, in the queue's order) that share its session, as
+    the burn's launch bags them (prereset_backfill.sh pool_bag, clue_bag.py): [lead] when it is no tail.
+    `fit` says of an id whether it may be lent."""
+    import clue_bag
+    import prereset_plan
+    rows = {r["id"]: r for r in prereset_plan.index_rows()}
+    skipped = clue_bag.ledger_skipped() | clue_bag.held_in_bags(runs)
+
+    def bag(lead, rest, fit):
+        def due(pid, row, runs, resume_dir):
+            # The index first: a queue holds thousands that are no tail, and `fit` reads the puzzle.
+            if not (clue_bag.row_is_tail(row) or clue_bag.row_outdated(row)):
+                return None
+            if pid != lead and (pid in skipped or not fit(pid)):
+                return None
+            return clue_bag.tail_due(pid, row, runs, resume_dir)
+        return clue_bag.bag_of(lead, rest, rows, runs, RESUME_DIR, due=due)
+    return bag
+
+
+def _memo(now):
+    """{id: [until, why]} of the puzzles found to stay home, those whose time is up left out."""
+    try:
+        return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > now}
+    except (OSError, ValueError):
+        return {}
 
 
 def pick(batch, size, queue, now=None):
-    """Lease to `batch` the first `size` ids of `queue`, in its order, that the cloud can do."""
+    """Lease to `batch` the first jobs of `queue`, in its order, that the cloud can do, to `size` puzzles.
+    Returns their ids; the batch's record says which are one bag."""
     now = now or time.time()
     rows = log_rows()
     if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in rows):
         return []
-    sent = {r["id"]: r["at"] for r in rows if r["event"] == "sent"}
-    # A run at home that was stopped has its record here, and its conversation is resumed there.
+    sent = {r["id"] for r in rows if r["event"] == "sent" and now - r["at"] < ONCE_S}
     runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
-    until = now + UNSENT_S
-    try:
-        memo = {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if now - v[0] < MEMO_S}
-    except (OSError, ValueError):
-        memo = {}
-    ids = []
-    for pid in list(dict.fromkeys(queue))[:LOOK]:
-        if len(ids) >= size:
-            break
-        if pid in memo or now - sent.get(pid, 0) < ONCE_S or leased(pid, now) or (runs / f"{pid}.sid").exists():
-            continue
+    until, end = now + UNSENT_S, time.monotonic() + LOOK_S
+    memo, fits, mine, jobs, looked, bag, cold = _memo(now), set(), set(), [], 0, None, None
+
+    def fit(pid):
+        """Whether the cloud can do `pid`. No for the rest once this pick has read its share."""
+        nonlocal looked
+        if pid in mine or pid in memo or pid in sent:
+            return False
+        if pid in fits:
+            return True
+        if looked >= LOOK or time.monotonic() > end:
+            return False
+        # A run at home that was stopped has its record here, and its conversation is resumed there.
+        if leased(pid, now) or (runs / f"{pid}.sid").exists() or (RESUME_DIR / f"ct-prereset-{pid}.resume").exists():
+            return False
+        looked += 1
         try:
             why = home_only(pid)
-        except (SystemExit, OSError, ValueError, KeyError) as e:
+        except UNREAD as e:
             why = f"unread: {type(e).__name__}"
         if why:
-            memo[pid] = [int(now), why]
-            continue
+            memo[pid] = [int(now + MEMO_S), why]
+            return False
+        fits.add(pid)
+        return True
+
+    def save():
+        # On record with its first lease, so a stop from here on ends in poll, not in a lost puzzle.
+        _save(batch, {"ids": [p for j in jobs for p in j["ids"]], "jobs": jobs, "at": int(now), "until": int(until)})
+
+    queue, at = list(dict.fromkeys(queue)), 0
+    while True:
+        new = []
+        while at < len(queue) and sum(len(j["ids"]) for j in jobs) < size:
+            pid = queue[at]
+            at += 1
+            if not fit(pid):
+                continue
+            solve = solves(pid)
+            if solve:
+                cold = cold_held(queue[at - 1:]) if cold is None else cold
+                if pid in cold:
+                    memo[pid] = [int(now + REFUSED_S), "no cold solve of it is started now"]
+                    continue
+            elif bag is None:
+                bag = bagger(runs)
+            ids = [pid] if solve else bag(pid, queue[at:], fit)
+            with locked():
+                ids = [p for p in ids if _take(p, batch, until, now)]   # a bag's all under the one lock
+                mine.update(ids)
+                if ids:
+                    jobs.append({"ids": ids, "solve": solve})
+                    new += ids
+                    save()
+        if not new:
+            break
+        # Asked with the leases standing (the module's docstring: the nightly's lock). What it refuses is
+        # made up from further down the queue, and not asked again at once: the same ids stand first next time.
+        bad = refused_at_home(new)
+        memo.update((p, [int(now + REFUSED_S), "the burn's own launch checks refuse it"]) for p in bad)
         with locked():
-            if _take(pid, batch, until, now):
-                ids.append(pid)
-                # On record with its first lease, so a stop from here on ends in poll, not in a lost puzzle.
-                _save(batch, {"ids": ids, "at": int(now), "until": int(until)})
-    _replace(root() / "home_only.json", json.dumps(memo))
-    # Asked with the leases standing (the module's docstring: the nightly's lock).
-    bad = refused_at_home(ids) if ids else set()
-    keep = [p for p in ids if p not in bad]
-    if len(keep) < min(LEAST, size):
-        keep = []
-    with locked():
-        # Still in the burn's queue, so not named in freed: cloud_lane.sh takes out only what is printed here.
-        for p in ids:
-            if p not in keep:
+            # Still in the burn's queue, so not named in freed: cloud_lane.sh takes out only what is printed here.
+            for p in bad:
                 _drop(p, batch)
-        if keep:
-            _save(batch, {"ids": keep, "at": int(now), "until": int(until)})
-        else:
+            jobs = [{**j, "ids": left} for j in jobs if (left := [p for p in j["ids"] if p not in bad])]
+            save()
+        if not bad:
+            break
+    _replace(root() / "home_only.json", json.dumps(memo))
+    keep = [p for j in jobs for p in j["ids"]]
+    until = time.time() + UNSENT_S
+    with locked():
+        if len(keep) < min(LEAST, size):
+            for p in keep:
+                _drop(p, batch)
             _batch_path(batch).unlink(missing_ok=True)
+            return []
+        for p in keep:
+            _write_lease(p, batch, until)
+        save()
     return keep
+
+
+def count(queue):
+    """{why: how many} of the ids of `queue`, "" for those a pick could send. Reads each, changes nothing."""
+    out = {}
+    for pid in dict.fromkeys(queue):
+        try:
+            why = home_only(pid) or ""
+        except UNREAD as e:
+            why = f"unread: {type(e).__name__}"
+        out[why] = out.get(why, 0) + 1
+    return out
 
 
 # --- sending --------------------------------------------------------------------
@@ -316,8 +435,16 @@ the ones tools/cloud_run.sh makes, to the branch {branch}. Solve, hint and mend 
 """
 
 
-def brief(batch, ids, model, effort):
-    return BRIEF.format(batch=batch, n=len(ids), branch=BRANCH + batch, model=model, effort=effort, ids=" ".join(ids))
+def jobs_of(rec, ids=None):
+    """The jobs of a batch's record, those of `ids` when given: [{"ids": [...], "solve": bool}]."""
+    jobs = rec.get("jobs") or [{"ids": [p], "solve": True} for p in rec["ids"]]
+    return [{**j, "ids": left} for j in jobs if (left := [p for p in j["ids"] if ids is None or p in ids])]
+
+
+def brief(batch, jobs, model, effort):
+    """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together."""
+    return BRIEF.format(batch=batch, n=sum(len(j["ids"]) for j in jobs), branch=BRANCH + batch, model=model, effort=effort,
+                        ids=" ".join(j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs))
 
 
 def send(batch, ids, run=subprocess.run):
@@ -326,15 +453,18 @@ def send(batch, ids, run=subprocess.run):
     until = now + HOURS * 3600
     with locked():
         ids = [p for p in ids if holds(p, batch)]
-        for p in ids:
-            _replace(_lease_path(p), f"{int(until)} {batch}\n")
+        jobs = jobs_of(batches().get(batch) or {"ids": ids}, set(ids))
+        ids = [p for j in jobs for p in j["ids"]]
+        for j in jobs:
+            for p in j["ids"]:
+                _write_lease(p, batch, until, j["ids"][0])
         if not ids:
             _batch_path(batch).unlink(missing_ok=True)
             return False
         # Written before the start, so a stop in the middle leaves the leases to run out, not a second sender.
-        _save(batch, {"ids": ids, "at": int(now), "until": int(until)})
+        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until)})
     path = root() / f"brief-{batch}.txt"
-    path.write_text(brief(batch, ids, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium"))
+    path.write_text(brief(batch, jobs, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium"))
     try:
         tool = os.environ.get("CT_CLOUD_WORKER")
         if not tool:
@@ -379,16 +509,25 @@ SMALL = {"rc": r"\d{1,3}", "sid": r"[0-9a-f-]{36}", "by": r"claude-[a-z]+(-\d+)+
 PLAIN = ("log", "fill.json", "ann.json", "withdrawn.txt", "withdrawn.grant")
 
 
-def own_shards(pid):
-    """The keyed tables' and the shape list's shards that hold `pid`'s rows, as a result names them."""
+def own_shards(*pids):
+    """The keyed tables' and the shape list's shards that hold `pids`' rows, as a result names them."""
     import own_rows
-    return {f"rows/{rel}" for rel in (*own_rows.data_rels(pid), *own_rows.list_rels(pid))}
+    return {f"rows/{rel}" for pid in pids for rel in (*own_rows.data_rels(pid), *own_rows.list_rels(pid))}
 
 
-def read_result(pid, files):
-    """`files` ({path under results/<pid>/: (mode, bytes)}) checked, as {path: bytes}. Refused says what is wrong."""
-    rows = own_shards(pid)
-    if len(files) > MOST_FILES:
+def plain_files(job):
+    """The files a run of `job` leaves besides the one-line ones and the tables. One on held answers has no fill."""
+    if job["solve"]:
+        return set(PLAIN)
+    return {"log"} | {f"{d}/{pid}.{ext}" for pid in job["ids"]
+                      for d, ext in (("ann", "json"), ("withdrawn", "txt"), ("withdrawn", "grant"))}
+
+
+def read_result(job, files):
+    """`files` ({path under results/<the job's first id>/: (mode, bytes)}) checked, as {path: bytes}. Refused says
+    what is wrong."""
+    rows, plain = own_shards(*job["ids"]), plain_files(job)
+    if len(files) > MOST_FILES * len(job["ids"]):
         raise Refused(f"{len(files)} files")
     out = {}
     for rel, (mode, data) in files.items():
@@ -404,21 +543,25 @@ def read_result(pid, files):
                 json.loads(data)
             except ValueError:
                 raise Refused(f"{rel} is not JSON") from None
-        elif rel not in PLAIN:
+        elif rel not in plain:
             raise Refused(f"{rel} is not a file a run leaves")
         out[rel] = data
     missing = [k for k in ("rc", "sid", "model", "effort", "base") if k not in out]
     if missing:
         raise Refused(f"no {', '.join(missing)}")
-    if "ann.json" in out and "by" not in out:
+    if "by" not in out and any(k.startswith("ann") for k in out):
         raise Refused("no author for its hints")
     return out
 
 
-def store(pid, files):
-    """A checked result where the burn lands it from, in/<pid>: whole, or not there at all."""
+def store(job, files):
+    """A checked result where the burn lands it from, in/<the job's first id>: whole, or not there at all.
+    `ids` there is the puzzles still to land, `kind` what the run was: solve, hint or bag."""
+    pid = job["ids"][0]
     dest, part = root() / "in" / pid, root() / "in" / f".{pid}.part"
     shutil.rmtree(part, ignore_errors=True)
+    files = {**files, "ids": "".join(p + "\n" for p in job["ids"]).encode(),
+             "kind": b"solve\n" if job["solve"] else b"bag\n" if len(job["ids"]) > 1 else b"hint\n"}
     for rel, data in files.items():
         (part / rel).parent.mkdir(parents=True, exist_ok=True)
         (part / rel).write_bytes(data)
@@ -438,16 +581,17 @@ def results(ref):
     return out
 
 
-def take_result(batch, pid, listed):
-    """One pushed result home, or its puzzle back in the queue. Returns what became of it."""
+def take_result(batch, job, listed):
+    """One pushed result home, or its puzzles back in the queue. Returns what became of it."""
     import failed_inputs
-    if not holds(pid, batch):
+    ids = job["ids"]
+    if not all(holds(p, batch) for p in ids):
         return "late: its lease had ended"
     files, why = {}, ""
     try:
-        if len(listed) > MOST_FILES:
+        if len(listed) > MOST_FILES * len(ids):
             raise Refused(f"{len(listed)} files")
-        files = read_result(pid, {rel: (mode, git("cat-file", "blob", blob, text=False) if mode.startswith("100") else b"")
+        files = read_result(job, {rel: (mode, git("cat-file", "blob", blob, text=False) if mode.startswith("100") else b"")
                                   for rel, (mode, blob) in listed.items()})
         # A limit or the network ended the run: no verdict on the puzzle.
         if files["rc"].strip() != b"0" and failed_inputs.TRANSIENT.search(files.get("log", b"").decode("utf-8", "replace")):
@@ -455,13 +599,14 @@ def take_result(batch, pid, listed):
     except Refused as e:
         why = f"refused: {e}"
     with locked():
-        if not holds(pid, batch):
+        if not all(holds(p, batch) for p in ids):
             return "late: its lease had ended"
         if why:
-            _give_back(batch, [pid], why)
+            _give_back(batch, ids, why)
             return why
-        store(pid, files)
-        log("home", batch, pid)
+        store(job, files)
+        for p in ids:
+            log("home", batch, p)
     return "home"
 
 
@@ -489,12 +634,13 @@ def poll(now=None):
             # --refmap= : the commit a session cloned is fetched without moving this repo's origin/master.
             git("fetch", "-q", "--no-write-fetch-head", "--refmap=", "origin",
                 f"+refs/heads/{BRANCH}{batch}:{ref}", "refs/heads/master")
+            lent = {j["ids"][0]: j for j in jobs_of(rec)}
             for pid, listed in results(ref).items():
-                if pid in rec["ids"] and pid not in got:
-                    what = take_result(batch, pid, listed)
-                    got.add(pid)
+                if pid in lent and pid not in got:
+                    what = take_result(batch, lent[pid], listed)
+                    got.update(lent[pid]["ids"])
                     if what != "home":
-                        print(f"cloud: [{pid}] of batch {batch} is not taken: {what}")
+                        print(f"cloud: [{' '.join(lent[pid]['ids'])}] of batch {batch} is not taken: {what}")
         done = bool(sha) and "\nCloud-Report: " in git("log", "-1", "--format=%B", ref)
         with locked():
             # Read again: a pick or a send may have written it since.
@@ -511,13 +657,102 @@ def poll(now=None):
             _save(batch, rec)
 
 
-def settle(pid, outcome):
+def settle(outcome, pids):
+    """The results of `pids` were landed or judged: their leases end, and a result goes with its last puzzle."""
     with locked():
-        held = lease_of(pid)
-        shutil.rmtree(root() / "in" / pid, ignore_errors=True)
-        if held:
+        for pid in pids:
+            held, home = lease_of(pid), root() / "in" / lead_of(pid)
             _lease_path(pid).unlink(missing_ok=True)
-        log(outcome, held[1] if held else "", pid)
+            left = [p for p in (home / "ids").read_text().split() if p != pid] if (home / "ids").exists() else []
+            if left:
+                _replace(home / "ids", "".join(p + "\n" for p in left))
+            else:
+                shutil.rmtree(home, ignore_errors=True)
+            log(outcome, held[1] if held else "", pid)
+
+
+# --- hints on held answers, put on the committed puzzle ---------------------------
+
+def filed_there(pid, folder):
+    """{entry id: {field: value}}: what the run of the result `folder` filed in the shared tables for `pid`, as the
+    fields of an _ann file that annotate_check.file_rows files. A row its commit already had is not the run's."""
+    import annotate_check
+    import own_rows
+    import sharded_table
+    base, out = (folder / "base").read_text().strip(), {}
+    for rel in own_rows.data_rels(pid):
+        field = next((f for f, (table, *_) in annotate_check.FILED.items() if table == sharded_table.table_of(rel)), None)
+        copy = folder / "rows" / rel
+        if field in (None, "blogDisagree") or not copy.is_file():
+            continue
+        try:
+            had = json.loads(git("show", f"{base}:{rel}"))
+        except subprocess.CalledProcessError:   # its commit has no such shard
+            had = {}
+        for key, row in json.loads(copy.read_text()).items():
+            owner, _, eid = key.partition("/")
+            if owner == pid and row != had.get(key):
+                # The first cell is what was shown or printed, which file_rows reads for itself.
+                out.setdefault(eid, {})[field] = row if field == "setterError" else row[1:]
+    return out
+
+
+def put_hints(pid, folder, by, partial):
+    """annotate_check, as the run itself called it, on `pid`'s committed file with the hints of the result `folder`.
+    What the run may write is read from that file (its view's annotateOnly), so a hint with nothing wrong on
+    record is not the run's to touch. Its corrections of the source are filed again, through their own checks,
+    and not copied. Returns why nothing was written, or ""."""
+    import annotate_check
+    import apply_annotations
+    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    path = resolve_puzzle(pid)
+    pending, ann = annotate_check.default_input(path), folder / "ann" / f"{pid}.json"
+    if not ann.exists():
+        return "the run wrote none"
+    if annotate_check.nothing_due(read_puzzle_file(path)):
+        return "nothing is due on it any more"
+    pending.unlink(missing_ok=True)
+    apply_annotations.view_path(path).unlink(missing_ok=True)
+    annotate_check.write_view(path)
+    filed = filed_there(pid, folder)
+    if filed:
+        held = json.loads(ann.read_text())
+        # Beside their hints: a corrected answer and a setter's slip are judged with them.
+        both = {k: dict(v) for k, v in held.items() if isinstance(v, dict)}
+        for eid, fields in filed.items():
+            both.setdefault(eid, {}).update(fields)
+        again = pending.with_name(f"_refile_{pid}.json")
+        again.write_text(json.dumps(both, ensure_ascii=False))
+        _, wrong = annotate_check.file_rows(path, again)
+        again.unlink()
+        if wrong:
+            return f"a correction it filed is refused: {wrong}"
+    shutil.copyfile(ann, pending)
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        rc = annotate_check.main([pid, *(["--partial"] if partial else []), "--by", by])
+    if rc in (0, 1):   # written; worker_finish validates the file and acts on what fails
+        return ""
+    lines = [ln.strip() for ln in said.getvalue().splitlines() if ln.strip()]
+    at = next((i for i, ln in enumerate(lines) if re.match(r"apply_annotations|\w*(Error|Exit)\b", ln)), len(lines) - 1)
+    return " ".join(lines[at:at + 2]) or f"annotate_check ended with {rc}"
+
+
+def apply_hints(folder, pids):
+    """The hints of the result `folder` on the committed files of `pids`, each on its own: one that is refused leaves
+    its file as committed, and the burn's worker_finish judges every file after, as it does a local run's."""
+    folder = Path(folder)
+    by = (folder / "by").read_text().strip() if (folder / "by").exists() else ""
+    partial = (folder / "kind").read_text().strip() == "bag"   # as annotate_bag.run_one calls it
+    for pid in pids:
+        if (folder / "withdrawn" / f"{pid}.txt").exists():
+            continue   # worker_finish reads the mark and puts the puzzle on record
+        try:
+            why = put_hints(pid, folder, by, partial)
+        except UNREAD as e:   # one result that does not read costs its own puzzle only
+            why = f"{type(e).__name__}: {e}"
+        if why:
+            print(f"  [{pid}] the cloud's hints were not written: {' '.join(why.split())[:300]}", flush=True)
 
 
 def status(now=None):
@@ -536,9 +771,9 @@ def status(now=None):
     return ", ".join(bits)
 
 
-def pack(pid, folder):
-    """In the cloud: drop from `folder` (a run's result) every table file that is not a shard of `pid`'s own."""
-    folder, rows = Path(folder), own_shards(pid)
+def pack(folder, *pids):
+    """In the cloud: drop from `folder` (a run's result) every table file that is not a shard of `pids`' own."""
+    folder, rows = Path(folder), own_shards(*pids)
     for path in [p for p in (folder / "rows").rglob("*") if p.is_file()]:
         if path.relative_to(folder).as_posix() not in rows:
             path.unlink()
@@ -567,15 +802,20 @@ def main(argv):
         with locked():
             for p in args[1:]:
                 _drop(p, args[0])
-    elif cmd == "settle" and len(args) == 2:
-        settle(*args)
+    elif cmd == "settle" and len(args) >= 2:
+        settle(args[0], args[1:])
+    elif cmd == "hints" and len(args) >= 2:
+        apply_hints(args[0], args[1:])
+    elif cmd == "count" and not args:
+        for why, n in sorted(count(sys.stdin.read().split()).items(), key=lambda r: -r[1]):
+            print(f"{n}\t{why or 'can go to the cloud'}")
     elif cmd == "leased" and len(args) == 1:
         return 3 if end_expired(args[0]) else 0
     elif cmd == "status" and not args:
         line = status()
         if line:
             print(line)
-    elif cmd == "pack" and len(args) == 2:
+    elif cmd == "pack" and len(args) >= 2:
         pack(*args)
     else:
         print(__doc__, file=sys.stderr)

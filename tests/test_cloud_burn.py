@@ -2,7 +2,9 @@
 # The cloud batches' leases, choice of puzzles and intake (tools/cloud_burn.py):
 #   - a puzzle is lent to one batch at a time, however many ask at once;
 #   - a lease that ends gives its puzzle back to the queue, and a result that comes after is left;
-#   - only a cold solve that needs no page image, blog post, private file or home network is lent;
+#   - only a puzzle that needs no page image, blog post, private file or home network is lent;
+#   - a bag is leased, sent, taken home and given back whole, and never cut to the batch's size;
+#   - a long stretch the cloud cannot do does not stop the picks behind it, whoever refused it;
 #   - a result with anything but a run's own files in it is refused and its puzzle given back;
 #   - off is the default, and a session that will not start gives its puzzles back.
 #
@@ -23,13 +25,23 @@ TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS))
 import annotate_check
 import cloud_burn as cb
+import clue_bag
 import corroborate
 import fetch_puzzle
+import launch_checks
 import prereset_plan
 import puzzle_paths
 
 BASE = "a" * 40
 SID = "01234567-89ab-cdef-0123-456789abcdef"
+
+
+def solve(pid):
+    return {"ids": [pid], "solve": True}
+
+
+def hints(*pids):
+    return {"ids": list(pids), "solve": False}
 
 
 def result(**more):
@@ -53,17 +65,34 @@ class Case(unittest.TestCase):
         self.said = out.__enter__()
         self.addCleanup(out.__exit__, None, None, None)
 
-    def pick(self, batch, size, queue, home=(), refused=(), now=None):
-        with mock.patch.object(cb, "home_only", lambda pid: "home" if pid in home else None), \
-             mock.patch.object(cb, "refused_at_home", lambda ids: set(refused)):
+    def pick(self, batch, size, queue, home=(), refused=(), now=None, tails=None, cold=(), looks=None):
+        """A pick with the puzzles' files stubbed. `tails`, {id: clues due}, are hinted puzzles short of a few."""
+        tails = tails or {}
+
+        def home_only(pid):
+            if looks is not None:
+                looks.append(pid)
+            return "home" if pid in home else None
+        with mock.patch.object(cb, "home_only", home_only), \
+             mock.patch.object(cb, "solves", lambda pid: pid not in tails), \
+             mock.patch.object(cb, "cold_held", lambda ids: set(cold) & set(ids)), \
+             mock.patch.object(cb, "refused_at_home", lambda ids: set(refused) & set(ids)), \
+             mock.patch.object(prereset_plan, "index_rows", lambda: [{"id": p} for p in tails]), \
+             mock.patch.object(clue_bag, "ledger_skipped", set), \
+             mock.patch.object(clue_bag, "row_is_tail", lambda row: bool(row) and tails[row["id"]] <= clue_bag.MAX_DUE), \
+             mock.patch.object(clue_bag, "row_outdated", lambda row: False), \
+             mock.patch.object(clue_bag, "tail_due", lambda pid, row, runs, resume: tails[pid]):
             return cb.pick(batch, size, queue, now=now)
 
-    def lend(self, batch, *ids, until=None):
+    def lend(self, batch, *ids, until=None, jobs=None):
         until = until or time.time() + 999
+        jobs = jobs or [solve(p) for p in ids]
         with cb.locked():
-            for p in ids:
-                self.assertTrue(cb._take(p, batch, until))
-            cb._save(batch, {"ids": list(ids), "at": 0, "until": int(until)})
+            for j in jobs:
+                for p in j["ids"]:
+                    self.assertTrue(cb._take(p, batch, until))
+                    cb._write_lease(p, batch, until, j["ids"][0])
+            cb._save(batch, {"ids": [p for j in jobs for p in j["ids"]], "jobs": jobs, "at": 0, "until": int(until)})
 
     def freed(self):
         path = cb.root() / "freed"
@@ -99,11 +128,22 @@ class Leases(Case):
 
     def test_a_result_at_home_holds_the_puzzle_past_its_lease(self):
         self.lend("batch-a", "times-1", until=time.time() - 1)
-        cb.store("times-1", {"rc": b"0"})
+        cb.store(solve("times-1"), {"rc": b"0"})
         self.assertTrue(cb.leased("times-1"))
         self.assertFalse(cb.end_expired("times-1"))
-        cb.settle("times-1", "landed")
+        cb.settle("landed", ["times-1"])
         self.assertFalse(cb.leased("times-1"))
+
+    def test_a_bags_result_holds_each_until_it_is_settled(self):
+        self.lend("batch-a", jobs=[hints("times-1", "times-2")], until=time.time() - 1)
+        self.assertFalse(cb.leased("times-2"))
+        cb.store(hints("times-1", "times-2"), {"rc": b"0"})
+        self.assertTrue(cb.leased("times-1") and cb.leased("times-2"))
+        cb.settle("moved", ["times-1"])
+        self.assertEqual((cb.leased("times-1"), cb.leased("times-2")), (False, True))
+        self.assertEqual((cb.root() / "in" / "times-1" / "ids").read_text().split(), ["times-2"])
+        cb.settle("landed", ["times-2"])
+        self.assertFalse(cb.leased("times-2") or (cb.root() / "in" / "times-1").exists())
 
     def test_a_lease_that_does_not_read_is_held(self):
         self.lend("batch-a", "times-1")
@@ -142,13 +182,55 @@ class Choice(Case):
         cb.log("sent", "batch-a", "times-1")
         self.assertEqual(self.pick("batch-b", 1, ["times-1", "times-2"]), ["times-2"])
 
+    def test_a_bag_is_leased_whole_in_the_queues_order(self):
+        tails = {f"times-{n}": 9 for n in range(2, 8)} | {"times-8": 25}
+        queue = ["times-1", "times-2", "times-90", "times-3", "times-4", "times-5", "times-6", "times-8"]
+        got = self.pick("batch-a", 3, queue, tails=tails, home={"times-3"})
+        # Four tails of 9 clues reach the bag's 30: past the 3 asked for, and not cut.
+        bag = ["times-2", "times-4", "times-5", "times-6"]
+        self.assertEqual(got, ["times-1", *bag])
+        self.assertEqual(cb.batches()["batch-a"]["jobs"], [solve("times-1"), hints(*bag)])
+        self.assertTrue(all(cb.holds(p, "batch-a") for p in got))
+        # A puzzle with more due than a bag takes is a session of its own.
+        self.assertEqual(self.pick("batch-b", 1, queue, tails=tails), ["times-90"])
+        self.assertEqual(self.pick("batch-c", 1, ["times-8", "times-7"], tails=tails), ["times-8"])
+        self.assertEqual(cb.batches()["batch-c"]["jobs"], [hints("times-8")])
+
+    def test_a_bag_keeps_the_rest_when_one_is_refused_or_held(self):
+        tails = {f"times-{n}": 5 for n in range(1, 5)}
+        self.lend("batch-x", "times-2")
+        got = self.pick("batch-a", 1, sorted(tails), tails=tails, refused={"times-1"})
+        self.assertEqual((got, cb.batches()["batch-a"]["jobs"]), (["times-3", "times-4"], [hints("times-3", "times-4")]))
+        self.assertTrue(cb.holds("times-2", "batch-x"))
+
+    def test_a_long_stretch_of_home_puzzles_does_not_starve_the_cloud(self):
+        queue = [f"times-{n}" for n in range(200)]
+        home, looks = set(queue[:150]), []
+        with mock.patch.object(cb, "LOOK", 60):
+            got = [self.pick(f"batch-{n}", 5, queue, home=home, looks=looks) for n in range(3)]
+        self.assertEqual(got, [[], [], queue[150:155]])
+        self.assertEqual(len(looks), len(set(looks)), "one ruled out is not read again")
+
+    def test_what_the_launch_refuses_does_not_stand_in_the_way(self):
+        # 2026-12-23: the same ten, refused by the launch checks, were leased and given back at every pick.
+        queue = [f"times-{n}" for n in range(40)]
+        self.assertEqual(self.pick("batch-a", 5, queue, refused=set(queue[:12]), cold=set(queue[12:20])), queue[20:25])
+        self.assertFalse(any(cb.leased(p) for p in queue[:20]))
+        with mock.patch.object(cb, "LOOK", 6):
+            self.assertEqual(self.pick("batch-b", 5, queue, refused=set(queue[:12])), queue[25:30])
+
+    def test_nothing_due_is_refused_as_at_the_launch(self):
+        lines = [("times-1", "path", "p"), ("times-2", "quickset", "why"), ("times-3", "path", "p")]
+        with mock.patch.object(launch_checks, "lines_for", lambda ids: lines), \
+             mock.patch.object(annotate_check, "nothing_due_id", lambda pid: int(pid == "times-3")):
+            self.assertEqual(cb.refused_at_home(["times-1", "times-2", "times-3"]), {"times-2", "times-3"})
+
     def why(self, puzzle, **more):
         path = self.dir / "p.json"
         path.write_text("{}")
-        said = {"unsolved": True, "posts": False, "no_image": True, "path": path, **more}
+        said = {"posts": False, "no_image": True, "path": path, **more}
         with mock.patch.object(puzzle_paths, "find", lambda pid: said["path"]), \
              mock.patch.object(fetch_puzzle, "read_puzzle_file", lambda p: puzzle), \
-             mock.patch.object(prereset_plan, "unsolved", lambda pid: said["unsolved"]), \
              mock.patch.object(corroborate, "needs_posts", lambda pid: said["posts"]), \
              mock.patch.object(annotate_check, "no_page_image", lambda p: said["no_image"]), \
              mock.patch.dict(os.environ, {"CT_MAIN_CHECKOUT": str(self.dir)}):
@@ -159,8 +241,7 @@ class Choice(Case):
         self.assertIsNone(self.why(plain))
         self.assertIn("page image", self.why(plain, no_image=False))
         self.assertIn("blog", self.why(plain, posts=True))
-        self.assertIn("published", self.why(plain, unsolved=False))
-        self.assertIn("partly hinted", self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}}]}))
+        self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         self.assertIn("preamble", self.why({**plain, "preamble": "Read me"}))
         self.assertIsNone(self.why({**plain, "preamble": "Read me", "preambleGrants": {}}))
         self.assertTrue(self.why(plain, path=None))
@@ -203,6 +284,20 @@ class Sending(Case):
         self.assertNotRegex(brief, r"@|/data|/Users|/Volumes")
         self.assertGreater(cb.lease_of("times-1")[0], time.time() + cb.HOURS * 3600 - 60)
 
+    def test_a_bag_is_one_word_of_the_task_and_comes_under_its_first(self):
+        self.lend("batch-a", jobs=[hints("times-3", "times-1", "times-2"), hints("times-4"), solve("times-5")])
+        said = []
+
+        def run(cmd, **_):
+            said.append(Path(cmd[-1]).read_text())
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        with mock.patch.dict(os.environ, {"CT_CLOUD_WORKER": "cloud_worker"}):
+            # The pool started times-3 meanwhile: the rest go without it.
+            self.assertTrue(cb.send("batch-a", ["times-1", "times-2", "times-4", "times-5"], run))
+        self.assertIn(" hint:times-1,times-2 hint:times-4 times-5\n", said[0])
+        self.assertIn(": 4 crossword puzzles", said[0])
+        self.assertEqual([cb.lead_of(f"times-{n}") for n in (1, 2, 4, 5)], ["times-1", "times-1", "times-4", "times-5"])
+
     def test_one_that_does_not_start_gives_them_back_and_rests(self):
         self.lend("batch-a", "times-1", "times-2")
         self.assertFalse(self.send(1)[0])
@@ -213,17 +308,27 @@ class Sending(Case):
 
 
 class Intake(Case):
-    def refused(self, files):
+    def refused(self, files, job=None):
         with self.assertRaises(cb.Refused) as said:
-            cb.read_result("times-1", files)
+            cb.read_result(job or solve("times-1"), files)
         return str(said.exception)
 
     def test_a_runs_own_files_are_taken(self):
         shard = min(cb.own_shards("times-1"))
-        got = cb.read_result("times-1", {**result(), shard: ("100644", b"{}")})
+        got = cb.read_result(solve("times-1"), {**result(), shard: ("100644", b"{}")})
         self.assertEqual(got[shard], b"{}")
         # What does not parse is the applier's to refuse, as a local run's is.
-        self.assertEqual(cb.read_result("times-1", result(fill__json=b"{"))["fill.json"], b"{")
+        self.assertEqual(cb.read_result(solve("times-1"), result(fill__json=b"{"))["fill.json"], b"{")
+
+    def test_a_bags_files_are_taken_and_no_one_elses(self):
+        bag, plain = hints("times-1", "times-2"), ("100644", b"{}")
+        files = {**result(fill__json=None, ann__json=None), "ann/times-1.json": plain, "ann/times-2.json": plain,
+                 "withdrawn/times-2.txt": plain, max(cb.own_shards("times-2")): plain}
+        self.assertEqual(set(cb.read_result(bag, files)), set(files))
+        self.assertIn("ann/times-3.json is not a file", self.refused({**files, "ann/times-3.json": plain}, bag))
+        # Its answers are held: a run on it has no fill to bring.
+        self.assertIn("fill.json is not a file", self.refused({**files, "fill.json": plain}, bag))
+        self.assertIn("no author", self.refused({k: v for k, v in files.items() if k != "by"}, bag))
 
     def test_anything_else_is_not(self):
         plain = ("100644", b"{}")
@@ -288,7 +393,7 @@ class Poll(Case):
         self.assertEqual(sorted(p.name for p in (cb.root() / "in").glob("[a-z]*")), ["times-1"])
         self.assertEqual(self.freed(), ["times-2", "times-3"])
         self.assertTrue(cb.leased("times-1") and cb.leased("times-4"))
-        cb.settle("times-1", "landed")
+        cb.settle("landed", ["times-1"])
         self.push("batch-a", {"times-1": ok}, "3 of 4\n\nCloud-Run: cw-1\nCloud-Report: cw-1")
         cb.poll()
         self.assertFalse((cb.root() / "in" / "times-1").exists())
@@ -298,6 +403,18 @@ class Poll(Case):
         cb.poll(now=time.time() + cb.KEEP_BRANCH_S + 60)
         self.assertEqual((self.heads(), cb.batches()), ([], {}))
         self.assertTrue(self.git("ls-remote", "origin", "refs/heads/master"))
+
+    def test_a_bag_comes_home_or_goes_back_as_one(self):
+        ok = {**result(base=self.base, fill__json=None, ann__json=None), "ann/times-1.json": ("100644", b"{}")}
+        self.lend("batch-a", jobs=[hints("times-1", "times-2"), hints("times-3", "times-4"), hints("times-5", "times-6")])
+        self.push("batch-a", {"times-1": ok, "times-3": {**ok, "rc": ("100644", b"1")},
+                              "times-6": ok}, "all\n\nCloud-Report: cw-1")   # a bag comes under its first id only
+        cb.poll()
+        self.assertEqual([p.name for p in (cb.root() / "in").glob("[a-z]*")], ["times-1"])
+        self.assertEqual((cb.root() / "in" / "times-1" / "ids").read_text().split(), ["times-1", "times-2"])
+        self.assertEqual((cb.root() / "in" / "times-1" / "kind").read_text(), "bag\n")
+        self.assertEqual(self.freed(), ["times-3", "times-4", "times-5", "times-6"])
+        self.assertTrue(cb.leased("times-2"))
 
     def test_a_dead_batch_gives_its_puzzles_back_and_a_late_result_is_left(self):
         self.lend("batch-a", "times-1", "times-2", until=time.time() - 1)
@@ -325,7 +442,7 @@ class Pack(Case):
         for rel in (own, "rows/tools/fetch_puzzle.py", "rows/tools/data/other.json", "fill.json"):
             (self.dir / "out" / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.dir / "out" / rel).write_text("{}")
-        cb.pack("times-1", self.dir / "out")
+        cb.pack(self.dir / "out", "times-1")
         left = sorted(p.relative_to(self.dir / "out").as_posix() for p in (self.dir / "out").rglob("*") if p.is_file())
         self.assertEqual(left, sorted([own, "fill.json"]))
 

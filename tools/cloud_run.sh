@@ -3,17 +3,21 @@
 # never at home, it solves and annotates the batch's puzzles several at a time with the burn's own worker
 # (tools/puzzle_worker.sh) and pushes what each run left, for home to check and land.
 #
-#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT ID...   # start the batch beside this shell
+#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT JOB...  # start the batch beside this shell
 #   tools/cloud_run.sh wait BATCH                           # up to 9 minutes; prints "all done" at the end
 #   tools/cloud_run.sh report BATCH USAGE_FILE              # the report commit, once all are done
 #
-# It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<id>/ holds the
-# run's exit status, log, session id, author, model, effort and base commit, its fill and its annotations as it
-# left them, its withdrawal if it made one, and its rows of the shared tables. No puzzle file is in it: home
-# builds that itself (tools/cloud_burn.py read_result, tools/cloud_lane.sh cloud_land).
+# A JOB is one session: a puzzle's id, solved cold and then hinted; hint:ID, hints on the answers it holds; or
+# hint:ID,ID..., a bag, the few clues due on each of several puzzles.
+#
+# It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<the job's first id>/
+# holds the run's exit status, log, session id, author, model, effort and base commit, its fill and its
+# annotations as it left them (a hint job's in ann/<id>.json), its withdrawal if it made one, and its rows of the
+# shared tables. No puzzle file is in it: home builds that itself (tools/cloud_burn.py read_result,
+# tools/cloud_lane.sh cloud_land).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-usage() { sed -n '2,16p' tools/cloud_run.sh >&2; exit 2; }
+usage() { sed -n '2,20p' tools/cloud_run.sh >&2; exit 2; }
 [ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud_run.sh runs in a cloud session only" >&2; exit 1; }
 [ $# -ge 2 ] || usage
 cmd="$1" batch="$2"
@@ -48,9 +52,10 @@ publish() (
   return 1
 ) 7>>"$WORK/lock"
 
-# What run $1 (exit status $2) left, into $WORK/out/$1: read before anything applies it here.
+# What run $1 (exit status $2) left, into $WORK/out/$1: a solve's read before anything applies it here. $3... are
+# the puzzles of a hint job.
 take_down() {
-  local id="$1" rec="$RUNS/$1" out="$WORK/out/$1" p
+  local id="$1" rec="$RUNS/$1" out="$WORK/out/$1" p m signed=""
   rm -rf "$out" && mkdir -p "$out/rows" || return 1
   echo "$2" >"$out/rc"
   tail -c 200000 "$rec.log" >"$out/log"
@@ -58,33 +63,76 @@ take_down() {
   echo "$WORKER_MODEL" >"$out/model"
   echo "$WORKER_EFFORT" >"$out/effort"
   git rev-parse HEAD >"$out/base"
-  [ ! -s "$rec.fill" ] || cp "$rec.fill" "$out/fill.json"
-  if [ -s "tools/_ann_$id.json" ]; then
-    cp "tools/_ann_$id.json" "$out/ann.json"
+  if [ $# -eq 2 ]; then
+    [ ! -s "$rec.fill" ] || cp "$rec.fill" "$out/fill.json"
+    if [ -s "tools/_ann_$id.json" ]; then cp "tools/_ann_$id.json" "$out/ann.json"; signed=1; fi
+    for p in txt grant; do
+      [ ! -e "tools/_withdrawn_$id.$p" ] || cp "tools/_withdrawn_$id.$p" "$out/withdrawn.$p"
+    done
+  else
+    mkdir "$out/ann" "$out/withdrawn"
+    for m in "${@:3}"; do
+      if [ -s "tools/_ann_$m.json" ]; then cp "tools/_ann_$m.json" "$out/ann/$m.json"; signed=1; fi
+      for p in txt grant; do
+        [ ! -e "tools/_withdrawn_$m.$p" ] || cp "tools/_withdrawn_$m.$p" "$out/withdrawn/$m.$p"
+      done
+    done
+  fi
+  if [ -n "$signed" ]; then
     python3 -c 'import sys; sys.path.insert(0, "tools"); import apply_annotations; print(apply_annotations.session_model(*sys.argv[1:]) or "")' \
       "$(<"$out/sid")" "$id" >"$out/by"
     [ -s "$out/by" ] && [ -n "$(<"$out/by")" ] || rm -f "$out/by"
   fi
-  for p in txt grant; do
-    [ ! -e "tools/_withdrawn_$id.$p" ] || cp "tools/_withdrawn_$id.$p" "$out/withdrawn.$p"
-  done
   python3 tools/own_rows.py files | while IFS= read -r p; do
     [ -f "$p" ] && mkdir -p "$out/rows/$(dirname "$p")" && cp "$p" "$out/rows/$p"
   done
-  python3 tools/cloud_burn.py pack "$id" "$out"
+  python3 tools/cloud_burn.py pack "$out" "$id" "${@:3}"
 }
 
-# One puzzle: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
+# A hint job's run on the puzzles $2..., its task $1, as run_claude and pool_launch start it at home. The one resume
+# a puzzle that does not validate gets (_worker_finish) is had here, where the conversation is; home judges the
+# result the same, whatever this says.
+hint() {
+  local prompt="$1" id="$2" rec="$RUNS/$2" m wrong="" said="$WORK/said-$2" rc
+  shift
+  rm -f "$rec.bag"
+  python3 tools/annotate_check.py --view "$@" >/dev/null 2>&1
+  if [ $# -gt 1 ]; then
+    printf '%s\n' "$@" >"$rec.bag"
+    python3 tools/annotate_bag.py view "$@" >/dev/null
+    prompt=$(worker_bag_task "$rec.bag")
+  fi
+  worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt"
+  rc=$?
+  [ "$rc" -eq 0 ] || return "$rc"
+  for m in "$@"; do
+    [ ! -e "tools/_withdrawn_$m.txt" ] && [ -s "tools/_ann_$m.json" ] || continue
+    python3 tools/validate_annotations.py "$m" >"$said" 2>&1 ||
+      wrong+="$m (its annotations are tools/_ann_$m.json) does not validate:"$'\n'"$(worker_validate_errors "$said")"$'\n\n'
+  done
+  [ -n "$wrong" ] || return 0
+  wrong+="Fix those clues in the tools/_ann_<id>.json of their puzzle and nothing else, following tools/annotate_prompt.md, and run python3 tools/annotate_check.py <id> for each such puzzle until it reports clean. Do not commit. If a puzzle cannot be fixed honestly, leave it."
+  worker_annotate "$id" "$rec.log" "$rec.sid" "$wrong" "$wrong"
+  return 0
+}
+
+# One job: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
 # result pushed. The apply here only decides on that resume; home applies the fill again and judges.
 one() {
-  local id="$1" rec="$RUNS/$1" prompt rc
+  local id rec prompt rc ids=()
+  case "$1" in hint:*) IFS=, read -ra ids <<<"${1#hint:}" ;; esac
+  id="${ids[0]:-$1}" rec="$RUNS/${ids[0]:-$1}"
   prompt="${ANNOTATE_PROMPT//@/$id}"
-  worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt" "" "$rec.fill"
+  if [ ${#ids[@]} -gt 0 ]; then
+    hint "$prompt" "${ids[@]}"
+  else
+    worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt" "" "$rec.fill"
+  fi
   rc=$?
   # Its time was up, which is no verdict on the puzzle (failed_inputs.TRANSIENT reads this).
   [ "$rc" -ne 124 ] || echo "run timed out" >>"$rec.log"
-  take_down "$id" "$rc"
-  if [ "$rc" -eq 0 ]; then
+  take_down "$id" "$rc" ${ids[@]+"${ids[@]}"}
+  if [ "$rc" -eq 0 ] && [ ${#ids[@]} -eq 0 ]; then
     worker_apply "$id" "$rec.fill" "$rec.log" "$rec.verdict" "$rec.sid" "$rec.note"
     if [ $? -eq 3 ]; then
       worker_annotate "$id" "$rec.log" "$rec.sid" "$prompt" "$(<"$rec.note")" "$rec.fill"
@@ -136,7 +184,7 @@ case "$cmd" in
     printf '%s\n' "$@" >"$WORK/ids"
     setsid nohup tools/cloud_run.sh drive "$batch" >"$WORK/log" 2>&1 </dev/null &
     echo $! >"$WORK/pid"
-    echo "started $# puzzles, $WIDTH at a time" ;;
+    echo "started $# runs, $WIDTH at a time" ;;
   drive) drive ;;
   wait)
     [ -d "$WORK" ] || { echo "batch $batch is not started" >&2; exit 1; }
@@ -149,7 +197,7 @@ case "$cmd" in
     if [ -e "$WORK/done" ] || ! kill -0 "$(<"$WORK/pid")" 2>/dev/null; then echo "all done"; else echo "still running: wait again"; fi ;;
   report)
     read -r run _ <"$WORK/args" || exit 1
-    publish "Hint batch $batch: $(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") puzzles ran
+    publish "Hint batch $batch: $(cat "$WORK/finished" 2>/dev/null | wc -l) of $(wc -l <"$WORK/ids") runs ended
 
 $(tail -n 5 "$WORK/log")
 

@@ -2,7 +2,7 @@
 # The cloud side of a hint batch (tools/cloud_run.sh), run whole in a scratch clone with a stub worker:
 # it refuses to run at home; it pushes each run's result to claude/burn-<batch> and nothing to master; the
 # result is one home takes (tools/cloud_burn.py read_result); a refused fill is resumed once; runs cut off by
-# a limit stop the batch; the report commit ends it.
+# a limit stop the batch; the report commit ends it; a bag is one run, resumed once for what does not validate.
 #
 #     bash tests/test_cloud_run.sh
 set -uo pipefail
@@ -18,6 +18,9 @@ cd "$d/clone" || exit 1
 git config user.name t && git config user.email t@example.com
 mkdir tools
 cp "$REPO/tools/cloud_run.sh" tools/
+: >tools/annotate_check.py; : >tools/annotate_bag.py
+# times-12's hints fail until a resume has mended them.
+printf 'import os, sys\nif sys.argv[1] == "times-12" and not os.path.exists("tools/ok"): sys.exit("  ERROR: 1A: no")\n' >tools/validate_annotations.py
 grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_backfill.sh
 : >tools/claude_session.sh; : >tools/build_annotate_prompt.py
 # The modules the script asks, the real ones.
@@ -34,9 +37,14 @@ worker_annotate() {   # id log sidfile task note fill
   echo "01234567-89ab-cdef-0123-456789abcdef solve" >"$3"
   case "$1" in times-[4-9]*) echo "You've hit your weekly limit" >"$2"; return 1 ;; esac
   echo "ran $1${5:+ again: $5}" >"$2"
-  echo "{\"fill\": \"$1${5:+ mended}\"}" >"$6"
-  echo '{}' >"tools/_ann_$1.json"
+  if [ -n "${6:-}" ]; then echo "{\"fill\": \"$1${5:+ mended}\"}" >"$6"; echo '{}' >"tools/_ann_$1.json"; return; fi
+  echo "$1: ${5:-$4}" >>"$PWD/turns"
+  local m
+  for m in $(cat "${3%.sid}.bag" 2>/dev/null || echo "$1"); do echo "mended: ${5:+yes}" >"tools/_ann_$m.json"; done
+  [ -z "${5:-}" ] || : >tools/ok
 }
+worker_bag_task() { echo "bag of $(xargs <"$1")"; }
+worker_validate_errors() { cat "$1"; }
 worker_apply() { [ "$1" = times-2 ] && ! grep -q again "$3" && { echo "mend it" >"$6"; return 3; }; return 0; }
 EOF
 git add -A && git commit -qm base && git push -q origin HEAD:master
@@ -70,8 +78,19 @@ for row in subprocess.run(["git", "ls-tree", "-r", "refs/x", "results/times-1/"]
     meta, path = row.split("\t")
     mode, _, blob = meta.split()
     files[path.split("/", 2)[2]] = (mode, subprocess.run(["git", "cat-file", "blob", blob], capture_output=True).stdout)
-print("taken", len(cb.read_result("times-1", files)))
+print("taken", len(cb.read_result({"ids": ["times-1"], "solve": True}, files)))
 EOF
 )"
+
+# --- hints on held answers ---
+tools/cloud_run.sh start b-hint cw-2 opus medium hint:times-11,times-12 hint:times-13 >/dev/null
+check "a bag is one run" "2 of 2 finished" "$(tools/cloud_run.sh wait b-hint | tail -n 2 | head -n 1)"
+check "with the bag's task" "times-11: bag of times-11 times-12" "$(sed -n 1p turns)"
+check "what does not validate goes back to it, once" 1 "$(grep -c '^times-11: times-12 (its annotations' turns)"
+check "a puzzle of its own gets the burn's task" 1 "$(grep -c '^times-13: Annotate the crossword times-13 ' turns)"
+git fetch -q origin '+refs/heads/claude/burn-b-hint:refs/y'
+check "its puzzles' hints come under its first, with no fill" "results/times-11/ann/times-11.json results/times-11/ann/times-12.json results/times-13/ann/times-13.json" \
+  "$(git ls-tree -r --name-only refs/y | grep -E 'ann|fill' | xargs)"
+check "as they are after the mend" 'mended: yes' "$(git show refs/y:results/times-11/ann/times-12.json)"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

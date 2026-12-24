@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# The pre-reset burn's cloud lane: cold solves of the Annotate queue lent to Claude Code cloud sessions, and
+# The pre-reset burn's cloud lane: puzzles of the Annotate queue lent to Claude Code cloud sessions, and
 # their results landed here. Sourced by tools/prereset_backfill.sh, whose queue, pool and records it uses;
 # the leases, the choice of puzzles, the sending and the fetching are tools/cloud_burn.py's (its docstring
 # says how a puzzle is held by one side at a time, and what the setting is).
@@ -8,15 +8,16 @@
 # loop top. The slow parts run beside it: the pick, the send, the fetch.
 #
 # A result is landed as a run of the pool whose model call is already over (cloud_land): the shell writes the
-# records a local solve would have left and starts the subshell that applies the fill (pool_apply_fill), so
-# pool_reap commits it, or records its failure, through the lines a local run goes through.
+# records a local run would have left, a bag's list of puzzles among them, and starts the subshell that applies
+# the fill (pool_apply_fill), or the hints on answers already held (cloud_burn.py hints), so pool_reap commits
+# it, or records its failure, through the lines a local run goes through (worker_finish, worker_finish_bag).
 #
 # With no setting and nothing out, every function here returns at once.
 CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
 CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time between two picks
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
-CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~10 s each, no model
+CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-4}"        # results applied at once: python for ~10 s a puzzle, no model
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0
 CLOUD_POLL_PID=""
 CLOUD_PICKING=""              # the batch whose pick runs beside the pool
@@ -39,8 +40,10 @@ cloud_running() {   # id: 0 while a run of the pool has it
 # Whether puzzle $1 is lent out, asked at every launch: a stat for all but those. A result of it that has been
 # landed or judged is settled first, so a puzzle that is to be solved again next is not passed over.
 cloud_leased() {   # id
+  local lead=""
   [ -e "$CLOUD_DIR/lease/$1" ] || return 1
-  if [ -s "$CLOUD_DIR/in/$1/landing" ] && ! cloud_running "$1"; then cloud_settle "$1"; fi
+  read -r _ _ lead <"$CLOUD_DIR/lease/$1"
+  cloud_landed "${lead:-$1}"
   python3 tools/cloud_burn.py leased "$1"
   [ $? -ne 3 ] || return 1   # any other failure to say so leaves it lent out: never two runs
   CLOUD_SKIPPED[$1]=1
@@ -49,54 +52,102 @@ cloud_leased() {   # id
 # The committed state of puzzle $1's file, as its blob.
 cloud_blob() { git ls-files -s -- "$(puzzle_spec "$1")" | cut -d' ' -f2; }
 
-# The result of puzzle $1 is no longer a run of the pool: landed when its file was committed anew.
-# One a stopped burn was landing, its file as it was, is landed again by this one.
-cloud_settle() {   # id
-  local by was
-  read -r by was <"$CLOUD_DIR/in/$1/landing" || return 0
-  if [ "$(cloud_blob "$1")" != "$was" ]; then
-    python3 tools/cloud_burn.py settle "$1" landed
-  elif [ "$by" = "$$" ]; then
-    python3 tools/cloud_burn.py settle "$1" not-landed
+# Settle the result in/$1 when the pool has finished landing it. 1 while the pool still has it. Its `landing` file
+# is "<the shell's pid> <the id its run goes by>", then "<id> <blob>" for each puzzle that was being landed.
+cloud_landed() {   # the id the result came under
+  local by run
+  [ -s "$CLOUD_DIR/in/$1/landing" ] || return 0
+  read -r by run <"$CLOUD_DIR/in/$1/landing"
+  ! cloud_running "$run" || return 1
+  cloud_settle "$1" "$by"
+  return 0
+}
+
+# The result in/$1 is no longer a run of the pool: each of its puzzles is landed when its file was committed anew.
+# Those a stopped burn ($2 is not this shell) was landing, their files as they were, are landed again by this one.
+cloud_settle() {   # the id the result came under, the pid of the shell that landed it
+  local id was landed=() rest=()
+  while read -r id was; do
+    if [ "$(cloud_blob "$id")" != "$was" ]; then landed+=("$id"); else rest+=("$id"); fi
+  done < <(tail -n +2 "$CLOUD_DIR/in/$1/landing")
+  # A list a stop cut short names none: that result is landed again too.
+  [ "$2" = "$$" ] && [ $((${#landed[@]} + ${#rest[@]})) -gt 0 ] || rm -f "$CLOUD_DIR/in/$1/landing"
+  [ ${#landed[@]} -eq 0 ] || python3 tools/cloud_burn.py settle landed "${landed[@]}"
+  [ ${#rest[@]} -gt 0 ] || return 0
+  if [ "$2" = "$$" ]; then
+    python3 tools/cloud_burn.py settle not-landed "${rest[@]}"
   else
-    rm -f "$CLOUD_DIR/in/$1/landing"
+    for id in "${rest[@]}"; do discard_puzzle "$id"; done   # what the stopped one had half written
   fi
 }
 
-# Land the result of puzzle $1. Master changed the puzzle since the run read it: the result is about another
-# puzzle, so it goes and the puzzle is the queue's again.
-cloud_land() {   # id
-  local id="$1" in="$CLOUD_DIR/in/$1" rec="$RUNS/$1" run="/tmp/ct-prereset-$1" part
-  if ! git diff --quiet "$(<"$in/base")" HEAD -- "$(puzzle_spec "$id")" 2>/dev/null; then
-    echo "  [$id] changed while the cloud solved it: that result is dropped, the puzzle is queued again"
-    python3 tools/cloud_burn.py settle "$id" moved
-    queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at}")
-    return 0
+# Land the result in/$1. A puzzle of it that master changed since the run read it: the result is about another
+# puzzle, so its part goes and the puzzle is the queue's again. The rest are landed as one run of the pool, a
+# bag's under the first of them.
+cloud_land() {   # the id the result came under
+  local in="$CLOUD_DIR/in/$1" kind id ids=() moved=() keep=() specs=() rec run part changed
+  [ -s "$in/ids" ] || echo "$1" >"$in/ids"
+  mapfile -t ids <"$in/ids"
+  kind=$(cat "$in/kind" 2>/dev/null || echo solve)
+  for id in "${ids[@]}"; do specs+=("$(puzzle_spec "$id")"); done
+  if changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}" 2>/dev/null); then
+    for id in "${ids[@]}"; do
+      case "$changed" in *"/$id.json"*) moved+=("$id") ;; *) keep+=("$id") ;; esac
+    done
+  else
+    moved=("${ids[@]}")
   fi
+  if [ ${#moved[@]} -gt 0 ]; then
+    echo "  [${moved[*]}] changed while the cloud had it: that result is dropped, the puzzle is queued again"
+    python3 tools/cloud_burn.py settle moved "${moved[@]}"
+    queue=("${queue[@]:0:$at}" "${moved[@]}" "${queue[@]:$at}")
+    [ ${#keep[@]} -gt 0 ] || return 0
+  fi
+  id="${keep[0]}" rec="$RUNS/${keep[0]}" run="/tmp/ct-prereset-${keep[0]}"
   worker_forget "$rec.sid"
-  rm -f "$run".{txt,rc,apply,verdict,resume,resumed} "tools/_ann_$id.json" "tools/_withdrawn_$id.txt" "tools/_withdrawn_$id.grant"
+  rm -f "$run".{txt,rc,apply,verdict,resume,resumed}
+  for part in "${keep[@]}"; do rm -f "tools/_ann_$part.json" "tools/_withdrawn_$part.txt" "tools/_withdrawn_$part.grant"; done
   for part in model effort by; do
     rm -f "$rec.$part"
     [ ! -s "$in/$part" ] || cp "$in/$part" "$rec.$part"
   done
-  if [ -s "$in/fill.json" ]; then cp "$in/fill.json" "$rec.fill"; fi
-  if [ -s "$in/ann.json" ]; then cp "$in/ann.json" "tools/_ann_$id.json"; fi
-  for part in txt grant; do
-    [ ! -e "$in/withdrawn.$part" ] || cp "$in/withdrawn.$part" "tools/_withdrawn_$id.$part"
-  done
   if [ -e "$in/log" ]; then cp "$in/log" "$run.txt"; else : >"$run.txt"; fi
-  printf '%s solve\n' "$(<"$in/sid")" >"$rec.sid"
-  printf '%s %s\n' "$$" "$(cloud_blob "$id")" >"$in/landing"
+  if [ "$kind" = solve ]; then
+    if [ -s "$in/fill.json" ]; then cp "$in/fill.json" "$rec.fill"; fi
+    if [ -s "$in/ann.json" ]; then cp "$in/ann.json" "tools/_ann_$id.json"; fi
+    for part in txt grant; do
+      [ ! -e "$in/withdrawn.$part" ] || cp "$in/withdrawn.$part" "tools/_withdrawn_$id.$part"
+    done
+    printf '%s solve\n' "$(<"$in/sid")" >"$rec.sid"
+  else
+    for id in "${keep[@]}"; do
+      for part in txt grant; do
+        [ ! -e "$in/withdrawn/$id.$part" ] || cp "$in/withdrawn/$id.$part" "tools/_withdrawn_$id.$part"
+      done
+    done
+    id="${keep[0]}"
+    [ "$kind" != bag ] || printf '%s\n' "${keep[@]}" >"$rec.bag"
+    cat "$in/sid" >"$rec.sid"
+  fi
+  { echo "$$ $id"; for part in "${keep[@]}"; do echo "$part $(cloud_blob "$part")"; done; } >"$in/landing"
   pool_mark
   { rc=$(<"$in/rc")
-    if [ "$rc" -eq 0 ]; then
-      python3 tools/own_rows.py graft "$id" "$in/rows"
-      pool_apply_fill "$id"; echo "$?" >"$run.apply"
+    if [ "$kind" = solve ]; then
+      if [ "$rc" -eq 0 ]; then
+        python3 tools/own_rows.py graft "$id" "$in/rows"
+        pool_apply_fill "$id"; echo "$?" >"$run.apply"
+      fi
+    # A bag stopped by its turn limit ships what it finished (handle_failed_run), as at home.
+    elif [ "$rc" -eq 0 ] || { [ "$kind" = bag ] && grep -q "Reached max turns" "$run.txt"; }; then
+      python3 tools/cloud_burn.py hints "$in" "${keep[@]}"
     fi
     echo "$rc" >"$run.rc"; exit "$rc"; } &
-  POOL_SOLVING[$!]=1
+  [ "$kind" != solve ] || POOL_SOLVING[$!]=1
   POOL_RUNS[$!]="$id"
-  echo "  [$id] landing what the cloud solved"
+  case "$kind" in
+    solve) echo "  [$id] landing what the cloud solved" ;;
+    *) echo "  [${keep[*]}] landing the hints the cloud wrote" ;;
+  esac
 }
 
 # The ids a batch gave back go to the front of the queue, unless it has them already.
@@ -118,12 +169,13 @@ cloud_requeue() {
   echo "  ${#back[@]} puzzles the cloud gave back are next in the queue"
 }
 
-# Start a pick for a new batch beside the pool, off the queue past the launches now due.
+# Start a pick for a new batch beside the pool, off the queue past the launches now due: all of it, as the
+# pick skips for nothing what an earlier one ruled out.
 cloud_pick() {
   local batch
   batch="$(date +%m%d-%H%M%S)-$RANDOM"
   rm -f "$CLOUD_DIR"/pick-*   # what a pick left whose burn was re-execed: its leases run out by themselves
-  printf '%s\n' "${queue[@]:$((at + wide)):1000}" >"$CLOUD_DIR/pick-$batch.in"
+  printf '%s\n' "${queue[@]:$((at + wide))}" >"$CLOUD_DIR/pick-$batch.in"
   ( CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py pick "$batch" \
       <"$CLOUD_DIR/pick-$batch.in" >"$CLOUD_DIR/pick-$batch.out"
     : >"$CLOUD_DIR/pick-$batch.done" ) 9>&- &
@@ -160,12 +212,10 @@ cloud_picked() {
 
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
 cloud_tick() {   # stop
-  local now=${EPOCHREALTIME/[.,]/} want=0 busy=0 dir id line out
+  local now=${EPOCHREALTIME/[.,]/} want=0 busy=0 dir line out
   [ -d "$CLOUD_DIR" ] && [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
   for dir in "$CLOUD_DIR"/in/*/; do
-    [ -s "$dir/landing" ] || continue
-    id=$(basename "$dir")
-    if cloud_running "$id"; then busy=$((busy + 1)); else cloud_settle "$id"; fi
+    cloud_landed "$(basename "$dir")" || busy=$((busy + 1))
   done
   [ "${1:-0}" = 0 ] || return 0
   cloud_requeue

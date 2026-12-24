@@ -1062,11 +1062,8 @@ pool_launch() {
 # prompt says first what the per-puzzle backfill prompt says (the field loop
 # below): a re-parse of those hints only, nothing else touched.
 bag_prompt() {
-  local tmpl ids rule
-  tmpl=$(<tools/annotate_bag_prompt.md)
-  ids=$(tr '\n' ' ' <"$1")
-  tmpl="${tmpl//@FIRST@/$(head -n1 "$1")}"
-  tmpl="${tmpl//@IDS@/${ids% }}"
+  local tmpl rule
+  tmpl=$(worker_bag_task "$1")
   rule=$(bag_rule "${2:-}")
   if [ "$rule" = blog ]; then
     tmpl="These crosswords are already annotated, and their hints are fine except the clues the bag's view lists under \`blogFlagged\`: for each, the blog the puzzle is written up on marks a definition, type or building blocks that disagree with our hint (shown beside it under \`ourAnnotations\`). For each listed clue solve it fresh from the clue and answer. If the blog is right, write the corrected annotation (the definition, type or blocks, and every hint and walkthrough line that depends on them, in the same voice). If ours is right, do not rewrite it: list it under \"_keep\" with one sentence why ours stands. The blog can be wrong; never copy its wording. Change nothing else in any puzzle. $tmpl"

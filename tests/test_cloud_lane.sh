@@ -6,6 +6,7 @@
 #   - one the pool started before its lease stood is given back, never run twice;
 #   - a result is landed as a run of the pool, judged by worker_apply's caller, and its lease ends after;
 #   - one our checks refuse ends as not landed, and one whose puzzle changed meanwhile is dropped;
+#   - a bag is landed as one bagged run, without the puzzle of it that changed meanwhile;
 #   - a puzzle given back is next in the queue, once.
 #
 #     bash tests/test_cloud_lane.sh
@@ -30,6 +31,9 @@ import sys
 sys.path.insert(0, "$REPO/tools")
 import cloud_burn
 cloud_burn.home_only = lambda pid: None
+cloud_burn.solves = lambda pid: True
+cloud_burn.cold_held = lambda ids: set()
+cloud_burn.apply_hints = lambda folder, pids: print("hints", folder.rpartition("/")[2], *pids, file=open("$d/calls", "a"))
 cloud_burn.refused_at_home = lambda ids: set()
 sys.exit(cloud_burn.main(sys.argv[1:]))
 EOF
@@ -58,6 +62,7 @@ declare -A POOL_RUNS=() POOL_SOLVING=()
 queue=(done "$P-1" "$P-2" "$P-3" "$P-4")
 burn_model() { echo opus; }
 pool_mark() { :; }
+discard_puzzle() { echo "discard $1" >>"$d/calls"; }
 pool_apply_fill() { echo "applied $1 by $(cat "$RUNS/$1.by") $(cat "$RUNS/$1.fill") $(cat "tools/_ann_$1.json")" >>"$d/calls"; return "$(cat "$d/apply-rc")"; }
 echo 0 >"$d/apply-rc"
 settle_bg() { local n; for n in $(seq 100); do compgen -G "$CLOUD_DIR/$1" >/dev/null && return 0; sleep 0.1; done; return 1; }
@@ -70,8 +75,24 @@ import cloud_burn as cb
 pid, rc, base = sys.argv[2:]
 with cb.locked():
     cb._take(pid, "batch-r", time.time() + 99)
-cb.store(pid, {"rc": rc.encode(), "sid": b"01234567-89ab-cdef-0123-456789abcdef\n", "by": b"claude-opus-5-6\n", "model": b"opus\n",
+cb.store({"ids": [pid], "solve": True}, {"rc": rc.encode(), "sid": b"01234567-89ab-cdef-0123-456789abcdef\n", "by": b"claude-opus-5-6\n", "model": b"opus\n",
                "effort": b"high\n", "base": base.encode(), "log": b"its last words\n", "fill.json": b"FILL", "ann.json": b"ANN"})
+EOF
+}
+
+bag_result() {   # rc log id...: a bag's result home, its last puzzle withdrawn
+  command python3 - "$REPO/tools" "$(git rev-parse HEAD)" "$@" <<'EOF'
+import sys, time
+sys.path.insert(0, sys.argv[1])
+import cloud_burn as cb
+base, rc, log, *ids = sys.argv[2:]
+with cb.locked():
+    for pid in ids:
+        cb._take(pid, "batch-r", time.time() + 99)
+        cb._write_lease(pid, "batch-r", time.time() + 99, ids[0])
+cb.store({"ids": ids, "solve": False}, {"rc": rc.encode(), "sid": b"01234567-89ab-cdef-0123-456789abcdef\n",
+         "by": b"claude-opus-5-6\n", "model": b"opus\n", "effort": b"high\n", "base": base.encode(), "log": log.encode(),
+         f"withdrawn/{ids[-1]}.txt": b"cannot be done"})
 EOF
 }
 
@@ -148,10 +169,39 @@ check "a result on another puzzle than ours is dropped, the puzzle queued" " $P-
 
 # --- one an earlier burn was landing ----------------------------------------------
 echo 0 >"$d/apply-rc"
-result "$P-9" 0; echo "1 $(cloud_blob "$P-9")" >"$CLOUD_DIR/in/$P-9/landing"
+result "$P-9" 0; printf '1 %s\n%s %s\n' "$P-9" "$P-9" "$(cloud_blob "$P-9")" >"$CLOUD_DIR/in/$P-9/landing"
+: >"$d/calls"
 cloud_tick 0 >/dev/null
+check "what it had half written is put back first" "discard $P-9" "$(head -n 1 "$d/calls")"
 check "a landing a stopped burn left is done again" "$P-9" "${POOL_RUNS[*]}"
 wait "${!POOL_RUNS[@]}"; POOL_RUNS=(); cloud_tick 0
+
+# --- a bag ---------------------------------------------------------------------------
+for n in 11 12 13 14 15; do echo '{}' >"puzzles/$P/2000/$P-$n.json"; done
+git add -A && git commit -qm "more puzzles"
+queue=(done "$P-4") at=1
+bag_result 0 "all done" "$P-11" "$P-12" "$P-13"
+echo '{"new": 1}' >"puzzles/$P/2000/$P-11.json"; save "mended"
+: >"$d/calls"
+cloud_tick 0 >/dev/null
+check "the bag's changed puzzle is queued, the rest one run under the next" "$P-12 $P-11 $P-4" "${POOL_RUNS[*]} ${queue[*]:$at}"
+check "a run of hints solves nothing" "" "${POOL_SOLVING[${!POOL_RUNS[*]}]:-}"
+wait "${!POOL_RUNS[@]}"
+check "its hints are put on what is left of it, no fill" "hints $P-11 $P-12 $P-13" "$(cat "$d/calls")"
+check "the pool finishes it as a bag" "$P-12 $P-13" "$(worker_bag_ids "$RUNS/$P-12.sid" | xargs)"
+check "with its withdrawal" "cannot be done" "$(cat "tools/_withdrawn_$P-13.txt")"
+cloud_leased "$P-13"; check "a member is held while the pool has the bag" 0 $?
+cloud_leased "$P-11"; check "the changed one is free" 1 $?
+echo '{"hints": 1}' >"puzzles/$P/2000/$P-12.json"; save "Annotate $P-12"
+POOL_RUNS=()
+cloud_leased "$P-13"; check "one that did not ship is free with the bag" 1 $?
+check "each is counted by itself" "1 1 1" "$(log_of landed "$P-12") $(log_of not-landed "$P-13") $(log_of moved "$P-11")"
+check "and the result is gone" no "$([ -e "$CLOUD_DIR/in/$P-11" ] && echo yes || echo no)"
+: >"$d/calls"
+bag_result 1 "Error: Reached max turns (50)" "$P-14" "$P-15"
+cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"
+check "a bag at its turn limit ships what it finished, its status kept" "1 hints $P-14 $P-14 $P-15" "$(cat "/tmp/ct-prereset-$P-14.rc") $(cat "$d/calls")"
+POOL_RUNS=(); cloud_tick 0
 
 # --- given back --------------------------------------------------------------------
 queue=(done "$P-4" "$P-1") at=1

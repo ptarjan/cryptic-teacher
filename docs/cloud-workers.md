@@ -6,12 +6,14 @@ the work is; this file says how it is done here.
 ## A hint batch
 
 The hint burn (`tools/prereset_backfill.sh`) can lend part of its queue to cloud sessions. Such a task is
-headed "Hint batch" and names a batch, a branch `claude/burn-<batch>` and the ids of some puzzles.
+headed "Hint batch" and names a batch, a branch `claude/burn-<batch>` and its jobs. A job is one run: a puzzle's id
+(solve it cold, then hint it), `hint:ID` (its answers are held: hint it) or `hint:ID,ID,...` (a bag: the few clues
+due on each of several puzzles, in one run).
 
 **Rules for the session**
 
 - Run the four commands of the task, in order, and nothing else. `tools/cloud_run.sh` starts one worker
-  for each puzzle, several at a time; those do the solving and the hints. Do not solve, hint, mend or judge a
+  for each job, several at a time; those do the solving and the hints. Do not solve, hint, mend or judge a
   puzzle yourself, and do not edit files.
 - Push nothing yourself. The script pushes to `claude/burn-<batch>` and to nothing else. Never push to
   `master`, never open a pull request.
@@ -21,13 +23,17 @@ headed "Hint batch" and names a batch, a branch `claude/burn-<batch>` and the id
   judges it, and queues the puzzle again when that is right.
 - If `start` fails, say what it printed in your last message and stop.
 
-**What a batch pushes.** One commit a puzzle, on a branch that shares no history with `master`:
-`results/<id>/` with the run's exit status, log, fill, annotations and its rows of the shared tables. The last
+**What a batch pushes.** One commit a job, on a branch that shares no history with `master`: `results/<id>/`,
+a bag's under its first id, with the run's exit status, log, fill, annotations and its rows of the shared tables. The last
 commit is the report, with the trailers `Cloud-Usage`, `Cloud-Run` and `Cloud-Report`.
 
 **What happens to it.** The branch is data, never merged. `tools/cloud_burn.py` checks that each result
-holds only the files a run leaves, and the burn applies the fill and the annotations to the committed puzzle
-with the checks a local run gets (`tools/puzzle_worker.sh`), so a batch cannot publish anything by itself. The
+holds only the files such a run leaves, and the burn applies it to the committed puzzle with the checks a local
+run gets, so a batch cannot publish anything by itself: a fill and its annotations through `worker_apply`
+(`tools/puzzle_worker.sh`); hints on held answers through `cloud_burn.py hints`, which runs
+`annotate_check.py` as the session did, on the file and the list of due clues as home has them. A hint with nothing
+wrong on record is therefore never replaced, and one that does not spell the published answer is never written.
+A bag's puzzles are judged one by one, and one that `master` changed since is dropped and queued again. The
 leases that keep two machines off one puzzle are described in `tools/cloud_burn.py`. The branch is
 deleted some hours after its report.
 
@@ -42,5 +48,8 @@ python3 tools/cloud_burn.py status           # what is out, back and landed
 
 The setting is off by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
-repository: cold solves with no page image to read, no blog post to compare with, no unread preamble and no grid
-search (`cloud_burn.home_only`). The rest stay with the local burn.
+repository: no page image to read, no blog post to compare with, no unread preamble and no grid search
+(`cloud_burn.home_only`). Puzzles with a few clues due go in bags, chosen as the burn chooses its own
+(`tools/clue_bag.py`); a bag is never cut, so a batch may pass its size by the rest of one. What must stay home is
+remembered for a day and does not count against the next pick, so a long stretch of it does not hold up what
+stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how many can go and why the rest cannot.

@@ -92,6 +92,14 @@ worker_bag_ids() {   # sidfile
   local rec="${1%.sid}"
   if [ -s "$rec.bag" ]; then cat "$rec.bag"; else basename "$rec"; fi
 }
+# The task for a bag of puzzles (tools/annotate_bag_prompt.md): $1 its bag file, one id a line.
+worker_bag_task() {   # bagfile
+  local task ids
+  task=$(<tools/annotate_bag_prompt.md)
+  ids=$(tr '\n' ' ' <"$1")
+  task="${task//@FIRST@/$(head -n1 "$1")}"
+  printf '%s' "${task//@IDS@/${ids% }}"
+}
 # Take puzzle $2 off conversation $1's bag once its fate is settled; the bag file
 # goes with its last puzzle.
 worker_bag_drop() {   # sidfile id
