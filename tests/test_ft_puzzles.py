@@ -158,7 +158,7 @@ split = F.tg.split_by(rec, TINY)
 print("RUNON_SPLIT", [(e["number"], e["direction"], e["answer"]) for e in split["entries"]
                       if (e["number"], e["direction"]) in runon], "unsplit" in split)
 # fifteensquared-214562 typed the anagram mark onto the answer itself. Below
-# the clue a marked word is the wordplay's letters, so 15 has no answer.
+# the clue a marked word is the wordplay's letters, so 15 stays, unanswered.
 print("MARKED", show("""
 <table><tr><td>DOWN</td></tr>
 <tr><td>14</td><td><span>*SECATEURS</span></td><td>Uses crate ordering garden tool (9)</td></tr>
@@ -300,7 +300,7 @@ check("a one-word answer run across two lights, its second light's direction uns
       "[(2, 'down', 'BGLQV'), (3, 'down', 'DINSX')] False",
       field('RUNON_SPLIT'))
 check("an answer typed with the blog's anagram mark is read; marked letters under the clue are not",
-      '14d=SECATEURS|Uses crate ordering garden tool (9)',
+      '14d=SECATEURS|Uses crate ordering garden tool (9); 15d=|Pure sort of small packet (6)',
       field('MARKED'))
 check('a one-word answer cut between letters, no light under three, an unsaid direction both ways',
       "[[(18, 'across', 'PUT'), (23, 'across', 'RID')], [(18, 'across', 'PUT'), (23, 'down', 'RID')]]",

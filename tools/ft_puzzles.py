@@ -350,7 +350,11 @@ def read_entries(rendered, bare=False):
     for lights, lines in segments:
         clue, enum, printed = read_light(lines, bare)
         if printed is None:
-            continue
+            # A clue the blogger left unanswered (an empty answer cell) is
+            # still a light: it stays, blank, or the grid loses its number.
+            if not (len(lights) == 1 and enum and not tftt.is_continuation_line(clue)):
+                continue
+            printed = ""
         if len(lights) == 1:
             pieces = [(lights[0], re.sub(r"[^A-Z]", "", printed))]
         elif any(d is None for _n, d in lights) or len(tftt.answer_words(printed)) < len(lights):
