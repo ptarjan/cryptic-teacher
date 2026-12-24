@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "36 entries, 70 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "4-down": "RINGNET",
    "5-across": "SACKBUT",
@@ -42,8 +42,33 @@
    "30-across": "LAC",
    "31-across": "ELLIPSE",
    "32-across": "EARNEST"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LIGHTER",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TIME",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DOG",
+    "sure": 98,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "STAR",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +81,34 @@
    "clue": {
     "text": "The boat that is not itself when loaded",
     "enumeration": "7"
+   },
+   "solution": "LIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boat that is not itself when loaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The boat that is not itself when loaded",
+       "at": 0,
+       "note": "a cargo boat's name can also be a comparative about weight, and a full load makes that comparative untrue"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Loading goods makes any boat weigh more, so this one's name stops describing it the moment it does its work.",
+     "definitionFit": "A flat-bottomed barge for moving cargo has a name that also means 'weighing less', which it no longer does once full."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "itself"
+    }
    }
   },
   {
@@ -69,6 +122,41 @@
    "clue": {
     "text": "It flies a circuit with the R.A.F. formation",
     "enumeration": "7"
+   },
+   "solution": "LAPWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It flies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a circuit",
+       "at": 9,
+       "gives": "LAP",
+       "note": "a lap is one circuit of a track"
+      },
+      {
+       "words": "the R.A.F. formation",
+       "at": 24,
+       "gives": "WING",
+       "note": "a wing is an RAF unit made up of several squadrons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft goes round the airfield alongside a squadron.",
+     "walkthrough": "Everything in the clue points to an aeroplane, but the flier has feathers.",
+     "definitionFit": "It is a crested bird of the plover family, so it does fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flies"
+    }
    }
   },
   {
@@ -82,6 +170,40 @@
    "clue": {
     "text": "A vessel which no legal wrangle can produce",
     "enumeration": "7"
+   },
+   "solution": "GALLEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrangle can produce",
+       "at": 24,
+       "note": "a wrangle is a tussle, so the letters fight their way into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no legal",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "However long the lawyers argue, they will never come up with a ship.",
+     "walkthrough": "'No legal wrangle' reads as one phrase about a lawsuit; the first two words are only letters.",
+     "definitionFit": "It was a large sailing ship, used above all by Spain for trade and war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "legal"
+    }
    }
   },
   {
@@ -95,6 +217,30 @@
    "clue": {
     "text": "A non-waiter called from behind the bar",
     "enumeration": "4"
+   },
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A non-waiter",
+      "at": 0,
+      "meaning": "the proverb says that this and tide wait for no man"
+     },
+     {
+      "text": "called from behind the bar",
+      "at": 13,
+      "meaning": "the word a British publican calls out when the pub must close"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The picture is of pub staff, but 'waiter' means one who waits, and a proverb names something that never does.",
+     "definitionFit": "By proverb it waits for no man, and it is what the landlord shouts at the end of drinking hours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "non-waiter"
+    }
    }
   },
   {
@@ -115,7 +261,51 @@
      }
     ]
    },
-   "solution": "RINGNET"
+   "solution": "RINGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it might help you to get a salmon",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Telephone",
+       "at": 0,
+       "gives": "RING",
+       "note": "to ring someone is to telephone them"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 10,
+         "note": "about can mean turned to face the other way, as in 'about turn'"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Call the fishmonger at ten o'clock and you may secure a fine fish.",
+     "walkthrough": "'About ten' looks like a rough time of day; treat 'about' as an instruction.",
+     "definitionFit": "It is a kind of fishing tackle used to catch fish such as salmon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +319,42 @@
     "text": "Instrumental in dismissing an objection?",
     "enumeration": "7"
    },
-   "solution": "SACKBUT"
+   "solution": "SACKBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrumental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dismissing",
+       "at": 16,
+       "gives": "SACK",
+       "note": "to sack someone is to dismiss them from a job"
+      },
+      {
+       "words": "an objection",
+       "at": 27,
+       "gives": "BUT",
+       "note": "a but is an objection, as in 'no ifs or buts'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has played a key part in getting a protest thrown out.",
+     "walkthrough": "'Instrumental in' looks like 'helping to bring about'; here it points to music. The definition is loose, an adjective hinting at a noun.",
+     "definitionFit": "This is an early form of trombone, so it belongs among musical things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Instrumental"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +368,12 @@
     "text": "European who is mostly an untidy specimen",
     "enumeration": "7"
    },
-   "solution": "SLOVENE"
+   "solution": "SLOVENE",
+   "annotationWithheld": {
+    "why": "European who is mostly an untidy specimen (7): 'an untidy specimen' gives SLOVEN, which is most of the answer, but no clue word supplies the final E",
+    "clue": "European who is mostly an untidy specimen",
+    "answer": "SLOVENE"
+   }
   },
   {
    "number": 6,
@@ -163,7 +393,34 @@
      }
     ]
    },
-   "solution": "CHAINSTORE"
+   "solution": "CHAINSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A link in the consumer supply system?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A link in the consumer supply system?",
+       "at": 0,
+       "note": "links join up to make something, and here the thing they make is a set of shops under one owner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Link' looks like a mere figure of speech for a connection; take it as part of a row of joined metal rings.",
+     "definitionFit": "One of many branches under the same owner supplies shoppers with goods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "link"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +434,47 @@
     "text": "A great area this, it is in the middle of a nervous centre",
     "enumeration": "7"
    },
-   "solution": "BRITAIN"
+   "solution": "BRITAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great area this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle of",
+       "at": 25,
+       "note": "in the middle of says that one piece is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nervous centre",
+       "at": 42,
+       "gives": "BRAIN",
+       "note": "the brain is the centre of the nervous system"
+      },
+      {
+       "words": "it",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This large district lies at the heart of a jumpy, anxious town.",
+     "walkthrough": "'Great' is a nudge towards the island's full name, not just a remark about its size.",
+     "definitionFit": "The island commonly has 'Great' in front of its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +488,58 @@
     "text": "Gives instruction. to everyone in backward set",
     "enumeration": "7"
    },
-   "solution": "TEACHES"
+   "solution": "TEACHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 34,
+         "note": "backward means the letters run the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "everyone",
+       "at": 22,
+       "gives": "EACH",
+       "note": "each means everyone taken singly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient schoolmaster helps all the pupils in a slow class.",
+     "walkthrough": "'Backward set' suggests a class of slow learners, a set being a school group; both words work on letters.",
+     "definitionFit": "A person giving lessons is passing on knowledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +553,12 @@
     "text": "Willing, but not to take fight",
     "enumeration": "3"
    },
-   "solution": "ILL"
+   "solution": "ILL",
+   "annotationWithheld": {
+    "why": "Willing, but not to take fight (3): 'fight' looks like a misread 'flight', giving WILLING without WING, but then every word is wordplay and no word defines ILL",
+    "clue": "Willing, but not to take fight",
+    "answer": "ILL"
+   }
   },
   {
    "number": 10,
@@ -216,8 +569,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "The carriage to give a man a low?",
+    "text": "The carriage to give a man a tow?",
     "enumeration": "7"
+   },
+   "solution": "PULLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The carriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PULL MAN",
+     "parts": [
+      {
+       "words": "to give a man a tow",
+       "at": 13,
+       "note": "to tow is to haul along, and here the one being hauled is a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle is on hand to help a stranded chap along the road.",
+     "walkthrough": "'Carriage' suggests something horse-drawn, but this one runs on rails and is named after its American maker.",
+     "definitionFit": "George Pullman's company built luxurious railway coaches, and his name became the word for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -232,7 +615,12 @@
     "text": "The instrument which can play a varied air inside",
     "enumeration": "7"
    },
-   "solution": "OCARINA"
+   "solution": "OCARINA",
+   "annotationWithheld": {
+    "why": "The instrument which can play a varied air inside (7): 'a varied air inside' accounts for ARI inside the answer, and 'can play' might give C, N, A, but no clue word supplies the O",
+    "clue": "The instrument which can play a varied air inside",
+    "answer": "OCARINA"
+   }
   },
   {
    "number": 12,
@@ -245,6 +633,40 @@
    "clue": {
     "text": "Part of the white man's burden, but a mere detail",
     "enumeration": "4"
+   },
+   "solution": "ITEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mere detail",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of the words that come next is wanted, a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the white man's burden",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colonial duty that Kipling thought heavy is brushed aside as a trifle.",
+     "walkthrough": "'The White Man's Burden' is Kipling's 1899 poem about empire; the clue uses only its letters.",
+     "definitionFit": "A single entry on a list is one small particular among many."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -259,7 +681,41 @@
     "text": "In an inferior position, governed by a Welsh town?",
     "enumeration": "10"
    },
-   "solution": "UNDERNEATH"
+   "solution": "UNDERNEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an inferior position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "governed by",
+       "at": 25,
+       "gives": "UNDER",
+       "note": "to be under a ruler is to be governed by them"
+      },
+      {
+       "words": "a Welsh town",
+       "at": 37,
+       "gives": "NEATH",
+       "note": "Neath is a town in South Wales"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels humbled at being ruled from a small place in Wales.",
+     "walkthrough": "'Inferior' sounds like a matter of rank, but the plain sense is physical: lower down.",
+     "definitionFit": "Inferior comes from the Latin for lower, so it describes being below something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inferior"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,6 +734,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POLISHESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly smartens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "language",
+       "at": 19,
+       "gives": "POLISH",
+       "note": "Polish is the language of Poland"
+      },
+      {
+       "words": "points",
+       "at": 28,
+       "gives": "ES",
+       "note": "E and S are the compass points east and south"
+      },
+      {
+       "words": "up",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good speech undoubtedly improves the impression a person makes.",
+     "walkthrough": "The language is spelt exactly like the verb for shining shoes, but is said differently, which keeps it well disguised.",
+     "definitionFit": "To give something a shine or refine it is to make it look neater."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -291,6 +786,41 @@
    "clue": {
     "text": "Arm the vessel that's already armed",
     "enumeration": "7"
+   },
+   "solution": "GUNBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's already armed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arm",
+       "at": 0,
+       "gives": "GUN",
+       "note": "an arm, in the sense of a weapon, can be a gun"
+      },
+      {
+       "words": "the vessel",
+       "at": 4,
+       "gives": "BOAT",
+       "note": "a boat is a vessel that floats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone orders weapons to be fitted to a ship that has plenty.",
+     "walkthrough": "'Arm' reads as an order, but it is a noun, a weapon. The definition leans on 'the vessel' to say what is armed.",
+     "definitionFit": "A small warship carries heavy weapons as a matter of course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arm"
+    }
    }
   },
   {
@@ -304,6 +834,40 @@
    "clue": {
     "text": "An organization in for the fun of it obviously",
     "enumeration": "3"
+   },
+   "solution": "UNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An organization",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says the letters lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for the fun of it obviously",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club has plainly been joined just to have a good time.",
+     "walkthrough": "'In for the fun of it' reads as one idiom. 'Obviously' adds that the letters are there in plain sight.",
+     "definitionFit": "These are the initials of the United Nations Organization, as it was often called in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -318,7 +882,42 @@
     "text": "Prolongs, but ceases to care for?",
     "enumeration": "7"
    },
-   "solution": "EXTENDS"
+   "solution": "EXTENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prolongs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ceases to",
+       "at": 14,
+       "gives": "EX",
+       "note": "ex- marks what someone used to be or do, and has stopped"
+      },
+      {
+       "words": "care for",
+       "at": 24,
+       "gives": "TENDS",
+       "note": "to tend a patient is to care for them; the piece is in the 'he or she' form to match the definition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse drags out a case yet no longer looks after the patient.",
+     "walkthrough": "The question mark admits the liberty: 'ex-' is normally put before a noun, as in ex-wife, and here it is put before a verb.",
+     "definitionFit": "To make a visit or a deadline longer is to stretch it out in time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Prolongs"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,6 +930,29 @@
    "clue": {
     "text": "Pursue the animal",
     "enumeration": "3"
+   },
+   "solution": "DOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pursue",
+      "at": 0,
+      "meaning": "to follow someone closely and persistently, as a detective might"
+     },
+     {
+      "text": "the animal",
+      "at": 7,
+      "meaning": "a familiar four-legged pet that barks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one order to a hunter; cut it after the first word and each part gives the same answer.",
+     "definitionFit": "To follow someone's footsteps closely is one sense, and a household pet is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pursue"
+    }
    }
   },
   {
@@ -345,7 +967,53 @@
     "text": "Scoffing sham mixed spirit!",
     "enumeration": "7"
    },
-   "solution": "MOCKING"
+   "solution": "MOCKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scoffing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sham",
+       "at": 9,
+       "gives": "MOCK",
+       "note": "mock means sham, as in mock turtle soup"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 14,
+         "note": "things that are mixed have been stirred into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spirit",
+         "at": 20,
+         "gives": "GIN",
+         "note": "gin is a spirit, the kind that is drunk"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is greedily downing a fake cocktail.",
+     "walkthrough": "'Scoffing' can be eating greedily in British slang, which suits the drink beside it; here it has its older sense.",
+     "definitionFit": "To scoff at someone is to jeer or make fun of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scoffing"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +1027,58 @@
     "text": "It's not exactly in fashion for the milliner, for example",
     "enumeration": "7"
    },
-   "solution": "MODISTE"
+   "solution": "MODISTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the milliner, for example",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 20,
+       "gives": "MODE",
+       "note": "a mode is a fashion or style"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "not exactly",
+         "at": 5,
+         "note": "something not exactly as given is a loose version, so the letters may stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hat is a little too dated to please the woman who sells hats.",
+     "walkthrough": "'In fashion' reads as one phrase meaning stylish; split it, and 'in' does a job of its own.",
+     "definitionFit": "A person who makes or sells fashionable hats and dresses for women has this French-derived title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exactly"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1092,34 @@
     "text": "A theatre cry for Puss-in-Boots perhaps!",
     "enumeration": "7"
    },
-   "solution": "CATCALL"
+   "solution": "CATCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A theatre cry for Puss-in-Boots perhaps!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A theatre cry for Puss-in-Boots perhaps!",
+       "at": 0,
+       "note": "a noise of disapproval from an audience, whose name sounds like a summons for the pet in the pantomime"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Puss in Boots is the hero of a traditional British Christmas pantomime, so shouting for him in a theatre is quite natural.",
+     "definitionFit": "A shrill whistle or jeer from the audience is a theatre cry, and its name suggests summoning a feline."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cry"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1133,12 @@
     "text": "The top part of the boat's side has the beer down below",
     "enumeration": "7"
    },
-   "solution": "GUNWALE"
+   "solution": "GUNWALE",
+   "annotationWithheld": {
+    "why": "The top part of the boat's side has the beer down below (7): 'the beer down below' accounts for ALE at the foot of the answer, but no clue word supplies GUNW",
+    "clue": "The top part of the boat's side has the beer down below",
+    "answer": "GUNWALE"
+   }
   },
   {
    "number": 22,
@@ -400,6 +1151,47 @@
    "clue": {
     "text": "Street and row in unusual combination",
     "enumeration": "7"
+   },
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unusual",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "combination",
+       "at": 26,
+       "note": "a combination is a joining together, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Street",
+       "at": 0,
+       "gives": "ST"
+      },
+      {
+       "words": "row",
+       "at": 11,
+       "gives": "RANGE",
+       "note": "a range is a row or line, as of mountains or buildings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road and a noisy quarrel make an odd pairing.",
+     "walkthrough": "'Row' beside 'Street' suggests a public quarrel or a terrace of houses; the sense needed is simply a line of things.",
+     "definitionFit": "Something out of the ordinary is odd or peculiar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -414,7 +1206,30 @@
     "text": "Taciturnity worth more than silver",
     "enumeration": "7"
    },
-   "solution": "SILENCE"
+   "solution": "SILENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taciturnity",
+      "at": 0,
+      "meaning": "the habit of saying little or nothing"
+     },
+     {
+      "text": "worth more than silver",
+      "at": 12,
+      "meaning": "the proverb rates speech as silver and the lack of it as golden"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second part leans on the proverb that begins 'Speech is silver'; its other half awards the gold.",
+     "definitionFit": "Saying nothing is the plain sense, and a proverb calls it golden, which outranks silver."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silver"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1243,54 @@
     "text": "An upcoming writer has a tune of fabulous character",
     "enumeration": "7"
    },
-   "solution": "NEPTUNE"
+   "solution": "NEPTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabulous character",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upcoming",
+         "at": 3,
+         "note": "in a down answer, coming up means the letters climb the grid, so they read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 12,
+         "gives": "PEN",
+         "note": "a pen is a thing that writes"
+        }
+       ]
+      },
+      {
+       "words": "a tune",
+       "at": 23,
+       "gives": "TUNE",
+       "note": "the word tune is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promising young author has composed a wonderfully distinctive melody.",
+     "walkthrough": "'Fabulous' looks like praise; here it means belonging to fable and myth.",
+     "definitionFit": "The Roman god of the sea is a figure from myth, that is, from fable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 24,
@@ -439,10 +1301,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "What's left over after the day be fore is pretty high",
+    "text": "What's left over after the day before is pretty high",
     "enumeration": "7"
    },
-   "solution": "EVEREST"
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pretty high",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after means one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 23,
+       "gives": "EVE",
+       "note": "an eve is the day before, as in Christmas Eve"
+      },
+      {
+       "words": "What's left over",
+       "at": 0,
+       "gives": "REST",
+       "note": "the rest is what remains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remains of yesterday's joint have begun to smell rather strong.",
+     "walkthrough": "'High' of leftovers means smelling as if going off, as game does; here it is a matter of altitude.",
+     "definitionFit": "The world's tallest mountain is described with great understatement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1366,41 @@
      }
     ]
    },
-   "solution": "DUTCHUNCLE"
+   "solution": "DUTCHUNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who lectures one kindly",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Low country",
+       "at": 0,
+       "gives": "DUTCH",
+       "note": "the Netherlands is one of the Low Countries, and its adjective is Dutch"
+      },
+      {
+       "words": "relation",
+       "at": 12,
+       "gives": "UNCLE",
+       "note": "an uncle is a relation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member from Holland gives well-meant talks.",
+     "walkthrough": "'Low country' can suggest a flat landscape, but the Low Countries are the Netherlands and Belgium.",
+     "definitionFit": "The phrase means a person who gives frank, firm advice for the hearer's own good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Low"
+    }
+   }
   },
   {
    "number": 26,
@@ -475,6 +1413,41 @@
    "clue": {
     "text": "Small work that is produced by a painter",
     "enumeration": "4"
+   },
+   "solution": "OPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a painter",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a work, so 'small' calls for the abbreviation"
+      },
+      {
+       "words": "that is",
+       "at": 11,
+       "gives": "IE",
+       "note": "ie is the abbreviation of the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist turns out a miniature.",
+     "walkthrough": "'Small' looks like the size of a picture, but it tells you to shorten the word for a work.",
+     "definitionFit": "John Opie was an English portrait and history painter, born in Cornwall in 1761."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Small"
+    }
    }
   },
   {
@@ -488,6 +1461,34 @@
    "clue": {
     "text": "Is this board right? Yes, all right for you, jack!",
     "enumeration": "4"
+   },
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this board right? Yes, all right for you, jack!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this board right? Yes, all right for you, jack!",
+       "at": 0,
+       "note": "a jack is a sailor, and the word wanted goes in front of 'board' to give the sailor's term for right"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'I'm all right, Jack' is a British saying for smug selfishness. Here 'jack' is a sailor, for whom the right-hand side has its own name.",
+     "definitionFit": "Put before 'board', the word makes the nautical term for the right-hand side of a ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -502,7 +1503,42 @@
     "text": "A victim of upping water in Wales",
     "enumeration": "7"
    },
-   "solution": "SWANSEA"
+   "solution": "SWANSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Wales",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A victim of upping",
+       "at": 0,
+       "gives": "SWAN",
+       "note": "swan-upping is the yearly round-up on the Thames when these birds are caught and marked"
+      },
+      {
+       "words": "water",
+       "at": 19,
+       "gives": "SEA",
+       "note": "the sea is a large body of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has suffered from rising floods in the Welsh valleys.",
+     "walkthrough": "'Upping water' suggests a flood, but 'upping' belongs with 'victim': it is an old English ceremony of catching and marking birds.",
+     "definitionFit": "The definition says only where it is: this is a large coastal city in the south of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "upping"
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1552,40 @@
     "text": "Sue Kent to get an Oriental ornament",
     "enumeration": "7"
    },
-   "solution": "NETSUKE"
+   "solution": "NETSUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Oriental ornament",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 9,
+       "note": "to get can mean to become, so the letters before it turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sue Kent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Sue Kent is about to acquire a trinket from the East.",
+     "walkthrough": "'To get' is a thin signal for an anagram; the oddly specific name is the better clue that its letters are wanted.",
+     "definitionFit": "It is a small carved toggle, often of ivory, once worn on the sash of a Japanese robe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kent"
+    }
+   }
   },
   {
    "number": 30,
@@ -527,10 +1596,33 @@
    },
    "length": 3,
    "clue": {
-    "text": "Initally he's worth a lot in India",
+    "text": "Initially he's worth a lot in India",
     "enumeration": "3"
    },
-   "solution": "LAC"
+   "solution": "LAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initially he's",
+      "at": 0,
+      "meaning": "an RAF leading aircraftman is known by the initials of his rank"
+     },
+     {
+      "text": "worth a lot in India",
+      "at": 15,
+      "meaning": "an Indian word for a hundred thousand, used especially of rupees"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Initially' looks like 'at first', but it means 'by his initials'. The Indian number is also spelt 'lakh'.",
+     "definitionFit": "The initials stand for leading aircraftman, a junior RAF rank, and the word also means a hundred thousand rupees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Initially"
+    }
+   }
   },
   {
    "number": 31,
@@ -544,7 +1636,58 @@
     "text": "Mince pies, but measure first for shape",
     "enumeration": "7"
    },
-   "solution": "ELLIPSE"
+   "solution": "ELLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shape",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 24,
+       "note": "first says which piece stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "measure",
+       "at": 16,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length, used for cloth"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mince",
+         "at": 0,
+         "note": "to mince is to chop up small, so the letters are cut apart and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pies",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to size up the pastries before baking them.",
+     "walkthrough": "'Mince pies' reads as the Christmas treat; split it, and 'Mince' becomes an instruction.",
+     "definitionFit": "A flattened circle, or oval, is a geometrical figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mince"
+    }
+   }
   },
   {
    "number": 32,
@@ -558,7 +1701,41 @@
     "text": "Serious listener has a cosy spot",
     "enumeration": "7"
    },
-   "solution": "EARNEST"
+   "solution": "EARNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "listener",
+       "at": 8,
+       "gives": "EAR",
+       "note": "an ear is the organ that does the listening"
+      },
+      {
+       "words": "a cosy spot",
+       "at": 21,
+       "gives": "NEST",
+       "note": "a nest is a snug retreat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devoted radio fan has found a comfortable corner.",
+     "walkthrough": "'Serious listener' suggests a person who takes music gravely; the listener is only a part of the body.",
+     "definitionFit": "A person who is sincere and solemn in purpose is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
+   }
   }
  ]
 }
