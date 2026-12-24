@@ -27293,10 +27293,14 @@ def list_shown(d):
             if shown:
                 break
             try:
-                words = json.loads((CROPS / "titles" / name).read_text())["words"]
+                text = (CROPS / "titles" / name).read_text()
+                # (a page read holds thousands of words: parsed only where its text could show a caption)
+                if not listed_solution.MAY_SHOW.search(text):
+                    continue
+                words = json.loads(text)["words"]
             except (OSError, ValueError, KeyError, TypeError):
                 continue
-            shown = bool(listed_solution.captions(printed_lines([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5])))
+            shown = listed_solution.shows_list(printed_lines([(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]))
         _LISTED_SHOWN[str(d)] = shown
     return _LISTED_SHOWN[str(d)]
 

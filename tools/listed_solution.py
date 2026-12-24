@@ -10,6 +10,11 @@ CAPTION = re.compile(r"(?:(?<![a-z])y\W{0,2}|yester|(?<![a-z]))day\W{0,2}s?\W{0,
                      re.IGNORECASE)
 #: The Quick crossword's own list, printed on after the cryptic's in the same strip.
 QUICK = re.compile(r"quick\W{0,3}cr[o0]ss", re.IGNORECASE)
+#: A list's caption as a page's read leaves it: "Y'DAY'S", which only the caption writes so (its "SOLUTION" on another line
+#: or lost), or "Yesterday's" with the list's "ACROSS:" on its line. Evidence that a list is printed there, not the link.
+TORN_CAPTION = re.compile(r"(?<![a-z])y\W{0,2}day\W{0,2}s|yesterday\W{0,2}s.{0,20}?acr[o0]ss\s*[:;]", re.IGNORECASE)
+#: What the raw text of a page's read holds wherever CAPTION (its "Y" whole) or TORN_CAPTION could match a line of it.
+MAY_SHOW = re.compile(r"(?:y\W{0,2}|yester)day\W{0,2}s", re.IGNORECASE)
 #: A list's lines, in the caption's heights: at most this many (the 1940-45 lists run 6 to 12).
 LINES = 14
 #: A column is at least, and at most, this many caption heights wide.
@@ -22,9 +27,15 @@ def search_regions(grids, title, size):
     w, h = size
     out = [(max(0, x0 - 60), max(0, y1 - 60), min(w, x1 + 250), min(h, y1 + int(0.35 * (y1 - y0)))) for x0, y0, x1, y1 in grids]
     x0, _, _, y1 = (int(v) for v in title)
-    # (in pieces: the readers shrink a tall strip, and the small type is lost as on a whole page)
+    out.append((max(0, x0 - 150), min(y1, h - 1), min(w, x0 + 900), min(h, y1 + 2000)))
+    # (then in pieces: the readers shrink a tall strip, and the small type is lost as on a whole page)
     out += [(max(0, x0 - 150), top, min(w, x0 + 900), min(h, top + 800)) for top in range(y1, y1 + 2100, 700) if top < h - 100]
     return out
+
+
+def shows_list(rows):
+    """Whether a page's printed lines `rows` show a list's caption, whole or torn (not a solution grid's heading)."""
+    return any(CAPTION.search(text) or TORN_CAPTION.search(text) for text in (" ".join(w[4] for w in ws) for ws in rows))
 
 
 def captions(rows):

@@ -25,3 +25,9 @@ def test_a_worn_letter_no_crossing_checks_is_not_filed():
     words = {"CEREAL"}
     assert listed_solution.checked({"1-down": "OEREAL"}, entries, lambda light, w: w in words) == {}
     assert listed_solution.checked({"1-down": "ROWTON"}, entries, lambda light, w: w in words) == {"1-down": "ROWTON"}
+
+
+def test_a_torn_caption_is_evidence_and_a_grid_heading_is_not():
+    row = [(0, 0, 9, 9, "Y'DAY'S"), (10, 0, 19, 9, "ACROSS:")]
+    assert listed_solution.shows_list([row])
+    assert not listed_solution.shows_list([[(0, 0, 9, 9, "YESTERDAY'S"), (10, 0, 19, 9, "SOLUTION No. 8556")]])
