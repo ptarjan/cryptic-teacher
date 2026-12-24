@@ -29,9 +29,13 @@ drop = fn(burn, "drop_failed")
 assert "-eq 3" in drop and drop.index("-eq 3") < drop.index("worker_forget"), drop
 assert drop.index("continue") < drop.index("worker_forget")
 
-commit = fn(burn, "commit_puzzle")
-assert "WORKER_KEEP_CUTOFF_FIX=1 worker_finish" in commit
-assert "3)" in commit and "WAVE_FAILED_IDS+=" in commit
+assert "WORKER_KEEP_CUTOFF_FIX=1 worker_finish" in fn(burn, "finish_puzzle")
+done = fn(burn, "finished_puzzle")
+assert "3)" in done and "WAVE_FAILED_IDS+=" in done
+# Both ways to land a run, in the pool's shell and in a landing, go through those two.
+for step in ("finish_puzzle", "finished_puzzle"):
+    assert step in fn(burn, "commit_puzzle"), step
+assert "finish_puzzle" in fn(burn, "pool_land_job") and "finished_puzzle" in fn(burn, "pool_landed")
 
 fin = fn(worker, "worker_finish")
 assert fin.index("-eq 3") < fin.index("worker_forget") < fin.index("worker_clean")

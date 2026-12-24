@@ -58,7 +58,7 @@ CT_CLOUD_DIR="$d/cloud"; export CT_CLOUD_DIR
 CLOUD_PICK_SECS=0 CLOUD_POLL_SECS=999999 CLOUD_SAY_SECS=0
 CLOUD_POLL_US=${EPOCHREALTIME/[.,]/}   # no batch is asked of origin here (tests/test_cloud_burn.py does)
 RUNS="$d/runs" DRY_RUN=0 WAVE_WHAT=Annotate wide=1 at=1 ANNOTATE_EFFORT=medium
-declare -A POOL_RUNS=() POOL_SOLVING=()
+declare -A POOL_RUNS=() POOL_SOLVING=() POOL_CLOUD=()
 queue=(done "$P-1" "$P-2" "$P-3" "$P-4")
 burn_model() { echo opus; }
 pool_mark() { :; }
@@ -135,6 +135,7 @@ check "a stopping pool lands nothing" "" "${POOL_RUNS[*]}"
 cloud_tick 0
 pid=${!POOL_RUNS[*]}
 check "a result is a solving run of the pool" "$P-5 1" "${POOL_RUNS[*]} ${POOL_SOLVING[$pid]}"
+check "marked as the cloud's: no session of this machine's width" 1 "${POOL_CLOUD[$pid]}"
 wait "$pid"; rc=$?
 check "it ends as the cloud's run did, the fill applied" "0 0 0" "$rc $(cat "/tmp/ct-prereset-$P-5.rc" "/tmp/ct-prereset-$P-5.apply" | xargs)"
 check "with its author, fill, hints and rows" "graft $P-5 applied $P-5 by claude-opus-5-6 FILL ANN" "$(xargs <"$d/calls")"

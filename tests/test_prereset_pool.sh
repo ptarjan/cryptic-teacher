@@ -21,7 +21,10 @@
 #   - a puzzle held clues-only commits its clues-only file's removal with the
 #     grid its solve filed;
 #   - a sync that brings new shell code re-execs the pool onto it, the runs in
-#     flight adopted and committed by the new code, none lost or run twice.
+#     flight adopted and committed by the new code, none lost or run twice;
+#   - finished runs are landed in the background, at most POOL_LANES at once, the
+#     oldest first, runs starting meanwhile and the tree moving under none of them;
+#   - a landing that was killed is landed once more, then its conversation resumed.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SCRIPT="$REPO/tools/prereset_backfill.sh"
@@ -66,6 +69,7 @@ ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
           pool_replan pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_adopted_done pool_nothing_due \
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
+          pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
@@ -123,7 +127,9 @@ handle() {
   [ "$handled" = 4 ] && echo 4 >"$WIDTH_FILE"
   return 0
 }
-commit_puzzle() { handle ok "$1"; }
+# What a landing does in its own subshell, and what the pool's shell makes of its outcome.
+finish_puzzle() { WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""; }
+finished_puzzle() { handle ok "$1"; }
 handle_failed_run() { handle fail "$1"; }
 echo 2 >"$WIDTH_FILE"
 # At the first checkpoint that finds ten runs started, the width goes to 1: the
@@ -293,7 +299,7 @@ verdicts=$(awk -v gap="$POOL_LAUNCH_GAP" -v n="${#ids[@]}" '
   $1 == "after" && $2 == "failed=1" { failure_checkpoints++ }
   $1 == "after" {
     split($3, a, "="); avg = a[2]
-    # runs in flight may reach twice the width: a finished run waiting for its serial commit holds no session
+    # runs in flight may reach twice the width: a finished run waiting to be landed holds no session
     if (avg !~ /^[0-9]+\.[0-9][0-9]$/ || avg + 0 > 2 * maxw) bad_avg++
     if (avg + 0 > 1) concurrent++
   }
@@ -461,7 +467,7 @@ early_replan() {
 early=$(early_replan 2>/dev/null)
 check "a planner stopped after working its order out: the order is taken" "1 queue=a3 a2 a1" \
   "$(printf '%s\n' "$early" | grep -c '^--- re-plan done in [0-9]*s (planner [0-9?]*s): order taken') $(printf '%s\n' "$early" | grep '^queue=')"
-# An order ready while a finished run is committed is taken before the next is: the stub's commit lasts
+# An order that is ready is taken before the next finished run is seen to: the stub's reap lasts
 # until the order is there, and there is always one more finished run.
 ready_replan() {
   queue=(a1 a2 a3) at=0
@@ -472,7 +478,7 @@ ready_replan() {
   echo "queue=${queue[*]}"
 }
 ready=$(ready_replan 2>/dev/null)
-check "an order that is ready is taken before another finished run is committed" "1 queue=a3 a2 a1" \
+check "an order that is ready is taken before another finished run is seen to" "1 queue=a3 a2 a1" \
   "$(( $(printf '%s\n' "$ready" | grep -c '^reaped') <= 1 )) $(printf '%s\n' "$ready" | grep '^queue=')"
 # A reload asked (USR1/HUP) while the planner runs abandons the re-plan at once, instead of
 # waiting out POOL_PLAN_SECS with old code (reload_due holds while POOL_PLAN_BUSY): the planner is
@@ -577,6 +583,125 @@ pool_cold_held "pooltest-$$-stale" 2>/dev/null; stale_aged=$?
 check "a held answer older than its time to live is asked again" "1" "$stale_aged"
 COLD_HELD=() COLD_HELD_AT=()
 
+# --- landings -------------------------------------------------------------------
+# The pool with landings that take a while: a wave of runs ends at once, wider than the lanes.
+lanes_pool() (
+  finish_puzzle() {
+    WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
+    echo "land $1" >>"$EVENTS"; sleep 0.8; echo "landed $1" >>"$EVENTS"
+  }
+  wave_width() { echo 5; }
+  POOL_SYNC_SECS=2 POOL_LANES=3 POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
+  : >"$EVENTS"
+  queue=(); for i in $(seq 1 14); do queue+=("pooltest-$$-l$i"); done
+  at=0
+  run_pool "Annotate" "Annotate @ in @PATH@" 0
+)
+lanes_out=$(lanes_pool 2>&1)
+lanes_got=$(awk '$1 == "land" { n++; l[$2]++; if (n > most) most = n } $1 == "landed" { n-- }
+          $1 == "start" && n > 0 { during++ }
+          $1 == "sync" { if (n > 0) under++; if ($2 != "inflight=0") mid++ }
+          $1 == "ok" { ok[$2]++ }
+          END { a = 0; for (i in l) if (l[i] == 1) a++; b = 0; for (i in ok) if (ok[i] == 1) b++
+                print most, (during > 0), under + 0, (mid > 0), a, b }' "$EVENTS")
+check "landings run side by side up to POOL_LANES, runs start meanwhile, the tree moves under none, each id lands once" \
+  "3 1 0 1 14 14" "$lanes_got"
+[ "$lanes_got" = "3 1 0 1 14 14" ] || { cat "$EVENTS"; printf '%s\n' "$lanes_out" | tail -n 15; }
+
+# What pool_reap takes next, from the runs' last files alone (none of these pids is alive).
+lane_pick() (
+  POOL_RUNS=() POOL_LANDING=() POOL_ADOPTED=() POOL_CLOUD=() POOL_LANES=2 POOL_LAND_HOLD=0
+  local n=0 id a b
+  for id in old mid new; do
+    n=$((n + 1)); POOL_RUNS[$((99999990 + n))]="pooltest-$$-$id"
+    echo 0 >"/tmp/ct-prereset-pooltest-$$-$id.rc"
+  done
+  touch -d '3 hours ago' "/tmp/ct-prereset-pooltest-$$-old.rc"; touch -d '1 hour ago' "/tmp/ct-prereset-pooltest-$$-mid.rc"
+  next() { local p; p=$(pool_finished); if [ -z "$p" ]; then echo none; else echo "${POOL_RUNS[$p]##*-}"; fi; }
+  next
+  sleep 30 >/dev/null & a=$!
+  POOL_RUNS[$a]="pooltest-$$-a" POOL_LANDING[$a]=run
+  next
+  sleep 30 >/dev/null & b=$!
+  POOL_RUNS[$b]="pooltest-$$-b" POOL_LANDING[$b]=run
+  next                                              # both lanes taken
+  echo 1 >"/tmp/ct-prereset-pooltest-$$-new.rc"; next   # a failure needs no lane
+  printf 'x\ny\n' >"$RUNS/pooltest-$$-new.bag"; echo "Error: Reached max turns (52)" >"/tmp/ct-prereset-pooltest-$$-new.txt"
+  next                                              # a bag out of turns is landed, so it does
+  echo 0 >"/tmp/ct-prereset-pooltest-$$-b.land"; next   # a landing that ended is seen to first
+  unset "POOL_RUNS[$b]" "POOL_LANDING[$b]"; POOL_LAND_HOLD=1; next   # the tree waits to move
+  kill "$a" "$b" 2>/dev/null
+  rm -f "$RUNS/pooltest-$$-new.bag"
+)
+check "the oldest finished first, none past the lanes or while the tree waits to move, a failure at once, an ended landing before all" \
+  "old old none new none b none" "$(lane_pick 2>/dev/null | xargs)"
+
+# The width counts sessions: a run going, and a landing only at its fix run; not a finished run in
+# line, a landing's checks or a cloud result's.
+eval "$(sed -n '/^on_fix_run() {/,/^}/p' "$SCRIPT")"
+sessions() (
+  POOL_RUNS=() POOL_LANDING=() POOL_CLOUD=() POOL_ADOPTED=() POOL_ENDED=() POOL_FIXING=0 POOL_LANDER=""
+  local id pids=()
+  for id in srun sland scloud sended; do
+    sleep 30 >/dev/null & pids+=("$!")
+    POOL_RUNS[$!]="pooltest-$$-$id"
+  done
+  POOL_LANDING[${pids[1]}]=run POOL_CLOUD[${pids[2]}]=1
+  echo 0 >"/tmp/ct-prereset-pooltest-$$-sended.rc"
+  pool_live
+  ( POOL_LANDER="pooltest-$$-sland"; on_fix_run 1 ); pool_live
+  ( POOL_LANDER="pooltest-$$-sland"; on_fix_run 0 ); pool_live
+  # the average: the run that ended counts for the stretch it ended in, then no more
+  for id in 1 2; do
+    POOL_RUN_US=0 POOL_MARK_US=$(( ${EPOCHREALTIME/[.,]/} - 10000000 )); pool_mark
+    echo $(( (POOL_RUN_US + 5000000) / 10000000 ))
+  done
+  kill "${pids[@]}" 2>/dev/null
+)
+check "the width counts the sessions running" "1 2 1 2 1" "$(sessions 2>/dev/null | xargs)"
+
+# What a landing hands back reaches the queue of the pool's shell, and what it said the log in one piece.
+eval "real_$(sed -n '/^finished_puzzle() {/,/^}/p' "$SCRIPT")"
+outcome() (   # what the landing's worker_finish returns, [its mode]
+  finished_puzzle() { real_finished_puzzle "$@"; }
+  finish_puzzle() { echo "  checking $1"; echo "turns=${WORKER_TURN_LIMIT:-}" >&2; WORKER_BAG_AGAIN="a1" WORKER_BAG_REQUEUE="r1 r2"; return "$RC"; }
+  worker_failed() { echo "resumes $1"; }
+  POOL_RUNS=() POOL_LANDING=() WAVE_FAILED_IDS=() queue=(gone q1) at=1 RC="$1"
+  pool_land "pooltest-$$-o" Annotate "${2:-run}"
+  echo "busy=${#POOL_RUNS[@]}"
+  while [ ${#POOL_RUNS[@]} -gt 0 ]; do pool_reap; done
+  echo "queue=${queue[*]:1} failed=${WAVE_FAILED_IDS[*]:-} left=$(compgen -G "/tmp/ct-prereset-pooltest-$$-o.land*")"
+)
+check "a bag's reopened and unreached puzzles are next in the queue" \
+  "busy=1|  checking pooltest-$$-o|turns=|  [a1] solving it again next|queue=r2 r1 a1 q1 failed= left=" "$(outcome 0 | paste -sd'|')"
+check "a landing whose fix run was cut off is a failure, its conversation kept to resume" \
+  "resumes pooltest-$$-o|queue=q1 failed=pooltest-$$-o left=" "$(outcome 3 | tail -n 2 | paste -sd'|')"
+check "a bag out of turns lands what it finished, and is judged a failure once it has" \
+  "turns=1|queue=r2 r1 a1 q1 failed=pooltest-$$-o left=" "$(outcome 0 turn | grep '^turns\|^queue' | paste -sd'|')"
+
+# A landing killed part way leaves no outcome.
+killed() (   # how many of its tries are killed
+  finish_puzzle() {
+    echo "try" >>"$tree/tries"
+    [ "$(wc -l <"$tree/tries")" -gt "$KILLS" ] || kill -9 "$BASHPID"
+    WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
+  }
+  worker_land_rest() { echo "rest ${1##*-} ${3##*/}" >>"$EVENTS"; return "${REST:-0}"; }
+  worker_failed() { echo "resumes ${1##*-} $5" >>"$EVENTS"; }
+  finished_puzzle() { echo "ok ${1##*-}" >>"$EVENTS"; }
+  : >"$EVENTS"; : >"$tree/tries"
+  POOL_RUNS=() POOL_LANDING=() WAVE_FAILED_IDS=() queue=(gone q1) at=1 KILLS="$1"
+  pool_land "pooltest-$$-k" Annotate run
+  while [ ${#POOL_RUNS[@]} -gt 0 ]; do pool_reap >/dev/null; done
+  grep '^rest\|^ok\|^resumes' "$EVENTS"
+  echo "tries=$(wc -l <"$tree/tries" | tr -d ' ') next=${queue[1]##*-}"
+)
+check "a landing that was killed is landed once more, less what it had committed" \
+  "rest k HEAD|ok k|tries=2 next=q1" "$(killed 1 2>/dev/null | paste -sd'|')"
+check "one killed after its last commit is done" "rest k HEAD|tries=1 next=q1" "$(REST=1 killed 1 2>/dev/null | paste -sd'|')"
+check "killed twice, its conversation is resumed, next in the queue" \
+  "rest k HEAD|rest k HEAD|resumes k were stopped from outside|tries=2 next=k" "$(killed 9 2>/dev/null | paste -sd'|')"
+
 # A sync that brings new shell code: the pool re-execs itself onto it at its
 # loop top, adopts the runs in flight, reaps them with the new code, and goes
 # on with the queue. A harness of the pool's own functions stands in for the
@@ -595,6 +720,7 @@ REFUSED_WHY=""
 pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
+          pool_session pool_over pool_rc pool_turn_limited pool_finished pool_land pool_land_job pool_landed pool_sync_due \
           pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_topup pool_topup_room weekly_read reload_due pool_apply_fill; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }
@@ -622,7 +748,8 @@ run_claude() {
   case "$1" in *-x1) sleep 1.5 ;; *-x2|*-x3) sleep 4 ;; *) sleep 0.5 ;; esac
   echo "end $1" >>"$EVENTS"
 }
-commit_puzzle() { echo "ok $1 $CODE $$" >>"$EVENTS"; }
+finish_puzzle() { WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""; echo "ok $1 $CODE $$" >>"$EVENTS"; }
+finished_puzzle() { :; }
 handle_failed_run() { echo "fail $1 $CODE" >>"$EVENTS"; }
 sync_wave() {
   echo "sync ${#POOL_RUNS[@]}" >>"$EVENTS"
@@ -668,8 +795,8 @@ EVENTS="$REEXEC_EVENTS" IDS="$reexec_ids" SCRIPT="$SCRIPT" tree="$tree" \
   bash "$HARNESS" >"$tree/reexec-out" 2>&1
 check "the re-exec ran the harness to its end, onto the new code" "new" \
   "$(awk '$1 == "finished" { print $3 }' "$REEXEC_EVENTS")"
-# x1 ends first and its slot is refilled (x4, by the old code) before its commit
-# and before the sync that brings the new code, so three are in flight at the exec.
+# x1 ends first, and the sync that brings the new code waits for its landing while its slot is
+# refilled (x4, by the old code), so three are in flight at the exec.
 check "it adopted the three runs in flight" "3" \
   "$(awk '$1 == "adopted" { print NF - 2 }' "$REEXEC_EVENTS")"
 check "each id started once and committed once, none failed" "6 6 0" \

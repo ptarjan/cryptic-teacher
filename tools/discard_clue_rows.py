@@ -2,7 +2,7 @@
 """Drop the source_clue_wrong rows of one puzzle that its file does not show
 (or that correct nothing: validate_committed.clue_row_disk_problems).
 
-    python3 tools/discard_clue_rows.py ID
+    python3 tools/discard_clue_rows.py ID...
 
 A run that corrects an OCR'd clue writes two things: the printed text into the
 puzzle file and a row into tools/data/source_clue_wrong/. When the pre-reset
@@ -63,12 +63,23 @@ def drop_unshown(pid, data_dir=DATA):
 
 
 def main(argv):
-    if len(argv) != 1:
+    """1 when a puzzle's rows could not be judged; the others' are, all the same."""
+    if not argv:
         raise SystemExit(__doc__)
-    for eid in drop_unshown(argv[0]):
-        print(f"  [{argv[0]}] dropped its source_clue_wrong row for {eid}: the reverted file "
-              "does not show that clue")
+    rc = 0
+    for pid in argv:
+        try:
+            gone = drop_unshown(pid)
+        except Exception as why:
+            print(f"  [{pid}] its source_clue_wrong rows could not be checked: {type(why).__name__}: {why}",
+                  file=sys.stderr)
+            rc = 1
+            continue
+        for eid in gone:
+            print(f"  [{pid}] dropped its source_clue_wrong row for {eid}: the reverted file "
+                  "does not show that clue")
+    return rc
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

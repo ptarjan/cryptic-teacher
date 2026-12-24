@@ -202,9 +202,10 @@ check "and no unnamed puzzle's" "0" "$(git diff --cached -U0 -- $D | grep -c '"t
 # The whole batch commit: one commit, one subject naming both puzzles.
 git reset -q
 eval "$(sed -n '/^stage_puzzles() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
+eval "$(sed -n '/^puzzles_specs() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 eval "$(sed -n '/^worker_commit_batch() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 # shellcheck disable=SC2329  # called by the eval'd worker_commit_batch
-worker_settle() { echo "settle $1" >>"$ALERTS.settle"; }
+worker_settle_clean() { printf 'settle %s\n' "$@" >>"$ALERTS.settle"; }
 WORKER_BATCH_IDS=("$A" "$B")
 declare -A WORKER_BATCH_POST=([$A]="||" [$B]="||")
 worker_commit_batch Annotate >/dev/null

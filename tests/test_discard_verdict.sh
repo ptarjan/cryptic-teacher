@@ -39,6 +39,15 @@ echo "success clears the count"
 python3 -I tools/discard_alert.py clear g-3 --dir "$d"
 check "g-3 retries again after it annotated" "$(j g-3 "$REAL" '{}' "$d")" retry
 
+echo "a commit clears all its puzzles in one call, and landings that count at once lose nothing"
+for i in 1 2 3; do j "m-$i" "$REAL" '{}' "$d" >/dev/null; done
+python3 -I tools/discard_alert.py clear m-1 m-2 --dir "$d"
+check "the named ones are cleared, the other's count stands" \
+  "$(j m-1 "$REAL" '{}' "$d") $(j m-2 "$REAL" '{}' "$d") $(j m-3 "$REAL" '{}' "$d")" "retry retry ledger"
+for i in 1 2 3 4 5 6; do j "p-$i" "$REAL" '{}' "$d" >/dev/null & done; wait
+check "six counted side by side are all counted" \
+  "$(python3 -c 'import json, sys; print(sum(k.startswith("p-") for k in json.load(open(sys.argv[1]))))' "$d/counts.json")" 6
+
 echo "wired in: only the alert verdict wakes"
 check "alert is gated on the verdict" "$(grep -c '"\$verdict" = alert \] && alert "\$what \$id was discarded' tools/puzzle_worker.sh)" 1
 

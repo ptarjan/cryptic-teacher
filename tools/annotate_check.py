@@ -2418,6 +2418,17 @@ def reread(pid):
     return 0
 
 
+def reread_all(pids):
+    """reread() for each of `pids`; 0 when one was queued. One that fails is said and costs only itself."""
+    rc = 1
+    for pid in pids:
+        try:
+            rc = min(rc, reread(pid))
+        except (Exception, SystemExit) as why:
+            print(f"{pid}: no OCR re-read asked: {type(why).__name__}: {why}", file=sys.stderr)
+    return rc
+
+
 def withdrawn_path(path):
     """The marker a withdrawn run leaves for the harness (tools/puzzle_worker.sh)."""
     return default_input(path).with_name(f"_withdrawn_{path.stem}.txt")
@@ -2466,7 +2477,7 @@ def main(argv):
         print(hook(sys.stdin.read()))
         return 0
     if argv[0] == "--reread":
-        return reread(argv[1])
+        return reread_all(argv[1:])
     if argv[0] == "--refused" and len(argv) > 1:  # ID [SINCE]: the clues the checker refused, and the rule
         print(apply_annotations.refusal_summary(argv[1], argv[2] if len(argv) > 2 else ""))
         return 0

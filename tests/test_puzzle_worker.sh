@@ -678,6 +678,88 @@ out=$(batchflow cutoff)
 check "a cut-off bag commits what validated so far, keeping the cut-off puzzle bagged" \
   "$(grep '^commit' <<<"$out")|$(got rc)|$(got left)" "commit Annotate pw-a|3|pw-c pw-d "
 
+echo "a sound bag is checked in one process; any other answer leaves each puzzle to its own check"
+# shellcheck disable=SC2329,SC2034  # its stubs are called by the sourced worker, which reads its variables
+bagcheck() (   # what validate|loss that fails for the bag, or none
+  WORKER_JOB=test
+  . tools/puzzle_worker.sh
+  runs=$(mktemp -d); trap 'rm -rf "$runs"' EXIT
+  printf 'pw-a\npw-b\npw-c\n' >"$runs/pw-a.bag"; echo sid-9 >"$runs/pw-a.sid"; : >"$runs/log"
+  worker_withdrawn() { [ "$1" = pw-c ]; }
+  python3() {
+    echo "$(basename "$1") ${*:2}" >>"$runs/calls"
+    case "$2:$1:$BAD" in pw-a:*validate*:validate|pw-a:*loss*:loss) return 1 ;; esac
+  }
+  BAD="$2"
+  worker_check_bag "$1" "$runs/pw-a.sid" "$runs/log" >/dev/null
+  echo "calls=$(tr '\n' ';' <"$runs/calls" 2>/dev/null)"
+  echo "valid=$(printf '%s\n' "${!WORKER_BAG_VALID[@]}" | sort | xargs) whole=$(printf '%s\n' "${!WORKER_BAG_WHOLE[@]}" | sort | xargs)"
+  # the next run landed by this shell, a puzzle on its own: the bag's yes is not its answer
+  rm "$runs/pw-a.bag"
+  _worker_finish() { echo "later=${#WORKER_BAG_VALID[@]}${#WORKER_BAG_WHOLE[@]}"; }
+  worker_clean() { :; }
+  worker_finish pw-a Annotate "$runs/pw-a.sid" "$runs/log"
+)
+out=$(bagcheck Annotate none)
+check "one validator and one loss check for all, the withdrawn one left out" "$(got calls)" \
+  "validate_annotations.py pw-a pw-b;check_annotation_loss.py pw-a pw-b;"
+check "each is then answered for" "$(got valid)" "pw-a pw-b whole=pw-a pw-b"
+check "a later run of the same puzzle is asked again" "$(got later)" "00"
+out=$(bagcheck Annotate validate)
+check "one bad puzzle: none is answered for, each is validated by itself" "$(got valid)" " whole="
+out=$(bagcheck Annotate loss)
+check "one that lost a clue: each is asked for its own loss line" "$(got valid)" "pw-a pw-b whole="
+out=$(bagcheck "Backfill features for" none)
+check "a features bag, written to before its check, is asked nothing here" "$(got calls)$(got valid)" " whole="
+check "_worker_finish skips its check only for a puzzle the bag's answered for" \
+  "$(grep -c '\[ -z "\${WORKER_BAG_VALID\[\$id\]:-}" \] && ! python3 tools/validate_annotations.py "\$id"' tools/puzzle_worker.sh)" "1"
+
+echo "landings side by side commit one at a time"
+# shellcheck disable=SC2329,SC2030,SC2031  # its functions are called through worker_in_turn
+in_turn() (
+  repo=$(mktemp -d); trap 'rm -rf "$repo"' EXIT
+  . "$PWD/tools/puzzle_worker.sh"
+  cd "$repo" && git init -q . || exit 1
+  one() { echo "in $1" >>log; sleep 0.3; echo "out $1" >>log; return "$1"; }
+  for i in 1 2 3; do ( worker_in_turn one "$i"; echo "$?" >>rcs ) & done
+  wait
+  awk '$1 == "in" { n++; if (n > 1) bad = 1 } $1 == "out" { n-- } END { print bad ? "together" : "in turn" }' log
+  sort rcs | xargs
+  # one whose holder is killed is free again
+  ( worker_in_turn eval 'exec sleep 30' ) & held=$!
+  sleep 0.3; kill -9 "$held"; wait "$held" 2>/dev/null
+  worker_in_turn echo free
+)
+check "in turn, each with its own status, and a killed one's turn passes on" "$(in_turn 2>/dev/null | xargs)" "in turn 1 2 3 free"
+
+echo "a landing that was killed is landed again without what it had committed"
+# shellcheck disable=SC2329,SC2030,SC2031  # its stubs are called by the sourced worker
+land_rest() (   # the puzzles committed before the kill...
+  repo=$(mktemp -d); trap 'rm -rf "$repo"' EXIT
+  . "$PWD/tools/puzzle_worker.sh"
+  cd "$repo" && mkdir p tools && git init -q . && git config user.email t@t && git config user.name t || exit 1
+  puzzle_spec() { echo "p/$1.json"; }
+  worker_settle_clean() { [ $# -eq 0 ] || echo "settled=$*"; }
+  for p in pw-a pw-b pw-c; do echo old >"p/$p.json"; done
+  git add p && git commit -qm base; base=$(git rev-parse HEAD)
+  printf 'pw-a\npw-b\npw-c\n' >pw-a.bag; echo sid-9 >pw-a.sid
+  for p in pw-a pw-b pw-c; do echo new >"p/$p.json"; done
+  for p in "$@"; do git add "p/$p.json"; done
+  [ $# -eq 0 ] || git commit -qm "Annotate $# puzzles"
+  worker_land_rest pw-a pw-a.sid "${BASE-$base}" | grep '^settled'; echo "rc=${PIPESTATUS[0]}"
+  echo "left=$(xargs <pw-a.bag 2>/dev/null)"
+  echo "sid=$([ -e pw-a.sid ] && echo kept || echo gone)"
+)
+out=$(land_rest pw-a pw-c)
+check "the committed ones are settled and leave the bag, the rest are landed" \
+  "$(got settled)|$(got rc)|$(got left)|$(got sid)" "pw-a pw-c|0|pw-b|kept"
+out=$(land_rest)
+check "none committed: all of it is landed again" "$(got settled)|$(got rc)|$(got left)" "|0|pw-a pw-b pw-c"
+out=$(land_rest pw-a pw-b pw-c)
+check "all committed: nothing is left to land, and its records go" "$(got settled)|$(got rc)|$(got sid)" "pw-a pw-b pw-c|1|gone"
+out=$(BASE="" land_rest pw-a)
+check "with no commit to compare with, nothing is taken for committed" "$(got settled)|$(got left)" "|pw-a pw-b pw-c"
+
 echo "the burn bags in the Annotate pool and the shape-rule backfills, and a bag's ids stay held"
 check "pool_bag asks pool_bags first" \
   "$(awk '/^pool_bag\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c '^  pool_bags || return 0$')" "1"

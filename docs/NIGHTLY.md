@@ -59,6 +59,25 @@ The two scheduled jobs split the quota deliberately: the nightly's units, starte
 
 The hourly job is `tools/prereset_backfill.sh`.
 
+Its shell keeps the planned number of model runs going and does nothing slow
+itself. A run that finished is landed (checked, committed, pushed, its queue rows
+settled) in a background subshell, at most `CT_LAND_LANES` (3) at once, the oldest
+finished first:
+
+- **Side by side:** the checks. A bag's puzzles share one validator and one loss
+  check; if either refuses, each puzzle is checked by itself and a failing one
+  goes to its own fix run.
+- **One landing at a time** (`worker_in_turn`): the answers carried to a reprint,
+  the commit and its push. Every step on the git index holds `ct-index.lock`.
+- **The shell's alone:** the queue and the list of failed runs. A landing hands its
+  outcome back in `/tmp/ct-prereset-<id>.land`.
+
+The hourly sync, a reload and the re-exec onto new shell code wait until no
+landing is under way, and no landing starts while they wait; model runs go on.
+A run that finishes meanwhile keeps its `.rc` file, which is how the shell after a
+re-exec finds it. A landing that was killed is done once more, less what it had
+committed.
+
 The raw logs of the long jobs are for debugging; the logs Paul reads are written
 from them in plain words, one line per unit:
 

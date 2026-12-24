@@ -698,7 +698,23 @@ puzzle_specs() {   # id array-name
   for c in ${WORKER_CARRIED[$1]:-}; do _specs+=("$(puzzle_spec "$c")"); done
   return 0
 }
-# Give the reprint partner of puzzle $1 its answers in the same step
+# puzzle_specs for several puzzles, all of them into the array named $1, from one git call.
+puzzles_specs() {   # array-name id...
+  local -n _all="$1"
+  local id c
+  local -a clues=()
+  shift
+  _all=()
+  [ $# -gt 0 ] || return 0
+  for id in "$@"; do
+    _all+=("$(puzzle_spec "$id")")
+    clues+=("$(clues_spec "$id")")
+    for c in ${WORKER_CARRIED[$id]:-}; do _all+=("$(puzzle_spec "$c")"); done
+  done
+  while IFS= read -r c; do _all+=("$c"); done < <(git ls-files -- "${clues[@]}")
+  return 0
+}
+# Give the reprint partners of these puzzles their answers in the same step
 # (tools/carry_reprint_answers.py, the one implementation): the file the burn
 # is about to commit and its partner's go in one commit (puzzle_specs). Never
 # fails: a carry that errors leaves the puzzle's own commit as it was, and a
@@ -711,17 +727,28 @@ puzzle_specs() {   # id array-name
 # had answers). Only answers that agree with what a puzzle holds are written here; a
 # model fill the key corrects waits for tools/book_keys.py --write, whose commit carries
 # the row in tools/data/blind_misses.json this one does not.
-worker_carry() {   # id
-  local out c
-  WORKER_CARRIED[$1]=""
-  out=$(python3 tools/carry_reprint_answers.py --write "$1" 2>/dev/null) || out=""
-  case "$1" in
-    book-*) out+=$'\n'$(python3 tools/book_keys.py --puzzle "$1" 2>/dev/null) || true ;;
-  esac
-  for c in $(awk -v id="$1" '$2 == "<-" && $1 != id { print $1 }' <<<"$out" | sort -u); do
-    WORKER_CARRIED[$1]+="${WORKER_CARRIED[$1]:+ }$c"
-    echo "  [$1] carried its answers to $c" >&2
+worker_carry() {   # id...
+  local out id c from
+  local -A mine=()
+  for id in "$@"; do WORKER_CARRIED[$id]="" mine[$id]=1; done
+  if ! out=$(python3 tools/carry_reprint_answers.py --write "$@" 2>/dev/null); then
+    out=""
+    # One that errors costs only its own partner.
+    [ $# -eq 1 ] || for id in "$@"; do out+=$'\n'$(python3 tools/carry_reprint_answers.py --write "$id" 2>/dev/null) || true; done
+  fi
+  for id in "$@"; do
+    case "$id" in
+      book-*) out+=$'\n'$(python3 tools/book_keys.py --puzzle "$id" 2>/dev/null) || true ;;
+    esac
   done
+  # A partner that is one of these puzzles is in the commit as it is, and is no carry to put back.
+  while read -r c from; do
+    [ -z "${mine[$c]:-}" ] || continue
+    mine[$c]=1
+    [ -n "${WORKER_CARRIED[$from]+x}" ] || from=$1
+    WORKER_CARRIED[$from]+="${WORKER_CARRIED[$from]:+ }$c"
+    echo "  [$from] carried its answers to $c" >&2
+  done < <(awk '$2 == "<-" { print $1, $3 }' <<<"$out" | sort -u)
   return 0
 }
 # Put back the partners worker_carry wrote for $1, so none is left dirty.
@@ -745,6 +772,20 @@ restore_puzzle() {
 # lease (tools/nightly_worktree.sh), held for the whole run.
 index_lock() { exec 8>"$(git rev-parse --git-path ct-index.lock)"; flock 8; }
 index_unlock() { flock -u 8; exec 8>&-; }
+# "$@" with no other run's commit step beside it: the burn lands several finished runs at once
+# (tools/prereset_backfill.sh pool_land), and their checks run side by side, but the carry to a reprint
+# partner, the commit and its push are one run's at a time, in the order of the commits. fd 5: the push
+# starts a flusher that outlives it, so worker_commit closes it there.
+worker_in_turn() {   # command...
+  local rc lock
+  lock=$(git rev-parse --git-path ct-commit-turn.lock 2>/dev/null) || lock=""
+  [ -n "$lock" ] || { "$@"; return; }   # no lock path (a stubbed git): just run it
+  exec 5>"$lock"
+  flock 5
+  "$@"; rc=$?
+  exec 5>&-
+  return "$rc"
+}
 # One git command that rewrites the index (a checkout, a reset --keep, which on
 # this tree's index run for seconds) taken in turn with the runs' stage and
 # commit. Unlocked, the sync's tree-wide checkout held index.lock long enough to
@@ -828,10 +869,7 @@ clear_stale_index_lock() {
 # correct nothing, before they are staged: CI's tests/test_source_answer_wrong.py
 # refuses them after the commit landed (telegraph-19919 13-across, 11-21).
 drop_bad_clue_rows() {   # id...
-  local id
-  for id in "$@"; do
-    python3 tools/discard_clue_rows.py "$id" >&2 || true
-  done
+  python3 tools/discard_clue_rows.py "$@" >&2 || true
 }
 # Stage one puzzle for its commit: its pathspecs (puzzle_specs), and its rows
 # of fetch_puzzle.py with no sibling's (tools/own_rows.py). On failure nothing
@@ -855,13 +893,10 @@ stage_puzzle() {
 # stage_puzzle for several puzzles at once (one commit): every one's pathspecs,
 # then their rows in one own_rows call, which chains them onto HEAD's file.
 stage_puzzles() {   # id...
-  local -a spec all=()
-  local id try
+  local -a all
+  local try
   drop_bad_clue_rows "$@"
-  for id in "$@"; do
-    puzzle_specs "$id" spec
-    all+=("${spec[@]}")
-  done
+  puzzles_specs all "$@"
   for try in 1 2 3 4 5; do
     git add -A -- "${all[@]}" && python3 tools/own_rows.py stage "$@" && return 0
     # shellcheck disable=SC2046  # one path per line, none with a space
@@ -943,7 +978,7 @@ worker_commit() {   # subject paths...
   index_unlock
   # One alert text per job, so a GitHub outage that refuses every push
   # wakes the room once, not once per puzzle; the subject goes to the log.
-  tools/push_puzzle_commit.sh "$sha" || {
+  tools/push_puzzle_commit.sh "$sha" 5>&- || {
     echo "could not push $subject"
     alert "$WORKER_JOB committed puzzles it could not push — the site will not show them until the run's closing sync pushes them."
   }
@@ -1450,6 +1485,7 @@ _worker_failed_one() {   # id what notefile sidfile [how] [moved]
 # would fail for a sibling still mid-write.
 worker_finish() {   # id what sidfile log
   if [ -s "${3%.sid}.bag" ]; then worker_finish_bag "$@"; return; fi
+  WORKER_BAG_VALID=() WORKER_BAG_WHOLE=()   # an earlier bag's answers are about its own puzzles
   _worker_finish "$@"
   local rc=$?
   # 3 (only with WORKER_KEEP_CUTOFF_FIX set): the fix run was cut off (a limit, a crash) and the file still fails, so
@@ -1475,12 +1511,14 @@ worker_finish() {   # id what sidfile log
 worker_finish_bag() {   # leader what sidfile log
   local what="$2" sidfile="$3" log="$4" m rc before changed=0 same=0 lost=0 again=0 kept=0
   local -a seen=()
+  WORKER_REREAD=()
   WORKER_BAG_AGAIN=""
   WORKER_BAG_REQUEUE=""
   WORKER_BATCH_IDS=()
   WORKER_BATCH_ON=1
   local total=0
   total=$(worker_bag_ids "$sidfile" | wc -w)
+  worker_check_bag "$what" "$sidfile" "$log"
   for m in $(worker_bag_ids "$sidfile"); do
     cp "$log" "$log.$m" 2>/dev/null || : >"$log.$m"
     before=${#WORKER_BATCH_IDS[@]}
@@ -1493,7 +1531,8 @@ worker_finish_bag() {   # leader what sidfile log
       for m in "${seen[@]}"; do [ "$m" = "$1" ] || worker_clean "$m"; done
       # Cut off: what validated so far is committed now, the rest stays bagged.
       WORKER_BATCH_ON=""
-      worker_commit_batch "$what"
+      worker_reread_bag
+      worker_in_turn worker_commit_batch "$what"
       worker_bag_drop_all "$sidfile" "${seen[@]}"
       echo "  [$1] bag cut off at $m's fix run (it and the rest kept to resume); before it: $changed changed, $same produced no change, $lost not shipped, $again to solve again"
       return 3
@@ -1506,11 +1545,10 @@ worker_finish_bag() {   # leader what sidfile log
       *) lost=$((lost + 1)) ;;
     esac
     seen+=("$m")
-    # The caller's turn between two puzzles (the burn fills its free slots): a bag of 25 is a minute and more here.
-    [ -z "${WORKER_BETWEEN:-}" ] || "$WORKER_BETWEEN"
   done
   WORKER_BATCH_ON=""
-  worker_commit_batch "$what"
+  worker_reread_bag
+  worker_in_turn worker_commit_batch "$what"
   worker_bag_drop_all "$sidfile" "${seen[@]}"
   worker_forget "$sidfile"
   # Only now: the bag's own files are named after its leader, and a later member's fix run reads them.
@@ -1524,6 +1562,33 @@ worker_finish_bag() {   # leader what sidfile log
   fi
   echo "  [$1] bag of ${#seen[@]}: $changed changed$([ "$kept" -gt 0 ] && echo ", $kept kept ours"), $same produced no change, $lost not shipped, $again to solve again"
   return 0
+}
+# The two checks a sound bag passes whole, asked of all its puzzles in one process each: every python start
+# reads the corpus tables again, and a bag of 20 paid it 20 times a check (12-23: 1 s and more a puzzle).
+# The same check of the same files, so a yes for all of them is a yes for each, and _worker_finish does not
+# ask again (WORKER_BAG_VALID, WORKER_BAG_WHOLE). Any other answer says nothing here: each puzzle is then
+# checked by itself, as a puzzle that is no bag's is, and its own errors go to its own fix run. A withdrawn
+# puzzle is not asked about: it does not ship. Not for `features`: its puzzles are written to first.
+declare -gA WORKER_BAG_VALID=() WORKER_BAG_WHOLE=()
+worker_check_bag() {   # what sidfile log
+  local m out
+  local -a ids=()
+  WORKER_BAG_VALID=() WORKER_BAG_WHOLE=()
+  [ "$1" != "Backfill features for" ] || return 0
+  for m in $(worker_bag_ids "$2"); do worker_withdrawn "$m" "$3" >/dev/null || ids+=("$m"); done
+  [ ${#ids[@]} -gt 1 ] || return 0
+  VALIDATE_JOBS=1 python3 tools/validate_annotations.py "${ids[@]}" >/dev/null 2>&1 || return 0
+  for m in "${ids[@]}"; do WORKER_BAG_VALID[$m]=1; done
+  out=$(python3 tools/check_annotation_loss.py "${ids[@]}" 2>&1) || return 0
+  for m in "${ids[@]}"; do WORKER_BAG_WHOLE[$m]=1; done
+  echo "$out"
+}
+# The puzzles _worker_finish left for one annotate_check.py --reread, before their commit: the check reads
+# what HEAD does not hold yet.
+WORKER_REREAD=()
+worker_reread_bag() {
+  [ ${#WORKER_REREAD[@]} -eq 0 ] || python3 tools/annotate_check.py --reread "${WORKER_REREAD[@]}" || true
+  WORKER_REREAD=()
 }
 # Take each id off the bag: dealt with, committed (or left in the tree for the
 # uncommitted-puzzle sweep) once the batch's one commit has been tried.
@@ -1586,7 +1651,7 @@ _worker_finish() {
   [ "$what" != "Backfill features for" ] || [ -n "${WORKER_TURN_LIMIT:-}" ] ||
     python3 tools/empty_features.py "$id" >/dev/null 2>&1 || true
   vlog="$(mktemp "${TMPDIR:-/tmp}/cryptic-validate.XXXXXX")"
-  if ! python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
+  if [ -z "${WORKER_BAG_VALID[$id]:-}" ] && ! python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
     file=$(python3 tools/puzzle_paths.py "$id")
     # Only a preamble the puzzle lacks is wrong: no fix run can mend it (the run was told
     # to stop), so the puzzle is held now instead of buying a second session (audit 10-30).
@@ -1763,12 +1828,15 @@ _worker_finish() {
   fi
   # Solved-but-short is not a failure: the nulled clues ship as "answers only".
   # Say so, once, per puzzle.
-  loss=$(python3 tools/check_annotation_loss.py "$id" 2>&1) || [ -n "$partial" ] ||
-    alert "$WORKER_JOB left clues blank — $loss. They ship with no teaching ladder."
-  echo "$loss"
+  if [ -z "${WORKER_BAG_WHOLE[$id]:-}" ]; then
+    loss=$(python3 tools/check_annotation_loss.py "$id" 2>&1) || [ -n "$partial" ] ||
+      alert "$WORKER_JOB left clues blank — $loss. They ship with no teaching ladder."
+    echo "$loss"
+  fi
   # A printedClue this run filed on an OCR'd puzzle asks its scan to be read
   # again, so the OCR learns what the annotator mended.
-  python3 tools/annotate_check.py --reread "$id" || true
+  if [ -n "${WORKER_BATCH_ON:-}" ]; then WORKER_REREAD+=("$id")   # with the rest of its bag (worker_reread_bag)
+  else python3 tools/annotate_check.py --reread "$id" || true; fi
   if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ]; then
     # A blog re-check that filed "ours stands" (blog_compare.py --keep) wrote tools/data/blog_disagree/ (a shard)
     # and left the puzzle's file alone: that is the work, not a wasted run (11-03 12:25: 8 of 12 runs
@@ -1847,10 +1915,15 @@ _worker_finish() {
     WORKER_BATCH_POST[$id]="${partial:+p}|$verdict|$pending"
     return 0
   fi
+  worker_in_turn worker_commit_one "$id" "$what" "${partial:+p}" "$verdict" "$pending"
+}
+
+# Commit, push and settle the one puzzle _worker_finish passed, with the reprint partners it gives answers to.
+worker_commit_one() {   # id what partial verdict pending
+  local id="$1" what="$2" out
+  local -a spec
   worker_carry "$id"
   index_lock
-  local out
-  local -a spec
   puzzle_specs "$id" spec
   if ! out=$(stage_puzzle "$id" 2>&1); then
     index_unlock
@@ -1861,7 +1934,7 @@ _worker_finish() {
   # shellcheck disable=SC2046  # one path per line, none with a space
   worker_commit "$what $id" "${spec[@]}" $(python3 tools/own_rows.py paths) || { discard_carried "$id"; return 1; }
   WORKER_CARRIED[$id]=""
-  worker_settle "$id" "${partial:+p}" "$verdict" "$pending"
+  worker_settle "$id" "$3" "$4" "$5"
   echo "committed $what $id"
   return 0
 }
@@ -1869,17 +1942,52 @@ _worker_finish() {
 # What a committed puzzle changes in the ledgers: parked on what is still
 # failing, or cleared. $2 is "p" when clues were dropped to ship it.
 worker_settle() {   # id partial verdict pending
-  # A job that records what it changed (the pre-reset burn's scoped --tighten)
-  # names a file here; every puzzle a commit settles is one line in it.
-  [ -z "${WORKER_COMMITTED_IDS:-}" ] || printf '%s\n' "$1" >>"$WORKER_COMMITTED_IDS"
   if [ -n "$2" ] && [ "$3" = retry ]; then
-    : # Left unparked: the dropped clues are due, and the next pick is their tail.
+    worker_note_committed "$1" # Left unparked: the dropped clues are due, and the next pick is their tail.
   elif [ -n "$4" ]; then
+    worker_note_committed "$1"
     python3 tools/failed_inputs.py record annotate "$1" --judged --reason "$4" || true
   else
-    python3 tools/failed_inputs.py clear annotate "$1" >/dev/null
-    python3 tools/discard_alert.py clear "$1" --dir "$(worker_runs_root)/discards" || true
+    worker_settle_clean "$1"
   fi
+}
+# The puzzles nothing is still failing on: cleared, in one call a ledger.
+worker_settle_clean() {   # id...
+  [ $# -gt 0 ] || return 0
+  worker_note_committed "$@"
+  python3 tools/failed_inputs.py clear annotate "$@" >/dev/null
+  python3 tools/discard_alert.py clear "$@" --dir "$(worker_runs_root)/discards" || true
+}
+# A job that records what it changed (the pre-reset burn's scoped --tighten)
+# names a file here; every puzzle a commit settles is one line in it.
+worker_note_committed() { [ -z "${WORKER_COMMITTED_IDS:-}" ] || printf '%s\n' "$@" >>"$WORKER_COMMITTED_IDS"; }
+
+# A landing that was killed part way and is to be done again: the puzzles it had already committed (their
+# file moved between commit $3, where HEAD stood when it began, and HEAD, and is as HEAD has it) are settled and
+# leave the bag of sid file $2. Landed again, a file with nothing to commit would be recorded as a run that
+# wrote nothing. 0 when something is left to land; 1 when all of it had landed, its records gone.
+worker_land_rest() {   # id sidfile base
+  local id left=0 moved
+  local -a done=()
+  for id in $(worker_bag_ids "$2"); do
+    moved=0
+    [ -z "$3" ] || git --no-optional-locks diff --quiet "$3" HEAD -- "$(puzzle_spec "$id")" || moved=$?
+    if [ "$moved" = 1 ] &&
+       [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ]; then
+      done+=("$id")
+    else
+      left=$((left + 1))
+    fi
+  done
+  worker_settle_clean "${done[@]}"
+  for id in "${done[@]}"; do echo "  [$id] was committed before its landing was stopped"; done
+  if [ "$left" -gt 0 ]; then
+    worker_bag_drop_all "$2" "${done[@]}"
+    return 0
+  fi
+  worker_forget "$2"
+  for id in "${done[@]}"; do worker_clean "$id"; done
+  return 1
 }
 
 # One commit for every puzzle a bag finished and queued in WORKER_BATCH_IDS:
@@ -1891,15 +1999,12 @@ worker_settle() {   # id partial verdict pending
 # failed commit leaves one. Empties the queue either way.
 worker_commit_batch() {   # what
   local what="$1" out id subject post
-  local -a ids=("${WORKER_BATCH_IDS[@]}") specs=() one
+  local -a ids=("${WORKER_BATCH_IDS[@]}") specs clean=()
   WORKER_BATCH_IDS=()
   [ "${#ids[@]}" -gt 0 ] || return 0
-  for id in "${ids[@]}"; do worker_carry "$id"; done
+  worker_carry "${ids[@]}"
   index_lock
-  for id in "${ids[@]}"; do
-    puzzle_specs "$id" one
-    specs+=("${one[@]}")
-  done
+  puzzles_specs specs "${ids[@]}"
   if ! out=$(stage_puzzles "${ids[@]}" 2>&1); then
     index_unlock
     for id in "${ids[@]}"; do discard_carried "$id"; done
@@ -1911,9 +2016,12 @@ worker_commit_batch() {   # what
   # changed nothing) is settled below all the same but not listed (164738e46f2
   # named 20 puzzles and changed only the queue file).
   local -a named=()
+  local staged
+  staged=$(git --no-optional-locks diff --cached --name-only --no-renames -- "${specs[@]}")
   for id in "${ids[@]}"; do
-    puzzle_specs "$id" one
-    git --no-optional-locks diff --cached --quiet -- "${one[@]}" || named+=("$id")
+    for post in "$id" ${WORKER_CARRIED[$id]:-}; do
+      case "$staged"$'\n' in *"/$post.json"$'\n'*) named+=("$id"); break ;; esac
+    done
   done
   if [ "${#named[@]}" -eq 1 ]; then subject="$what ${named[0]}"
   elif [ "${#named[@]}" -eq 0 ]; then subject="$what: queue rows of ${#ids[@]} puzzles, no puzzle file changed"
@@ -1930,8 +2038,10 @@ worker_commit_batch() {   # what
   for id in "${ids[@]}"; do
     WORKER_CARRIED[$id]=""
     post="${WORKER_BATCH_POST[$id]}"
-    worker_settle "$id" "${post%%|*}" "$(cut -d'|' -f2 <<<"$post")" "${post#*|*|}"
+    if [ -z "${post%%|*}${post#*|*|}" ]; then clean+=("$id")
+    else worker_settle "$id" "${post%%|*}" "$(cut -d'|' -f2 <<<"$post")" "${post#*|*|}"; fi
     echo "committed $what $id"
   done
+  worker_settle_clean "${clean[@]}"
   return 0
 }

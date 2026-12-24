@@ -144,6 +144,7 @@ cloud_land() {   # the id the result came under
     echo "$rc" >"$run.rc"; exit "$rc"; } &
   [ "$kind" != solve ] || POOL_SOLVING[$!]=1
   POOL_RUNS[$!]="$id"
+  POOL_CLOUD[$!]=1
   case "$kind" in
     solve) echo "  [$id] landing what the cloud solved" ;;
     *) echo "  [${keep[*]}] landing the hints the cloud wrote" ;;

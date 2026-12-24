@@ -2,7 +2,7 @@
 """Decide whether a discarded annotation run is worth waking anyone for.
 
     python3 tools/discard_alert.py judge <ID> <validate-log> --dir DIR   # prints one verdict
-    python3 tools/discard_alert.py clear <ID> --dir DIR                  # the puzzle annotated
+    python3 tools/discard_alert.py clear <ID>... --dir DIR               # the puzzles annotated
 
 Verdicts (puzzle_worker.sh's _worker_finish acts on them):
   silent  nothing a person or a rerun can mend: the puzzle awaits a preamble, or
@@ -13,8 +13,11 @@ Verdicts (puzzle_worker.sh's _worker_finish acts on them):
   alert   the second discard, and its error class has not been seen before.
   ledger  the second discard of a class already seen: one line in DIR/discards.log.
 
-State, in DIR: counts.json (discards per puzzle), seen_classes.txt, discards.log.
+State, in DIR: counts.json (discards per puzzle), seen_classes.txt, discards.log. Each command holds
+DIR/.lock from its read to its write: the burn lands several finished runs at once.
 """
+import contextlib
+import fcntl
 import json
 import re
 import sys
@@ -45,11 +48,23 @@ def silent(puzzle, errors):
             and all(any(p in e for p in PREAMBLE_ERRORS) for e in errors))
 
 
+@contextlib.contextmanager
+def alone(d):
+    with open(d / ".lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def judge(pid, errors, puzzle, d):
     if silent(puzzle, errors):
         return "silent"
     d = Path(d)
     d.mkdir(parents=True, exist_ok=True)
+    with alone(d):
+        return count(pid, errors, d)
+
+
+def count(pid, errors, d):
     cf = d / "counts.json"
     counts = json.loads(cf.read_text()) if cf.exists() else {}
     counts[pid] = counts.get(pid, 0) + 1
@@ -68,21 +83,25 @@ def judge(pid, errors, puzzle, d):
     return "alert"
 
 
-def clear(pid, d):
+def clear(pids, d):
     cf = Path(d) / "counts.json"
-    if cf.exists():
+    if not cf.exists():
+        return
+    with alone(Path(d)):
         counts = json.loads(cf.read_text())
-        if counts.pop(pid, None) is not None:
-            cf.write_text(json.dumps(counts, sort_keys=True))
+        kept = {pid: n for pid, n in counts.items() if pid not in pids}
+        if len(kept) < len(counts):
+            cf.write_text(json.dumps(kept, sort_keys=True))
 
 
 def main(argv):
     if len(argv) < 4 or argv[0] not in ("judge", "clear") or "--dir" not in argv:
         print(__doc__.strip())
         return 2
-    d = argv[argv.index("--dir") + 1]
+    at = argv.index("--dir")
+    d = argv[at + 1]
     if argv[0] == "clear":
-        clear(argv[1], d)
+        clear(set(argv[1:at]), d)
         return 0
     import puzzle_paths
     from fetch_puzzle import read_puzzle_file

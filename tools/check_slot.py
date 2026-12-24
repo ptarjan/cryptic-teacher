@@ -16,7 +16,7 @@ the cgroup's memory limit. Without a limit (CI, a Mac) nothing is held.
   * In a burn session (CT_TASK_PUZZLE) a check whose parent has gone ends: at once
     while it waits, else at the next `leave_if_orphaned()`, which is only called
     between puzzles, never in the middle of a write.
-  * What the burn's own shell runs one at a time (SERIAL) is not held.
+  * What the burn's own shell and its few landings (prereset_backfill.sh pool_land) run (SERIAL) is not held.
 """
 import fcntl
 import os

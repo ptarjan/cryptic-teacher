@@ -9,7 +9,8 @@ check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected 
 tree="$(mktemp -d)"; trap 'rm -rf "$tree"' EXIT
 RUNS="$tree/runs"; mkdir -p "$RUNS"
 DRY_RUN=0 WAVE_WHAT="Backfill wordplay.delSingle for" wide=1 at=0
-POOL_RUNS=() queue=(lead)
+queue=(lead)
+pool_live() { echo 0; }
 declare -A SHAPE_RULE_OF=()
 eval "$(sed -n '/^pool_what() {/,/^}/p;/^bag_rule() {/,/^}/p;/^bag_field() {/,/^}/p;/^pool_bags() {/,/^}/p;/^pool_bag() {/,/^}/p;/^pool_is_tail() {/,/^}/p' "$SCRIPT")"
 CT_CLOUD_DIR="$tree/no-cloud" . "$REPO/tools/cloud_lane.sh"   # nothing is lent out: the queue passes through
