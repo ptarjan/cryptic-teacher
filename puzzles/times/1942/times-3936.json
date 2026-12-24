@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -172,11 +173,32 @@
     "enumeration": "5"
    },
    "solution": "EMIRS",
-   "annotationWithheld": {
-    "why": "They rule me, sir: EMIRS is an anagram of ME SIR, but no word signals the anagram; 'rule' is needed for the definition 'They rule', so it would do two jobs as the indicator",
-    "clue": "They rule me, sir",
-    "answer": "EMIRS",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "me, sir",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A downtrodden man tells a gentleman who gives him his orders.",
+     "walkthrough": "'rule' seems to have 'me' as its object; stop after 'rule' and the definition is complete.",
+     "definitionFit": "These are Muslim princes or chieftains, who govern their territories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "me"
+    }
    }
   },
   {
@@ -627,33 +649,29 @@
    "annotation": {
     "definitions": [
      {
-      "text": "ages",
-      "at": 11
+      "text": "How Cheops ages!",
+      "at": 0
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "How",
-       "at": 0,
-       "note": "how asks in what manner the letters should be arranged, so they are to be put in another order"
-      }
-     ],
      "parts": [
       {
        "words": "Cheops",
-       "at": 4
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A remark that an Egyptian pharaoh is growing old.",
-     "walkthrough": "'Ages' looks like a verb, with Cheops, the pharaoh of the Great Pyramid, growing old; it is a plural noun.",
-     "definitionFit": "Both words are plural nouns for long periods of history."
+     "surface": "Someone remarks on how old the Egyptian pharaoh is looking.",
+     "walkthrough": "The whole clue hints at the answer: a pharaoh dead for some 4,500 years grows older by whole eras, not by birthdays. His name inside it also supplies the letters.",
+     "definitionFit": "Cheops built the Great Pyramid some 4,500 years ago, so his age is counted in long periods of history."
     },
     "features": {
-     "aptDefinition": false,
+     "aptDefinition": true,
+     "joke": "pun",
      "misdirectedWord": "ages"
     }
    }

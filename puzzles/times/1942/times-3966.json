@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -426,10 +427,32 @@
     "enumeration": "5"
    },
    "solution": "MABEL",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Blame her ?': the answer is an anagram of 'Blame' defined by 'her', but no word in the clue signals the anagram.",
-    "clue": "Blame her ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Blame",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a woman is the guilty one.",
+     "walkthrough": "'her' is all the definition there is: it asks for a woman's name.",
+     "definitionFit": "The pronoun stands for a woman, and this is a female first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blame"
+    }
    }
   },
   {
