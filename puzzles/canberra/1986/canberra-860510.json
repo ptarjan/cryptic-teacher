@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "27 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "STARTER",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "STROKE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "STRAIT",
+    "sure": 91,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "OUTSIDER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,31 @@
    "clue": {
     "text": "Man with gun in jumper",
     "enumeration": "7"
+   },
+   "solution": "STARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man with gun",
+      "at": 0,
+      "meaning": "the official who fires the pistol to set a race going"
+     },
+     {
+      "text": "jumper",
+      "at": 16,
+      "meaning": "one who gives a sudden jump, as from fright"
+     }
+    ],
+    "explanation": {
+     "surface": "An armed fellow is wearing a woolly pullover.",
+     "walkthrough": "In Britain and Australia a jumper is a sweater, which is the picture; here it is somebody who leaps when surprised.",
+     "definitionFit": "The official fires a pistol to begin a race; to start is also to jump with surprise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumper"
+    }
    }
   },
   {
@@ -42,6 +95,57 @@
    "clue": {
     "text": "Apparent self-contradictions in usual fuss about sex",
     "enumeration": "9"
+   },
+   "solution": "PARADOXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparent self-contradictions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "usual",
+       "at": 32,
+       "gives": "PAR",
+       "note": "par is the normal or expected standard, as in 'par for the course'"
+      },
+      {
+       "words": "fuss",
+       "at": 38,
+       "gives": "ADO",
+       "note": "ado is a fuss, as in Much Ado About Nothing"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 43,
+         "note": "about can mean turned round, so what it governs is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sex",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are strangely inconsistent when they get worked up over bedroom matters.",
+     "walkthrough": "'fuss about sex' reads as one phrase, but 'about' is an instruction and not 'concerning'.",
+     "definitionFit": "These are statements that seem to deny themselves yet may be true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -55,6 +159,30 @@
    "clue": {
     "text": "Blow for oarsman",
     "enumeration": "6"
+   },
+   "solution": "STROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "a hit, as with a cane or an axe"
+     },
+     {
+      "text": "oarsman",
+      "at": 9,
+      "meaning": "the rower nearest the stern, who sets the pace for the crew"
+     }
+    ],
+    "explanation": {
+     "surface": "A rower suffers a nasty setback.",
+     "walkthrough": "'Oarsman' suggests any rower, but one particular seat in the boat is meant.",
+     "definitionFit": "It can be a hit with a cane or axe, or the crew member who sets the rowing rate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blow"
+    }
    }
   },
   {
@@ -68,6 +196,41 @@
    "clue": {
     "text": "Round club made from shrub",
     "enumeration": "8"
+   },
+   "solution": "OLEANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrub",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Round",
+       "at": 0,
+       "gives": "O",
+       "note": "a round shape is the ring-shaped letter O"
+      },
+      {
+       "words": "club",
+       "at": 6,
+       "gives": "LEANDER",
+       "note": "Leander is a famous English rowing club, based at Henley-on-Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has whittled a stout golf club or cudgel out of a bush.",
+     "walkthrough": "'Round club' sounds like something to hit with; the club here is one whose members row.",
+     "definitionFit": "It is an evergreen Mediterranean bush with showy, poisonous flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -91,6 +254,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDFATHERTHAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiar runner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 35,
+       "note": "perhaps suggests one possible arrangement, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mother held fast",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jogger everyone knows may have been grabbed and kept by a parent.",
+     "walkthrough": "A 'runner' in crosswords is often a river, since it flows; 'Familiar' points to the affectionate name for London's.",
+     "definitionFit": "It is the affectionate personification of the river that flows through London."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -104,6 +302,44 @@
    "clue": {
     "text": "Taking up cause of dispersed Poles in USA",
     "enumeration": "8"
+   },
+   "solution": "ESPOUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking up cause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispersed",
+       "at": 19,
+       "note": "dispersed means scattered, so the letters are spread into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poles",
+       "at": 29
+      },
+      {
+       "words": "USA",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone champions Polish emigrants scattered across America.",
+     "walkthrough": "Read 'Taking up' and 'cause' together as a noun phrase: the act of adopting a belief or movement.",
+     "definitionFit": "It is the adoption and support of an idea or movement, as well as an old word for a wedding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -115,8 +351,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "She had cause to week in . rising to order",
+    "text": "She had cause to weep in rising to order",
     "enumeration": "5"
+   },
+   "solution": "NIOBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She had cause to weep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 25,
+         "note": "rising means going up, so in a down light what it governs is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "order",
+       "at": 35,
+       "gives": "OBE",
+       "note": "the OBE is a British honour, the Order of the British Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was in tears as she stood up when commanded.",
+     "walkthrough": "In Greek myth her children were all killed by Apollo and Artemis, and she wept until she turned to stone.",
+     "definitionFit": "In Greek myth she mourned her slaughtered children and became a weeping rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -130,6 +411,48 @@
    "clue": {
     "text": "After, a time certain to find correction",
     "enumeration": "7"
+   },
+   "solution": "ERASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correction",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "After says that one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a time",
+       "at": 7,
+       "gives": "ERA",
+       "note": "an era is a period of time"
+      },
+      {
+       "words": "certain",
+       "at": 14,
+       "gives": "SURE",
+       "note": "sure means certain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wait long enough and the mistake is bound to be put right.",
+     "walkthrough": "The comma is there to mislead: 'After' belongs with 'a time', and 'certain' stands alone.",
+     "definitionFit": "Rubbing out a mistake is one way of putting it right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -143,6 +466,30 @@
    "clue": {
     "text": "Hard-pressed in narrow passage",
     "enumeration": "6"
+   },
+   "solution": "STRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard-pressed",
+      "at": 0,
+      "meaning": "an old adjective for being tight, squeezed or in difficulties, as in 'dire' circumstances"
+     },
+     {
+      "text": "narrow passage",
+      "at": 16,
+      "meaning": "a slim channel of water joining two seas, such as the one at Gibraltar"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is squeezed and struggling in a tight corridor.",
+     "walkthrough": "The two halves read as one scene of someone stuck; cut after 'Hard-pressed' and each half gives the same word.",
+     "definitionFit": "As an old adjective it means tight or in difficulties; as a noun it is a slim sea channel like Gibraltar's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
    }
   },
   {
@@ -154,8 +501,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "He may be able lo talk over mad pilot",
+    "text": "He may be able to talk over mad pilot",
     "enumeration": "8"
+   },
+   "solution": "DIPLOMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be able to talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 23,
+       "note": "over can mean turned over or upset, so the letters it governs are tumbled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mad pilot",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smooth talker might calm a crazed airman and take charge.",
+     "walkthrough": "'talk over' looks like one phrase, and 'mad' looks like the anagram signal; 'mad' is in fact part of the fodder, and 'over' does the mixing.",
+     "definitionFit": "An envoy earns a living by negotiation, so skill in speaking is expected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -175,6 +556,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BREAKOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terminate proceedings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "opening",
+       "at": 27,
+       "gives": "BREAK",
+       "note": "a break is an opening, a gap or a lucky chance"
+      },
+      {
+       "words": "no longer available",
+       "at": 35,
+       "gives": "OFF",
+       "note": "a dish that is off the menu can no longer be had"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meeting is wound up once the vacancy on offer has been filled.",
+     "walkthrough": "'Off' in this sense is what a British waiter says of a dish that has run out.",
+     "definitionFit": "To end talks or an engagement abruptly is to call a halt to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -188,6 +604,50 @@
    "clue": {
     "text": "Acceptable fuels rendered serviceable",
     "enumeration": "6"
+   },
+   "solution": "USEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "serviceable",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Acceptable",
+       "at": 0,
+       "gives": "U",
+       "note": "U is short for upper-class, so socially acceptable, in the British 'U and non-U' distinction"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rendered",
+         "at": 17,
+         "note": "rendered can mean made into something else, so the letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fuels",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coal and oil of a decent standard are put into working condition.",
+     "definitionFit": "Something serviceable does a practical job and is of help."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rendered"
+    }
    }
   },
   {
@@ -201,6 +661,51 @@
    "clue": {
     "text": "Rode off fast smelling of something?",
     "enumeration": "8"
+   },
+   "solution": "REDOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smelling of something",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 5,
+         "note": "off can mean gone bad or not right, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rode",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "fast",
+       "at": 9,
+       "gives": "LENT",
+       "note": "Lent is the Christian period of fasting before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider gallops away at speed, trailing a suspicious odour.",
+     "walkthrough": "'Rode off fast' is a hurried exit on the surface, but 'fast' is a time of going without food.",
+     "definitionFit": "The word means giving off a scent, and is usually followed by 'of'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -214,6 +719,58 @@
    "clue": {
     "text": "More robust member of the audience takes it back",
     "enumeration": "8"
+   },
+   "solution": "HEARTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More robust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 35,
+       "note": "takes means takes in, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "member of the audience",
+       "at": 12,
+       "gives": "HEARER",
+       "note": "someone in an audience is a listener, one who hears"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 44,
+         "note": "back means going the other way, so what it governs is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdier theatregoer returns something to the shop.",
+     "walkthrough": "'takes it back' reads as one action, but 'takes' and 'back' are separate instructions.",
+     "definitionFit": "Both are comparatives describing someone stronger and more vigorous in health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -226,6 +783,40 @@
    "length": 9,
    "clue": {
     "text": "Official refund for pounding extra beat"
+   },
+   "solution": "TAXREBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official refund",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pounding",
+       "at": 20,
+       "note": "pounding means beating to bits, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "extra beat",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman gets his money back for walking an additional round.",
+     "walkthrough": "'pounding' and 'beat' suggest a patrolling policeman, but only one of them is an instruction.",
+     "definitionFit": "It is money returned by the revenue office to someone who has paid too much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pounding"
+    }
    }
   },
   {
@@ -239,6 +830,58 @@
    "clue": {
     "text": "Partisan head irregularly receiving periodical payment",
     "enumeration": "8"
+   },
+   "solution": "ADHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partisan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "receiving",
+       "at": 26,
+       "note": "one piece is given another, which is added to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "irregularly",
+         "at": 14,
+         "note": "irregularly means not in the normal order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "head",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "periodical payment",
+       "at": 36,
+       "gives": "RENT",
+       "note": "rent is paid at regular intervals, such as weekly or monthly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leader of a faction gets instalments of money at odd intervals.",
+     "walkthrough": "'Partisan head' suggests a guerrilla chief, and 'irregularly' seems to describe the payments; split after 'Partisan'.",
+     "definitionFit": "Both nouns mean a loyal follower of a party or cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -252,6 +895,30 @@
    "clue": {
     "text": "Stranger not given much of a chance",
     "enumeration": "8"
+   },
+   "solution": "OUTSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stranger",
+      "at": 0,
+      "meaning": "a person who does not belong to the group or place"
+     },
+     {
+      "text": "not given much of a chance",
+      "at": 9,
+      "meaning": "describes a runner at long odds, thought unlikely to win the race"
+     }
+    ],
+    "explanation": {
+     "surface": "A newcomer in town is dismissed before anyone gets to know them.",
+     "walkthrough": "The second half is about betting: it describes a horse that the bookmakers do not expect to win.",
+     "definitionFit": "It is a person from elsewhere, and also a competitor at long odds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chance"
+    }
    }
   },
   {
@@ -265,6 +932,40 @@
    "clue": {
     "text": "Free one soul for flight",
     "enumeration": "7"
+   },
+   "solution": "UNLOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for flight",
+       "at": 14,
+       "note": "letters put to flight scatter in all directions, so they settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one soul",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single spirit is released to soar away.",
+     "walkthrough": "'Free' looks like an adjective or a command to release a spirit; it is the verb that is defined.",
+     "definitionFit": "Both are verbs meaning to release from ties, although the 'un-' here only strengthens the sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -278,6 +979,56 @@
    "clue": {
     "text": "Is fish-roe ordered by former bishop of Seville?",
     "enumeration": "7"
+   },
+   "solution": "ISIDORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former bishop of Seville",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "fish",
+       "at": 3,
+       "gives": "ID",
+       "note": "id is another spelling of ide, a freshwater fish of the carp family"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ordered",
+         "at": 12,
+         "note": "ordered means put into order, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roe",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired Spanish cleric may have asked the waiter for a plate of caviar.",
+     "walkthrough": "The hyphen in 'fish-roe' hides a break: 'fish' gives a short name, and only 'roe' is rearranged.",
+     "definitionFit": "The saint of that name was archbishop there in the early 7th century and compiled an encyclopedia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -291,6 +1042,49 @@
    "clue": {
     "text": "Job to see French husband in shrub",
     "enumeration": "8"
+   },
+   "solution": "TAMARISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrub",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to see",
+       "at": 4,
+       "note": "one word is made to look out on both sides of another, so it goes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Job",
+       "at": 0,
+       "gives": "TASK",
+       "note": "a task is a job or piece of work"
+      },
+      {
+       "words": "French husband",
+       "at": 11,
+       "gives": "MARI",
+       "note": "mari is the French word for husband"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is hard work spotting a Parisian spouse among the bushes.",
+     "walkthrough": "The containment signal is loose: 'to see' stands for one word having the other within its view.",
+     "definitionFit": "It is a feathery bush with tiny pink or white flowers, often planted by the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -304,6 +1098,49 @@
    "clue": {
     "text": "Having little flesh puts me in a frightful rage",
     "enumeration": "6"
+   },
+   "solution": "MEAGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having little flesh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 25
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "frightful",
+         "at": 33,
+         "note": "frightful means dreadful or in a terrible state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rage",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skinny person is furious about their figure.",
+     "walkthrough": "The word usually describes a small amount now, but its older sense, from the French 'maigre', is thin.",
+     "definitionFit": "Its original sense is lean or thin, of a person or animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frightful"
+    }
    }
   },
   {
@@ -317,6 +1154,47 @@
    "clue": {
     "text": "Delight quiet novice with comfort",
     "enumeration": "6"
+   },
+   "solution": "PLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 8,
+       "gives": "P",
+       "note": "P is short for piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "novice",
+       "at": 14,
+       "gives": "L",
+       "note": "L is the plate shown by a learner driver in Britain and Australia"
+      },
+      {
+       "words": "comfort",
+       "at": 26,
+       "gives": "EASE",
+       "note": "ease is a state of comfort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy young nun is cheered by some consoling words.",
+     "walkthrough": "'Delight' looks like a noun, or a command to cheer someone, and it is the verb that is wanted.",
+     "definitionFit": "As verbs, both mean to give someone happiness or satisfaction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -330,6 +1208,51 @@
    "clue": {
     "text": "Saul's cousin as jumping bean king",
     "enumeration": "5"
+   },
+   "solution": "ABNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saul's cousin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "jumping",
+         "at": 17,
+         "note": "jumping means leaping about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bean",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 30,
+       "gives": "R",
+       "note": "R is short for rex, the Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative of a biblical monarch performs as ruler of the lively Mexican beans.",
+     "definitionFit": "In the Bible he commanded the army of the first king of Israel, his kinsman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "jumping"
+    }
    }
   },
   {
@@ -349,6 +1272,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADAMBEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a literary hero",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First male",
+       "at": 0,
+       "gives": "ADAM",
+       "note": "Adam is the first man in the Bible"
+      },
+      {
+       "words": "church historian",
+       "at": 11,
+       "gives": "BEDE",
+       "note": "Bede was the monk who wrote the Ecclesiastical History of the English People in the 8th century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pioneering chronicler of religion is destined for fame in novels.",
+     "walkthrough": "'First male church historian' reads as one person, but it is two: a man from Genesis and an English monk.",
+     "definitionFit": "He is the carpenter who gives George Eliot's first novel, of 1859, its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
    }
   },
   {
@@ -362,6 +1320,41 @@
    "clue": {
     "text": "Tree providing instrument-light",
     "enumeration": "8"
+   },
+   "solution": "HORNBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "instrument",
+       "at": 15,
+       "gives": "HORN",
+       "note": "a horn is a brass musical instrument"
+      },
+      {
+       "words": "light",
+       "at": 26,
+       "gives": "BEAM",
+       "note": "a beam is a ray of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trunk has been wired up to illuminate a dashboard dial.",
+     "walkthrough": "The hyphen in 'instrument-light' suggests a lamp on a control panel; split it there and take each word alone.",
+     "definitionFit": "It is a hardwood species of the birch family, often grown as a hedge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instrument-light"
+    }
    }
   },
   {
@@ -375,6 +1368,41 @@
    "clue": {
     "text": "Draw back from soak with rage",
     "enumeration": "6"
+   },
+   "solution": "RETIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soak",
+       "at": 15,
+       "gives": "RET",
+       "note": "to ret flax is to soak it so that the fibres loosen"
+      },
+      {
+       "words": "rage",
+       "at": 25,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recoils in fury from an unwelcome drenching.",
+     "walkthrough": "The verb for soaking belongs to linen-making and is seen far more in crosswords than in speech.",
+     "definitionFit": "To withdraw or retreat, as an army does, is to pull away from a position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soak"
+    }
    }
   },
   {
@@ -386,8 +1414,47 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rock fragments or dirt mixed with suit",
+    "text": "Rock fragments or dirt mixed with suet",
     "enumeration": "8"
+   },
+   "solution": "DETRITUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock fragments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 23,
+       "note": "mixed means stirred together, so the letters are combined in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dirt",
+       "at": 18
+      },
+      {
+       "words": "suet",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rubble or soil has been stirred into the fat for a pudding.",
+     "walkthrough": "Suet is the hard beef or mutton fat used in British puddings.",
+     "definitionFit": "In geology it is the loose debris worn away from larger masses of stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mixed"
+    }
    }
   }
  ]

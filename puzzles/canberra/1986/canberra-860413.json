@@ -15,8 +15,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "24 entries, 44 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
+  "printed": {
+   "1-across": "AVENGE",
+   "1-down": "ATTESTED",
+   "2-down": "NOGGIN",
+   "3-down": "ESCAPEES",
+   "4-down": "SCUT",
+   "8-across": "TRAGIC",
+   "9-across": "ANTIMONY",
+   "10-across": "SHRIMP",
+   "11-across": "ETERNITY",
+   "13-down": "YELLOWED",
+   "14-across": "DECEASED",
+   "15-down": "ETHANE",
+   "17-down": "SWELLS",
+   "18-across": "ORWELL",
+   "20-down": "IRIS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +53,42 @@
     "text": "Inflict retribution on some craven generals",
     "enumeration": "6"
    },
-   "solution": "AVENGE"
+   "solution": "AVENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflict retribution on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 23,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "craven generals",
+       "at": 28,
+       "gives": "AVENGE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cowardly army commanders are to be punished for what they did.",
+     "walkthrough": "The definition needs its 'on': the verb takes a direct object, so 'inflict retribution' alone would not replace it.",
+     "definitionFit": "To punish someone for a wrong is to take revenge for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 1,
@@ -41,10 +99,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Gave evidence of con fused date about trial",
+    "text": "Gave evidence of confused date about trial",
     "enumeration": "8"
    },
-   "solution": "ATTESTED"
+   "solution": "ATTESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave evidence of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 17,
+         "note": "confused means muddled, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "trial",
+       "at": 37,
+       "gives": "TEST",
+       "note": "a test is a trial, as in a trial run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness got the day of the court case mixed up.",
+     "walkthrough": "'About trial' reads as 'concerning the court case', but 'about' says what surrounds what.",
+     "definitionFit": "Both mean bore witness to something, or certified that it was true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +167,35 @@
     "text": "Does this small drink go to one's head",
     "enumeration": "6"
    },
-   "solution": "NOGGIN"
+   "solution": "NOGGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this small drink go to one's head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this small drink go to one's head",
+       "at": 0,
+       "note": "a drink goes to the head when it makes you tipsy, but the word for this small measure of spirits is also slang for the head itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a little tipple will make them tipsy.",
+     "walkthrough": "The drink goes to one's head in a second way: the same word is an old informal name for the head, as in 'use your loaf'.",
+     "definitionFit": "It is a small measure of spirits, and also slang for a person's head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +209,40 @@
     "text": "They got away from space, see, somehow",
     "enumeration": "8"
    },
-   "solution": "ESCAPEES"
+   "solution": "ESCAPEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They got away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 31,
+       "note": "somehow means in one way or another, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "space, see",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Astronauts managed to leave the cosmos behind, you understand.",
+     "walkthrough": "'Space, see' sounds like a chatty aside, but both words are raw material.",
+     "definitionFit": "People who have broken out of captivity are those who got away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +256,39 @@
     "text": "Cuts clumsily to make short tail",
     "enumeration": "4"
    },
-   "solution": "SCUT"
+   "solution": "SCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short tail",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "clumsily",
+       "at": 5,
+       "note": "clumsily means without care or order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cuts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bungled chop leaves an animal with a stump.",
+     "definitionFit": "It is the stubby, upright tail of a rabbit, hare or deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cuts"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,6 +301,49 @@
    "clue": {
     "text": "Opera for males after a vehicle?",
     "enumeration": "6"
+   },
+   "solution": "CARMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after gives the order: one piece comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vehicle",
+       "at": 22,
+       "gives": "CAR",
+       "note": "a car is a common road vehicle"
+      },
+      {
+       "words": "males",
+       "at": 10,
+       "gives": "MEN",
+       "note": "men are male people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical drama is staged for chaps who are chasing a car.",
+     "walkthrough": "The clue hints that this opera is meant for men; its title character is in fact a woman.",
+     "definitionFit": "It is Bizet's work of 1875, set in Seville, with a famous Toreador Song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -112,6 +357,53 @@
    "clue": {
     "text": "Half a score Labour Party characters return this heavenly body",
     "enumeration": "6"
+   },
+   "solution": "PLANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this heavenly body",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 37,
+       "note": "return means go back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Half a score",
+         "at": 0,
+         "gives": "TEN",
+         "note": "a score is twenty, so half of it is ten"
+        },
+        {
+         "words": "Labour Party characters",
+         "at": 13,
+         "gives": "ALP",
+         "note": "ALP is the abbreviation for the Australian Labor Party; the characters are its initials"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten eccentric politicians re-elect someone with a gorgeous figure.",
+     "walkthrough": "'Characters' suggests colourful politicians, but they are letters. The paper is Australian, so the party is the Australian one.",
+     "definitionFit": "It is a large object in space that orbits a star, such as Mars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
@@ -125,6 +417,66 @@
    "clue": {
     "text": "Gregarious so I get in cab with the French",
     "enumeration": "8"
+   },
+   "solution": "SOCIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gregarious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 27,
+       "note": "with means accompanied by, so another piece is set alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so",
+       "at": 11
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "get in",
+         "at": 16,
+         "note": "getting in means going inside something, so one piece climbs into another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cab",
+         "at": 23
+        },
+        {
+         "words": "I",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 32,
+       "gives": "LE",
+       "note": "'le' is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outgoing type happily shares a taxi with some people from France.",
+     "walkthrough": "'The French' looks like a group of passengers, but it asks for a French definite article.",
+     "definitionFit": "Both describe someone who enjoys company and mixes easily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -139,7 +491,63 @@
     "text": "Terrible return of the Havana to the leader",
     "enumeration": "6"
    },
-   "solution": "TRAGIC"
+   "solution": "TRAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terrible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 37,
+         "note": "a leader is the one in front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 9,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Havana",
+         "at": 19,
+         "gives": "CIGAR",
+         "note": "a Havana is a cigar made in Cuba"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something dreadful happens when Cuba's capital is handed back to its ruler.",
+     "walkthrough": "'Havana' suggests the Cuban capital and 'leader' its president; the Havana here is something to smoke, and the leader is only a letter.",
+     "definitionFit": "Both describe an event that is dreadful and deeply sad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Havana"
+    }
+   }
   },
   {
    "number": 9,
@@ -153,7 +561,44 @@
     "text": "Metal which sounds averse to cash",
     "enumeration": "8"
    },
-   "solution": "ANTIMONY"
+   "solution": "ANTIMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANTIMONY",
+     "indicators": [
+      {
+       "text": "which sounds",
+       "at": 6,
+       "note": "which sounds means a phrase is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "averse to cash",
+       "at": 19,
+       "gives": "ANTIMONEY",
+       "note": "someone averse to cash is anti-money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal seems to disapprove of notes and coins.",
+     "walkthrough": "The pun treats the chemical name as a political stance, like being anti-war. The stress shifts between the two, but the sounds are nearly the same.",
+     "definitionFit": "It is a brittle, silvery element, symbol Sb, used in alloys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "averse"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,7 +612,41 @@
     "text": "Small sea creature adjusts his R.P.M.",
     "enumeration": "6"
    },
-   "solution": "SHRIMP"
+   "solution": "SHRIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small sea creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adjusts",
+       "at": 19,
+       "note": "to adjust something is to alter its arrangement, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his R.P.M.",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny marine animal fiddles with the speed of his engine.",
+     "walkthrough": "R.P.M. is revolutions per minute, a measure of engine speed; here only its letters matter.",
+     "definitionFit": "It is a little edible crustacean with a long tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "adjusts"
+    }
+   }
   },
   {
    "number": 11,
@@ -181,7 +660,45 @@
     "text": "Yet to inter could be for ever",
     "enumeration": "8"
    },
-   "solution": "ETERNITY"
+   "solution": "ETERNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for ever",
+      "at": 22,
+      "note": "the clue gives an adverbial phrase where the answer is a noun; both name time without end"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 13,
+       "note": "could be says the letters have the potential to form something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yet",
+       "at": 0
+      },
+      {
+       "words": "inter",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone still unburied may stay that way always.",
+     "walkthrough": "The 'to' between the two fodder words only joins them, and gives no letters.",
+     "definitionFit": "Time without end is what lasting for ever amounts to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inter"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,6 +711,58 @@
    "clue": {
     "text": "Sponsored nothing in ruined Dresden",
     "enumeration": "8"
+   },
+   "solution": "ENDORSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sponsored",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 21,
+         "note": "ruined means wrecked, so the letters are knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dresden",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 10,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No projects were funded in a bombed German city.",
+     "walkthrough": "The surface recalls the bombing of Dresden in 1945; the city supplies only its letters.",
+     "definitionFit": "Both can mean backed or gave public support to a person or product."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dresden"
+    }
    }
   },
   {
@@ -205,10 +774,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Wee Dolly easily be comes discoloured with age",
+    "text": "Wee Dolly easily becomes discoloured with age",
     "enumeration": "8"
    },
-   "solution": "YELLOWED"
+   "solution": "YELLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discoloured with age",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "easily becomes",
+       "at": 10,
+       "note": "easily becomes says the letters readily turn into something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wee Dolly",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little girl's looks fade quickly as the years pass.",
+     "definitionFit": "Old paper and white fabric often turn this colour as the years go by."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dolly"
+    }
+   }
   },
   {
    "number": 14,
@@ -222,7 +823,41 @@
     "text": "Passed away — small month made it simpler",
     "enumeration": "8"
    },
-   "solution": "DECEASED"
+   "solution": "DECEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passed away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small month",
+       "at": 14,
+       "gives": "DEC",
+       "note": "small asks for a short form, and Dec is short for December"
+      },
+      {
+       "words": "made it simpler",
+       "at": 26,
+       "gives": "EASED",
+       "note": "eased means made less difficult"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone died, and a short month made things easier to bear.",
+     "walkthrough": "'Small month' suggests February, the shortest, but it is the month's name that is cut short.",
+     "definitionFit": "Both are gentle or formal ways to say dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 15,
@@ -236,7 +871,40 @@
     "text": "Buying Elizabeth a new dress entails some gas",
     "enumeration": "6"
    },
-   "solution": "ETHANE"
+   "solution": "ETHANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gas",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "entails some",
+       "at": 29,
+       "note": "entails some says that part of the text is involved, so the answer is a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Buying Elizabeth a new dress",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting Elizabeth something to wear means using up fuel or having a chat.",
+     "walkthrough": "'Dress' could signal an anagram of the words before it, but nothing is rearranged here.",
+     "definitionFit": "It is a colourless, flammable hydrocarbon found in natural gas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entails"
+    }
+   }
   },
   {
    "number": 16,
@@ -249,6 +917,39 @@
    "clue": {
     "text": "Be slow to dislocate these joints",
     "enumeration": "6"
+   },
+   "solution": "ELBOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these joints",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to dislocate",
+       "at": 8,
+       "note": "to dislocate is to put out of place, so the letters are moved from their positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be slow",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to take your time before putting a limb out of its socket.",
+     "definitionFit": "They are the hinges in the middle of the arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slow"
+    }
    }
   },
   {
@@ -263,7 +964,41 @@
     "text": "Inflates the water source on board",
     "enumeration": "6"
    },
-   "solution": "SWELLS"
+   "solution": "SWELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 26,
+       "gives": "SS",
+       "note": "on board means in an SS, a steamship, so the ship's letters go outside"
+      },
+      {
+       "words": "the water source",
+       "at": 9,
+       "gives": "WELL",
+       "note": "a well is a source of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pumps up the supply of drinking water on a ship.",
+     "walkthrough": "'On board' does two things at once in crosswords: it names a ship and says something is inside it.",
+     "definitionFit": "Both mean makes something bigger, or puffs it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inflates"
+    }
+   }
   },
   {
    "number": 18,
@@ -277,7 +1012,48 @@
     "text": "Alternative water hole needed for this writer",
     "enumeration": "6"
    },
-   "solution": "ORWELL"
+   "solution": "ORWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this writer",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed for",
+       "at": 23,
+       "note": "needed for says a further piece is required to complete the name, so it is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alternative",
+       "at": 0,
+       "gives": "OR",
+       "note": "'or' is the word that introduces an alternative"
+      },
+      {
+       "words": "water hole",
+       "at": 12,
+       "gives": "WELL",
+       "note": "a well is a hole dug to reach water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author has to find somewhere else to drink.",
+     "walkthrough": "'This writer' often means the setter of the clue, but here it is a real author.",
+     "definitionFit": "George, the English novelist, wrote Animal Farm and Nineteen Eighty-Four."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alternative"
+    }
+   }
   },
   {
    "number": 19,
@@ -290,6 +1066,40 @@
    "clue": {
     "text": "Has bribe to become less neatly dressed",
     "enumeration": "8"
+   },
+   "solution": "SHABBIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less neatly dressed",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 10,
+       "note": "to become is to turn into something else, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has bribe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been paid off to look scruffy.",
+     "definitionFit": "It is the comparative of a word for scruffy, in worn or untidy clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bribe"
+    }
    }
   },
   {
@@ -304,7 +1114,40 @@
     "text": "A flower from some fair island garden",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from some",
+       "at": 9,
+       "note": "from some says that only part of the text is taken, so the answer is a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fair island garden",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom has been picked in a lovely garden surrounded by sea.",
+     "walkthrough": "In crosswords 'flower' can mean a river, a thing that flows; here it is a real bloom.",
+     "definitionFit": "It is a garden plant with showy, often purple or yellow blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 21,
@@ -317,6 +1160,46 @@
    "clue": {
     "text": "Sickly complexioned lady pig — all in",
     "enumeration": "6"
+   },
+   "solution": "SALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sickly complexioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lady pig",
+       "at": 20,
+       "gives": "SOW",
+       "note": "a sow is an adult female pig"
+      },
+      {
+       "words": "all",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pale, unhealthy-looking female pig is completely exhausted.",
+     "walkthrough": "'All in' is an idiom for exhausted, which suits a sickly animal; the two words have separate jobs here.",
+     "definitionFit": "It describes skin of an unhealthy yellowish or pale colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -328,7 +1211,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "New lions able to create place above . which skiers are happy",
+    "text": "New lions able to create place above which skiers are happy",
     "enumeration": "4-4",
     "separators": [
      {
@@ -336,6 +1219,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SNOWLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place above which skiers are happy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "able to create",
+       "at": 10,
+       "note": "able to create says the letters have it in them to make something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New lions",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fresh big cats can make somewhere for skiers to enjoy themselves.",
+     "walkthrough": "'New' often signals an anagram, but here it is part of the material being rearranged.",
+     "definitionFit": "It is the level on a mountain above which the ground stays white, so skiing is possible."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "lions"
+    }
    }
   },
   {
@@ -349,6 +1266,46 @@
    "clue": {
     "text": "Hurried when she broke up father",
     "enumeration": "6"
+   },
+   "solution": "DASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "broke up",
+       "at": 17,
+       "note": "to break something up is to split it, so one piece is opened to let another in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 26,
+       "gives": "DAD",
+       "note": "dad is an informal word for father"
+      },
+      {
+       "words": "she",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "She rushed when she caused her father to fall apart.",
+     "walkthrough": "'Broke up' suggests an anagram or a family quarrel, but it only splits one word in two.",
+     "definitionFit": "Both mean moved in a great rush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broke"
+    }
    }
   }
  ]
