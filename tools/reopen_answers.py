@@ -160,13 +160,18 @@ def with_runs_hints(puzzle, ran, ids, drop=()):
     return puzzle_schema.order(out)
 
 
-def named_clues(errors, puzzle):
+def named_clues(errors, puzzle, restored=False):
     """The entry ids the validator's `errors` lead with ("15A: ...",
-    "3D,5A: ...", "15-across: ..."), each light of a linked answer included; None
-    when any error names no clue, so no subset of the hints can be trusted."""
+    "3D,5A: ..."), each light of a linked answer included; None
+    when any error names no clue, so no subset of the hints can be trusted.
+    The entry id written out ("15-across: ...") is how the checks against the
+    committed file name a clue whose own text or answer changed: a caller that
+    only takes the hint off leaves that change in, so it counts as a clue named
+    only for one that puts the whole clue back (`restored`)."""
     by_tag = {f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}": e
               for e in puzzle["entries"]}
-    by_tag.update({entry_id(e): e for e in puzzle["entries"]})
+    if restored:
+        by_tag.update({entry_id(e): e for e in puzzle["entries"]})
     out = set()
     for err in errors:
         m = re.match(r"((?:TAG)(?:, ?(?:TAG))*)(?:/[0-9]+)?: ".replace("TAG", "[0-9]+(?:[AD]|-across|-down)"), err)
@@ -194,7 +199,7 @@ def hinted_if_valid(path, puzzle, ran, ids):
         errors = [e for e in validate_annotations.run_errors(path, hinted) if not await_preamble.BLANK.match(e)]
         if not errors:
             return hinted
-        named = named_clues(errors, hinted)
+        named = named_clues(errors, hinted, restored=True)
         if not named or named <= drop:
             return None
         drop |= named

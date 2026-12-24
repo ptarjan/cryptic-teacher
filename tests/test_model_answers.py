@@ -244,9 +244,11 @@ check("a hint refused by the real check costs only itself", out is not None and 
     bool(e.get("annotation")) for e in out["entries"]) == sum(bool(e.get("annotation")) for e in run["entries"]
                                                              if entry_id(e) not in sent) - 1)
 tags = {"entries": [{"number": 20, "direction": "down"}, {"number": 4, "direction": "across"}]}
-check("an error names its light either way", R.named_clues(["20-down: clue changed", "4A: x"], tags) == {"20-down", "4-across"}
-      and R.named_clues(["20-down, 4-across: x"], tags) == {"20-down", "4-across"}
-      and R.named_clues(["20-downs: x"], tags) is None and R.named_clues(["21-down: x"], tags) is None)
+whole = lambda *errors: R.named_clues(list(errors), tags, restored=True)
+check("an error names its light either way", whole("20-down: clue changed", "4A: x") == {"20-down", "4-across"}
+      and whole("20-down, 4-across: x") == {"20-down", "4-across"}
+      and whole("20-downs: x") is None and whole("21-down: x") is None)
+check("a clue changed is not put right by dropping its hint alone", R.named_clues(["20-down: clue changed"], tags) is None)
 
 # Run 1 annotates X and it is committed; run 2 leaves X null. X keeps run 1's
 # hint (nation-3405 22D, 10-12) — unless its answer or clue has changed since.
