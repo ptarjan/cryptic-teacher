@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1046,14 +1047,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "The sale again is, painless",
+    "text": "The sale again is painless",
     "enumeration": "9"
    },
    "solution": "ANALGESIA",
-   "annotationWithheld": {
-    "why": "The sale again is painless: ANALGESIA is an anagram of SALE AGAIN, but the clue as printed has no anagram indicator ('again' is fodder), and the scan shows nothing more.",
-    "clue": "The sale again is, painless",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painless",
+      "at": 18,
+      "note": "the clue gives an adjective where the answer is a noun, the state of feeling no hurt"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "sale again",
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The shop's latest round of bargains does not hurt a bit.",
+     "walkthrough": "The definition is loose, an adjective standing for the condition it describes.",
+     "definitionFit": "It is the medical term for being unable to feel hurt, as after a drug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sale"
+    }
    }
   },
   {
