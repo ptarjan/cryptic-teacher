@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Gale Telegraph or Sunday Telegraph file whose clue list is the Quick's, held from the hint burn.
+"""A Gale file whose clue list is a Quick's (or a concise), held from the hint burn.
 
     python3 tools/quick_set_held.py check ID [ID ...]    # 1, saying why, for the first one that is held
 
@@ -34,8 +34,11 @@ def held(puzzle):
     import file_archive_org_puzzles as fa
     if (puzzle.get("source") or {}).get("acquiredBy") != fa.TOOL:
         return None
-    papers = {fa.GALE_TELEGRAPH.series: fa.GALE_TELEGRAPH, fa.GALE_SUNDAY_TELEGRAPH.series: fa.GALE_SUNDAY_TELEGRAPH}
-    paper = papers.get(str(puzzle.get("id", "")).rsplit("-", 1)[0])
+    # Every paper the write-time guard covers (fa.CONCISE_GUARDED): independent-1362, filed before the guard,
+    # was solved as a cryptic because only the two Telegraphs were asked here.
+    papers = {p.series: p for p in (fa.GALE_TELEGRAPH, fa.GALE_SUNDAY_TELEGRAPH, fa.GALE_INDEPENDENT,
+                                    fa.GALE_INDY_SUNDAY)}
+    paper =papers.get(str(puzzle.get("id", "")).rsplit("-", 1)[0])
     if paper is None or not fa.concise_gale(paper, parsed_of(puzzle)):
         return None
     return HELD

@@ -36,6 +36,10 @@ check("a cryptic's lists", None, q.held(puzzle("telegraph-23255", [CRYPTIC] * 12
 check("the corrected refile releases itself", None, q.held(puzzle("sundaytel-2049", [CRYPTIC] * 12, [CRYPTIC] * 10)))
 check("a feed's own file is not asked", None, q.held(puzzle("telegraph-1", QUICK, QUICK, by="tools/fetch_telegraph.py")))
 check("another series is not asked", None, q.held(puzzle("times-1", QUICK, QUICK)))
+check("independent-1362: a concise filed as the Independent cryptic", q.HELD,
+      q.held(puzzle("independent-1362", QUICK, QUICK)))
+check("one short Independent list is not held (no Quick shares its page)", None,
+      q.held(puzzle("independent-1363", [CRYPTIC] * 12, QUICK)))
 check("parsed_of splits by direction", [2, 1], [len(q.parsed_of(puzzle("telegraph-1", ["a", "b"], ["c"]))[k])
                                                 for k in ("across", "down")])
 
