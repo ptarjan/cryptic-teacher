@@ -259,15 +259,21 @@ def retry_losses(causes, usd_per_puzzle, no_lever):
     return items, dropped
 
 
-CLOUD_LOSSES = {"not_landed": "refused by home's checks", "moved": "changed on master meanwhile",
+CLOUD_LOSSES = {"not_landed": "not landed at home", "moved": "changed on master meanwhile",
                 "not_back": "that came back with no result"}
 
 
 def cloud_losses(lost):
-    """Items for the ranked list from the cloud's rows: {outcome: {puzzles, usd}}. A puzzle lost is a puzzle."""
-    return [{"kind": "cloud", "key": f"cloud:{k}", "puzzles_lost": v["puzzles"],
-             "label": f"cloud: {v['puzzles']} puzzles {CLOUD_LOSSES[k]}, ${v['usd']:.2f} of batch spend"}
-            for k, v in lost.items() if v["puzzles"]]
+    """Items for the ranked list from the cloud's rows: {outcome: {puzzles, usd, causes}}. A puzzle lost is a
+    puzzle. A row with `causes`, {cause: {puzzles, usd}}, is ranked cause by cause."""
+    rows = []
+    for k, v in lost.items():
+        split = v.get("causes")
+        rows += ([(f"{k}:{c}", f"{CLOUD_LOSSES[k]} ({c})", w) for c, w in split.items()] if split
+                 else [(k, CLOUD_LOSSES[k], v)])
+    return [{"kind": "cloud", "key": f"cloud:{key}", "puzzles_lost": w["puzzles"],
+             "label": f"cloud: {w['puzzles']} puzzles {said}, ${w['usd']:.2f} of batch spend"}
+            for key, said, w in rows if w["puzzles"]]
 
 
 def rank(items):

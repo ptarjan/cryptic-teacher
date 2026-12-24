@@ -34,7 +34,8 @@ usage = [{"model": "claude-opus-5-6", "input": 0, "cache_read": 0, "cache_5m": 0
 rows = [{"at": T, "event": "sent", "batch": "a", "id": p} for p in ("x-1", "x-2", "x-3", "x-4", "x-5")]
 rows += [{"at": T + 100, "event": "usage", "batch": "a", "id": "", "usage": usage, "clues": {"x-1": 30, "x-2": 20, "x-3": 10}}]
 rows += [{"at": T + 110, "event": "home", "batch": "a", "id": p} for p in ("x-1", "x-2", "x-3")]
-rows += [{"at": T + 120, "event": "landed", "batch": "a", "id": "x-1"}, {"at": T + 120, "event": "not-landed", "batch": "", "id": "x-3"},
+rows += [{"at": T + 120, "event": "landed", "batch": "a", "id": "x-1"}, {"at": T + 120, "event": "not-landed", "batch": "", "id": "x-3",
+                                                                        "why": "x-3: only 1 of 28 clues hinted"},
          {"at": T + 100, "event": "freed", "batch": "a", "id": "x-4"}, {"at": T + 100, "event": "freed", "batch": "a", "id": "x-5"},
          {"at": T, "event": "sent", "batch": "dead", "id": "y-1"}, {"at": T, "event": "sent", "batch": "out", "id": "y-2"}]
 
@@ -46,6 +47,9 @@ end = T + 4 * 3600
 m = C.money(got, T - 1, end)
 check((m["puzzles"], m["clues"], m["usd"], m["batches"], m["silent_batches"], m["silent_puzzles"]), (2, 50, 20.0, 1, 2, 2),
       "puzzles the money bought; batches with no usage are apart, not $0")
+check(m["lost"]["not_landed"],
+      {"puzzles": 1, "usd": 4.0, "causes": {"only N of N clues hinted": {"puzzles": 1, "usd": 4.0}}},
+      "what home refused is counted by cause, the puzzle and numbers taken out")
 check(C.money(got, T - 1, T + 600)["silent_batches"], 0, "a batch still out is not silent")
 check(C.classified(got, T - 1, end),
       [("first_hints", 4.0), ("pending", 4.0), ("not_landed", 4.0), ("not_back", 4.0), ("not_back", 4.0)],

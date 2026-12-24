@@ -10,11 +10,12 @@ one without the trailers) has no cost: it is counted apart, never as $0.
 A puzzle's outcome is the last thing the log says of it:
     landed      committed to its file
     pending     back home, or still on its branch, not landed yet: no verdict
-    not_landed  refused by home's checks
+    not_landed  did not land at home; its log row says why (tools/cloud_why.py)
     moved       master changed it while the cloud had it
     not_back    the batch ended without a result home could take
 """
 import cloud_burn
+import cloud_why
 import token_prices
 
 OUTCOMES = {"home": "pending", "landed": "landed", "not-landed": "not_landed", "moved": "moved", "freed": "not_back"}
@@ -45,7 +46,7 @@ def batches(rows, report=lambda batch: None):
         elif event in OUTCOMES:
             p = out.get(batch or latest.get(pid), {}).get("puzzles", {}).get(pid)
             if p:
-                p.update(outcome=OUTCOMES[event], at=r["at"])
+                p.update(outcome=OUTCOMES[event], at=r["at"], why=r.get("why", ""))
     for batch, b in out.items():
         if b["at"] is None:
             got = report(batch)
@@ -82,12 +83,19 @@ def money(all_batches, start, end):
 
     usd = sum(b["usd"] for b in known)
     lost = {k: {"puzzles": 0, "usd": 0.0} for k in OUTCOMES.values() if k not in DELIVERED}
+    causes = {}   # of the puzzles home refused, by cloud_why.cause
     for b in priced + silent:
         for p in b["puzzles"].values():
             if p["outcome"] in lost:
-                lost[p["outcome"]]["puzzles"] += 1
-                lost[p["outcome"]]["usd"] += (b["usd"] or 0) / len(b["puzzles"])
-    lost = {k: {"puzzles": v["puzzles"], "usd": round(v["usd"], 2)} for k, v in lost.items()}
+                rows = [lost[p["outcome"]]]
+                if p["outcome"] == "not_landed":
+                    rows.append(causes.setdefault(cloud_why.cause(p.get("why")), {"puzzles": 0, "usd": 0.0}))
+                for row in rows:
+                    row["puzzles"] += 1
+                    row["usd"] += (b["usd"] or 0) / len(b["puzzles"])
+    for row in [*lost.values(), *causes.values()]:
+        row["usd"] = round(row["usd"], 2)
+    lost["not_landed"]["causes"] = causes
     puzzles, clues = delivered(priced)
     pp, pc = delivered(known)
     return {"puzzles": puzzles, "clues": clues, "usd": round(usd, 2) if len(known) == len(priced) else None,

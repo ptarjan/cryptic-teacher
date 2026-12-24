@@ -12,6 +12,7 @@
 #     python3 tests/test_cloud_burn.py
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -26,8 +27,10 @@ TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS))
 import annotate_check
 import cloud_burn as cb
+import cloud_why
 import clue_bag
 import corroborate
+import failed_inputs
 import fetch_puzzle
 import launch_checks
 import prereset_plan
@@ -108,6 +111,54 @@ class Case(unittest.TestCase):
     def freed(self):
         path = cb.root() / "freed"
         return path.read_text().split() if path.exists() else []
+
+
+class Why(Case):
+    """A not-landed row says why, from the first of the run's withdrawal, a hint refusal, the failure ledger,
+    the discards log and the run's own end."""
+
+    def setUp(self):
+        super().setUp()
+        self.ledger, self.discards = self.dir / "ledger.json", self.dir / "discards.log"
+        for patch in (mock.patch.object(failed_inputs, "LEDGER", self.ledger),
+                      mock.patch.object(cb, "discards_log", lambda: self.discards)):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def settled(self, pid="times-1", job=None, **files):
+        job = job or solve(pid)
+        self.lend("batch-a", jobs=[job])
+        cb.log("sent", "batch-a", pid)
+        cb.store(job, {rel.replace("__", "."): data for rel, data in files.items()})
+        cb.settle("not-landed", [pid])
+        return cb.log_rows()[-1]["why"]
+
+    def test_a_withdrawal_comes_first(self):
+        self.discards.write_text(f"2099-01-01 00:00:00 times-1 #1 [c] something else\n")
+        why = self.settled(rc=b"0", withdrawn__txt=b"1-down has no clean\nparse\n")
+        self.assertEqual(why, f"{failed_inputs.WITHDRAWN} 1-down has no clean parse")
+        self.assertEqual(cloud_why.cause(why), "the run withdrew its own work")
+
+    def test_the_ledger_and_the_discards_log_count_only_since_the_send(self):
+        self.ledger.write_text(json.dumps({"solve": {"times-1": {"date": "2000-01-01T00:00:00+00:00", "reason": "old"}}}))
+        self.discards.write_text("2000-01-01 00:00:00 times-1 #1 [c] old too\n")
+        self.assertEqual(self.settled(rc=b"1", log=b"started\nReached max turns\n\n"), "exit 1: Reached max turns")
+
+    def test_the_ledger_then_the_discards_log(self):
+        self.discards.write_text("2099-01-01 00:00:00 times-1 #1 [c] 2A does not parse\n")
+        self.assertEqual(self.settled(rc=b"0"), "2A does not parse")
+        self.ledger.write_text(json.dumps({"solve": {"times-1": {"date": "2099-01-01T00:00:00+00:00",
+                                                                "reason": "only 1 of 28 clues"}}}))
+        self.assertEqual(self.settled(rc=b"0"), "only 1 of 28 clues")
+
+    def test_a_refusal_of_the_hints_is_kept(self):
+        job = hints("times-1")
+        self.lend("batch-a", jobs=[job])
+        cb.store(job, {"rc": b"0"})
+        with mock.patch.object(cb, "put_hints", lambda *a: "a correction it filed\nis refused"):
+            cb.apply_hints(cb.root() / "in" / "times-1", ["times-1"])
+        cb.settle("not-landed", ["times-1"])
+        self.assertEqual(cb.log_rows()[-1]["why"], "hints refused: a correction it filed is refused")
 
 
 class Leases(Case):

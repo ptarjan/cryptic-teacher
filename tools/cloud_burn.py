@@ -863,17 +863,32 @@ def note_poll(ok, at):
 
 
 def settle(outcome, pids):
-    """The results of `pids` were landed or judged: their leases end, and a result goes with its last puzzle."""
+    """The results of `pids` were landed or judged: their leases end, and a result goes with its last puzzle.
+    A not-landed row says why (tools/cloud_why.py)."""
+    import cloud_why
     with locked():
         for pid in pids:
             held, home = lease_of(pid), root() / "in" / lead_of(pid)
+            more = {}
+            if outcome == "not-landed":
+                sent = max((r["at"] for r in log_rows() if r.get("event") == "sent" and r.get("id") == pid), default=0)
+                more["why"] = cloud_why.why(home, pid, sent, discards_log())
             _lease_path(pid).unlink(missing_ok=True)
             left = [p for p in (home / "ids").read_text().split() if p != pid] if (home / "ids").exists() else []
             if left:
                 _replace(home / "ids", "".join(p + "\n" for p in left))
             else:
                 shutil.rmtree(home, ignore_errors=True)
-            log(outcome, held[1] if held else "", pid)
+            log(outcome, held[1] if held else "", pid, **more)
+
+
+def discards_log():
+    """Where the burn's workers write what they discard (puzzle_worker.sh worker_runs_root), None with no repo."""
+    try:
+        common = git("rev-parse", "--path-format=absolute", "--git-common-dir").strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return Path(common).parent / ".ct-runs" / "discards" / "discards.log"
 
 
 # --- hints on held answers, put on the committed puzzle ---------------------------
@@ -946,6 +961,7 @@ def put_hints(pid, folder, by, partial):
 def apply_hints(folder, pids):
     """The hints of the result `folder` on the committed files of `pids`, each on its own: one that is refused leaves
     its file as committed, and the burn's worker_finish judges every file after, as it does a local run's."""
+    import cloud_why
     folder = Path(folder)
     by = (folder / "by").read_text().strip() if (folder / "by").exists() else ""
     partial = (folder / "kind").read_text().strip() == "bag"   # as annotate_bag.run_one calls it
@@ -956,6 +972,7 @@ def apply_hints(folder, pids):
             why = put_hints(pid, folder, by, partial)
         except UNREAD as e:   # one result that does not read costs its own puzzle only
             why = f"{type(e).__name__}: {e}"
+        cloud_why.refused(folder, pid, " ".join(why.split())[:cloud_why.MOST])
         if why:
             print(f"  [{pid}] the cloud's hints were not written: {' '.join(why.split())[:300]}", flush=True)
 

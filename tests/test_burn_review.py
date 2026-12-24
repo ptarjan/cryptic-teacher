@@ -145,6 +145,10 @@ check([s["cloud"] for s in said], [(3, 6, 38), (3, 6, 38)], "the cloud as last s
 check([(i["key"], i["puzzles_lost"]) for i in B.cloud_losses({"not_landed": {"puzzles": 36, "usd": 15.6},
                                                              "moved": {"puzzles": 0, "usd": 0.0}})],
       [("cloud:not_landed", 36)], "what the cloud lost is ranked")
+check([(i["key"], i["puzzles_lost"]) for i in B.cloud_losses({"not_landed": {"puzzles": 3, "usd": 1.5, "causes": {
+          "unknown": {"puzzles": 1, "usd": 0.5}, "the run withdrew its own work": {"puzzles": 2, "usd": 1.0}}}})],
+      [("cloud:not_landed:unknown", 1), ("cloud:not_landed:the run withdrew its own work", 2)],
+      "a refusal with causes is ranked cause by cause")
 
 LOG = ["09:00 ✗ a-1 skipped: no answers yet", "09:01 ▶ started 3: a-2, a-3, a-4", "09:02 ✓ a-2 wrote 3 hints", "09:03 ✗ a-5 skipped: x"]
 ts = datetime.datetime(2026, 12, 10, 9, 0, tzinfo=B.ABT)
