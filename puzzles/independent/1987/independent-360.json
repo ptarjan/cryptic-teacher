@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "THEWASH",
    "1-down": "TOENAIL",
@@ -86,6 +86,9 @@
    "24-down": "2026-12-24"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -105,7 +108,29 @@
      }
     ]
    },
-   "solution": "THEWASH"
+   "solution": "THEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laundry",
+      "at": 0,
+      "meaning": "the household's dirty clothes and linen, done in one weekly batch"
+     },
+     {
+      "text": "bay",
+      "at": 8,
+      "meaning": "a broad inlet of the North Sea on the east coast of England, between Norfolk and Lincolnshire"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen makes one thing, an alcove for the washing machine; split it and each half stands alone.",
+     "definitionFit": "Clothes being cleaned are known by this name, and so is a large North Sea inlet in eastern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bay"
+    }
+   }
   },
   {
    "number": 1,
@@ -119,7 +144,35 @@
     "text": "One involved in conclusion of legend, we read",
     "enumeration": "7"
    },
-   "solution": "TOENAIL"
+   "solution": "TOENAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One involved in conclusion of legend, we read",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One involved in conclusion of legend, we read",
+       "at": 0,
+       "note": "on the page 'legend' can be read as 'leg end', which is the foot, and this is one of ten hard parts there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character turns up in the last pages of an old story.",
+     "walkthrough": "'We read' points to print: the split 'leg end' is seen on the page and not heard in speech.",
+     "definitionFit": "It is a small horny plate found at the far end of the leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "legend"
+    }
+   }
   },
   {
    "number": 2,
@@ -133,7 +186,57 @@
     "text": "Cooked pies, firm favourite of the bishop",
     "enumeration": "9"
    },
-   "solution": "EPISCOPAL"
+   "solution": "EPISCOPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the bishop",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Cooked",
+         "at": 0,
+         "note": "cooked means altered, as when accounts are cooked, so the letters are changed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pies",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "firm",
+       "at": 13,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company, a firm"
+      },
+      {
+       "words": "favourite",
+       "at": 18,
+       "gives": "PAL",
+       "note": "a favourite companion is a pal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Baked pastries are what a senior clergyman likes best.",
+     "walkthrough": "'Firm favourite' is a stock phrase, but each word does its own job, and 'firm' is a business.",
+     "definitionFit": "The adjective describes whatever belongs to a bishop or to government by bishops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 3,
@@ -146,6 +249,39 @@
    "clue": {
     "text": "Collect in a service",
     "enumeration": "5"
+   },
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "service",
+       "at": 13,
+       "gives": "MASS",
+       "note": "a mass is a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short prayer is said during worship.",
+     "walkthrough": "In church a 'collect' is a short prayer, stressed on its first syllable. Here it is the everyday verb.",
+     "definitionFit": "To gather things into a large quantity is to collect them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collect"
+    }
    }
   },
   {
@@ -166,7 +302,41 @@
      }
     ]
    },
-   "solution": "HEYPRESTO"
+   "solution": "HEYPRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage-call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "country dance",
+       "at": 15,
+       "gives": "HEY",
+       "note": "a hey is an old country dance with a winding figure"
+      },
+      {
+       "words": "very quick",
+       "at": 30,
+       "gives": "PRESTO",
+       "note": "presto is the musical direction for very fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performers are summoned at once to do a rustic number.",
+     "walkthrough": "The 'stage-call' is not a summons to the actors but what a conjuror cries out.",
+     "definitionFit": "A conjuror on stage calls this out as the trick is completed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stage-call"
+    }
+   }
   },
   {
    "number": 5,
@@ -180,7 +350,42 @@
     "text": "Resist farm-butter in this stiff cloth",
     "enumeration": "7"
    },
-   "solution": "BUCKRAM"
+   "solution": "BUCKRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this stiff cloth",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Resist",
+       "at": 0,
+       "gives": "BUCK",
+       "note": "to buck a trend or a rider is to resist it"
+      },
+      {
+       "words": "farm-butter",
+       "at": 7,
+       "gives": "RAM",
+       "note": "a male sheep is a farm animal that butts, so it is a 'butter'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on a diet refuses country butter that comes wrapped in coarse fabric.",
+     "walkthrough": "'Butter' has nothing to do with dairy: it is one who butts.",
+     "definitionFit": "It is a coarse cotton or linen stiffened with size, used in bookbinding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "farm-butter"
+    }
+   }
   },
   {
    "number": 5,
@@ -194,7 +399,41 @@
     "text": "Camp overlong in canton",
     "enumeration": "5"
    },
-   "solution": "BASEL"
+   "solution": "BASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "canton",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Camp",
+       "at": 0,
+       "gives": "BASE",
+       "note": "a base is a camp, as for soldiers or climbers"
+      },
+      {
+       "words": "overlong",
+       "at": 5,
+       "gives": "L",
+       "note": "read as 'over long': this is a down clue, so the first piece stands over L, the abbreviation for long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stayed too many nights under canvas in Switzerland.",
+     "walkthrough": "'Overlong' has to be split into 'over' and 'long', which works because the answer runs down the grid.",
+     "definitionFit": "This Swiss city gave its name to a canton, since divided into two halves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overlong"
+    }
+   }
   },
   {
    "number": 6,
@@ -209,7 +448,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "CHECKMATE"
+   "solution": "CHECKMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blissful end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blissful end",
+       "at": 0,
+       "note": "Sir Arthur Bliss wrote the music for a 1937 ballet about a game of chess, named after the way such a game is won"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Blissful' hides a surname: the English composer Arthur Bliss, whose ballet has chess pieces as its characters.",
+     "definitionFit": "It finishes a game of chess, and it is the title of a ballet by Arthur Bliss."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blissful"
+    }
+   }
   },
   {
    "number": 7,
@@ -223,7 +489,49 @@
     "text": "Set to receive notice in port",
     "enumeration": "5"
    },
-   "solution": "RADIO"
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set to receive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port",
+       "at": 25,
+       "gives": "RIO",
+       "note": "Rio de Janeiro is a Brazilian port"
+      },
+      {
+       "words": "notice",
+       "at": 15,
+       "gives": "AD",
+       "note": "an ad is a public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to be given a warning at the docks.",
+     "walkthrough": "'Set to receive' sounds like 'about to be given', but 'set' is a noun: a wireless set.",
+     "definitionFit": "A wireless set picks up broadcast signals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 8,
@@ -237,7 +545,42 @@
     "text": "Might staff use this dance-centre?",
     "enumeration": "7"
    },
-   "solution": "MAYPOLE"
+   "solution": "MAYPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this dance-centre",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Might",
+       "at": 0,
+       "gives": "MAY",
+       "note": "may and might both express possibility"
+      },
+      {
+       "words": "staff",
+       "at": 6,
+       "gives": "POLE",
+       "note": "a staff is a long stick or rod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees are perhaps allowed into the local ballroom.",
+     "walkthrough": "The 'dance-centre' is not a building but the thing in the middle of the dancers, who hold ribbons fixed to its top on an English village green.",
+     "definitionFit": "Villagers dance in a ring with this tall post at the centre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dance-centre"
+    }
+   }
   },
   {
    "number": 9,
@@ -251,7 +594,41 @@
     "text": "Old fine article for a girl",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old fine",
+       "at": 0,
+       "gives": "ERIC",
+       "note": "an eric was the blood money paid for a killing under old Irish law"
+      },
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "A",
+       "note": "A is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handsome antique would make a good present for a young woman.",
+     "walkthrough": "'Fine' looks like an adjective, but it is a noun: a sum paid as a penalty.",
+     "definitionFit": "This is a female first name, also the botanical name for heather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 10,
@@ -265,7 +642,40 @@
     "text": "Wild-eyed satyr of most recent history",
     "enumeration": "9"
    },
-   "solution": "YESTERDAY"
+   "solution": "YESTERDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most recent history",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means out of control, so the letters run about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eyed satyr",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A staring, lustful woodland creature has been at large in modern times.",
+     "walkthrough": "'Wild-eyed' reads as one description of the satyr; the hyphen has to be ignored.",
+     "definitionFit": "The day just gone is the newest part of the past."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Wild-eyed"
+    }
+   }
   },
   {
    "number": 11,
@@ -279,7 +689,42 @@
     "text": "Concerned with line of some dances, tra-la-la",
     "enumeration": "9"
    },
-   "solution": "ANCESTRAL"
+   "solution": "ANCESTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned with line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 23,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dances, tra-la-la",
+       "at": 28,
+       "gives": "ANCESTRAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fussing over the melody of a few sung dances.",
+     "walkthrough": "The 'line' is a family line of descent, not a line of music or of dancers.",
+     "definitionFit": "The adjective describes what belongs to one's forebears, the family line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 12,
@@ -293,7 +738,51 @@
     "text": "Former capital of Kentucky? Too strange!",
     "enumeration": "5"
    },
-   "solution": "KYOTO"
+   "solution": "KYOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kentucky",
+       "at": 18,
+       "gives": "KY",
+       "note": "KY is the postal abbreviation for the American state"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 32,
+         "note": "strange means odd or out of the ordinary, so the usual order of letters is disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Too",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is baffled to hear that an American state has changed its seat of government.",
+     "walkthrough": "'Former capital of Kentucky' reads as one phrase, but the state is only an abbreviation; the capital was in Asia.",
+     "definitionFit": "This Japanese city was the imperial seat for centuries, before Tokyo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kentucky"
+    }
+   }
   },
   {
    "number": 13,
@@ -307,7 +796,31 @@
     "text": "Nobody's boy grows in bed",
     "enumeration": "5"
    },
-   "solution": "LUPIN"
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody's boy",
+      "at": 0,
+      "meaning": "the son of Charles Pooter, the 'Nobody' of the comic Victorian novel The Diary of a Nobody"
+     },
+     {
+      "text": "grows in bed",
+      "at": 13,
+      "meaning": "a tall garden flower does this, in a flower bed"
+     }
+    ],
+    "explanation": {
+     "surface": "An unwanted child gets bigger while lying asleep.",
+     "walkthrough": "'Nobody' is a character: Mr Pooter, the clerk who keeps the diary in George and Weedon Grossmith's comic novel of 1892.",
+     "definitionFit": "Pooter's wayward son has this name, and it is also a garden plant with tall flower spikes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nobody's"
+    }
+   }
   },
   {
    "number": 14,
@@ -321,7 +834,50 @@
     "text": "He comes from a north-west region",
     "enumeration": "9"
    },
-   "solution": "NORWEGIAN"
+   "solution": "NORWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He comes from a north-west region",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes from",
+       "at": 3,
+       "note": "comes from means is derived from, so the answer is made out of the letters of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "north-west",
+       "at": 16,
+       "gives": "NW"
+      },
+      {
+       "words": "region",
+       "at": 27
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man was born in the upper left corner of the country.",
+     "walkthrough": "The whole clue describes the answer while its later words also supply the letters. The region is the north-west of Europe.",
+     "definitionFit": "The man is a native of a Scandinavian country on Europe's north-west edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 15,
@@ -335,7 +891,35 @@
     "text": "It carries low tar ratings",
     "enumeration": "9"
    },
-   "solution": "SUBMARINE"
+   "solution": "SUBMARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It carries low tar ratings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It carries low tar ratings",
+       "at": 0,
+       "note": "ratings are ordinary sailors, as tars are, and here they are low because they travel under the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cigarette packet boasts of how mild its contents are.",
+     "walkthrough": "The phrase comes from cigarette advertising, where 'low tar' meant a milder smoke. 'Tar' and 'ratings' are both words for sailors.",
+     "definitionFit": "The vessel takes its crew of naval seamen below the surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ratings"
+    }
+   }
   },
   {
    "number": 16,
@@ -355,7 +939,41 @@
      }
     ]
    },
-   "solution": "BASRELIEF"
+   "solution": "BASRELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "figures of models that project slightly",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Graduates",
+       "at": 0,
+       "gives": "BAS",
+       "note": "BAs are Bachelors of Arts"
+      },
+      {
+       "words": "support",
+       "at": 10,
+       "gives": "RELIEF",
+       "note": "relief is help or support given to those in need"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former students back statistics from economic models that forecast a little ahead.",
+     "walkthrough": "'Figures', 'models' and 'project' suggest forecasting, but this is sculpture: the figures stand out a little from the background.",
+     "definitionFit": "It is sculpture in which the carved shapes stand out only a little from a flat background."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "project"
+    }
+   }
   },
   {
    "number": 17,
@@ -370,7 +988,41 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "INTUITION"
+   "solution": "INTUITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perceptive feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "being at home",
+       "at": 22,
+       "gives": "IN",
+       "note": "to be in is to be at home"
+      },
+      {
+       "words": "education",
+       "at": 41,
+       "gives": "TUITION",
+       "note": "tuition is teaching, or education"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a sensitive sense of ease with schooling.",
+     "walkthrough": "'Feeling of being at home' reads as one idea, but the definition stops after 'feeling'.",
+     "definitionFit": "It is an instinctive sense of the truth, reached without reasoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 18,
@@ -384,7 +1036,48 @@
     "text": "Light-headed English composer clutches exotic flower",
     "enumeration": "9"
    },
-   "solution": "DELIRIOUS"
+   "solution": "DELIRIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light-headed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "clutches",
+       "at": 30,
+       "note": "clutches means grips on both sides, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English composer",
+       "at": 13,
+       "gives": "DELIUS",
+       "note": "Frederick Delius (1862-1934) was born in Bradford"
+      },
+      {
+       "words": "exotic flower",
+       "at": 39,
+       "gives": "RIO",
+       "note": "a river is a thing that flows, and rio is the word for one in Spanish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A giddy musician from England hangs on to a tropical bloom.",
+     "walkthrough": "The 'flower' is not a plant but something that flows; 'exotic' says it comes from abroad.",
+     "definitionFit": "Someone with a high fever is dizzy and wandering in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 18,
@@ -398,7 +1091,12 @@
     "text": "Loss of France",
     "enumeration": "7"
    },
-   "solution": "DEFICIT"
+   "solution": "DEFICIT",
+   "annotationWithheld": {
+    "why": "Loss of France (7): 'Loss' defines DEFICIT, but 'of France' gives only DE or DE F, and nothing in the clue as held supplies the remaining letters; the clue may be cut short and there is no page image to read it from",
+    "clue": "Loss of France",
+    "answer": "DEFICIT"
+   }
   },
   {
    "number": 19,
@@ -412,7 +1110,40 @@
     "text": "How lawyers hinder poets, perhaps",
     "enumeration": "5"
    },
-   "solution": "ESTOP"
+   "solution": "ESTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How lawyers hinder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 26,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poets",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legal people may be getting in the way of those who write verse.",
+     "walkthrough": "'Hinder poets' runs together, but the clue divides between those two words. The answer is a verb used only in law.",
+     "definitionFit": "In law the verb means to bar someone from going back on an earlier statement or act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poets"
+    }
+   }
   },
   {
    "number": 20,
@@ -427,7 +1158,54 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PREFACE"
+   "solution": "PREFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 9,
+       "note": "keeps means holds on to, so one piece is held by another"
+      },
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in confirms that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 27,
+       "gives": "PACE",
+       "note": "a pace is a step"
+      },
+      {
+       "words": "whistler",
+       "at": 15,
+       "gives": "REF",
+       "note": "a referee, or ref, blows a whistle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening music helps a man whistling along to stay in time.",
+     "walkthrough": "The 'whistler' is neither a tune-maker nor the painter but the official who controls a football match.",
+     "definitionFit": "An overture is an introductory piece, as this is at the front of a book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "whistler"
+    }
+   }
   },
   {
    "number": 21,
@@ -441,7 +1219,35 @@
     "text": "Late news -soft sweet in stall",
     "enumeration": "5"
    },
-   "solution": "FUDGE"
+   "solution": "FUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late news",
+      "at": 0,
+      "meaning": "the stop-press space in a newspaper, and the items printed in it at the last minute"
+     },
+     {
+      "text": "soft sweet",
+      "at": 11,
+      "meaning": "a confection made from sugar, butter and milk"
+     },
+     {
+      "text": "stall",
+      "at": 25,
+      "meaning": "to dodge an issue or put off giving a straight reply"
+     }
+    ],
+    "explanation": {
+     "surface": "The latest word is that there are chewy treats on a market stand.",
+     "walkthrough": "Three definitions stand in a row. The first is newspaper jargon for the stop-press box, and 'stall' is a verb, not a market stand.",
+     "definitionFit": "One word names a stop-press item, a sugary confection and the act of evading a decision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stall"
+    }
+   }
   },
   {
    "number": 22,
@@ -456,7 +1262,39 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "DRAMA"
+   "solution": "DRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scene",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small drink leads to",
+       "at": 0,
+       "gives": "DRAM",
+       "note": "a dram is a small measure of whisky"
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One little whisky ends in an embarrassing public row.",
+     "walkthrough": "The 'scene' is loosely the world of the theatre, or an emotional outburst.",
+     "definitionFit": "Someone making a scene is creating an emotional display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 23,
@@ -476,7 +1314,33 @@
      }
     ]
    },
-   "solution": "SHELFLIFE"
+   "solution": "SHELFLIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spinsterhood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spinsterhood",
+       "at": 0,
+       "note": "an unmarried woman was once said to have been left on the shelf, so this is her time there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual meaning is how long goods can be stored before they go off. The old idiom 'on the shelf' meant unlikely to be married.",
+     "definitionFit": "A woman past the expected age of marriage was said to be 'on the shelf', where she would spend her days."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -490,7 +1354,31 @@
     "text": "Engineer, all the world to Jaques",
     "enumeration": "5"
    },
-   "solution": "STAGE"
+   "solution": "STAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engineer",
+      "at": 0,
+      "meaning": "a verb here: to arrange for something to happen, such as a protest or a coup"
+     },
+     {
+      "text": "all the world to Jaques",
+      "at": 10,
+      "meaning": "Jaques's speech in Shakespeare's As You Like It opens by comparing the world to a place where plays are put on"
+     }
+    ],
+    "explanation": {
+     "surface": "A man who builds machines means everything to his beloved Jaques.",
+     "walkthrough": "'All the world to' sounds like devotion, but it is a quotation from As You Like It. 'Engineer' is a verb.",
+     "definitionFit": "To mount or organise an event is to engineer it, and Jaques says that all the world is a platform for players."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Engineer"
+    }
+   }
   },
   {
    "number": 24,
@@ -504,7 +1392,42 @@
     "text": "Father to confess and make headlines",
     "enumeration": "5"
    },
-   "solution": "FROWN"
+   "solution": "FROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make headlines",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "FR",
+       "note": "Fr is the abbreviation for Father as a priest's title"
+      },
+      {
+       "words": "confess",
+       "at": 10,
+       "gives": "OWN",
+       "note": "to own up, or own, is to confess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest is about to reveal his sins and get into the newspapers.",
+     "walkthrough": "The 'headlines' are not in a newspaper: they are lines on the head.",
+     "definitionFit": "Someone who does this creases the forehead, putting lines on the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "headlines"
+    }
+   }
   },
   {
    "number": 25,
@@ -518,7 +1441,30 @@
     "text": "Alternative to punch, we hear, creates his confused din",
     "enumeration": "9"
    },
-   "solution": "CHARIVARI"
+   "solution": "CHARIVARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alternative to punch, we hear",
+      "at": 0,
+      "meaning": "Punch was a British humorous magazine with a second title borrowed from a Paris paper; 'we hear' excuses the missing capital P"
+     },
+     {
+      "text": "his confused din",
+      "at": 39,
+      "meaning": "a cacophony, such as a mock serenade banged out on pots and pans"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone offered another drink at a party makes a muddled racket.",
+     "walkthrough": "'Punch' is neither a drink nor a blow but the magazine, whose full title was 'Punch, or The London ...', the last word taken from a French satirical paper.",
+     "definitionFit": "It was the magazine's other title, and it is a discordant noise made with pans and kettles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "punch"
+    }
+   }
   },
   {
    "number": 26,
@@ -532,7 +1478,42 @@
     "text": "Board requiring Franco-German assent?",
     "enumeration": "5"
    },
-   "solution": "OUIJA"
+   "solution": "OUIJA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Franco-German assent",
+       "at": 16,
+       "gives": "OUI",
+       "note": "the French for yes"
+      },
+      {
+       "words": "Franco-German assent",
+       "at": 16,
+       "gives": "JA",
+       "note": "the German for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company's directors need approval from both Paris and Bonn.",
+     "walkthrough": "The 'board' has no directors: it is used at seances to spell out messages.",
+     "definitionFit": "It is a lettered board used to receive messages from spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Board"
+    }
+   }
   },
   {
    "number": 27,
@@ -546,7 +1527,48 @@
     "text": "He studies water in sand-pile of course",
     "enumeration": "7"
    },
-   "solution": "TRAINEE"
+   "solution": "TRAINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He studies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sand-pile of course",
+       "at": 20,
+       "gives": "TEE",
+       "note": "golfers once drove the ball from a little heap of sand on the golf course"
+      },
+      {
+       "words": "water",
+       "at": 11,
+       "gives": "RAIN",
+       "note": "rain is water that falls from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist examines moisture inside a heap of sand, naturally.",
+     "walkthrough": "'Of course' is not 'naturally' but 'belonging to a golf course', where a pinch of sand held up the ball before wooden pegs were made.",
+     "definitionFit": "Someone learning a job is studying how to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 28,
@@ -560,7 +1582,47 @@
     "text": "Betrothed admits name for banking",
     "enumeration": "7"
    },
-   "solution": "FINANCE"
+   "solution": "FINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "banking",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 10,
+       "note": "admits means lets in, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Betrothed",
+       "at": 0,
+       "gives": "FIANCE",
+       "note": "a man engaged to be married is a fiance"
+      },
+      {
+       "words": "name",
+       "at": 17,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engaged person owns up to the name used on an account.",
+     "walkthrough": "'Admits' looks like a confession, but it means 'allows to enter'.",
+     "definitionFit": "Banks deal in the management of money, which this word covers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admits"
+    }
+   }
   }
  ]
 }

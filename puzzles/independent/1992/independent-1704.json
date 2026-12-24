@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-15",
-  "check": "26 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "26 entries, 49 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-down": "TARADIDDLE",
    "2-down": "GOOGOL",
@@ -70,8 +70,23 @@
    "17-down": "2026-12-24",
    "19-down": "2026-12-24",
    "23-down": "2026-12-24"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "NEEDLETIME",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SCRAPE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -85,7 +100,46 @@
     "text": "Swindle at seat of Irish kings? What a fib!",
     "enumeration": "10"
    },
-   "solution": "TARADIDDLE"
+   "solution": "TARADIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a fib!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 8,
+       "note": "at says where one piece is found: next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat of Irish kings",
+       "at": 11,
+       "gives": "TARA",
+       "note": "the Hill of Tara in County Meath was the ancient seat of the High Kings of Ireland"
+      },
+      {
+       "words": "Swindle",
+       "at": 0,
+       "gives": "DIDDLE",
+       "note": "to diddle someone is to swindle them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the claim that a fraud took place at the Irish royal court.",
+     "definitionFit": "It is an old colloquial word for a petty lie."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +153,53 @@
     "text": "Great number find nothing in Russian dramatist",
     "enumeration": "6"
    },
-   "solution": "GOOGOL"
+   "solution": "GOOGOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "find",
+       "at": 13,
+       "note": "find says that one piece is to be come upon within another"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russian dramatist",
+       "at": 29,
+       "gives": "GOGOL",
+       "note": "Nikolai Gogol wrote the play The Government Inspector"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people see no merit in a playwright from Russia.",
+     "walkthrough": "'Great number' looks like a crowd of people, but it is one exact figure: 1 followed by a hundred zeros.",
+     "definitionFit": "It is the name for ten to the power of one hundred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +213,40 @@
     "text": "Runway advertises flight",
     "enumeration": "8"
    },
-   "solution": "AIRSTRIP"
+   "solution": "AIRSTRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "advertises",
+       "at": 7,
+       "gives": "AIRS",
+       "note": "to air something is to make it publicly known, so advertises gives airs"
+      },
+      {
+       "words": "flight",
+       "at": 18,
+       "gives": "TRIP",
+       "note": "a flight is a trip by plane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airport's landing area carries publicity for a plane journey.",
+     "definitionFit": "Both are the long piece of ground where planes take off and land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advertises"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +260,39 @@
     "text": "A panel on coach",
     "enumeration": "6"
    },
-   "solution": "ABOARD"
+   "solution": "ABOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on coach",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "panel",
+       "at": 2,
+       "gives": "BOARD",
+       "note": "a panel of people, such as interviewers, is a board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of experts is discussing travel by bus.",
+     "walkthrough": "'On' seems to mean 'about', as if the panel were debating coaches; it means having got on one.",
+     "definitionFit": "Passengers who have got on a bus or coach are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "panel"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +306,46 @@
     "text": "Roman conspirator has second name -Yellow Bark",
     "enumeration": "8"
    },
-   "solution": "CINNAMON"
+   "solution": "CINNAMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yellow Bark",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Roman conspirator",
+       "at": 0,
+       "gives": "CINNA",
+       "note": "Cinna was one of the plotters against Julius Caesar"
+      },
+      {
+       "words": "second",
+       "at": 22,
+       "gives": "MO",
+       "note": "a second is a moment, or mo for short"
+      },
+      {
+       "words": "name",
+       "at": 29,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of Caesar's killers is also known as Yellow Bark.",
+     "walkthrough": "'Second name' looks like a surname, but the two words are separate pieces.",
+     "definitionFit": "The spice is the yellowish-brown inner bark of a tree, dried and rolled into sticks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +359,44 @@
     "text": "It ran in the underworld hurdles, we hear",
     "enumeration": "4"
    },
-   "solution": "STYX"
+   "solution": "STYX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It ran in the underworld",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STYX",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 34,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurdles",
+       "at": 25,
+       "gives": "STICKS",
+       "note": "in horse racing, the hurdles are informally called the sticks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature from hell was a runner over jumps, so people say.",
+     "walkthrough": "It seems to be a racehorse or athlete; what ran was water, in Greek myth.",
+     "definitionFit": "In Greek myth this river flowed round Hades, and the dead were ferried across it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ran"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +410,48 @@
     "text": "Always going in second for the county?",
     "enumeration": "4"
    },
-   "solution": "MAYO"
+   "solution": "MAYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "county",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going in",
+       "at": 7,
+       "note": "going in means entering, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 16,
+       "gives": "MO",
+       "note": "a second is a moment, or mo for short"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "AY",
+       "note": "ay is an old or poetic word for always or ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county cricketer is forever sent in to bat at number two.",
+     "walkthrough": "It sounds like an English county cricketer's place in the batting order; the county itself is in the west of Ireland.",
+     "definitionFit": "This is one of the counties of Connacht, on Ireland's Atlantic coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +465,56 @@
     "text": "Intemperance upsets born leader's seniority",
     "enumeration": "10"
    },
-   "solution": "INSOBRIETY"
+   "solution": "INSOBRIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intemperance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 13,
+       "note": "upsets means throws into disorder, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader's",
+         "at": 25,
+         "note": "a leader is the one at the front, so take an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "born",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "seniority",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Too much drink undermines the authority of a natural-born leader.",
+     "walkthrough": "'Born leader' reads as one phrase, a person made to command; split it, so that 'leader' tells you what to do with 'born'.",
+     "definitionFit": "Both words describe drunkenness, or a lack of moderation with alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader's"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +528,35 @@
     "text": "Jumper often pulled up?",
     "enumeration": "13"
    },
-   "solution": "STEEPLECHASER"
+   "solution": "STEEPLECHASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jumper often pulled up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jumper often pulled up?",
+       "at": 0,
+       "note": "a jumper can be an animal that leaps fences, and to be pulled up is to be stopped by the rider in mid-race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps tugging at a woollen sweater.",
+     "walkthrough": "In Britain a jumper is a sweater. Here it is a horse, and a jockey pulls up a tired or injured one during a race.",
+     "definitionFit": "It is a horse that races over fences, and many are stopped by their jockeys before the finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jumper"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +570,53 @@
     "text": "'Bounty'- very big ship, eastbound",
     "enumeration": "8"
    },
-   "solution": "LARGESSE"
+   "solution": "LARGESSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bounty",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bound",
+       "at": 29,
+       "note": "bound means heading for, so the piece before it runs on into the piece it is making for"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very big",
+       "at": 10,
+       "gives": "LARGE",
+       "note": "very big means large"
+      },
+      {
+       "words": "ship",
+       "at": 19,
+       "gives": "SS",
+       "note": "SS, short for steamship, is the usual prefix to a ship's name"
+      },
+      {
+       "words": "east",
+       "at": 25,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "HMS Bounty is a huge vessel heading east across the ocean.",
+     "walkthrough": "The quotation marks point to Captain Bligh's ship, scene of the 1789 mutiny; ignore them and bounty is an ordinary noun. 'Eastbound' is split into its two halves.",
+     "definitionFit": "Each is generosity, or the gifts that a generous person hands out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bounty"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +630,40 @@
     "text": "Take over east wing",
     "enumeration": "6"
    },
-   "solution": "ANNEXE"
+   "solution": "ANNEXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wing",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take over",
+       "at": 0,
+       "gives": "ANNEX",
+       "note": "to take over territory is to annex it"
+      },
+      {
+       "words": "east",
+       "at": 10,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to assume control of one side of a large house.",
+     "walkthrough": "'East wing' looks like one part of a mansion, but the two words do separate jobs.",
+     "definitionFit": "A wing is an extension joined to a main building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wing"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +677,35 @@
     "text": "Jolly insouciant Deesider, going by air",
     "enumeration": "6"
    },
-   "solution": "MILLER"
+   "solution": "MILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jolly insouciant Deesider, going by air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jolly insouciant Deesider, going by air",
+       "at": 0,
+       "note": "air here is a tune: an old song tells of a jolly man living by the River Dee who cares for nobody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful, carefree resident of Deeside is off on a plane.",
+     "walkthrough": "The folk song 'The Miller of Dee' begins 'There was a jolly miller once lived on the River Dee', and its refrain is 'I care for nobody'. 'By air' means according to the song, not by plane.",
+     "definitionFit": "In the English folk song, the man who grinds corn beside the Dee is jolly and cares for nobody."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +719,48 @@
     "text": "Shut up about ten-cent piece in low-pitched gable",
     "enumeration": "8"
    },
-   "solution": "PEDIMENT"
+   "solution": "PEDIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low-pitched gable",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shut up",
+       "at": 0,
+       "gives": "PENT",
+       "note": "pent means confined or shut up, as in pent-up feelings"
+      },
+      {
+       "words": "ten-cent piece",
+       "at": 14,
+       "gives": "DIME",
+       "note": "a dime is the American coin worth ten cents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep quiet about a coin hidden in the end wall of a roof.",
+     "walkthrough": "'Shut up about' sounds like an order to stop talking; here 'shut up' means confined, and 'about' has its own job.",
+     "definitionFit": "In classical architecture it is the shallow triangular gable above a portico."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shut"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,6 +779,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NEEDLETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record period in broadcasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Record period in broadcasting",
+       "at": 0,
+       "note": "record here is a disc: the period is the airtime a station may fill with recorded music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some stretch of radio or television has beaten all previous ones.",
+     "walkthrough": "'Record' suggests a best-ever figure, but it is a gramophone disc. British radio stations were long limited by agreement in the hours of commercial records they could play.",
+     "definitionFit": "It is a broadcasting term for the hours given to playing discs, from the stylus that rests on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Record"
+    }
    }
   },
   {
@@ -286,7 +822,40 @@
     "text": "CAA send a Piper out for this flight",
     "enumeration": "13"
    },
-   "solution": "DISAPPEARANCE"
+   "solution": "DISAPPEARANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this flight",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 17,
+       "note": "out can mean dislocated or wrong, so letters need putting into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "CAA send a Piper",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The aviation authority dispatches a light aircraft for a particular trip.",
+     "walkthrough": "The CAA is Britain's Civil Aviation Authority and a Piper is a light aircraft, so everything suggests flying; the flight is of the running-away kind.",
+     "definitionFit": "Flight here means running away, so that the person vanishes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +875,41 @@
      }
     ]
    },
-   "solution": "SEATBELT"
+   "solution": "SEATBELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "means to restrict drivers",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 11,
+       "note": "read as re-sort, it says to put letters into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Battle, SE",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaside town in Sussex plans to limit the number of motorists.",
+     "walkthrough": "Battle is a real town in East Sussex, in south-east England, so the clue looks geographical. 'Resort' has to be read as 're-sort', and 'means' is a noun.",
+     "definitionFit": "It is a device in a car that holds the driver in place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +929,42 @@
      }
     ]
    },
-   "solution": "RACECARD"
+   "solution": "RACECARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be marked at Ayr",
+      "at": 15,
+      "note": "a description of something that a punter might write on at a racecourse"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clan",
+       "at": 0,
+       "gives": "RACE",
+       "note": "a clan is a group sharing one ancestry, as a race is"
+      },
+      {
+       "words": "eccentric",
+       "at": 5,
+       "gives": "CARD",
+       "note": "a card is an old-fashioned word for an odd or amusing person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oddball from a Scottish family might be noticed in a seaside town.",
+     "walkthrough": "Ayr is a town in Scotland with a well-known racecourse, so the marking is done by punters noting their selections.",
+     "definitionFit": "It is the printed programme of runners at a horse-racing meeting, on which punters mark their fancies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marked"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +978,30 @@
     "text": "Long-standing stone or long standing-stone?",
     "enumeration": "8"
    },
-   "solution": "MEGALITH"
+   "solution": "MEGALITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long-standing stone",
+      "at": 0,
+      "meaning": "long-standing means having been there for ages: a prehistoric stone"
+     },
+     {
+      "text": "long standing-stone",
+      "at": 23,
+      "meaning": "a standing-stone is an upright monument, and this one is long, so huge"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders which of two ways to describe an ancient monument is right.",
+     "walkthrough": "The same words appear twice and only the hyphen moves, from great age to great size.",
+     "definitionFit": "A prehistoric monument such as those at Stonehenge is both very old and a very big upright block."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +1015,55 @@
     "text": "One needs endless building material for rink-keepers",
     "enumeration": "6"
    },
-   "solution": "ICEMEN"
+   "solution": "ICEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rink-keepers",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 10,
+         "note": "endless means lacking an end, so a last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "building material",
+         "at": 18,
+         "gives": "CEMENT",
+         "note": "cement is a building material, used in mortar and concrete"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Constructing a place for skaters takes an infinite supply of bricks.",
+     "definitionFit": "These are the workers who look after the frozen surface for skaters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +1077,30 @@
     "text": "Keep and protect king?",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0,
+      "meaning": "a keep is the strongest tower of a fortress, used here for the whole stronghold"
+     },
+     {
+      "text": "protect king",
+      "at": 9,
+      "meaning": "in chess, a joint move of king and rook that puts the king in safety"
+     }
+    ],
+    "explanation": {
+     "surface": "A loyal follower is asked whether to hold on to the monarch and guard him.",
+     "walkthrough": "'Keep' looks like a verb beside 'protect', but it is a noun; the king is a chess piece.",
+     "definitionFit": "One sense is a fortified stronghold, the other the chess move that tucks the king away behind pawns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1114,31 @@
     "text": "Thinly spread butter and jam",
     "enumeration": "6"
    },
-   "solution": "SCRAPE"
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thinly spread butter",
+      "at": 0,
+      "meaning": "to put butter on bread in a very thin layer"
+     },
+     {
+      "text": "jam",
+      "at": 25,
+      "meaning": "a jam is an awkward situation, a predicament"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is stingy with what goes on the bread at teatime.",
+     "walkthrough": "'Butter and jam' looks like a pair of things to eat, but the clue divides between them.",
+     "definitionFit": "One sense is to apply butter meanly; the other is a tight spot or predicament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1152,47 @@
     "text": "Murmur of discontent as doctor divides government",
     "enumeration": "6"
    },
-   "solution": "RUMBLE"
+   "solution": "RUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murmur of discontent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divides",
+       "at": 31,
+       "note": "to divide something is to split it, so one piece cuts another in two"
+      }
+     ],
+     "parts": [
+      {
+       "words": "government",
+       "at": 39,
+       "gives": "RULE",
+       "note": "government is rule, the exercise of power over a country"
+      },
+      {
+       "words": "doctor",
+       "at": 24,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a medical degree used for a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quiet grumbling is heard as a medic causes a split among ministers.",
+     "definitionFit": "Each is a low, continuous sound, here of people grumbling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1206,52 @@
     "text": "Ancient city on a long, red river",
     "enumeration": "4"
    },
-   "solution": "URAL"
+   "solution": "URAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "red river",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on means on top of, so in this down answer one piece stands above the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ancient city",
+       "at": 0,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Sumer, in what is now Iraq"
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "long",
+       "at": 18,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old town stands beside a lengthy waterway of reddish water.",
+     "walkthrough": "'Red' means Russian, or Soviet, and has nothing to do with the colour of the water.",
+     "definitionFit": "This river flows through Russia, the old 'red' state, to the Caspian Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 24,
@@ -424,7 +1265,29 @@
     "text": "Insurance gives such ease of mind",
     "enumeration": "8"
    },
-   "solution": "SECURITY"
+   "solution": "SECURITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insurance",
+      "at": 0,
+      "meaning": "something that protects against loss, or a guarantee such as is pledged for a loan"
+     },
+     {
+      "text": "such ease of mind",
+      "at": 16,
+      "meaning": "the feeling of being safe and free from worry"
+     }
+    ],
+    "explanation": {
+     "surface": "Taking out a policy lets you stop worrying.",
+     "walkthrough": "The clue reads as an insurer's slogan, and the two halves are close in meaning: one is the protection, the other the feeling it brings.",
+     "definitionFit": "It can be protection against loss, or the untroubled state of feeling safe."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1301,34 @@
     "text": "Despatch-box carrier?",
     "enumeration": "10"
    },
-   "solution": "PALLBEARER"
+   "solution": "PALLBEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Despatch-box carrier?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Despatch-box carrier?",
+       "at": 0,
+       "note": "to despatch someone can be to kill them, so the box is one for the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A despatch box is the case in which British ministers carry official papers, and the name of the box they speak from in the Commons. Here the box is a coffin.",
+     "definitionFit": "At a funeral, this person helps to carry the coffin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Despatch-box"
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +1342,45 @@
     "text": "Ceremony to open Elgar's work",
     "enumeration": "4"
    },
-   "solution": "POMP"
+   "solution": "POMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ceremony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to open",
+       "at": 9,
+       "note": "to open is to begin, so only the beginning of a title is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elgar's work",
+       "at": 17,
+       "gives": "POMPANDCIRCUMSTANCE",
+       "note": "the full title shared by Elgar's famous set of military marches, first performed in 1901"
+      },
+      {
+       "gives": "ANDCIRCUMSTANCE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formal event will launch a concert piece by an English composer.",
+     "walkthrough": "Edward Elgar's best-known march in the set supplies the tune of 'Land of Hope and Glory'. Only the opening word of the title is used.",
+     "definitionFit": "Both mean splendid formal display, as on state occasions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
+   }
   }
  ]
 }
