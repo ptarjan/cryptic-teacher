@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -125,9 +126,9 @@
    },
    "solution": "REMORSE",
    "annotationWithheld": {
-    "why": "Clue held as 'Much of the solution foreseen four is in code' is OCR garble: RE + MORSE (code) is visible, but the definition and the rest are lost and no scan is held.",
+    "why": "Held as 'Much of the solution foreseen four is in code': the stray words 'foreseen four' ran in from 7-down, dropping them changes over 3 letters, and no scan or web page gives the printed clue.",
     "clue": "Much of the solution foreseen four is in code",
-    "recheck": "the page scan is now shown"
+    "answer": "REMORSE"
    }
   },
   {
@@ -193,9 +194,9 @@
    },
    "solution": "TANGENT",
    "annotationWithheld": {
-    "why": "Clue held as 'Gentleman of colour painted who is sure to be here' is OCR garble mixing two clues: TAN + GENT is visible but the definition is lost and no scan is held.",
+    "why": "Held as 'Gentleman of colour painted who is sure to be here': the stray words 'painted who is sure to be here' ran in from another column, and no scan or web page shows where the printed clue ends.",
     "clue": "Gentleman of colour painted who is sure to be here",
-    "recheck": "the page scan is now shown"
+    "answer": "TANGENT"
    }
   },
   {
@@ -419,9 +420,9 @@
    },
    "solution": "NEGRO",
    "annotationWithheld": {
-    "why": "Clue held as 'Black headless' is OCR garble: no wordplay giving the answer can be read from it and no scan is held.",
+    "why": "Held as 'Black headless': 'headless' has no job in any parse of the answer (a stray word, or the rest of the clue is lost), and no scan or web page gives the printed clue.",
     "clue": "Black headless",
-    "recheck": "the page scan is now shown"
+    "answer": "NEGRO"
    }
   },
   {
@@ -538,10 +539,30 @@
     "enumeration": "8"
    },
    "solution": "NEGLECTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Disregards' is a bare definition with the wordplay lost in OCR; no scan is held.",
-    "clue": "Disregards",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disregards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disregards",
+       "at": 0,
+       "note": "a plain definition with no wordplay: pays no attention to something, or fails to look after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early Times puzzle prints some clues that are straight definitions, so there is nothing to take apart here.",
+     "definitionFit": "Both verbs describe paying no heed to a thing or a duty, in the same third-person form."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -656,7 +677,35 @@
     "text": "An example of cellular structure",
     "enumeration": "6"
    },
-   "solution": "PRISON"
+   "solution": "PRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An example of cellular structure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An example of cellular structure",
+       "at": 0,
+       "note": "cellular can mean made up of cells, and those cells may be locked rooms and not living tissue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biology lesson looks at how living tissue is built.",
+     "walkthrough": "'Cellular' suggests biology, but the cells here have bars and inmates.",
+     "definitionFit": "A jail is a building divided into cells, so its structure is literally cellular."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cellular"
+    }
+   }
   },
   {
    "number": 18,
@@ -671,10 +720,33 @@
     "enumeration": "6"
    },
    "solution": "HERESY",
-   "annotationWithheld": {
-    "why": "Clue held as 'Here's most of it' gives HERES but nothing for the final Y or a definition; text likely cut in OCR and no scan is held.",
-    "clue": "Here's most of it",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here's most of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here's most of it",
+       "at": 0,
+       "note": "the clue talks about its own opening word, whose five letters, in order, are most of the six needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands over the greater part of a thing.",
+     "walkthrough": "Nothing here defines the answer's meaning, a belief against church teaching. 'It' is the answer itself, and only its last letter is left for the crossings to supply.",
+     "definitionFit": "The clue describes the word's spelling, not its sense: its first five letters are printed at the start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Here's"
+    }
    }
   },
   {
@@ -732,9 +804,9 @@
    },
    "solution": "FRESHAIR",
    "annotationWithheld": {
-    "why": "Clue held as 'Fish hate this new poet with trying tune' is OCR garble mixing other clues; no scan is held.",
+    "why": "Held as 'Fish hate this new poet with trying tune': the stray words 'poet with trying' ran in from 1-across, dropping them changes over 3 letters, and no scan or web page gives the printed clue.",
     "clue": "Fish hate this new poet with trying tune (two words)",
-    "recheck": "the page scan is now shown"
+    "answer": "FRESHAIR"
    }
   },
   {
@@ -789,7 +861,35 @@
     "text": "Sold by the Mad Hatter, perhaps",
     "enumeration": "6"
    },
-   "solution": "MADCAP"
+   "solution": "MADCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sold by the Mad Hatter, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sold by the Mad Hatter, perhaps",
+       "at": 0,
+       "note": "a hatter sells headgear, so ask what this one's stock might be called, borrowing the first part of the trader's own name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods are on offer from the tea-party host in Alice in Wonderland.",
+     "walkthrough": "The word really means a reckless person, or wildly impulsive; the clue ignores that and treats it as a label for the Hatter's goods.",
+     "definitionFit": "Split in two, the word names an item of headgear fit for that eccentric Lewis Carroll character's shop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sold"
+    }
+   }
   },
   {
    "number": 23,
@@ -847,9 +947,9 @@
    },
    "solution": "ALPHA",
    "annotationWithheld": {
-    "why": "Clue held as 'Sometimes one can have a bet by letter — and get many more dry course' is OCR garble mixing other clues; no scan is held.",
+    "why": "Held as 'Sometimes one can have a bet by letter — and get many more dry course': the stray words 'dry course' ran in from 21-down, dropping them changes over 3 letters, and no scan or web page gives the printed clue.",
     "clue": "Sometimes one can have a bet by letter — and get many more dry course",
-    "recheck": "the page scan is now shown"
+    "answer": "ALPHA"
    }
   },
   {
@@ -866,9 +966,9 @@
    },
    "solution": "WHEEL",
    "annotationWithheld": {
-    "why": "Clue held as 'Fiery after Catherine tobacco' is OCR garble with an intrusive word; no scan is held.",
+    "why": "Held as 'Fiery after Catherine tobacco': the stray word 'tobacco' has no job in the clue, dropping it changes over 3 letters, and no scan or web page gives the printed clue.",
     "clue": "Fiery after Catherine tobacco",
-    "recheck": "the page scan is now shown"
+    "answer": "WHEEL"
    }
   },
   {
@@ -928,9 +1028,9 @@
    },
    "solution": "CONTUSION",
    "annotationWithheld": {
-    "why": "Clue held as 'Probable result of warm meeting: a bruiser about ten' is OCR garble mixing another clue; no scan is held.",
+    "why": "Held as 'Probable result of warm meeting: a bruiser about ten': the stray words 'warm' and 'about ten' ran in from 13-across, dropping them changes over 3 letters, and no scan or web page gives the printed clue.",
     "clue": "Probable result of warm meeting: a bruiser about ten",
-    "recheck": "the page scan is now shown"
+    "answer": "CONTUSION"
    }
   },
   {
@@ -947,9 +1047,9 @@
    },
    "solution": "HAIRSPLITTING",
    "annotationWithheld": {
-    "why": "Clue held as 'By the sound of him disregards this operation should felines be easier with a corsair than most other people' is OCR garble mixing several clues; no scan is held.",
+    "why": "Held as 'By the sound of him disregards this operation should felines be easier with a corsair than most other people': the stray words 'disregards' and 'felines' ran in from 14-across and 15-across, dropping them changes over 3 letters, and no scan or web page gives the printed clue.",
     "clue": "By the sound of him disregards this operation should felines be easier with a corsair than most other people",
-    "recheck": "the page scan is now shown"
+    "answer": "HAIRSPLITTING"
    }
   }
  ]
