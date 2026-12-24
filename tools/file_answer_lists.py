@@ -114,13 +114,13 @@ from pathlib import Path
 
 import answer_fill
 import blog_lights
-import check_cryptonite as cc
 import clue_direction
 import clue_refs
 import downloads
 import enumeration
 import fetch_anagrammer
 import fetch_puzzle
+import fetch_telegraph
 import file_blog_puzzles
 import file_cryptonite as fc
 import jigsaw_fit
@@ -224,7 +224,7 @@ def runs_of(rows):
     """The rows cut where the clues stop being alphabetical."""
     out = []
     for row in rows:
-        if out and cc.norm_text(row[0]) >= cc.norm_text(out[-1][-1][0]):
+        if out and rc.norm_text(row[0]) >= rc.norm_text(out[-1][-1][0]):
             out[-1].append(row)
         else:
             out.append([row])
@@ -262,7 +262,7 @@ def parse(text):
     for clue, spaced in read:
         (clue, count), answer = enumeration.split(tidy(clue)), fc.letters(spaced)
         spelt = count_of(spaced)
-        key = (cc.norm_text(clue), answer)
+        key = (rc.norm_text(clue), answer)
         if key not in seen:
             seen.add(key)
             rows.append((clue, count, answer, spelt if re.search(r"[,-]", spelt) else None))
@@ -545,18 +545,14 @@ def build(page, number, grid, fill):
                 guessed.add((n, d))
         entries.append({"number": n, "direction": d, "answer": answer, "enumeration": count,
                         "clue": f"{clue} ({count})"})
-    rec = {"post_id": page["url"], "series": series, "link": page["url"],
-           "date": day.isoformat(), "entries": entries}
-    puzzle, why = file_blog_puzzles.build(rec, {"grid": list(grid), "number": number, "how": "unique"},
-                                          series, day, series_meta.default_setter(series))
+    # The site does not say whose answers it lists.
+    puzzle, why = file_blog_puzzles.build_listed(series, number, day, page["url"], page["url"],
+                                                 entries, grid, "unknown")
     if why:
         return None, why
     for e in puzzle["entries"]:
         if (e["number"], e["direction"]) in guessed:
             e["clue"]["countFrom"] = "grid"
-    puzzle["source"] = {"url": page["url"]}
-    # The site does not say whose answers it lists.
-    puzzle["solutions"] = {"origin": "unknown"}
     return puzzle, None
 
 
@@ -567,8 +563,8 @@ def fill_held(puzzle, page):
         return [], "date already held"
     by_clue = collections.defaultdict(set)
     for clue, _, answer, _ in page["rows"]:
-        by_clue[cc.norm_text(clue)].add(answer)
-    ours = [cc.norm_text(cc.clue_text(e)) for e in puzzle["entries"]]
+        by_clue[rc.norm_text(clue)].add(answer)
+    ours = [rc.norm_text(rc.clue_text(e)) for e in puzzle["entries"]]
     if sum(t in by_clue for t in ours) < SAME * len(ours):
         return [], "date already held"
     edits = []
@@ -606,7 +602,7 @@ def dataset():
     if not (downloads.CRYPTONITE / "cryptonite.zip").exists():
         print("no Cryptonite dataset: file_cryptonite.py --download", file=sys.stderr)
         return {}
-    groups, _ = fc.buckets(fc.load(downloads.CRYPTONITE), collections.Counter())
+    groups, _ = fc.grouped(downloads.CRYPTONITE)
     return {k: [(fc.letters(r["answer"]), int(r["number"]), r["orientation"]) for r in rs
                 if str(r["number"]).isdigit()]          # a few read "3i"
             for k, rs in groups.items()}
@@ -731,6 +727,8 @@ def judge(page, held, rivals, dated, distrusted):
         return no("the held puzzles near it are not numbered in date order")
     if puzzle_paths.find(series_meta.puzzle_id(series, number)):
         return no("its number is already held under another date")
+    if fetch_telegraph.served(series, number):
+        return no(file_blog_puzzles.CAUSES["paper-feed"])
     grids = library(series, held[series], day, rivals.get(series, ()))
     ours = [held[series]] + ([held[sister]] if sister else [])
     rows, grid, fill, why = choose(rows, grids, lambda words: next(
@@ -850,11 +848,8 @@ def run(where, write=True):
             if not why:
                 path, generator = puzzle_path(series, number), TOOL
                 done = f"{puzzle['id']} {day}"
-        if not why:
-            try:
-                write_puzzle_file(path, puzzle, generator=generator, dry_run=True)
-            except ValueError as e:
-                why = f"refused by the write path: {e}"
+        if not why and (refused := file_blog_puzzles.put(path, puzzle, generator, write=False)):
+            why = f"refused by the write path: {refused}"
         if not why and not ids and puzzle["id"] in blogs:
             why = date_doubt(series, day, puzzle["id"], [e["solution"] for e in puzzle["entries"]], blogs, gaps)
         if not ids and (not why or is_stray(why)):

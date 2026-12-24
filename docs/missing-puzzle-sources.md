@@ -89,7 +89,7 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
     answer set with ours on each held date, and most of those held puzzles
     carried no answers (the Gale scans gave clues only), so the overlap was
     near zero whatever the dataset held. Cross-checked clue by clue
-    (tools/check_cryptonite.py), the dataset's clue text matches ours at
+    (tools/repair_cryptonite.py --check), the dataset's clue text matches ours at
     overlap 1.0 on nearly every date; where we do hold answers they agree,
     except 14 puzzles of 2001-09 to 2002-10 that carry the answers of the
     puzzle 21 days earlier (the paper prints a solution three weeks after its

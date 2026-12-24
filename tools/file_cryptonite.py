@@ -58,10 +58,13 @@ import sys
 from pathlib import Path
 
 import clue_text
+import fetch_telegraph
 import file_blog_puzzles
+import mend_common
+import puzzle_paths
 import reconstruct_grid as rg
 import series as series_meta
-from fetch_puzzle import puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
 from validate_base import letters  # an answer's A-Z, accents folded
 
 TOOL = "tools/file_cryptonite.py"
@@ -88,24 +91,40 @@ FIELDS = ("publisher", "sub_publisher", "date", "number", "orientation", "clue",
           "answer", "enumeration", "quick")
 
 
-def load(data_dir):
-    """The deduplicated rows. Parsing the 1 GB of jsonl is the costly part, so
-    it is done once into DATA_DIR/rows-<zip mtime>.pickle, and every later run
-    reads that (a pickle of our own writing, beside the data it was made from)."""
+def _rows_file(data_dir):
+    """The deduplicated rows as tuples of FIELDS. Parsing the 1 GB of jsonl is
+    the costly part, so it is done once into DATA_DIR/rows-<zip mtime>.pickle,
+    and every later run reads that (a pickle of our own writing, beside the
+    data it was made from)."""
     import pickle
     data_dir = Path(data_dir)
     zipped = data_dir / "cryptonite.zip"
     stamp = int(zipped.stat().st_mtime) if zipped.exists() else 0
     cache = data_dir / f"rows-{stamp}.pickle"
-    if cache.exists():
-        with open(cache, "rb") as fh:
-            return [dict(zip(FIELDS, t)) for t in pickle.load(fh)]
-    rows = _parse(data_dir)
-    tmp = cache.with_suffix(".tmp")
-    with open(tmp, "wb") as fh:
-        pickle.dump([tuple(r[k] for k in FIELDS) for r in rows], fh, protocol=pickle.HIGHEST_PROTOCOL)
-    tmp.replace(cache)
-    return rows
+    if not cache.exists():
+        rows = _parse(data_dir)
+        tmp = cache.with_suffix(".tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump([tuple(r[k] for k in FIELDS) for r in rows], fh, protocol=pickle.HIGHEST_PROTOCOL)
+        tmp.replace(cache)
+    return cache
+
+
+def grouped(data_dir, skipped=None):
+    """buckets() of the whole dataset, one publisher at a time (memory is
+    tight: a row's dict is built only for its publisher's turn). The one
+    reading of the dataset every tool takes."""
+    import pickle
+    with open(_rows_file(data_dir), "rb") as fh:
+        tuples = pickle.load(fh)
+    skipped = collections.Counter() if skipped is None else skipped
+    groups, dated = {}, collections.defaultdict(set)
+    for pub in sorted({t[0] for t in tuples}):
+        got, days = buckets((dict(zip(FIELDS, t)) for t in tuples if t[0] == pub), skipped)
+        groups.update(got)
+        for series, ds in days.items():
+            dated[series] |= ds
+    return groups, dated
 
 
 def _parse(data_dir):
@@ -381,16 +400,8 @@ def puzzle_of(series, number, day, rs, grid, caps):
     entries = entries_of(rs)
     for e in entries:
         e["clue"] = recase(mend_clue(e["clue"]), caps)
-    rec = {"post_id": f"cryptonite-{series}-{day}", "series": series, "link": URL,
-           "date": day.isoformat(), "entries": entries}
-    row = {"grid": list(grid), "number": number, "how": "unique"}
-    puzzle, why = file_blog_puzzles.build(rec, row, series, day,
-                                          series_meta.default_setter(series))
-    if why:
-        return None, why
-    puzzle["source"] = {"url": URL}
-    puzzle["solutions"] = {"origin": "published"}
-    return puzzle, None
+    return file_blog_puzzles.build_listed(series, number, day, URL, f"cryptonite-{series}-{day}",
+                                          entries, grid, "published")
 
 
 GAPS = (("telegraph", 2001, 2008), ("sundaytel", 2001, 2008),
@@ -412,8 +423,7 @@ def pilot_pick(cands, n):
 def run(data_dir, write=True, pilot=None, workers=None, report=None):
     skipped = collections.Counter()
     filed = collections.Counter()
-    rows = load(data_dir)
-    groups, dated = buckets(rows, skipped)
+    groups, dated = grouped(data_dir, skipped)
     have, answers, caps = corpus()
     unlike = disagreeing_years(groups, answers)
     anchors = {s: sorted((d, n) for n, d in have[s].items()) for s in SERIES}
@@ -438,8 +448,12 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
             skipped[(series, day.year, why)] += 1
             continue
         number, why = number_for(series, day, anchors[series], dated[series])
-        if why is None and number in have[series]:
+        # On disk at all, not only among the dated puzzles: an undated one
+        # would otherwise be written over.
+        if why is None and puzzle_paths.find(series_meta.puzzle_id(series, number)):
             why = "its number is already held under another date"
+        if why is None and fetch_telegraph.served(series, number):
+            why = file_blog_puzzles.CAUSES["paper-feed"]
         if why:
             skipped[(series, day.year, why)] += 1
             continue
@@ -448,7 +462,7 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
         cands = pilot_pick(cands, pilot)
     # Spawned, not forked: a forked child would share (and, as refcounts touch
     # them, copy) the parent's whole dataset. Each child gets only its entries.
-    del rows, groups
+    del groups
     import multiprocessing
     workers = workers or min(2, os.cpu_count() or 1)
     with concurrent.futures.ProcessPoolExecutor(
@@ -458,12 +472,10 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
             if why is None:
                 puzzle, why = puzzle_of(series, number, day, rs, grid, caps)
             if why is None:
-                try:
-                    write_puzzle_file(puzzle_path(series, number), puzzle, generator=TOOL,
-                                      dry_run=not write)
-                except ValueError as e:
-                    why = "write refused: " + str(e)
-                    print(f"refused {series}-{number} {day}: {e}", flush=True)
+                refused = file_blog_puzzles.put(puzzle_path(series, number), puzzle, TOOL, write)
+                if refused:
+                    why = "write refused: " + refused
+                    print(f"refused {series}-{number} {day}: {refused}", flush=True)
             if why:
                 skipped[(series, day.year, why)] += 1
                 continue
@@ -472,7 +484,7 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
     table = {"filed": {f"{s} {y}": n for (s, y), n in sorted(filed.items())},
              "skipped": {f"{s} {y} | {w}": n for (s, y, w), n in sorted(skipped.items(), key=str)}}
     if report:
-        Path(report).write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8")
+        mend_common.write_report(report, table)
     print(f"{'filed' if write else 'would file'} {sum(filed.values())}, "
           f"skipped {sum(skipped.values())}")
     return table
@@ -481,8 +493,7 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
 def validate(data_dir):
     """How the rules fare on what we hold: answer agreement on held dates, and
     number_for leave-one-out on held puzzles 2001-2020."""
-    skipped = collections.Counter()
-    groups, dated = buckets(load(data_dir), skipped)
+    groups, dated = grouped(data_dir)
     have, answers, _ = corpus()
     print("paper-years not filed (disagree):", sorted(disagreeing_years(groups, answers)))
     for s in SERIES:

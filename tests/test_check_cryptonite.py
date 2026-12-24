@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Does tools/check_cryptonite.py classify a held puzzle against dataset rows?
+# Does tools/repair_cryptonite.py --check classify a held puzzle against dataset rows?
 #
 #     python3 tests/test_check_cryptonite.py
 #
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import check_cryptonite as cc
+import repair_cryptonite as cc
 
 
 def entry(n, d, x, y, length, sol, text):
