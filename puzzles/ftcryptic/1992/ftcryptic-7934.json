@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "CORPORAL",
    "1-down": "CABINS",
@@ -79,6 +79,9 @@
    "21-down": "2026-12-24"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -92,7 +95,60 @@
     "text": "NCO rejected work in cattle enclosure",
     "enumeration": "8"
    },
-   "solution": "CORPORAL"
+   "solution": "CORPORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "NCO",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in signals that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cattle enclosure",
+       "at": 21,
+       "gives": "CORRAL",
+       "note": "a corral is a pen for livestock"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 4,
+         "note": "rejected means sent back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work",
+         "at": 13,
+         "gives": "OP",
+         "note": "OP is short for opus, a musical work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior officer turns down a job in the stockyard.",
+     "walkthrough": "'Rejected' reads as what the soldier did to the job, but it belongs to the wordplay. NCO stands for non-commissioned officer.",
+     "definitionFit": "This is a junior army rank, just below sergeant, held without a commission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    }
+   }
   },
   {
    "number": 1,
@@ -106,7 +162,40 @@
     "text": "Accountant scraps accommodation",
     "enumeration": "6"
    },
-   "solution": "CABINS"
+   "solution": "CABINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accommodation",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accountant",
+       "at": 0,
+       "gives": "CA",
+       "note": "a CA is a chartered accountant"
+      },
+      {
+       "words": "scraps",
+       "at": 11,
+       "gives": "BINS",
+       "note": "bins, as a verb, means throws away or scraps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper gives up somewhere to live.",
+     "definitionFit": "They are simple huts, or the rooms where passengers sleep on a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scraps"
+    }
+   }
   },
   {
    "number": 2,
@@ -120,7 +209,67 @@
     "text": "Where I inserted her new manuscript",
     "enumeration": "6"
    },
-   "solution": "RHEIMS"
+   "solution": "RHEIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "the question word stands for a place, without saying which"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inserted",
+       "at": 8,
+       "note": "inserted says that one piece is put inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "new",
+           "at": 21,
+           "note": "new suggests a fresh arrangement of the letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "her",
+           "at": 17
+          }
+         ]
+        },
+        {
+         "words": "manuscript",
+         "at": 25,
+         "gives": "MS"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker recalls the spot where they slipped a woman's latest book into something.",
+     "walkthrough": "'Where' is all the definition there is: it asks only for a place. This one is a French cathedral city, in an older English spelling.",
+     "definitionFit": "It is a location, the city in north-east France where French kings were crowned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 3,
@@ -134,7 +283,65 @@
     "text": "Working model made silly error and said why",
     "enumeration": "6"
    },
-   "solution": "ORRERY"
+   "solution": "ORRERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "made silly",
+         "at": 14,
+         "note": "made silly means turned foolish or muddled, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "error",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "Y",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 35,
+         "note": "said means a word is taken as it is spoken, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "why",
+         "at": 40,
+         "gives": "WHY",
+         "note": "this word sounds the same as the name of a single letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model with a job blundered and explained the reason.",
+     "walkthrough": "'Working model' looks like a person with a job; it is a machine with moving parts.",
+     "definitionFit": "It is a clockwork device showing how the planets move round the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 4,
@@ -145,10 +352,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "One's omitted to put ft writing",
+    "text": "One's omitted to put it in writing",
     "enumeration": "10"
    },
-   "solution": "APOSTROPHE"
+   "solution": "APOSTROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's omitted to put it in writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's omitted to put it in writing",
+       "at": 0,
+       "note": "the first word is itself an example: it is short for 'one has', and a mark is written where letters are left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has forgotten to confirm an arrangement on paper.",
+     "walkthrough": "It reads as a person's oversight, but it is about punctuation: something is put in writing to show where letters are omitted, as in 'One's'.",
+     "definitionFit": "It is the punctuation mark written to show that letters have been left out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "omitted"
+    }
+   }
   },
   {
    "number": 5,
@@ -162,7 +397,41 @@
     "text": "Insult by leaving tip",
     "enumeration": "6"
    },
-   "solution": "OFFEND"
+   "solution": "OFFEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insult",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "leaving",
+       "at": 10,
+       "gives": "OFF",
+       "note": "off means departing, as in 'I'm off'"
+      },
+      {
+       "words": "tip",
+       "at": 18,
+       "gives": "END",
+       "note": "the tip of something is its extremity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner's gratuity is so small that the waiter takes it as an affront.",
+     "walkthrough": "The surface makes 'tip' a gratuity; here it is the point of something, such as a finger.",
+     "definitionFit": "Both verbs mean to hurt someone's feelings by rudeness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tip"
+    }
+   }
   },
   {
    "number": 6,
@@ -176,7 +445,69 @@
     "text": "Weapons a man stands inside sacks",
     "enumeration": "8"
    },
-   "solution": "FIREARMS"
+   "solution": "FIREARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 21,
+       "note": "inside signals that one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sacks",
+       "at": 28,
+       "gives": "FIRES",
+       "note": "to sack someone is to fire them, that is, to dismiss them from a job"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 8
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "stands",
+           "at": 14,
+           "note": "in a down clue, standing suggests letters that run upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "man",
+           "at": 10,
+           "gives": "MR",
+           "note": "Mr is the title of a man"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arms are stored in bags with a guard standing among them.",
+     "walkthrough": "'Sacks' looks like bags, but it is a verb: dismisses from a job.",
+     "definitionFit": "They are guns such as rifles and pistols, one class of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sacks"
+    }
+   }
   },
   {
    "number": 7,
@@ -190,7 +521,57 @@
     "text": "Support for Poles scattered around America",
     "enumeration": "8"
    },
-   "solution": "ESPOUSAL"
+   "solution": "ESPOUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 28,
+       "note": "around signals that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scattered",
+         "at": 18,
+         "note": "scattered means thrown about, so the letters are spread into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Poles",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 35,
+       "gives": "USA",
+       "note": "USA is the abbreviation for the United States of America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Polish emigrants living across the United States receive backing.",
+     "definitionFit": "Each is the act of adopting and backing a cause or belief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scattered"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,10 +582,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "Journalist returned and' stopped late",
+    "text": "Journalist returned and stopped late",
     "enumeration": "8"
    },
-   "solution": "DECEASED"
+   "solution": "DECEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "late",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 11,
+         "note": "returned means gone back, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Journalist",
+         "at": 0,
+         "gives": "ED",
+         "note": "ED is short for editor"
+        }
+       ]
+      },
+      {
+       "words": "stopped",
+       "at": 24,
+       "gives": "CEASED",
+       "note": "ceased means came to an end or stopped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter came back and finished work well into the evening.",
+     "walkthrough": "'Late' looks like a time of day, but it has the sense in 'my late uncle'.",
+     "definitionFit": "Both describe someone who has died."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 9,
@@ -218,7 +646,54 @@
     "text": "Said to defeat grub on plant",
     "enumeration": "8"
    },
-   "solution": "BEETROOT"
+   "solution": "BEETROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "BEET",
+       "indicators": [
+        {
+         "text": "Said",
+         "at": 0,
+         "note": "said means a word is taken as it is spoken, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to defeat",
+         "at": 5,
+         "gives": "BEAT",
+         "note": "to beat an opponent is to defeat them"
+        }
+       ]
+      },
+      {
+       "words": "grub",
+       "at": 15,
+       "gives": "ROOT",
+       "note": "to grub about is to dig or rummage in the ground, as a pig does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is claimed to get rid of a larva on a garden shrub.",
+     "walkthrough": "'Grub' wants to be a larva, or food; it is the verb, to dig about in the soil.",
+     "definitionFit": "It is a garden vegetable with a dark red bulb, so a kind of plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grub"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,10 +704,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Maestro picnicked in very, hot area",
+    "text": "Maestro picnicked in very hot area",
     "enumeration": "6"
    },
-   "solution": "TROPIC"
+   "solution": "TROPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very hot area",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says the answer is contained within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maestro picnicked",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great conductor eats his sandwiches outdoors in sweltering heat.",
+     "walkthrough": "'In' seems to say where the picnic took place, but it is the signal to search the words before it.",
+     "definitionFit": "The word names a line of latitude bounding the torrid zone, and by extension that sweltering region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +754,57 @@
     "text": "Miners are backing Lawrence, clever with figures",
     "enumeration": "8"
    },
-   "solution": "NUMERATE"
+   "solution": "NUMERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clever with figures",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Miners",
+       "at": 0,
+       "gives": "NUM",
+       "note": "NUM is the National Union of Mineworkers, a British trade union"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 11,
+         "note": "backing means going backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "are",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "Lawrence",
+       "at": 19,
+       "gives": "TE",
+       "note": "T. E. Lawrence was the soldier and writer known as Lawrence of Arabia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pit workers give their support to a colleague who is good at sums.",
+     "walkthrough": "'Backing' looks like the miners' support for Lawrence, but it acts only on the small word before it.",
+     "definitionFit": "It describes someone competent at arithmetic, as 'literate' does for reading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,10 +815,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Alan forced copper into gap -",
+    "text": "Alan forced copper into gap",
     "enumeration": "6"
    },
-   "solution": "LACUNA"
+   "solution": "LACUNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gap",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 19,
+       "note": "into signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "forced",
+         "at": 5,
+         "note": "forced suggests being wrenched out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alan",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "copper",
+       "at": 12,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Alan jams some metal into a hole.",
+     "definitionFit": "It is a missing part or hole, especially one in a manuscript."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forced"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +882,40 @@
     "text": "Seeming worried, be so silent",
     "enumeration": "10"
    },
-   "solution": "OSTENSIBLE"
+   "solution": "OSTENSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seeming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "worried",
+       "at": 8,
+       "note": "worried means agitated or disturbed, so the letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be so silent",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who looks anxious is told to keep very quiet.",
+     "walkthrough": "'Seeming worried' reads as one description of a nervous person; the comma hides the break after the first word.",
+     "definitionFit": "Both describe what is apparent on the surface but not necessarily true, like a stated reason."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worried"
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +929,69 @@
     "text": "Figure rug, once turned round, will be perfect",
     "enumeration": "10"
    },
-   "solution": "CONSUMMATE"
+   "solution": "CONSUMMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfect",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round says that one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 17,
+         "note": "turned suggests being twisted about, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Figure",
+         "at": 0,
+         "gives": "SUM",
+         "note": "a sum is a figure, as in an amount of money"
+        },
+        {
+         "words": "rug",
+         "at": 7,
+         "gives": "MAT",
+         "note": "a mat is a small rug"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patterned carpet will look just right after it has been rotated.",
+     "walkthrough": "'Turned round' looks like one action done to the rug, but the two words do separate jobs.",
+     "definitionFit": "As an adjective each means supremely skilled or complete, as in a 'perfect' professional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,10 +1002,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "One watching outside' broadcast with walter?",
+    "text": "One watching outside broadcast with waiter?",
     "enumeration": "8"
    },
-   "solution": "OBSERVER"
+   "solution": "OBSERVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One watching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outside broadcast",
+       "at": 13,
+       "gives": "OB",
+       "note": "OB is the television and radio abbreviation for a programme made away from the studio"
+      },
+      {
+       "words": "waiter",
+       "at": 36,
+       "gives": "SERVER",
+       "note": "a server brings food to the table in a restaurant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person and a member of the restaurant staff view a programme made on location.",
+     "definitionFit": "It is a person who looks on, a spectator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +1052,30 @@
     "text": "Gets in touch with people exposed to contagion",
     "enumeration": "8"
    },
-   "solution": "CONTACTS"
+   "solution": "CONTACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets in touch with",
+      "at": 0,
+      "meaning": "a verb: phones, writes to or otherwise reaches someone"
+     },
+     {
+      "text": "people exposed to contagion",
+      "at": 19,
+      "meaning": "a plural noun: those who have been near an infected person"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone rings round everybody who may have caught a disease.",
+     "walkthrough": "It reads as one sentence about tracing an outbreak; cut it after 'with' and each half means the same word.",
+     "definitionFit": "Both are everyday senses: to reach someone by phone or letter, and those traced after meeting an infected person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +1089,65 @@
     "text": "Strange chaps going to back street scraps",
     "enumeration": "8"
    },
-   "solution": "ODDMENTS"
+   "solution": "ODDMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scraps",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 14,
+       "note": "going to says that one piece leads on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strange",
+       "at": 0,
+       "gives": "ODD",
+       "note": "odd means peculiar or strange"
+      },
+      {
+       "words": "chaps",
+       "at": 8,
+       "gives": "MEN",
+       "note": "chaps are men, in informal British use"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 23,
+         "note": "back means the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 28,
+         "gives": "ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peculiar fellows head for fights in an alley.",
+     "walkthrough": "'Back street scraps' sounds like brawls in an alley, but 'scraps' are leftovers and 'back' is an instruction.",
+     "definitionFit": "They are leftover bits and pieces, such as remnants of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scraps"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +1161,59 @@
     "text": "Vulgar man in established newspaper",
     "enumeration": "10"
    },
-   "solution": "BROADSHEET"
+   "solution": "BROADSHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "newspaper",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vulgar",
+       "at": 0,
+       "gives": "BROAD",
+       "note": "broad humour is coarse or vulgar"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in signals that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "established",
+         "at": 14,
+         "gives": "SET",
+         "note": "set means fixed or established"
+        },
+        {
+         "words": "man",
+         "at": 7,
+         "gives": "HE",
+         "note": "a man is referred to as he"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coarse fellow has a job at a long-running daily.",
+     "walkthrough": "'Established' seems to describe the newspaper, but it belongs to the wordplay.",
+     "definitionFit": "It is a large-format daily, traditionally the serious kind in contrast to a tabloid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "established"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,6 +1226,61 @@
    "clue": {
     "text": "Blessing Jack for standing in front of monkey",
     "enumeration": "6"
+   },
+   "solution": "BABOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monkey",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front",
+       "at": 27,
+       "note": "in front says that one piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "for standing",
+         "at": 14,
+         "note": "in a down clue, standing suggests letters that run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Jack",
+         "at": 9,
+         "gives": "AB",
+         "note": "a jack tar is a sailor, and AB is the abbreviation for able-bodied seaman"
+        }
+       ]
+      },
+      {
+       "words": "Blessing",
+       "at": 0,
+       "gives": "BOON",
+       "note": "a boon is a benefit or blessing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A priest praises Jack because he stood before an ape to shield it.",
+     "walkthrough": "'Blessing' looks like something being done to Jack; it is a noun, a welcome benefit.",
+     "definitionFit": "It is a large African primate with a dog-like muzzle, one kind of monkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Jack"
+    }
    }
   },
   {
@@ -371,7 +1295,58 @@
     "text": "Against entering a rent-free inn",
     "enumeration": "6"
    },
-   "solution": "TAVERN"
+   "solution": "TAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inn",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 8,
+       "note": "entering signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "free",
+         "at": 24,
+         "note": "free suggests letters let loose to move into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a rent",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the abbreviation for versus, meaning against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to setting foot in a pub that pays its landlord nothing.",
+     "walkthrough": "'Rent-free' looks like one word about money, but the hyphen has to be ignored: its halves do different jobs.",
+     "definitionFit": "Both are old words for a pub, a place to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +1360,48 @@
     "text": "Engineers in punts needing caps",
     "enumeration": "6"
    },
-   "solution": "BERETS"
+   "solution": "BERETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caps",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in signals that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "punts",
+       "at": 13,
+       "gives": "BETS",
+       "note": "a punt is a gamble, in informal British use"
+      },
+      {
+       "words": "Engineers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Technicians out on the river in flat-bottomed boats want something on their heads.",
+     "walkthrough": "'Punts' looks like the flat-bottomed boats poled along at Oxford and Cambridge, but these are gambles.",
+     "definitionFit": "They are soft, round, flat hats, associated with Frenchmen and soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "punts"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1415,58 @@
     "text": "Bury doctor's after a sick note",
     "enumeration": "6"
    },
-   "solution": "ENTOMB"
+   "solution": "ENTOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sick",
+         "at": 20,
+         "note": "sick means out of order, so the letters are put in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "note",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "doctor's",
+       "at": 5,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town's physician is chasing a document that excuses someone from work.",
+     "walkthrough": "'Bury' can look like the Lancashire town, with its doctor in tow; it is the plain verb. 'Sick note' is a British term for a doctor's certificate, split here.",
+     "definitionFit": "Each verb means to place a body in its grave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sick"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1480,52 @@
     "text": "Sweetheart to ape cad's foolish prank",
     "enumeration": "8"
    },
-   "solution": "ESCAPADE"
+   "solution": "ESCAPADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prank",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sweetheart",
+       "at": 0,
+       "gives": "E",
+       "note": "read as 'sweet heart', this is the middle letter of 'sweet'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "foolish",
+         "at": 24,
+         "note": "foolish means silly or muddled, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ape cad's",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girlfriend mimics a scoundrel's silly trick.",
+     "walkthrough": "'Sweetheart' looks like a girlfriend or boyfriend; split it in two and it points to the centre of a word.",
+     "definitionFit": "Each is a mischievous adventure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sweetheart"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1539,48 @@
     "text": "Empty tin into tank",
     "enumeration": "6"
    },
-   "solution": "VACANT"
+   "solution": "VACANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Empty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "into signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tank",
+       "at": 15,
+       "gives": "VAT",
+       "note": "a vat is a large tank for liquid"
+      },
+      {
+       "words": "tin",
+       "at": 6,
+       "gives": "CAN",
+       "note": "a tin of food is also a can"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pours the contents of a container into a cistern.",
+     "walkthrough": "'Empty' reads as an order to pour something out, but it is an adjective here.",
+     "definitionFit": "Both describe something unoccupied, such as a seat or a room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Empty"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1594,57 @@
     "text": "Needing decoration externally so allowed to become antiquated",
     "enumeration": "8"
    },
-   "solution": "OBSOLETE"
+   "solution": "OBSOLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antiquated",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "externally",
+       "at": 19,
+       "note": "externally says that one piece is on the outside of the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decoration",
+       "at": 8,
+       "gives": "OBE",
+       "note": "the OBE is a British honour, Officer of the Order of the British Empire"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "so",
+         "at": 30
+        },
+        {
+         "words": "allowed",
+         "at": 33,
+         "gives": "LET",
+         "note": "let means permitted or allowed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A house with shabby outside walls has been left to grow old-fashioned.",
+     "walkthrough": "'Decoration' suggests house paint; it is a medal, the British honour given by the monarch.",
+     "definitionFit": "Both mean out of date and no longer in use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1658,61 @@
     "text": "Oppose rises negotiated last night",
     "enumeration": "6"
    },
-   "solution": "RESIST"
+   "solution": "RESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oppose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "negotiated",
+         "at": 13,
+         "note": "negotiated suggests that things were worked into a new arrangement, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rises",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 24,
+         "note": "last asks for the final letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to fight the pay increases agreed yesterday evening.",
+     "walkthrough": "'Last night' looks like a time, but the two words are split: the first acts on the second.",
+     "definitionFit": "Each verb means to stand against something, as with a proposal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,7 +1726,41 @@
     "text": "One writing numbers on hills",
     "enumeration": "8"
    },
-   "solution": "PENNINES"
+   "solution": "PENNINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hills",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One writing",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "words": "numbers",
+       "at": 12,
+       "gives": "NINES",
+       "note": "nines are examples of numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author jots down figures while sitting on high ground.",
+     "walkthrough": "'One writing' suggests a person, but it is the implement. The answer is a range running down northern England.",
+     "definitionFit": "They are the upland range often called the backbone of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   }
  ]
 }
