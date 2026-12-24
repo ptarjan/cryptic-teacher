@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -36,9 +37,9 @@
    },
    "solution": "GRAMINIVOROUS",
    "annotationWithheld": {
-    "why": "Clue as held, 'Nebuchadnezzar's 22A Teutonic. 7 sort of diet, down could', is OCR garble mixing in words from 22-across; no wordplay for GRAMINIVOROUS can be recovered and there is no scan",
+    "why": "Held as 'Nebuchadnezzar's 22A Teutonic. 7 sort of diet, down could': the stray words '22A Teutonic. 7' and 'down could' have run in from other clues, and no scan exists to show the print.",
     "clue": "Nebuchadnezzar's 22A Teutonic. 7 sort of diet, down could",
-    "recheck": "the page scan is now shown"
+    "answer": "GRAMINIVOROUS"
    }
   },
   {
@@ -534,7 +535,63 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "BAN"
+   "solution": "BAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Only",
+       "at": 0,
+       "note": "only says that nothing else stands in the way, so just this much has to be taken off"
+      },
+      {
+       "text": "prevents this joining",
+       "at": 13,
+       "note": "what keeps two parts from joining stands between them, so it and the far part come away to leave the wanted part"
+      },
+      {
+       "text": "to become",
+       "at": 38,
+       "note": "to become says what the parts would make once united, so you work back from the finished word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thieves",
+       "at": 48,
+       "gives": "BANDITS",
+       "note": "bandits are robbers, usually working in a gang"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a penny",
+         "at": 5,
+         "gives": "D",
+         "note": "D is the abbreviation for an old British penny, from the Latin denarius"
+        },
+        {
+         "words": "32",
+         "at": 35,
+         "gives": "ITS",
+         "note": "the number points to the answer at 32 across, which is ITS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For want of one small coin, somebody is kept from joining a gang of robbers.",
+     "walkthrough": "Nothing here defines the answer. Find the word for thieves, then see what is left once the other parts are taken away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joining"
+    }
+   }
   },
   {
    "number": 13,
@@ -669,39 +726,10 @@
     "text": "An old coin in slang."
    },
    "solution": "ARGOT",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "slang",
-      "at": 15
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 12,
-       "note": "here 'in' means put into another form, so the coin's name is recast with its letters reordered"
-      }
-     ],
-     "parts": [
-      {
-       "words": "An old coin",
-       "at": 0,
-       "gives": "GROAT",
-       "note": "a groat was an old English fourpenny piece"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A claim that some outdated money turns up in street talk.",
-     "walkthrough": "The old coin is the GROAT (an English fourpence); its letters rearranged give a word for jargon or cant.",
-     "definitionFit": "Jargon or cant used by a particular group is another name for the same kind of speech."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "'An old coin in slang.': ARGOT is slang and an anagram of GROAT, the old coin, but no word signals the anagram ('in' cannot) and the fodder is a synonym that is not printed, so no sound parse exists.",
+    "clue": "An old coin in slang.",
+    "answer": "ARGOT"
    }
   },
   {
@@ -858,9 +886,9 @@
    },
    "solution": "TOTEM",
    "annotationWithheld": {
-    "why": "Clue as held, 'The cold fast', is OCR garble; it gives no definition or wordplay for TOTEM and there is no scan",
+    "why": "Held as 'The cold fast': garbled in OCR, with no definition or wordplay for TOTEM, and no scan exists to show the print.",
     "clue": "The cold fast",
-    "recheck": "the page scan is now shown"
+    "answer": "TOTEM"
    }
   },
   {
@@ -1245,9 +1273,9 @@
    },
    "solution": "ADMIRER",
    "annotationWithheld": {
-    "why": "Clue as held, 'Follower in service. Yorkshite.', is OCR garble with words from 15-across; no wordplay for ADMIRER and there is no scan",
+    "why": "Held as 'Follower in service. Yorkshite.': the stray words 'in service' and 'Yorkshite' have run in from another clue, and no scan exists to show what was printed for ADMIRER.",
     "clue": "Follower in service. Yorkshite.",
-    "recheck": "the page scan is now shown"
+    "answer": "ADMIRER"
    }
   },
   {
@@ -1348,10 +1376,8 @@
     "text": "See 12."
    },
    "solution": "ITS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'See 12.', points to 12-across, whose own clue is garbled and withheld, and the puzzle file does not link the two",
-    "clue": "See 12.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "seeClue": "12-across"
    }
   },
   {
@@ -1409,9 +1435,9 @@
    },
    "solution": "SCUM",
    "annotationWithheld": {
-    "why": "Clue as held, 'An impure film 25 should.', has a definition but the rest is OCR garble; no wordplay for SCUM and there is no scan",
+    "why": "Held as 'An impure film 25 should.': 'An impure film' defines SCUM, but the stray words '25 should' have no job and no scan exists to show the print.",
     "clue": "An impure film 25 should.",
-    "recheck": "the page scan is now shown"
+    "answer": "SCUM"
    }
   },
   {
@@ -1429,9 +1455,9 @@
    },
    "solution": "TERTIAN",
    "annotationWithheld": {
-    "why": "Clue as held, 'Every other daily, ment.', is OCR garble; the definition and wordplay for TERTIAN cannot be recovered and there is no scan",
+    "why": "Held as 'Every other daily, ment.': the stray fragment 'ment' and the misread or missing words leave no sound definition for TERTIAN, and no scan exists to show the print.",
     "clue": "Every other daily, ment.",
-    "recheck": "the page scan is now shown"
+    "answer": "TERTIAN"
    }
   },
   {
