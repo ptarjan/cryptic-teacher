@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 16 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "1-across": "GETTHEHANGOFIT",
    "2-down": "EGLANTINE",
@@ -36,8 +36,48 @@
    "23-down": "SYNOD",
    "26-down": "PETAL",
    "27-across": "LANDAULET"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "THIEF",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "FROZE",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "BENEFIT",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "SHIFT",
+    "sure": 91,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SADDLED",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TURNER",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "DODGETHECOLUMN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +109,35 @@
      }
     ]
    },
-   "solution": "GETTHEHANGOFIT"
+   "solution": "GETTHEHANGOFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Learn the art of wallpapering?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Learn the art of wallpapering",
+       "at": 0,
+       "note": "a phrase for mastering any skill, taken literally as knowing how to put paper on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes up home decorating and studies how to paper a room.",
+     "walkthrough": "Paperhangers hang their rolls, so the everyday idiom for mastering a knack suits this trade exactly.",
+     "definitionFit": "The idiom means to master a skill, and paper is something you fix up on a wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "art"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +151,40 @@
     "text": "Inelegant rambling plant",
     "enumeration": "9"
    },
-   "solution": "EGLANTINE"
+   "solution": "EGLANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rambling",
+       "at": 10,
+       "note": "something rambling wanders about without order, so letters stray from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inelegant",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ungainly climber sprawls untidily across the garden.",
+     "walkthrough": "'Rambling plant' looks like one phrase for a climbing rose, but only its second word defines. The answer is an old name for sweet briar, a wild rose.",
+     "definitionFit": "It is the sweet briar, a wild rose with pink flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rambling"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,6 +197,34 @@
    "clue": {
     "text": "Another one might be set to catch him",
     "enumeration": "5"
+   },
+   "solution": "THIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another one might be set to catch him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another one might be set to catch him",
+       "at": 0,
+       "note": "this points to a proverb which advises using a criminal to track down one of his own kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trap is being prepared for a man on the run.",
+     "walkthrough": "The proverb is 'Set a thief to catch a thief': the best person to outwit a crook is another crook.",
+     "definitionFit": "The proverb recommends one crook as the best person to track down another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -109,6 +238,46 @@
    "clue": {
     "text": "It is in uniform-just",
     "enumeration": "9"
+   },
+   "solution": "EQUITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one item within another, so a word is split open to hold something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uniform",
+       "at": 9,
+       "gives": "EQUABLE",
+       "note": "equable means even and unvarying, as uniform does"
+      },
+      {
+       "words": "It",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is dressed in uniform, and only just.",
+     "walkthrough": "'Uniform' suggests a soldier's dress and 'just' suggests barely; here they are adjectives for even and for fair.",
+     "definitionFit": "Both words describe a fair and even-handed settlement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -123,7 +292,41 @@
     "text": "Hearing a foreign car with an old model one",
     "enumeration": "5"
    },
-   "solution": "AUDIT"
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a foreign car",
+       "at": 8,
+       "gives": "AUDI",
+       "note": "an Audi is a German make of car, foreign to British readers"
+      },
+      {
+       "words": "an old model one",
+       "at": 27,
+       "gives": "T",
+       "note": "the Model T was Ford's famous early car, made from 1908 to 1927"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can hear an imported motor running alongside a vintage one.",
+     "walkthrough": "'Hearing' looks like a signal that something is said aloud, but it is the definition, in an old sense. 'One' stands for 'car', so the old model is a Ford.",
+     "definitionFit": "An old sense of the word is a judicial examination, from the Latin for 'he hears'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hearing"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +346,35 @@
      }
     ]
    },
-   "solution": "GIRLGUIDE"
+   "solution": "GIRLGUIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Future leading lady?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Future leading lady",
+       "at": 0,
+       "note": "read 'leading' as showing the way, and 'future lady' as a female who has not yet grown up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young actress is destined for starring roles.",
+     "walkthrough": "The surface points to the stage, but the leading is the kind done by someone who shows others the way. The Guides are the British counterpart of the Girl Scouts.",
+     "definitionFit": "She belongs to a youth movement whose name describes a young female who leads the way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,6 +387,33 @@
    "clue": {
     "text": "What water did at zero F",
     "enumeration": "5"
+   },
+   "solution": "FROZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What water did at zero F",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What water did at zero F",
+       "at": 0,
+       "note": "F is Fahrenheit, a scale on which water turns to ice at 32 degrees, so zero is well below that point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A science lesson describes how water behaved in extreme cold.",
+     "walkthrough": "The letters of 'zero F' also rearrange to give the answer, though no word in the clue signals that.",
+     "definitionFit": "Water turns solid at 32 degrees Fahrenheit, so at zero it became ice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -170,7 +428,39 @@
     "text": "Senator turned to crime",
     "enumeration": "7"
    },
-   "solution": "TREASON"
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crime",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 8,
+       "note": "turned can mean changed or gone off, so letters take up new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Senator",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American politician took up a life of lawbreaking.",
+     "definitionFit": "Betraying one's country is among the gravest offences in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 9,
@@ -183,6 +473,63 @@
    "clue": {
     "text": "Fuss over most of the top quality bricks",
     "enumeration": "6"
+   },
+   "solution": "ADOBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bricks",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 5,
+       "note": "in a down answer, what is over something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fuss",
+       "at": 0,
+       "gives": "ADO",
+       "note": "ado is a fuss or commotion, as in 'Much Ado About Nothing'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 10,
+         "note": "most of a word is all but a little of it, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the top quality",
+         "at": 18,
+         "gives": "BEST",
+         "note": "the best is whatever is of the highest quality"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders make a commotion about nearly all of the finest building blocks.",
+     "walkthrough": "'Fuss over' reads as one verb, and 'top quality bricks' as one phrase; both have to be cut apart.",
+     "definitionFit": "These are blocks of sun-dried clay and straw, used for building in hot, dry places."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -197,7 +544,40 @@
     "text": "City where I held out",
     "enumeration": "5"
    },
-   "solution": "DELHI"
+   "solution": "DELHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 18,
+       "note": "out can mean dislocated or not in its proper place, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I held",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defender recalls the town where he withstood a siege.",
+     "walkthrough": "'Held out' reads as 'resisted', but the two words do separate jobs.",
+     "definitionFit": "It is a large Indian metropolis, the site of the country's capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +591,41 @@
     "text": "Below 501, it is lightly cooked",
     "enumeration": "9"
    },
-   "solution": "UNDERDONE"
+   "solution": "UNDERDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lightly cooked",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Below",
+       "at": 0,
+       "gives": "UNDER",
+       "note": "under is a direct synonym of below"
+      },
+      {
+       "words": "501",
+       "at": 6,
+       "gives": "DONE",
+       "note": "D is the Roman numeral for 500, and the remaining 1 is spelt out as ONE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At an oven setting short of 501 degrees, the food barely gets done.",
+     "walkthrough": "The number looks like an oven temperature, but it is split into a Roman numeral and a spelt-out figure.",
+     "definitionFit": "Meat taken off the heat early, such as a rare steak, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "501"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,6 +638,29 @@
    "clue": {
     "text": "The advantage of a payment from the state",
     "enumeration": "7"
+   },
+   "solution": "BENEFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The advantage of",
+      "at": 0,
+      "meaning": "the good or profit that something brings, as in 'with the advantage of hindsight'"
+     },
+     {
+      "text": "a payment from the state",
+      "at": 17,
+      "meaning": "money a government gives to people in need, such as the unemployed"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone points out how useful a government handout is.",
+     "walkthrough": "It reads as one remark about welfare money; cut it after 'of' and each part defines the same word.",
+     "definitionFit": "One sense is a gain or good effect, the other is welfare money such as unemployment pay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -238,7 +675,40 @@
     "text": "Sir gets troubled at the zoo",
     "enumeration": "7"
    },
-   "solution": "TIGRESS"
+   "solution": "TIGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the zoo",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "troubled",
+       "at": 9,
+       "note": "troubled means disturbed or agitated, so letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir gets",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher runs into difficulty on a class trip to see the animals.",
+     "walkthrough": "The definition only says where she may be found, so think of a creature kept there.",
+     "definitionFit": "She is a big striped cat, commonly seen in animal collections."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sir"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +722,30 @@
     "text": "Change of clothing",
     "enumeration": "5"
    },
-   "solution": "SHIFT"
+   "solution": "SHIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0,
+      "meaning": "to move or alter, as in a change of position or opinion"
+     },
+     {
+      "text": "clothing",
+      "at": 10,
+      "meaning": "a simple loose dress, or formerly a woman's undergarment"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has packed a spare outfit.",
+     "walkthrough": "'Change of clothing' reads as a spare set of garments; cut it apart and each side defines the same word.",
+     "definitionFit": "One sense is a move or alteration, the other a loose, straight dress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +759,58 @@
     "text": "End one school period in eight, say",
     "enumeration": "9"
    },
-   "solution": "TERMINATE"
+   "solution": "TERMINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one school period",
+       "at": 4,
+       "gives": "TERM",
+       "note": "a term is one of the divisions of the school year"
+      },
+      {
+       "words": "in",
+       "at": 22
+      },
+      {
+       "op": "homophone",
+       "spelt": "ATE",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 32,
+         "note": "say tells you to speak a word and write down what is heard, not how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eight",
+         "at": 25,
+         "gives": "EIGHT",
+         "note": "eight is the number, which has a differently spelt word that sounds the same"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timetable is changed so that one lesson in every eight is dropped.",
+     "walkthrough": "'School period' suggests a single lesson, but it is a much longer stretch of the year. 'Say' looks like 'for example'.",
+     "definitionFit": "Both verbs mean to bring something to a close, such as a contract."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +824,61 @@
     "text": "Poor plant, one mostly found in Gloucestershire",
     "enumeration": "9"
    },
-   "solution": "BADMINTON"
+   "solution": "BADMINTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in Gloucestershire",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poor",
+       "at": 0,
+       "gives": "BAD",
+       "note": "bad and poor both describe something of low quality"
+      },
+      {
+       "words": "plant",
+       "at": 5,
+       "gives": "MINT",
+       "note": "mint is a garden herb"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 16,
+         "note": "mostly means not entirely, so the last letter of a word is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "ONE"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sickly wild flower grows chiefly in one English county.",
+     "walkthrough": "The definition only gives a location: this is a village in Gloucestershire, a county in the west of England, known for its great house and annual horse trials.",
+     "definitionFit": "It is a village and stately home in that English county, famous for its horse trials."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,6 +891,58 @@
    "clue": {
     "text": "Sydney rose with energy, twitching, suffering from indigestion",
     "enumeration": "9"
+   },
+   "solution": "DYSPEPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffering from indigestion",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rose",
+         "at": 7,
+         "note": "rose means went up, so in a down answer the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sydney",
+         "at": 0,
+         "gives": "SYD",
+         "note": "Syd is the short form of the name Sydney"
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 17,
+       "gives": "PEP",
+       "note": "pep is vigour or liveliness"
+      },
+      {
+       "words": "twitching",
+       "at": 25,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitching of a muscle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a bad stomach gets up briskly, his muscles jerking.",
+     "definitionFit": "It is the medical adjective for someone with an upset stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
    }
   },
   {
@@ -306,6 +956,63 @@
    "clue": {
     "text": "Upright reply in short for Frenchman to change",
     "enumeration": "9"
+   },
+   "solution": "TRANSFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to change",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Up",
+         "at": 0,
+         "note": "in a down answer, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 2,
+         "gives": "RT",
+         "note": "RT is an abbreviation for right, as in 'Rt Hon'"
+        }
+       ]
+      },
+      {
+       "words": "reply in short",
+       "at": 8,
+       "gives": "ANS",
+       "note": "ans is the abbreviation for answer, which is a reply"
+      },
+      {
+       "words": "for",
+       "at": 23
+      },
+      {
+       "words": "Frenchman",
+       "at": 27,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, the French title for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest but curt answer should persuade a man from France to alter his ways.",
+     "walkthrough": "'Upright' has to be split into two words, 'up' and 'right', before it gives anything.",
+     "definitionFit": "Both verbs mean to alter, especially in form or appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upright"
+    }
    }
   },
   {
@@ -320,7 +1027,30 @@
     "text": "Precipitousness of a cliff in Kent",
     "enumeration": "9"
    },
-   "solution": "SHEERNESS"
+   "solution": "SHEERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precipitousness of a cliff",
+      "at": 0,
+      "meaning": "the quality of dropping straight down, almost vertically"
+     },
+     {
+      "text": "in Kent",
+      "at": 27,
+      "meaning": "a port town on the Isle of Sheppey, in the English county of Kent"
+     }
+    ],
+    "explanation": {
+     "surface": "A visitor remarks on how steep the coast is near Dover.",
+     "walkthrough": "Kent, in south-east England, is famous for the white cliffs of Dover, so the clue reads as one description; the county belongs to a separate definition.",
+     "definitionFit": "One sense is extreme steepness, the other a port town on the Isle of Sheppey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,6 +1063,30 @@
    "clue": {
     "text": "Burdened when riding a horse",
     "enumeration": "7"
+   },
+   "solution": "SADDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burdened",
+      "at": 0,
+      "meaning": "loaded with an unwelcome duty or debt, as in being left with the bill"
+     },
+     {
+      "text": "when riding a horse",
+      "at": 9,
+      "meaning": "provided with the leather seat that a rider sits on"
+     }
+    ],
+    "explanation": {
+     "surface": "A rider sets off on horseback weighed down with luggage.",
+     "walkthrough": "The first sense is figurative and the second literal: both come from the leather seat strapped to a horse.",
+     "definitionFit": "One sense is loaded with an unwelcome task, the other equipped with a rider's leather seat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Burdened"
+    }
    }
   },
   {
@@ -347,7 +1101,40 @@
     "text": "Old law to be precise",
     "enumeration": "5"
    },
-   "solution": "EXACT"
+   "solution": "EXACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precise",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-husband"
+      },
+      {
+       "words": "law",
+       "at": 4,
+       "gives": "ACT",
+       "note": "an act is a law passed by a parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient legislation is quoted with great care over the details.",
+     "walkthrough": "'To be precise' reads as a stock phrase introducing a detail, but its last word is a plain adjective.",
+     "definitionFit": "Both describe a measurement that is accurate in every detail."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -360,6 +1147,31 @@
    "clue": {
     "text": "Revolutionary artist?",
     "enumeration": "6"
+   },
+   "solution": "TURNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionary",
+      "at": 0,
+      "meaning": "taken literally, something that revolves or goes round"
+     },
+     {
+      "text": "artist",
+      "at": 14,
+      "meaning": "J. M. W. ... was an English painter of landscapes and seascapes"
+     }
+    ],
+    "explanation": {
+     "surface": "A painter wants to overthrow the government or upend the art world.",
+     "walkthrough": "'Revolutionary' suggests a rebel, but here it is a person or thing that makes revolutions.",
+     "definitionFit": "One sense is a thing that goes round, the other the English painter of The Fighting Temeraire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -374,7 +1186,30 @@
     "text": "It is discouraging to be stylish",
     "enumeration": "7"
    },
-   "solution": "DASHING"
+   "solution": "DASHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discouraging",
+      "at": 6,
+      "meaning": "crushing or disappointing, as when someone's hopes are destroyed"
+     },
+     {
+      "text": "stylish",
+      "at": 25,
+      "meaning": "smart and elegant in dress or manner"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone finds it dispiriting always to be well dressed.",
+     "walkthrough": "The first sense is the one in 'dashing someone's hopes'; the second describes a smart young man about town.",
+     "definitionFit": "One sense is crushing somebody's hopes, the other smart and elegant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discouraging"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1223,40 @@
     "text": "In embassy no diocesan council",
     "enumeration": "5"
    },
-   "solution": "SYNOD"
+   "solution": "SYNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "council",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that the letters are found inside a stretch of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "embassy no diocesan",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomatic building has no church assembly meeting there.",
+     "walkthrough": "'Diocesan council' looks like the definition, but its first word is needed for its letters.",
+     "definitionFit": "It is an assembly of clergy and church members that meets to decide church matters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diocesan"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,6 +1269,60 @@
    "clue": {
     "text": "Pull up above the church to see the deep valley",
     "enumeration": "5"
+   },
+   "solution": "GULCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the deep valley",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "above",
+       "at": 8,
+       "note": "in a down answer, what is above something else is written first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down answer, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pull",
+         "at": 0,
+         "gives": "LUG",
+         "note": "to lug something is to drag it with effort"
+        }
+       ]
+      },
+      {
+       "words": "the church",
+       "at": 14,
+       "gives": "CH",
+       "note": "CH is the abbreviation for church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver stops on the hill beyond a church to admire the view.",
+     "walkthrough": "'Pull up' reads as stopping a car, but the two words do separate jobs.",
+     "definitionFit": "It is a steep-sided ravine, a word used mainly in North America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pull"
+    }
    }
   },
   {
@@ -414,6 +1336,39 @@
    "clue": {
     "text": "Former model, she makes an indecent display",
     "enumeration": "7"
+   },
+   "solution": "EXPOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she makes an indecent display",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-wife"
+      },
+      {
+       "words": "model",
+       "at": 7,
+       "gives": "POSER",
+       "note": "a poser is someone who sits or stands for an artist or photographer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman who used to work the catwalk now shows off shockingly.",
+     "definitionFit": "Someone who bares the body in public commits the offence of indecent exposure."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -428,7 +1383,54 @@
     "text": "But only part of the flower for darling Alice shortly?",
     "enumeration": "5"
    },
-   "solution": "PETAL"
+   "solution": "PETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But only part of the flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "darling",
+       "at": 32,
+       "gives": "PET",
+       "note": "pet is a term of affection, like darling"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shortly",
+         "at": 46,
+         "note": "shortly means in a short form, so the end of the name is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alice",
+         "at": 40
+        },
+        {
+         "gives": "ICE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweetheart called Alice will soon get just a piece of a bloom.",
+     "walkthrough": "'Shortly' reads as 'soon', but it describes the length of the name.",
+     "definitionFit": "It is one of the coloured leaves that make up a bloom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shortly"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1444,40 @@
     "text": "Soviet physicist allowed a small horse-drawn carriage",
     "enumeration": "9"
    },
-   "solution": "LANDAULET"
+   "solution": "LANDAULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a small horse-drawn carriage",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soviet physicist",
+       "at": 0,
+       "gives": "LANDAU",
+       "note": "Lev Landau won the Nobel Prize in Physics in 1962 for his work on liquid helium"
+      },
+      {
+       "words": "allowed",
+       "at": 17,
+       "gives": "LET",
+       "note": "let means allowed or permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Russian scientist gave permission for a little old-fashioned vehicle.",
+     "walkthrough": "The physicist's surname is itself the name of a carriage, so the answer is a smaller version of it.",
+     "definitionFit": "It is a little version of the landau, a four-wheeled vehicle with a folding top."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -455,6 +1490,40 @@
    "clue": {
     "text": "Voter upset by property of the crown",
     "enumeration": "5"
+   },
+   "solution": "TROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "property of the crown",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 6,
+       "note": "upset means knocked over or disturbed, so letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Voter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the electorate resents how much the monarchy owns.",
+     "walkthrough": "In Britain, treasure trove, valuables found hidden with no known owner, belongs by law to the Crown.",
+     "definitionFit": "Under British law, treasure found with no known owner goes to the monarch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -478,6 +1547,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DODGETHECOLUMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss the post",
+      "at": 0,
+      "meaning": "taken literally, to steer clear of an upright pillar"
+     },
+     {
+      "text": "avoid an unpleasant duty",
+      "at": 18,
+      "meaning": "to shirk a task, in British slang of army origin"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is too late for the mail, or shirks a nasty chore.",
+     "walkthrough": "'Post' suggests letters, but it is an upright support. The phrase is British slang for shirking.",
+     "definitionFit": "One reading is swerving round a pillar, the other the British idiom for shirking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
    }
   }
  ]

@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "CHEMIST",
+   "1-down": "CURATOR",
+   "2-down": "ERSTWHILE",
+   "3-down": "IDYLL",
+   "4-down": "TEAGARDEN",
+   "6-down": "WATERFORD",
+   "9-across": "RISKY",
+   "12-across": "REEVE",
+   "13-across": "RAINY",
+   "14-down": "YESTERDAY",
+   "15-across": "DIPLOMACY",
+   "16-down": "POSTHASTE",
+   "17-down": "ALDEBARAN",
+   "18-down": "PORTALS",
+   "19-across": "DODGE",
+   "20-down": "ENGRAVE",
+   "22-down": "USHER",
+   "23-down": "SWORD",
+   "24-down": "OXLIP",
+   "25-across": "ANHYDROUS",
+   "26-across": "LARVA",
+   "27-across": "STRAYED",
+   "28-across": "EXPANSE"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "OUNCE",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SLAVERY",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SCHOOLBAG",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +78,56 @@
     "text": "Short shift with little time for dispenser",
     "enumeration": "7"
    },
-   "solution": "CHEMIST"
+   "solution": "CHEMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dispenser",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "a word that is short has been cut down, here by losing its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shift",
+         "at": 6,
+         "gives": "CHEMISE",
+         "note": "a shift is a loose, straight dress or undergarment, also known by a French name"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "little time",
+       "at": 17,
+       "gives": "T",
+       "note": "T is the abbreviation for time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone handing things out has a brief spell of work and few minutes to spare.",
+     "walkthrough": "'Short shift' looks like a brief turn at work, but the shift is something to wear.",
+     "definitionFit": "A pharmacist dispenses medicines to people with prescriptions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shift"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +141,35 @@
     "text": "Remains to be seen, his charge?",
     "enumeration": "7"
    },
-   "solution": "CURATOR"
+   "solution": "CURATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remains to be seen, his charge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Remains to be seen, his charge?",
+       "at": 0,
+       "note": "read 'remains' as a noun: relics and bones on show to visitors, which are in this person's care"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is not yet known what a man will be accused of, or asked to pay.",
+     "walkthrough": "'Remains to be seen' is normally a verb phrase for something undecided; here the remains are exhibits, and 'charge' is responsibility.",
+     "definitionFit": "The keeper of a museum has charge of old remains displayed for the public to see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Remains"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +183,61 @@
     "text": "Beginning etching, Whistler went wrong once",
     "enumeration": "9"
    },
-   "solution": "ERSTWHILE"
+   "solution": "ERSTWHILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Beginning",
+         "at": 0,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etching",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "went wrong",
+         "at": 28,
+         "note": "something that went wrong did not come out in its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Whistler",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The painter Whistler made a mistake as he started on a print.",
+     "walkthrough": "Whistler was a noted etcher, so 'Beginning etching' sounds like his biography, and 'wrong once' reads like a single slip.",
+     "definitionFit": "Both mean formerly, at some time in the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beginning"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +251,35 @@
     "text": "Lines of Tennyson fit for a king?",
     "enumeration": "5"
    },
-   "solution": "IDYLL"
+   "solution": "IDYLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines of Tennyson fit for a king?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lines of Tennyson fit for a king?",
+       "at": 0,
+       "note": "Tennyson's cycle of poems about King Arthur has a title that uses the plural of this word, followed by 'of the King'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of Tennyson's verse is good enough for royalty.",
+     "walkthrough": "'Fit for a king' normally means splendid; here it points at the subject of the poems, King Arthur.",
+     "definitionFit": "It is a short poem, and Tennyson wrote a famous set of them about King Arthur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +299,52 @@
      }
     ]
    },
-   "solution": "TEAGARDEN"
+   "solution": "TEAGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brewer's plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smash",
+         "at": 16,
+         "note": "to smash something is to break it up, so the letters are broken up and put together afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gate",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "old forest",
+       "at": 30,
+       "gives": "ARDEN",
+       "note": "Arden is the ancient forest in Warwickshire, the setting of Shakespeare's 'As You Like It'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beer-maker is scheming to break down the entrance to an ancient wood.",
+     "walkthrough": "The brewer makes a hot drink, not beer, and the plot is a piece of ground, not a scheme.",
+     "definitionFit": "It is a plot of land where someone brews pots of the hot drink for customers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,6 +358,12 @@
     "text": "Lower chaps on the range 5.0",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "COWBOYS",
+   "annotationWithheld": {
+    "why": "Held as 'Lower chaps on the range 5.0': the stray '5.0' was run into the clue from elsewhere on the page, and there is no scan to read the printed text from.",
+    "clue": "Lower chaps on the range 5.0",
+    "answer": "COWBOYS"
    }
   },
   {
@@ -119,6 +377,40 @@
    "clue": {
     "text": "Painful ulcer to be treated",
     "enumeration": "5"
+   },
+   "solution": "CRUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be treated",
+       "at": 14,
+       "note": "treating something works a change on it, so the letters are to be worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ulcer",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient has a sore that needs medical attention.",
+     "walkthrough": "'Painful ulcer' reads as one medical complaint; split it, and only the first word is the definition.",
+     "definitionFit": "Something that causes suffering can be described by either word, as in a painful blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treated"
+    }
    }
   },
   {
@@ -133,7 +425,31 @@
     "text": "Glass of port in Ireland",
     "enumeration": "9"
    },
-   "solution": "WATERFORD"
+   "solution": "WATERFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glass",
+      "at": 0,
+      "meaning": "a famous make of cut crystal"
+     },
+     {
+      "text": "port in Ireland",
+      "at": 9,
+      "meaning": "a city with a harbour on Ireland's south-east coast"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is enjoying a drink of fortified wine on an Irish trip.",
+     "walkthrough": "'Glass of port' suggests a drink, but the port is a harbour and the glass is what the place is famous for making.",
+     "definitionFit": "The Irish harbour city gave its name to the crystal made there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,6 +462,31 @@
    "clue": {
     "text": "Cat very easy to lift?",
     "enumeration": "5"
+   },
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat",
+      "at": 0,
+      "meaning": "another name for the snow leopard"
+     },
+     {
+      "text": "very easy to lift?",
+      "at": 4,
+      "meaning": "a small unit of weight, about 28 grams, so hardly any effort to pick up"
+     }
+    ],
+    "explanation": {
+     "surface": "The family pet is so light that anyone could pick it up.",
+     "walkthrough": "The second half hints at a weight rather than naming one, hence the question mark.",
+     "definitionFit": "It is a big cat of the Asian mountains, and also a weight so small that lifting it is no trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -159,6 +500,35 @@
    "clue": {
     "text": "Bond's severe working conditions",
     "enumeration": "7"
+   },
+   "solution": "SLAVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bond's severe working conditions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bond's severe working conditions",
+       "at": 0,
+       "note": "read 'bond' as in bondage or bondman: a person who is owned and forced to labour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "James Bond has a very tough job as a secret agent.",
+     "walkthrough": "The capital at the start of the clue suggests James Bond, 007; the bond is a person held in bondage.",
+     "definitionFit": "A bondman is made to work without freedom or pay, the harshest terms of labour there are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bond's"
+    }
    }
   },
   {
@@ -173,7 +543,42 @@
     "text": "Religious instruction — heavens, that can be perilous!",
     "enumeration": "5"
    },
-   "solution": "RISKY"
+   "solution": "RISKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that can be perilous",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Religious instruction",
+       "at": 0,
+       "gives": "RI",
+       "note": "RI is the abbreviation for religious instruction, once a common name for the school lesson"
+      },
+      {
+       "words": "heavens",
+       "at": 24,
+       "gives": "SKY",
+       "note": "the heavens are what is seen overhead, where the clouds and stars are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone exclaims that being taught scripture may be a dangerous business.",
+     "walkthrough": "'Heavens' looks like an exclamation of alarm, but it is a plain noun.",
+     "definitionFit": "Something involving danger or the chance of a bad outcome fits both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "heavens"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,6 +591,47 @@
    "clue": {
     "text": "Etching or water-colour article",
     "enumeration": "9"
+   },
+   "solution": "AQUATINTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Etching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "water",
+       "at": 11,
+       "gives": "AQUA",
+       "note": "aqua is the Latin word for water"
+      },
+      {
+       "words": "colour",
+       "at": 17,
+       "gives": "TINT",
+       "note": "a tint is a shade of a colour"
+      },
+      {
+       "words": "article",
+       "at": 24,
+       "gives": "A",
+       "note": "'a' is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The item for sale is some kind of artwork, either a print or a painting.",
+     "walkthrough": "'Water-colour' looks like a kind of painting; split it at the hyphen. The answer is the less common, Italian-style spelling, with a final A.",
+     "definitionFit": "It is a method of etching a copper plate with acid to print tones like a wash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -205,6 +651,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TOWELRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not unlike a horse",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drier",
+       "at": 0,
+       "gives": "TOWEL",
+       "note": "a towel is used to dry things"
+      },
+      {
+       "words": "form of travel",
+       "at": 6,
+       "gives": "RAIL",
+       "note": "rail is travel by train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One way of getting about involves less rain and resembles riding.",
+     "walkthrough": "'Drier' looks like a comparative, less wet, but it is a thing that dries. The horse is a clothes horse, a frame for airing laundry.",
+     "definitionFit": "A clothes horse is a frame for hanging damp things on, and so is this bathroom fitting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse"
+    }
    }
   },
   {
@@ -219,7 +701,31 @@
     "text": "Official whose mate sounded rough",
     "enumeration": "5"
    },
-   "solution": "REEVE"
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Official",
+      "at": 0,
+      "meaning": "a local officer of medieval England, such as a manor's steward"
+     },
+     {
+      "text": "whose mate sounded rough",
+      "at": 9,
+      "meaning": "a female wading bird; her male is the ruff, which sounds like 'rough'"
+     }
+    ],
+    "explanation": {
+     "surface": "A functionary's friend had a hoarse voice.",
+     "walkthrough": "The mate is a breeding partner, not a friend. The male bird, the ruff, is named for its collar of feathers and is said like 'rough'.",
+     "definitionFit": "It is an old local officer, and also the female bird whose partner is the ruff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,7 +739,62 @@
     "text": "Precipitative move of Iran at end of January",
     "enumeration": "5"
    },
-   "solution": "RAINY"
+   "solution": "RAINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precipitative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "move of",
+         "at": 14,
+         "note": "a move shifts things from their places, so the letters change position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iran",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at end of",
+         "at": 27,
+         "note": "what stands at the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "January",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tehran acted hastily late in the first month of the year.",
+     "walkthrough": "'Precipitative' suggests a rash act, but the precipitation is the kind that falls from clouds.",
+     "definitionFit": "Precipitation is what falls from the clouds, so weather that brings showers is precipitative."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Precipitative"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +808,40 @@
     "text": "Wild-eyed satyr of most recent history",
     "enumeration": "9"
    },
-   "solution": "YESTERDAY"
+   "solution": "YESTERDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most recent history",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means out of control, so the letters run loose from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eyed satyr",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lustful, staring creature of legend has been in the news lately.",
+     "walkthrough": "'Wild-eyed' looks like one description; split it at the hyphen.",
+     "definitionFit": "The day before today is the part of the past closest to us."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Wild"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +855,31 @@
     "text": "Tact needed helping poor relations?",
     "enumeration": "9"
    },
-   "solution": "DIPLOMACY"
+   "solution": "DIPLOMACY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tact",
+      "at": 0,
+      "meaning": "skill in dealing with people without giving offence"
+     },
+     {
+      "text": "needed helping poor relations?",
+      "at": 5,
+      "meaning": "what is called for when dealings between countries are strained"
+     }
+    ],
+    "explanation": {
+     "surface": "Giving money to hard-up family members calls for delicacy.",
+     "walkthrough": "The poor relations look like penniless relatives; they are bad relations between states.",
+     "definitionFit": "Sensitive handling of people is one sense; the work of ambassadors in mending bad relations is the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relations"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,7 +899,39 @@
      }
     ]
    },
-   "solution": "POSTHASTE"
+   "solution": "POSTHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quickly",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispersed",
+       "at": 11,
+       "note": "things dispersed are scattered about, so the letters end up in different places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heat-spots",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rash brought on by hot weather cleared up in no time.",
+     "definitionFit": "Both mean with great speed, like a messenger riding with the mail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dispersed"
+    }
+   }
   },
   {
    "number": 17,
@@ -295,7 +945,62 @@
     "text": "Red giant Alan gets beard tangled inside",
     "enumeration": "9"
    },
-   "solution": "ALDEBARAN"
+   "solution": "ALDEBARAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 15,
+       "note": "gets means takes in or acquires, so one word receives another"
+      },
+      {
+       "text": "inside",
+       "at": 34,
+       "note": "inside says that one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alan",
+       "at": 10
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 26,
+         "note": "tangled strands are twisted out of order, and so are these letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beard",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge ginger man called Alan has his whiskers caught up in something.",
+     "walkthrough": "The giant is a star, not a man: a red giant is a very large, cool star late in its life.",
+     "definitionFit": "It is the brightest star in Taurus, an orange-red star of enormous size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "giant"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,6 +1013,12 @@
    "clue": {
     "text": "In braces, rustics surround 836 hospital",
     "enumeration": "9"
+   },
+   "solution": "PHEASANTS",
+   "annotationWithheld": {
+    "why": "Held as 'In braces, rustics surround 836 hospital': the stray '836' was run into the middle of the clue from elsewhere on the page, and there is no scan to read the printed text from.",
+    "clue": "In braces, rustics surround 836 hospital",
+    "answer": "PHEASANTS"
    }
   },
   {
@@ -322,7 +1033,56 @@
     "text": "Gates left too short?",
     "enumeration": "7"
    },
-   "solution": "PORTALS"
+   "solution": "PORTALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "left",
+       "at": 6,
+       "gives": "PORT",
+       "note": "port is the left side of a ship when facing forward"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 15,
+         "note": "a short word is missing its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "too",
+         "at": 11,
+         "gives": "ALSO",
+         "note": "too means as well or in addition"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The entrances were not made tall enough.",
+     "walkthrough": "'Too short' reads as one idea, not long enough; here 'too' means as well, and it is the word being cut.",
+     "definitionFit": "Both are entrances, the answer being the grander word for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1096,30 @@
     "text": "Kansas City trick?",
     "enumeration": "5"
    },
-   "solution": "DODGE"
+   "solution": "DODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kansas City",
+      "at": 0,
+      "meaning": "a place in the state of Kansas, a frontier town of the Wild West where Wyatt Earp kept the law"
+     },
+     {
+      "text": "trick?",
+      "at": 12,
+      "meaning": "a cunning ruse, as in tax avoidance"
+     }
+    ],
+    "explanation": {
+     "surface": "A swindle is typical of the big city in Missouri.",
+     "walkthrough": "'Kansas City' suggests the city of that name, mostly in Missouri; the clue wants a city in the state of Kansas.",
+     "definitionFit": "It is the old cowboy town in Kansas, and also a crafty scheme for avoiding something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "City"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1133,59 @@
     "text": "England's openers, having accent, impress deeply",
     "enumeration": "7"
    },
-   "solution": "ENGRAVE"
+   "solution": "ENGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impress deeply",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 19,
+       "note": "having means possessing, so one part has the next attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 10,
+         "note": "openers are what come first, so take the letters that begin the word, two of them here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "accent",
+       "at": 26,
+       "gives": "GRAVE",
+       "note": "a grave is the accent that slopes down from left to right, as in the French 'è'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first two batsmen for the national cricket team win people over with the way they speak.",
+     "walkthrough": "Openers are the two batsmen who start a cricket innings, which is a fair hint that two letters are wanted. 'Impress' is to press a mark in.",
+     "definitionFit": "To cut a design into metal or stone is to make a deep, lasting mark on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impress"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,6 +1198,48 @@
    "clue": {
     "text": "Stimulate with wine, going round the bend",
     "enumeration": "5"
+   },
+   "solution": "ROUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stimulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 21,
+       "note": "going round means encircling, so one part is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wine",
+       "at": 15,
+       "gives": "ROSE",
+       "note": "rosé is a pink wine"
+      },
+      {
+       "words": "the bend",
+       "at": 33,
+       "gives": "U",
+       "note": "a U-bend is a curved pipe shaped like the letter, as found under a sink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drink is used to perk someone up while they are losing their sanity.",
+     "walkthrough": "'Round the bend' is slang for mad, but here the phrase splits: 'round' belongs with 'going'.",
+     "definitionFit": "To stir someone into action or excitement is what both verbs mean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -377,7 +1254,30 @@
     "text": "Man in court whose house fell down",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man in court",
+      "at": 0,
+      "meaning": "an official who shows people to their places and keeps order at a trial"
+     },
+     {
+      "text": "whose house fell down",
+      "at": 13,
+      "meaning": "the family name in Edgar Allan Poe's tale of a doomed mansion"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is involved in a legal case after his home collapsed.",
+     "walkthrough": "The house belongs to Poe's 'The Fall of the House of ...', in which the mansion splits and sinks into a lake.",
+     "definitionFit": "A courtroom attendant has this title, and Poe's character Roderick, whose mansion collapses, has it as a surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,6 +1290,35 @@
    "clue": {
     "text": "The case for the comprehensive?",
     "enumeration": "9"
+   },
+   "solution": "SCHOOLBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The case for the comprehensive?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The case for the comprehensive?",
+       "at": 0,
+       "note": "read 'case' as something to carry things in, and 'comprehensive' as a British state secondary taking pupils of all abilities"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is arguing in favour of non-selective education.",
+     "walkthrough": "'The case for' sounds like an argument, but the case is luggage. A comprehensive is a British state secondary that admits children of every ability.",
+     "definitionFit": "Pupils at a comprehensive carry their books and homework in one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -404,7 +1333,35 @@
     "text": "It is held to be military force",
     "enumeration": "5"
    },
-   "solution": "SWORD"
+   "solution": "SWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is held to be military force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is held to be military force",
+       "at": 0,
+       "note": "read 'held' as gripped in the hand as well as considered; the weapon stands for armed might, as when the pen is said to be mightier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People consider that something amounts to the power of an army.",
+     "walkthrough": "'Held to be' normally means thought to be; the thing is also literally held, by its hilt.",
+     "definitionFit": "This hand weapon is a symbol of armed might, as in the proverb about the pen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 24,
@@ -418,7 +1375,41 @@
     "text": "This primula has neat edge",
     "enumeration": "5"
    },
-   "solution": "OXLIP"
+   "solution": "OXLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This primula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "neat",
+       "at": 17,
+       "gives": "OX",
+       "note": "neat is an old word for cattle, or one animal of the kind"
+      },
+      {
+       "words": "edge",
+       "at": 22,
+       "gives": "LIP",
+       "note": "a lip is the rim of a thing such as a jug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden flower has tidy borders to its petals.",
+     "walkthrough": "'Neat' looks like tidy, but it is the old farming noun for cattle, much loved by setters.",
+     "definitionFit": "It is a pale yellow wild flower of the primrose family, whose botanical name is Primula."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,7 +1423,40 @@
     "text": "It makes our shandy free from water",
     "enumeration": "9"
    },
-   "solution": "ANHYDROUS"
+   "solution": "ANHYDROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free from water",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "to make something is to build it from materials, so the letters supplied are the materials for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our shandy",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps the pub's beer and lemonade from being diluted.",
+     "walkthrough": "Shandy is beer mixed with lemonade. The signal is faint: 'free' looks like the stronger one, but the definition needs it.",
+     "definitionFit": "In chemistry this describes a substance with no moisture in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,7 +1470,41 @@
     "text": "Young of a particular Vanessa?",
     "enumeration": "5"
    },
-   "solution": "LARVA"
+   "solution": "LARVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 6,
+       "note": "of can mean belonging to or part of, so the answer is a portion of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a particular Vanessa",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain woman called Vanessa has children.",
+     "walkthrough": "Vanessa is also a genus of butterflies that includes the red admiral, so the whole clue describes the answer as well.",
+     "definitionFit": "It is the young stage of an insect such as a butterfly, before it becomes an adult."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Vanessa"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1518,61 @@
     "text": "Went off-target setback for darts, taking ye in",
     "enumeration": "7"
    },
-   "solution": "STRAYED"
+   "solution": "STRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went off-target",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 35,
+       "note": "taking something means receiving it, so one part admits another"
+      },
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in completes the phrase 'taking in': one part ends up within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "setback for",
+         "at": 16,
+         "note": "a setback sends something the other way, so the letters run from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "darts",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "ye",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Darts players had a blow when their throws missed, and you were fooled.",
+     "walkthrough": "'Taking ye in' sounds like deceiving someone, but it is meant literally.",
+     "definitionFit": "To wander away from the proper course is to go off the mark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setback"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1586,49 @@
     "text": "Stretch of river admitting domestic vessels",
     "enumeration": "7"
    },
-   "solution": "EXPANSE"
+   "solution": "EXPANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitting",
+       "at": 17,
+       "note": "admitting means letting in, so one part opens to receive another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 11,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "domestic vessels",
+       "at": 27,
+       "gives": "PANS",
+       "note": "pans are containers used in the kitchen at home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only home-registered boats are allowed along one part of a waterway.",
+     "walkthrough": "The vessels look like boats on the river, but they belong in the kitchen.",
+     "definitionFit": "A wide open area, such as a stretch of land or sea, fits both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vessels"
+    }
+   }
   }
  ]
 }
