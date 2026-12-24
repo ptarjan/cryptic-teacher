@@ -44,13 +44,16 @@ import sys
 from pathlib import Path
 
 import annotate_check
+import await_preamble
 import clues_only
+import fetch_puzzle
 import groups
 import provenance
 import puzzle_integrity
 import puzzle_paths
 import puzzle_schema
 import validate_annotations
+import validate_committed
 from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
 from groups import entry_id
 
@@ -106,19 +109,45 @@ def hint_holders(puzzle):
             + groups.off_grid(puzzle))
 
 
+def run_corrected(pid, entry):
+    """Whether `entry`'s clue reads as its source_clue_wrong row prints it: a correction the run filed."""
+    row = fetch_puzzle.SOURCE_CLUE_WRONG.get((pid, entry_id(entry)))
+    return bool(row) and not validate_committed.clue_row_disk_problems(entry["clue"].get("text") or "", *row)
+
+
+def forget_unshown(puzzle):
+    """Take out of this process's table each clue row of `puzzle` its file will not show: the correction of a light
+    sent back, or of a hint dropped. The caller's staging takes the same rows off the disk (discard_clue_rows.py)."""
+    for e in puzzle["entries"]:
+        key = puzzle["id"], entry_id(e)
+        if key in fetch_puzzle.SOURCE_CLUE_WRONG and not run_corrected(puzzle["id"], e):
+            del fetch_puzzle.SOURCE_CLUE_WRONG[key]
+
+
 def with_runs_hints(puzzle, ran, ids, drop=()):
     """`puzzle` carrying each hint `ran` wrote but those on the lights of `ids`
     and the clues in `drop`, and the credit and messages that came with them,
-    its keys in the schema's order."""
+    its keys in the schema's order. A hint explains the clue as the run read it, so
+    the clue it corrected (run_corrected) comes with it; and so does the record of a
+    clue it withheld, which is no blank. The clue of a light sent back stays as
+    committed: a correction may have been read into it to fit the refused answer."""
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     sent_back = {light for eid in ids for light in by_id[eid].get("group") or [eid]}
     sent_back |= set(drop)
     theirs = dict(hint_holders(ran))
     out = copy.deepcopy(puzzle)
+    for e in out["entries"]:
+        run = theirs.get(entry_id(e)) or {}
+        if entry_id(e) not in sent_back and run.get("clue") != e["clue"] and run_corrected(ran["id"], run):
+            e["clue"] = copy.deepcopy(run["clue"])
     for cid, item in hint_holders(out):
-        ann = (theirs.get(cid) or {}).get("annotation")
-        if ann is not None and cid.split("/")[0] not in sent_back:
-            item["annotation"] = copy.deepcopy(ann)
+        run = theirs.get(cid) or {}
+        if cid.split("/")[0] in sent_back:
+            continue
+        for key, other in (("annotation", fetch_puzzle.WITHHELD), (fetch_puzzle.WITHHELD, "annotation")):
+            if run.get(key) is not None:
+                item.pop(other, None)
+                item[key] = copy.deepcopy(run[key])
     for key in ("annotatedBy", "messages"):
         if key in ran and provenance.has_hints(out):
             out[key] = copy.deepcopy(ran[key])
@@ -127,17 +156,18 @@ def with_runs_hints(puzzle, ran, ids, drop=()):
 
 def named_clues(errors, puzzle):
     """The entry ids the validator's `errors` lead with ("15A: ...",
-    "3D,5A: ..."), each light of a linked answer included; None when any
-    error names no clue, so no subset of the hints can be trusted."""
+    "3D,5A: ...", "15-across: ..."), each light of a linked answer included; None
+    when any error names no clue, so no subset of the hints can be trusted."""
     by_tag = {f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}": e
               for e in puzzle["entries"]}
+    by_tag.update({entry_id(e): e for e in puzzle["entries"]})
     out = set()
     for err in errors:
-        m = re.match(r"([0-9]+[AD](?:,[0-9]+[AD])*)(?:/[0-9]+)?: ", err)
+        m = re.match(r"((?:TAG)(?:, ?(?:TAG))*)(?:/[0-9]+)?: ".replace("TAG", "[0-9]+(?:[AD]|-across|-down)"), err)
         if not m:
             return None
         for tag in m.group(1).split(","):
-            e = by_tag.get(tag)
+            e = by_tag.get(tag.strip())
             if e is None:
                 return None
             out.update(e.get("group") or [entry_id(e)])
@@ -147,20 +177,21 @@ def named_clues(errors, puzzle):
 def hinted_if_valid(path, puzzle, ran, ids):
     """with_runs_hints, when it holds a hint and passes the run's own validation
     as the file at `path`. A failure that names its clues drops their hints and
-    is checked again, once; else None, and no hint is kept."""
+    is checked again, for as long as that names new ones; else None, and no hint
+    is kept. A clue left with no hint is due, not a failure (await_preamble.BLANK)."""
     drop = set()
-    for _ in range(2):
+    while True:
         hinted = with_runs_hints(puzzle, ran, ids, drop)
         if not provenance.has_hints(hinted):
             return None
-        errors = validate_annotations.run_errors(path, hinted)
+        forget_unshown(hinted)
+        errors = [e for e in validate_annotations.run_errors(path, hinted) if not await_preamble.BLANK.match(e)]
         if not errors:
             return hinted
         named = named_clues(errors, hinted)
-        if not named:
+        if not named or named <= drop:
             return None
         drop |= named
-    return None
 
 
 def jigsaw_answers(record, ran):

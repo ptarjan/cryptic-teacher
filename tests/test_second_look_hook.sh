@@ -29,6 +29,7 @@ worker_commit() { echo "COMMIT $1" >>"$calls"; }
 stage_puzzle() { echo "STAGE $1" >>"$calls"; }
 worker_carry() { :; }
 worker_settle() { :; }
+eval "real_$(declare -f worker_reopen)"
 REOPEN=0   # worker_reopen's exit
 worker_reopen() { echo "REOPEN $*" >>"$calls"; echo "FALLBACK ${WORKER_REOPEN_FALLBACK:-}" >>"$calls"; return "$REOPEN"; }
 git() { case "$*" in *"status --porcelain"*) echo " M puzzles/zz/2025/$id.json" ;; esac; return 0; }
@@ -70,6 +71,17 @@ WORKER_ASKED="$d/asked"
 _worker_finish "$id" Annotate "$d/$id.sid" "$out" >"$d/said"
 check "the look is given the file" "$(grep '^python3 tools/second_look.py' "$calls")" "python3 tools/second_look.py $id --asked $d/asked"
 unset WORKER_ASKED
+
+echo "the reopening puts back the rows the kept hints rest on"
+reset
+mkdir -p "$d/ran.rows/tools/data/source_clue_wrong"
+for f in source_clue_wrong/zz.json setter_error.json blog_disagree.json; do echo '{}' >"$d/ran.rows/tools/data/$f"; done
+( puzzle_specs() { eval "$2=(x)"; }; real_worker_reopen "$id" "$d/ran" 12-across >/dev/null )
+check "the clues it corrected and the slips it filed" \
+  "$(cd "$d/ran.rows/kept/tools/data" && find . -type f | sort | tr '\n' ' ')" "./setter_error.json ./source_clue_wrong/zz.json "
+check "before the file is judged" \
+  "$(grep 'own_rows.py graft\|reopen_answers.py' "$calls" | cut -d' ' -f2 | tr '\n' ' ')" "tools/own_rows.py tools/reopen_answers.py "
+rm -rf "$d/ran.rows"
 
 echo "a failed call ships the puzzle"
 reset

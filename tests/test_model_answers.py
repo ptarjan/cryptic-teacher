@@ -206,6 +206,48 @@ check("the kept hints are in the schema's key order",
       list(kept) == list(puzzle_schema.order(kept))
       and not [e for e in V0.run_errors(path, kept) if e.startswith("schema: $: keys in the order")])
 
+# Four puzzles the second look sent an answer back of on 12-24, each of which lost every other hint: the run had
+# corrected clues the scan misread, and withheld some. Frozen as they stood once hinted again, with their rows.
+import json
+rows = {tuple(k.split("/")): tuple(v) for k, v in json.loads(Path("tools/fixtures/reopened-clue-rows.json").read_text()).items()}
+sent_back_rows = 0
+for pid in ("ftcryptic-984", "ftcryptic-1008", "ftcryptic-1018", "ftcryptic-1148"):
+    path_ = Path(f"tools/fixtures/reopened-{pid}.json")
+    run = fetch_puzzle.read_puzzle_file(path_)
+    sent = list(run["solutions"]["reopened"])
+    run["solutions"].pop("reopened")
+    opened = copy.deepcopy(run)
+    for e in opened["entries"]:
+        for key in ("annotation", fetch_puzzle.WITHHELD):
+            e.pop(key, None)
+        if (pid, entry_id(e)) in rows:
+            e["clue"]["text"] = rows[pid, entry_id(e)][0]
+    opened = R.reopen(opened, sent, force=True)
+    for key, row in rows.items():   # each, those of a clue the reopened file leaves as it was included
+        if key[0] == pid:
+            fetch_puzzle.SOURCE_CLUE_WRONG[key] = row
+            sent_back_rows += key[1] in sent
+    out = R.hinted_if_valid(path_, opened, run, sent)
+    old, new = ({entry_id(e): e for e in (p or opened)["entries"]} for p in (run, out))
+    check(f"{pid}: every hint but the sent-back light's is kept, on the clue it was written for",
+          all(new[i].get("annotation") == old[i].get("annotation") and new[i]["clue"] == old[i]["clue"]
+              and new[i].get(fetch_puzzle.WITHHELD) == old[i].get(fetch_puzzle.WITHHELD) for i in old if i not in sent))
+    check(f"{pid}: the sent-back light is as committed", all(new[i]["clue"] == {entry_id(e): e for e in opened["entries"]}[i]["clue"]
+          and "annotation" not in new[i] and "solution" not in new[i] for i in sent))
+check("one of them had the sent-back light's own clue corrected", sent_back_rows > 0)
+# A hint the check refuses goes alone, by the real check: what it leaves unhinted is due, no failure.
+bad = copy.deepcopy(run)
+hurt = next(e for e in bad["entries"] if e.get("annotation") and not e.get("group") and entry_id(e) not in sent)
+hurt["annotation"]["definitions"] = [{"text": "no such words", "at": 0}]
+out = R.hinted_if_valid(path_, opened, bad, sent)
+check("a hint refused by the real check costs only itself", out is not None and sum(
+    bool(e.get("annotation")) for e in out["entries"]) == sum(bool(e.get("annotation")) for e in run["entries"]
+                                                             if entry_id(e) not in sent) - 1)
+tags = {"entries": [{"number": 20, "direction": "down"}, {"number": 4, "direction": "across"}]}
+check("an error names its light either way", R.named_clues(["20-down: clue changed", "4A: x"], tags) == {"20-down", "4-across"}
+      and R.named_clues(["20-down, 4-across: x"], tags) == {"20-down", "4-across"}
+      and R.named_clues(["20-downs: x"], tags) is None and R.named_clues(["21-down: x"], tags) is None)
+
 # Run 1 annotates X and it is committed; run 2 leaves X null. X keeps run 1's
 # hint (nation-3405 22D, 10-12) — unless its answer or clue has changed since.
 def reannotate(puzzle, committed_puzzle):

@@ -995,16 +995,21 @@ worker_commit() {   # subject paths...
 # fails; the puzzle is then parked like any other.
 # The answers kept off the run's file include a misread printed answer the run
 # corrected, which the write refuses without its source_answer_wrong row
-# (times-2592, 12-08: ORAN for OBAN); the discard before this took the row out,
-# so it is put back from $2.rows (worker_rows_aside) and committed with the file.
+# (times-2592, 12-08: ORAN for OBAN), and a hint explains the clue as the run
+# corrected it, which the check refuses without its source_clue_wrong row, or the
+# setter's slip it filed (12-24: 122 of 164 reopened puzzles lost every hint over
+# that); the discard before this took the rows out, so they are put back from
+# $2.rows (worker_rows_aside) and committed with the file. A row whose entry does
+# not change in the commit stays out of it (own_rows.py), and stage_puzzle drops a
+# clue row the file does not show.
 worker_reopen() {   # id run-file-copy entry...
-  local id="$1" ran="$2" out
+  local id="$1" ran="$2" out kept
   shift 2
-  local kept=tools/data/source_answer_wrong
-  if [ -d "$ran.rows/$kept" ]; then
-    mkdir -p "$ran.rows/answers/tools/data" && cp -rp "$ran.rows/$kept" "$ran.rows/answers/tools/data/" &&
-      python3 tools/own_rows.py graft "$id" "$ran.rows/answers"
-  fi
+  for kept in source_answer_wrong source_clue_wrong setter_error.json; do
+    [ -e "$ran.rows/tools/data/$kept" ] || continue
+    mkdir -p "$ran.rows/kept/tools/data" && cp -rp "$ran.rows/tools/data/$kept" "$ran.rows/kept/tools/data/"
+  done
+  [ ! -d "$ran.rows/kept" ] || python3 tools/own_rows.py graft "$id" "$ran.rows/kept"
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
   if ! out=$(python3 tools/reopen_answers.py "$id" --ran "$ran" "$@" 2>&1); then
     alert "$WORKER_JOB could not reopen $id's unparsed model answers ($*), so ${WORKER_REOPEN_FALLBACK:-it is parked instead}: $(printf '%s' "$out" | tail -3)"
