@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -612,10 +613,33 @@
     "enumeration": "6"
    },
    "solution": "ITHACA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Hi! a cat here!' The answer is an anagram of HI A CAT, but no word in the clue signals an anagram and 'here' is the only other word.",
-    "clue": "Hi! a cat here!",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 10,
+      "note": "this word means in this place, so it tells you only that a place is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Hi! a cat",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls out in surprise at finding a cat.",
+     "walkthrough": "'Here' says no more than that a place is wanted. It is the Greek island that was the home of Odysseus.",
+     "definitionFit": "The word points to a location, and this is a Greek island, home of Odysseus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {

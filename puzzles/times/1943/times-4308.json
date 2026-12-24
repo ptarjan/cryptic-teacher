@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,8 +78,9 @@
    },
    "solution": "CAPULET",
    "annotationWithheld": {
-    "why": "'It shares six letters with 5 down in the same order' is printed for both 1-down and 5-down; it gives no definition or wordplay for either light, only their shared letters",
-    "clue": "It shares six letters with 5 down in the same order"
+    "why": "'It shares six letters with 5 down in the same order' is printed for both 1-down and 5-down: no clue word gives any letters or signals an operation, so every word of it has no job in a wordplay; it only compares two answers that must both be found from their crossings",
+    "clue": "It shares six letters with 5 down in the same order",
+    "answer": "CAPULET"
    }
   },
   {
@@ -1086,10 +1088,32 @@
     "enumeration": "5"
    },
    "solution": "TONGA",
-   "annotationWithheld": {
-    "why": "'Got an island' has 'island' as the definition and GOT AN as anagram fodder, but no word signals the anagram",
-    "clue": "Got an island",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Got an",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has acquired an island of their own.",
+     "walkthrough": "'An' looks as if it belongs to 'island', but it goes with 'Got'. The answer is a Pacific kingdom of many islands, with one main one.",
+     "definitionFit": "This Polynesian kingdom in the Pacific takes its name from its main isle, Tongatapu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Got"
+    }
    }
   },
   {
