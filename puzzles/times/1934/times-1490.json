@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -198,10 +199,30 @@
     "enumeration": "5"
    },
    "solution": "TABOO",
-   "annotationWithheld": {
-    "why": "'A boot forbidden': TABOO is an anagram of A BOOT defined by 'forbidden', but the clue has no word left to signal the anagram.",
-    "clue": "A boot forbidden",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forbidden",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "A boot",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One kind of footwear is not allowed.",
+     "definitionFit": "Something taboo is banned by custom or religion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

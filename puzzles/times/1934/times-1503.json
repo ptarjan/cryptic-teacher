@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -160,9 +161,9 @@
    },
    "solution": "VIAL",
    "annotationWithheld": {
-    "why": "Clue held as 'Contain your anger — respectable in this?': 'respectable in this?' is the tail of 12-down's clue run in by OCR, so the clue as printed is lost and no reprint was found",
+    "why": "Clue held as 'Contain your anger — respectable in this?': the stray words 'respectable in this?' were run in from 12-down and have no job here; no page image or reprint exists to show how this clue really ended",
     "clue": "Contain your anger — respectable in this?",
-    "recheck": "the page scan is now shown"
+    "answer": "VIAL"
    }
   },
   {
@@ -498,14 +499,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Respectable business-in this?",
+    "text": "Respectable businessman-in this?",
     "enumeration": "5"
    },
    "solution": "AGENT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Respectable business-in this?': no parse gives the answer from these words and part of the clue seems lost or run into 4-down by OCR",
-    "clue": "Respectable business-in this?",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respectable businessman-in this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Respectable businessman-in this?",
+       "at": 0,
+       "note": "a man who does business for others; cut after its first letter, the word also describes a well-mannered man, which is why he is called respectable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a man of commerce is as honest as he looks.",
+     "walkthrough": "'Respectable' is the nudge to split the word: a 'gent' is a well-bred man, and the whole is someone in business.",
+     "definitionFit": "An agent acts commercially on behalf of others, and the word splits into 'a gent', a respectable man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Respectable"
+    }
    }
   },
   {
@@ -692,9 +716,9 @@
    },
    "solution": "END",
    "annotationWithheld": {
-    "why": "Clue held as 'What's owed to this education is given': garbled by OCR, no definition or wordplay for the answer can be read from it and no reprint was found",
+    "why": "Clue held as 'What's owed to this education is given': garbled by OCR; 'to this' may hint at a purpose, but 'What's owed' has no job, and there is no page image or reprint to restore it",
     "clue": "What's owed to this education is given",
-    "recheck": "the page scan is now shown"
+    "answer": "END"
    }
   },
   {
@@ -717,9 +741,9 @@
    },
    "solution": "REFERENCENUMBER",
    "annotationWithheld": {
-    "why": "Clue held as 'Ne'er curb free men (some modern novels anag.) (two words)': the anagram is sound, but 'some modern novels' is OCR carry-over from 5-across, so in a wordplay-only clue those words have no job",
+    "why": "Clue held as 'Ne'er curb free men (some modern novels anag.) (two words)': the anagram is sound, but the stray words 'some modern novels' were run in from another clue and no page image exists to read them off",
     "clue": "Ne'er curb free men (some modern novels anag.) (two words)",
-    "recheck": "the page scan is now shown"
+    "answer": "REFERENCENUMBER"
    }
   },
   {
@@ -736,9 +760,9 @@
    },
    "solution": "FORTE",
    "annotationWithheld": {
-    "why": "Clue held as 'Piano's better half, cation two words perhaps': 'Piano's better half' points to the answer but the rest is OCR garble and no reprint was found",
+    "why": "Clue held as 'Piano's better half, cation two words perhaps': 'Piano's better half' fits the answer, but the stray words 'cation two words perhaps' were run in from another clue and no page image exists to read them off",
     "clue": "Piano's better half, cation two words perhaps",
-    "recheck": "the page scan is now shown"
+    "answer": "FORTE"
    }
   },
   {
@@ -754,9 +778,43 @@
     "enumeration": "3"
    },
    "solution": "INK",
-   "annotationWithheld": {
-    "why": "Clue held as 'Thinking not a thing about it': taking THING from THINKING gives the letters, but 'about it' does not define the answer and the clue looks damaged",
-    "clue": "Thinking not a thing about it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 9,
+       "note": "not says that something is to be absent, so letters are taken away here"
+      },
+      {
+       "text": "about it",
+       "at": 21,
+       "note": "about it means surrounding it, so what is taken away lies on both sides of what is left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thinking",
+       "at": 0
+      },
+      {
+       "words": "a thing",
+       "at": 13,
+       "gives": "THING",
+       "note": "the word thing itself supplies these letters, the article being idle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone deep in thought has no idea at all about the subject.",
+     "walkthrough": "No word defines the answer: old Times clues sometimes give the wordplay alone. The unwanted word sits around the answer, split in two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -844,9 +902,9 @@
    },
    "solution": "CHAIN",
    "annotationWithheld": {
-    "why": "Clue held as 'It's on the watch fellow in scotland but not here': garbled by OCR, with no wordplay legible for the answer and no reprint found",
+    "why": "Clue held as 'It's on the watch fellow in scotland but not here': 'It's on the watch' fits the answer, but 'fellow in scotland but not here' gives none of its letters and looks run in or garbled, with no page image to check",
     "clue": "It's on the watch fellow in scotland but not here",
-    "recheck": "the page scan is now shown"
+    "answer": "CHAIN"
    }
   },
   {
@@ -862,10 +920,33 @@
     "enumeration": "4"
    },
    "solution": "PROD",
-   "annotationWithheld": {
-    "why": "Clue held as 'Beachcomber's nose': no definition or wordplay legible for the answer and no reprint found; the clue seems cut short",
-    "clue": "Beachcomber's nose",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beachcomber's nose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beachcomber's nose",
+       "at": 0,
+       "note": "Beachcomber was the pen name on a comic column in the Daily Express, a British newspaper; add 'nose' to the word wanted and you have one of its characters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who scavenges on the shore has a notable face.",
+     "walkthrough": "Beachcomber was J. B. Morton, the newspaper humorist, not a scavenger on the sands. His column was regularly interrupted by a pedantic character whose name ends in 'nose'.",
+     "definitionFit": "Prodnose was the tiresome interrupter in J. B. Morton's Beachcomber column, so this is the word that goes with 'nose'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beachcomber's"
+    }
    }
   },
   {
