@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -569,10 +570,32 @@
     "enumeration": "9"
    },
    "solution": "MACEDONIA",
-   "annotationWithheld": {
-    "why": "'No aid came here' is an anagram of 'No aid came' with no indicator: the only word left, 'here', would have to be both the definition and the anagram signal.",
-    "clue": "No aid came here",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "No aid came",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in a stricken place waited in vain for help.",
+     "walkthrough": "The whole definition is 'here': the setter is pointing at a place, the Balkan land that Alexander the Great ruled.",
+     "definitionFit": "The clue points to a place, and this is a region of the Balkans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -899,25 +922,18 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 8,
-       "note": "'in' says that these letters are to be found within the name wanted, though they come in a new order"
-      }
-     ],
      "parts": [
       {
        "words": "Console",
        "at": 0,
-       "note": "taken as written"
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Comfort someone during the fighting.",
-     "walkthrough": "'in' is the only signal for the anagram: it says where the letters go, and leaves you to find that they change order.",
-     "definitionFit": "The Boers defeated the British there in South Africa in December 1899."
+     "surface": "Someone is asked to comfort the troops while the fighting goes on.",
+     "walkthrough": "The British lost this fight to the Boers in Natal, South Africa, in December 1899.",
+     "definitionFit": "It was a British defeat of 1899 in the Boer War."
     },
     "features": {
      "aptDefinition": false,

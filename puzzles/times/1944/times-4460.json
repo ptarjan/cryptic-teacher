@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -210,10 +211,32 @@
     "enumeration": "8"
    },
    "solution": "FLOODING",
-   "annotationWithheld": {
-    "why": "I'd no golf - because of this ?: I'D NO GOLF is an anagram of FLOODING, but the clue prints no word to signal the rearrangement",
-    "clue": "I'd no golf — because of this ?",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "because of this",
+      "at": 14,
+      "note": "this points to what would have stopped the game"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I'd no golf",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer explains what kept them off the course.",
+     "walkthrough": "The definition leans on the rest of the clue: 'this' is whatever would keep a golfer at home.",
+     "definitionFit": "Water covering the course is a good reason for a cancelled round."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -849,10 +872,31 @@
     "enumeration": "8"
    },
    "solution": "CHARENTE",
-   "annotationWithheld": {
-    "why": "Race then in a French river: RACE THEN is an anagram of CHARENTE, but the clue prints no word to signal the rearrangement",
-    "clue": "Race then in a French river",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a French river",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Race then",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swimmers are told to compete in a waterway in France.",
+     "definitionFit": "It flows through western France, past Cognac, to the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Race"
+    }
    }
   },
   {

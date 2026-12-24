@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -768,10 +769,37 @@
     "enumeration": "7"
    },
    "solution": "CAISSON",
-   "annotationWithheld": {
-    "why": "'The underwater device is so canned': IS SO inside CAN, but 'canned' is the only word for both the CAN and the container indicator, so it does two jobs",
-    "clue": "The underwater device is so canned",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The underwater device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "canned",
+       "at": 28,
+       "gives": "CAN",
+       "note": "canned means in a can"
+      },
+      {
+       "words": "is so",
+       "at": 22,
+       "note": "these two words supply their own letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget for use beneath the sea has been sealed up in a tin.",
+     "definitionFit": "It is a watertight chamber in which people work on foundations below water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canned"
+    }
    }
   },
   {
@@ -866,10 +894,34 @@
     "enumeration": "7"
    },
    "solution": "POMATUM",
-   "annotationWithheld": {
-    "why": "'Puma, Tom ! but keep your hair on !': an anagram of PUMA TOM with 'keep your hair on' defining a hair ointment, but no word of the clue indicates the anagram",
-    "clue": "Puma, Tom ! but keep your hair on !",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keep your hair on",
+      "at": 16,
+      "note": "taken literally, about holding hair in place, not the British phrase for staying calm"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Puma, Tom",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom is warned that a big cat is near, but told not to panic.",
+     "walkthrough": "'Keep your hair on' is British slang for 'stay calm'; here it is what a hair ointment is meant to help with.",
+     "definitionFit": "It is a scented ointment, also called pomade, rubbed into the scalp to dress the hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hair"
+    }
    }
   },
   {
@@ -1054,43 +1106,10 @@
     "enumeration": "5"
    },
    "solution": "OMENS",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Signs",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 6,
-       "note": "here it means made out of, so the letters are material for building something new"
-      }
-     ],
-     "parts": [
-      {
-       "words": "one",
-       "at": 9
-      },
-      {
-       "words": "manuscript",
-       "at": 13,
-       "gives": "MS"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "The marks found on a single handwritten document.",
-     "walkthrough": "'of' is a light indicator, meaning 'made from': ONE and MS rearranged.",
-     "definitionFit": "Both are things taken as foretelling the future."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "Signs"
-    }
+   "annotationWithheld": {
+    "why": "Signs of one manuscript (5): OMENS is an anagram of ONE and MS (manuscript), but no word signals the anagram ('of' cannot), and the fodder includes an abbreviation, so it is not the printed-words anagram that may go unsignalled",
+    "clue": "Signs of one manuscript",
+    "answer": "OMENS"
    }
   },
   {
@@ -1262,10 +1281,32 @@
     "enumeration": "7"
    },
    "solution": "STADIUM",
-   "annotationWithheld": {
-    "why": "'I am dust in here': I AM DUST is the whole anagram fodder and 'in here' the definition, so no word is left to indicate the anagram",
-    "clue": "I am dust in here",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I am dust",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A voice from the grave says that only ashes remain in this place.",
+     "walkthrough": "The definition is a bare 'here': the setter is pointing at a kind of place, one where crowds watch sport.",
+     "definitionFit": "The clue points to a place, and this is a sports ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dust"
+    }
    }
   },
   {

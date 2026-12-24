@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -907,10 +908,50 @@
     "enumeration": "7"
    },
    "solution": "SADNESS",
-   "annotationWithheld": {
-    "why": "Clue 'Melancholy of Danse Fantastique aboard?': the anagram of Danse goes inside SS, but 'aboard' is the only word for both SS (ship) and the container indicator.",
-    "clue": "Melancholy of Danse Fantastique aboard?",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Melancholy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 32,
+       "gives": "SS",
+       "note": "aboard means in an SS, a steamship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Fantastique",
+         "at": 20,
+         "note": "French for fantastic or bizarre, so the letters take on a strange new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Danse",
+         "at": 14,
+         "note": "the French word for dance supplies its own letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange French dance performed on a ship has a mournful air.",
+     "walkthrough": "The capitals suggest a piece of music in the manner of Berlioz's Symphonie Fantastique, but the title is only raw material.",
+     "definitionFit": "Melancholy as a noun is a state of sorrow or gloom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fantastique"
+    }
    }
   },
   {
