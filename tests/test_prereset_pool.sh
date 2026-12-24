@@ -300,6 +300,7 @@ python3() {
       echo "look ${*:4}" >>"$EVENTS"
       [ "$4" != "${LOOK_ID:-}" ] || until grep -q "^ok " "$EVENTS"; do sleep 0.05; done ;;
     tools/clues_only.py) return 1 ;;   # implausible: no clue list here is
+    tools/solutions_wanted.py) return 0 ;;   # --held-until: none is held from everything
     *) echo "unexpected python3 $*" >&2; return 1 ;;
   esac
 }
@@ -1014,7 +1015,7 @@ python3() {
     tools/annotate_check.py) return 1 ;;   # --nothing-due: there is work
     tools/unit_queue.py) return 1 ;;   # the nightly is annotating none of these
     tools/launch_checks.py) return 1 ;;   # the window is not read here: the single-id tools answer
-    tools/clues_only.py|tools/clue_answer_fit.py|tools/grid_halfturn.py|tools/quick_set_held.py) return 0 ;;   # no check refuses
+    tools/clues_only.py|tools/clue_answer_fit.py|tools/grid_halfturn.py|tools/quick_set_held.py|tools/solutions_wanted.py) return 0 ;;   # no check refuses
     # the window: none is held; --media-held: the media disk is there
     tools/prereset_plan.py) [ "$2" = --cold-held-many ] ;;
     *) echo "ALERT unexpected python3 $*" >>"$EVENTS"; return 1 ;;
