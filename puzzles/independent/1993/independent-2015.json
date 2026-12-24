@@ -16,7 +16,34 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-across": "CAPITAL",
+   "1-down": "CHAGRIN",
+   "2-down": "PLAINTIFF",
+   "3-down": "THIEF",
+   "4-down": "LIMELIGHT",
+   "5-across": "HECTARE",
+   "5-down": "HORDE",
+   "6-down": "CHARACTER",
+   "7-down": "AVILA",
+   "8-down": "ELEMENT",
+   "9-across": "AGAMI",
+   "10-across": "MARGARINE",
+   "11-across": "RINGFALSE",
+   "12-across": "ABATE",
+   "13-across": "NOISE",
+   "15-across": "GREATSCOT",
+   "18-across": "DEFAULTED",
+   "19-across": "RUNAT",
+   "21-across": "LISZT",
+   "23-across": "BASRELIEF",
+   "25-across": "MAINBRACE",
+   "26-across": "RAISE"
+  },
   "hand": {
    "1-across": "2026-12-24",
    "5-across": "2026-12-24",
@@ -40,8 +67,28 @@
    "6-down": "2026-12-24",
    "7-down": "2026-12-24",
    "8-down": "2026-12-24"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "CONDITION",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SPIED",
+    "sure": 90,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ADDRESS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +102,30 @@
     "text": "Initial investment",
     "enumeration": "7"
    },
-   "solution": "CAPITAL"
+   "solution": "CAPITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initial",
+      "at": 0,
+      "meaning": "a large letter of the kind that starts a name or a sentence"
+     },
+     {
+      "text": "investment",
+      "at": 8,
+      "meaning": "money put into a business"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone puts the first sum of money into a new venture.",
+     "walkthrough": "'Initial' poses as an adjective meaning 'first'; here it is a noun, the big letter at the start of a name.",
+     "definitionFit": "The upper-case letter that starts a name, and the money that funds a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Initial"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,7 +139,47 @@
     "text": "Gunner cuts cable causing annoyance",
     "enumeration": "7"
    },
-   "solution": "CHAGRIN"
+   "solution": "CHAGRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annoyance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cuts",
+       "at": 7,
+       "note": "cutting a thing means slicing into it, so one piece goes into the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cable",
+       "at": 12,
+       "gives": "CHAIN",
+       "note": "a ship's anchor cable is a chain"
+      },
+      {
+       "words": "Gunner",
+       "at": 0,
+       "gives": "GR",
+       "note": "GR is an abbreviation for gunner, the artillery rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy soldier severs a wire and irritates everybody.",
+     "definitionFit": "Both words name a feeling of vexation at something that has gone wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cuts"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +193,42 @@
     "text": "Even quarrel with suitor",
     "enumeration": "9"
    },
-   "solution": "PLAINTIFF"
+   "solution": "PLAINTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suitor",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Even",
+       "at": 0,
+       "gives": "PLAIN",
+       "note": "even, as of ground, means flat or level, like a plain surface"
+      },
+      {
+       "words": "quarrel",
+       "at": 5,
+       "gives": "TIFF",
+       "note": "a tiff is a petty quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are so bad that a woman argues with the man courting her.",
+     "walkthrough": "'Suitor' suggests a man paying court, but this one goes to a court of law: it is a person who brings a suit.",
+     "definitionFit": "A person who brings a lawsuit is, literally, one who sues."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suitor"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +242,34 @@
     "text": "He is set to catch one, it's said",
     "enumeration": "5"
    },
-   "solution": "THIEF"
+   "solution": "THIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is set to catch one, it's said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is set to catch one, it's said",
+       "at": 0,
+       "note": "'it's said' points to a proverb about using one criminal to track down another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a man is about to come down with something.",
+     "walkthrough": "The proverb is 'Set a thief to catch a thief': 'one' means another of his own kind. 'It's said' looks like a sound-alike signal, but it only marks a saying.",
+     "definitionFit": "In the proverb, a criminal is the best person to capture a fellow criminal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +283,30 @@
     "text": "Old movie gains publicity",
     "enumeration": "9"
    },
-   "solution": "LIMELIGHT"
+   "solution": "LIMELIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old movie",
+      "at": 0,
+      "meaning": "a 1952 film by Charlie Chaplin about a fading music-hall comedian"
+     },
+     {
+      "text": "publicity",
+      "at": 16,
+      "meaning": "the glare of public attention"
+     }
+    ],
+    "explanation": {
+     "surface": "A film from years ago is suddenly back in the news.",
+     "walkthrough": "The film is Charlie Chaplin's of 1952. The word first meant a bright stage lamp, and so the public's attention.",
+     "definitionFit": "Chaplin's 1952 film took its title from the old stage lamp, which also came to mean being in the public eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +320,39 @@
     "text": "Teacher works out unit of measurement",
     "enumeration": "7"
    },
-   "solution": "HECTARE"
+   "solution": "HECTARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unit of measurement",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "works out",
+       "at": 8,
+       "note": "to work something out is to sort through it until it comes right, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teacher",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher calculates which measure to use.",
+     "definitionFit": "It is a metric measure of land, equal to 10,000 square metres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +366,43 @@
     "text": "Lots of treasure by the sound of it",
     "enumeration": "5"
    },
-   "solution": "HORDE"
+   "solution": "HORDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HORDE",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 17,
+       "note": "this phrase asks you to go by the ear, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treasure",
+       "at": 8,
+       "gives": "HOARD",
+       "note": "a hoard is a store of treasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody seems to have come across a great deal of gold and jewels.",
+     "walkthrough": "'Lots of treasure' wants to be read as one phrase, but the two spellings divide it: 'Lots' is the crowd, 'treasure' the store.",
+     "definitionFit": "A great crowd of people is lots of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lots"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +416,30 @@
     "text": "Nature stamp",
     "enumeration": "9"
    },
-   "solution": "CHARACTER"
+   "solution": "CHARACTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nature",
+      "at": 0,
+      "meaning": "a person's essential qualities or temperament"
+     },
+     {
+      "text": "stamp",
+      "at": 7,
+      "meaning": "a distinctive mark or impression, as in 'a man of that stamp'"
+     }
+    ],
+    "explanation": {
+     "surface": "A postage stamp shows a scene from the natural world.",
+     "walkthrough": "The stamp is not for a letter: it is the distinctive mark or type, as in 'people of that stamp'.",
+     "definitionFit": "Temperament is a person's make-up, and a stamp is a distinguishing mark or type."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stamp"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +453,54 @@
     "text": "A house that is gutted in Central Spain",
     "enumeration": "5"
    },
-   "solution": "AVILA"
+   "solution": "AVILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Central Spain",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "that is gutted",
+         "at": 8,
+         "note": "gutting takes out the insides, so something is lost from the middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "house",
+         "at": 2,
+         "gives": "VILLA",
+         "note": "a villa is a kind of house"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burnt-out home stands in the middle of the Spanish countryside.",
+     "walkthrough": "The gutting is mild: only the middle letter goes. The place is a walled city north-west of Madrid.",
+     "definitionFit": "It is a historic walled city, north-west of Madrid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gutted"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +514,30 @@
     "text": "Water is one ingredient",
     "enumeration": "7"
    },
-   "solution": "ELEMENT"
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water is one",
+      "at": 0,
+      "meaning": "in ancient thought water was one of four basic substances, with earth, air and fire"
+     },
+     {
+      "text": "ingredient",
+      "at": 13,
+      "meaning": "a component part of something"
+     }
+    ],
+    "explanation": {
+     "surface": "A recipe calls for water, among other things.",
+     "walkthrough": "The clue reads as a line from a recipe; cut it after 'one', and it recalls the ancient four: earth, air, fire and water.",
+     "definitionFit": "Water was one of the ancients' four basic substances, and the word also means any component part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +557,40 @@
      }
     ]
    },
-   "solution": "AGAMI"
+   "solution": "AGAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that what you want lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gaming-club",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman from abroad is spending the evening at a casino.",
+     "walkthrough": "The flier has wings of its own: this is a South American bird, not a pilot.",
+     "definitionFit": "It is a bird of tropical South America, so a flier foreign to Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +604,51 @@
     "text": "Mark and I arrange fantastic spread",
     "enumeration": "9"
    },
-   "solution": "MARGARINE"
+   "solution": "MARGARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spread",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mark",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the old German currency"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fantastic",
+         "at": 19,
+         "note": "fantastic can mean wildly strange or fanciful, so the letters take on an odd new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I arrange",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two hosts lay on a splendid feast.",
+     "walkthrough": "'Arrange' looks like the word that signals an anagram, but its letters are part of the fodder; 'fantastic' does the signalling.",
+     "definitionFit": "It is a butter substitute spread on bread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spread"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +668,35 @@
      }
     ]
    },
-   "solution": "RINGFALSE"
+   "solution": "RINGFALSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doesn't sound true?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doesn't sound true?",
+       "at": 0,
+       "note": "think of a coin or a bell being struck: 'sound' can be a verb, and a cracked one gives the wrong note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts a story that they have been told.",
+     "walkthrough": "Coins were once tested by striking them on a counter: a counterfeit gave a dull note. The phrase now describes any unconvincing story.",
+     "definitionFit": "A story that seems unconvincing is likened to a bad coin, which gives the wrong note when struck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,10 +707,67 @@
    },
    "length": 5,
    "clue": {
-    "text": "Reduce &bill returned with note attached",
+    "text": "Reduce a bill returned with note attached",
     "enumeration": "5"
    },
-   "solution": "ABATE"
+   "solution": "ABATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reduce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attached",
+       "at": 33,
+       "note": "attached means fastened on, so one part is joined to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 14,
+         "note": "returned means sent back, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bill",
+         "at": 9,
+         "gives": "TAB",
+         "note": "a tab is a bill, as run up in a bar"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 28,
+       "gives": "E",
+       "note": "E is a musical note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer sends back an invoice with a message asking for a lower price.",
+     "walkthrough": "'Note' suggests a slip of paper clipped to the bill, but it is a musical one.",
+     "definitionFit": "When a storm grows less fierce, its force is reduced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +781,62 @@
     "text": "Racket number is on the back of the handle",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on sets one part against the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "number",
+       "at": 7,
+       "gives": "NO"
+      },
+      {
+       "words": "is",
+       "at": 14,
+       "gives": "IS"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the back of the",
+         "at": 20,
+         "note": "the back of a word is its end, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "handle",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player finds a figure printed on the grip of a racket.",
+     "walkthrough": "The tennis racket is a decoy: this racket is a din.",
+     "definitionFit": "A racket is a loud, unpleasant din."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Racket"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,6 +849,47 @@
    "clue": {
     "text": "Just smooth round it",
     "enumeration": "9"
+   },
+   "solution": "EQUITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 12,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smooth",
+       "at": 5,
+       "gives": "EQUABLE",
+       "note": "equable means even or smooth, without extremes"
+      },
+      {
+       "words": "it",
+       "at": 18,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All that is left to do is sand down the edges.",
+     "walkthrough": "'Just' looks like 'only' or 'simply', but here it is the adjective from 'justice'.",
+     "definitionFit": "A just settlement is one that is fair to all sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -296,7 +910,31 @@
      }
     ]
    },
-   "solution": "GREATSCOT"
+   "solution": "GREATSCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression of surprise",
+      "at": 0,
+      "meaning": "an old-fashioned exclamation of astonishment"
+     },
+     {
+      "text": "Dr Livingstone?",
+      "at": 33,
+      "meaning": "David Livingstone, the Victorian explorer of Africa, was an eminent man born in Scotland"
+     }
+    ],
+    "explanation": {
+     "surface": "An explorer's face lights up when he finds the missing missionary in Africa.",
+     "walkthrough": "Stanley's famous 'Dr Livingstone, I presume?' is the picture. Livingstone was a celebrated man from Scotland; the exclamation is more often spelt with a double T.",
+     "definitionFit": "It is a dated exclamation of astonishment, and Livingstone was an eminent man from Blantyre, near Glasgow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Expression"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,6 +947,39 @@
    "clue": {
     "text": "Spend more processing part of the seed",
     "enumeration": "9"
+   },
+   "solution": "ENDOSPERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the seed",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "processing",
+       "at": 11,
+       "note": "processing puts raw material through a change, so the letters come out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spend more",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer puts extra money into treating some of the grain.",
+     "definitionFit": "It is the tissue inside a seed that stores food for the embryo plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spend"
+    }
    }
   },
   {
@@ -322,6 +993,30 @@
    "clue": {
     "text": "State qualification",
     "enumeration": "9"
+   },
+   "solution": "CONDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0,
+      "meaning": "the shape that something is in, as in 'a poor state of repair'"
+     },
+     {
+      "text": "qualification",
+      "at": 6,
+      "meaning": "a proviso that limits an agreement or a statement"
+     }
+    ],
+    "explanation": {
+     "surface": "A student earns a certificate recognised by the government.",
+     "walkthrough": "No exams are involved: this qualification is a proviso, as in 'I agree, with one qualification'.",
+     "definitionFit": "The state a thing is in is how it is faring, and a qualification can be a proviso."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "qualification"
+    }
    }
   },
   {
@@ -336,7 +1031,53 @@
     "text": "Did not pay after finding defect in conveyance",
     "enumeration": "9"
    },
-   "solution": "DEFAULTED"
+   "solution": "DEFAULTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did not pay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "after finding",
+       "at": 12,
+       "note": "finding a thing in a place tells you that it lies there, so one part is met inside another"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conveyance",
+       "at": 36,
+       "gives": "DEED",
+       "note": "in law, a conveyance is a deed that transfers property"
+      },
+      {
+       "words": "defect",
+       "at": 26,
+       "gives": "FAULT",
+       "note": "a fault is a defect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer refused to hand over the fare when the vehicle proved faulty.",
+     "walkthrough": "The conveyance sounds like a vehicle, but it is the lawyer's kind: a document transferring property.",
+     "definitionFit": "Someone who failed to meet a debt when it fell due did not pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conveyance"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,6 +1090,44 @@
    "clue": {
     "text": "Told to call girl with problem",
     "enumeration": "7"
+   },
+   "solution": "DILEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "problem",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DILEMMA",
+     "indicators": [
+      {
+       "text": "Told",
+       "at": 0,
+       "note": "told means spoken, so go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to call girl",
+       "at": 5,
+       "gives": "DIALEMMA",
+       "note": "to call by telephone is to dial, and the girl is Emma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is instructed to ring a young woman who is in trouble.",
+     "walkthrough": "'Told' looks like 'instructed', and 'girl with problem' like one person; the phone call and the girl's name must be run together.",
+     "definitionFit": "A difficult choice between two unwelcome courses is a problem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Told"
+    }
    }
   },
   {
@@ -369,7 +1148,41 @@
      }
     ]
    },
-   "solution": "RUNAT"
+   "solution": "RUNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charge",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Manage",
+       "at": 0,
+       "gives": "RUN",
+       "note": "to manage a business is to run it"
+      },
+      {
+       "words": "present",
+       "at": 12,
+       "gives": "AT",
+       "note": "to be present at an event is to be at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-up customer gets by on what is being billed today.",
+     "walkthrough": "The charge is neither a fee nor an accusation: it is what a bull or the cavalry does.",
+     "definitionFit": "To charge someone, as a bull does, is to rush towards them in attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 20,
@@ -382,6 +1195,60 @@
    "clue": {
     "text": "Upset oil over white cheese cloth",
     "enumeration": "7"
+   },
+   "solution": "TAFFETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 10,
+       "note": "over means on top of, so in a down entry one part comes above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Upset",
+         "at": 0,
+         "note": "upset means turned over, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 6,
+         "gives": "FAT",
+         "note": "oil is a kind of fat"
+        }
+       ]
+      },
+      {
+       "words": "white cheese",
+       "at": 15,
+       "gives": "FETA",
+       "note": "feta is a white Greek cheese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy cook spills oil on the muslin used for making cheese.",
+     "walkthrough": "'Cheese cloth' looks like a single item, but the words must be split: the cheese is Greek and the cloth is a dressmaker's.",
+     "definitionFit": "It is a crisp, shiny fabric used for ball gowns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
@@ -396,7 +1263,48 @@
     "text": "Composer's last letter is hidden in file",
     "enumeration": "5"
    },
-   "solution": "LISZT"
+   "solution": "LISZT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is hidden in",
+       "at": 23,
+       "note": "a thing hidden in another is inside it, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "file",
+       "at": 36,
+       "gives": "LIST",
+       "note": "a file can be a list, such as a set of records"
+      },
+      {
+       "words": "last letter",
+       "at": 11,
+       "gives": "Z",
+       "note": "Z is the last letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final note a musician ever wrote lies unnoticed in a folder.",
+     "walkthrough": "'Last letter' tempts you to take the R of 'Composer', or to picture correspondence; it is the last letter of the alphabet.",
+     "definitionFit": "Franz, the Hungarian pianist, wrote the Hungarian Rhapsodies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,6 +1317,35 @@
    "clue": {
     "text": "Looked like an informer",
     "enumeration": "5"
+   },
+   "solution": "SPIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looked like an informer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Looked like an informer",
+       "at": 0,
+       "note": "'like' can mean 'in the manner of', so ask how an informer goes about looking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty man had the appearance of a police nark.",
+     "walkthrough": "'Looked like' seems to mean 'resembled'. Take 'looked' as the action and 'like an informer' as how it was done: in secret.",
+     "definitionFit": "To watch secretly, as a secret agent does, is to look in an informer's way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Looked"
+    }
    }
   },
   {
@@ -429,7 +1366,35 @@
      }
     ]
    },
-   "solution": "BASRELIEF"
+   "solution": "BASRELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sculpture that is scarcely outstanding?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sculpture that is scarcely outstanding?",
+       "at": 0,
+       "note": "'outstanding' can be taken literally, as standing out from a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic is unimpressed by a mediocre statue.",
+     "walkthrough": "'Outstanding' sounds like a verdict on quality, but it is literal: this kind of carving barely projects from its background.",
+     "definitionFit": "It is carving in which the figures project only slightly from the background."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 23,
@@ -442,6 +1407,47 @@
    "clue": {
     "text": "Singer retaining right to money",
     "enumeration": "5"
+   },
+   "solution": "BRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "retaining",
+       "at": 7,
+       "note": "retaining means keeping hold of something, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Singer",
+       "at": 0,
+       "gives": "BASS",
+       "note": "a bass is a singer with a deep voice"
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist keeps a legal claim to the royalties.",
+     "walkthrough": "The word for money is British slang, as in the northern saying 'where there's muck, there's brass'.",
+     "definitionFit": "It is an informal British word for cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -455,6 +1461,45 @@
    "clue": {
     "text": "Don't start panic-it's wrong",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrong",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Don't start",
+       "at": 0,
+       "note": "not starting means leaving off the beginning, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "panic",
+       "at": 12,
+       "gives": "TERROR",
+       "note": "terror is extreme fear, or panic"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls for calm, because losing your head never helps.",
+     "walkthrough": "'Wrong' looks like an adjective, but the definition works as a noun: a wrong is a misdeed or mistake.",
+     "definitionFit": "As a noun, a wrong can be a mistake or a misdeed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -469,7 +1514,48 @@
     "text": "Rope leading pair together",
     "enumeration": "9"
    },
-   "solution": "MAINBRACE"
+   "solution": "MAINBRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 18,
+       "note": "together means joined up, so the parts are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leading",
+       "at": 5,
+       "gives": "MAIN",
+       "note": "leading means chief or main"
+      },
+      {
+       "words": "pair",
+       "at": 13,
+       "gives": "BRACE",
+       "note": "a brace is a pair, as in a brace of pheasants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two climbers are joined by a line as they go up in front.",
+     "walkthrough": "The rope is on a sailing ship, known from the naval phrase 'splice the mainbrace', an order to serve extra rum.",
+     "definitionFit": "On a square-rigged ship it is the rope that swings the largest yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 26,
@@ -483,7 +1569,48 @@
     "text": "Collect article in advance",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "advance",
+       "at": 19,
+       "gives": "RISE",
+       "note": "an advance can be a rise, a movement upwards or forwards"
+      },
+      {
+       "words": "article",
+       "at": 8,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper picks up an item before the appointed day.",
+     "walkthrough": "'In advance' reads as 'beforehand', but the two words do separate jobs.",
+     "definitionFit": "To collect money for a charity is to bring in funds for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,6 +1623,30 @@
    "clue": {
     "text": "Home delivery",
     "enumeration": "7"
+   },
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home",
+      "at": 0,
+      "meaning": "the place where someone lives, as written on an envelope"
+     },
+     {
+      "text": "delivery",
+      "at": 5,
+      "meaning": "a formal speech given to an audience"
+     }
+    ],
+    "explanation": {
+     "surface": "The groceries are brought to the door.",
+     "walkthrough": "The two words look like one service; split them, and the delivery is a speech, which a speaker delivers.",
+     "definitionFit": "Where you live is what goes on the envelope, and a delivery can be a formal speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivery"
+    }
    }
   },
   {
@@ -509,6 +1660,40 @@
    "clue": {
     "text": "Role in drama production",
     "enumeration": "7"
+   },
+   "solution": "MIRANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Role",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "production",
+       "at": 14,
+       "note": "a production is something made, so the letters are used to make something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in drama",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor wins a part in a stage play.",
+     "walkthrough": "The whole clue points towards the theatre, and the part is a real one: Prospero's daughter in Shakespeare's 'The Tempest'.",
+     "definitionFit": "She is Prospero's daughter in Shakespeare's 'The Tempest', a part for an actress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   }
  ]
