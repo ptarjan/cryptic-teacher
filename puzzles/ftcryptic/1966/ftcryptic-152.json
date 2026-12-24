@@ -15,8 +15,63 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "3-down": "ROUBLE",
+   "4-across": "LASTPOST",
+   "5-down": "AIRY",
+   "6-down": "TRAVESTY",
+   "7-down": "OSIER",
+   "8-down": "TENTPEG",
+   "9-across": "RHESUS",
+   "10-across": "CREATION",
+   "11-down": "BORODIN",
+   "12-across": "GANGLION",
+   "13-across": "BEARUP",
+   "14-down": "AGONISE",
+   "18-down": "INTREPID",
+   "19-down": "RESTATE",
+   "22-down": "BURIAL",
+   "23-across": "SENTRY",
+   "24-down": "NICHE",
+   "25-across": "ASTUTELY",
+   "27-across": "ACCEPTED",
+   "29-across": "EMENDATE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FIGARO",
+    "sure": 99,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "FORGETTING",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "INCREASES",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BOYCOTT",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "FELT",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +84,31 @@
    "clue": {
     "text": "French paper clipper in Seville",
     "enumeration": "6"
+   },
+   "solution": "FIGARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French paper",
+      "at": 0,
+      "meaning": "a Paris daily newspaper founded in the nineteenth century"
+     },
+     {
+      "text": "clipper in Seville",
+      "at": 13,
+      "meaning": "the hair-cutting hero of Rossini's opera The Barber of Seville"
+     }
+    ],
+    "explanation": {
+     "surface": "Some French stationery fastener has turned up in a Spanish city.",
+     "walkthrough": "'Paper clipper' suggests an office gadget; split between the two words, and one half is a newspaper, the other a man who clips hair.",
+     "definitionFit": "Le Figaro is a Paris daily, and Figaro is the barber in Rossini's opera set in Seville."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clipper"
+    }
    }
   },
   {
@@ -42,6 +122,40 @@
    "clue": {
     "text": "Tried to find things to help the old people",
     "enumeration": "7"
+   },
+   "solution": "FORAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tried to find things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to help",
+       "at": 21,
+       "gives": "FOR",
+       "note": "for can mean in aid of, as in a collection for charity"
+      },
+      {
+       "words": "the old people",
+       "at": 29,
+       "gives": "AGED",
+       "note": "the aged are old people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kind hunted about for items useful to pensioners.",
+     "definitionFit": "To hunt about for food or supplies is to try to find things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "help"
+    }
    }
   },
   {
@@ -55,6 +169,42 @@
    "clue": {
     "text": "Stagnant water in Middlesex?",
     "enumeration": "9"
+   },
+   "solution": "GREENFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Middlesex",
+      "at": 15,
+      "note": "the definition says only where the place is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stagnant",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "still water turns green with algae"
+      },
+      {
+       "words": "water",
+       "at": 9,
+       "gives": "FORD",
+       "note": "a ford is a shallow stretch of water that can be crossed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere near London there may be a foul pond.",
+     "walkthrough": "Middlesex is an old English county, now mostly part of west and north London.",
+     "definitionFit": "It is a suburb in the west of London, historically part of the county of Middlesex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stagnant"
+    }
    }
   },
   {
@@ -69,7 +219,45 @@
     "text": "Early curtailment of disturbance has some value",
     "enumeration": "6"
    },
-   "solution": "ROUBLE"
+   "solution": "ROUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some value",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Early curtailment of",
+       "at": 0,
+       "note": "to curtail is to cut short, and early says that the cut comes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disturbance",
+       "at": 21,
+       "gives": "TROUBLE",
+       "note": "trouble can mean a disturbance or public unrest"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is worth stopping a riot soon after it begins.",
+     "walkthrough": "The definition is loose: it says only that the answer is worth something, as any unit of currency is.",
+     "definitionFit": "It is the Russian unit of currency, so it stands for an amount of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "value"
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +277,35 @@
      }
     ]
    },
-   "solution": "LASTPOST"
+   "solution": "LASTPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final call for to-day's mail?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Final call for to-day's mail?",
+       "at": 0,
+       "note": "the day's closing collection of letters, described in words that also suit a bugle call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being warned to get the day's letters ready.",
+     "walkthrough": "The Last Post is the bugle call that ends the British military day and is sounded at funerals; in Britain the post is also the mail.",
+     "definitionFit": "The day's closing postal collection shares its name with the bugle call sounded at the end of a soldier's day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +319,40 @@
     "text": "First class transport and well ventilated",
     "enumeration": "4"
    },
-   "solution": "AIRY"
+   "solution": "AIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well ventilated",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First class",
+       "at": 0,
+       "gives": "AI",
+       "note": "A1 means first class, with the figure one written as the letter I"
+      },
+      {
+       "words": "transport",
+       "at": 12,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best seats on the train have plenty of fresh air.",
+     "definitionFit": "A room with plenty of fresh air moving through it is well ventilated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,7 +366,58 @@
     "text": "Essay about a waistcoat; it's a parody",
     "enumeration": "8"
    },
-   "solution": "TRAVESTY"
+   "solution": "TRAVESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a parody",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Essay",
+       "at": 0,
+       "gives": "TRY",
+       "note": "to essay is to try"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12
+        },
+        {
+         "words": "waistcoat",
+         "at": 14,
+         "gives": "VEST",
+         "note": "vest is the American, and British tailors', word for a waistcoat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of comic writing takes a garment as its subject.",
+     "walkthrough": "'Essay about' looks like a piece of writing and its topic; 'essay' is the old verb for making an attempt.",
+     "definitionFit": "Both are mocking or grotesque imitations of something serious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Essay"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,7 +431,44 @@
     "text": "Eros and I fashion the willow",
     "enumeration": "5"
    },
-   "solution": "OSIER"
+   "solution": "OSIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the willow",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 11,
+       "note": "to fashion something is to work it into a new shape, so the letters are remade"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eros",
+       "at": 0
+      },
+      {
+       "words": "I",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of love and a friend carve something out of wood.",
+     "definitionFit": "It is a kind of willow whose long shoots are used for making baskets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +488,35 @@
      }
     ]
    },
-   "solution": "TENTPEG"
+   "solution": "TENTPEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support once found in the temples of Sisera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Support once found in the temples of Sisera",
+       "at": 0,
+       "note": "a camper's fixing that was driven through the sides of a sleeping general's head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archaeologist describes a pillar from the ancient shrines of a place called Sisera.",
+     "walkthrough": "Sisera is a man, not a place: in the Book of Judges Jael kills the Canaanite general by hammering this through his temples as he sleeps.",
+     "definitionFit": "It holds a shelter's ropes to the ground, and in Judges 4 Jael hammered one through Sisera's head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "temples"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +530,35 @@
     "text": "Ushers in a monkey",
     "enumeration": "6"
    },
-   "solution": "RHESUS"
+   "solution": "RHESUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a monkey",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Ushers",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre attendants show an ape to its seat.",
+     "walkthrough": "The clue has no anagram signal at all, only fodder, a joining 'in' and the definition.",
+     "definitionFit": "The rhesus is a macaque from southern Asia, long used in medical research."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Ushers"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +572,35 @@
     "text": "A six-day composition",
     "enumeration": "8"
    },
-   "solution": "CREATION"
+   "solution": "CREATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A six-day composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A six-day composition",
+       "at": 0,
+       "note": "a work made in just under a week, as the opening of Genesis tells it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer dashed off a piece of music in under a week.",
+     "walkthrough": "'Composition' suggests a score, and Haydn did write an oratorio on this very subject; the work meant is the world itself.",
+     "definitionFit": "In Genesis God made the world in six days and rested on the seventh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +614,40 @@
     "text": "Brood in confusion, maestro",
     "enumeration": "7"
    },
-   "solution": "BORODIN"
+   "solution": "BORODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "maestro",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 9,
+       "note": "confusion is disorder, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brood in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troubled conductor is told to sit and worry.",
+     "walkthrough": "The clue runs 'in confusion' together, but 'in' belongs to the letters being mixed.",
+     "definitionFit": "Alexander Borodin was the Russian composer of the opera Prince Igor, and a great musician may be called maestro."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brood"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +661,48 @@
     "text": "Most sought after member of the group is the very nerve centre",
     "enumeration": "8"
    },
-   "solution": "GANGLION"
+   "solution": "GANGLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very nerve centre",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of the",
+       "at": 25,
+       "note": "'of the' marks what comes next as the owner, so it is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "group",
+       "at": 32,
+       "gives": "GANG",
+       "note": "a gang is a group of people who go about together"
+      },
+      {
+       "words": "Most sought after member",
+       "at": 0,
+       "gives": "LION",
+       "note": "a lion is a celebrity whom every host wants at the party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most popular person in a circle is the one everything depends on.",
+     "walkthrough": "The social sense of 'lion' survives in the verb 'lionise', to treat someone as a celebrity.",
+     "definitionFit": "In anatomy this is a cluster of nerve cells, so it is literally a centre of nerves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nerve"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +722,41 @@
      }
     ]
    },
-   "solution": "BEARUP"
+   "solution": "BEARUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't be downhearted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the dealer",
+       "at": 22,
+       "gives": "BEAR",
+       "note": "a bear is a Stock Exchange dealer who sells in the hope that prices will fall"
+      },
+      {
+       "words": "is showing a profit",
+       "at": 33,
+       "gives": "UP",
+       "note": "someone who is up has made money so far"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheer up, because the trader is making money.",
+     "walkthrough": "Bears profit when prices drop, so this one is ahead while the market is behind.",
+     "definitionFit": "Both are encouragements to stay cheerful in a time of trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dealer"
+    }
+   }
   },
   {
    "number": 14,
@@ -241,7 +770,46 @@
     "text": "Go into the plant and suffer",
     "enumeration": "7"
    },
-   "solution": "AGONISE"
+   "solution": "AGONISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffer",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 3,
+       "note": "into signals entry, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plant",
+       "at": 12,
+       "gives": "ANISE",
+       "note": "anise is a plant whose seeds taste of liquorice"
+      },
+      {
+       "words": "Go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Working at the factory will be a miserable experience.",
+     "walkthrough": "'Plant' suggests a factory, but it is one that grows.",
+     "definitionFit": "To feel great anguish over something is to suffer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,6 +822,42 @@
    "clue": {
     "text": "Measurement is reversed at the entrance",
     "enumeration": "4"
+   },
+   "solution": "DOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the entrance",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 15,
+       "note": "something reversed is turned to run the other way, so it is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Measurement",
+       "at": 0,
+       "gives": "ROOD",
+       "note": "a rood is an old British measure of land, a quarter of an acre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A size is being taken the wrong way round at the way in.",
+     "walkthrough": "'Measurement' could be any unit; the one needed is an obsolete measure of area.",
+     "definitionFit": "It is the way into a room or building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Measurement"
+    }
    }
   },
   {
@@ -268,6 +872,34 @@
     "text": "\"I've a grand memory for David.\" (R.L. Stevenson)",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "FORGETTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I've a grand memory for David.\" (R.L. Stevenson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I've a grand memory for David.\" (R.L. Stevenson)",
+       "at": 0,
+       "note": "a line from the novel Kidnapped with one word left out after 'for'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proud speaker claims to remember David very well.",
+     "walkthrough": "Alan Breck says it to David Balfour in Stevenson's Kidnapped. As printed he remembers David; with the missing word restored he is boasting of the opposite skill.",
+     "definitionFit": "The full line is 'I've a grand memory for forgetting, David', so this is the word omitted from the quotation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "memory"
+    }
    }
   },
   {
@@ -281,6 +913,31 @@
    "clue": {
     "text": "Crumpled additions?",
     "enumeration": "9"
+   },
+   "solution": "INCREASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crumpled",
+      "at": 0,
+      "meaning": "a crumpled cloth is covered in folds; put a space after the second letter to see it"
+     },
+     {
+      "text": "additions",
+      "at": 9,
+      "meaning": "amounts by which something grows"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's sums are on a screwed-up piece of paper.",
+     "walkthrough": "The first half needs the answer split into two words, describing clothes that want ironing.",
+     "definitionFit": "Crumpled clothes are in creases, and additions are rises in number or size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crumpled"
+    }
    }
   },
   {
@@ -295,7 +952,39 @@
     "text": "I printed in a new form without fear",
     "enumeration": "8"
    },
-   "solution": "INTREPID"
+   "solution": "INTREPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without fear",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a new form",
+       "at": 10,
+       "note": "a new form is a different arrangement, so the letters are laid out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I printed",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave publisher brings out a revised edition.",
+     "definitionFit": "Both describe someone bold and not to be frightened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,6 +1003,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDINDIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are the indigenous inhabitants embarrassed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "embarrassed",
+       "at": 31,
+       "gives": "RED",
+       "note": "someone embarrassed blushes, and so is this colour"
+      },
+      {
+       "words": "indigenous inhabitants",
+       "at": 8,
+       "gives": "INDIANS",
+       "note": "Columbus's mistaken name for the native peoples of the Americas"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether the local people are blushing.",
+     "walkthrough": "The whole question describes the answer, taking a colour in an old name as a blush. The term was usual in the 1960s and is now considered offensive.",
+     "definitionFit": "It is an outdated name for the native peoples of North America, whose colour word is treated here as a blush."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "embarrassed"
+    }
    }
   },
   {
@@ -328,7 +1054,40 @@
     "text": "Declare once more that the remainder took refreshment",
     "enumeration": "7"
    },
-   "solution": "RESTATE"
+   "solution": "RESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declare once more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the remainder",
+       "at": 23,
+       "gives": "REST",
+       "note": "the rest is what remains"
+      },
+      {
+       "words": "took refreshment",
+       "at": 37,
+       "gives": "ATE",
+       "note": "someone who took refreshment had some food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists again that everybody else had a snack.",
+     "definitionFit": "To state is to declare, and the prefix re- adds 'once more'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remainder"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,6 +1100,47 @@
    "clue": {
     "text": "Poet leaves sheath, the scoundrel",
     "enumeration": "4"
+   },
+   "solution": "SCAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the scoundrel",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 5,
+       "note": "leaves means departs, so one item goes away from the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sheath",
+       "at": 12,
+       "gives": "SCABBARD",
+       "note": "a scabbard is the sheath of a sword"
+      },
+      {
+       "words": "Poet",
+       "at": 0,
+       "gives": "BARD",
+       "note": "a bard is a poet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rogue of a writer abandons his sword cover.",
+     "definitionFit": "It is an old insult for a low, rascally fellow, and later a strike-breaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -354,6 +1154,31 @@
    "clue": {
     "text": "Shut out the opener",
     "enumeration": "7"
+   },
+   "solution": "BOYCOTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shut out",
+      "at": 0,
+      "meaning": "to refuse to have any dealings with a person, firm or country"
+     },
+     {
+      "text": "the opener",
+      "at": 9,
+      "meaning": "a Yorkshire and England cricketer who went in first to bat"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has locked the door on the very person who opens it.",
+     "walkthrough": "In cricket the openers are the first two batsmen in; Geoffrey, of Yorkshire and England, was one of the best known in the 1960s.",
+     "definitionFit": "To ostracise people is to shut them out, and Geoffrey Boycott opened the batting for England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "opener"
+    }
    }
   },
   {
@@ -368,7 +1193,34 @@
     "text": "\"Rider and horse — friend, foe in one red\" (Byron)",
     "enumeration": "6"
    },
-   "solution": "BURIAL"
+   "solution": "BURIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Rider and horse — friend, foe in one red\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Rider and horse — friend, foe in one red\" (Byron)",
+       "at": 0,
+       "note": "a line of verse about the dead of a battle, with the noun after 'red' left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet sees horsemen from both sides all covered in the same colour.",
+     "walkthrough": "The line closes the Waterloo stanzas of Byron's Childe Harold's Pilgrimage; 'red' looks like a noun, but it describes the missing word.",
+     "definitionFit": "Byron's line ends 'in one red burial blent', the dead of both sides being put into the same ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 23,
@@ -382,7 +1234,41 @@
     "text": "Guard despatched by rail",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "despatched",
+       "at": 6,
+       "gives": "SENT",
+       "note": "sent means despatched"
+      },
+      {
+       "words": "rail",
+       "at": 20,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway employee is put on a train.",
+     "walkthrough": "'Guard' beside 'rail' suggests the official in charge of a British train; this one is a soldier.",
+     "definitionFit": "This is a soldier posted to keep watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guard"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,10 +1279,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "1, being German, find a corner in the north-east",
+    "text": "I, being German, find a corner in the north-east",
     "enumeration": "5"
    },
-   "solution": "NICHE"
+   "solution": "NICHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I, being German, find a corner in the north-east",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north-east",
+       "at": 38,
+       "gives": "NE"
+      },
+      {
+       "words": "I, being German",
+       "at": 0,
+       "gives": "ICH",
+       "note": "ich is the German word for I"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A German speaker settles in a quiet spot in the north-east.",
+     "walkthrough": "The whole clue serves as the definition, with 'a corner' as its heart: the German pronoun really does find a snug place for itself.",
+     "definitionFit": "It is a recess or a snug place that suits someone, as the speaker finds here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 25,
@@ -410,7 +1337,53 @@
     "text": "Shrewdly like an exclamation of impatience before reaching a cathedral city",
     "enumeration": "8"
    },
-   "solution": "ASTUTELY"
+   "solution": "ASTUTELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrewdly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before reaching",
+       "at": 43,
+       "note": "what is reached comes later, so the parts already given stand in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like",
+       "at": 9,
+       "gives": "AS",
+       "note": "as can mean like"
+      },
+      {
+       "words": "an exclamation of impatience",
+       "at": 14,
+       "gives": "TUT",
+       "note": "tut is a sound of annoyance or impatience"
+      },
+      {
+       "words": "a cathedral city",
+       "at": 59,
+       "gives": "ELY",
+       "note": "Ely is a small cathedral city in Cambridgeshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cunning traveller seems to grumble on the way to see a great church.",
+     "definitionFit": "Both mean with sharp judgement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 26,
@@ -423,6 +1396,30 @@
    "clue": {
     "text": "Touched the fabric",
     "enumeration": "4"
+   },
+   "solution": "FELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touched",
+      "at": 0,
+      "meaning": "made contact with something by hand"
+     },
+     {
+      "text": "the fabric",
+      "at": 8,
+      "meaning": "a cloth of matted and pressed wool, used for hats and billiard tables"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in a shop ran a hand over the cloth.",
+     "walkthrough": "The three words read as one action; cut after the first and each part gives the same word.",
+     "definitionFit": "To have felt something is to have touched it, and felt is a cloth of pressed wool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Touched"
+    }
    }
   },
   {
@@ -437,7 +1434,47 @@
     "text": "According to the record young Edward is acknowledged",
     "enumeration": "8"
    },
-   "solution": "ACCEPTED"
+   "solution": "ACCEPTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "acknowledged",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "According to",
+       "at": 0,
+       "gives": "ACC",
+       "note": "ACC is an abbreviation of according to"
+      },
+      {
+       "words": "the record",
+       "at": 13,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "words": "young Edward",
+       "at": 24,
+       "gives": "TED",
+       "note": "Ted is a familiar short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Documents show that a youthful Edward has been formally recognised.",
+     "walkthrough": "'According to the record' reads as one phrase about archives; the record is a vinyl one.",
+     "definitionFit": "Something generally acknowledged is taken as true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 28,
@@ -450,6 +1487,59 @@
    "clue": {
     "text": "After a powerful start I like a small company to be a complete failure",
     "enumeration": "6"
+   },
+   "solution": "FIASCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a complete failure",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "what comes after something follows it, so the opening is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a powerful start",
+       "at": 6,
+       "gives": "F",
+       "note": "F stands for forte, the musical instruction to play loudly or powerfully, and it opens the word"
+      },
+      {
+       "words": "I",
+       "at": 23
+      },
+      {
+       "words": "like",
+       "at": 25,
+       "gives": "AS",
+       "note": "as can mean like"
+      },
+      {
+       "words": "a small company",
+       "at": 30,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor enjoys watching a little firm open strongly and then collapse.",
+     "walkthrough": "'I like' sounds like a statement of taste, but 'like' is the comparing word.",
+     "definitionFit": "It means an utter and often ridiculous flop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -464,7 +1554,58 @@
     "text": "Correct men involved in an eastern engagement",
     "enumeration": "8"
    },
-   "solution": "EMENDATE"
+   "solution": "EMENDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Correct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 12,
+       "note": "to be involved in something is to be in the middle of it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eastern",
+         "at": 27,
+         "gives": "E"
+        },
+        {
+         "words": "engagement",
+         "at": 35,
+         "gives": "DATE",
+         "note": "a date is an engagement to meet someone"
+        }
+       ]
+      },
+      {
+       "words": "men",
+       "at": 8,
+       "gives": "MEN",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The proper soldiers are fighting a battle in the East.",
+     "walkthrough": "'Correct' looks like an adjective describing the men, but it is a verb; the engagement is a social one, not a battle.",
+     "definitionFit": "It is a rarer verb for removing errors from a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Correct"
+    }
+   }
   },
   {
    "number": 30,
@@ -477,6 +1618,48 @@
    "clue": {
     "text": "A hundred and fifty, love, were placed in a little room",
     "enumeration": "6"
+   },
+   "solution": "CLOSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little room",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A hundred and fifty",
+       "at": 0,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "love",
+       "at": 21,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "words": "were placed",
+       "at": 27,
+       "gives": "SET",
+       "note": "things that were set were placed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker tells a sweetheart about a crowd squeezed into a tiny space.",
+     "walkthrough": "The commas make 'love' look like a term of endearment, but it is a tennis score.",
+     "definitionFit": "It is a small private chamber, now more often a cupboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "love"
+    }
    }
   }
  ]
