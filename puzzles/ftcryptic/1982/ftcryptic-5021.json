@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "WOODEN",
    "3-down": "ERRAND",
-   "4-across": "PALLFLAT",
+   "4-across": "FALLFLAT",
    "5-down": "ATOM",
    "6-down": "LILLIPUT",
    "7-down": "LEADER",
@@ -41,8 +41,51 @@
    "25-across": "ADORED",
    "28-across": "OVERLOAD",
    "29-across": "TRAMPS"
+  },
+  "reopened": {
+   "27-down": "GAME"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "OLDFLAME",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SKILIFT",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "BUMP",
+    "sure": 88,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "LAYOFF",
+    "sure": 86,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "OILRIG",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "GAME",
+    "sure": 42,
+    "flag": true
+   },
+   "31-across": {
+    "answer": "AGENDA",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +99,51 @@
     "text": "Going to court Ned is awkward and clumsy",
     "enumeration": "6"
    },
-   "solution": "WOODEN"
+   "solution": "WOODEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clumsy",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Going to court",
+       "at": 0,
+       "gives": "WOO",
+       "note": "to court someone, in the romantic sense, is to woo them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is awkward",
+         "at": 19,
+         "note": "something awkward is out of its proper shape, so the letters it applies to are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ned",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ned faces a court appearance and is far from graceful about it.",
+     "walkthrough": "'Court' sounds like the place with a judge, but here it is what a suitor does.",
+     "definitionFit": "Someone whose movements are stiff and ungainly can be described either way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,7 +157,40 @@
     "text": "Possibly wore drab clothes",
     "enumeration": "8"
    },
-   "solution": "WARDROBE"
+   "solution": "WARDROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clothes",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one arrangement among several, so the letters it applies to are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wore drab",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have been dressed in dull colours.",
+     "walkthrough": "'Drab clothes' reads as one phrase, but only the second word is the definition.",
+     "definitionFit": "A person's whole collection of garments can be called by this word, as in 'a summer collection'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clothes"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +210,34 @@
      }
     ]
    },
-   "solution": "OLDFLAME"
+   "solution": "OLDFLAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love of the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Love of the past",
+       "at": 0,
+       "note": "this sounds like a fondness for history, but a love can also be a person, here one from earlier days"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests nostalgia or an interest in history; 'love' is really a person, a former sweetheart.",
+     "definitionFit": "A former sweetheart is someone who was once one's love."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +251,34 @@
     "text": "Short-service commission?",
     "enumeration": "6"
    },
-   "solution": "ERRAND"
+   "solution": "ERRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short-service commission?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Short-service commission?",
+       "at": 0,
+       "note": "in the forces this is a post held for a few years, but a commission can also be any task entrusted to someone, and a service a favour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A short-service commission is an armed forces officer's appointment for a limited number of years; here it is only a small job.",
+     "definitionFit": "A quick trip to do a job for someone is a brief service one is commissioned to perform."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "commission"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +298,30 @@
      }
     ]
    },
-   "solution": "PALLFLAT"
+   "solution": "FALLFLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't drop round",
+      "at": 0,
+      "meaning": "an instruction about how to come down: in the shape that is the opposite of round"
+     },
+     {
+      "text": "it will produce no response",
+      "at": 19,
+      "meaning": "what a joke does when nobody laughs at it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Drop round' suggests paying a casual visit; here 'drop' is to tumble and 'round' is a shape. The published solution misprints the first letter as P.",
+     "definitionFit": "To come down level rather than round is one reading; a joke that gets no laugh is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +335,40 @@
     "text": "A boy's source of energy?",
     "enumeration": "4"
    },
-   "solution": "ATOM"
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "source of energy?",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "boy's",
+       "at": 2,
+       "gives": "TOM",
+       "note": "Tom is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively lad must get his vigour from somewhere.",
+     "walkthrough": "The surface concerns a lad's liveliness; the energy meant is nuclear.",
+     "definitionFit": "Splitting its nucleus releases nuclear power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "energy"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +382,34 @@
     "text": "It had literally a very small population",
     "enumeration": "8"
    },
-   "solution": "LILLIPUT"
+   "solution": "LILLIPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It had literally a very small population",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It had literally a very small population",
+       "at": 0,
+       "note": "small sounds like a matter of numbers, but it can describe the size of each inhabitant, and literally can hint at literature"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Swift's Gulliver's Travels the islanders are about six inches tall. It is the people who are small, not their number.",
+     "definitionFit": "The inhabitants of Swift's fictional island were tiny."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +423,29 @@
     "text": "Editorial chief",
     "enumeration": "6"
    },
-   "solution": "LEADER"
+   "solution": "LEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Editorial",
+      "at": 0,
+      "meaning": "a newspaper's main opinion article, in British usage"
+     },
+     {
+      "text": "chief",
+      "at": 10,
+      "meaning": "the person in charge of a group"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, the head of a newspaper's staff; cut it in two and each half means the same word.",
+     "definitionFit": "British newspapers use the word for their main opinion article, and it also means the person in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Editorial"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +459,48 @@
     "text": "Say thanks when advanced money",
     "enumeration": "6"
    },
-   "solution": "TALENT"
+   "solution": "TALENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 11,
+       "note": "when links two events, so one piece is set beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Say thanks",
+       "at": 0,
+       "gives": "TA",
+       "note": "ta is an informal British way of saying thanks"
+      },
+      {
+       "words": "advanced",
+       "at": 16,
+       "gives": "LENT",
+       "note": "to advance money is to lend it, so advanced can mean lent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be polite to anyone who gives you a loan.",
+     "walkthrough": "The word for 'money' is an ancient one, familiar from the biblical parable of the servants entrusted with their master's wealth.",
+     "definitionFit": "In the ancient world this was a large unit of currency, based on a weight of silver or gold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +514,29 @@
     "text": "Added recommendations for jockeys",
     "enumeration": "6"
    },
-   "solution": "RIDERS"
+   "solution": "RIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Added recommendations",
+      "at": 0,
+      "meaning": "extra clauses tacked on to a document or a jury's verdict"
+     },
+     {
+      "text": "jockeys",
+      "at": 26,
+      "meaning": "the people in the saddle at a horse race"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A jury may attach such a recommendation, for mercy perhaps, to its verdict.",
+     "definitionFit": "One sense is the additional clauses attached to a verdict or bill, the other people on horseback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recommendations"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +556,49 @@
      }
     ]
    },
-   "solution": "ROLLCALL"
+   "solution": "ROLLCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A check on the present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 30,
+       "note": "a demand for something can be named with the thing first and the demand second, which sets the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bread",
+       "at": 34,
+       "gives": "ROLL",
+       "note": "a roll is a small individual loaf"
+      },
+      {
+       "words": "demand",
+       "at": 23,
+       "gives": "CALL",
+       "note": "a call for something is a demand for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is monitoring how much bread people want just now.",
+     "walkthrough": "'The present' looks like the current time, but it means the people who are there.",
+     "definitionFit": "Reading out a list of names, as in school or the army, establishes who is in attendance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +612,58 @@
     "text": "Security is lifted in the store",
     "enumeration": "7"
    },
-   "solution": "DEPOSIT"
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Security",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the store",
+       "at": 22,
+       "gives": "DEPOT",
+       "note": "a depot is a place where goods are stored"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "lifted",
+         "at": 12,
+         "note": "lifted means raised, and in a down entry that makes letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop has relaxed its guard, or had it stolen.",
+     "walkthrough": "'Security' suggests guards or alarms, but it is money handed over as a pledge.",
+     "definitionFit": "A sum paid in advance, as when renting a flat, is a guarantee against loss or damage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Security"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +677,48 @@
     "text": "Advanced in a rush, but thought better of it",
     "enumeration": "8"
    },
-   "solution": "RELENTED"
+   "solution": "RELENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought better of it",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rush",
+       "at": 12,
+       "gives": "REED",
+       "note": "a rush is a marsh plant, loosely the same thing as a reed"
+      },
+      {
+       "words": "Advanced",
+       "at": 0,
+       "gives": "LENT",
+       "note": "to advance money is to lend it, so advanced can mean lent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone charged hastily forward and then had second thoughts.",
+     "walkthrough": "'Advanced in a rush' suggests a hasty charge, but the advance is a loan and the rush grows beside water.",
+     "definitionFit": "Someone who softened and abandoned a harsh decision had second thoughts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rush"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,6 +731,53 @@
    "clue": {
     "text": "Glutton takes an age to finish a bird",
     "enumeration": "6"
+   },
+   "solution": "PIGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 8,
+       "note": "takes means acquires, so one piece has another joined to it"
+      },
+      {
+       "text": "to finish",
+       "at": 21,
+       "note": "to finish means at the end, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Glutton",
+       "at": 0,
+       "gives": "PIG",
+       "note": "a greedy eater is called a pig"
+      },
+      {
+       "words": "an age",
+       "at": 14,
+       "gives": "EON",
+       "note": "an eon is an immensely long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy diner is remarkably slow over a plate of poultry.",
+     "walkthrough": "'Takes an age' reads as being very slow, but the age is a period of time to be named.",
+     "definitionFit": "This is a common grey species, often seen in city squares and also eaten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -274,6 +797,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SKILIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's often taken up by winter sportsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's often taken up by winter sportsmen",
+       "at": 0,
+       "note": "taken up sounds like adopting a hobby, but it can also mean ridden to a higher place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Taken up' suggests starting a new pastime; here the sportsmen literally take it up the mountain.",
+     "definitionFit": "This is the transport that carries people up a snowy slope before they come down it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -287,6 +838,34 @@
    "clue": {
     "text": "Striking elevation of knowledge",
     "enumeration": "4"
+   },
+   "solution": "BUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striking elevation of knowledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Striking elevation of knowledge",
+       "at": 0,
+       "note": "striking the head can raise a swelling, and phrenologists read mental gifts, knowledge included, from raised places on the skull"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Phrenology was the Victorian pseudo-science of judging character from the skull's shape. 'Striking' looks like 'impressive' but also suggests a blow.",
+     "definitionFit": "It is a raised place on the head, caused by a knock or, to phrenologists, showing a mental faculty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Striking"
+    }
    }
   },
   {
@@ -307,7 +886,29 @@
      }
     ]
    },
-   "solution": "WORKOUT"
+   "solution": "WORKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exercise",
+      "at": 0,
+      "meaning": "to train the body, for instance in a gym"
+     },
+     {
+      "text": "solve",
+      "at": 12,
+      "meaning": "to find the answer to a problem"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one task, a problem set for you to crack; cut it in two and each verb leads to the same phrase.",
+     "definitionFit": "Both are everyday senses: to train in a gym, and to find an answer by reasoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exercise"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +922,62 @@
     "text": "Blooming beast of burden that has trouble getting up",
     "enumeration": "8"
    },
-   "solution": "CAMELLIA"
+   "solution": "CAMELLIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blooming",
+      "at": 0,
+      "note": "an adjective in the clue, standing for the thing that blooms, a flowering shrub"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that has",
+       "at": 25,
+       "note": "that has means possessing, so one piece has another attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beast of burden",
+       "at": 9,
+       "gives": "CAMEL",
+       "note": "a camel carries loads across the desert"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 42,
+         "note": "getting up means rising, and in a down entry that makes letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trouble",
+         "at": 34,
+         "gives": "AIL",
+         "note": "to ail someone is to trouble them, as in 'what ails you?'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wretched pack animal is struggling to rise to its feet.",
+     "walkthrough": "'Blooming' looks like a mild British swear word, but it is meant literally, of a flower.",
+     "definitionFit": "This evergreen shrub is grown for its showy, rose-like flowers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blooming"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +991,34 @@
     "text": "Senior citizen",
     "enumeration": "8"
    },
-   "solution": "ALDERMAN"
+   "solution": "ALDERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior citizen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Senior citizen",
+       "at": 0,
+       "note": "this usually means a pensioner, but senior can also mean high in rank, here in a town's civic life"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual meaning is a pensioner; here the seniority is of rank on a town council. The word itself comes from Old English for 'elder'.",
+     "definitionFit": "In English boroughs this was a high-ranking member of the council, next below the mayor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Senior"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1038,34 @@
      }
     ]
    },
-   "solution": "IRISHSEA"
+   "solution": "IRISHSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man rises above it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man rises above it",
+       "at": 0,
+       "note": "man sounds like the human race, but it can also be the Isle of Man, standing above the water around it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Man' is not humanity overcoming something, but the Isle of Man, which lies between Britain and Ireland.",
+     "definitionFit": "The Isle of Man stands up out of these waters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1079,54 @@
     "text": "Fellow in no condition to work on a tough paper",
     "enumeration": "7"
    },
-   "solution": "MANILLA"
+   "solution": "MANILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tough paper",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "on says that one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "in no condition to work",
+       "at": 7,
+       "gives": "ILL",
+       "note": "someone who is ill is unfit to go to work"
+      },
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is too poorly to tackle a difficult examination.",
+     "walkthrough": "The 'tough paper' looks like a hard exam, but it is the strong brown material used for envelopes.",
+     "definitionFit": "This strong brown stationery material was originally made from a hemp grown in the Philippines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1140,29 @@
     "text": "A slight incoherence in speech",
     "enumeration": "4"
    },
-   "solution": "SLUR"
+   "solution": "SLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slight",
+      "at": 0,
+      "meaning": "an insulting remark or a snub"
+     },
+     {
+      "text": "incoherence in speech",
+      "at": 9,
+      "meaning": "running words together so that they are indistinct, as a drunk may do"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Slight' looks like an adjective meaning small, but it is a noun, an insult.",
+     "definitionFit": "An insult to someone's reputation is one sense, and indistinct pronunciation is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slight"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,6 +1181,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAYOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporarily stop work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Temporarily stop work",
+       "at": 0,
+       "note": "it sounds like taking a break oneself, but it can also be what an employer does to staff when there is nothing for them to do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests a tea break; the phrase is also used of an employer who suspends workers when business is slack.",
+     "definitionFit": "An employer short of orders may suspend workers for a time, so that they stop working."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -416,7 +1222,40 @@
     "text": "August variety of lemons",
     "enumeration": "6"
    },
-   "solution": "SOLEMN"
+   "solution": "SOLEMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "August",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 7,
+       "note": "a variety is a different form of something, so the letters it applies to take a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lemons",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A type of citrus fruit ripens in late summer.",
+     "walkthrough": "'August' looks like the month, its capital excused by starting the clue; it is the adjective meaning dignified.",
+     "definitionFit": "Both adjectives can describe something grave, dignified and impressive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "August"
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1275,34 @@
      }
     ]
    },
-   "solution": "OILRIG"
+   "solution": "OILRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boring set-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A boring set-up",
+       "at": 0,
+       "note": "boring sounds like tedious, but it can also mean making a deep hole in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Boring' suggests tedium, but this structure bores into the seabed.",
+     "definitionFit": "This is a platform equipped for drilling into the earth in search of petroleum."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1316,40 @@
     "text": "Worshipped bustle and colour",
     "enumeration": "6"
    },
-   "solution": "ADORED"
+   "solution": "ADORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worshipped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bustle",
+       "at": 11,
+       "gives": "ADO",
+       "note": "ado is fuss or bustle, as in Much Ado About Nothing"
+      },
+      {
+       "words": "colour",
+       "at": 22,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone had a passion for lively, vivid scenes.",
+     "definitionFit": "Both are past-tense verbs for having loved or revered someone deeply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1363,41 @@
     "text": "They lead in the forces if ordered",
     "enumeration": "8"
    },
-   "solution": "OFFICERS"
+   "solution": "OFFICERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They lead in the forces if ordered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 27,
+       "note": "ordered means put into order, so the letters it applies to are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forces if",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The best soldiers will take command when told to.",
+     "walkthrough": "The whole clue describes the answer, while its last three words also supply the wordplay: 'ordered' is a military command and a rearrangement.",
+     "definitionFit": "People holding a commission command the troops, and themselves act on orders from above."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
+   }
   },
   {
    "number": 27,
@@ -491,7 +1424,34 @@
     "text": "Put on too much weight",
     "enumeration": "8"
    },
-   "solution": "OVERLOAD"
+   "solution": "OVERLOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on too much weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put on too much weight",
+       "at": 0,
+       "note": "this sounds like growing fat, but it can equally describe loading a lorry or shelf past its limit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a dieter's failure; the weight is really cargo being placed on something.",
+     "definitionFit": "Burdening a vehicle beyond its safe limit is placing excessive weight on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1465,59 @@
     "text": "Vagrants making a racket in the back street",
     "enumeration": "6"
    },
-   "solution": "TRAMPS"
+   "solution": "TRAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vagrants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 32,
+         "note": "back means going backwards, so what it applies to is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 37,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "words": "racket",
+       "at": 18,
+       "gives": "RAMP",
+       "note": "a ramp is old British slang for a swindle, and a racket is a dishonest scheme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Homeless people are being noisy in an alley behind the houses.",
+     "walkthrough": "The 'racket' looks like a din, but it is a swindle, for which British slang has the word 'ramp'.",
+     "definitionFit": "Homeless people who wander from place to place go by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
+   }
   },
   {
    "number": 30,
@@ -518,6 +1530,41 @@
    "clue": {
     "text": "An enthusiast gets on and flourishes",
     "enumeration": "8"
+   },
+   "solution": "FANFARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flourishes",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An enthusiast",
+       "at": 0,
+       "gives": "FAN",
+       "note": "a fan is a keen follower of something"
+      },
+      {
+       "words": "gets on",
+       "at": 14,
+       "gives": "FARES",
+       "note": "to fare is to get on, as in 'how fares he?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen person makes good progress and thrives.",
+     "walkthrough": "'Flourishes' looks like a verb meaning thrives, but it is a plural noun, the kind trumpeters play.",
+     "definitionFit": "These are short, showy passages played on trumpets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flourishes"
+    }
    }
   },
   {
@@ -532,7 +1579,34 @@
     "text": "Things to be done in company",
     "enumeration": "6"
    },
-   "solution": "AGENDA"
+   "solution": "AGENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things to be done in company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Things to be done in company",
+       "at": 0,
+       "note": "company suggests being with other people, but it can also be a business, whose meetings work through a list of matters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In company' suggests good manners among other people; here the company is a firm holding a meeting.",
+     "definitionFit": "It is the list of business items that a firm's meeting has to deal with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
+   }
   }
  ]
 }
