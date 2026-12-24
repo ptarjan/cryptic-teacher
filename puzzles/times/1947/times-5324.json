@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,33 @@
     "enumeration": "8"
    },
    "solution": "OVERLOAD",
-   "annotationWithheld": {
-    "why": "Love D.O.R.A.? It's too great a burden: LOVE DORA is an anagram of the answer, but no word of the clue as held signals that the letters are rearranged.",
-    "clue": "Love D.O.R.A.? It's too great a burden",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too great a burden",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Love D.O.R.A.",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being asked to be fond of an oppressive law is more than anyone can bear.",
+     "walkthrough": "D.O.R.A. was the Defence of the Realm Act, the unpopular British wartime law of 1914, so the clue also reads as a complaint about its restrictions.",
+     "definitionFit": "Loading a person or a lorry beyond capacity gives it more weight than it can carry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -1183,33 +1207,10 @@
     "enumeration": "8"
    },
    "solution": "HEPTAGON",
-   "annotation": {
-    "wordplayOnly": true,
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "here",
-       "at": 11,
-       "note": "here points to the letters just given as the place to find the answer, rearranged"
-      }
-     ],
-     "parts": [
-      {
-       "words": "No hat peg",
-       "at": 0,
-       "note": "these eight letters are the anagram fodder"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A complaint that there is nowhere to hang one's hat.",
-     "walkthrough": "The only signal is 'here': rearrange NOHATPEG to find a seven-sided figure; there is no other definition.",
-     "definitionFit": "No separate definition: a plane figure with seven sides and angles is what the rearranged letters form."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "Held as 'No hat peg here': NO HAT PEG rearranges to the answer, but the only word left, 'here', does not define a seven-sided figure, so the clue has no definition and no anagram signal.",
+    "clue": "No hat peg here",
+    "answer": "HEPTAGON"
    }
   }
  ]

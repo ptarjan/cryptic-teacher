@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1206,10 +1207,32 @@
     "enumeration": "8"
    },
    "solution": "ASSERTED",
-   "annotationWithheld": {
-    "why": "Clue as printed: 'A dress tea, it is said' (8). The letters of 'dress tea' are an anagram of ASSERTED, but no word signals an anagram: 'dress' would have to be both indicator and fodder, and 'A' is unused.",
-    "clue": "A dress tea, it is said",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "said",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "dress tea",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that the tea party is a formal one.",
+     "walkthrough": "'It is said' looks like the sign of a homophone, but nothing here is heard: 'said' is simply the definition.",
+     "definitionFit": "To state something firmly is to say it, and both words are past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   }
  ]

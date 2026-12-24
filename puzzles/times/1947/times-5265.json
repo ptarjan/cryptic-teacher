@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -748,10 +749,33 @@
     "enumeration": "7"
    },
    "solution": "SALERNO",
-   "annotationWithheld": {
-    "why": "'A real son of Italy': SALERNO is an anagram of 'real son' but the clue has no anagram indicator, and no other parse gives it.",
-    "clue": "A real son of Italy",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Italy",
+      "at": 11,
+      "note": "of Italy points to something belonging to that country, here one of its ports"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "real son",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man is a true native of Rome or Naples.",
+     "walkthrough": "The phrase suggests a patriot, but what belongs to Italy here is a place, the port where the Allies landed in 1943.",
+     "definitionFit": "It is a port south of Naples, so a city belonging to that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "son"
+    }
    }
   },
   {

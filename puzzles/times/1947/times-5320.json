@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -77,39 +78,10 @@
     "enumeration": "4"
    },
    "solution": "LIME",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Tree",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "in",
-       "at": 5,
-       "note": "read loosely as 'in the form of', so the letters of the word that follows are rearranged"
-      }
-     ],
-     "parts": [
-      {
-       "words": "the distance",
-       "at": 8,
-       "gives": "MILE",
-       "note": "a mile is a distance, here the standard example of one"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "A lone tree stands far off on the horizon.",
-     "walkthrough": "An old, loose clue: 'in' asks for the letters of MILE, the distance, to be rearranged into a tree.",
-     "definitionFit": "The linden, with its heart-shaped leaves, is a common avenue tree in Britain."
-    },
-    "features": {
-     "aptDefinition": false
-    }
+   "annotationWithheld": {
+    "why": "Held, and printed, as 'Tree in the distance': the only route is 'distance' giving MILE, rearranged, but no word signals the shuffle and the letters are a synonym's, not printed in the clue.",
+    "clue": "Tree in the distance",
+    "answer": "LIME"
    }
   },
   {
@@ -901,10 +873,32 @@
     "enumeration": "6"
    },
    "solution": "CARETS",
-   "annotationWithheld": {
-    "why": "Traces signs of omission: CARETS is an anagram of 'Traces' but no clue word signals the rearrangement",
-    "clue": "Traces signs of omission",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "signs of omission",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Traces",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tracks down evidence that a thing has been left out.",
+     "walkthrough": "'Traces' reads as a verb, or as a near-twin of 'signs', but it is there only for its letters.",
+     "definitionFit": "Proofreaders write these small wedge marks to show where missing words should be inserted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Traces"
+    }
    }
   },
   {
