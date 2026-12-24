@@ -49,7 +49,7 @@ def parse_ids(lines):
 
 def refusal(entry, puzzle):
     """Why `entry` of `puzzle` cannot be marked, or None. A light with no answer can be only where the planner
-    hints round the blanks and does not solve again (prereset_plan.blank_lights_asked_again); its new hint
+    hints round the blanks and does not solve again (fetch_puzzle.blank_lights_asked_again); its new hint
     then files the answer it proves (apply_solution.file_proven)."""
     import fetch_puzzle as F
     if entry is None:
@@ -64,8 +64,7 @@ def refusal(entry, puzzle):
     if not F.withheld_stands(entry):
         return "its withheld note no longer stands (clue or answer changed): it is due already"
     if not entry.get("solution"):
-        from prereset_plan import blank_lights_asked_again
-        if blank_lights_asked_again(puzzle):
+        if F.blank_lights_asked_again(puzzle):
             return "no answer on file (a rechecked blank light would be solved cold)"
     return None
 

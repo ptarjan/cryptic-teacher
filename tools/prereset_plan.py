@@ -4266,15 +4266,9 @@ def print_backlog(annotate_blocked, solve_blocked):
 
 
 def blank_lights_asked_again(puzzle):
-    """Whether a solve may be asked for the puzzle's blank lights. A light a model's solve left
-    blank whose clue is withheld (its definition sits mid-clue) is not asked for again: a retry
-    meets the same wall and withdraws the hints of every other clue; the puzzle is hinted round
-    it. fetch_puzzle.withheld_recorded is the one test of a withheld clue (a `recheck` mark is still one: the solve is not the thing asked for again)."""
-    from fetch_puzzle import withheld_recorded
-    blank = [e for e in puzzle["entries"] if not e.get("solution")]
-    if blank and provenance.model_partial(puzzle) and all(withheld_recorded(e) for e in blank):
-        return False
-    return bool(blank)
+    """fetch_puzzle.blank_lights_asked_again: whether a solve may be asked for the blank lights."""
+    import fetch_puzzle
+    return fetch_puzzle.blank_lights_asked_again(puzzle)
 
 
 def withheld_blank_self_test():

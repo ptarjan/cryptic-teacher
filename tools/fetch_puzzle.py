@@ -3575,6 +3575,19 @@ def withheld_recorded(entry):
             and held.get("answer", entry.get("solution")) == entry.get("solution"))
 
 
+def blank_lights_asked_again(puzzle):
+    """Whether a solve may be asked for the puzzle's blank lights. A light a model's solve left
+    blank whose clue is withheld (its definition sits mid-clue) is not asked for again: a retry
+    meets the same wall and withdraws the hints of every other clue; the puzzle is hinted round
+    it. withheld_recorded is the one test of a withheld clue (a `recheck` mark is still one: the
+    solve is not the thing asked for again). Here, not in the planner: a puzzle's write asks it
+    (recheck_for_preamble), and the planner's imports must not come with every write."""
+    blank = [e for e in puzzle["entries"] if not e.get("solution")]
+    if blank and provenance.model_partial(puzzle) and all(withheld_recorded(e) for e in blank):
+        return False
+    return bool(blank)
+
+
 def withheld_stands(entry):
     """Whether `entry` is withheld and its clue still reads as it did when the
     run withheld it. A clue cut short in the OCR, mended since (a re-read, a
