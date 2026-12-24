@@ -66,7 +66,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -688,10 +689,32 @@
     "enumeration": "9"
    },
    "solution": "FORCEMEAT",
-   "annotationWithheld": {
-    "why": "Held and printed as 'Come after stuffing': FORCEMEAT is an anagram of 'Come after' defined by 'stuffing', but no word is left to signal the anagram, so 'stuffing' would have to be both definition and indicator.",
-    "clue": "Come after stuffing",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuffing",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Come after",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is told to arrive once the turkey has been filled.",
+     "walkthrough": "'Come after stuffing' sounds like an instruction about when to arrive; only the last word is the definition.",
+     "definitionFit": "It is finely chopped, seasoned meat used to fill a bird or a joint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuffing"
+    }
    }
   },
   {

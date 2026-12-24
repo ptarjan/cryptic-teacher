@@ -69,7 +69,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -756,10 +757,32 @@
     "enumeration": "7"
    },
    "solution": "ORDINAL",
-   "annotationWithheld": {
-    "why": "'Lord in a number': the answer is an anagram of 'Lord in a' defined by 'number', but the clue prints no word to signal the rearrangement.",
-    "clue": "Lord in a number",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "number",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lord in a",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peer of the realm appears in one of the songs in a show.",
+     "walkthrough": "'Number' suggests a song in a show; here it is the arithmetical kind.",
+     "definitionFit": "First, second and third are numbers of this kind, showing position in a series."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {

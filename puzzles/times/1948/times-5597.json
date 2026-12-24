@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -76,10 +77,32 @@
     "enumeration": "7"
    },
    "solution": "SATINET",
-   "annotationWithheld": {
-    "why": "A fabric in state: the answer is an anagram of IN STATE, but no word signals it unless 'fabric' is both the definition and the indicator",
-    "clue": "A fabric in state",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "in state",
+       "at": 9,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some cloth is laid out with great ceremony.",
+     "walkthrough": "'In state' suggests a monarch lying in state, but it only supplies letters.",
+     "definitionFit": "It is a thin or imitation satin, so a kind of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -783,38 +806,10 @@
     "enumeration": "8"
    },
    "solution": "SPIRACLE",
-   "annotation": {
-    "wordplayOnly": true,
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "Use",
-       "at": 0,
-       "note": "to use something is to work with it, so the letters are put to a new purpose"
-      },
-      {
-       "text": "for this",
-       "at": 13,
-       "note": "points at the result to be made out of the material supplied"
-      }
-     ],
-     "parts": [
-      {
-       "words": "calipers",
-       "at": 4,
-       "note": "taken as written"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Instructions for picking the right measuring tool for a job.",
-     "walkthrough": "The clue has no definition: 'Use' and 'for this' ask for an anagram of 'calipers'."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "calipers"
-    }
+   "annotationWithheld": {
+    "why": "'Use calipers for this': SPIRACLE is an anagram of 'calipers', but 'Use' cannot signal an anagram and is no link word either, and 'this' says nothing about a breathing hole, so the clue has no usable definition.",
+    "clue": "Use calipers for this",
+    "answer": "SPIRACLE"
    }
   },
   {

@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -962,40 +963,10 @@
     "enumeration": "5"
    },
    "solution": "OPALS",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "Stones",
-      "at": 0
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 7,
-       "note": "from says the letters wanted are to be made out of other letters"
-      }
-     ],
-     "parts": [
-      {
-       "words": "Shropshire",
-       "at": 12,
-       "gives": "SALOP",
-       "note": "Salop is the old short name for Shropshire, an English county"
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Rocks have been quarried in an English county.",
-     "walkthrough": "Salop is another name for the English county of Shropshire; 'from' makes a new word out of its letters.",
-     "definitionFit": "They are milky, iridescent gems used in jewellery."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "from"
-    }
+   "annotationWithheld": {
+    "why": "'Stones from Shropshire': OPALS is an anagram of SALOP, a name for Shropshire that is not printed, and the only other word, 'from', cannot signal an anagram; no reversal, cycling or single move turns SALOP into OPALS.",
+    "clue": "Stones from Shropshire",
+    "answer": "OPALS"
    }
   },
   {
@@ -1088,10 +1059,38 @@
     "enumeration": "6"
    },
    "solution": "SEVENS",
-   "annotationWithheld": {
-    "why": "'Even aboard they are odd': EVEN inside SS (steamship), so 'aboard' is both the container indicator and the only word giving SS",
-    "clue": "Even aboard they are odd",
-    "recheck": "A clue word that itself means \"in X\" (tinned, imprisoned, aboard, retired) is now accepted as a bare insertion with no other indicator: ins([the word]X, y), note \"tinned means in a can\" (the word, \"means in\", then the letters the leaf gives)."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they are odd",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 5,
+       "gives": "SS",
+       "note": "aboard means in an SS, the abbreviation for a steamship"
+      },
+      {
+       "words": "Even",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some passengers seem peculiar even when they are on the ship.",
+     "walkthrough": "'Even' and 'odd' pull against each other as numbers, though the surface uses them as 'still' and 'peculiar'.",
+     "definitionFit": "Each of these numbers cannot be divided exactly by two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
