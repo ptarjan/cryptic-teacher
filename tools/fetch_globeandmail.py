@@ -116,6 +116,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import enumeration  # a clue's printed counts; tools/enumeration.py
+import fetch_common  # the command line and date walk the daily fetchers share
 import puzzle_paths
 import reprints
 from fetch_puzzle import (flatten_clue, http_bytes, separators,
@@ -446,8 +447,7 @@ def days_between(start, end):
     """Inclusive, newest first, in the "YYYYMMDD string" shape used everywhere
     else here."""
     lo, hi = min(start, end), max(start, end)
-    n = (hi - lo).days
-    return [(hi - timedelta(days=i)).strftime("%Y%m%d") for i in range(n + 1)]
+    return fetch_common.days_back((hi - lo).days + 1, hi, "%Y%m%d")
 
 
 def recorded():
@@ -509,80 +509,46 @@ def latest():
 
 
 def run_dates(ymds, out_dir, dry_run):
-    fetched = missing = 0
-    for ymd in ymds:
-        try:
-            fetch_date(ymd, out_dir, dry_run)
-            fetched += 1
-        except urllib.error.HTTPError as err:
-            print(f"skip {ymd}: HTTP {err.code}")
-            missing += 1
-        except ExpectedlyUnfetchable as err:
-            # These messages already open with the date (or the puzzle id), so
-            # the generic arm below would print it twice.
-            print(f"skip {err}")
-            missing += 1
-        except Exception as err:  # one bad day is reported, not the run's end
-            print(f"skip {ymd}: {type(err).__name__}: {err}")
-            missing += 1
-    if not dry_run and out_dir.resolve() == puzzle_paths.PUZZLE_DIR.resolve():
-        reindex_changed()
-    print(f"done: {fetched} fetched, {missing} unavailable/failed")
+    def declined(ymd, err):
+        # These messages already open with the date (or the puzzle id), so
+        # the walk's own line would print it twice.
+        if isinstance(err, ExpectedlyUnfetchable):
+            return f"skip {err}"
+
+    writes = not dry_run and out_dir.resolve() == puzzle_paths.PUZZLE_DIR.resolve()
+    # pause=0: the host's gap is tools/http_fetch.py's.
+    fetch_common.walk(ymds, None, lambda ymd: fetch_date(ymd, out_dir, dry_run),
+                      finish=reindex_changed if writes else None, pause=0, explain=declined,
+                      summary="done: {fetched} fetched, {missing} unavailable/failed")
 
 
-def main(argv):
-    if not argv or argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
+def latest_command():
+    try:
+        puzzle = latest()
+    except ExpectedlyUnfetchable as err:
+        print(f"fetch_globeandmail.py: {err}", file=sys.stderr)
+        return 3
+    return fetch_common.report_latest(puzzle)
 
-    dry_run = "--dry-run" in argv
-    argv = [a for a in argv if a != "--dry-run"]
-    out_dir = puzzle_paths.PUZZLE_DIR
-    if "--out" in argv:
-        i = argv.index("--out")
-        out_dir = Path(argv[i + 1])
-        argv = argv[:i] + argv[i + 2:]
-    out_dir.mkdir(parents=True, exist_ok=True)
 
-    if argv[0] == "--list":
-        for ymd in list_available_dates():
-            print(ymd)
-        return 0
+def extend(n, out_dir, dry_run):
+    held = oldest_held()
+    end = (held - timedelta(days=1)) if held else date.today()
+    # Without this, a held archive that already reaches the floor never
+    # moves: oldest_held() keeps returning the same date, so every call
+    # re-walks the identical dead window below it and reports 0 fetched
+    # forever, indistinguishable from a feed worth retrying. Stop here
+    # instead, the same way fetch_puzzle.py's FLOORS does for the
+    # Guardian series.
+    if end < GLOBEANDMAIL_FLOOR_DATE:
+        print(f"already at the archive floor ({GLOBEANDMAIL_FLOOR_DATE.isoformat()}, "
+              "No 3106) — see GLOBEANDMAIL_FLOOR_DATE for the evidence; nothing older to fetch")
+        return
+    start = max(GLOBEANDMAIL_FLOOR_DATE, end - timedelta(days=n - 1))
+    run_dates(fetch_common.days_back((end - start).days + 1, end, "%Y%m%d"), out_dir, dry_run)
 
-    if argv[0] == "--extend":
-        n = int(argv[1]) if len(argv) > 1 else 14
-        held = oldest_held()
-        end = (held - timedelta(days=1)) if held else date.today()
-        # Without this, a held archive that already reaches the floor never
-        # moves: oldest_held() keeps returning the same date, so every call
-        # re-walks the identical dead window below it and reports 0 fetched
-        # forever, indistinguishable from a feed worth retrying. Stop here
-        # instead, the same way fetch_puzzle.py's FLOORS does for the
-        # Guardian series.
-        if end < GLOBEANDMAIL_FLOOR_DATE:
-            print(f"already at the archive floor ({GLOBEANDMAIL_FLOOR_DATE.isoformat()}, "
-                  "No 3106) — see GLOBEANDMAIL_FLOOR_DATE for the evidence; nothing older to fetch")
-            return 0
-        start = max(GLOBEANDMAIL_FLOOR_DATE, end - timedelta(days=n - 1))
-        ymds = [(end - timedelta(days=i)).strftime("%Y%m%d") for i in range((end - start).days + 1)]
-        run_dates(ymds, out_dir, dry_run)
-        return 0
 
-    if argv[0] == "--latest":
-        try:
-            puzzle = latest()
-        except ExpectedlyUnfetchable as err:
-            print(f"fetch_globeandmail.py: {err}", file=sys.stderr)
-            return 3
-        if not puzzle:
-            return 3
-        # No reindex here: recording a print touches one Quick's file, and a
-        # whole-corpus reindex (62k puzzles, difficulty over all of them) ran
-        # the 2026-10-18 unit past its 45-minute limit right after "recorded".
-        # The filers do not reindex; daily_update.sh does, before it commits.
-        print(puzzle["id"])
-        return 0
-
+def named_dates(argv, out_dir, dry_run):
     # 2026-09-17 and 20260917 both mean the same day. The vendor's ids are the
     # undashed form and everything downstream uses it, so normalise here rather
     # than making the caller know which one this particular tool wants.
@@ -594,11 +560,27 @@ def main(argv):
         ymds = [argv[0]]
     elif len(argv) == 2:
         ymds = days_between(datetime.strptime(argv[0], "%Y%m%d").date(),
-                             datetime.strptime(argv[1], "%Y%m%d").date())
+                            datetime.strptime(argv[1], "%Y%m%d").date())
     else:
         raise SystemExit("Expected one date, two dates (a range), --extend, or --list")
     run_dates(ymds, out_dir, dry_run)
-    return 0
+
+
+def main(argv):
+    dry_run = "--dry-run" in argv
+    argv = [a for a in argv if a != "--dry-run"]
+    out_dir = puzzle_paths.PUZZLE_DIR
+    if "--out" in argv:
+        i = argv.index("--out")
+        out_dir = Path(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+    return fetch_common.command_line(
+        argv, __doc__, latest=latest_command, commands={
+            "--list": lambda rest: print("".join(f"{ymd}\n" for ymd in list_available_dates()), end=""),
+            "--extend": lambda rest: extend(fetch_common.count(rest, 14), out_dir, dry_run),
+        }, otherwise=lambda dates: named_dates(dates, out_dir, dry_run))
 
 
 if __name__ == "__main__":

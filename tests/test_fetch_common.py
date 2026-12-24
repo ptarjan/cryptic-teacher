@@ -19,6 +19,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import _path  # puts tools/ on sys.path
 import fetch_common
+import fetch_globeandmail as fg
 import fetch_independent as fi
 import fetch_observer as obs
 import fetch_privateeye as pe
@@ -250,6 +251,61 @@ check("indy --extend", run(fi, "--extend", "2"),
 check("indy --extend-sundays", run(fi, "--extend-sundays", "1"),
       (0, ["skip 200105: HTTP 404", "backfill done: 0 fetched, 0 skipped, 1 unavailable"]))
 check("indy bad date", refused(fi, "tomorrow"), "Expected a YYMMDD date, got: tomorrow")
+
+# ---------- the Globe and Mail ----------
+
+globe = Path(tempfile.mkdtemp())
+OUT = ("--out", str(globe))
+
+
+def amuse(title):
+    return {"title": title, "author": "Hurley", "box": [], "placedWords": [], "w": 13, "h": 13}
+
+
+ANSWERS = {"20261223": amuse("No 3451"), "20261219": amuse(fg.WEEKENDER_TITLE)}
+
+
+def raw(puzzle_id):
+    ymd = puzzle_id.rsplit("_", 1)[1]
+    if ymd == "20261221":
+        raise ValueError("page shape changed?")
+    if ymd in ANSWERS:
+        return ANSWERS[ymd]
+    raise gone(puzzle_id)
+
+
+fg.fetch_raw_json = raw
+fg.list_available_dates = lambda: ["20261223", "20261219"]
+fg.reindex_changed = lambda: failures.append("globe: reindexed for an --out write")
+weekender = ("The Weekender Cryptic — the Globe's own unnumbered Saturday puzzle, expected every "
+             "Saturday, not part of this numbered series")
+
+check("globe --list", run(fg, "--list"), (0, ["20261223", "20261219"]))
+check("globe range", run(fg, "2026-12-19", "2026-12-23", *OUT),
+      (0, ["skip 20261222: HTTP 404", "skip 20261221: ValueError: page shape changed?",
+           "skip 20261220: HTTP 404", f"skip 20261219: {weekender}",
+           "done: 1 fetched, 4 unavailable/failed"]))
+check("globe wrote the print", json.loads((globe / "globeandmail-3451.json").read_text())["date"],
+      "2026-12-23")
+fg.recorded = lambda: {3451: date(2026, 12, 23)}
+check("globe --latest, held", run(fg, "--latest"), (3, ["up-to-date globeandmail-3451"]))
+fg.recorded = lambda: {}
+real_fetch_date, fg.fetch_date = fg.fetch_date, lambda ymd, out_dir, dry_run=False: fg.convert(raw(f"x_{ymd}"), ymd)
+check("globe --latest, new", run(fg, "--latest"), (0, ["globeandmail-3451"]))
+fg.fetch_date = real_fetch_date
+fg.list_available_dates = lambda: ["20261219"]
+with contextlib.redirect_stderr(io.StringIO()) as err:
+    check("globe --latest, a Saturday", run(fg, "--latest"), (3, []))
+check("globe says why", err.getvalue(), f"fetch_globeandmail.py: 20261219: {weekender}\n")
+fg.oldest_held = lambda: date(2025, 11, 18)
+check("globe --extend", run(fg, "--extend", *OUT),
+      (0, ["skip 20251117: HTTP 404", "skip 20251116: HTTP 404",
+           "done: 0 fetched, 2 unavailable/failed"]))
+fg.oldest_held = lambda: fg.GLOBEANDMAIL_FLOOR_DATE
+check("globe --extend at the floor", run(fg, "--extend", "3", *OUT)[1][0][:40],
+      "already at the archive floor (2025-11-16")
+check("globe --help", run(fg, "--help")[0], 0)
+check("globe bad date", refused(fg, "soon"), "Expected a YYYY-MM-DD date, got: soon")
 
 if failures:
     print("\n".join(failures))
